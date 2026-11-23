@@ -947,9 +947,89 @@ ARCHITECTURE_PARENT_ROUTES = tuple(
 ARCHITECTURE_DESIGN_PATH = "/api/v1/architecture/{design_id}"
 SCREEN_MOCKUP_PATH = "/api/v1/{entity_type}/{entity_id}/screen-mockups"
 EFFECTIVE_RESOURCE_LIST = "GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources"
+BOARD_GUIDELINES_PATH = "/api/v1/boards/{board_id}/guidelines"
+GUIDELINE_POLICY_PATH = f"{BOARD_GUIDELINES_PATH}/{{guideline_id}}"
+GUIDELINE_IMPACT_PATH = f"{GUIDELINE_POLICY_PATH}/impact-previews"
+SEMANTIC_ASSESSMENT_PATH = "/api/v1/boards/{board_id}/semantic-guideline-assessments"
+GUIDELINE_TRANSPORT_TEST = "inventory/r5-guideline-transport-parity.json"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_guidelines": (
+        ("GET:/api/v1/guidelines",),
+        "global catalog with offset, limit and tag; REST returns the native list",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "get_board_guidelines": (
+        (f"GET:{BOARD_GUIDELINES_PATH}",),
+        "ordered exact-revision global and inline bindings; the Lite context carries each pinned ID, digest and selection reason",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "list_guideline_revisions": (
+        (f"GET:{GUIDELINE_POLICY_PATH}/revisions",),
+        "immutable revision keyset with summary and detail projections",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "get_guideline_revision": (
+        (f"GET:{GUIDELINE_POLICY_PATH}/revisions/{{revision_id}}",),
+        "exact revision, distinct head and retirement authority; the Lite context reference names the pinned revision",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "preview_guideline_impact": (
+        (f"POST:{GUIDELINE_IMPACT_PATH}",),
+        "sealed impact, enforcement and confidence; effective threshold authoring is omitted under A1-13",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "get_guideline_impact": (
+        (f"GET:{GUIDELINE_IMPACT_PATH}/{{receipt_id}}",),
+        "scoped immutable impact receipt and digest",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "list_guideline_impact_items": (
+        (f"GET:{GUIDELINE_IMPACT_PATH}/{{receipt_id}}/items",),
+        "receipt-bound keyset pages, entity and item kind filters, and summary or detail projection",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "adopt_guideline_revision": (
+        (f"POST:{GUIDELINE_POLICY_PATH}/adoptions",),
+        "digest-bound revision adoption and exact replay, including a REST preview consumed by the Lite project writer",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "retire_guideline": (
+        (f"POST:{GUIDELINE_POLICY_PATH}/retire",),
+        "terminal retirement with replay and retained revision history",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "unlink_guideline_from_board": (
+        (f"DELETE:{GUIDELINE_POLICY_PATH}",),
+        "native unlink, with the same active binding removal through Lite project save and continued historical revision reads",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "record_semantic_guideline_assessment_v2": (
+        (f"POST:{SEMANTIC_ASSESSMENT_PATH}/v2",),
+        "v2 closed submission with subject version and edition, binding revision, metric results and idempotency",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "list_semantic_guideline_assessments": (
+        (f"GET:{SEMANTIC_ASSESSMENT_PATH}",),
+        "versioned assessment history with cursor, native filters and bounded profile projections",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "get_current_semantic_guideline_assessment": (
+        (f"GET:{SEMANTIC_ASSESSMENT_PATH}/current",),
+        "current assessment by subject and binding with native v2 projection",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "get_semantic_guideline_assessment": (
+        (f"GET:{SEMANTIC_ASSESSMENT_PATH}/{{receipt_id}}",),
+        "scoped receipt lookup with its requested projection",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
+    "list_semantic_guideline_findings": (
+        ("GET:/api/v1/boards/{board_id}/semantic-guideline-findings",),
+        "receipt, binding, guideline, subject, metric and outcome filters with cursor pagination",
+        GUIDELINE_TRANSPORT_TEST,
+    ),
     "create_amendment_revision": (
         (f"POST:{AMENDMENT_REVISION_COLLECTION}",),
         "native draft creation, authenticated author and typed rejection of bypass and ineligible initial status",

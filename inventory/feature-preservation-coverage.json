@@ -122,7 +122,8 @@
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/guidelines/{guideline_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/shares/{share_id}": {
@@ -630,7 +631,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/export": {
@@ -642,25 +644,29 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/ideations": {
@@ -726,25 +732,29 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-assessments": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-findings": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-skips": {
@@ -1075,7 +1085,8 @@
     "api_routes:community:GET:/api/v1/guidelines": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/guidelines/default-candidates": {
@@ -1958,19 +1969,22 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
@@ -2025,7 +2039,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-assessments/v2": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-skips": {
@@ -48576,7 +48591,8 @@
     "mcp_tools:core:okto_pulse_adopt_guideline_revision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_annotate_mockup": {
@@ -49024,7 +49040,8 @@
     "mcp_tools:core:okto_pulse_get_board_guidelines": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_card": {
@@ -49093,7 +49110,8 @@
     "mcp_tools:core:okto_pulse_get_current_semantic_guideline_assessment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_decision_reviews": {
@@ -49123,13 +49141,15 @@
     "mcp_tools:core:okto_pulse_get_guideline_impact": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_guideline_revision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_ideation": {
@@ -49248,7 +49268,8 @@
     "mcp_tools:core:okto_pulse_get_semantic_guideline_assessment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_semantic_guideline_waiver": {
@@ -49696,19 +49717,22 @@
     "mcp_tools:core:okto_pulse_list_guideline_impact_items": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_guideline_revisions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_guidelines": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_implementation_targets": {
@@ -49783,13 +49807,15 @@
     "mcp_tools:core:okto_pulse_list_semantic_guideline_assessments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_semantic_guideline_findings": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_semantic_guideline_waiver_events": {
@@ -49906,7 +49932,8 @@
     "mcp_tools:core:okto_pulse_preview_guideline_impact": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_record_ambiguity_assessment": {
@@ -49936,7 +49963,8 @@
     "mcp_tools:core:okto_pulse_record_semantic_guideline_assessment_v2": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_refresh_card_knowledge_assignments": {
@@ -50017,7 +50045,8 @@
     "mcp_tools:core:okto_pulse_retire_guideline": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_revalidate_semantic_guideline_waiver": {
@@ -50152,7 +50181,8 @@
     "mcp_tools:core:okto_pulse_unlink_guideline_from_board": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_architecture_design": {

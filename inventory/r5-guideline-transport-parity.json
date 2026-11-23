@@ -1,0 +1,592 @@
+{
+  "acceptance": [
+    "A18",
+    "A19",
+    "A44",
+    "A68",
+    "A89",
+    "A90",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "R08",
+    "K07",
+    "K15",
+    "K17",
+    "A1-12",
+    "A1-13"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "86122406dc2e75d7c56b00dbfa391bbaa10ee007a401c46aa5c51df9a8f5582d",
+  "packaged_members_verified": [
+    "pulse_lite/api/guidelines.py",
+    "pulse_lite/api/policy_governance.py",
+    "pulse_lite/inbound/lite_mcp_context.py",
+    "pulse_lite/inbound/lite_mcp_projects.py",
+    "pulse_lite/resources/lite/project-resources.md",
+    "pulse_lite/resources/lite/manifest.json",
+    "core/mcp/policy_governance_tools.py"
+  ],
+  "installed_guide": {
+    "name": "project-resources",
+    "uri": "pulse-lite://guides/project-resources",
+    "version": 7,
+    "sha256": "9fcdc0e73e1451fb95f3d5b6f423f92ff6c4caa975d518efe077d809a9eb095c",
+    "content_bytes": 2939,
+    "token_budget": 2939,
+    "mime_type": "text/markdown"
+  },
+  "runtime_test": "tests/test_guideline_transport.py::test_guideline_rest_and_lite_share_exact_pinned_revisions",
+  "test_runs": {
+    "retained_rest_and_lite": {
+      "passed": 118,
+      "junit_sha256": "fe3750769105192329abbcdfb725f95b1529b9a84fde70bd1ab6e78a207ff792",
+      "test_files": [
+        "tests"
+      ]
+    },
+    "semantic_contract_and_persistence": {
+      "passed": 86,
+      "junit_sha256": "88cb184601315f8545e822492dc1fe507fe27024546f0c86bd02b97869597e33",
+      "test_files": [
+        "tests"
+      ]
+    },
+    "core_and_native_compatibility": {
+      "passed": 68,
+      "junit_sha256": "bb7aad7dde19e1b4f2ffad6e7550eeaec2322a7dd9e23155c30d8f224aa8057f",
+      "test_files": [
+        "upstream"
+      ]
+    },
+    "source_mixed_transport": {
+      "passed": 1,
+      "junit_sha256": "e91d5c73ca5224abfce74f39b4ec7d37740138933738d13989c5c045d3b9aa7d",
+      "test_files": [
+        "tests"
+      ]
+    },
+    "installed_wheel": {
+      "passed": 20,
+      "junit_sha256": "dddb67997f419d42c5bfe98e9b98e5d4d36a587082d514b4aa9aef33fdc3f09a",
+      "test_files": [
+        "tests"
+      ]
+    }
+  },
+  "mixed_transport": {
+    "data": "Disposable SQLite database with an enrolled agent, its Board assignment and an inaccessible Board.",
+    "verified": [
+      "Global tag-filtered catalog and inline Board guidelines",
+      "Stable priority and two-page Lite context over exact pinned revisions",
+      "REST preview receipt lookup, item paging and exact initial REST adoption replay",
+      "Publishing a catalog head leaves the active pin and context revision unchanged",
+      "REST returns the exact content and digest referenced by the Lite context",
+      "Foreign Board detail returns 404",
+      "Lite adoption consumes a REST preview, updates the pin and invalidates the old context cursor",
+      "Lite unlink leaves the inline binding and historical revision available",
+      "REST retirement replays with the same tombstone and preserves historical revision reads"
+    ]
+  },
+  "openapi_scope": "Operation parameters, body and responses plus transitively referenced schemas compared after monorepo reference renames. A1-13 preview input is the only component delta in the selected operations.",
+  "operations": {
+    "okto_pulse_list_guidelines": {
+      "rest": "GET:/api/v1/guidelines",
+      "mapping": "global catalog with offset, limit and tag; REST returns the native list",
+      "rest_path_parameters": [],
+      "rest_query_parameters": [
+        "offset",
+        "limit",
+        "tag"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "offset",
+        "limit",
+        "tag"
+      ],
+      "required_legacy_input_fields": [
+        "board_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_get_board_guidelines": {
+      "rest": "GET:/api/v1/boards/{board_id}/guidelines",
+      "mapping": "ordered exact-revision global and inline bindings; the Lite context carries each pinned ID, digest and selection reason",
+      "rest_path_parameters": [
+        "board_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id"
+      ],
+      "required_legacy_input_fields": [
+        "board_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "pulse_read"
+    },
+    "okto_pulse_list_guideline_revisions": {
+      "rest": "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+      "mapping": "immutable revision keyset with summary and detail projections",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_query_parameters": [
+        "limit",
+        "cursor",
+        "projection"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "limit",
+        "cursor",
+        "profile"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_get_guideline_revision": {
+      "rest": "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}",
+      "mapping": "exact revision, distinct head and retirement authority; the Lite context reference names the pinned revision",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id",
+        "revision_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "revision_id"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "revision_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_preview_guideline_impact": {
+      "rest": "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+      "mapping": "sealed impact, enforcement and confidence; effective threshold authoring is omitted under A1-13",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [
+        "proposed_priority",
+        "proposed_enforcement",
+        "proposed_minimum_confidence",
+        "idempotency_key",
+        "to_revision_id",
+        "requested_at"
+      ],
+      "required_rest_body_fields": [
+        "proposed_priority",
+        "proposed_enforcement",
+        "proposed_minimum_confidence",
+        "idempotency_key"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "proposed_priority",
+        "proposed_enforcement",
+        "proposed_minimum_confidence",
+        "idempotency_key",
+        "proposed_metric_threshold_overrides",
+        "to_revision_id"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "proposed_priority",
+        "proposed_enforcement",
+        "proposed_minimum_confidence",
+        "idempotency_key"
+      ],
+      "rest_schema_delta_from_pinned_tag": {
+        "component": "PreviewGuidelineImpactRequest",
+        "removed_request_properties": [
+          "proposed_metric_threshold_overrides"
+        ],
+        "evidence": "inventory/r5-guideline-impact-schema-diff.json"
+      },
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_get_guideline_impact": {
+      "rest": "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}",
+      "mapping": "scoped immutable impact receipt and digest",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id",
+        "receipt_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "impact_receipt_id"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "impact_receipt_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_list_guideline_impact_items": {
+      "rest": "GET:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items",
+      "mapping": "receipt-bound keyset pages, entity and item kind filters, and summary or detail projection",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id",
+        "receipt_id"
+      ],
+      "rest_query_parameters": [
+        "limit",
+        "cursor",
+        "entity_type",
+        "item_kind",
+        "projection"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "impact_receipt_id",
+        "limit",
+        "cursor",
+        "entity_type",
+        "item_kind",
+        "profile"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "impact_receipt_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_adopt_guideline_revision": {
+      "rest": "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
+      "mapping": "digest-bound revision adoption and exact replay, including a REST preview consumed by the Lite project writer",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [
+        "impact_receipt_id",
+        "impact_digest",
+        "idempotency_key",
+        "occurred_at"
+      ],
+      "required_rest_body_fields": [
+        "impact_receipt_id",
+        "impact_digest",
+        "idempotency_key"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "impact_receipt_id",
+        "impact_digest",
+        "idempotency_key"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "impact_receipt_id",
+        "impact_digest",
+        "idempotency_key"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_retire_guideline": {
+      "rest": "POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire",
+      "mapping": "terminal retirement with replay and retained revision history",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [
+        "retirement_id",
+        "status",
+        "reason",
+        "idempotency_key",
+        "superseded_by_guideline_id",
+        "occurred_at"
+      ],
+      "required_rest_body_fields": [
+        "retirement_id",
+        "reason",
+        "idempotency_key"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "status",
+        "reason",
+        "idempotency_key",
+        "superseded_by_guideline_id"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id",
+        "status",
+        "reason",
+        "idempotency_key"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_unlink_guideline_from_board": {
+      "rest": "DELETE:/api/v1/boards/{board_id}/guidelines/{guideline_id}",
+      "mapping": "native unlink, with the same active binding removal through Lite project save and continued historical revision reads",
+      "rest_path_parameters": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "guideline_id"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "guideline_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "pulse_project_save"
+    },
+    "okto_pulse_record_semantic_guideline_assessment_v2": {
+      "rest": "POST:/api/v1/boards/{board_id}/semantic-guideline-assessments/v2",
+      "mapping": "v2 closed submission with subject version and edition, binding revision, metric results and idempotency",
+      "rest_path_parameters": [
+        "board_id"
+      ],
+      "rest_query_parameters": [],
+      "rest_body_fields": [
+        "contract_version",
+        "subject_type",
+        "subject_id",
+        "expected_subject_version",
+        "expected_subject_edition",
+        "binding_id",
+        "expected_binding_revision",
+        "guideline_revision_id",
+        "idempotency_key",
+        "confidence",
+        "model_id",
+        "metric_results"
+      ],
+      "required_rest_body_fields": [
+        "contract_version",
+        "subject_type",
+        "subject_id",
+        "expected_subject_version",
+        "binding_id",
+        "expected_binding_revision",
+        "guideline_revision_id",
+        "idempotency_key",
+        "confidence",
+        "metric_results"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "contract_version",
+        "subject_type",
+        "subject_id",
+        "expected_subject_version",
+        "binding_id",
+        "expected_binding_revision",
+        "guideline_revision_id",
+        "idempotency_key",
+        "confidence",
+        "metric_results",
+        "model_id",
+        "expected_subject_edition"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "contract_version",
+        "subject_type",
+        "subject_id",
+        "expected_subject_version",
+        "binding_id",
+        "expected_binding_revision",
+        "guideline_revision_id",
+        "idempotency_key",
+        "confidence",
+        "metric_results"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_list_semantic_guideline_assessments": {
+      "rest": "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments",
+      "mapping": "versioned assessment history with cursor, native filters and bounded profile projections",
+      "rest_path_parameters": [
+        "board_id"
+      ],
+      "rest_query_parameters": [
+        "subject_type",
+        "subject_id",
+        "guideline_id",
+        "binding_id",
+        "outcome",
+        "currentness",
+        "projection",
+        "limit",
+        "cursor"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "limit",
+        "cursor",
+        "entity_type",
+        "subject_id",
+        "guideline_id",
+        "binding_id",
+        "outcome",
+        "currentness",
+        "profile"
+      ],
+      "required_legacy_input_fields": [
+        "board_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_get_current_semantic_guideline_assessment": {
+      "rest": "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/current",
+      "mapping": "current assessment by subject and binding with native v2 projection",
+      "rest_path_parameters": [
+        "board_id"
+      ],
+      "rest_query_parameters": [
+        "subject_type",
+        "subject_id",
+        "binding_id",
+        "projection"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "entity_type",
+        "subject_id",
+        "binding_id",
+        "profile"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "entity_type",
+        "subject_id",
+        "binding_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_get_semantic_guideline_assessment": {
+      "rest": "GET:/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}",
+      "mapping": "scoped receipt lookup with its requested projection",
+      "rest_path_parameters": [
+        "board_id",
+        "receipt_id"
+      ],
+      "rest_query_parameters": [
+        "projection"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "receipt_id",
+        "profile"
+      ],
+      "required_legacy_input_fields": [
+        "board_id",
+        "receipt_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    },
+    "okto_pulse_list_semantic_guideline_findings": {
+      "rest": "GET:/api/v1/boards/{board_id}/semantic-guideline-findings",
+      "mapping": "receipt, binding, guideline, subject, metric and outcome filters with cursor pagination",
+      "rest_path_parameters": [
+        "board_id"
+      ],
+      "rest_query_parameters": [
+        "receipt_id",
+        "guideline_id",
+        "binding_id",
+        "metric_id",
+        "subject_type",
+        "subject_id",
+        "outcome",
+        "projection",
+        "limit",
+        "cursor"
+      ],
+      "rest_body_fields": [],
+      "required_rest_body_fields": [],
+      "published_legacy_input_fields": [
+        "board_id",
+        "limit",
+        "cursor",
+        "receipt_id",
+        "guideline_id",
+        "binding_id",
+        "metric_id",
+        "entity_type",
+        "subject_id",
+        "outcome",
+        "profile"
+      ],
+      "required_legacy_input_fields": [
+        "board_id"
+      ],
+      "rest_schema_delta_from_pinned_tag": {},
+      "destination": "REST/UI-only"
+    }
+  },
+  "pending_mcp_crosswalk_rows": 93,
+  "qualification": "Selected transport coverage. Aggregate A44 and A92 remain open."
+}

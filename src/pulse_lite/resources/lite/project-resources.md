@@ -1,7 +1,9 @@
 # Project resources
 
 Use `pulse_read` with `target_type: context` for effective guidelines and the
-design system pin. Create boards with `pulse_project_save` and a unique
+design system pin. Read the pinned guideline text at
+`GET /api/v1/boards/{board_id}/guidelines/{id}/revisions/{content_ref}`.
+Create boards with `pulse_project_save` and a unique
 request ID. The `project` profile returns the edit revision. Adopt guidelines
 with the impact receipt and digest. A null design system link restores the
 snapshotted default.

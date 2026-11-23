@@ -139,6 +139,26 @@ exposes their resource references. Refresh copies through the existing REST
 operations. Source authoring and content access continue through the routes above.
 [Architecture and mockup transport evidence](../inventory/r5-architecture-resource-transport.json).
 
+## Guideline revisions, adoption and assessments
+
+The retained REST paths use the original closed policy contracts. The
+Board context in `pulse_read` carries active bindings in priority order.
+Use its `id` and `content_ref` at the exact revision path to fetch the title,
+body and historical metric definitions. The revision response also includes
+the separate catalog head and retirement record when available. Publishing a
+head leaves the Board on its pinned revision until adoption succeeds.
+
+| Legacy tools | Contract mapping |
+|---|---|
+| `list_guidelines`, `get_board_guidelines` | The global REST catalog takes `offset`, `limit` and `tag`. Its authentication is local and it returns the records as an array. The Board REST array includes ordered global and inline bindings with full revision content. |
+| `list_guideline_revisions`, `get_guideline_revision` | The Board paths bind the Guideline ID and, on detail, the exact revision ID. The list takes the native cursor and limit and uses `projection` for the legacy `profile`. |
+| `preview_guideline_impact`, `get_guideline_impact`, `list_guideline_impact_items` | The preview accepts priority, enforcement, confidence, optional target revision and idempotency key. A1-13 preserves the effective threshold map in the sealed response. REST uses `receipt_id` for `impact_receipt_id` on reads and `projection` for `profile` on the filtered item list. |
+| `adopt_guideline_revision`, `unlink_guideline_from_board`, `retire_guideline` | REST adoption takes the receipt ID, digest and idempotency key. The Lite project `adopt` uses the same receipt and requires the current project revision and a request ID. REST `DELETE` and Lite `unlink` remove the active Board link. REST retirement takes the caller's stable `retirement_id`, where the legacy MCP generated one from its request. The retirement record is terminal and the revision history stays readable. |
+| `record_semantic_guideline_assessment_v2` | The REST v2 submission keeps the closed subject, binding, revision, confidence and metric draft fields. The Core derives the assessor, currentness and result identity. |
+| `get_current_semantic_guideline_assessment`, `get_semantic_guideline_assessment`, `list_semantic_guideline_assessments`, `list_semantic_guideline_findings` | REST uses `subject_type` for `entity_type` and `projection` for `profile`. The receipt path, the subject and binding selector and the filtered page routes preserve their respective native projections. |
+
+[Guideline transport comparison](../inventory/r5-guideline-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

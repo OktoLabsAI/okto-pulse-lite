@@ -819,8 +819,18 @@ installed wheel. The separate native selections passed 116 architecture and
 adapter when it seeds the test Board. The combined Core and Lite run then
 passed all 40 cases, including the three that had failed because the fixture
 depended on the order of test initialization. Twelve tool entries now point
-to these checks. The crosswalk has 108 rows marked pending under A44.
+to these checks.
 [Architecture and mockup transport evidence](inventory/r5-architecture-resource-transport.json).
+
+The Guideline transport check adopted a REST impact receipt through Lite
+MCP and read the new pin from both surfaces. A catalog publication alone
+left the original pin intact. The prior context cursor became stale when
+the binding changed. Exact revision reads remained available after unlink
+and retirement, and a foreign Board could not read the revision. The
+three regression groups passed 272 cases. Twenty cases passed against the
+installed wheel, including the mixed REST and Lite round trip. Fifteen
+crosswalk entries now carry this evidence. A44 has 93 rows still pending.
+[Guideline transport evidence](inventory/r5-guideline-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
