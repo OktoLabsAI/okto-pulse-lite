@@ -50,6 +50,11 @@
       "failed": 0,
       "junit_sha256": "afcdaff3062124bdc3c5ac113bc055692da521ecd1ad691d1572486bf6d156ca"
     },
+    "native_topic_and_story_current": {
+      "passed": 54,
+      "failed": 0,
+      "junit_sha256": "064a304764636e23c93dfe91aab6e94349535f5de9c0de05e3c70aa92d275701"
+    },
     "native_discussion_and_qa_current": {
       "passed": 46,
       "failed": 0,
