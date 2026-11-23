@@ -29,6 +29,7 @@ from lite_baseline_matrix import (
     PLANNING_HISTORY_TRANSPORT_TEST,
     PLANNING_SNAPSHOT_KINDS,
     QUALITY_TRANSPORT_TEST,
+    SCENARIO_TRANSPORT_TEST,
     SPEC_EVALUATION_TRANSPORT_TEST,
     SPEC_COLLECTION_TRANSPORT_TEST,
     SPEC_DETAIL_TRANSPORT_TEST,
@@ -347,8 +348,36 @@ QUALITY_REQUIRED_REST_FIELDS = {
         "body.expected_ideation_edition": "current lifecycle edition",
     },
 }
+SCENARIO_REST_SCOPE = {
+    "board_id": "resolved from the authorized Spec",
+    "spec_id": "path.spec_id",
+    "scenario_id": "path.scenario_id",
+}
+BUG_REPAIR_REST_SCOPE = {field: f"path.{field}" for field in ("board_id", "spec_id", "bug_id")}
+SCENARIO_REST_FIELDS = {
+    "execute_test_scenario_evidence": {
+        **SCENARIO_REST_SCOPE,
+        "status": "body.status",
+        "manifest_ref": "body.manifest_ref when using an installed manifest",
+        "replay": "body.replay as the original JSON string. Omit for installed manifests.",
+    },
+    "admit_test_verification_report": {**SCENARIO_REST_SCOPE, "report": "body.report"},
+    "update_test_scenario_status": {
+        **SCENARIO_REST_SCOPE,
+        "status": "body.status",
+        "evidence": "body.evidence as decoded JSON. Omit the empty legacy string.",
+    },
+    "preview_bug_allocation_repair": BUG_REPAIR_REST_SCOPE,
+    "apply_bug_allocation_repair": {
+        **BUG_REPAIR_REST_SCOPE,
+        **{field: f"body.{field}" for field in (
+            "expected_spec_version", "expected_scope_digest", "selected_link_ids", "idempotency_key",
+        )},
+    },
+}
 
 REST_FIELD_VERIFICATION = {
+    **{name: (SCENARIO_TRANSPORT_TEST, fields) for name, fields in SCENARIO_REST_FIELDS.items()},
     **{name: (VALIDATION_TRANSPORT_TEST, fields) for name, fields in VALIDATION_REST_FIELDS.items()},
     **{name: (LIFECYCLE_TRANSPORT_TEST, fields) for name, fields in LIFECYCLE_REST_FIELDS.items()},
     **{
@@ -2680,6 +2709,22 @@ def main() -> None:
                 lite_field_mapping=fields,
                 lite_result_mapping={"$": "task_validation"} if short_name == "get_task_validation" else {
                     "data": "validation_cycle",
+                },
+            )
+        if short_name == "update_test_scenario_status":
+            diffs[name].update(
+                lite_field_mapping={
+                    "board_id": "board_id",
+                    "spec_id": "resolved from the selected Card",
+                    "scenario_id": "scenario_results[].scenario_id",
+                    "status": "scenario_results[].status for declared outcomes. Use REST for authored lifecycle states.",
+                    "evidence": "Use REST for authenticated status publication with the issued evidence.",
+                },
+                lite_added_required_fields={
+                    "card_id": "active Card linked to the scenario",
+                    "expected_revision": "Card progress revision from pulse_next",
+                    "expected_spec_revision": "Spec revision from pulse_next. Use for validated_revision too.",
+                    "request_id": "idempotency key",
                 },
             )
         if short_name in PLANNING_CONTEXT_LITE_FIELDS:

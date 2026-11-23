@@ -104,7 +104,7 @@ def _registered_git_runner(tmp_path, ledger):
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("operation,reset_during_issuance", [
-    ("execute", False), ("reports", False), ("reports", True), ("runner", False),
+    ("execute", False), ("inline", False), ("reports", False), ("reports", True), ("runner", False),
 ])
 async def test_real_rest_issuance_releases_writer_before_independent_reservation(
     tmp_path, operation, reset_during_issuance,
@@ -183,6 +183,9 @@ async def test_real_rest_issuance_releases_writer_before_independent_reservation
         register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=ledger))
 
         body = {"status": "passed", "manifest_ref": "health.json"}
+        if operation == "inline":
+            replay = json.dumps({"description": "Read installed version", "steps": manifest["steps"]})
+            body = {"status": "passed", "replay": replay}
         if operation == "reports":
             value = report("inspection")
             value["observed_at"] = datetime.now(timezone.utc).isoformat()
@@ -290,7 +293,15 @@ async def test_real_rest_issuance_releases_writer_before_independent_reservation
                     assert await observer.scalar(select(func.count()).select_from(VerificationReservationRow)) == 0
                 assert not marker.exists() and external_observations == []
                 assert not list(ledger.receipt_root.glob("*.json"))
-            route_operation = "execute" if operation == "runner" else operation
+            if operation == "inline":
+                for extra in (
+                    {"replay": " "}, {"replay": {"steps": manifest["steps"]}},
+                    {"manifest_ref": "health.json"}, {"runner_ref": "labels", "revision": "a" * 40},
+                ):
+                    refused = await client.post("/api/v1/specs/spec/scenarios/ts/evidence/execute",
+                        json={**body, **extra})
+                    assert refused.status_code == 422, refused.text
+            route_operation = "reports" if operation == "reports" else "execute"
             response = await client.post(f"/api/v1/specs/spec/scenarios/ts/evidence/{route_operation}", json=body)
 
         async with sessions() as observer:
@@ -313,10 +324,15 @@ async def test_real_rest_issuance_releases_writer_before_independent_reservation
             assert evidence["verification_context"]["reservation_id"] == reservations[-1].id
             assert accepted == prior_count and persisted.test_scenarios[0]["status"] == "ready"
             assert diagnostic["receipt_count"] == 1 + prior_count
-            assert calls == (["health"] if operation == "execute" else [])
+            assert calls == (["health"] if operation in {"execute", "inline"} else [])
             assert len(external_observations) == 1
             assert len([item for item in sql if item["phase"] == "issuance"]) == 1
             assert not database_errors
+            if operation == "inline":
+                assert evidence["manifest_ref"].startswith("inline-")
+                frozen = json.loads((ledger.manifest_root / evidence["manifest_ref"]).read_bytes())
+                assert (frozen["board_id"], frozen["spec_id"], frozen["scenario_id"]) == ("board", "spec", "ts")
+                assert frozen["scenario_sha256"] == digest
             if operation == "runner":
                 assert evidence["execution_attestation"]["execution_basis"] == expected_basis
                 observed_run = evidence["execution_attestation"]["assertions"][0]["observed"]
@@ -324,7 +340,16 @@ async def test_real_rest_issuance_releases_writer_before_independent_reservation
                     "skipped": 0, "expected_failures": 0, "unexpected_successes": 0, "exit_code": 0}
                 assert marker.read_text(encoding="utf-8").splitlines() == ["executed"]
 
-        if operation == "execute":
+        if operation == "inline":
+            async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+                rejected = await client.post("/api/v1/specs/spec/scenarios/ts/evidence/execute",
+                    json={"status": "passed", "replay": '{"steps":[],"steps":[]}'})
+            assert rejected.status_code == 422
+            assert rejected.json()["detail"] == "evidence_v2.manifest_duplicate_key:inline"
+            assert calls == ["health"]
+            assert len(list(ledger.receipt_root.glob("*.json"))) == 1
+
+        if operation in {"execute", "inline"}:
             # This regression stops at real replay issuance. Publishing an HTTP
             # manifest requires the separate execution-basis gap to be resolved.
             return

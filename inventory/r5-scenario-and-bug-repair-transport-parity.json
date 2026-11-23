@@ -1,0 +1,256 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A54",
+    "A56",
+    "A68",
+    "A76",
+    "A77",
+    "A79",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M05",
+    "M07",
+    "M08",
+    "R08",
+    "K15",
+    "K17",
+    "A1-07"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "8d0afc79411cff27975b20623ef0eff17aee022514068a12a0b3fc09ff965258",
+  "preceding_wheel_sha256": "d3392adcaa5db46770628d7c84b992f7ef24cfe748b3b48cc99c8c738fb4f525",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/test_evidence.py",
+    "pulse_lite/api/specs.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_openapi_delta": {
+    "component": "ScenarioEvidenceExecutionRequest",
+    "optional_property": "replay",
+    "schema": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Replay",
+      "description": "A JSON string containing a bounded local GET replay or a registered runner selector."
+    },
+    "description": {
+      "pinned": "Select a manifest or a locally registered runner, never execution code.",
+      "lite": "Select a manifest, an inline replay, or a locally registered runner."
+    }
+  },
+  "verification": {
+    "preceding_wheel_refuses_inline_replay": {
+      "expected_failure": true,
+      "http_status": 422,
+      "junit_sha256": "e89e270a614d31e94ddafb6da2b414e5edfa14235709536ba15da27651fcfc64"
+    },
+    "source_sqlite": {
+      "passed": 37,
+      "failed": 0,
+      "junit_sha256": "5ac28d0e5f48e0ab6af8cd2197b021758fa0d2d603df7da65e5a8dca732540f9"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 73,
+      "failed": 0,
+      "junit_sha256": "20265481c88227e1e6f05776d06269bb0093b45a3434a5123ef63802449a236c"
+    }
+  },
+  "runtime_observations": [
+    "The REST route issues authenticated evidence after a real bounded local GET and persists the canonical scenario-bound manifest. The observer sees a committed reservation and no active SQLite transaction during execution. Issuance preserves authored scenario status.",
+    "Ambiguous selectors and a raw replay with duplicate JSON keys fail without executing another step or issuing another receipt.",
+    "Installed manifests, registered immutable test runners and authored inspection, static analysis and demonstration reports remain usable. Authenticated status publication retains acceptance identity, replay, provenance and freshness checks.",
+    "The Lite Card progress path records declared observations. Authenticated evidence is published through the retained native status route.",
+    "REST and legacy MCP preview the same Bug allocation scope, refuse a stale digest, apply only selected links and share the original replay. The native regression preserves lineage, manual links, frozen history and rollback."
+  ],
+  "operations": {
+    "okto_pulse_execute_test_scenario_evidence": {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "scenario_id": "path.scenario_id",
+        "status": "body.status",
+        "manifest_ref": "body.manifest_ref when using an installed manifest",
+        "replay": "body.replay as the original JSON string. Omit for installed manifests."
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id",
+        "scenario_id",
+        "status"
+      ],
+      "legacy_defaults": {
+        "manifest_ref": "",
+        "replay": ""
+      },
+      "baseline_use_cases": [
+        "ExecuteTestScenarioEvidenceUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ScenarioEvidenceExecutionRequest",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_admit_test_verification_report": {
+      "method": "POST",
+      "path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/reports",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "scenario_id": "path.scenario_id",
+        "report": "body.report"
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id",
+        "scenario_id",
+        "report"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": [
+        "AdmitTestVerificationReportUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/DemonstrationReport",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/InspectionReport",
+        "#/components/schemas/ScenarioVerificationReportRequest",
+        "#/components/schemas/StaticAnalysisReport",
+        "#/components/schemas/ValidationError",
+        "#/components/schemas/VerificationFinding",
+        "#/components/schemas/VerificationObservation",
+        "#/components/schemas/VersionedVerificationObject"
+      ]
+    },
+    "okto_pulse_update_test_scenario_status": {
+      "method": "PATCH",
+      "path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status",
+      "rest_field_mapping": {
+        "board_id": "resolved from the authorized Spec",
+        "spec_id": "path.spec_id",
+        "scenario_id": "path.scenario_id",
+        "status": "body.status",
+        "evidence": "body.evidence as decoded JSON. Omit the empty legacy string."
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id",
+        "scenario_id",
+        "status"
+      ],
+      "legacy_defaults": {
+        "evidence": ""
+      },
+      "baseline_use_cases": [
+        "SetTestScenarioStatusUseCase"
+      ],
+      "compared_openapi_components": [
+        "#/components/schemas/DemonstrationReport",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/InspectionReport",
+        "#/components/schemas/ScenarioStatusUpdate",
+        "#/components/schemas/StaticAnalysisReport",
+        "#/components/schemas/TestCompanionSourceRevision",
+        "#/components/schemas/TestEvidenceAssertionV2",
+        "#/components/schemas/TestEvidenceProvenanceV2",
+        "#/components/schemas/TestExecutionAttestationV2",
+        "#/components/schemas/TestExecutionBasis",
+        "#/components/schemas/TestScenarioEvidence",
+        "#/components/schemas/ValidationError",
+        "#/components/schemas/VerificationContext",
+        "#/components/schemas/VerificationFinding",
+        "#/components/schemas/VerificationObservation",
+        "#/components/schemas/VersionedVerificationObject"
+      ],
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "resolved from the selected Card",
+        "scenario_id": "scenario_results[].scenario_id",
+        "status": "scenario_results[].status for declared outcomes. Use REST for authored lifecycle states.",
+        "evidence": "Use REST for authenticated status publication with the issued evidence."
+      },
+      "lite_added_required_fields": {
+        "card_id": "active Card linked to the scenario",
+        "expected_revision": "Card progress revision from pulse_next",
+        "expected_spec_revision": "Spec revision from pulse_next. Use for validated_revision too.",
+        "request_id": "idempotency key"
+      }
+    },
+    "okto_pulse_preview_bug_allocation_repair": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
+      "rest_field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "bug_id": "path.bug_id"
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id",
+        "bug_id"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": [],
+      "compared_openapi_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_apply_bug_allocation_repair": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
+      "rest_field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "bug_id": "path.bug_id",
+        "expected_spec_version": "body.expected_spec_version",
+        "expected_scope_digest": "body.expected_scope_digest",
+        "selected_link_ids": "body.selected_link_ids",
+        "idempotency_key": "body.idempotency_key"
+      },
+      "legacy_required": [
+        "board_id",
+        "spec_id",
+        "bug_id",
+        "expected_spec_version",
+        "expected_scope_digest",
+        "selected_link_ids",
+        "idempotency_key"
+      ],
+      "legacy_defaults": {},
+      "baseline_use_cases": [],
+      "compared_openapi_components": [
+        "#/components/schemas/BugAllocationRepairRequest",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError"
+      ]
+    }
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 279,
+    "PASS": 8,
+    "PENDING": 3
+  }
+}

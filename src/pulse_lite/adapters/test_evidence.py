@@ -665,7 +665,7 @@ def build_inline_replay_manifest(
     scenario_id: str,
     scenario_sha256: str,
 ) -> dict[str, Any]:
-    """Bind an MCP-only step description to trusted server context."""
+    """Bind inline steps to trusted server context."""
 
     if not isinstance(decoded, Mapping):
         raise CommunityTestEvidenceError("evidence_v2.inline_replay_object_required")
@@ -1585,7 +1585,7 @@ async def run_inline_replay_and_build_evidence_v2(
     environment: str = "local",
     verification_context: VerificationContext | None = None,
 ) -> dict[str, Any]:
-    """Materialize, execute and receipt an MCP-only replay description."""
+    """Materialize an inline replay and issue authenticated evidence."""
 
     if isinstance(inline_replay, str):
         if not inline_replay.strip():

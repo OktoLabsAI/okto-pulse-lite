@@ -737,7 +737,7 @@ async def update_scenario_verification_method(
 
 
 class ScenarioEvidenceExecutionRequest(BaseModel):
-    """Select a manifest or a locally registered runner, never execution code."""
+    """Select a manifest, an inline replay, or a locally registered runner."""
 
     model_config = ConfigDict(extra="forbid")
     status: Literal["automated", "passed", "failed"]
@@ -748,16 +748,26 @@ class ScenarioEvidenceExecutionRequest(BaseModel):
     revision: str | None = Field(
         default=None, pattern=r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$", strict=True,
     )
+    replay: str | None = Field(
+        default=None, min_length=1, strict=True,
+        description="A JSON string containing a bounded local GET replay or a registered runner selector.",
+    )
 
     @model_validator(mode="after")
     def require_one_execution_source(self) -> "ScenarioEvidenceExecutionRequest":
-        if self.manifest_ref is not None:
+        has_runner = self.runner_ref is not None or self.revision is not None
+        if self.replay is not None:
+            if not self.replay.strip():
+                raise ValueError("replay must not be blank")
+            if self.manifest_ref is not None or has_runner:
+                raise ValueError("replay is mutually exclusive with manifest_ref and runner selection")
+        elif self.manifest_ref is not None:
             if not self.manifest_ref.strip():
                 raise ValueError("manifest_ref must not be blank")
-            if self.runner_ref is not None or self.revision is not None:
+            if has_runner:
                 raise ValueError("manifest_ref and runner selection are mutually exclusive")
         elif self.runner_ref is None or self.revision is None:
-            raise ValueError("provide manifest_ref or both runner_ref and revision")
+            raise ValueError("provide replay, manifest_ref or both runner_ref and revision")
         return self
 
 
@@ -2210,6 +2220,10 @@ async def execute_test_scenario_evidence(
 
     try:
         actor = RESTAdapterContract.actor(user_id)
+        inline_replay = (
+            {"runner_ref": body.runner_ref, "revision": body.revision}
+            if body.runner_ref is not None else body.replay
+        )
         # Issuance reads scope/authorization but does not publish scenario state.
         # Its reservation owns a separate, short writer transaction. Acquiring
         # the generic POST writer here would block that reservation against us.
@@ -2220,10 +2234,7 @@ async def execute_test_scenario_evidence(
                     scenario_id,
                     body.status,
                     body.manifest_ref or "",
-                    inline_replay=(
-                        {"runner_ref": body.runner_ref, "revision": body.revision}
-                        if body.runner_ref is not None else None
-                    ),
+                    inline_replay=inline_replay,
                 ),
                 actor=actor,
                 uow=uow,

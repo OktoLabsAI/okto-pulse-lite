@@ -1581,14 +1581,17 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "report",
-      "scenario_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-scenario-and-bug-repair-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/reports",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "scenario_id": "path.scenario_id",
+      "report": "body.report"
+    }
   },
   "okto_pulse_adopt_guideline_revision": {
     "destination": "REST/UI-only",
@@ -2132,17 +2135,20 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "bug_id",
-      "expected_scope_digest",
-      "expected_spec_version",
-      "idempotency_key",
-      "selected_link_ids",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-scenario-and-bug-repair-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "bug_id": "path.bug_id",
+      "expected_spec_version": "body.expected_spec_version",
+      "expected_scope_digest": "body.expected_scope_digest",
+      "selected_link_ids": "body.selected_link_ids",
+      "idempotency_key": "body.idempotency_key"
+    }
   },
   "okto_pulse_archive_story": {
     "destination": "pulse_retire",
@@ -6196,16 +6202,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "manifest_ref",
-      "replay",
-      "scenario_id",
-      "spec_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-scenario-and-bug-repair-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "scenario_id": "path.scenario_id",
+      "status": "body.status",
+      "manifest_ref": "body.manifest_ref when using an installed manifest",
+      "replay": "body.replay as the original JSON string. Omit for installed manifests."
+    }
   },
   "okto_pulse_get_active_default_board_config": {
     "destination": "REST/UI-only",
@@ -15426,13 +15435,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "bug_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-scenario-and-bug-repair-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "bug_id": "path.bug_id"
+    }
   },
   "okto_pulse_preview_guideline_impact": {
     "destination": "REST/UI-only",
@@ -23297,12 +23309,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "evidence",
-      "scenario_id",
-      "spec_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "card_id",
       "criterion_results",
@@ -23312,7 +23319,29 @@
       "scenario_results",
       "summary"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-scenario-and-bug-repair-transport-parity.json",
+    "rest_method": "PATCH",
+    "rest_path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Spec",
+      "spec_id": "path.spec_id",
+      "scenario_id": "path.scenario_id",
+      "status": "body.status",
+      "evidence": "body.evidence as decoded JSON. Omit the empty legacy string."
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "resolved from the selected Card",
+      "scenario_id": "scenario_results[].scenario_id",
+      "status": "scenario_results[].status for declared outcomes. Use REST for authored lifecycle states.",
+      "evidence": "Use REST for authenticated status publication with the issued evidence."
+    },
+    "lite_added_required_fields": {
+      "card_id": "active Card linked to the scenario",
+      "expected_revision": "Card progress revision from pulse_next",
+      "expected_spec_revision": "Spec revision from pulse_next. Use for validated_revision too.",
+      "request_id": "idempotency key"
+    }
   },
   "okto_pulse_update_topic": {
     "destination": "REST/UI-only",

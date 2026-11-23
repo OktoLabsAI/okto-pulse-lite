@@ -967,8 +967,16 @@ edition, cross-transport replay and stale-head rejection. The human
 Ideation exception preserves its edition fence and audit reason. The
 edition-mounted local publishing health route matches the redacted
 legacy projection. All 73 focused installed tests passed.
-A44 has eight rows pending.
 [Quality and publish-health evidence](inventory/r5-quality-and-publish-health-transport-parity.json).
+
+The scenario evidence endpoint accepts the legacy inline replay selector
+through the native local GET executor. The installed suite verifies the
+separate reservation transaction, unchanged scenario state during issuance,
+duplicate-key rejection, authored report admission and authenticated status
+publication. Bug allocation preview and selected repair share the native
+scope fence, rollback and replay. All 73 focused installed tests passed.
+A44 has three rows pending.
+[Scenario evidence and Bug repair](inventory/r5-scenario-and-bug-repair-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

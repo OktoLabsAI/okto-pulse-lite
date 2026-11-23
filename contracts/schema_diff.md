@@ -411,6 +411,23 @@ and the current version and edition. Local publishing health uses the
 edition's parameterless REST endpoint and its redacted projection.
 [Field mappings and transport evidence](../inventory/r5-quality-and-publish-health-transport-parity.json).
 
+## Scenario evidence and Bug allocation repair
+
+Scenario execution takes `status` and exactly one of three source forms.
+The native REST execution operation now accepts the legacy `replay` JSON
+string alongside the existing manifest and registered runner forms.
+The string reaches the native parser with its original JSON keys. Report
+admission moves the legacy `report` object into the request body.
+
+Publish authenticated scenario status through REST with the decoded
+`evidence` object. Lite declared progress uses the selected Card, scenario,
+current Card and Spec revisions, and an idempotency key.
+
+Bug allocation repair keeps the same Board, Spec and Bug selectors in
+the route. The apply body carries its original preview fences, selected
+link IDs and idempotency key.
+[Field mappings and transport evidence](../inventory/r5-scenario-and-bug-repair-transport-parity.json).
+
 ## Planning history and snapshots
 
 The three planning history tools use `pulse_read` with `profile=history`.

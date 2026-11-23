@@ -1054,6 +1054,18 @@ QUALITY_REST_DETAILS = {
     "set_ideation_ambiguity_gate_skip": "human Ideation ambiguity control with edition and version fences",
     "get_publish_health": "edition-mounted local publishing health and redacted projection",
 }
+SCENARIO_TRANSPORT_TEST = "inventory/r5-scenario-and-bug-repair-transport-parity.json"
+SCENARIO_REST_ROUTES = {
+    "execute_test_scenario_evidence": "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute",
+    "admit_test_verification_report": "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/reports",
+    "update_test_scenario_status": "PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status",
+    "preview_bug_allocation_repair": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
+    "apply_bug_allocation_repair": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
+}
+SCENARIO_EXECUTION_ROUTE_ID = f"api_routes:community:{SCENARIO_REST_ROUTES['execute_test_scenario_evidence']}"
+SCENARIO_REPLAY_DELTA = (
+    "M02/R08/K17", "Accept the legacy inline local replay through the existing authenticated evidence execution route.",
+)
 PLANNING_HISTORY_TOOLS = {f"get_{kind}_history": kind for kind in ("ideation", "refinement", "spec")}
 PLANNING_SNAPSHOT_KINDS = ("ideation", "refinement")
 NATIVE_SPEC_REQUIREMENT_LISTS = {
@@ -1067,6 +1079,10 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "scenario evidence and native Bug allocation repair", SCENARIO_TRANSPORT_TEST)
+        for name, route in SCENARIO_REST_ROUTES.items()
+    },
     **{
         name: (routes, QUALITY_REST_DETAILS[name], QUALITY_TRANSPORT_TEST)
         for name, routes in QUALITY_REST_ROUTES.items()
@@ -1916,6 +1932,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/adapters/test_evidence.py"): (
+        "M02/R08/K17", "Describe the existing bounded replay used by both transports.",
+    ),
+    ("community", "tests/test_verification_issuance_rest_transactions.py"): (
+        "M02/R08/K15/K17", "Exercise inline REST replay with the native authority and separate reservation transaction.",
+    ),
     ("community", "src/okto_pulse/community/api/quality_assessments.py"): (
         "M02/K17",
         "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
@@ -3349,6 +3371,9 @@ def bind_api_clients(routes: list[dict]) -> None:
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
+    if entry["id"] == SCENARIO_EXECUTION_ROUTE_ID:
+        entry.update(disposition="MODIFY", authority=SCENARIO_REPLAY_DELTA[0], justification=SCENARIO_REPLAY_DELTA[1])
+        return
     edition, path = entry["repository"], entry["path"]
     if entry["id"].startswith("ui_components:") and path in UI_DELTA_SYMBOLS:
         if entry["symbol"] not in UI_DELTA_SYMBOLS[path]:
@@ -3369,6 +3394,7 @@ def apply_source_delta(entry: dict) -> None:
             "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
             "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141",
             "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status",
+            "test_baseline:community:tests/test_verification_issuance_rest_transactions.py#test_real_rest_issuance_releases_writer_before_independent_reservation",
         }
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in SPEC_DEPENDENCY_REST_ROUTE_IDS
@@ -3397,6 +3423,8 @@ def apply_source_delta(entry: dict) -> None:
         }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
+        if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
+            entry["justification"] += " " + SCENARIO_REPLAY_DELTA[1]
     elif moved and entry["id"].startswith(("files:", "architecture:")):
         entry.update(
             disposition="MODIFY", authority="M01",

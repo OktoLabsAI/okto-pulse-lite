@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26462,
-    "MODIFY": 3866,
+    "KEEP": 26459,
+    "MODIFY": 3869,
     "REMOVE": 3
   },
   "surfaces": {
@@ -821,7 +821,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions": {
@@ -1776,7 +1777,8 @@
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}": {
@@ -2110,7 +2112,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions": {
@@ -2631,15 +2634,17 @@
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/reports": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}": {
@@ -4033,7 +4038,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/test_evidence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/verification_storage_upgrade.py": {
       "disposition": "MODIFY",
@@ -4296,7 +4303,8 @@
     "architecture:community:src/okto_pulse/community/api/specs.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-dependency-rest.json"
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/stories.py": {
@@ -26793,7 +26801,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/test_evidence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/verification_storage_upgrade.py": {
       "disposition": "MODIFY",
@@ -27056,7 +27066,8 @@
     "files:community:src/okto_pulse/community/api/specs.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-dependency-rest.json"
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/stories.py": {
@@ -30772,8 +30783,10 @@
       "evidence": []
     },
     "files:community:tests/test_verification_issuance_rest_transactions.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
+      ]
     },
     "files:community:tests/test_verification_report_admission.py": {
       "disposition": "KEEP",
@@ -48683,7 +48696,8 @@
     "mcp_tools:core:okto_pulse_admit_test_verification_report": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_adopt_guideline_revision": {
@@ -48733,7 +48747,8 @@
     "mcp_tools:core:okto_pulse_apply_bug_allocation_repair": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_archive_story": {
@@ -49088,7 +49103,8 @@
     "mcp_tools:core:okto_pulse_execute_test_scenario_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_active_default_board_config": {
@@ -50096,7 +50112,8 @@
     "mcp_tools:core:okto_pulse_preview_bug_allocation_repair": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_preview_guideline_impact": {
@@ -50464,7 +50481,8 @@
     "mcp_tools:core:okto_pulse_update_test_scenario_status": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_topic": {
@@ -70654,8 +70672,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_verification_issuance_rest_transactions.py#test_real_rest_issuance_releases_writer_before_independent_reservation": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-scenario-and-bug-repair-transport-parity.json"
+      ]
     },
     "test_baseline:community:tests/test_verification_report_admission.py#test_bulk_ready_report_writes_cannot_bypass_authentication": {
       "disposition": "KEEP",

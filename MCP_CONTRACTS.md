@@ -356,6 +356,27 @@ the current edition and version and an audit reason. The local service
 reports publishing health at `GET /api/v1/metrics/publish-health`.
 [Field mappings and transport evidence](inventory/r5-quality-and-publish-health-transport-parity.json).
 
+## Scenario evidence and Bug allocation repair
+
+Use `POST /api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/execute`
+to select an installed `manifest_ref`, a local `replay` JSON string, or
+both `runner_ref` and `revision`. The replay uses the native bounded local
+GET steps and binds them to the selected scenario. Use
+`POST /api/v1/specs/{spec_id}/scenarios/{scenario_id}/evidence/reports`
+to authenticate an authored verification report.
+
+Publish issued evidence through
+`PATCH /api/v1/specs/{spec_id}/scenarios/{scenario_id}/status` with the
+returned `evidence` object. The existing publication gates apply.
+`pulse_report_progress` records Card-scoped declared outcomes and returns
+the updated progress guide.
+
+Preview a Bug allocation repair through
+`GET /api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair`.
+POST to the same path with the selected link IDs, the preview's Spec
+version and scope digest, and an idempotency key.
+[Field mappings and transport evidence](inventory/r5-scenario-and-bug-repair-transport-parity.json).
+
 ## Spec decomposition evaluations
 
 Use `pulse_read` with `target_type: "spec"`, the Spec ID as `target_id`
