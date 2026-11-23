@@ -16,13 +16,22 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.entity_pagination import (
     ListEntityPageCommand, ListEntityUseCase, SURFACES,
 )
+from core.application.use_cases.mcp_spec_crud import (
+    McpListApiContractsCommand, McpListApiContractsUseCase,
+    McpListBusinessRulesCommand, McpListBusinessRulesUseCase,
+    McpListIntegrationRequirementsCommand, McpListIntegrationRequirementsUseCase,
+    McpListObservabilityRequirementsCommand, McpListObservabilityRequirementsUseCase,
+    McpListTestScenariosCommand, McpListTestScenariosUseCase,
+)
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
+from core.mcp.server import project_native_api_contracts, project_native_business_rules, project_native_test_scenarios
 from core.models.schemas import TopicResponse
 from core.models.spec_coverage_query import Closed
 from core.ports.application_persistence import PAGE_OFFSET_MAX, ApplicationFilter, PageRequest
 from core.repositories import PulseUnitOfWork
 from core.services.spec_entity_canonicalization import spec_child_id, spec_child_text
 from pulse_lite.api.pagination import board_scope, search_groups
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
 
 
@@ -234,9 +243,17 @@ async def list_spec_children(
                 filter.model_dump(mode="json")]
     query_hash = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     revision = sha256(json.dumps([result["revision"], content], sort_keys=True).encode()).hexdigest()
-    offset = 0
+    page, next_cursor = _page_spec_collection(
+        items, query_hash=query_hash, revision=revision, cursor=cursor, limit=limit,
+    )
+    return {"items": page, "total_hint": len(items), "next_cursor": next_cursor}
+
+
+def _page_spec_collection(
+    items: list[dict], *, query_hash: str, revision: str, cursor: str | None, limit: int, offset: int = 0,
+) -> tuple[list[dict], str | None]:
     if cursor is not None:
-        match = re.fullmatch(r"spec-list-v1:([0-9a-f]{64}):([0-9a-f]{64}):([1-9][0-9]{0,8})", cursor)
+        match = re.fullmatch(r"spec-list-v1:([0-9a-f]{64}):([0-9a-f]{64}):([1-9][0-9]{0,18})", cursor)
         if match is None or match[1] != query_hash:
             raise ValueError("list_cursor_invalid")
         if match[2] != revision:
@@ -246,10 +263,78 @@ async def list_spec_children(
             raise ValueError("list_cursor_invalid")
     page = items[offset:offset + limit]
     end = offset + len(page)
-    return {
-        "items": page, "total_hint": len(items),
-        "next_cursor": f"spec-list-v1:{query_hash}:{revision}:{end}" if end < len(items) else None,
-    }
+    next_cursor = f"spec-list-v1:{query_hash}:{revision}:{end}" if end < len(items) else None
+    return page, next_cursor
+
+
+async def list_native_spec_children(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id = arguments["board_id"]
+    entity_type = arguments["entity_type"]
+    filters = arguments["filter"]
+    spec_id = filters["parent_id"]
+    kind = filters["kind"] if entity_type == "requirement" else "test_scenario"
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    permissions = [PermissionRequirement("board.read"), PermissionRequirement("spec.entity.read")]
+    if kind in {"integration", "observability"}:
+        permissions.append(PermissionRequirement(f"spec.{kind}_requirements.read"))
+    await require_all(actor, *permissions, uow=uow, board_id=board_id)
+
+    scope = {"actor": actor, "uow": uow}
+    metadata = None
+    if kind == "test_scenario":
+        scenario_list = await McpListTestScenariosUseCase().execute(McpListTestScenariosCommand(spec_id), **scope)
+        metadata = project_native_test_scenarios(
+            spec_id, scenario_list.all_scenarios, scenario_list.criteria, status=filters.get("status", ""),
+            scenario_type=filters.get("scenario_type"), linked=filters.get("linked", ""), limit=None,
+        )
+        rows = metadata.pop("scenarios")
+    else:
+        include_inactive = filters.get("include_inactive", False)
+        if kind == "business_rule":
+            result = await McpListBusinessRulesUseCase().execute(McpListBusinessRulesCommand(spec_id, include_inactive), **scope)
+            rows = project_native_business_rules(spec_id, result.rules, result.frs)["business_rules"]
+        elif kind == "api_contract":
+            result = await McpListApiContractsUseCase().execute(McpListApiContractsCommand(spec_id, include_inactive), **scope)
+            rows = project_native_api_contracts(spec_id, result.contracts, result.existing_rules, result.frs, result.trs)["api_contracts"]
+        elif kind == "integration":
+            result = await McpListIntegrationRequirementsUseCase().execute(
+                McpListIntegrationRequirementsCommand(spec_id, board_id, include_inactive), **scope,
+            )
+            rows = result.requirements
+        else:
+            result = await McpListObservabilityRequirementsUseCase().execute(
+                McpListObservabilityRequirementsCommand(spec_id, board_id, include_inactive), **scope,
+            )
+            rows = result.requirements
+
+    limit = arguments.get("limit", 50 if metadata is not None else 25)
+    cursor = arguments.get("cursor")
+    identity = [actor.realm_id, actor.source, actor.actor_id, board_id, entity_type, "native", limit, filters]
+    query_hash = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    # Normalize legacy values with the same JSON fallback the native tools use.
+    rows, metadata = json.loads(json.dumps([rows, metadata], default=str))
+    revision = sha256(json.dumps([rows, metadata], sort_keys=True).encode()).hexdigest()
+    offset = arguments.get("offset", 0)
+    page, next_cursor = _page_spec_collection(
+        rows, query_hash=query_hash, revision=revision, cursor=cursor, limit=limit, offset=offset,
+    )
+    items = []
+    for row in page:
+        child_id = spec_child_id(row)
+        if child_id is None:
+            raise LiteToolError("STORE_INCOMPATIBLE", "list_child_missing_identity", "The Spec collection contains a record without a stable ID.")
+        items.append({
+            "id": child_id, "spec_id": spec_id, "entity_type": entity_type, "kind": kind,
+            "title": row.get("title") or spec_child_text(row), "status": row.get("status"), "detail": row,
+        })
+    payload = {"items": items, "total_hint": len(rows), "next_cursor": next_cursor}
+    if metadata is not None:
+        metadata["limit"] = limit
+        metadata["offset"] = int(cursor.rsplit(":", 1)[1]) if cursor is not None else offset
+        payload["scenario_coverage"] = metadata
+    return payload
 
 
 async def list_effective_resources(

@@ -339,6 +339,22 @@ according to the credential's assessment-read permission. Use the
 `transition_revision` from `pulse_next` when submitting a transition.
 [Field mappings and transport evidence](inventory/r5-allowed-transitions-transport-parity.json).
 
+## Native Spec collections
+
+Use `pulse_list` with `projection: "native"` and the Spec ID in
+`filter.parent_id`. For `entity_type: "requirement"`, choose
+`filter.kind` from `business_rule`, `api_contract`, `integration` and
+`observability`. The default lists active entries. Use
+`filter.include_inactive: true` for all statuses. Each entry carries the
+native projection in `detail`, including resolved and unresolved links.
+
+With `entity_type: "scenario"`, filter by `status`, `scenario_type` and
+`linked` inside `filter`. Supply either `offset` or `cursor` for a page.
+The native scenario page defaults to 50 entries and accepts up to 200.
+`scenario_coverage` reports the authored links and summary for the entire
+Spec. Use `pulse_next` for current validation progress.
+[Field mappings and transport evidence](inventory/r5-spec-collection-transport-parity.json).
+
 ## Discovery authoring
 
 `pulse_discovery_save` creates or partially updates a Story, Ideation or

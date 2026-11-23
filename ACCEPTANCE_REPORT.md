@@ -884,8 +884,13 @@ and the bounded gate manifest.
 Allowed transition discovery uses the Core registry in Lite MCP for six
 entity types. The transport fixture compares status-only and entity-scoped
 previews with native MCP and validates the canonical REST response shape.
-A44 has 56 rows still pending.
 [Allowed transitions transport evidence](inventory/r5-allowed-transitions-transport-parity.json).
+
+For five Spec collections, the Lite list carries the native requirement and
+scenario projections in bounded pages. The transport fixture checks resolved
+and unresolved references, inactive entries, scenario filters, whole-Spec
+coverage, Board scope, and stale cursors. A44 has 51 rows still pending.
+[Spec collection transport evidence](inventory/r5-spec-collection-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

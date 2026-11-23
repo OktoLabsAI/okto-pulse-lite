@@ -11504,18 +11504,21 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "include_inactive",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-collection-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "filter.parent_id",
+      "include_inactive": "filter.include_inactive"
+    }
   },
   "okto_pulse_list_architecture_candidates": {
     "destination": "REST/UI-only",
@@ -11692,6 +11695,7 @@
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
     "verification": "pending field-level mapping and binding"
@@ -11879,18 +11883,21 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "include_inactive",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-collection-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "filter.parent_id",
+      "include_inactive": "filter.include_inactive"
+    }
   },
   "okto_pulse_list_by_board": {
     "destination": "pulse_list",
@@ -11945,11 +11952,11 @@
     "same_envelope_names": [
       "board_id",
       "entity_type",
-      "limit"
+      "limit",
+      "offset"
     ],
     "old_envelope_names_requiring_field_mapping": [
-      "filters",
-      "offset"
+      "filters"
     ],
     "new_envelope_names": [
       "cursor",
@@ -12005,12 +12012,12 @@
     "candidate_output_schema": "pulse_list.output.schema.json",
     "same_envelope_names": [
       "board_id",
-      "limit"
+      "limit",
+      "offset"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "assignee_id",
       "include_archived",
-      "offset",
       "priority",
       "spec_id",
       "status"
@@ -12192,6 +12199,7 @@
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
     "verification": "pending field-level mapping and binding"
@@ -12702,18 +12710,21 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "include_inactive",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-collection-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "filter.parent_id",
+      "include_inactive": "filter.include_inactive"
+    }
   },
   "okto_pulse_list_knowledge": {
     "destination": "pulse_list",
@@ -12770,6 +12781,7 @@
       "cursor",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
     "verification": "pending field-level mapping and binding"
@@ -12792,6 +12804,7 @@
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
     "verification": "pending field-level mapping and binding"
@@ -12853,18 +12866,21 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "include_inactive",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-collection-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "filter.parent_id",
+      "include_inactive": "filter.include_inactive"
+    }
   },
   "okto_pulse_list_qa": {
     "destination": "pulse_list",
@@ -12920,6 +12936,7 @@
       "cursor",
       "filter",
       "limit",
+      "offset",
       "projection"
     ],
     "verification": "pending field-level mapping and binding"
@@ -13195,12 +13212,12 @@
     "same_envelope_names": [
       "board_id",
       "entity_type",
-      "limit"
+      "limit",
+      "offset"
     ],
     "old_envelope_names_requiring_field_mapping": [
       "entity_id",
       "include_content",
-      "offset",
       "screen_type"
     ],
     "new_envelope_names": [
@@ -14139,22 +14156,26 @@
     "candidate_output_schema": "pulse_list.output.schema.json",
     "same_envelope_names": [
       "board_id",
-      "limit"
+      "limit",
+      "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "linked",
-      "offset",
-      "scenario_type",
-      "spec_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
       "filter",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-collection-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "filter.parent_id",
+      "status": "filter.status",
+      "scenario_type": "filter.scenario_type",
+      "linked": "filter.linked",
+      "offset": "offset",
+      "limit": "limit"
+    }
   },
   "okto_pulse_mark_as_seen": {
     "destination": "REST/UI-only",

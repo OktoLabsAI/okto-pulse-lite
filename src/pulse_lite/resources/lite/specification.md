@@ -6,6 +6,10 @@ existing context. Use `pulse_spec_save` to create a Draft Spec or edit it
 using its current revision. Supply the native snapshot when replacing a
 scenario or mockup collection.
 
+Use `pulse_list` with `projection: "native"` and `filter.parent_id` for
+typed requirements and test scenarios. The scenario list includes authored
+coverage for the entire Spec.
+
 For example, use `pulse_requirement_save` to record an observability
 requirement and `pulse_criterion_save` to add an observable outcome. Link a
 scenario that exercises it. Use `pulse_next` to inspect missing links,

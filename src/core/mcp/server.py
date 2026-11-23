@@ -11460,75 +11460,79 @@ async def okto_pulse_list_test_scenarios(
         except EntityNotFoundError:
             return json.dumps({"error": "Spec not found"})
 
-        all_scenarios = _ts.all_scenarios
-        criteria = _ts.criteria
-
-        # Apply filters
-        filtered = all_scenarios
-        if status:
-            filtered = [s for s in filtered if s.get("status") == status]
-        if scenario_type:
-            filtered = [s for s in filtered if s.get("scenario_type") == scenario_type]
-        if linked == "linked":
-            filtered = [s for s in filtered if s.get("linked_task_ids")]
-        elif linked == "unlinked":
-            filtered = [s for s in filtered if not s.get("linked_task_ids")]
-
-        total_filtered = len(filtered)
-        paginated = filtered[offset : offset + limit]
-
-        # Build coverage map (always from full set)
-        coverage: dict[int, list[str]] = {i: [] for i, _ in enumerate(criteria)}
-        for scenario in all_scenarios:
-            for index in _resolve_linked_criteria_to_indices(
-                scenario.get("linked_criteria"),
-                criteria,
-            ):
-                coverage.setdefault(index, []).append(scenario["id"])
-
-        indexed_criteria = [{"index": i, "text": c} for i, c in enumerate(criteria)]
-
-        return json.dumps(
-            {
-                "spec_id": spec_id,
-                "total_scenarios": len(all_scenarios),
-                "filtered_count": total_filtered,
-                "offset": offset,
-                "limit": limit,
-                "scenarios": paginated,
-                "acceptance_criteria": indexed_criteria,
-                "coverage": {
-                    "total_criteria": len(criteria),
-                    "covered": sum(1 for v in coverage.values() if v),
-                    "uncovered_indices": [
-                        i for i, _ in enumerate(criteria) if not coverage.get(i)
-                    ],
-                    "uncovered": [
-                        c for i, c in enumerate(criteria) if not coverage.get(i)
-                    ],
-                    "details": {
-                        str(i): coverage.get(i, []) for i, _ in enumerate(criteria)
-                    },
-                },
-                "summary": {
-                    "by_status": {
-                        st: sum(1 for s in all_scenarios if s.get("status") == st)
-                        for st in ("draft", "ready", "automated", "passed", "failed")
-                        if any(s.get("status") == st for s in all_scenarios)
-                    },
-                    "by_type": {
-                        t: sum(1 for s in all_scenarios if s.get("scenario_type") == t)
-                        for t in VALID_SCENARIO_TYPES
-                        if any(s.get("scenario_type") == t for s in all_scenarios)
-                    },
-                    "linked": sum(1 for s in all_scenarios if s.get("linked_task_ids")),
-                    "unlinked": sum(
-                        1 for s in all_scenarios if not s.get("linked_task_ids")
-                    ),
-                },
-            },
-            default=str,
+        payload = project_native_test_scenarios(
+            spec_id, _ts.all_scenarios, _ts.criteria, status=status, scenario_type=scenario_type,
+            linked=linked, offset=offset, limit=limit,
         )
+        return json.dumps(payload, default=str)
+
+
+def project_native_test_scenarios(
+    spec_id: str, all_scenarios: list, criteria: list, *, status: str = "",
+    scenario_type: ScenarioType | None = None, linked: str = "", offset: int = 0, limit: int | None = 50,
+) -> dict[str, Any]:
+    # Apply filters
+    filtered = all_scenarios
+    if status:
+        filtered = [s for s in filtered if s.get("status") == status]
+    if scenario_type:
+        filtered = [s for s in filtered if s.get("scenario_type") == scenario_type]
+    if linked == "linked":
+        filtered = [s for s in filtered if s.get("linked_task_ids")]
+    elif linked == "unlinked":
+        filtered = [s for s in filtered if not s.get("linked_task_ids")]
+
+    total_filtered = len(filtered)
+    paginated = filtered[offset:] if limit is None else filtered[offset : offset + limit]
+
+    # Build coverage map (always from full set)
+    coverage: dict[int, list[str]] = {i: [] for i, _ in enumerate(criteria)}
+    for scenario in all_scenarios:
+        for index in _resolve_linked_criteria_to_indices(
+            scenario.get("linked_criteria"),
+            criteria,
+        ):
+            coverage.setdefault(index, []).append(scenario["id"])
+
+    indexed_criteria = [{"index": i, "text": c} for i, c in enumerate(criteria)]
+    return {
+        "spec_id": spec_id,
+        "total_scenarios": len(all_scenarios),
+        "filtered_count": total_filtered,
+        "offset": offset,
+        "limit": limit,
+        "scenarios": paginated,
+        "acceptance_criteria": indexed_criteria,
+        "coverage": {
+            "total_criteria": len(criteria),
+            "covered": sum(1 for v in coverage.values() if v),
+            "uncovered_indices": [
+                i for i, _ in enumerate(criteria) if not coverage.get(i)
+            ],
+            "uncovered": [
+                c for i, c in enumerate(criteria) if not coverage.get(i)
+            ],
+            "details": {
+                str(i): coverage.get(i, []) for i, _ in enumerate(criteria)
+            },
+        },
+        "summary": {
+            "by_status": {
+                st: sum(1 for s in all_scenarios if s.get("status") == st)
+                for st in ("draft", "ready", "automated", "passed", "failed")
+                if any(s.get("status") == st for s in all_scenarios)
+            },
+            "by_type": {
+                t: sum(1 for s in all_scenarios if s.get("scenario_type") == t)
+                for t in VALID_SCENARIO_TYPES
+                if any(s.get("scenario_type") == t for s in all_scenarios)
+            },
+            "linked": sum(1 for s in all_scenarios if s.get("linked_task_ids")),
+            "unlinked": sum(
+                1 for s in all_scenarios if not s.get("linked_task_ids")
+            ),
+        },
+    }
 
 
 # ============================================================================
@@ -15016,60 +15020,63 @@ async def okto_pulse_list_business_rules(
             )
         except EntityNotFoundError:
             return json.dumps({"error": "Spec not found"})
-        rules = _r.rules
-        frs = _r.frs
-
-        from core.mcp.payload_compaction import emit_compaction_metric
-        from core.services.analytics_service import (
-            _structured_ref_text,
-            resolve_linked_fr_indices,
+        payload = project_native_business_rules(
+            spec_id, _r.rules, _r.frs
         )
+        return json.dumps(payload, default=str)
 
-        result = []
-        deduped_count = 0
-        for r in rules:
-            entry = dict(r)
-            linked = r.get("linked_requirements") or []
-            # FR7 dedup: previously the full FR text was emitted twice — under
-            # the raw ``linked_requirements`` AND under ``resolved_requirements``.
-            # Resolve once (structured-FR aware): emit canonical fr_id under
-            # ``linked_requirements`` (IMPL-2: projection now emits fr_id, not
-            # re-derived index); carry the human ``[FR-n] <text>`` only under
-            # ``resolved_requirements``. Legacy FRs without an id fall back to
-            # str(index) so output is never empty.
-            idxs = sorted(resolve_linked_fr_indices(linked, frs))
-            entry["linked_requirements"] = [
-                _structured_ref_id(frs[i]) or str(i) for i in idxs if 0 <= i < len(frs)
-            ]
-            entry["resolved_requirements"] = [
-                f"[FR-{i}] {_structured_ref_text(frs[i])}"
-                for i in idxs
-                if 0 <= i < len(frs)
-            ]
-            # Robustness: preserve legacy refs that don't resolve to any FR so
-            # old data does not silently lose context.
-            unresolved = [
-                ref for ref in linked if not resolve_linked_fr_indices([ref], frs)
-            ]
-            if unresolved:
-                entry["unresolved_requirements"] = unresolved
-            deduped_count += len(entry["resolved_requirements"])
-            result.append(entry)
 
-        # FR8 / or_f4159e58: this list dedups full FR text — emit the safe
-        # metric (counts only, no FR text / body).
-        emit_compaction_metric(
-            tool_name="okto_pulse_list_business_rules",
-            deduped_count=deduped_count,
-        )
-        return json.dumps(
-            {
-                "spec_id": spec_id,
-                "total": len(result),
-                "business_rules": result,
-            },
-            default=str,
-        )
+def project_native_business_rules(
+    spec_id: str, rules: list, frs: list,
+) -> dict[str, Any]:
+    from core.mcp.payload_compaction import emit_compaction_metric
+    from core.services.analytics_service import (
+        _structured_ref_text,
+        resolve_linked_fr_indices,
+    )
+
+    result = []
+    deduped_count = 0
+    for r in rules:
+        entry = dict(r)
+        linked = r.get("linked_requirements") or []
+        # FR7 dedup: previously the full FR text was emitted twice — under
+        # the raw ``linked_requirements`` AND under ``resolved_requirements``.
+        # Resolve once (structured-FR aware): emit canonical fr_id under
+        # ``linked_requirements`` (IMPL-2: projection now emits fr_id, not
+        # re-derived index); carry the human ``[FR-n] <text>`` only under
+        # ``resolved_requirements``. Legacy FRs without an id fall back to
+        # str(index) so output is never empty.
+        idxs = sorted(resolve_linked_fr_indices(linked, frs))
+        entry["linked_requirements"] = [
+            _structured_ref_id(frs[i]) or str(i) for i in idxs if 0 <= i < len(frs)
+        ]
+        entry["resolved_requirements"] = [
+            f"[FR-{i}] {_structured_ref_text(frs[i])}"
+            for i in idxs
+            if 0 <= i < len(frs)
+        ]
+        # Robustness: preserve legacy refs that don't resolve to any FR so
+        # old data does not silently lose context.
+        unresolved = [
+            ref for ref in linked if not resolve_linked_fr_indices([ref], frs)
+        ]
+        if unresolved:
+            entry["unresolved_requirements"] = unresolved
+        deduped_count += len(entry["resolved_requirements"])
+        result.append(entry)
+
+    # FR8 / or_f4159e58: this list dedups full FR text — emit the safe
+    # metric (counts only, no FR text / body).
+    emit_compaction_metric(
+        tool_name="okto_pulse_list_business_rules",
+        deduped_count=deduped_count,
+    )
+    return {
+        "spec_id": spec_id,
+        "total": len(result),
+        "business_rules": result,
+    }
 
 
 # ============================================================================
@@ -15394,89 +15401,90 @@ async def okto_pulse_list_api_contracts(
             )
         except EntityNotFoundError:
             return json.dumps({"error": "Spec not found"})
-        contracts = _r.contracts
-        existing_rules = _r.existing_rules
-        frs = _r.frs
-        trs = _r.trs
-
-        from core.mcp.payload_compaction import emit_compaction_metric
-        from core.services.analytics_service import (
-            _structured_ref_text,
-            resolve_linked_fr_indices,
+        payload = project_native_api_contracts(
+            spec_id, _r.contracts, _r.existing_rules, _r.frs, _r.trs
         )
+        return json.dumps(payload, default=str)
 
-        result = []
-        deduped_count = 0
-        for c in contracts:
-            entry = _project_api_contract(c)
 
-            # Resolve linked rules
-            linked_rule_ids = c.get("linked_rules") or []
-            resolved_rules = []
-            for rid in linked_rule_ids:
-                br = existing_rules.get(rid)
-                if br:
-                    resolved_rules.append(f"[{rid}] {br.get('title', '')}")
-                else:
-                    resolved_rules.append(rid)
-            entry["resolved_rules"] = resolved_rules
+def project_native_api_contracts(
+    spec_id: str, contracts: list, existing_rules: dict, frs: list, trs: list,
+) -> dict[str, Any]:
+    from core.mcp.payload_compaction import emit_compaction_metric
+    from core.services.analytics_service import (
+        _structured_ref_text,
+        resolve_linked_fr_indices,
+    )
 
-            # FR7 dedup: same as list_business_rules — emit canonical ids
-            # under ``linked_requirements`` (IMPL-2: projection now emits fr_id,
-            # not re-derived index; legacy FRs without id fall back to str(idx))
-            # and carry the human ``[FR-n] <text>`` / ``[TR-id] <text>`` only
-            # under ``resolved_requirements`` so full requirement text is not
-            # serialized twice.
-            linked_reqs = c.get("linked_requirements") or []
-            idxs = sorted(resolve_linked_fr_indices(linked_reqs, frs))
-            tr_ids: list[str] = []
-            unresolved = []
-            for ref in linked_reqs:
-                if resolve_linked_fr_indices([ref], frs):
-                    continue
-                resolved_tr_ids, unresolved_trs = resolve_linked_requirements_to_ids(
-                    [ref], trs
-                )
-                if resolved_tr_ids:
-                    for tr_id in resolved_tr_ids:
-                        if tr_id not in tr_ids:
-                            tr_ids.append(tr_id)
-                else:
-                    unresolved.extend(unresolved_trs)
-            tr_text_by_id = {
-                _structured_ref_id(tr)
-                or _structured_ref_text(tr): _structured_ref_text(tr)
-                for tr in trs
-            }
-            entry["linked_requirements"] = [
-                _structured_ref_id(frs[i]) or str(i) for i in idxs if 0 <= i < len(frs)
-            ] + tr_ids
-            entry["resolved_requirements"] = [
-                f"[FR-{i}] {_structured_ref_text(frs[i])}"
-                for i in idxs
-                if 0 <= i < len(frs)
-            ] + [f"[TR-{tr_id}] {tr_text_by_id.get(tr_id, '')}" for tr_id in tr_ids]
-            # Robustness: preserve legacy refs that don't resolve to any FR/TR.
-            if unresolved:
-                entry["unresolved_requirements"] = unresolved
-            deduped_count += len(entry["resolved_requirements"])
+    result = []
+    deduped_count = 0
+    for c in contracts:
+        entry = _project_api_contract(c)
 
-            result.append(entry)
+        # Resolve linked rules
+        linked_rule_ids = c.get("linked_rules") or []
+        resolved_rules = []
+        for rid in linked_rule_ids:
+            br = existing_rules.get(rid)
+            if br:
+                resolved_rules.append(f"[{rid}] {br.get('title', '')}")
+            else:
+                resolved_rules.append(rid)
+        entry["resolved_rules"] = resolved_rules
 
-        # FR8 / or_f4159e58: this list dedups full FR text — emit the safe
-        # metric (counts only, no FR text / body).
-        emit_compaction_metric(
-            tool_name="okto_pulse_list_api_contracts",
-            deduped_count=deduped_count,
-        )
-        return json.dumps(
-            {
-                "spec_id": spec_id,
-                "total": len(result),
-                "api_contracts": result,
-            },
-            default=str,
-        )
+        # FR7 dedup: same as list_business_rules — emit canonical ids
+        # under ``linked_requirements`` (IMPL-2: projection now emits fr_id,
+        # not re-derived index; legacy FRs without id fall back to str(idx))
+        # and carry the human ``[FR-n] <text>`` / ``[TR-id] <text>`` only
+        # under ``resolved_requirements`` so full requirement text is not
+        # serialized twice.
+        linked_reqs = c.get("linked_requirements") or []
+        idxs = sorted(resolve_linked_fr_indices(linked_reqs, frs))
+        tr_ids: list[str] = []
+        unresolved = []
+        for ref in linked_reqs:
+            if resolve_linked_fr_indices([ref], frs):
+                continue
+            resolved_tr_ids, unresolved_trs = resolve_linked_requirements_to_ids(
+                [ref], trs
+            )
+            if resolved_tr_ids:
+                for tr_id in resolved_tr_ids:
+                    if tr_id not in tr_ids:
+                        tr_ids.append(tr_id)
+            else:
+                unresolved.extend(unresolved_trs)
+        tr_text_by_id = {
+            _structured_ref_id(tr)
+            or _structured_ref_text(tr): _structured_ref_text(tr)
+            for tr in trs
+        }
+        entry["linked_requirements"] = [
+            _structured_ref_id(frs[i]) or str(i) for i in idxs if 0 <= i < len(frs)
+        ] + tr_ids
+        entry["resolved_requirements"] = [
+            f"[FR-{i}] {_structured_ref_text(frs[i])}"
+            for i in idxs
+            if 0 <= i < len(frs)
+        ] + [f"[TR-{tr_id}] {tr_text_by_id.get(tr_id, '')}" for tr_id in tr_ids]
+        # Robustness: preserve legacy refs that don't resolve to any FR/TR.
+        if unresolved:
+            entry["unresolved_requirements"] = unresolved
+        deduped_count += len(entry["resolved_requirements"])
+
+        result.append(entry)
+
+    # FR8 / or_f4159e58: this list dedups full FR text — emit the safe
+    # metric (counts only, no FR text / body).
+    emit_compaction_metric(
+        tool_name="okto_pulse_list_api_contracts",
+        deduped_count=deduped_count,
+    )
+    return {
+        "spec_id": spec_id,
+        "total": len(result),
+        "api_contracts": result,
+    }
 
 
 # ==================== SCREEN MOCKUP TOOLS ====================

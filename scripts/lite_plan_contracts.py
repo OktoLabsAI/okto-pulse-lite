@@ -12,8 +12,10 @@ from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
+    NATIVE_SPEC_REQUIREMENT_LISTS,
     PLANNING_CONTEXT_TRANSPORT_TEST,
     SPEC_EVALUATION_TRANSPORT_TEST,
+    SPEC_COLLECTION_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
@@ -24,6 +26,8 @@ from lite_baseline_matrix import (
 )
 from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
+from core.domain.test_scenarios import VALID_SCENARIO_TYPES
+from core.ports.application_persistence import PAGE_OFFSET_MAX
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
 
 
@@ -147,6 +151,15 @@ CARD_CONTEXT_LITE_FIELDS = {
 ALLOWED_TRANSITIONS_LITE_FIELDS = {
     "board_id": "board_id", "entity_type": "target_type", "entity_id": "target_id",
     "current_status": "current_status",
+}
+
+SPEC_COLLECTION_LITE_FIELDS = {
+    name: {"board_id": "board_id", "spec_id": "filter.parent_id", "include_inactive": "filter.include_inactive"}
+    for name in NATIVE_SPEC_REQUIREMENT_LISTS
+}
+SPEC_COLLECTION_LITE_FIELDS["list_test_scenarios"] = {
+    "board_id": "board_id", "spec_id": "filter.parent_id", "status": "filter.status",
+    "scenario_type": "filter.scenario_type", "linked": "filter.linked", "offset": "offset", "limit": "limit",
 }
 
 REST_FIELD_VERIFICATION = {
@@ -1047,8 +1060,47 @@ def input_for(models: dict, tools: dict) -> dict:
             **board,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "entity_type": choices(*targets["enum"], "topic", "requirement", "criterion", "scenario", "resource", "decision"),
-            "filter": ref("LiteFilter"), "projection": choices("summary", "full"), **paging,
+            "filter": ref("LiteFilter"), "projection": choices("summary", "full", "native"), **paging,
+            "limit": LIMIT | {"maximum": 200}, "offset": {"type": "integer", "minimum": 0, "maximum": PAGE_OFFSET_MAX},
         }, "board_id", "entity_type", allOf=[
+            {
+                "if": {"properties": {"projection": constant("native")}, "required": ["projection"]},
+                "then": {
+                    "required": ["filter"],
+                    "oneOf": [
+                        {
+                            "properties": {
+                                "entity_type": constant("requirement"),
+                                "filter": closed({
+                                    "parent_id": IDENTIFIER, "kind": choices(*NATIVE_SPEC_REQUIREMENT_LISTS.values()),
+                                    "include_inactive": BOOLEAN,
+                                }, "parent_id", "kind"),
+                                "limit": {"maximum": 100},
+                            },
+                            "not": {"required": ["offset"]},
+                        },
+                        {
+                            "properties": {
+                                "entity_type": constant("scenario"), "limit": {"default": 50},
+                                "filter": closed({
+                                    "parent_id": IDENTIFIER, "status": IDENTIFIER,
+                                    "scenario_type": choices(*VALID_SCENARIO_TYPES), "linked": choices("linked", "unlinked"),
+                                }, "parent_id"),
+                            },
+                            "not": {"required": ["cursor", "offset"]},
+                        },
+                    ],
+                },
+                "else": {
+                    "properties": {
+                        "limit": {"maximum": 100},
+                        "filter": {"not": {"anyOf": [
+                            {"required": [field]} for field in ("include_inactive", "scenario_type", "linked")
+                        ]}},
+                    },
+                    "not": {"required": ["offset"]},
+                },
+            },
             {
                 "if": {"properties": {"projection": constant("full")}, "required": ["projection"]},
                 "then": {"properties": {"limit": {"maximum": 25}}},
@@ -1363,6 +1415,8 @@ def lite_models() -> dict:
             "kind": choices("functional", "technical", "business_rule", "api_contract", "integration", "observability"),
             "parent_type": choices("ideation", "refinement", "spec", "card"),
             "resource_type": choices("knowledge_base", "architecture", "mockup"),
+            "include_inactive": BOOLEAN, "scenario_type": choices(*VALID_SCENARIO_TYPES),
+            "linked": choices("linked", "unlinked"),
         }),
         "LiteEffectiveResourceItem": closed({
             "resource_type": choices("knowledge_base", "architecture", "mockup"),
@@ -1488,6 +1542,22 @@ def output_for() -> dict:
     requirement = {"anyOf": [
         ref(model) for model in ("FunctionalRequirement", "TechnicalRequirement", *typed_requirements)
     ]}
+    criterion_entry = {"anyOf": [{"type": "string"}, {"type": "object"}]}
+    scenario_coverage_fields = {
+        "spec_id": IDENTIFIER, "total_scenarios": REVISION, "filtered_count": REVISION,
+        "offset": {"type": "integer", "minimum": 0, "maximum": PAGE_OFFSET_MAX},
+        "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+        "acceptance_criteria": array(closed({"index": REVISION, "text": criterion_entry}, "index", "text")),
+        "coverage": closed({
+            "total_criteria": REVISION, "covered": REVISION, "uncovered_indices": array(REVISION),
+            "uncovered": array(criterion_entry), "details": {"type": "object", "additionalProperties": array(IDENTIFIER)},
+        }, "total_criteria", "covered", "uncovered_indices", "uncovered", "details"),
+        "summary": closed({
+            "by_status": {"type": "object", "additionalProperties": REVISION},
+            "by_type": {"type": "object", "additionalProperties": REVISION},
+            "linked": REVISION, "unlinked": REVISION,
+        }, "by_status", "by_type", "linked", "unlinked"),
+    }
     entity = {"anyOf": [
         discovery, resource, requirement, ref("BoardResponse"), ref("CardResponse"),
         ref("SpecResponse"), ref("Decision"), ref("TestScenario"),
@@ -1644,6 +1714,10 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    list_fields = fields["pulse_list"]
+    success["pulse_list"] = closed({
+        **list_fields, "scenario_coverage": closed(scenario_coverage_fields, *scenario_coverage_fields),
+    }, *list_fields)
     transition = fields["pulse_transition"]
     submission = {
         "success": constant(True), "evaluation": closed(evaluation_fields, *evaluation_fields),
@@ -1995,6 +2069,14 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=ALLOWED_TRANSITIONS_LITE_FIELDS,
                 verification=ALLOWED_TRANSITIONS_TRANSPORT_TEST,
+            )
+        if short_name in SPEC_COLLECTION_LITE_FIELDS:
+            fields = SPEC_COLLECTION_LITE_FIELDS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                verification=SPEC_COLLECTION_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

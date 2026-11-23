@@ -402,6 +402,12 @@ scenario transitions. It supports entity-scoped previews and status-only
 discovery, and retains permission-based Policy Compliance redaction.
 [Allowed transitions transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
 
+The Lite native Spec collection listing uses the Core use cases and the
+upstream business-rule, API-contract and scenario projectors. It preserves
+active status filtering, linked and unresolved references, scenario filters
+and whole-Spec coverage alongside bounded pages.
+[Spec collection transport evidence](../inventory/r5-spec-collection-transport-parity.json).
+
 The baseline's separate create and update tools for Story, Ideation and
 Refinement now share `pulse_discovery_save`. The Lite transport uses the
 same structured fields and native writers. Story topics are available

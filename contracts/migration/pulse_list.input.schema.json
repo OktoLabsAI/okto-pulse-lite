@@ -35,7 +35,8 @@
       "type": "string",
       "enum": [
         "summary",
-        "full"
+        "full",
+        "native"
       ]
     },
     "cursor": {
@@ -46,8 +47,13 @@
     "limit": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 100,
+      "maximum": 200,
       "default": 25
+    },
+    "offset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9223372036854775807
     }
   },
   "additionalProperties": false,
@@ -56,6 +62,152 @@
     "entity_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "projection": {
+            "const": "native"
+          }
+        },
+        "required": [
+          "projection"
+        ]
+      },
+      "then": {
+        "required": [
+          "filter"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "entity_type": {
+                "const": "requirement"
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "api_contract",
+                      "business_rule",
+                      "integration",
+                      "observability"
+                    ]
+                  },
+                  "include_inactive": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id",
+                  "kind"
+                ]
+              },
+              "limit": {
+                "maximum": 100
+              }
+            },
+            "not": {
+              "required": [
+                "offset"
+              ]
+            }
+          },
+          {
+            "properties": {
+              "entity_type": {
+                "const": "scenario"
+              },
+              "limit": {
+                "default": 50
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "scenario_type": {
+                    "type": "string",
+                    "enum": [
+                      "unit",
+                      "integration",
+                      "e2e",
+                      "manual",
+                      "negative"
+                    ]
+                  },
+                  "linked": {
+                    "type": "string",
+                    "enum": [
+                      "linked",
+                      "unlinked"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "limit": {
+            "maximum": 100
+          },
+          "filter": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "include_inactive"
+                  ]
+                },
+                {
+                  "required": [
+                    "scenario_type"
+                  ]
+                },
+                {
+                  "required": [
+                    "linked"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "offset"
+          ]
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -185,6 +337,26 @@
             "knowledge_base",
             "architecture",
             "mockup"
+          ]
+        },
+        "include_inactive": {
+          "type": "boolean"
+        },
+        "scenario_type": {
+          "type": "string",
+          "enum": [
+            "unit",
+            "integration",
+            "e2e",
+            "manual",
+            "negative"
+          ]
+        },
+        "linked": {
+          "type": "string",
+          "enum": [
+            "linked",
+            "unlinked"
           ]
         }
       },

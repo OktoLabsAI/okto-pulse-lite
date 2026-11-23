@@ -266,6 +266,18 @@ keeps the Core registry fields and the full, redacted and subject-required
 Policy Compliance decisions.
 [Field mappings and transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
 
+## Native Spec collections
+
+The legacy lists of business rules, API contracts, Integration Requirements,
+Observability Requirements and test scenarios use `pulse_list` with
+`projection=native`. The Spec selector and collection filters move under
+`filter`. Native records appear under `items[].detail` in persisted order.
+`total_hint` counts the filtered records and cursors identify the requested
+view. For scenarios, legacy `offset` and `limit` remain available,
+and the native criteria, coverage and summary fields appear under
+`scenario_coverage`. Omit empty optional selectors.
+[Field mappings and transport evidence](../inventory/r5-spec-collection-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness
