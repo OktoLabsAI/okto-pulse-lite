@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "70969077e6570d822aa26dd3447f429c6b19ca66e9c4919cd2c3cf444fac653e",
+  "matrix_sha256": "e28b73a0f30548c9275f5f6ae135c4cb1d2c70c83ec74ac2e04a1f64aa2421b3",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,19 +34,19 @@
   },
   "matrix_rows": 30331,
   "matrix_dispositions": {
-    "KEEP": 26464,
-    "MODIFY": 3864,
+    "KEEP": 26462,
+    "MODIFY": 3866,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 809,
-    "KEEP": 2199,
+    "MODIFY": 813,
+    "KEEP": 2197,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 80,
+  "distinct_evidence_paths": 81,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "d4421853e0c3d30980b9b75001f3eef6bad6b843",
-  "rows_without_evidence_links": 27320,
+  "candidate_commit": "0f19bc3057e870f2ea2d4d272ac60e03a76de540",
+  "rows_without_evidence_links": 27318,
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
     "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
