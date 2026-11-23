@@ -19761,6 +19761,20 @@ async def okto_pulse_list_by_board(
                 f"{bool_key}: {exc}",
             )
 
+    from core.inbound.mcp_adapter import MCPAdapterContract
+
+    actor = MCPAdapterContract.actor(ctx, board_id=board_id)
+    async with get_unit_of_work_factory_for_mcp()(actor=actor) as uow:
+        payload = await read_native_board_page(
+            board_id, entity_type, filters, offset=offset, limit=limit, actor=actor, uow=uow,
+        )
+        return json.dumps(payload, default=str)
+
+
+async def read_native_board_page(
+    board_id: str, entity_type: str, filters: dict, *, offset: int, limit: int,
+    actor: ActorContext, uow: PulseUnitOfWork,
+) -> dict[str, Any]:
     # story/topic bool-arg computation uses server-local transport helpers — keep
     # it in the adapter and pass the pre-computed kwargs into the use case.
     story_args = None
@@ -19792,186 +19806,101 @@ async def okto_pulse_list_by_board(
         is_derivation_pending_ideation,
         is_derivation_pending_refinement,
     )
-    from core.inbound.mcp_adapter import MCPAdapterContract
 
-    # MCP-FU6 strangler: the per-entity_type fetch + pure-data post-filters move
-    # into McpListByBoardUseCase over the MCP UoW; the adapter keeps the validation
-    # (above), the required-filter checks + story/topic helper args (above),
-    # pagination and the per-type JSON shaping (below). Tool no longer opens
-    # get_db_for_mcp nor builds the entity services.
-    actor = MCPAdapterContract.actor(ctx, board_id=board_id)
-    async with get_unit_of_work_factory_for_mcp()(actor=actor) as uow:
-        page = (
-            await McpListByBoardUseCase().execute(
-                McpListByBoardCommand(
-                    board_id,
-                    entity_type,
-                    filters,
-                    story_args=story_args,
-                    topic_args=topic_args,
-                    offset=offset,
-                    limit=limit,
+    page = (await McpListByBoardUseCase().execute(
+        McpListByBoardCommand(board_id, entity_type, filters, story_args=story_args, topic_args=topic_args,
+                              offset=offset, limit=limit),
+        actor=actor, uow=uow,
+    )).data
+    if entity_type == "spec":
+        items = [
+            {
+                "id": s.id,
+                "title": s.title,
+                "description": s.description,
+                "status": s.status.value,
+                "edition": int(getattr(s, "edition", 1) or 1),
+                "version": s.version,
+                "assignee_id": s.assignee_id,
+                "labels": s.labels,
+                "archived": bool(getattr(s, "archived", False)),
+                "pre_archive_status": getattr(
+                    getattr(s, "pre_archive_status", None),
+                    "value",
+                    getattr(s, "pre_archive_status", None),
                 ),
-                actor=actor,
-                uow=uow,
-            )
-        ).data
-        items = page.items
-        total = page.total_filtered
-        total_overall = page.total_overall
-
-        if entity_type == "spec":
-            paginated = items
-            return json.dumps(
-                {
-                    "board_id": board_id,
-                    "entity_type": entity_type,
-                    "total": total,
-                    "total_overall": total_overall,
-                    "offset": offset,
-                    "limit": limit,
-                    "include_archived": bool(filters.get("include_archived", False)),
-                    "items": [
-                        {
-                            "id": s.id,
-                            "title": s.title,
-                            "description": s.description,
-                            "status": s.status.value,
-                            "edition": int(getattr(s, "edition", 1) or 1),
-                            "version": s.version,
-                            "assignee_id": s.assignee_id,
-                            "labels": s.labels,
-                            "archived": bool(getattr(s, "archived", False)),
-                            "pre_archive_status": getattr(
-                                getattr(s, "pre_archive_status", None),
-                                "value",
-                                getattr(s, "pre_archive_status", None),
-                            ),
-                            "created_at": s.created_at.isoformat(),
-                            "updated_at": s.updated_at.isoformat(),
-                        }
-                        for s in paginated
-                    ],
-                },
-                default=str,
-            )
-
-        elif entity_type == "ideation":
-            paginated = items
-            return json.dumps(
-                {
-                    "board_id": board_id,
-                    "entity_type": entity_type,
-                    "total": total,
-                    "total_overall": total_overall,
-                    "offset": offset,
-                    "limit": limit,
-                    "include_archived": bool(filters.get("include_archived", False)),
-                    "items": [
-                        {
-                            "id": i.id,
-                            "title": i.title,
-                            "description": i.description,
-                            "problem_statement": i.problem_statement,
-                            "complexity": i.complexity.value if i.complexity else None,
-                            "status": i.status.value,
-                            "active_refinement_count": getattr(
-                                i, "active_refinement_count", 0
-                            ),
-                            "active_spec_count": getattr(i, "active_spec_count", 0),
-                            "derivation_pending": is_derivation_pending_ideation(i),
-                            "edition": int(getattr(i, "edition", 1) or 1),
-                            "version": i.version,
-                            "assignee_id": i.assignee_id,
-                            "labels": i.labels,
-                            "archived": bool(getattr(i, "archived", False)),
-                            "pre_archive_status": getattr(
-                                getattr(i, "pre_archive_status", None),
-                                "value",
-                                getattr(i, "pre_archive_status", None),
-                            ),
-                            "created_at": i.created_at.isoformat(),
-                            "updated_at": i.updated_at.isoformat(),
-                        }
-                        for i in paginated
-                    ],
-                },
-                default=str,
-            )
-
-        elif entity_type == "refinement":
-            ideation_id = filters.get("ideation_id", "")
-            paginated = items
-            return json.dumps(
-                {
-                    "board_id": board_id,
-                    "entity_type": entity_type,
-                    "ideation_id": ideation_id,
-                    "total": total,
-                    "total_overall": total_overall,
-                    "offset": offset,
-                    "limit": limit,
-                    "include_archived": bool(filters.get("include_archived", False)),
-                    "items": [
-                        {
-                            "id": r.id,
-                            "title": r.title,
-                            "description": r.description,
-                            "in_scope": r.in_scope,
-                            "out_of_scope": r.out_of_scope,
-                            "status": r.status.value,
-                            "active_spec_count": getattr(r, "active_spec_count", 0),
-                            "derivation_pending": is_derivation_pending_refinement(r),
-                            "edition": int(getattr(r, "edition", 1) or 1),
-                            "version": r.version,
-                            "assignee_id": r.assignee_id,
-                            "labels": r.labels,
-                            "archived": bool(getattr(r, "archived", False)),
-                            "pre_archive_status": getattr(
-                                getattr(r, "pre_archive_status", None),
-                                "value",
-                                getattr(r, "pre_archive_status", None),
-                            ),
-                            "created_at": r.created_at.isoformat(),
-                            "updated_at": r.updated_at.isoformat(),
-                        }
-                        for r in paginated
-                    ],
-                },
-                default=str,
-            )
-
-        elif entity_type == "story":
-            paginated = items
-            return json.dumps(
-                {
-                    "board_id": board_id,
-                    "entity_type": entity_type,
-                    "total": total,
-                    "total_overall": total_overall,
-                    "offset": offset,
-                    "limit": limit,
-                    "include_archived": bool(filters.get("include_archived", False)),
-                    "items": [_story_list_payload(s) for s in paginated],
-                },
-                default=str,
-            )
-
-        else:  # topic
-            paginated = items
-            return json.dumps(
-                {
-                    "board_id": board_id,
-                    "entity_type": entity_type,
-                    "total": total,
-                    "total_overall": total_overall,
-                    "offset": offset,
-                    "limit": limit,
-                    "include_archived": bool(filters.get("include_archived", False)),
-                    "items": [_topic_payload(t) for t in paginated],
-                },
-                default=str,
-            )
+                "created_at": s.created_at.isoformat(),
+                "updated_at": s.updated_at.isoformat(),
+            }
+            for s in page.items
+        ]
+    elif entity_type == "ideation":
+        items = [
+            {
+                "id": i.id,
+                "title": i.title,
+                "description": i.description,
+                "problem_statement": i.problem_statement,
+                "complexity": i.complexity.value if i.complexity else None,
+                "status": i.status.value,
+                "active_refinement_count": getattr(
+                    i, "active_refinement_count", 0
+                ),
+                "active_spec_count": getattr(i, "active_spec_count", 0),
+                "derivation_pending": is_derivation_pending_ideation(i),
+                "edition": int(getattr(i, "edition", 1) or 1),
+                "version": i.version,
+                "assignee_id": i.assignee_id,
+                "labels": i.labels,
+                "archived": bool(getattr(i, "archived", False)),
+                "pre_archive_status": getattr(
+                    getattr(i, "pre_archive_status", None),
+                    "value",
+                    getattr(i, "pre_archive_status", None),
+                ),
+                "created_at": i.created_at.isoformat(),
+                "updated_at": i.updated_at.isoformat(),
+            }
+            for i in page.items
+        ]
+    elif entity_type == "refinement":
+        items = [
+            {
+                "id": r.id,
+                "title": r.title,
+                "description": r.description,
+                "in_scope": r.in_scope,
+                "out_of_scope": r.out_of_scope,
+                "status": r.status.value,
+                "active_spec_count": getattr(r, "active_spec_count", 0),
+                "derivation_pending": is_derivation_pending_refinement(r),
+                "edition": int(getattr(r, "edition", 1) or 1),
+                "version": r.version,
+                "assignee_id": r.assignee_id,
+                "labels": r.labels,
+                "archived": bool(getattr(r, "archived", False)),
+                "pre_archive_status": getattr(
+                    getattr(r, "pre_archive_status", None),
+                    "value",
+                    getattr(r, "pre_archive_status", None),
+                ),
+                "created_at": r.created_at.isoformat(),
+                "updated_at": r.updated_at.isoformat(),
+            }
+            for r in page.items
+        ]
+    elif entity_type == "story":
+        items = [_story_list_payload(story) for story in page.items]
+    else:
+        items = [_topic_payload(topic) for topic in page.items]
+    result = {
+        "board_id": board_id, "entity_type": entity_type, "total": page.total_filtered,
+        "total_overall": page.total_overall, "offset": offset, "limit": limit,
+        "include_archived": bool(filters.get("include_archived", False)), "items": items,
+    }
+    if entity_type == "refinement":
+        result["ideation_id"] = filters.get("ideation_id", "")
+    return result
 
 
 @mcp.tool()

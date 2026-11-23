@@ -11975,15 +11975,24 @@
       "limit",
       "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "filters"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "filter",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-board-entity-list-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "entity_type",
+      "filters": "filter",
+      "offset": "offset",
+      "limit": "limit"
+    },
+    "lite_filter_aliases": {
+      "ideation_id": "filter.parent_id",
+      "topic_id": "filter.parent_id"
+    }
   },
   "okto_pulse_list_cards_by_status": {
     "destination": "pulse_list",

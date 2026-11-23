@@ -901,8 +901,13 @@ immutable planning snapshot types and their stored Q&A.
 Lite Card detail and status lists preserve the native compact projections.
 The fixtures compare mixed Card subtypes, attachment and discussion data,
 status and archive filters, both totals, pagination and Board scope.
-A44 has 44 rows still pending.
 [Card detail and list evidence](inventory/r5-card-read-transport-parity.json).
+
+The Board entity list preserves native pages for Specs, Ideations,
+Refinements, Stories and Topics. The transport fixture covers exact labels,
+pending derivation, required parent scope, links, archive selection, both
+totals and cursor identity. A44 has 43 rows still pending.
+[Board entity list evidence](inventory/r5-board-entity-list-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

@@ -27,6 +27,7 @@ from core.application.use_cases.mcp_spec_crud import (
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
 from core.mcp.server import (
     project_native_api_contracts, project_native_business_rules, project_native_card_list, project_native_test_scenarios,
+    read_native_board_page,
 )
 from core.models.schemas import TopicResponse
 from core.models.spec_coverage_query import Closed
@@ -270,20 +271,29 @@ def _page_spec_collection(
     return page, next_cursor
 
 
+def _native_board_list_window(
+    arguments: dict, actor: ActorContext, *, default_limit: int, cursor_namespace: str,
+) -> tuple[int, int, str]:
+    limit = arguments.get("limit", default_limit)
+    offset = arguments.get("offset", 0)
+    identity = [actor.realm_id, actor.source, actor.actor_id, arguments["board_id"], limit, arguments.get("filter", {})]
+    fingerprint = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    prefix = f"{cursor_namespace}:{fingerprint}:"
+    cursor = arguments.get("cursor")
+    if cursor is not None:
+        if not cursor.startswith(prefix):
+            raise ValueError("list_cursor_invalid")
+        suffix = cursor.removeprefix(prefix)
+        if not re.fullmatch(r"[1-9][0-9]{0,18}", suffix) or int(suffix) > PAGE_OFFSET_MAX:
+            raise ValueError("list_cursor_invalid")
+        offset = int(suffix)
+    return limit, offset, prefix
+
+
 async def list_native_cards(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
     board_id = arguments["board_id"]
     filters = arguments.get("filter", {})
-    limit = arguments.get("limit", 50)
-    offset = arguments.get("offset", 0)
-    identity = [actor.realm_id, actor.source, actor.actor_id, board_id, limit, filters]
-    fingerprint = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
-    cursor = arguments.get("cursor")
-    if cursor is not None:
-        match = re.fullmatch(r"card-list-v1:([0-9a-f]{64}):([1-9][0-9]{0,18})", cursor)
-        if match is None or match[1] != fingerprint or int(match[2]) > PAGE_OFFSET_MAX:
-            raise ValueError("list_cursor_invalid")
-        offset = int(match[2])
-
+    limit, offset, prefix = _native_board_list_window(arguments, actor, default_limit=50, cursor_namespace="card-list-v1")
     await uow.begin_consistent_read()
     if await load_accessible_board(uow, board_id, actor) is None:
         raise EntityNotFoundError("board", board_id)
@@ -303,8 +313,32 @@ async def list_native_cards(arguments: dict, actor: ActorContext, uow: PulseUnit
     items = meta.pop("cards")
     next_offset = offset + len(items)
     total = meta["filtered_count"]
-    next_cursor = f"card-list-v1:{fingerprint}:{next_offset}" if items and next_offset < total else None
+    next_cursor = f"{prefix}{next_offset}" if items and next_offset < total else None
     return {"items": items, "total_hint": total, "next_cursor": next_cursor, "card_page": meta}
+
+
+async def list_native_board_entities(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id, kind = arguments["board_id"], arguments["entity_type"]
+    limit, offset, prefix = _native_board_list_window(
+        arguments, actor, default_limit=100, cursor_namespace=f"board-list-v1:{kind}",
+    )
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(actor, PermissionRequirement("board.read"), PermissionRequirement(f"{kind}.entity.read"),
+                      uow=uow, board_id=board_id)
+
+    filters = dict(arguments.get("filter", {}))
+    if "parent_id" in filters:
+        parent_key = "topic_id" if kind == "story" else "ideation_id"
+        filters[parent_key] = filters.pop("parent_id")
+    payload = await read_native_board_page(board_id, kind, filters, offset=offset, limit=limit, actor=actor, uow=uow)
+    meta = json.loads(json.dumps(payload, default=str))
+    items = meta.pop("items")
+    next_offset = offset + len(items)
+    total = meta["total"]
+    next_cursor = f"{prefix}{next_offset}" if items and next_offset < total else None
+    return {"items": items, "total_hint": total, "next_cursor": next_cursor, "board_page": meta}
 
 
 async def list_native_spec_children(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

@@ -327,6 +327,20 @@ native gate inputs. The returned `revision` identifies the view. Use the
 separate lifecycle revision for a transition.
 [Field mappings and transport evidence](inventory/r5-card-context-transport-parity.json).
 
+## Board entity lists
+
+Use `pulse_list` with `projection: "native"` for `spec`, `ideation`,
+`refinement`, `story` or `topic`. Use `filter.parent_id` for the required
+Ideation ID on a Refinement list or the optional Topic ID on a Story list.
+Filters are specific to the entity. Spec accepts status, labels and assignee.
+Ideation and Refinement accept status, labels and pending derivation. Story
+accepts status and linked or converted flags. Each supports archive selection.
+
+`board_page` includes the overall and filtered counts. The default page size
+is 100, with a maximum of 200. Page with integer `offset` or the returned
+`next_cursor`. Derived counts come from the same Board-scoped read.
+[Field mappings and transport evidence](inventory/r5-board-entity-list-transport-parity.json).
+
 ## Card detail and status list
 
 Use `pulse_read` with `target_type: "card"`, `profile: "detail"` and the

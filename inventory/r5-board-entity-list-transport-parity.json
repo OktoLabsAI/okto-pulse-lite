@@ -1,0 +1,119 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K05",
+    "K12",
+    "K14",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "db4cac70f1ff056ec4a9bd9ad139e4b82a205513b22922a191611096b5aa812a",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_list.py",
+    "pulse_lite/resources/lite/discovery.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_discovery_guide": {
+    "name": "discovery",
+    "uri": "pulse-lite://guides/discovery",
+    "version": 9,
+    "sha256": "a77f2084aa7bbf929888777d82ea8a9527cd3a344980199fdecd68ab5b2fd07c",
+    "content_bytes": 1283,
+    "token_budget": 1283,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_native_board_filter_projection_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "49f6409c6f7a807f7984bc51563a510616058d8934f30f40f88bed6003784851"
+    },
+    "pinned_board_list_pagination_goldens": {
+      "passed": 27,
+      "failed": 0,
+      "junit_sha256": "1e764edf0fc5cc0d59561dcdd3b33075a8fe8fca21b93626ff5bd1611318520d"
+    },
+    "retained_native_board_list_pagination_goldens": {
+      "passed": 27,
+      "failed": 0,
+      "junit_sha256": "7298cba813f1a56d998473aa1f572427791a8186dfeae46e095c6b66188d2468"
+    },
+    "source_board_and_card_lists_and_host": {
+      "passed": 7,
+      "failed": 0,
+      "junit_sha256": "b7c48445bf76a8cda903914d92009984a50062b2a5fe1b9d9502663830a3700c"
+    },
+    "installed_board_and_card_lists_host_and_guides": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "889687fbbaaff72a4ffc3a0aff51f0f0a2985b94cdcea5050663644172281f67"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_board_entities.py::test_native_board_lists_preserve_five_entity_filters_and_counts",
+  "selector_schema_cases_verified": 20,
+  "observed": [
+    "Thirteen pages matched native MCP for Spec, Ideation, Refinement, Story and Topic, including default and explicit windows.",
+    "Spec labels matched exact array members and respected archive and assignee selection.",
+    "Ideation and Refinement kept derivation filters and page-local active-child counts; a foreign parent returned the native empty page.",
+    "Story Topic, linked and converted filters retained the association counts. Topics retained active and archived Story counts and both pagination totals.",
+    "The Topic cursor reproduced the explicit offset page and rejected use with another entity type. Scope permissions applied and reads did not commit.",
+    "The existing native Card cursor and Card projections passed their installed regression test."
+  ],
+  "fixture": "Disposable SQLite with two Boards and native parent/child records.",
+  "operation": {
+    "source": "okto_pulse_list_by_board",
+    "destination": "pulse_list",
+    "projection": "native",
+    "entity_types": [
+      "spec",
+      "ideation",
+      "refinement",
+      "story",
+      "topic"
+    ],
+    "field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "entity_type",
+      "filters": "filter",
+      "offset": "offset",
+      "limit": "limit"
+    },
+    "filter_aliases": {
+      "ideation_id": "filter.parent_id",
+      "topic_id": "filter.parent_id"
+    },
+    "legacy_defaults": {
+      "filters": null,
+      "limit": 100,
+      "offset": 0
+    },
+    "legacy_required_fields": [
+      "board_id",
+      "entity_type"
+    ],
+    "pagination_metadata": "board_page"
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 239,
+    "PENDING": 43,
+    "PASS": 8
+  },
+  "qualification": "Selected Board entity list coverage. Aggregate A44 and A92 remain open."
+}

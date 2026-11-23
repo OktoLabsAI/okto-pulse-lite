@@ -257,6 +257,16 @@ Card with a foreign Spec is unavailable in this view. Dependencies shown
 in the view are scoped to its Board.
 [Field mappings and transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+## Board entity lists
+
+`okto_pulse_list_by_board` uses `pulse_list(projection=native)` for each
+of its five entity types. Move `filters` to `filter`, and use `parent_id`
+for the old Refinement `ideation_id` or Story `topic_id`. Unset filters
+may be omitted. `items` carries the native fields, including page-local
+derivation and association counts. The legacy window, scope and totals
+appear under `board_page`.
+[Field mappings and transport evidence](../inventory/r5-board-entity-list-transport-parity.json).
+
 ## Card detail and status list
 
 `okto_pulse_get_card` uses `pulse_read(target_type=card, profile=detail)`;

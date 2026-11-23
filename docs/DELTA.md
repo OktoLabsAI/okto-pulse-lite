@@ -402,6 +402,11 @@ retained MCP projectors. The list keeps archive selection, the native
 status, Spec, priority and assignee filters, and both page totals.
 [Card detail and list evidence](../inventory/r5-card-read-transport-parity.json).
 
+The Board entity list reuses the same native SQL pages for Specs,
+Ideations, Refinements, Stories and Topics. The Lite response retains
+entity-specific filters, page-local counts and both pagination totals.
+[Board entity list evidence](../inventory/r5-board-entity-list-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only

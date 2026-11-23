@@ -35459,7 +35459,8 @@
         "inventory/r5-card-context-transport-parity.json",
         "inventory/r5-spec-collection-transport-parity.json",
         "inventory/r5-planning-history-transport-parity.json",
-        "inventory/r5-card-read-transport-parity.json"
+        "inventory/r5-card-read-transport-parity.json",
+        "inventory/r5-board-entity-list-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -41659,7 +41660,8 @@
         "inventory/r5-allowed-transitions-transport-parity.json",
         "inventory/r5-spec-collection-transport-parity.json",
         "inventory/r5-planning-history-transport-parity.json",
-        "inventory/r5-card-read-transport-parity.json"
+        "inventory/r5-card-read-transport-parity.json",
+        "inventory/r5-board-entity-list-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49773,7 +49775,8 @@
     "mcp_tools:core:okto_pulse_list_by_board": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-board-entity-list-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_cards_by_status": {

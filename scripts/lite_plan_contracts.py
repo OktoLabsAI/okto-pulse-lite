@@ -8,6 +8,7 @@ import json
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
+    BOARD_ENTITY_LIST_TRANSPORT_TEST,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_READ_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
@@ -28,10 +29,11 @@ from lite_baseline_matrix import (
     read_csv,
     read_json,
 )
-from core.domain.enums import CardPriority, CardStatus
+from core.domain.enums import CardPriority, CardStatus, IdeationStatus, RefinementStatus, SpecStatus, StoryStatus
 from core.domain.guideline_policy import GUIDELINE_ID_MAX_LENGTH, GUIDELINE_REVISION_ID_MAX_LENGTH, POLICY_IMPACT_RECEIPT_ID_MAX_LENGTH
 from core.domain.spec_dependency import SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH
 from core.domain.test_scenarios import VALID_SCENARIO_TYPES
+from core.mcp.filters import ALLOWED_FILTERS_BY_BOARD
 from core.ports.application_persistence import PAGE_LIMIT_MAX, PAGE_OFFSET_MAX
 from pulse_lite.inbound.physical_identity import COMMUNITY_BOARD_ID_MAX_LENGTH
 
@@ -165,6 +167,10 @@ CARD_READ_LITE_FIELDS = {
         "priority": "filter.priority", "assignee_id": "filter.assignee_id",
         "include_archived": "filter.include_archived", "offset": "offset", "limit": "limit",
     },
+}
+
+BOARD_ENTITY_LIST_FIELDS = {
+    "board_id": "board_id", "entity_type": "entity_type", "filters": "filter", "offset": "offset", "limit": "limit",
 }
 
 SPEC_COLLECTION_LITE_FIELDS = {
@@ -1075,6 +1081,30 @@ def input_for(models: dict, tools: dict) -> dict:
         closed({**evaluation_scope, "action": constant("delete_evaluation"), "evaluation_id": IDENTIFIER},
                *evaluation_scope, "action", "evaluation_id"),
     ])
+    board_filter_status = {
+        "spec": SpecStatus, "ideation": IdeationStatus, "refinement": RefinementStatus, "story": StoryStatus,
+    }
+    board_filter_aliases = {"ideation_id": "parent_id", "topic_id": "parent_id"}
+    board_label_filter = {"anyOf": [IDENTIFIER, array(IDENTIFIER)]}
+    board_list_variants = []
+    for kind, keys in ALLOWED_FILTERS_BY_BOARD.items():
+        fields = {
+            "labels": board_label_filter, "assignee_id": IDENTIFIER, "include_archived": BOOLEAN,
+            "ideation_id": IDENTIFIER, "topic_id": IDENTIFIER, "derivation_pending": BOOLEAN,
+            "linked": BOOLEAN, "converted": BOOLEAN,
+        }
+        if kind in board_filter_status:
+            fields["status"] = choices(*(entry.value for entry in board_filter_status[kind]))
+        required = ["filter"] if kind == "refinement" else []
+        parent = ("parent_id",) if kind == "refinement" else ()
+        board_list_variants.append({
+            "required": required,
+            "properties": {
+                "entity_type": constant(kind), "limit": {"default": 100},
+                "filter": closed({board_filter_aliases.get(key, key): fields[key] for key in keys}, *parent),
+            },
+            "not": {"required": ["cursor", "offset"]},
+        })
     return {
         "pulse_project_save": project_save_input(models),
         "pulse_list": closed({
@@ -1123,6 +1153,7 @@ def input_for(models: dict, tools: dict) -> dict:
                             },
                             "not": {"required": ["cursor", "offset"]},
                         },
+                        *board_list_variants,
                     ],
                 },
                 "else": {
@@ -1130,7 +1161,9 @@ def input_for(models: dict, tools: dict) -> dict:
                         "limit": {"maximum": 100},
                         "entity_type": {"not": constant("card")},
                         "filter": {"not": {"anyOf": [
-                            {"required": [field]} for field in ("include_inactive", "scenario_type", "linked", "priority")
+                            {"required": [field]} for field in (
+                                "include_inactive", "scenario_type", "linked", "priority", "labels", "derivation_pending", "converted",
+                            )
                         ]}},
                     },
                     "not": {"required": ["offset"]},
@@ -1472,8 +1505,10 @@ def lite_models() -> dict:
             "parent_type": choices("ideation", "refinement", "spec", "card"),
             "resource_type": choices("knowledge_base", "architecture", "mockup"),
             "include_inactive": BOOLEAN, "scenario_type": choices(*VALID_SCENARIO_TYPES),
-            "linked": choices("linked", "unlinked"),
+            "linked": {"anyOf": [choices("linked", "unlinked"), BOOLEAN]},
             "priority": choices(*(item.value for item in CardPriority)),
+            "labels": {"anyOf": [IDENTIFIER, array(IDENTIFIER)]},
+            "derivation_pending": BOOLEAN, "converted": BOOLEAN,
         }),
         "LiteEffectiveResourceItem": closed({
             "resource_type": choices("knowledge_base", "architecture", "mockup"),
@@ -1643,6 +1678,44 @@ def output_for() -> dict:
         "offset": REVISION | {"maximum": PAGE_OFFSET_MAX},
         "limit": {"type": "integer", "minimum": 1, "maximum": PAGE_LIMIT_MAX},
         "include_archived": BOOLEAN,
+    }
+    board_row = {
+        "id": IDENTIFIER, "description": nullable({"type": "string"}),
+        "archived": BOOLEAN, "created_at": TEXT, "updated_at": TEXT,
+    }
+    board_work = {
+        **board_row, "title": {"type": "string"}, "status": IDENTIFIER,
+        "labels": nullable(array({"type": "string"})), "assignee_id": nullable(IDENTIFIER),
+    }
+    board_versioned_work = {
+        **board_work, "edition": REVISION, "version": REVISION, "pre_archive_status": nullable(IDENTIFIER),
+    }
+    native_board_items = {
+        "spec": board_versioned_work,
+        "ideation": {
+            **board_versioned_work, "problem_statement": nullable({"type": "string"}),
+            "complexity": nullable(IDENTIFIER), "active_refinement_count": REVISION,
+            "active_spec_count": REVISION, "derivation_pending": BOOLEAN,
+        },
+        "refinement": {
+            **board_versioned_work, "in_scope": nullable(array({"type": "string"})),
+            "out_of_scope": nullable(array({"type": "string"})),
+            "active_spec_count": REVISION, "derivation_pending": BOOLEAN,
+        },
+        "story": {
+            **board_work, "board_id": IDENTIFIER, "topic_id": nullable(IDENTIFIER),
+            "actor": nullable({"type": "string"}), "goal": nullable({"type": "string"}),
+            "benefit": nullable({"type": "string"}), "screen_mockups_count": REVISION, "ideation_links_count": REVISION,
+        },
+        "topic": {
+            **board_row, "board_id": IDENTIFIER, "name": {"type": "string"}, "created_by": IDENTIFIER,
+            "story_count": REVISION, "active_count": REVISION, "archived_count": REVISION, "total_associated_count": REVISION,
+        },
+    }
+    board_page_fields = {
+        "board_id": IDENTIFIER, "total": REVISION, "total_overall": REVISION,
+        "offset": REVISION | {"maximum": PAGE_OFFSET_MAX},
+        "limit": {"type": "integer", "minimum": 1, "maximum": PAGE_LIMIT_MAX}, "include_archived": BOOLEAN,
     }
     scenario_coverage_fields = {
         "spec_id": IDENTIFIER, "total_scenarios": REVISION, "filtered_count": REVISION,
@@ -1818,10 +1891,19 @@ def output_for() -> dict:
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
     list_fields = fields["pulse_list"]
+    native_board_pages = []
+    for kind, item in native_board_items.items():
+        metadata = {**board_page_fields, "entity_type": constant(kind)}
+        if kind == "refinement":
+            metadata["ideation_id"] = IDENTIFIER
+        native_board_pages.append(closed({
+            **list_fields, "items": array(closed(item, *item)), "board_page": closed(metadata, *metadata),
+        }, *list_fields, "board_page"))
     success["pulse_list"] = {"oneOf": [
         closed({**list_fields, "scenario_coverage": closed(scenario_coverage_fields, *scenario_coverage_fields)}, *list_fields),
         closed({**list_fields, "items": array(compact_card_list_item), "card_page": closed(card_page, *card_page)},
                *list_fields, "card_page"),
+        *native_board_pages,
     ]}
     transition = fields["pulse_transition"]
     submission = {
@@ -2199,6 +2281,14 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
                 verification=CARD_READ_TRANSPORT_TEST,
+            )
+        if short_name == "list_by_board":
+            if before != BOARD_ENTITY_LIST_FIELDS.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=BOARD_ENTITY_LIST_FIELDS,
+                lite_filter_aliases={"ideation_id": "filter.parent_id", "topic_id": "filter.parent_id"},
+                verification=BOARD_ENTITY_LIST_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

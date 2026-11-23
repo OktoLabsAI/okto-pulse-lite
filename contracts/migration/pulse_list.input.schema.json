@@ -234,6 +234,261 @@
                 "offset"
               ]
             }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "spec"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "review",
+                      "approved",
+                      "validated",
+                      "in_progress",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    ]
+                  },
+                  "assignee_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "ideation"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "review",
+                      "approved",
+                      "evaluating",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    ]
+                  },
+                  "derivation_pending": {
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "refinement"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "review",
+                      "approved",
+                      "done",
+                      "cancelled"
+                    ]
+                  },
+                  "labels": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 255
+                        }
+                      }
+                    ]
+                  },
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "derivation_pending": {
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "story"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "triage",
+                      "ready",
+                      "converted"
+                    ]
+                  },
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "linked": {
+                    "type": "boolean"
+                  },
+                  "converted": {
+                    "type": "boolean"
+                  },
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
+            "required": [],
+            "properties": {
+              "entity_type": {
+                "const": "topic"
+              },
+              "limit": {
+                "default": 100
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "include_archived": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
           }
         ]
       },
@@ -268,6 +523,21 @@
                 {
                   "required": [
                     "priority"
+                  ]
+                },
+                {
+                  "required": [
+                    "labels"
+                  ]
+                },
+                {
+                  "required": [
+                    "derivation_pending"
+                  ]
+                },
+                {
+                  "required": [
+                    "converted"
                   ]
                 }
               ]
@@ -426,10 +696,17 @@
           ]
         },
         "linked": {
-          "type": "string",
-          "enum": [
-            "linked",
-            "unlinked"
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linked",
+                "unlinked"
+              ]
+            },
+            {
+              "type": "boolean"
+            }
           ]
         },
         "priority": {
@@ -442,6 +719,29 @@
             "low",
             "none"
           ]
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          ]
+        },
+        "derivation_pending": {
+          "type": "boolean"
+        },
+        "converted": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
