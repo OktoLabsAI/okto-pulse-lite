@@ -15,6 +15,7 @@ _BOARD_OPERATIONS = (
     "board.read",
     "board.admin.edit",
     "topic.entity.read",
+    "design_system.entity.read",
     "design_system.board_link.read",
     "design_system.board_link.create",
     "design_system.board_link.delete",

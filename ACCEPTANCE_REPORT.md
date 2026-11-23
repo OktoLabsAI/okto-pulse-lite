@@ -829,8 +829,18 @@ the binding changed. Exact revision reads remained available after unlink
 and retirement, and a foreign Board could not read the revision. The
 three regression groups passed 272 cases. Twenty cases passed against the
 installed wheel, including the mixed REST and Lite round trip. Fifteen
-crosswalk entries now carry this evidence. A44 has 93 rows still pending.
+crosswalk entries carry this evidence.
 [Guideline transport evidence](inventory/r5-guideline-transport-parity.json).
+
+The Design System catalog read now uses the original scoped service through
+`pulse_read`. The full result matched REST, summary withheld the payload,
+and the same item was unavailable from an unrelated Board. A catalog edit
+returned its new structured content at version 2. The Board still reported
+pin 1 and marked that pin as older than the catalog version. The native
+regression passed 44 cases. The ten Lite wire and project checks passed in
+the checkout and against the installed wheel. The comparison covered nine tagged REST
+operations and all 38 packaged tool schemas. A44 has 84 rows still pending.
+[Design System transport evidence](inventory/r5-design-system-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

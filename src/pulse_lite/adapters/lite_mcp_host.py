@@ -57,7 +57,7 @@ from pulse_lite.inbound.lite_mcp_list import (
 )
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
-from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_entity, read_guide, read_lineage
+from pulse_lite.inbound.lite_mcp_read import read_dependencies, read_design_system, read_entity, read_guide, read_lineage
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 from pulse_lite.inbound.lite_mcp_resources import read_resource, save_resource
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
@@ -123,6 +123,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         if target_id not in {None, arguments["board_id"]}:
             raise EntityNotFoundError("board", target_id)
         return await read_project(**scope)
+    if target == "design_system":
+        return await read_design_system(**scope, target_id=target_id, profile=profile or "full")
     if target == "lineage" and profile in {None, "summary"}:
         return await read_lineage(**scope, **page, target_id=target_id)
     if target == "lineage" and profile == "dependencies":
@@ -316,7 +318,7 @@ def build_lite_mcp_host(
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
-        ("pulse_read", "Read a board-scoped entity, context, lineage or guide.", _read, True, False),
+        ("pulse_read", "Read a board-scoped entity, context, lineage, design system or guide.", _read, True, False),
         ("pulse_list", "List work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),

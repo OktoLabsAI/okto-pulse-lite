@@ -159,6 +159,31 @@ head leaves the Board on its pinned revision until adoption succeeds.
 
 [Guideline transport comparison](../inventory/r5-guideline-transport-parity.json).
 
+## Design System catalog and board pins
+
+Read a catalog item with `pulse_read` using `target_type=design_system`,
+the legacy `design_system_id` as `target_id` and the authorized `board_id`.
+The response carries the native record as `result`, the catalog's numeric
+version as `revision` and the item ID as provenance. The default `full`
+profile returns the structured payload. `summary` reports payload availability,
+while `detail` and the compatibility profile `legacy` also carry the payload.
+The native catalog read treats inaccessible and missing items alike.
+
+The previous Board-effective lookup maps to `pulse_read` with
+`target_type=context`. Its `design_system.effective` object distinguishes the
+active board link or inherited default snapshot, pinned version, current
+catalog version, resolvability and gate mandate. After a catalog edit,
+the catalog can be newer than the Board pin. Use the version reported by
+the Board context when submitting a mockup under its validation policy.
+
+The retained REST catalog uses its existing summary cursor pages and scoped
+detail profiles. Create and update keep the structured payload and the native
+version rule. Legacy link and unlink map to `patch.design_system` in
+`pulse_project_save`, with a string ID to link and null to remove the explicit
+link. REST applies the existing Board operations. Template default changes
+use the operator's REST route and the original global active-catalog rule.
+[Field mappings and transport evidence](../inventory/r5-design-system-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

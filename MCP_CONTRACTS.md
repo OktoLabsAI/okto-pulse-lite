@@ -102,7 +102,7 @@ The dashboard uses its existing generation-wide count at
 
 ## Verified read operations
 
-- `pulse_read` resolves a board-scoped entity or context and reads versioned
+- `pulse_read` resolves a board-scoped entity, Design System catalog item or context and reads versioned
   operational guides. The paginated lineage profile uses the Core lineage
   query. The `dependencies` profile uses the application's lineage overlay
   as a single bounded snapshot and retains edge direction and identity.

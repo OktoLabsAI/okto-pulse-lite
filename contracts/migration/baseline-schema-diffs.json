@@ -3901,15 +3901,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "payload",
-      "scope",
-      "status",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/design-systems",
+    "rest_field_mapping": {
+      "board_id": "body.board_id for inline entries; the global catalog uses the local operator principal",
+      "title": "body.title",
+      "scope": "body.scope, defaults to global",
+      "payload": "body.payload, retains the native structured object or null",
+      "status": "body.status, defaults to active"
+    }
   },
   "okto_pulse_create_guideline": {
     "destination": "REST/UI-only",
@@ -5082,12 +5085,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "design_system_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/design-systems/{design_system_id}",
+    "rest_field_mapping": {
+      "board_id": "query.board_id for Board-scoped authorization",
+      "design_system_id": "path.design_system_id"
+    }
   },
   "okto_pulse_delete_ideation": {
     "destination": "REST/UI-only",
@@ -6482,7 +6488,12 @@
       "target_id",
       "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/design-system",
+    "rest_field_mapping": {
+      "board_id": "path.board_id or Lite board_id with target_type=context"
+    }
   },
   "okto_pulse_get_board_guidelines": {
     "destination": "pulse_read",
@@ -7222,9 +7233,7 @@
       "board_id",
       "profile"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "design_system_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "limit",
@@ -7233,7 +7242,14 @@
       "target_id",
       "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/design-systems/{design_system_id}",
+    "rest_field_mapping": {
+      "board_id": "query.board_id for the authorized Board; Lite requires board_id",
+      "design_system_id": "path.design_system_id; Lite pulse_read uses target_id with target_type=design_system",
+      "profile": "query.profile or Lite profile, defaults to full; summary omits payload"
+    }
   },
   "okto_pulse_get_guideline_impact": {
     "destination": "REST/UI-only",
@@ -10974,15 +10990,19 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "design_system_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/boards/{board_id}/design-system",
+    "rest_field_mapping": {
+      "board_id": "path.board_id or Lite board_id",
+      "design_system_id": "body.design_system_id or Lite pulse_project_save patch.design_system"
+    }
   },
   "okto_pulse_link_code_evidence": {
     "destination": "REST/UI-only",
@@ -12068,15 +12088,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "cursor",
-      "limit",
-      "profile",
-      "scope"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/design-systems",
+    "rest_field_mapping": {
+      "board_id": "query.board_id selects the authorized Board for inline entries",
+      "scope": "query.scope, defaults to global",
+      "limit": "query.limit, defaults to 50",
+      "cursor": "query.cursor, omitted for the first page",
+      "profile": "query.profile accepts summary"
+    }
   },
   "okto_pulse_list_guideline_impact_items": {
     "destination": "REST/UI-only",
@@ -18556,16 +18579,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "design_system_id",
-      "gate_mode",
-      "snapshot",
-      "template_id",
-      "version"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/default-board-configurations/{template_id}/design-system",
+    "rest_field_mapping": {
+      "board_id": "Native MCP authentication context. The global REST catalogue uses the local operator principal.",
+      "template_id": "path.template_id",
+      "design_system_id": "body.design_system_id",
+      "gate_mode": "body.gate_mode, defaults to off",
+      "version": "optional body.version",
+      "snapshot": "optional body.snapshot"
+    }
   },
   "okto_pulse_set_ideation_ambiguity_gate_skip": {
     "destination": "REST/UI-only",
@@ -20800,7 +20826,12 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/boards/{board_id}/design-system",
+    "rest_field_mapping": {
+      "board_id": "path.board_id or Lite board_id with patch.design_system=null"
+    }
   },
   "okto_pulse_unlink_code_evidence": {
     "destination": "REST/UI-only",
@@ -21277,15 +21308,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "design_system_id",
-      "payload",
-      "status",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-design-system-transport-parity.json",
+    "rest_method": "PATCH",
+    "rest_path": "/api/v1/design-systems/{design_system_id}",
+    "rest_field_mapping": {
+      "board_id": "query.board_id for Board-scoped authorization",
+      "design_system_id": "path.design_system_id",
+      "title": "body.title",
+      "payload": "body.payload",
+      "status": "body.status"
+    }
   },
   "okto_pulse_update_ideation": {
     "destination": "pulse_discovery_save",

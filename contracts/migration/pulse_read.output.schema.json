@@ -161,6 +161,9 @@
               "$ref": "#/$defs/LiteLifecycleState"
             },
             {
+              "$ref": "#/$defs/LiteDesignSystemItem"
+            },
+            {
               "type": "object",
               "properties": {
                 "resource": {
@@ -6023,6 +6026,144 @@
       ],
       "title": "LiteDesignSystemContext",
       "type": "object"
+    },
+    "LiteDesignSystemItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "global",
+            "inline"
+          ]
+        },
+        "board_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "active",
+            "draft",
+            "archived"
+          ]
+        },
+        "owner_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "summary",
+            "detail",
+            "full",
+            "legacy"
+          ]
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payload_available": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scope",
+        "board_id",
+        "title",
+        "version",
+        "status",
+        "owner_id",
+        "created_at",
+        "updated_at",
+        "profile"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "summary"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "payload_available"
+            ],
+            "not": {
+              "required": [
+                "payload"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "payload"
+            ],
+            "not": {
+              "required": [
+                "payload_available"
+              ]
+            }
+          }
+        }
+      ]
     },
     "LiteDesignSystemReference": {
       "additionalProperties": false,

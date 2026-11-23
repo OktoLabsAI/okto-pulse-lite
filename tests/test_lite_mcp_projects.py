@@ -1,6 +1,9 @@
 import asyncio
+from types import SimpleNamespace
 
+from fastapi import FastAPI
 from fastmcp import Client
+from httpx import ASGITransport, AsyncClient
 import pytest
 from sqlalchemy import select
 
@@ -22,7 +25,9 @@ from pulse_lite.adapters.relational_effects import register_community_relational
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Agent, AgentBoard, Board, ChecklistBindingRow
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
-from pulse_lite.auth import LOCAL_OPERATOR_ID
+from pulse_lite.api.auth_deps import get_current_principal
+from pulse_lite.api.design_systems import router as design_system_router
+from pulse_lite.auth import LOCAL_OPERATOR_ID, LocalAuthProvider
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
 
@@ -65,6 +70,12 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
         async with uows(actor=agent) as uow:
             return await resolve_granted_board(uow, agent, board_id)
 
+    app = FastAPI()
+    app.include_router(design_system_router)
+    app.state.runtime_composition = SimpleNamespace(uow_factory=uows)
+    principal = await LocalAuthProvider().authenticate(None)
+    app.dependency_overrides[get_current_principal] = lambda: principal
+
     try:
         await initialize_current_schema(runtime.engine, current_schema_contract())
         async with runtime.session_factory.begin() as session:
@@ -77,7 +88,10 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             session.add(AgentBoard(board_id="foreign", agent_id="creator", granted_by="someone"))
 
         async with uows(actor=owner) as uow:
-            design = await uow.services.design_systems.create_design_system(owner.actor_id, title="House design")
+            design_payload = {"content": "Prefer accessible prompts.", "tokens": {"color": {"accent": "#154d61"}}}
+            design = await uow.services.design_systems.create_design_system(
+                owner.actor_id, title="House design", payload=design_payload,
+            )
             guideline = await uow.services.guidelines.create_guideline(owner.actor_id, GuidelineCreate(
                 title="Accessibility", content="Provide an accessible name for each control.", scope="global",
             ))
@@ -86,7 +100,10 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             await uow.commit()
 
         host = build_lite_mcp_host(authorize, lambda actor: uows(actor=actor), resolve_global_actor=resolve_global)
-        async with Client(host) as client:
+        async with (
+            Client(host) as client,
+            AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest,
+        ):
             async def call(name="pulse_project_save", *, error=None, **params):
                 reply = await client.call_tool_mcp(name, params)
                 if error:
@@ -127,6 +144,22 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             context = (await call("pulse_read", board_id=board_id, target_type="context"))["result"]
             assert context["design_system"]["effective"]["design_system_id"] == design.id
             assert context["effective_guidelines"][0]["id"] == guideline_id
+            catalog_read = {"board_id": board_id, "target_type": "design_system", "target_id": design.id}
+            full = await call("pulse_read", **catalog_read)
+            assert full["result"]["payload"] == design_payload
+            assert full["revision"] == full["result"]["version"] == 1
+            assert full["provenance"] == [{"type": "design_system", "id": design.id}]
+            design_path = f"/design-systems/{design.id}"
+            native_detail = await rest.get(design_path, params={"board_id": board_id})
+            assert native_detail.status_code == 200, native_detail.text
+            assert native_detail.json() == full["result"]
+            summary = await call("pulse_read", **catalog_read, profile="summary")
+            assert summary["result"]["payload_available"] is True and "payload" not in summary["result"]
+            for profile in ("detail", "legacy"):
+                item = await call("pulse_read", **catalog_read, profile=profile)
+                assert item["result"] == {**full["result"], "profile": profile}
+            await call("pulse_read", **catalog_read, limit=1, error="VALIDATION_ERROR")
+            await call("pulse_read", **{**catalog_read, "board_id": "foreign"}, error="NOT_FOUND")
 
             scoped = await authorize(board_id)
             async with uows(actor=scoped) as uow:
@@ -145,6 +178,17 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             assert edited["board"]["description"] == "Retained description"
             assert not edited["effective_policy"]["require_task_validation"]
             assert (await read())["revision"] == edited["revision"]
+
+            new_payload = {**design_payload, "components": {"button": {"label": "Required"}}}
+            changed_catalog = await rest.patch(design_path, params={"board_id": board_id}, json={"payload": new_payload})
+            assert changed_catalog.status_code == 200, changed_catalog.text
+            updated_catalog = await call("pulse_read", **catalog_read)
+            assert updated_catalog["result"]["payload"] == new_payload
+            assert updated_catalog["revision"] == changed_catalog.json()["version"] == 2
+            context = (await call("pulse_read", board_id=board_id, target_type="context"))["result"]
+            effective = context["design_system"]["effective"]
+            assert effective["pinned_version"] == 1 and effective["catalog_version"] == 2
+            assert effective["version_is_current"] is False
 
             async with uows(actor=owner) as uow:
                 await UpdateBoardUseCase().execute(

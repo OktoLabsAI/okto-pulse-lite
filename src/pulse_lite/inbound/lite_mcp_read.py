@@ -12,6 +12,7 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
 from core.application.use_cases.ideations_crud import GetIdeationCommand, GetIdeationUseCase
 from core.application.use_cases.lineage_query import LineageCommand, LineageUseCase, require_lineage_read
+from core.application.use_cases.mcp_admin_validation_analytics import McpGetDesignSystemCommand, McpGetDesignSystemUseCase
 from core.application.use_cases.operational_rest import GetLineageGraphCommand, GetLineageGraphUseCase
 from core.application.use_cases.refinements_crud import GetRefinementCommand, GetRefinementUseCase
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase
@@ -23,6 +24,7 @@ from core.models.schemas import (
 from core.repositories import PulseUnitOfWork
 from core.ports.lineage_query import MAX_LINEAGE_BYTES
 from core.ports.traceability import TraceabilityReadError
+from core.services.design_system import DesignSystemError
 from pulse_lite.adapters.lite_operational_resources import read_operational_resource
 
 
@@ -119,6 +121,27 @@ async def read_lineage(
         "result": graph.model_dump(mode="json"),
         "revision": graph.projection_freshness.source_checkpoint,
         "provenance": [{"type": subject_type, "id": subject_id}],
+    }
+
+
+async def read_design_system(
+    *, board_id: str, target_id: str, actor: ActorContext, uow: PulseUnitOfWork, profile: str,
+) -> dict:
+    await uow.begin_consistent_read()
+    await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
+    try:
+        catalog_item = await McpGetDesignSystemUseCase().execute(
+            McpGetDesignSystemCommand(board_id, target_id, profile=profile), actor=actor, uow=uow,
+        )
+    except DesignSystemError as exc:
+        if exc.status_code == 404:
+            raise EntityNotFoundError("design_system", target_id) from exc
+        raise
+    result = catalog_item.data
+    return {
+        "result": result,
+        "revision": result["version"],
+        "provenance": [{"type": "design_system", "id": result["id"]}],
     }
 
 

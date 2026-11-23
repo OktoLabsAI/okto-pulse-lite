@@ -797,9 +797,16 @@ DISCOVERY_DETAIL_REST = {
     for kind in ("ideation", "refinement")
 }
 DISCOVERY_DETAIL_TEST = "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
-LITE_KNOWLEDGE_ERROR_FILES = {
-    "src/pulse_lite/inbound/lite_mcp_errors.py": "LiteToolError",
-    "src/pulse_lite/adapters/lite_mcp_host.py": "_LiteTool",
+LITE_MCP_FILE_DELTAS = {
+    "src/pulse_lite/inbound/lite_mcp_errors.py": (
+        "LiteToolError", "M02/K09/K17/A1-08",
+        "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
+    ),
+    "src/pulse_lite/adapters/lite_mcp_host.py": (
+        "_LiteTool, _read", "M02/M09/K08/K09/K15/K17/A1-08/A1-14",
+        "Preserve the native Knowledge governance rejection and field issues in Lite MCP. "
+        "Dispatch scoped Design System catalog reads through pulse_read.",
+    ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
 LITE_RESOURCE_SAVE_AUTHORITY = "M02/K09/K15/K17/A1-08/A1-09/A1-10"
@@ -952,9 +959,58 @@ GUIDELINE_POLICY_PATH = f"{BOARD_GUIDELINES_PATH}/{{guideline_id}}"
 GUIDELINE_IMPACT_PATH = f"{GUIDELINE_POLICY_PATH}/impact-previews"
 SEMANTIC_ASSESSMENT_PATH = "/api/v1/boards/{board_id}/semantic-guideline-assessments"
 GUIDELINE_TRANSPORT_TEST = "inventory/r5-guideline-transport-parity.json"
+DESIGN_SYSTEM_TRANSPORT_TEST = "inventory/r5-design-system-transport-parity.json"
+DESIGN_SYSTEM_CATALOG = "/api/v1/design-systems"
+DESIGN_SYSTEM_DETAIL = f"{DESIGN_SYSTEM_CATALOG}/{{design_system_id}}"
+DESIGN_SYSTEM_BOARD = "/api/v1/boards/{board_id}/design-system"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "create_design_system": (
+        (f"POST:{DESIGN_SYSTEM_CATALOG}",),
+        "native structured payload, global or inline scope and initial catalog version",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "list_design_systems": (
+        (f"GET:{DESIGN_SYSTEM_CATALOG}",),
+        "summary-only owner- or Board-scoped catalog with bounded cursor pages",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "get_design_system": (
+        (f"GET:{DESIGN_SYSTEM_DETAIL}",),
+        "scoped summary and payload-bearing catalog profiles with the native version; Lite reads the same catalog record",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "update_design_system": (
+        (f"PATCH:{DESIGN_SYSTEM_DETAIL}",),
+        "partial catalog edits and native version increments for payload or title changes",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "delete_design_system": (
+        (f"DELETE:{DESIGN_SYSTEM_DETAIL}",),
+        "native scoped catalog deletion and indistinguishable missing or foreign records",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "link_board_design_system": (
+        (f"POST:{DESIGN_SYSTEM_BOARD}",),
+        "one explicit active Board link pinned to the saved catalog version",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "unlink_board_design_system": (
+        (f"DELETE:{DESIGN_SYSTEM_BOARD}",),
+        "explicit link removal with the native default snapshot fallback",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "get_board_design_system": (
+        (f"GET:{DESIGN_SYSTEM_BOARD}",),
+        "effective link or snapshot with distinct pinned and catalog versions, gate and resolvability",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
+    "set_default_design_system": (
+        ("POST:/api/v1/default-board-configurations/{template_id}/design-system",),
+        "global active default and canonical gate with copy-on-write on an active template",
+        DESIGN_SYSTEM_TRANSPORT_TEST,
+    ),
     "list_guidelines": (
         ("GET:/api/v1/guidelines",),
         "global catalog with offset, limit and tag; REST returns the native list",
@@ -3162,11 +3218,10 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         "authority": KG_COGNITIVE_PENDING_LIST_DELTA[0],
         "justification": KG_COGNITIVE_PENDING_LIST_DELTA[1],
     })
-    for path, symbol in LITE_KNOWLEDGE_ERROR_FILES.items():
+    for path, (symbol, authority, justification) in LITE_MCP_FILE_DELTAS.items():
         matrix.append({
             "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": symbol,
-            "disposition": "MODIFY", "authority": "M02/K09/K17/A1-08",
-            "justification": "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
+            "disposition": "MODIFY", "authority": authority, "justification": justification,
         })
     matrix.append({
         "id": f"files:lite:{LITE_RESOURCE_SAVE_FILE}", "repository": "lite", "path": LITE_RESOURCE_SAVE_FILE,

@@ -1,7 +1,10 @@
 # Project resources
 
 Use `pulse_read` with `target_type: context` for effective guidelines and the
-design system pin. Read the pinned guideline text at
+design system pin. Read linked catalog content with `target_type: design_system`
+and the Design System ID as `target_id`. Check `pinned_version` and
+`catalog_version` in the Board context before authoring a mockup.
+Read the pinned guideline text at
 `GET /api/v1/boards/{board_id}/guidelines/{id}/revisions/{content_ref}`.
 Create boards with `pulse_project_save` and a unique
 request ID. The `project` profile returns the edit revision. Adopt guidelines

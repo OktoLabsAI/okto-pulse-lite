@@ -116,7 +116,8 @@
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/design-system": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/guidelines/{guideline_id}": {
@@ -185,7 +186,8 @@
     "api_routes:community:DELETE:/api/v1/design-systems/{design_system_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}": {
@@ -625,7 +627,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/design-system": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/guidelines": {
@@ -1037,7 +1040,8 @@
     "api_routes:community:GET:/api/v1/design-systems": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/design-systems/export": {
@@ -1049,7 +1053,8 @@
     "api_routes:community:GET:/api/v1/design-systems/{design_system_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/design-systems/{design_system_id}/export": {
@@ -1710,7 +1715,8 @@
     "api_routes:community:PATCH:/api/v1/design-systems/{design_system_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/ideations/{ideation_id}": {
@@ -1939,7 +1945,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/design-system": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/entity-exports/{entity_type}/{entity_id}/download": {
@@ -2269,7 +2276,8 @@
     "api_routes:community:POST:/api/v1/default-board-configurations/{template_id}/design-system": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/default-board-configurations/{template_id}/guidelines": {
@@ -2281,7 +2289,8 @@
     "api_routes:community:POST:/api/v1/design-systems": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/design-systems/import": {
@@ -41595,7 +41604,8 @@
     "files:lite:src/pulse_lite/adapters/lite_mcp_host.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-knowledge-resources-verification.json"
+        "inventory/r5-knowledge-resources-verification.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -48762,7 +48772,8 @@
     "mcp_tools:core:okto_pulse_create_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_guideline": {
@@ -48849,7 +48860,8 @@
     "mcp_tools:core:okto_pulse_delete_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_ideation": {
@@ -49034,7 +49046,8 @@
     "mcp_tools:core:okto_pulse_get_board_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_board_guidelines": {
@@ -49135,7 +49148,8 @@
     "mcp_tools:core:okto_pulse_get_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_guideline_impact": {
@@ -49576,7 +49590,8 @@
     "mcp_tools:core:okto_pulse_link_board_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_code_evidence": {
@@ -49711,7 +49726,8 @@
     "mcp_tools:core:okto_pulse_list_design_systems": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_guideline_impact_items": {
@@ -50077,7 +50093,8 @@
     "mcp_tools:core:okto_pulse_set_default_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_set_ideation_ambiguity_gate_skip": {
@@ -50168,7 +50185,8 @@
     "mcp_tools:core:okto_pulse_unlink_board_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_unlink_code_evidence": {
@@ -50213,7 +50231,8 @@
     "mcp_tools:core:okto_pulse_update_design_system": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_ideation": {

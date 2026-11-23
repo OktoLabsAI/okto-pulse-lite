@@ -40,14 +40,17 @@
         "context",
         "lineage",
         "resource",
-        "knowledge_proposal"
+        "knowledge_proposal",
+        "design_system"
       ]
     },
     "profile": {
       "type": "string",
       "enum": [
         "summary",
+        "detail",
         "full",
+        "legacy",
         "effective",
         "dependencies",
         "questions",
@@ -351,6 +354,45 @@
         "properties": {
           "profile": {
             "const": "full"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "design_system"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "profile": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "detail",
+              "full",
+              "legacy"
+            ]
           }
         },
         "not": {

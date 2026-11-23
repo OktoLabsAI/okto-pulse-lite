@@ -567,6 +567,14 @@ the full record with the text. Payloads consisting solely of `content` still
 open in the plain-text editor. The existing REST payload, version fields,
 catalog scopes and board pins serve both authoring forms.
 
+`lite_mcp_host.py` dispatches the Design System catalog projection to
+`lite_mcp_read.py`. The command uses the existing scoped catalog use case
+and returns its native payload and version. `lite_mcp_access.py` enables
+the existing Design System read capability after Board assignment checks.
+The Board context reports the pin and catalog version separately so an
+agent can detect when the catalog version has advanced.
+[Transport evidence](../inventory/r5-design-system-transport-parity.json).
+
 ## Lineage from nested entity details
 
 `LineageGraphModal.tsx` previously put the graph and the entity detail at the

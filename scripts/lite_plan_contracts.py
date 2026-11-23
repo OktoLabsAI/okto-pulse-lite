@@ -8,6 +8,7 @@ import json
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
+    DESIGN_SYSTEM_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
     VERIFIED_FORMAL_REMOVALS,
@@ -102,6 +103,46 @@ CHECKLIST_REST_FIELDS = {
 
 
 REST_FIELD_VERIFICATION = {
+    "create_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "body.board_id for inline entries; the global catalog uses the local operator principal",
+        "title": "body.title", "scope": "body.scope, defaults to global",
+        "payload": "body.payload, retains the native structured object or null",
+        "status": "body.status, defaults to active",
+    }),
+    "list_design_systems": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "query.board_id selects the authorized Board for inline entries",
+        "scope": "query.scope, defaults to global", "limit": "query.limit, defaults to 50",
+        "cursor": "query.cursor, omitted for the first page", "profile": "query.profile accepts summary",
+    }),
+    "get_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "query.board_id for the authorized Board; Lite requires board_id",
+        "design_system_id": "path.design_system_id; Lite pulse_read uses target_id with target_type=design_system",
+        "profile": "query.profile or Lite profile, defaults to full; summary omits payload",
+    }),
+    "update_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "query.board_id for Board-scoped authorization",
+        "design_system_id": "path.design_system_id", "title": "body.title", "payload": "body.payload",
+        "status": "body.status",
+    }),
+    "delete_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "query.board_id for Board-scoped authorization", "design_system_id": "path.design_system_id",
+    }),
+    "link_board_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "path.board_id or Lite board_id",
+        "design_system_id": "body.design_system_id or Lite pulse_project_save patch.design_system",
+    }),
+    "unlink_board_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "path.board_id or Lite board_id with patch.design_system=null",
+    }),
+    "get_board_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": "path.board_id or Lite board_id with target_type=context",
+    }),
+    "set_default_design_system": (DESIGN_SYSTEM_TRANSPORT_TEST, {
+        "board_id": DEFAULT_BOARD_AUTH_CONTEXT,
+        "template_id": "path.template_id", "design_system_id": "body.design_system_id",
+        "gate_mode": "body.gate_mode, defaults to off", "version": "optional body.version",
+        "snapshot": "optional body.snapshot",
+    }),
     **{
         f"get_{kind}": (DISCOVERY_DETAIL_EVIDENCE, {
             "board_id": "the Board resolved and authorized from the subject entity",
@@ -298,6 +339,7 @@ REST_FIELD_VERIFICATION = {
 IDENTIFIER = {"type": "string", "minLength": 1, "maxLength": 255}
 TEXT = {"type": "string", "minLength": 1}
 REVISION = {"type": "integer", "minimum": 0}
+DESIGN_SYSTEM_PROFILES = ("summary", "detail", "full", "legacy")
 SHA256 = {"type": "string", "pattern": "^[0-9a-f]{64}$"}
 CURSOR = {"type": "string", "minLength": 1, "maxLength": 2048}
 LIMIT = {"type": "integer", "minimum": 1, "maximum": 100, "default": 25}
@@ -901,8 +943,8 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal"),
-            "profile": choices("summary", "full", "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native"),
+            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native"),
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
             "resource_type": choices(*RESOURCE_PARENT_TYPES),
         }, "board_id", "target_type", allOf=[
@@ -964,6 +1006,13 @@ def input_for(models: dict, tools: dict) -> dict:
                 "if": {"properties": {"target_type": constant("knowledge_proposal")}, "required": ["target_type"]},
                 "then": {
                     "required": ["target_id"], "properties": {"profile": constant("full")},
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                },
+            },
+            {
+                "if": {"properties": {"target_type": constant("design_system")}},
+                "then": {
+                    "required": ["target_id"], "properties": {"profile": choices(*DESIGN_SYSTEM_PROFILES)},
                     "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                 },
             },
@@ -1086,6 +1135,18 @@ def lite_models() -> dict:
             "verification": nullable(ref("RequirementVerification")),
         }, "text"),
         "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
+        "LiteDesignSystemItem": closed({
+            "id": IDENTIFIER, "scope": choices("global", "inline"), "board_id": nullable(IDENTIFIER),
+            "title": TEXT, "version": {"type": "integer", "minimum": 1},
+            "status": choices("active", "draft", "archived"), "owner_id": IDENTIFIER,
+            "created_at": nullable(TEXT), "updated_at": nullable(TEXT),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES),
+            "payload": nullable({"type": "object"}), "payload_available": {"type": "boolean"},
+        }, "id", "scope", "board_id", "title", "version", "status", "owner_id", "created_at", "updated_at", "profile", allOf=[{
+            "if": {"properties": {"profile": constant("summary")}},
+            "then": {"required": ["payload_available"], "not": {"required": ["payload"]}},
+            "else": {"required": ["payload"], "not": {"required": ["payload_available"]}},
+        }]),
         "LiteDependencyGraph": closed({
             "board_id": IDENTIFIER, "view": constant("dependency"), "dependency_scope": constant("lineage"),
             "selected": ref("LiteGraphSelection"),
@@ -1289,7 +1350,7 @@ def output_for() -> dict:
         "pulse_read": {
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
-                ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"),
+                ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
                 *(ref(name) for name in (
