@@ -27,3 +27,7 @@ and `profile: "evaluations"`. Use `evaluation_id` for one record, or use
 `expected_revision` to `pulse_transition` with `submit_evaluation` and an
 `evaluation` payload, or with `delete_evaluation` and your own `evaluation_id`.
 Both actions require a `request_id`. The Spec stays in its current state.
+
+Read planning context with `pulse_read`, `target_type: "spec"` and
+`profile: "context"`. The default is `context.profile: "summary"`. Use
+`"detail"` or `"full"` for requirements, native references and gate readiness.

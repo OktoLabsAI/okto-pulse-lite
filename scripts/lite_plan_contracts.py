@@ -10,6 +10,7 @@ from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
+    PLANNING_CONTEXT_TRANSPORT_TEST,
     SPEC_EVALUATION_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
@@ -120,6 +121,17 @@ SPEC_EVALUATION_LITE_FIELDS = {
         "board_id": "board_id", "spec_id": "entity_ref.id", **{field: f"evaluation.{field}" for field in SPEC_EVALUATION_INPUT_FIELDS},
     },
     "delete_spec_evaluation": {"board_id": "board_id", "spec_id": "entity_ref.id", "evaluation_id": "evaluation_id"},
+}
+
+PLANNING_CONTEXT_LITE_FIELDS = {
+    f"get_{kind}_context": {
+        "board_id": "board_id", f"{kind}_id": "target_id",
+        **{field: f"context.{field}" for field in (
+            "profile", "include_knowledge", "include_mockups", "include_qa", "include_architecture",
+        )},
+        **({"include_superseded": "context.include_superseded"} if kind == "spec" else {}),
+    }
+    for kind in ("ideation", "refinement", "spec")
 }
 
 REST_FIELD_VERIFICATION = {
@@ -1041,11 +1053,27 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context"),
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
             "resource_type": choices(*RESOURCE_PARENT_TYPES),
             "evaluation_id": IDENTIFIER, "view": choices("all", "current", "previous"), "offset": REVISION,
+            "context": closed({
+                "profile": choices("summary", "detail", "full"), "include_knowledge": BOOLEAN,
+                "include_mockups": BOOLEAN, "include_qa": BOOLEAN, "include_architecture": BOOLEAN,
+                "include_superseded": BOOLEAN,
+            }),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"profile": constant("context")}, "required": ["profile"]},
+                "then": {
+                    "properties": {"target_type": choices("ideation", "refinement", "spec")},
+                    "required": ["target_id"],
+                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                    "if": {"properties": {"target_type": choices("ideation", "refinement")}},
+                    "then": {"properties": {"context": {"not": {"required": ["include_superseded"]}}}},
+                },
+                "else": {"not": {"required": ["context"]}},
+            },
             {
                 "if": {"properties": {"profile": constant("evaluations")}, "required": ["profile"]},
                 "then": {
@@ -1141,7 +1169,7 @@ def input_for(models: dict, tools: dict) -> dict:
                         "target_type": choices("story", "ideation", "refinement", "spec", "task", "test", "bug"),
                     },
                     "required": ["target_type"],
-                    "not": {"properties": {"profile": constant("evaluations")}, "required": ["profile"]},
+                    "not": {"properties": {"profile": choices("evaluations", "context")}, "required": ["profile"]},
                 },
                 "then": {
                     "required": ["target_id"],
@@ -1449,6 +1477,17 @@ def output_for() -> dict:
         "limit": {"type": "integer", "minimum": 1, "maximum": 100}, "view": choices("all", "current", "previous"),
         "active_count": REVISION, "previous_count": REVISION,
     }
+    projection_metadata = {
+        "profile": choices("summary", "detail", "full"), "outcome": constant("ok"),
+        "payload_bytes": REVISION, "truncated": BOOLEAN, "omitted_count": REVISION, "deduped_count": REVISION,
+        "follow_up": array(closed({"rel": IDENTIFIER, "target_ref": TEXT}, "rel", "target_ref")),
+    }
+    planning_context = closed({
+        "id": IDENTIFIER, "board_id": IDENTIFIER, "title": TEXT, "status": IDENTIFIER,
+        "edition": REVISION, "version": REVISION,
+        "projection": closed(projection_metadata, *projection_metadata),
+        "resolved_references": {"type": "object"}, "gate_readiness": {"type": "object"},
+    }, "id") | {"additionalProperties": True}
     outcomes = array(ref("LiteGateResult"))
     next_guide = closed({
         "target": ref("LiteEntityReference"), "revision": REVISION, "lifecycle": IDENTIFIER,
@@ -1481,6 +1520,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
+                planning_context,
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
                 closed(resource_save_output(), "resource", "revision", "preview"),
                 closed({"board": ref("BoardSummary"), "effective_policy": ref("BoardSettings")}, "board", "effective_policy"),
@@ -1881,6 +1921,14 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
                 verification=SPEC_EVALUATION_TRANSPORT_TEST,
+            )
+        if short_name in PLANNING_CONTEXT_LITE_FIELDS:
+            fields = PLANNING_CONTEXT_LITE_FIELDS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                verification=PLANNING_CONTEXT_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

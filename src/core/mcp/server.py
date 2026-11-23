@@ -11,7 +11,7 @@ import re
 import warnings
 import uuid as _uuid
 from collections.abc import Mapping
-from contextlib import AsyncExitStack
+from contextlib import AsyncExitStack, nullcontext
 from dataclasses import replace as dataclass_replace
 from datetime import datetime
 from core.models.bug_clusters import BugClustersRequest
@@ -35,7 +35,8 @@ from core.runtime_context import (
     runtime_state,
 )
 
-from core.application.use_cases.base import PermissionDeniedError
+from core.application.use_cases.base import ActorContext, PermissionDeniedError
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 from core.application.history_pagination import (
     HistoryReadValidationError,
 )
@@ -1981,6 +1982,12 @@ def _mcp_architecture_conflict_error(exc: Any) -> str:
 
 def _mcp_entity_not_found_error(exc: Any) -> str:
     return json.dumps({"error": f"{exc.entity_type} not found"})
+
+
+def _planning_context_uow(actor: ActorContext, existing: PulseUnitOfWork | None):
+    if existing is not None:
+        return nullcontext(existing)
+    return get_unit_of_work_factory_for_mcp()(actor=actor)
 
 
 async def _mcp_architecture_for_parent(
@@ -6978,6 +6985,31 @@ async def okto_pulse_get_ideation_context(
     if perm_err:
         return _perm_error(perm_err)
 
+    from core.inbound.mcp_adapter import MCPAdapterContract
+
+    return await read_native_ideation_context(
+        board_id, ideation_id, actor=MCPAdapterContract.actor(ctx, board_id=board_id),
+        include_knowledge=include_knowledge,
+        include_mockups=include_mockups,
+        include_qa=include_qa,
+        include_architecture=include_architecture,
+        profile=profile,
+    )
+
+
+async def read_native_ideation_context(
+    board_id: str,
+    ideation_id: str,
+    *,
+    actor: ActorContext,
+    uow: PulseUnitOfWork | None = None,
+    include_knowledge: bool = True,
+    include_mockups: bool = True,
+    include_qa: bool = True,
+    include_architecture: bool = True,
+    profile: str = "full",
+) -> str:
+    """Build the native ideation projection with an authenticated scoped actor."""
     _inc_kb = _require_boolean(include_knowledge)
     _inc_mockups = _require_boolean(include_mockups)
     _inc_qa = _require_boolean(include_qa)
@@ -6988,15 +7020,13 @@ async def okto_pulse_get_ideation_context(
         McpGetIdeationUseCase,
     )
     from core.application.use_cases.base import EntityNotFoundError
-    from core.inbound.mcp_adapter import MCPAdapterContract
 
     # MCP-FU6 strangler (ideation get_context, VARIANT): reuses McpGetIdeationUseCase
     # (board-scope + get); the heavy aggregation below stays in the adapter over
     # The presentation projection still uses the F12 legacy adapter context.
-    actor = MCPAdapterContract.actor(ctx, board_id=board_id)
     async with AsyncExitStack() as stack:
         uow = await stack.enter_async_context(
-            get_unit_of_work_factory_for_mcp()(actor=actor)
+            _planning_context_uow(actor, uow)
         )
         try:
             ideation = (
@@ -7083,7 +7113,7 @@ async def okto_pulse_get_ideation_context(
         architecture_designs: list[dict[str, Any]] = []
         if _inc_architecture:
             architecture_designs = await _mcp_architecture_for_parent(
-                uow.services, "ideation", ideation_id, permissions=ctx.permissions
+                uow.services, "ideation", ideation_id, permissions=actor.permissions
             )
             result["architecture_designs"] = architecture_designs
 
@@ -8218,6 +8248,31 @@ async def okto_pulse_get_refinement_context(
     if perm_err:
         return _perm_error(perm_err)
 
+    from core.inbound.mcp_adapter import MCPAdapterContract
+
+    return await read_native_refinement_context(
+        board_id, refinement_id, actor=MCPAdapterContract.actor(ctx, board_id=board_id),
+        include_knowledge=include_knowledge,
+        include_mockups=include_mockups,
+        include_qa=include_qa,
+        include_architecture=include_architecture,
+        profile=profile,
+    )
+
+
+async def read_native_refinement_context(
+    board_id: str,
+    refinement_id: str,
+    *,
+    actor: ActorContext,
+    uow: PulseUnitOfWork | None = None,
+    include_knowledge: bool = True,
+    include_mockups: bool = True,
+    include_qa: bool = True,
+    include_architecture: bool = True,
+    profile: str = "full",
+) -> str:
+    """Build the native refinement projection with an authenticated scoped actor."""
     _inc_kb = _require_boolean(include_knowledge)
     _inc_mockups = _require_boolean(include_mockups)
     _inc_qa = _require_boolean(include_qa)
@@ -8228,15 +8283,13 @@ async def okto_pulse_get_refinement_context(
         McpGetRefinementUseCase,
     )
     from core.application.use_cases.base import EntityNotFoundError
-    from core.inbound.mcp_adapter import MCPAdapterContract
 
     # MCP-FU6 strangler (refinement get_context, VARIANT): reuses McpGetRefinementUseCase
     # (board-scope + get); the heavy aggregation below stays in the adapter over
     # The presentation projection still uses the F12 legacy adapter context.
-    actor = MCPAdapterContract.actor(ctx, board_id=board_id)
     async with AsyncExitStack() as stack:
         uow = await stack.enter_async_context(
-            get_unit_of_work_factory_for_mcp()(actor=actor)
+            _planning_context_uow(actor, uow)
         )
         try:
             refinement = (
@@ -8317,7 +8370,7 @@ async def okto_pulse_get_refinement_context(
         architecture_designs: list[dict[str, Any]] = []
         if _inc_architecture:
             architecture_designs = await _mcp_architecture_for_parent(
-                uow.services, "refinement", refinement_id, permissions=ctx.permissions
+                uow.services, "refinement", refinement_id, permissions=actor.permissions
             )
             result["architecture_designs"] = architecture_designs
 
@@ -10590,6 +10643,33 @@ async def okto_pulse_get_spec_context(
     if perm_err:
         return _perm_error(perm_err)
 
+    from core.inbound.mcp_adapter import MCPAdapterContract
+
+    return await read_native_spec_context(
+        board_id, spec_id, actor=MCPAdapterContract.actor(ctx, board_id=board_id),
+        include_knowledge=include_knowledge,
+        include_mockups=include_mockups,
+        include_qa=include_qa,
+        include_architecture=include_architecture,
+        include_superseded=include_superseded,
+        profile=profile,
+    )
+
+
+async def read_native_spec_context(
+    board_id: str,
+    spec_id: str,
+    *,
+    actor: ActorContext,
+    uow: PulseUnitOfWork | None = None,
+    include_knowledge: bool = True,
+    include_mockups: bool = True,
+    include_qa: bool = True,
+    include_architecture: bool = True,
+    include_superseded: bool = False,
+    profile: str = "summary",
+) -> str:
+    """Build the native spec projection with an authenticated scoped actor."""
     from core.mcp.projection_envelope import (
         resolve_profile as _resolve_profile,
     )
@@ -10612,16 +10692,14 @@ async def okto_pulse_get_spec_context(
         McpGetSpecContextUseCase,
     )
     from core.application.use_cases.base import EntityNotFoundError
-    from core.inbound.mcp_adapter import MCPAdapterContract
 
     # MCP-FU6 strangler (spec VARIANT): board-scope + get_spec move into the pure
     # McpGetSpecContextUseCase; the heavy presentation aggregation below stays in the
     # adapter through the F12 legacy presentation context (server helpers /
     # gate_readiness stay here, NOT pushed into the core).
-    actor = MCPAdapterContract.actor(ctx, board_id=board_id)
     async with AsyncExitStack() as stack:
         uow = await stack.enter_async_context(
-            get_unit_of_work_factory_for_mcp()(actor=actor)
+            _planning_context_uow(actor, uow)
         )
         try:
             spec = (
@@ -10743,7 +10821,7 @@ async def okto_pulse_get_spec_context(
         }
         if (
             _mcp_check_permission(
-                ctx.permissions,
+                actor.permissions,
                 "spec.integration_requirements.read",
             )
             is None
@@ -10753,7 +10831,7 @@ async def okto_pulse_get_spec_context(
             )
         if (
             _mcp_check_permission(
-                ctx.permissions,
+                actor.permissions,
                 "spec.observability_requirements.read",
             )
             is None
@@ -10768,7 +10846,7 @@ async def okto_pulse_get_spec_context(
         architecture_designs: list[dict[str, Any]] = []
         if _inc_architecture:
             architecture_designs = await _mcp_architecture_for_parent(
-                uow.services, "spec", spec_id, permissions=ctx.permissions
+                uow.services, "spec", spec_id, permissions=actor.permissions
             )
             result["architecture_designs"] = architecture_designs
 
@@ -10830,38 +10908,38 @@ async def okto_pulse_get_spec_context(
             spec.board_id,
         )
         checklist_readiness: dict[str, Any] = {}
+        missing_checklist_binding = None
         if (
             _mcp_check_permission(
-                ctx.permissions,
+                actor.permissions,
                 "spec.checklist.read",
             )
             is None
         ):
-            from core.services.checklist import ChecklistService
+            from core.services.checklist import ChecklistPortContractError, ChecklistService
+            from core.services.gate_contracts import spec_checklist_snapshot_missing_error
 
-            checklist_gate = await ChecklistService().evaluate_spec_gate(
-                board_id=spec.board_id,
-                spec_id=spec.id,
-                persistence=uow.services.checklists,
-            )
-            checklist_currentness = checklist_gate.currentness
-            checklist_readiness = {
-                "checklist_mode": checklist_gate.mode.value,
-                "checklist_allowed": checklist_gate.allowed,
-                "checklist_reason": checklist_gate.reason,
-                "checklist_current": (
-                    None
-                    if checklist_currentness is None
-                    else checklist_currentness.current
-                ),
-                "checklist_stale_reasons": (
-                    ()
-                    if checklist_currentness is None
-                    else tuple(
-                        reason.value for reason in checklist_currentness.stale_reasons
-                    )
-                ),
-            }
+            try:
+                checklist_gate = await ChecklistService().evaluate_spec_gate(
+                    board_id=spec.board_id, spec_id=spec.id, persistence=uow.services.checklists,
+                )
+            except ChecklistPortContractError as exc:
+                if exc.code != "checklist_validation_binding_snapshot_missing":
+                    raise
+                missing_checklist_binding = spec_checklist_snapshot_missing_error(
+                    board_id=spec.board_id, spec_id=spec.id, current_status=spec.status.value,
+                ).to_dict()
+            else:
+                currentness = checklist_gate.currentness
+                checklist_readiness = {
+                    "checklist_mode": checklist_gate.mode.value,
+                    "checklist_allowed": checklist_gate.allowed,
+                    "checklist_reason": checklist_gate.reason,
+                    "checklist_current": currentness.current if currentness is not None else None,
+                    "checklist_stale_reasons": (
+                        tuple(reason.value for reason in currentness.stale_reasons) if currentness is not None else ()
+                    ),
+                }
         dependency_state = await uow.services.spec_dependencies.get_readiness(
             board_id=spec.board_id,
             spec_id=spec.id,
@@ -10898,6 +10976,12 @@ async def okto_pulse_get_spec_context(
             dependency_readiness=dependency_readiness,
             **checklist_readiness,
         )
+        if missing_checklist_binding is not None:
+            result["gate_readiness"]["spec_checklist"] = {
+                "mode": None, "allowed": False, "reason": missing_checklist_binding["code"],
+                "current": None, "stale_reasons": [], "enforcement_active": None,
+                "configuration_error": missing_checklist_binding,
+            }
         result["code_traceability"] = await _mcp_code_traceability_projection(
             uow=uow,
             actor=actor,

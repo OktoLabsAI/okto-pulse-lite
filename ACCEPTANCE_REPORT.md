@@ -864,8 +864,17 @@ The public Lite catalog can now read, submit and delete native decomposition
 evaluations. The deleting credential must own the record. Tests covered native
 REST history, current and previous editions, another Board, the default
 full-context gate, stale revisions, rollback and exact replay. Submission
-and deletion kept the Spec lifecycle state. A44 has 61 rows still pending.
+and deletion kept the Spec lifecycle state.
 [Spec evaluation transport evidence](inventory/r5-spec-evaluation-transport-parity.json).
+
+The Lite planning context reuses the original Ideation, Refinement and Spec
+projections. Wire tests compared the defaults, summary, detail and full
+profiles and explicit section filters with the native operations. A Spec
+with an unavailable Checklist binding returned a typed readiness diagnostic
+and its planning context. Context reads used one snapshot and made no commits.
+A44 has 58 rows still pending. The Task context remains open while its
+native mid-read commits are reviewed for compatibility with a read snapshot.
+[Planning context transport evidence](inventory/r5-planning-context-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

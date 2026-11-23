@@ -299,6 +299,20 @@ updated evaluation revision and the current Spec state. An identical retry
 returns the original response. Use `pulse_next` for the current lifecycle gates.
 [Field mappings and transport evidence](inventory/r5-spec-evaluation-transport-parity.json).
 
+## Planning context
+
+Use `pulse_read` with `profile: "context"` and an Ideation, Refinement or
+Spec reference. Select `summary`, `detail` or `full` in `context.profile`.
+The native default is `full` for Ideations and Refinements and `summary`
+for Specs. The `context` object also accepts the native Knowledge, mockup,
+Q&A and architecture include flags. Specs accept `include_superseded`.
+
+The result contains the native projection and the outer `revision` identifies
+that returned view. Use the entity's lifecycle revision for a transition.
+An unavailable Spec Checklist binding is reported in `gate_readiness`
+alongside the planning content.
+[Field mappings and transport evidence](inventory/r5-planning-context-transport-parity.json).
+
 ## Discovery authoring
 
 `pulse_discovery_save` creates or partially updates a Story, Ideation or

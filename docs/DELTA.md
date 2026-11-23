@@ -383,6 +383,12 @@ retain the Spec state. The original REST submission and list retain their
 native request and response contracts.
 [Spec evaluation transport evidence](../inventory/r5-spec-evaluation-transport-parity.json).
 
+`pulse_read` serves the native Ideation, Refinement and Spec context projections.
+The public envelope adds a revision for the returned view and its entity reference.
+The Spec projection reports a missing Checklist binding as unavailable alongside
+the planning content and keeps its native validation diagnostic.
+[Planning context transport evidence](../inventory/r5-planning-context-transport-parity.json).
+
 The baseline's separate create and update tools for Story, Ideation and
 Refinement now share `pulse_discovery_save`. The Lite transport uses the
 same structured fields and native writers. Story topics are available

@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_r5t2_"))
 
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
@@ -99,21 +100,17 @@ def _seed_cognitive_skip(board, gen, *, source_ref, reason_code, justification,
     store = CognitiveConsolidationItemStore(
         artifact_store=require_rebuild_audit_artifact_store()
     )
-    item = {
-        "item_id": compute_cognitive_item_id(board, gen, source_ref),
-        "board_id": board, "kg_generation_id": gen, "source_ref": source_ref,
-        "artifact_type": source_ref.split(":", 1)[0],
-        "status": CognitiveItemStatus.SKIPPED.value,
-        "recorded_at": "2026-06-17T00:00:00+00:00",
-        "updated_at": "2026-06-17T01:00:00+00:00",
-        "reason_code": reason_code, "justification": justification,
-        "evidence_refs": list(evidence_refs), "actor": actor,
-    }
-    if revisit_at is not None:
-        item["revisit_at"] = revisit_at
+    item = CognitiveConsolidationItem(
+        item_id=compute_cognitive_item_id(board, gen, source_ref),
+        board_id=board, kg_generation_id=gen, source_ref=source_ref,
+        artifact_type=source_ref.split(":", 1)[0], status=CognitiveItemStatus.SKIPPED.value,
+        recorded_at="2026-06-17T00:00:00+00:00", updated_at="2026-06-17T01:00:00+00:00",
+        reason_code=reason_code, justification=justification, evidence_refs=tuple(evidence_refs),
+        actor=actor, revisit_at=revisit_at,
+    )
     record = {"board_id": board, "kg_generation_id": gen,
               "pending_count": 0, "pending_refs": [], "status": "complete",
-              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item]}
+              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item.to_dict()]}
     store.artifact_store.write_json_atomic(store._record_key(board, gen), record)
 
 

@@ -13,3 +13,7 @@ List Topics with `pulse_list`. Put Board ID at root, Topic ID in `patch`.
 Assess Refinement ambiguity in Review or Approved.
 
 For `pulse_message_post` answers, use the question ID as `reply_to` and `expected_revision` from `pulse_read` (`profile: "questions"`).
+
+Read an Ideation or Refinement's consolidated context with `pulse_read` and
+`profile: "context"`. Use `context.profile: "summary"` for orientation or
+`"detail"` for selected content. The default `"full"` includes native references.

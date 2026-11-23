@@ -1,0 +1,204 @@
+{
+  "acceptance": [
+    "A19",
+    "A26",
+    "A43",
+    "A44",
+    "A68",
+    "A73",
+    "A81",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K09",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "a07aa892b0f0c59bc43bd1f86ba5c2e48e7957d22ca55de14a4fddfda4d870ba",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_planning_context.py",
+    "pulse_lite/resources/lite/discovery.md",
+    "pulse_lite/resources/lite/specification.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_guides": {
+    "discovery": {
+      "name": "discovery",
+      "uri": "pulse-lite://guides/discovery",
+      "version": 7,
+      "sha256": "a30497046f94c9ee1615263e310319ac3e7662e02dec5874a41a4124886bf198",
+      "content_bytes": 995,
+      "token_budget": 995,
+      "mime_type": "text/markdown"
+    },
+    "specification": {
+      "name": "specification",
+      "uri": "pulse-lite://guides/specification",
+      "version": 6,
+      "sha256": "d27887c77c1008153ef2d88bffdd4e99459d0ccb038dcf7ed9c7d6703cc1924a",
+      "content_bytes": 1952,
+      "token_budget": 1952,
+      "mime_type": "text/markdown"
+    }
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "pinned_parent_context_and_active_decisions": {
+      "passed": 14,
+      "failed": 0,
+      "junit_sha256": "ea82d3783d20a2b6da87df28963dc2c19f783c2cc3a1d19041992e9ad8d4e5a6"
+    },
+    "retained_native_control": {
+      "passed": 47,
+      "failed": 1,
+      "junit_sha256": "8e64f8d7e69d2eabc9cfb083f843b6818bb513d558343f7e092a157c8947a968"
+    },
+    "missing_public_planning_context_before_change": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "a833ff30f08b35b3253ba59e7ba6e138a4333905778369ce9b950fe8c879e31e"
+    },
+    "missing_checklist_binding_before_projection_fix": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "7f6bcd92f47a4bc28653535f0ac56ee5d56d264b6411a4de58f93b2dda347117"
+    },
+    "native_projection_context_gates_and_skip_history": {
+      "passed": 48,
+      "failed": 0,
+      "junit_sha256": "ecfc0fedc936d5d46ccef3161e7d408c65ca4acc0d481d3aee36185e9fca29f0"
+    },
+    "source_context_and_host_regression": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "9a4a95c64ee2e2ceb10952af9b653adf72f3896a9da49a2cef6438ab4695a717"
+    },
+    "source_context_with_superseded_decisions": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "942aa1aac2a532e8d29390e0407a3a5a2d916ff3d4889e9810c12b34cc864c63"
+    },
+    "installed_context_with_superseded_decisions_and_guides": {
+      "passed": 10,
+      "failed": 0,
+      "junit_sha256": "8734086843fc4cfd3b1929501a9f6af29a89e24d30f7fef170699d102c32fd78"
+    }
+  },
+  "runtime_test": "tests/test_lite_mcp_planning_context.py::test_planning_context_matches_native_profiles_without_writes",
+  "observed": [
+    "Sixteen Ideation, Refinement and Spec default, profile and flag combinations matched the native MCP payloads.",
+    "The native projection retains primary Knowledge references, the parent Ideation, Spec requirements and selectable superseded decisions.",
+    "A Spec with no Checklist binding returns its context with the native diagnostic, allowed false and a null mode.",
+    "A mismatched Board returns NOT_FOUND. Reads make no commits and changed visible content changes the context revision.",
+    "The retained cognitive skip fixture now serializes the native ledger item with its artifact identity."
+  ],
+  "fixture": "Disposable SQLite and scoped local graph storage. No original stores used.",
+  "operations": {
+    "okto_pulse_get_ideation_context": {
+      "selectors": {
+        "target_type": "ideation",
+        "profile": "context"
+      },
+      "destination": "pulse_read",
+      "field_mapping": {
+        "board_id": "board_id",
+        "ideation_id": "target_id",
+        "profile": "context.profile",
+        "include_knowledge": "context.include_knowledge",
+        "include_mockups": "context.include_mockups",
+        "include_qa": "context.include_qa",
+        "include_architecture": "context.include_architecture"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "ideation_id"
+      ],
+      "native_defaults": {
+        "include_knowledge": true,
+        "include_mockups": true,
+        "include_qa": true,
+        "include_architecture": true,
+        "profile": "full"
+      }
+    },
+    "okto_pulse_get_refinement_context": {
+      "selectors": {
+        "target_type": "refinement",
+        "profile": "context"
+      },
+      "destination": "pulse_read",
+      "field_mapping": {
+        "board_id": "board_id",
+        "refinement_id": "target_id",
+        "profile": "context.profile",
+        "include_knowledge": "context.include_knowledge",
+        "include_mockups": "context.include_mockups",
+        "include_qa": "context.include_qa",
+        "include_architecture": "context.include_architecture"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "refinement_id"
+      ],
+      "native_defaults": {
+        "include_knowledge": true,
+        "include_mockups": true,
+        "include_qa": true,
+        "include_architecture": true,
+        "profile": "full"
+      }
+    },
+    "okto_pulse_get_spec_context": {
+      "selectors": {
+        "target_type": "spec",
+        "profile": "context"
+      },
+      "destination": "pulse_read",
+      "field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "target_id",
+        "profile": "context.profile",
+        "include_knowledge": "context.include_knowledge",
+        "include_mockups": "context.include_mockups",
+        "include_qa": "context.include_qa",
+        "include_architecture": "context.include_architecture",
+        "include_superseded": "context.include_superseded"
+      },
+      "required_legacy_fields": [
+        "board_id",
+        "spec_id"
+      ],
+      "native_defaults": {
+        "include_knowledge": true,
+        "include_mockups": true,
+        "include_qa": true,
+        "include_architecture": true,
+        "include_superseded": false,
+        "profile": "summary"
+      }
+    }
+  },
+  "remaining_context": {
+    "tool": "okto_pulse_get_task_context",
+    "reason": "The native reader commits between successive queries. The Lite projection needs separate read-snapshot verification.",
+    "native_mid_read_commits": 2
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 224,
+    "PENDING": 58,
+    "PASS": 8
+  },
+  "qualification": "Selected planning context coverage. Aggregate A44 and A92 remain open."
+}

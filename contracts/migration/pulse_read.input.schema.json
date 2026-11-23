@@ -58,7 +58,8 @@
         "lifecycle",
         "project",
         "native",
-        "evaluations"
+        "evaluations",
+        "context"
       ]
     },
     "scope_ref": {
@@ -114,6 +115,35 @@
     "offset": {
       "type": "integer",
       "minimum": 0
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": [
+            "summary",
+            "detail",
+            "full"
+          ]
+        },
+        "include_knowledge": {
+          "type": "boolean"
+        },
+        "include_mockups": {
+          "type": "boolean"
+        },
+        "include_qa": {
+          "type": "boolean"
+        },
+        "include_architecture": {
+          "type": "boolean"
+        },
+        "include_superseded": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,
@@ -122,6 +152,76 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "context"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "ideation",
+              "refinement",
+              "spec"
+            ]
+          }
+        },
+        "required": [
+          "target_id"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        },
+        "if": {
+          "properties": {
+            "target_type": {
+              "type": "string",
+              "enum": [
+                "ideation",
+                "refinement"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "context": {
+              "not": {
+                "required": [
+                  "include_superseded"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "context"
+          ]
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -582,7 +682,11 @@
         "not": {
           "properties": {
             "profile": {
-              "const": "evaluations"
+              "type": "string",
+              "enum": [
+                "evaluations",
+                "context"
+              ]
             }
           },
           "required": [

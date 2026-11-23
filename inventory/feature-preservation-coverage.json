@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26467,
-    "MODIFY": 3861,
+    "KEEP": 26466,
+    "MODIFY": 3862,
     "REMOVE": 3
   },
   "surfaces": {
@@ -35452,7 +35452,8 @@
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
         "inventory/r5-card-dependency-read-rest.json",
-        "inventory/r5-spec-evaluation-transport-parity.json"
+        "inventory/r5-spec-evaluation-transport-parity.json",
+        "inventory/r5-planning-context-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -40756,8 +40757,10 @@
       ]
     },
     "files:core:tests/test_r5_test2_context_skip_overrides_readonly.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-planning-context-transport-parity.json"
+      ]
     },
     "files:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py": {
       "disposition": "MODIFY",
@@ -41642,7 +41645,8 @@
         "inventory/r5-knowledge-resources-verification.json",
         "inventory/r5-design-system-transport-parity.json",
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-spec-evaluation-transport-parity.json"
+        "inventory/r5-spec-evaluation-transport-parity.json",
+        "inventory/r5-planning-context-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49229,7 +49233,8 @@
     "mcp_tools:core:okto_pulse_get_ideation_context": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-context-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_ideation_history": {
@@ -49291,7 +49296,8 @@
     "mcp_tools:core:okto_pulse_get_refinement_context": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-context-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_refinement_history": {
@@ -49354,7 +49360,8 @@
     "mcp_tools:core:okto_pulse_get_spec_context": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-context-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_spec_evaluation": {

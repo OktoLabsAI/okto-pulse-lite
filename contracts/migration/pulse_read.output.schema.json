@@ -166,6 +166,111 @@
             {
               "type": "object",
               "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "board_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "edition": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "projection": {
+                  "type": "object",
+                  "properties": {
+                    "profile": {
+                      "type": "string",
+                      "enum": [
+                        "summary",
+                        "detail",
+                        "full"
+                      ]
+                    },
+                    "outcome": {
+                      "const": "ok"
+                    },
+                    "payload_bytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "truncated": {
+                      "type": "boolean"
+                    },
+                    "omitted_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "deduped_count": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "follow_up": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rel": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 255
+                          },
+                          "target_ref": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "rel",
+                          "target_ref"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "profile",
+                    "outcome",
+                    "payload_bytes",
+                    "truncated",
+                    "omitted_count",
+                    "deduped_count",
+                    "follow_up"
+                  ]
+                },
+                "resolved_references": {
+                  "type": "object"
+                },
+                "gate_readiness": {
+                  "type": "object"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
                 "evaluation": {
                   "type": "object",
                   "properties": {

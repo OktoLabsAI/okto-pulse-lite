@@ -231,6 +231,21 @@ uses the ledger and Spec state, edition and version. Rejection by the native
 full-context check keeps its decision audit. No REST route is added by this binding.
 [Field mappings and transport evidence](../inventory/r5-spec-evaluation-transport-parity.json).
 
+## Planning context
+
+The old `ideation_id`, `refinement_id` or `spec_id` becomes `target_id` in
+`pulse_read` with the matching `target_type` and `profile=context`. Put the
+old projection `profile` and include flags in `context`. The native profile
+defaults and section filters apply. `result` carries the native response and
+retains its section structure, bounded projection metadata and resource references.
+The outer revision digests the visible result. It can change after an edit
+that leaves the entity version unchanged.
+
+The Spec reader returns the native missing Checklist binding diagnostic beside
+the context. The Checklist reports `allowed=false` and a null mode while its
+configuration is unavailable. Reading never initializes or repairs the binding.
+[Field mappings and transport evidence](../inventory/r5-planning-context-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

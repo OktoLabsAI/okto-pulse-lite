@@ -1,0 +1,42 @@
+"""Expose scoped planning context through the native MCP projectors."""
+
+import json
+
+from core.application.use_cases.authorization import PermissionRequirement, require_all
+from core.application.use_cases.base import ActorContext, EntityNotFoundError
+from core.application.use_cases.board_access import load_accessible_board
+from core.domain.delivery_inventory import delivery_digest
+from core.mcp.server import read_native_ideation_context, read_native_refinement_context, read_native_spec_context
+from core.repositories import PulseUnitOfWork
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+
+
+_READERS = {
+    "ideation": read_native_ideation_context,
+    "refinement": read_native_refinement_context,
+    "spec": read_native_spec_context,
+}
+
+
+async def read_planning_context(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id = arguments["board_id"]
+    kind, identity = arguments["target_type"], arguments["target_id"]
+    await uow.begin_consistent_read()
+    if await load_accessible_board(uow, board_id, actor) is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(
+        actor, PermissionRequirement("board.read"), PermissionRequirement(f"{kind}.entity.read"),
+        uow=uow, board_id=board_id,
+    )
+
+    options = arguments.get("context", {})
+    result = json.loads(await _READERS[kind](board_id, identity, actor=actor, uow=uow, **options))
+    if result.get("error") == f"{kind.title()} not found":
+        raise EntityNotFoundError(kind, identity)
+    if result.get("error"):
+        raise LiteToolError(
+            "CONFLICT", "planning_context_unavailable", "The native context could not be resolved consistently.",
+        )
+    return {
+        "result": result, "revision": delivery_digest(result), "provenance": [{"type": kind, "id": identity}],
+    }
