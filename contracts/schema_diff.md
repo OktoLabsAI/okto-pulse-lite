@@ -150,6 +150,22 @@ returned under `result`, including the Card tool's former `knowledge`
 object. Lite adds `profile`, `revision` and the parent `provenance`.
 [Field mappings and transport evidence](../inventory/r5-knowledge-detail-transport-parity.json).
 
+## Knowledge lists and Card assignments
+
+`okto_pulse_list_knowledge` uses `pulse_list(entity_type=resource, projection=native)`.
+The legacy entity type and ID become `filter.parent_type` and
+`filter.parent_id`. Move `filters.mime_type` to `filter.mime_type`.
+`items` carries the metadata from `knowledge_bases`, `total_hint` is
+the filtered count, and `knowledge_page` carries the parent type and ID.
+Lite adds paging with a default limit of 25 and a maximum of 100.
+
+For `get_card_knowledge_propagation` and the three assignment writers,
+REST resolves the Board through the authorized Card. Put the Card ID in
+the path and submit each legacy `request` as the whole JSON body. The
+mutation response carries the native fields directly, including revision,
+replay and the assignment state. The legacy MCP adapter adds `success`.
+[Field mappings and transport evidence](../inventory/r5-knowledge-list-and-assignments-transport-parity.json).
+
 ## Guideline revisions, adoption and assessments
 
 The retained REST paths use the original closed policy contracts. The

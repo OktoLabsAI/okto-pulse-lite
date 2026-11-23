@@ -981,7 +981,8 @@
     "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge-assignments": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge/{kb_id}": {
@@ -2228,13 +2229,15 @@
     "api_routes:community:POST:/api/v1/cards/{card_id}/knowledge-assignments/drop": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/knowledge-assignments/refresh": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/move": {
@@ -2730,7 +2733,8 @@
     "api_routes:community:PUT:/api/v1/cards/{card_id}/knowledge-assignments": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "api_routes:community:PUT:/api/v1/presets/{preset_id}": {
@@ -41667,7 +41671,8 @@
         "inventory/r5-board-entity-list-transport-parity.json",
         "inventory/r5-board-overview-transport-parity.json",
         "inventory/r5-board-directory-transport-parity.json",
-        "inventory/r5-knowledge-detail-transport-parity.json"
+        "inventory/r5-knowledge-detail-transport-parity.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -41682,7 +41687,8 @@
         "inventory/r5-knowledge-resources-verification.json",
         "inventory/r5-resource-replay-verification.json",
         "inventory/r5-architecture-resource-transport.json",
-        "inventory/r5-knowledge-detail-transport-parity.json"
+        "inventory/r5-knowledge-detail-transport-parity.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
@@ -49042,7 +49048,8 @@
     "mcp_tools:core:okto_pulse_drop_card_knowledge_assignments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_dump_architecture_diagram": {
@@ -49162,7 +49169,8 @@
     "mcp_tools:core:okto_pulse_get_card_knowledge_propagation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_checklist_binding": {
@@ -49870,7 +49878,8 @@
     "mcp_tools:core:okto_pulse_list_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_my_boards": {
@@ -50094,7 +50103,8 @@
     "mcp_tools:core:okto_pulse_refresh_card_knowledge_assignments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_remove_card_dependency": {
@@ -50121,7 +50131,8 @@
     "mcp_tools:core:okto_pulse_replace_card_knowledge_assignments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_request_semantic_guideline_waiver": {

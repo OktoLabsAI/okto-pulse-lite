@@ -2,6 +2,8 @@
 
 from base64 import b64decode
 from binascii import Error as Base64Error
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from hashlib import sha256
 from typing import Any
@@ -274,14 +276,34 @@ async def read_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     return {"result": result, "revision": item.revision, "provenance": [scope_ref]}
 
 
-async def read_knowledge_detail(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
-    board_id, scope, knowledge_id = arguments["board_id"], arguments["scope_ref"], arguments["target_id"]
-    kind, parent_id = scope["type"], scope["id"]
+@asynccontextmanager
+async def knowledge_read_scope(
+    board_id: str, kind: str, actor: ActorContext, uow: CommunityUnitOfWork,
+) -> AsyncIterator[None]:
     await uow.begin_consistent_read()
     await _accessible_board(board_id, actor, uow)
     permission = "card.entity.read" if kind == "card" else f"{kind}.knowledge.read"
     await require_all(actor, PermissionRequirement(permission), uow=uow, board_id=board_id)
     try:
+        yield
+    except KnowledgeGovernanceInvalidMetadata as exc:
+        raise LiteToolError(
+            "STORE_INCOMPATIBLE", exc.code, "Stored Knowledge governance metadata is invalid.",
+            details={"issues": exc.to_error_dict()["issues"]},
+        ) from exc
+    except (KnowledgePropagationPortError, KnowledgePropagationServiceError) as exc:
+        error = project_knowledge_propagation_error(exc)
+        retryable = error["retryable"] is True
+        raise LiteToolError(
+            "CONFLICT" if retryable else "STORE_INCOMPATIBLE",
+            exc.code, "The effective Knowledge source is unavailable.", retryable=retryable,
+        ) from exc
+
+
+async def read_knowledge_detail(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    board_id, scope, knowledge_id = arguments["board_id"], arguments["scope_ref"], arguments["target_id"]
+    kind, parent_id = scope["type"], scope["id"]
+    async with knowledge_read_scope(board_id, kind, actor, uow):
         if kind == "card":
             found = await McpGetCardKnowledgeUseCase().execute(
                 McpGetCardKnowledgeCommand(board_id, parent_id, knowledge_id), actor=actor, uow=uow,
@@ -304,18 +326,6 @@ async def read_knowledge_detail(arguments: dict, actor: ActorContext, uow: Commu
             if found.kb_not_found:
                 raise EntityNotFoundError("resource", knowledge_id)
             result = serialize_knowledge_base(found.kb)
-    except KnowledgeGovernanceInvalidMetadata as exc:
-        raise LiteToolError(
-            "STORE_INCOMPATIBLE", exc.code, "Stored Knowledge governance metadata is invalid.",
-            details={"issues": exc.to_error_dict()["issues"]},
-        ) from exc
-    except (KnowledgePropagationPortError, KnowledgePropagationServiceError) as exc:
-        error = project_knowledge_propagation_error(exc)
-        retryable = error["retryable"] is True
-        raise LiteToolError(
-            "CONFLICT" if retryable else "STORE_INCOMPATIBLE",
-            exc.code, "The effective Knowledge source is unavailable.", retryable=retryable,
-        ) from exc
     return {"profile": "knowledge", "result": result, "revision": delivery_digest(result), "provenance": [scope]}
 
 

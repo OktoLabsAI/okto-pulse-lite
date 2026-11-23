@@ -801,6 +801,14 @@ KNOWLEDGE_DETAIL_TOOLS = {
     f"get_{kind}_knowledge": kind for kind in ("ideation", "refinement", "spec", "card")
 }
 KNOWLEDGE_DETAIL_TRANSPORT_TEST = "inventory/r5-knowledge-detail-transport-parity.json"
+KNOWLEDGE_LIST_TRANSPORT_TEST = "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
+CARD_KNOWLEDGE_ASSIGNMENTS_PATH = "/api/v1/cards/{card_id}/knowledge-assignments"
+CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES = {
+    "get_card_knowledge_propagation": f"GET:{CARD_KNOWLEDGE_ASSIGNMENTS_PATH}",
+    "replace_card_knowledge_assignments": f"PUT:{CARD_KNOWLEDGE_ASSIGNMENTS_PATH}",
+    "drop_card_knowledge_assignments": f"POST:{CARD_KNOWLEDGE_ASSIGNMENTS_PATH}/drop",
+    "refresh_card_knowledge_assignments": f"POST:{CARD_KNOWLEDGE_ASSIGNMENTS_PATH}/refresh",
+}
 DISCOVERY_DETAIL_REST = {
     f"get_{kind}": f"GET:/api/v1/{kind}s/{{{kind}_id}}"
     for kind in ("ideation", "refinement")
@@ -819,6 +827,7 @@ LITE_MCP_FILE_DELTAS = {
         "Expose native Board overview counts and bounded collection previews in pulse_read. "
         "Expose native Knowledge detail for Ideations, Refinements, Specs and Cards in pulse_read. "
         "Dispatch native Board entities, Cards and Spec collections through the paginated Lite list. "
+        "Page the native metadata-only Knowledge projection through pulse_list. "
         "Expose the authenticated credential's Board directory through pulse_list. "
         "Advertise author-owned comment and Spec evaluation mutations.",
     ),
@@ -828,7 +837,8 @@ LITE_RESOURCE_SAVE_AUTHORITY = "M02/K09/K15/K17/A1-08/A1-09/A1-10"
 LITE_RESOURCE_SAVE_DESCRIPTION = (
     "Preserve native Knowledge governance errors and replay committed resource writes after checking scope access. "
     "Read governed architecture and mockup snapshots on Cards through the scoped native resource profile. "
-    "Read native Knowledge bodies and governance for Ideations, Refinements, Specs and Cards."
+    "Read native Knowledge bodies and governance for Ideations, Refinements, Specs and Cards. "
+    "Share the scoped Knowledge read policy with native metadata lists."
 )
 LITE_REST_DESTINATIONS = {
     **{
@@ -1004,6 +1014,10 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "Card Knowledge assignments, scope, revision and replay", KNOWLEDGE_LIST_TRANSPORT_TEST)
+        for name, route in CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES.items()
+    },
     **{
         f"get_{kind}_snapshot": (
             (f"GET:/api/v1/{kind}s/{{{kind}_id}}/snapshots/{{version}}",),
@@ -3064,6 +3078,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT native credential-scoped Board membership, identity and bounded pages; {BOARD_DIRECTORY_TRANSPORT_TEST}"
         elif name in KNOWLEDGE_DETAIL_TOOLS:
             verification = f"CHECKPOINT native scoped Knowledge body, fingerprint, governance and assignment; {KNOWLEDGE_DETAIL_TRANSPORT_TEST}"
+        elif name == "list_knowledge":
+            verification = f"CHECKPOINT native scoped Knowledge metadata, MIME filter and revisioned pages; {KNOWLEDGE_LIST_TRANSPORT_TEST}"
         elif name == "get_allowed_transitions":
             verification = f"CHECKPOINT canonical lifecycle discovery with scoped policy previews; {ALLOWED_TRANSITIONS_TRANSPORT_TEST}"
         elif name in NATIVE_SPEC_REQUIREMENT_LISTS or name == "list_test_scenarios":

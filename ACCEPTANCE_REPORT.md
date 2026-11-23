@@ -923,8 +923,14 @@ credential-bound cursors and the read-only SQL page.
 The Knowledge detail profile preserves the native body, content hash and
 governance for Ideations, Refinements, Specs and Cards. The Card fixtures
 compare effective references and snapshots, and verify that unselected
-and dropped items are unavailable. A44 has 37 rows pending.
+and dropped items are unavailable.
 [Knowledge detail evidence](inventory/r5-knowledge-detail-transport-parity.json).
+
+The native Knowledge list retains metadata and MIME filtering across
+Ideations, Refinements, Specs and Cards. The Card assignment fixture
+compares the four REST operations with legacy MCP, including stale revision
+rejection, snapshot refresh and cross-transport replay. A44 has 32 rows pending.
+[Knowledge list and assignment evidence](inventory/r5-knowledge-list-and-assignments-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

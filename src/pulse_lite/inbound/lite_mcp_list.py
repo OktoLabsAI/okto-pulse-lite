@@ -19,6 +19,7 @@ from core.application.use_cases.entity_pagination import (
 from core.application.use_cases.mcp_board_crud import (
     McpListByBoardUseCase, McpListCardsByStatusCommand, McpListCardsByStatusUseCase,
 )
+from core.application.use_cases.mcp_mockups_copy_lists import McpListKnowledgeCommand, McpListKnowledgeUseCase
 from core.application.use_cases.mcp_spec_crud import (
     McpListApiContractsCommand, McpListApiContractsUseCase,
     McpListBusinessRulesCommand, McpListBusinessRulesUseCase,
@@ -27,6 +28,7 @@ from core.application.use_cases.mcp_spec_crud import (
     McpListTestScenariosCommand, McpListTestScenariosUseCase,
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
+from core.domain.delivery_inventory import delivery_digest
 from core.mcp.server import (
     native_board_page_command, project_native_api_contracts, project_native_board_page,
     project_native_business_rules, project_native_card_list, project_native_test_scenarios,
@@ -40,6 +42,7 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api.pagination import board_scope, search_groups
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET, read_entity
+from pulse_lite.inbound.lite_mcp_resources import knowledge_read_scope
 
 
 BoardWorkType = Literal["story", "ideation", "refinement", "spec", "task", "test", "bug"]
@@ -250,17 +253,18 @@ async def list_spec_children(
                 filter.model_dump(mode="json")]
     query_hash = sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     revision = sha256(json.dumps([result["revision"], content], sort_keys=True).encode()).hexdigest()
-    page, next_cursor = _page_spec_collection(
+    page, next_cursor = _page_revisioned_collection(
         items, query_hash=query_hash, revision=revision, cursor=cursor, limit=limit,
     )
     return {"items": page, "total_hint": len(items), "next_cursor": next_cursor}
 
 
-def _page_spec_collection(
+def _page_revisioned_collection(
     items: list[dict], *, query_hash: str, revision: str, cursor: str | None, limit: int, offset: int = 0,
+    namespace: str = "spec-list-v1",
 ) -> tuple[list[dict], str | None]:
     if cursor is not None:
-        match = re.fullmatch(r"spec-list-v1:([0-9a-f]{64}):([0-9a-f]{64}):([1-9][0-9]{0,18})", cursor)
+        match = re.fullmatch(rf"{re.escape(namespace)}:([0-9a-f]{{64}}):([0-9a-f]{{64}}):([1-9][0-9]{{0,18}})", cursor)
         if match is None or match[1] != query_hash:
             raise ValueError("list_cursor_invalid")
         if match[2] != revision:
@@ -270,7 +274,7 @@ def _page_spec_collection(
             raise ValueError("list_cursor_invalid")
     page = items[offset:offset + limit]
     end = offset + len(page)
-    next_cursor = f"spec-list-v1:{query_hash}:{revision}:{end}" if end < len(items) else None
+    next_cursor = f"{namespace}:{query_hash}:{revision}:{end}" if end < len(items) else None
     return page, next_cursor
 
 
@@ -410,7 +414,7 @@ async def list_native_spec_children(arguments: dict, actor: ActorContext, uow: P
     rows, metadata = json.loads(json.dumps([rows, metadata], default=str))
     revision = sha256(json.dumps([rows, metadata], sort_keys=True).encode()).hexdigest()
     offset = arguments.get("offset", 0)
-    page, next_cursor = _page_spec_collection(
+    page, next_cursor = _page_revisioned_collection(
         rows, query_hash=query_hash, revision=revision, cursor=cursor, limit=limit, offset=offset,
     )
     items = []
@@ -428,6 +432,27 @@ async def list_native_spec_children(arguments: dict, actor: ActorContext, uow: P
         metadata["offset"] = int(cursor.rsplit(":", 1)[1]) if cursor is not None else offset
         payload["scenario_coverage"] = metadata
     return payload
+
+
+async def list_native_knowledge(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    board_id, filters = arguments["board_id"], arguments["filter"]
+    entity_type, entity_id = filters["parent_type"], filters["parent_id"]
+    limit = arguments.get("limit", 25)
+    mime_type = filters.get("mime_type")
+    command = McpListKnowledgeCommand(board_id, entity_type, entity_id, {"mime_type": mime_type})
+    async with knowledge_read_scope(board_id, entity_type, actor, uow):
+        result = await McpListKnowledgeUseCase().execute(command, actor=actor, uow=uow)
+    # Match the native transport conversion for values carried by older records.
+    rows = json.loads(json.dumps(result.payload["knowledge_bases"], default=str))
+    identity = [actor.realm_id, actor.source, actor.actor_id, board_id, entity_type, entity_id, mime_type or None, limit]
+    page, next_cursor = _page_revisioned_collection(
+        rows, query_hash=delivery_digest(identity), revision=delivery_digest(rows), cursor=arguments.get("cursor"),
+        limit=limit, offset=arguments.get("offset", 0), namespace="knowledge-list-v1",
+    )
+    return {
+        "items": page, "total_hint": result.payload["count"], "next_cursor": next_cursor,
+        "knowledge_page": {"entity_type": result.payload["entity_type"], "entity_id": result.payload["entity_id"]},
+    }
 
 
 async def list_effective_resources(

@@ -1,0 +1,214 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A68",
+    "A84",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K09",
+    "K12",
+    "K15",
+    "K17",
+    "A1-08"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "05950d273d66c00c1db86ab2c39a6d4120c89cb760d72aea9303ae0913aa2c36",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "core/application/use_cases/mcp_mockups_copy_lists.py",
+    "core/application/knowledge_propagation_projection.py",
+    "pulse_lite/api/cards.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_list.py",
+    "pulse_lite/inbound/lite_mcp_resources.py",
+    "pulse_lite/resources/lite/knowledge.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_knowledge_guide": {
+    "name": "knowledge",
+    "uri": "pulse-lite://guides/knowledge",
+    "version": 5,
+    "sha256": "00cc324325475d463ace136ca4b7c4c2a85f8075c7ac97a54938e1006e556080",
+    "content_bytes": 951,
+    "token_budget": 951,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_native_knowledge_list_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "c4e97fde73bc6120bad9568a89665d647847a9a1f6c14cb6db8bbf3fd44ae48b"
+    },
+    "pinned_native_knowledge_scope_and_projections": {
+      "passed": 15,
+      "failed": 0,
+      "junit_sha256": "8152525903c8323d714eb32ecddfb270faefd9441e8c4f7518ac8cae0a10eafd"
+    },
+    "retained_native_knowledge_scope_and_projections": {
+      "passed": 15,
+      "failed": 0,
+      "junit_sha256": "370612ff59e04f4df29f945434462cbc8163b124bd3bbe97a7a0850ae7c92299"
+    },
+    "source_knowledge_list_assignments_and_detail": {
+      "passed": 5,
+      "failed": 0,
+      "junit_sha256": "afbd4001ed6135888b8aa57635a0ca5300e7d76ab05a19877d39b2b3bcfa62e9"
+    },
+    "installed_knowledge_list_assignment_http_and_adjacent_contracts": {
+      "passed": 16,
+      "failed": 0,
+      "junit_sha256": "f51052bb3dcab1735cf32cae97de9ad13fe186570b94915cb673e2f659807456"
+    }
+  },
+  "runtime_tests": [
+    "tests/test_lite_mcp_knowledge_list.py::test_knowledge_list_preserves_native_metadata_and_revisioned_pages",
+    "tests/test_lite_card_knowledge_assignment_transport.py::test_card_knowledge_assignment_rest_matches_native_workflow"
+  ],
+  "schema_cases_verified": {
+    "inputs": 22,
+    "outputs": 10
+  },
+  "observed": [
+    "The preceding installed wheel rejected the native resource list selector.",
+    "Paging of the four parent types reconstructed the native Knowledge metadata and original order. An exact MIME filter kept the native filtered count and IDs.",
+    "The list retains governance, fingerprints and effective assignments. Bodies remain on the dedicated Knowledge detail read.",
+    "A change to the selected collection made its cursor stale. Filter, limit and credential mismatches were rejected, as were unauthorized requests.",
+    "The native use case reads the selected parent collection. Lite applies the bounded page to its projected metadata.",
+    "The installed Card assignment REST path matched the native technical read through replacement, staleness, refresh and drop.",
+    "Cross-transport replay returned the existing revision and operation ID. An out-of-date write returned the native HTTP 409 body and preserved current selection.",
+    "All four REST operation definitions and their referenced components matched pinned Community OpenAPI."
+  ],
+  "fixture": "Disposable SQLite with native relational, Knowledge and Resource Gate adapters and real FastMCP/ASGI transports.",
+  "lite_list": {
+    "source": "okto_pulse_list_knowledge",
+    "destination": "pulse_list",
+    "selectors": {
+      "entity_type": "resource",
+      "projection": "native"
+    },
+    "field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "filter.parent_type",
+      "entity_id": "filter.parent_id",
+      "filters": "filter.mime_type for the legacy MIME filter"
+    },
+    "result_mapping": {
+      "knowledge_bases": "items",
+      "count": "total_hint",
+      "entity_type": "knowledge_page.entity_type",
+      "entity_id": "knowledge_page.entity_id"
+    },
+    "page": {
+      "default_limit": 25,
+      "maximum_limit": 100,
+      "position": [
+        "offset",
+        "cursor"
+      ]
+    }
+  },
+  "rest_operations": {
+    "okto_pulse_get_card_knowledge_propagation": {
+      "method": "GET",
+      "path": "/api/v1/cards/{card_id}/knowledge-assignments",
+      "field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id"
+      },
+      "native_use_cases": [
+        "GetCardKnowledgePropagationUseCase"
+      ],
+      "matching_schema_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/KnowledgeAssignmentTechnicalProjection",
+        "#/components/schemas/KnowledgePropagationMode",
+        "#/components/schemas/KnowledgeSelectionState",
+        "#/components/schemas/KnowledgeTechnicalReadResponse",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_replace_card_knowledge_assignments": {
+      "method": "PUT",
+      "path": "/api/v1/cards/{card_id}/knowledge-assignments",
+      "field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        "request": "entire request body with the native defaults and revision"
+      },
+      "native_use_cases": [
+        "ReplaceCardKnowledgeAssignmentsUseCase"
+      ],
+      "matching_schema_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/KnowledgeAssignmentReplaceRequest",
+        "#/components/schemas/KnowledgeAssignmentState",
+        "#/components/schemas/KnowledgeMutationAssignmentResponse",
+        "#/components/schemas/KnowledgeMutationResponse",
+        "#/components/schemas/KnowledgePropagationMode",
+        "#/components/schemas/KnowledgeRelevanceEntityType",
+        "#/components/schemas/KnowledgeRelevanceLinkRequest",
+        "#/components/schemas/KnowledgeSelectionState",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_drop_card_knowledge_assignments": {
+      "method": "POST",
+      "path": "/api/v1/cards/{card_id}/knowledge-assignments/drop",
+      "field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        "request": "entire request body with the native defaults and revision"
+      },
+      "native_use_cases": [
+        "DropCardKnowledgeAssignmentsUseCase"
+      ],
+      "matching_schema_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/KnowledgeAssignmentDropRequest",
+        "#/components/schemas/KnowledgeAssignmentState",
+        "#/components/schemas/KnowledgeMutationAssignmentResponse",
+        "#/components/schemas/KnowledgeMutationResponse",
+        "#/components/schemas/KnowledgePropagationMode",
+        "#/components/schemas/KnowledgeSelectionState",
+        "#/components/schemas/ValidationError"
+      ]
+    },
+    "okto_pulse_refresh_card_knowledge_assignments": {
+      "method": "POST",
+      "path": "/api/v1/cards/{card_id}/knowledge-assignments/refresh",
+      "field_mapping": {
+        "board_id": "resolved from the authorized Card",
+        "card_id": "path.card_id",
+        "request": "entire request body with the native defaults and revision"
+      },
+      "native_use_cases": [
+        "RefreshCardKnowledgeAssignmentsUseCase"
+      ],
+      "matching_schema_components": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/KnowledgeAssignmentRefreshRequest",
+        "#/components/schemas/KnowledgeRefreshItemResponse",
+        "#/components/schemas/KnowledgeRefreshResponse",
+        "#/components/schemas/ValidationError"
+      ]
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 250,
+    "PENDING": 32,
+    "PASS": 8
+  },
+  "qualification": "Selected Knowledge list and Card assignment coverage. Aggregate A44 and A92 remain open."
+}

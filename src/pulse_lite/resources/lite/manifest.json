@@ -51,10 +51,10 @@
     {
       "name": "knowledge",
       "uri": "pulse-lite://guides/knowledge",
-      "version": 4,
-      "sha256": "a77e0d3d9e2de99321aed2f586b1df1a5781672f461bbeb5ef4cb289f9debe2c",
-      "content_bytes": 756,
-      "token_budget": 768
+      "version": 5,
+      "sha256": "00cc324325475d463ace136ca4b7c4c2a85f8075c7ac97a54938e1006e556080",
+      "content_bytes": 951,
+      "token_budget": 951
     },
     {
       "name": "recovery",

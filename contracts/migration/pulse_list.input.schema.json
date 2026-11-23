@@ -290,6 +290,58 @@
             }
           },
           {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "resource"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100,
+                "default": 25
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "parent_type": {
+                    "type": "string",
+                    "enum": [
+                      "ideation",
+                      "refinement",
+                      "spec",
+                      "card"
+                    ]
+                  },
+                  "resource_type": {
+                    "const": "knowledge_base"
+                  },
+                  "mime_type": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id",
+                  "parent_type"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor",
+                "offset"
+              ]
+            }
+          },
+          {
             "required": [],
             "properties": {
               "entity_type": {
@@ -593,6 +645,11 @@
                   "required": [
                     "converted"
                   ]
+                },
+                {
+                  "required": [
+                    "mime_type"
+                  ]
                 }
               ]
             }
@@ -735,6 +792,9 @@
             "architecture",
             "mockup"
           ]
+        },
+        "mime_type": {
+          "type": "string"
         },
         "include_inactive": {
           "type": "boolean"

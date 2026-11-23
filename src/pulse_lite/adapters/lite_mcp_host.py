@@ -55,7 +55,7 @@ from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_list import (
     LiteWorkListFilter, list_board_work, list_effective_resources, list_granted_boards, list_native_board_entities, list_native_cards,
-    list_native_spec_children, list_spec_children,
+    list_native_knowledge, list_native_spec_children, list_spec_children,
 )
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
@@ -174,6 +174,8 @@ async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
     if projection == "native":
         if entity_type == "card":
             return await list_native_cards(arguments, actor, uow)
+        if entity_type == "resource":
+            return await list_native_knowledge(arguments, actor, uow)
         if entity_type in {"requirement", "scenario"}:
             return await list_native_spec_children(arguments, actor, uow)
         return await list_native_board_entities(arguments, actor, uow)

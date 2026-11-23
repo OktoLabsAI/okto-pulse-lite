@@ -12,8 +12,10 @@ from lite_baseline_matrix import (
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
     BOARD_OVERVIEW_TRANSPORT_TEST,
     CARD_CONTEXT_TRANSPORT_TEST,
+    CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES,
     KNOWLEDGE_DETAIL_TOOLS,
     KNOWLEDGE_DETAIL_TRANSPORT_TEST,
+    KNOWLEDGE_LIST_TRANSPORT_TEST,
     CARD_READ_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
@@ -190,6 +192,14 @@ SPEC_COLLECTION_LITE_FIELDS["list_test_scenarios"] = {
 }
 
 REST_FIELD_VERIFICATION = {
+    **{
+        name: (KNOWLEDGE_LIST_TRANSPORT_TEST, {
+            "board_id": "resolved from the authorized Card",
+            "card_id": "path.card_id",
+            **({"request": "entire request body with the native defaults and revision"} if not route.startswith("GET:") else {}),
+        })
+        for name, route in CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES.items()
+    },
     **{
         f"get_{kind}_snapshot": (PLANNING_HISTORY_TRANSPORT_TEST, {
             "board_id": "authorized parent Board of the requested entity",
@@ -1172,6 +1182,19 @@ def input_for(models: dict, tools: dict) -> dict:
                             "properties": {"entity_type": constant("board"), "limit": LIMIT},
                             "not": {"required": ["cursor", "offset"]},
                         },
+                        {
+                            "required": ["filter"],
+                            "properties": {
+                                "entity_type": constant("resource"), "limit": LIMIT,
+                                "filter": closed({
+                                    "parent_id": IDENTIFIER,
+                                    "parent_type": choices(*RESOURCE_PARENT_TYPES["knowledge"], "card"),
+                                    "resource_type": constant("knowledge_base"),
+                                    "mime_type": {"type": "string"},
+                                }, "parent_id", "parent_type"),
+                            },
+                            "not": {"required": ["cursor", "offset"]},
+                        },
                         *board_list_variants,
                     ],
                 },
@@ -1181,7 +1204,8 @@ def input_for(models: dict, tools: dict) -> dict:
                         "entity_type": {"not": constant("card")},
                         "filter": {"not": {"anyOf": [
                             {"required": [field]} for field in (
-                                "include_inactive", "scenario_type", "linked", "priority", "labels", "derivation_pending", "converted",
+                                "include_inactive", "scenario_type", "linked", "priority", "labels", "derivation_pending",
+                                "converted", "mime_type",
                             )
                         ]}},
                     },
@@ -1499,6 +1523,16 @@ def lite_models() -> dict:
         "assignment_id": IDENTIFIER, "mode": nullable(TEXT), "state": nullable(TEXT),
         "stale": BOOLEAN, "origin_class": nullable(TEXT),
     }
+    knowledge_metadata = {
+        **knowledge_fields,
+        **dict.fromkeys((
+            "ideation_id", "refinement_id", "spec_id", "card_id", "story_id", "source",
+            "source_type", "source_id", "source_title", "source_kb_id", "root_source_kb_id",
+            "immediate_parent_kb_id", "created_by", "created_at", "updated_at",
+        ), {"type": "string"}),
+        "source_version": {"type": ["string", "integer"]},
+        "knowledge_assignment": closed(knowledge_assignment, *knowledge_assignment),
+    }
     return {
         # SpecCreate exposes free-form objects for these rows. Use the typed
         # fields from SpecTextRequirement and TechnicalRequirement in the UI.
@@ -1510,16 +1544,11 @@ def lite_models() -> dict:
             "verification": nullable(ref("RequirementVerification")),
         }, "text"),
         "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
-        "LiteKnowledgeDetail": closed({
-            **knowledge_fields,
-            **dict.fromkeys((
-                "ideation_id", "refinement_id", "spec_id", "card_id", "story_id", "source",
-                "source_type", "source_id", "source_title", "source_kb_id", "root_source_kb_id",
-                "immediate_parent_kb_id", "created_by", "created_at", "updated_at",
-            ), {"type": "string"}),
-            "source_version": {"type": ["string", "integer"]},
-            "knowledge_assignment": closed(knowledge_assignment, *knowledge_assignment),
-        }, *knowledge_fields),
+        "LiteKnowledgeListItem": closed(
+            {key: schema for key, schema in knowledge_metadata.items() if key != "content"},
+            *(key for key in knowledge_fields if key != "content"),
+        ),
+        "LiteKnowledgeDetail": closed(knowledge_metadata, *knowledge_fields),
         "LiteDesignSystemItem": closed({
             "id": IDENTIFIER, "scope": choices("global", "inline"), "board_id": nullable(IDENTIFIER),
             "title": TEXT, "version": {"type": "integer", "minimum": 1},
@@ -1568,6 +1597,7 @@ def lite_models() -> dict:
             "kind": choices("functional", "technical", "business_rule", "api_contract", "integration", "observability"),
             "parent_type": choices("ideation", "refinement", "spec", "card"),
             "resource_type": choices("knowledge_base", "architecture", "mockup"),
+            "mime_type": {"type": "string"},
             "include_inactive": BOOLEAN, "scenario_type": choices(*VALID_SCENARIO_TYPES),
             "linked": {"anyOf": [choices("linked", "unlinked"), BOOLEAN]},
             "priority": choices(*(item.value for item in CardPriority)),
@@ -2032,6 +2062,13 @@ def output_for() -> dict:
             }, "id", "name", "description")),
             "agent_id": IDENTIFIER, "agent_name": nullable({"type": "string"}),
         }, *list_fields, "agent_id", "agent_name"),
+        closed({
+            **list_fields,
+            "items": array(ref("LiteKnowledgeListItem")), "total_hint": REVISION,
+            "knowledge_page": closed({
+                "entity_type": choices(*RESOURCE_PARENT_TYPES["knowledge"], "card"), "entity_id": IDENTIFIER,
+            }, "entity_type", "entity_id"),
+        }, *list_fields, "knowledge_page"),
         *native_board_pages,
     ]}
     transition = fields["pulse_transition"]
@@ -2445,6 +2482,22 @@ def main() -> None:
                 lite_selectors={"target_type": "resource", "profile": "knowledge", "scope_ref.type": kind},
                 lite_result_mapping={"knowledge" if kind == "card" else "$": "result"},
                 verification=KNOWLEDGE_DETAIL_TRANSPORT_TEST,
+            )
+        if short_name == "list_knowledge":
+            fields = {
+                "board_id": "board_id", "entity_type": "filter.parent_type",
+                "entity_id": "filter.parent_id", "filters": "filter.mime_type for the legacy MIME filter",
+            }
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                lite_selectors={"entity_type": "resource", "projection": "native"},
+                lite_result_mapping={
+                    "knowledge_bases": "items", "count": "total_hint",
+                    "entity_type": "knowledge_page.entity_type", "entity_id": "knowledge_page.entity_id",
+                },
+                verification=KNOWLEDGE_LIST_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

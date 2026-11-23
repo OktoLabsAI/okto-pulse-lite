@@ -6035,13 +6035,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "request"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/cards/{card_id}/knowledge-assignments/drop",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id",
+      "request": "entire request body with the native defaults and revision"
+    }
   },
   "okto_pulse_dump_architecture_diagram": {
     "destination": "REST/UI-only",
@@ -6822,12 +6825,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/cards/{card_id}/knowledge-assignments",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id"
+    }
   },
   "okto_pulse_get_checklist_binding": {
     "destination": "REST/UI-only",
@@ -12875,10 +12881,7 @@
       "board_id",
       "entity_type"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "entity_id",
-      "filters"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "filter",
@@ -12886,7 +12889,23 @@
       "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "filter.parent_type",
+      "entity_id": "filter.parent_id",
+      "filters": "filter.mime_type for the legacy MIME filter"
+    },
+    "lite_selectors": {
+      "entity_type": "resource",
+      "projection": "native"
+    },
+    "lite_result_mapping": {
+      "knowledge_bases": "items",
+      "count": "total_hint",
+      "entity_type": "knowledge_page.entity_type",
+      "entity_id": "knowledge_page.entity_id"
+    }
   },
   "okto_pulse_list_my_boards": {
     "destination": "pulse_list",
@@ -17880,13 +17899,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "request"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/cards/{card_id}/knowledge-assignments/refresh",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id",
+      "request": "entire request body with the native defaults and revision"
+    }
   },
   "okto_pulse_remove_card_dependency": {
     "destination": "pulse_relation_save",
@@ -18136,13 +18158,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "request"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
+    "rest_method": "PUT",
+    "rest_path": "/api/v1/cards/{card_id}/knowledge-assignments",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card",
+      "card_id": "path.card_id",
+      "request": "entire request body with the native defaults and revision"
+    }
   },
   "okto_pulse_request_semantic_guideline_waiver": {
     "destination": "REST/UI-only",

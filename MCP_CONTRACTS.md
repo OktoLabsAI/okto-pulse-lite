@@ -192,6 +192,22 @@ source and assignment metadata. The response includes `profile: "knowledge"`
 and a revision identifying the returned projection.
 [Field mappings and transport evidence](inventory/r5-knowledge-detail-transport-parity.json).
 
+## Knowledge lists and Card assignments
+
+Call `pulse_list` with `entity_type: "resource"` and `projection: "native"`.
+Set `filter.parent_type` to `ideation`, `refinement`, `spec` or `card`
+and pass the parent ID as `filter.parent_id`. Optionally set `filter.mime_type`
+for an exact match. The page carries native Knowledge metadata, governance,
+the exact filtered count, and a cursor tied to the credential and collection
+revision. Repeat the filter and limit with that cursor. Use `offset` to start
+at a numeric position, and the Knowledge detail profile to read a body.
+
+Use the native Card REST paths for selection management. The Card's
+`knowledge-assignments` route supports GET and PUT. Its `drop` and
+`refresh` subpaths support POST. All three writes use the native request
+with the idempotency key and expected revision.
+[Field mappings and transport evidence](inventory/r5-knowledge-list-and-assignments-transport-parity.json).
+
 ## Knowledge proposals
 
 Use `pulse_knowledge_propose` with a board, `scope_ref`, a title and body,

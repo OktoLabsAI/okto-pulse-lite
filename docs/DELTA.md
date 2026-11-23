@@ -422,6 +422,12 @@ Ideation, Refinement, Spec and Card. It carries the body, fingerprint,
 governance and effective source metadata.
 [Knowledge detail evidence](../inventory/r5-knowledge-detail-transport-parity.json).
 
+The Lite native Knowledge list pages the entity's original metadata
+projection and MIME filter. Card assignment read, replace, refresh and
+drop remain on their native REST paths, with the same revision and replay
+contracts.
+[Knowledge list and assignment evidence](../inventory/r5-knowledge-list-and-assignments-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only
