@@ -61,7 +61,7 @@ from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
 from pulse_lite.inbound.lite_mcp_read import (
     read_allowed_transitions, read_board_overview, read_card_detail, read_dependencies, read_design_system,
-    read_entity, read_guide, read_history, read_lineage,
+    read_entity, read_guide, read_history, read_lineage, read_spec_detail,
 )
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 from pulse_lite.inbound.lite_mcp_resources import read_knowledge_detail, read_resource, save_resource
@@ -135,6 +135,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_design_system(**scope, target_id=target_id, profile=profile or "full")
     if target == "card" and profile == "detail":
         return await read_card_detail(arguments, actor, uow)
+    if target == "spec" and profile == "detail":
+        return await read_spec_detail(arguments, actor, uow)
     if target == "lineage" and profile in {None, "summary"}:
         return await read_lineage(**scope, **page, target_id=target_id)
     if target == "lineage" and profile == "dependencies":

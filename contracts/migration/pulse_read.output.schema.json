@@ -1205,6 +1205,9 @@
               "$ref": "#/$defs/AllowedTransitionsResponse"
             },
             {
+              "$ref": "#/$defs/LiteSpecDetail"
+            },
+            {
               "type": "object",
               "properties": {
                 "count": {
@@ -2250,7 +2253,11 @@
           }
         },
         "profile": {
-          "const": "knowledge"
+          "type": "string",
+          "enum": [
+            "knowledge",
+            "detail"
+          ]
         }
       },
       "additionalProperties": false,
@@ -2264,7 +2271,12 @@
           "if": {
             "required": [
               "profile"
-            ]
+            ],
+            "properties": {
+              "profile": {
+                "const": "knowledge"
+              }
+            }
           },
           "then": {
             "properties": {
@@ -2287,6 +2299,55 @@
                         "refinement",
                         "spec",
                         "card"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "detail"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/$defs/LiteSpecDetail"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "provenance": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "spec"
                       ]
                     },
                     "id": {
@@ -9345,6 +9406,419 @@
         }
       }
     },
+    "LiteSpecDetail": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "functional_requirements": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technical_requirements": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "acceptance_criteria": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "object"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_structure": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "project_structure_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "project_structure_digest": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "test_scenarios": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "business_rules": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "api_contracts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ApiContract"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "skip_test_coverage": {
+          "type": "boolean"
+        },
+        "skip_rules_coverage": {
+          "type": "boolean"
+        },
+        "skip_trs_coverage": {
+          "type": "boolean"
+        },
+        "skip_contract_coverage": {
+          "type": "boolean"
+        },
+        "skip_decisions_coverage": {
+          "type": "boolean"
+        },
+        "skip_ir_coverage": {
+          "type": "boolean"
+        },
+        "skip_or_coverage": {
+          "type": "boolean"
+        },
+        "skip_code_evidence_coverage": {
+          "type": "boolean"
+        },
+        "skip_code_evidence_coverage_global": {
+          "type": "boolean"
+        },
+        "skip_code_evidence_coverage_effective": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "validated",
+            "in_progress",
+            "done",
+            "cancelled"
+          ]
+        },
+        "cancellation_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cancelled_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cancelled_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "edition": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assignee_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "labels": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ideation_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "refinement_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "pre_archive_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "title": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "started",
+                  "in_progress",
+                  "validation",
+                  "rejected",
+                  "on_hold",
+                  "done",
+                  "cancelled"
+                ]
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "critical",
+                  "very_high",
+                  "high",
+                  "medium",
+                  "low",
+                  "none"
+                ]
+              },
+              "assignee_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "status",
+              "priority",
+              "assignee_id"
+            ]
+          }
+        },
+        "integration_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "observability_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "board_id",
+        "title",
+        "description",
+        "context",
+        "functional_requirements",
+        "technical_requirements",
+        "acceptance_criteria",
+        "project_structure",
+        "project_structure_revision",
+        "project_structure_digest",
+        "test_scenarios",
+        "business_rules",
+        "api_contracts",
+        "decisions",
+        "skip_test_coverage",
+        "skip_rules_coverage",
+        "skip_trs_coverage",
+        "skip_contract_coverage",
+        "skip_decisions_coverage",
+        "skip_ir_coverage",
+        "skip_or_coverage",
+        "skip_code_evidence_coverage",
+        "skip_code_evidence_coverage_global",
+        "skip_code_evidence_coverage_effective",
+        "status",
+        "cancellation_reason",
+        "cancelled_by",
+        "cancelled_at",
+        "edition",
+        "version",
+        "assignee_id",
+        "created_by",
+        "created_at",
+        "updated_at",
+        "labels",
+        "ideation_id",
+        "refinement_id",
+        "archived",
+        "pre_archive_status",
+        "cards"
+      ]
+    },
     "MissingLinkContext": {
       "properties": {
         "status": {
@@ -12014,7 +12488,14 @@
           "readOnly": true
         },
         "execution_contract": {
-          "$ref": "#/$defs/SpecExecutionContract"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpecExecutionContract"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "id": {
           "type": "string",

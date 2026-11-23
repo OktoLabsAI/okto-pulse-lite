@@ -1125,8 +1125,26 @@
               "enum": [
                 "summary",
                 "full",
-                "lifecycle"
+                "lifecycle",
+                "detail"
               ]
+            }
+          },
+          "if": {
+            "properties": {
+              "profile": {
+                "const": "detail"
+              }
+            },
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target_type": {
+                "const": "spec"
+              }
             }
           },
           "not": {

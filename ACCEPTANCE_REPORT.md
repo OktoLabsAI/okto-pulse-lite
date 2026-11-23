@@ -935,8 +935,14 @@ rejection, snapshot refresh and cross-transport replay.
 Seven Delivery and Decision review operations have verified REST destinations.
 The fixtures compare all Delivery evidence views, persisted generation and
 cursor behavior, Decision review scope and revision, and idempotent replay
-for native evidence, reviews and readiness requeue. A44 has 25 rows pending.
+for native evidence, reviews and readiness requeue.
 [Delivery and Decision review evidence](inventory/r5-delivery-and-decision-review-transport-parity.json).
+
+The Lite Spec detail matches the native result, including derived Cards,
+structured families, archive state and effective coverage policy. The
+typed full read covers historical Specs with a null execution contract.
+A44 has 24 rows pending.
+[Spec detail evidence](inventory/r5-spec-detail-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

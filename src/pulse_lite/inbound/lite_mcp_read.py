@@ -7,7 +7,7 @@ import json
 from typing import Literal
 
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
-from core.application.use_cases.authorization import PermissionRequirement, require_all
+from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
 from core.application.use_cases.base import ActorContext, CommandValidationError, EntityNotFoundError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetCardCommand, GetCardUseCase
@@ -23,8 +23,9 @@ from core.application.use_cases.operational_rest import GetLineageGraphCommand, 
 from core.application.use_cases.refinements_crud import GetRefinementCommand, GetRefinementUseCase
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase, ListSpecHistoryCommand, ListSpecHistoryUseCase
 from core.domain.delivery_inventory import delivery_digest
+from core.domain.execution_contract import SpecExecutionContract
 from core.mcp.history_projection import project_history_page
-from core.mcp.server import project_native_board_overview, project_native_card_detail
+from core.mcp.server import project_native_board_overview, project_native_card_detail, project_native_spec_detail
 from core.models.lineage_query import LineageRequest, LineageResponse
 from core.models.schemas import (
     BoardResponse, BoardSummary, CardResponse, CardSummary, IdeationResponse, IdeationSummary,
@@ -50,12 +51,20 @@ _DISCOVERY_HISTORY_USE_CASES = {
     "ideation": (McpGetIdeationHistoryCommand, McpGetIdeationHistoryUseCase),
     "refinement": (McpGetRefinementHistoryCommand, McpGetRefinementHistoryUseCase),
 }
+
+
+class LiteSpecResponse(SpecResponse):
+    """Carry the stored execution contract when one exists."""
+
+    execution_contract: SpecExecutionContract | None = None
+
+
 _ENTITY_MODELS = {
     "board": (BoardSummary, BoardResponse),
     "story": (StorySummary, StoryResponse),
     "ideation": (IdeationSummary, IdeationResponse),
     "refinement": (RefinementSummary, RefinementResponse),
-    "spec": (SpecSummary, SpecResponse),
+    "spec": (SpecSummary, LiteSpecResponse),
     "card": (CardSummary, CardResponse),
 }
 
@@ -155,6 +164,27 @@ async def read_card_detail(arguments: dict, actor: ActorContext, uow: PulseUnitO
     card = await McpGetCardUseCase().execute(McpGetCardCommand(card_id, board_id), actor=actor, uow=uow)
     result = json.loads(json.dumps(project_native_card_detail(card.card), default=str))
     return {"result": result, "revision": delivery_digest(result), "provenance": [{"type": "card", "id": card_id}]}
+
+
+async def read_spec_detail(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:
+    board_id, spec_id = arguments["board_id"], arguments["target_id"]
+    await uow.begin_consistent_read()
+    board = await load_accessible_board(uow, board_id, actor)
+    if board is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(actor, PermissionRequirement("board.read"), PermissionRequirement("spec.entity.read"),
+                      uow=uow, board_id=board_id)
+    spec = (await GetSpecUseCase().execute(GetSpecCommand(spec_id), actor=actor, uow=uow)).spec
+    payload = project_native_spec_detail(
+        spec, board.settings,
+        include_integration=decide_authorization(actor, PermissionRequirement("spec.integration_requirements.read")).allowed,
+        include_observability=decide_authorization(actor, PermissionRequirement("spec.observability_requirements.read")).allowed,
+    )
+    result = json.loads(json.dumps(payload, default=str))
+    return {
+        "profile": "detail", "result": result, "revision": delivery_digest(result),
+        "provenance": [{"type": "spec", "id": spec_id}],
+    }
 
 
 async def read_history(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

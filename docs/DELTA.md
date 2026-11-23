@@ -433,6 +433,11 @@ through their native REST routes and contracts. The Card report schema
 describes the approved R5 lifecycle in its conclusion and completeness fields.
 [Delivery and Decision review evidence](../inventory/r5-delivery-and-decision-review-transport-parity.json).
 
+The Lite Spec detail uses the native projection while deriving its revision
+from the returned data. A historical Spec can also use the typed full
+profile with a null execution contract.
+[Spec detail evidence](../inventory/r5-spec-detail-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only

@@ -8504,9 +8504,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -8522,7 +8520,18 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-detail-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "spec",
+      "profile": "detail"
+    },
+    "lite_result_mapping": {
+      "$": "result"
+    }
   },
   "okto_pulse_get_spec_context": {
     "destination": "pulse_read",

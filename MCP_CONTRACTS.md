@@ -393,6 +393,16 @@ is 100, with a maximum of 200. Page with integer `offset` or the returned
 `next_cursor`. Derived counts come from the same Board-scoped read.
 [Field mappings and transport evidence](inventory/r5-board-entity-list-transport-parity.json).
 
+## Spec detail
+
+Use `pulse_read` with `target_type: "spec"`, `profile: "detail"` and the Spec ID.
+The result includes the native requirement families, scenarios, decisions,
+project structure, compact derived Cards and effective coverage policy.
+The revision tracks the returned projection, including Board policy changes.
+The typed `full` profile returns the stored execution contract or `null`
+for historical Specs where it is absent.
+[Field mappings and transport evidence](inventory/r5-spec-detail-transport-parity.json).
+
 ## Card detail and status list
 
 Use `pulse_read` with `target_type: "card"`, `profile: "detail"` and the

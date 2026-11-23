@@ -28,6 +28,7 @@ from lite_baseline_matrix import (
     PLANNING_SNAPSHOT_KINDS,
     SPEC_EVALUATION_TRANSPORT_TEST,
     SPEC_COLLECTION_TRANSPORT_TEST,
+    SPEC_DETAIL_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
@@ -1455,7 +1456,9 @@ def input_for(models: dict, tools: dict) -> dict:
                         "then": {"properties": {"target_type": choices("task", "test", "bug")}},
                     },
                     "else": {
-                        "properties": {"profile": choices("summary", "full", "lifecycle")},
+                        "properties": {"profile": choices("summary", "full", "lifecycle", "detail")},
+                        "if": {"properties": {"profile": constant("detail")}, "required": ["profile"]},
+                        "then": {"properties": {"target_type": constant("spec")}},
                         "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                     },
                 },
@@ -1556,6 +1559,36 @@ def lite_models() -> dict:
         "source_version": {"type": ["string", "integer"]},
         "knowledge_assignment": closed(knowledge_assignment, *knowledge_assignment),
     }
+    stored_text = {"type": "string"}
+    stored_children = {"type": "object"}
+    requirement_items = array({"anyOf": [stored_children, stored_text]})
+    spec_detail_fields = {
+        "id": IDENTIFIER, "board_id": IDENTIFIER, "title": stored_text,
+        "description": nullable(stored_text), "context": nullable(stored_text),
+        "functional_requirements": nullable(requirement_items),
+        "technical_requirements": nullable(requirement_items),
+        "acceptance_criteria": nullable(requirement_items),
+        "project_structure": nullable(array(stored_children)), "project_structure_revision": REVISION,
+        "project_structure_digest": nullable(SHA256),
+        "test_scenarios": array(stored_children), "business_rules": array(stored_children),
+        "api_contracts": array(ref("ApiContract")), "decisions": array(stored_children),
+        **dict.fromkeys((
+            "skip_test_coverage", "skip_rules_coverage", "skip_trs_coverage", "skip_contract_coverage",
+            "skip_decisions_coverage", "skip_ir_coverage", "skip_or_coverage", "skip_code_evidence_coverage",
+            "skip_code_evidence_coverage_global", "skip_code_evidence_coverage_effective",
+        ), BOOLEAN),
+        "status": choices(*(status.value for status in SpecStatus)),
+        "cancellation_reason": nullable(stored_text), "cancelled_by": nullable(stored_text),
+        "cancelled_at": nullable(stored_text), "edition": REVISION, "version": REVISION,
+        "assignee_id": nullable(stored_text), "created_by": stored_text, "created_at": stored_text,
+        "updated_at": stored_text, "labels": nullable(array(stored_text)), "ideation_id": nullable(IDENTIFIER),
+        "refinement_id": nullable(IDENTIFIER), "archived": BOOLEAN, "pre_archive_status": nullable(stored_text),
+    }
+    spec_card = {
+        "id": IDENTIFIER, "title": stored_text, "status": choices(*(status.value for status in CardStatus)),
+        "priority": choices(*(priority.value for priority in CardPriority)), "assignee_id": nullable(stored_text),
+    }
+    spec_detail_fields["cards"] = array(closed(spec_card, *spec_card))
     return {
         # SpecCreate exposes free-form objects for these rows. Use the typed
         # fields from SpecTextRequirement and TechnicalRequirement in the UI.
@@ -1567,6 +1600,11 @@ def lite_models() -> dict:
             "verification": nullable(ref("RequirementVerification")),
         }, "text"),
         "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
+        "LiteSpecDetail": closed({
+            **spec_detail_fields,
+            "integration_requirements": array(stored_children),
+            "observability_requirements": array(stored_children),
+        }, *spec_detail_fields),
         "LiteKnowledgeListItem": closed(
             {key: schema for key, schema in knowledge_metadata.items() if key != "content"},
             *(key for key in knowledge_fields if key != "content"),
@@ -1980,7 +2018,7 @@ def output_for() -> dict:
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
                 planning_context, card_context, compact_card_detail, board_overview_result, ref("LiteKnowledgeDetail"),
-                ref("AllowedTransitionsResponse"),
+                ref("AllowedTransitionsResponse"), ref("LiteSpecDetail"),
                 *(closed({**history_page, f"{kind}_id": IDENTIFIER}, *history_page, f"{kind}_id")
                   for kind in PLANNING_HISTORY_TOOLS.values()),
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
@@ -2056,12 +2094,18 @@ def output_for() -> dict:
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
     read_fields = fields["pulse_read"]
     success["pulse_read"] = closed(
-        {**read_fields, "profile": constant("knowledge")}, *read_fields,
+        {**read_fields, "profile": choices("knowledge", "detail")}, *read_fields,
         allOf=[{
-            "if": {"required": ["profile"]},
+            "if": {"required": ["profile"], "properties": {"profile": constant("knowledge")}},
             "then": {"properties": {
                 "result": ref("LiteKnowledgeDetail"), "revision": SHA256,
                 "provenance": array(resource_scope(*RESOURCE_PARENT_TYPES["knowledge"], "card"), minItems=1, maxItems=1),
+            }},
+        }, {
+            "if": {"required": ["profile"], "properties": {"profile": constant("detail")}},
+            "then": {"properties": {
+                "result": ref("LiteSpecDetail"), "revision": SHA256,
+                "provenance": array(resource_scope("spec"), minItems=1, maxItems=1),
             }},
         }],
     )
@@ -2297,6 +2341,13 @@ def main() -> None:
 
     baseline = read_json(INVENTORY / "baseline-openapi.json")["components"]["schemas"]
     models = convert_refs(baseline) | lite_models()
+    spec_response = models["SpecResponse"]
+    spec_properties = spec_response["properties"]
+    read_spec_response = {
+        **spec_response, "properties": {
+            **spec_properties, "execution_contract": nullable(spec_properties["execution_contract"]),
+        },
+    }
     for model in (LiteBoardContext, IdeationSummary, LiteWorkListItem, CriterionRequirementLink,
                   KnowledgeRelevanceLinkRequest, LiteCriterion, LiteTextRequirement):
         projected = model.model_json_schema(mode="serialization")
@@ -2326,7 +2377,8 @@ def main() -> None:
     cases = {}
     for name, schema in inputs.items():
         published_input = bundle(name + ":input", schema, models)
-        published_output = bundle(name + ":output", outputs[name], models)
+        output_models = models | {"SpecResponse": read_spec_response} if name == "pulse_read" else models
+        published_output = bundle(name + ":output", outputs[name], output_models)
         Draft202012Validator.check_schema(published_input)
         Draft202012Validator.check_schema(published_output)
         valid = examples[name]
@@ -2470,6 +2522,15 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
                 verification=CARD_READ_TRANSPORT_TEST,
+            )
+        if short_name == "get_spec":
+            fields = {"board_id": "board_id", "spec_id": "target_id"}
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                lite_selectors={"target_type": "spec", "profile": "detail"},
+                lite_result_mapping={"$": "result"}, verification=SPEC_DETAIL_TRANSPORT_TEST,
             )
         if short_name == "list_by_board":
             if before != BOARD_ENTITY_LIST_FIELDS.keys():

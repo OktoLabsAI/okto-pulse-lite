@@ -6,6 +6,10 @@ existing context. Use `pulse_spec_save` to create a Draft Spec or edit it
 using its current revision. Supply the native snapshot when replacing a
 scenario or mockup collection.
 
+Read the native Spec detail with `pulse_read`, `target_type: "spec"` and
+`profile: "detail"`. The response includes structure, derived Cards and
+the effective code-evidence coverage policy.
+
 Use `pulse_list` with `projection: "native"` and `filter.parent_id` for
 typed requirements and test scenarios. The scenario list includes authored
 coverage for the entire Spec.

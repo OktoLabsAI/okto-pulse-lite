@@ -333,6 +333,18 @@ derivation and association counts. The legacy window, scope and totals
 appear under `board_page`.
 [Field mappings and transport evidence](../inventory/r5-board-entity-list-transport-parity.json).
 
+## Spec detail
+
+`okto_pulse_get_spec` uses `pulse_read(target_type=spec, profile=detail)`.
+`spec_id` becomes `target_id`. The native payload appears in `result`,
+and Lite supplies a digest in `revision` and the Spec reference in
+`provenance`. The detail returns the Board and effective code-evidence
+coverage flags and keeps the native visibility rules for integration and
+observability requirements. The `full` profile uses the typed Spec
+projection and permits `execution_contract: null` for stored historical
+records. The REST response continues to use its native Spec schema.
+[Field mappings and transport evidence](../inventory/r5-spec-detail-transport-parity.json).
+
 ## Card detail and status list
 
 `okto_pulse_get_card` uses `pulse_read(target_type=card, profile=detail)`;

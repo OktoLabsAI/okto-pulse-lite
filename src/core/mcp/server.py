@@ -10480,6 +10480,94 @@ async def okto_pulse_create_spec(
         return json.dumps(response, default=str)
 
 
+def project_native_spec_detail(
+    spec: Any, board_settings: Any, *, include_integration: bool, include_observability: bool,
+) -> dict[str, Any]:
+    """Project the original Spec detail from a board-scoped native read."""
+    board_code_evidence_skip = bool(
+        board_settings.get("skip_code_evidence_coverage_global", False)
+        if isinstance(board_settings, Mapping)
+        else getattr(
+            board_settings,
+            "skip_code_evidence_coverage_global",
+            False,
+        )
+    )
+
+    payload = {
+        "id": spec.id,
+        "board_id": spec.board_id,
+        "title": spec.title,
+        "description": spec.description,
+        "context": spec.context,
+        "functional_requirements": spec.functional_requirements,
+        "technical_requirements": spec.technical_requirements,
+        "acceptance_criteria": spec.acceptance_criteria,
+        "project_structure": getattr(spec, "project_structure", None),
+        "project_structure_revision": int(
+            spec.project_structure_revision
+        ),
+        "project_structure_digest": getattr(spec, "project_structure_digest", None),
+        "test_scenarios": spec.test_scenarios or [],
+        "business_rules": spec.business_rules or [],
+        "api_contracts": _project_api_contracts(spec.api_contracts),
+        "decisions": getattr(spec, "decisions", None) or [],
+        "skip_test_coverage": bool(spec.skip_test_coverage),
+        "skip_rules_coverage": bool(getattr(spec, "skip_rules_coverage", False)),
+        "skip_trs_coverage": bool(getattr(spec, "skip_trs_coverage", False)),
+        "skip_contract_coverage": bool(
+            getattr(spec, "skip_contract_coverage", False)
+        ),
+        "skip_decisions_coverage": bool(
+            getattr(spec, "skip_decisions_coverage", False)
+        ),
+        "skip_ir_coverage": bool(getattr(spec, "skip_ir_coverage", False)),
+        "skip_or_coverage": bool(getattr(spec, "skip_or_coverage", False)),
+        "skip_code_evidence_coverage": bool(
+            getattr(spec, "skip_code_evidence_coverage", False)
+        ),
+        "skip_code_evidence_coverage_global": board_code_evidence_skip,
+        "skip_code_evidence_coverage_effective": (
+            resolve_code_evidence_coverage_skip(
+                board_settings=board_settings,
+                spec=spec,
+            )
+        ),
+        "status": spec.status.value,
+        **project_cancellation(spec),
+        "edition": int(getattr(spec, "edition", 1) or 1),
+        "version": spec.version,
+        "assignee_id": spec.assignee_id,
+        "created_by": spec.created_by,
+        "created_at": spec.created_at.isoformat(),
+        "updated_at": spec.updated_at.isoformat(),
+        "labels": spec.labels,
+        "ideation_id": spec.ideation_id,
+        "refinement_id": spec.refinement_id,
+        "archived": bool(getattr(spec, "archived", False)),
+        "pre_archive_status": getattr(spec, "pre_archive_status", None),
+        "cards": [
+            {
+                "id": c.id,
+                "title": c.title,
+                "status": c.status.value,
+                "priority": c.priority.value,
+                "assignee_id": c.assignee_id,
+            }
+            for c in spec.cards
+        ],
+    }
+    if include_integration:
+        payload["integration_requirements"] = (
+            getattr(spec, "integration_requirements", None) or []
+        )
+    if include_observability:
+        payload["observability_requirements"] = (
+            getattr(spec, "observability_requirements", None) or []
+        )
+    return payload
+
+
 @mcp.tool()
 async def okto_pulse_get_spec(board_id: str, spec_id: str) -> str:
     """
@@ -10514,99 +10602,11 @@ async def okto_pulse_get_spec(board_id: str, spec_id: str) -> str:
 
         board = await uow.services.boards.get_board(board_id)
         board_settings = getattr(board, "settings", None) if board is not None else None
-        board_code_evidence_skip = bool(
-            board_settings.get("skip_code_evidence_coverage_global", False)
-            if isinstance(board_settings, Mapping)
-            else getattr(
-                board_settings,
-                "skip_code_evidence_coverage_global",
-                False,
-            )
+        payload = project_native_spec_detail(
+            spec, board_settings,
+            include_integration=_mcp_check_permission(ctx.permissions, "spec.integration_requirements.read") is None,
+            include_observability=_mcp_check_permission(ctx.permissions, "spec.observability_requirements.read") is None,
         )
-
-        payload = {
-            "id": spec.id,
-            "board_id": spec.board_id,
-            "title": spec.title,
-            "description": spec.description,
-            "context": spec.context,
-            "functional_requirements": spec.functional_requirements,
-            "technical_requirements": spec.technical_requirements,
-            "acceptance_criteria": spec.acceptance_criteria,
-            "project_structure": getattr(spec, "project_structure", None),
-            "project_structure_revision": int(
-                spec.project_structure_revision
-            ),
-            "project_structure_digest": getattr(spec, "project_structure_digest", None),
-            "test_scenarios": spec.test_scenarios or [],
-            "business_rules": spec.business_rules or [],
-            "api_contracts": _project_api_contracts(spec.api_contracts),
-            "decisions": getattr(spec, "decisions", None) or [],
-            "skip_test_coverage": bool(spec.skip_test_coverage),
-            "skip_rules_coverage": bool(getattr(spec, "skip_rules_coverage", False)),
-            "skip_trs_coverage": bool(getattr(spec, "skip_trs_coverage", False)),
-            "skip_contract_coverage": bool(
-                getattr(spec, "skip_contract_coverage", False)
-            ),
-            "skip_decisions_coverage": bool(
-                getattr(spec, "skip_decisions_coverage", False)
-            ),
-            "skip_ir_coverage": bool(getattr(spec, "skip_ir_coverage", False)),
-            "skip_or_coverage": bool(getattr(spec, "skip_or_coverage", False)),
-            "skip_code_evidence_coverage": bool(
-                getattr(spec, "skip_code_evidence_coverage", False)
-            ),
-            "skip_code_evidence_coverage_global": board_code_evidence_skip,
-            "skip_code_evidence_coverage_effective": (
-                resolve_code_evidence_coverage_skip(
-                    board_settings=board_settings,
-                    spec=spec,
-                )
-            ),
-            "status": spec.status.value,
-            **project_cancellation(spec),
-            "edition": int(getattr(spec, "edition", 1) or 1),
-            "version": spec.version,
-            "assignee_id": spec.assignee_id,
-            "created_by": spec.created_by,
-            "created_at": spec.created_at.isoformat(),
-            "updated_at": spec.updated_at.isoformat(),
-            "labels": spec.labels,
-            "ideation_id": spec.ideation_id,
-            "refinement_id": spec.refinement_id,
-            "archived": bool(getattr(spec, "archived", False)),
-            "pre_archive_status": getattr(spec, "pre_archive_status", None),
-            "cards": [
-                {
-                    "id": c.id,
-                    "title": c.title,
-                    "status": c.status.value,
-                    "priority": c.priority.value,
-                    "assignee_id": c.assignee_id,
-                }
-                for c in spec.cards
-            ],
-        }
-        if (
-            _mcp_check_permission(
-                ctx.permissions,
-                "spec.integration_requirements.read",
-            )
-            is None
-        ):
-            payload["integration_requirements"] = (
-                getattr(spec, "integration_requirements", None) or []
-            )
-        if (
-            _mcp_check_permission(
-                ctx.permissions,
-                "spec.observability_requirements.read",
-            )
-            is None
-        ):
-            payload["observability_requirements"] = (
-                getattr(spec, "observability_requirements", None) or []
-            )
         return json.dumps(payload, default=str)
 
 
