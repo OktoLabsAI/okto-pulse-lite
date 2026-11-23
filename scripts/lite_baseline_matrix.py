@@ -1014,6 +1014,14 @@ BOARD_DIRECTORY_TRANSPORT_TEST = "inventory/r5-board-directory-transport-parity.
 ALLOWED_TRANSITIONS_TRANSPORT_TEST = "inventory/r5-allowed-transitions-transport-parity.json"
 SPEC_COLLECTION_TRANSPORT_TEST = "inventory/r5-spec-collection-transport-parity.json"
 PLANNING_HISTORY_TRANSPORT_TEST = "inventory/r5-planning-history-transport-parity.json"
+LIFECYCLE_TRANSPORT_TEST = "inventory/r5-lifecycle-transition-transport-parity.json"
+LIFECYCLE_MOVE_KINDS = ("card", "story", "ideation", "refinement", "spec")
+LIFECYCLE_REST_ROUTES = {
+    "move_story": "POST:/api/v1/stories/{story_id}/move",
+    **{f"move_{kind}": f"POST:/api/v1/{kind}s/{{{kind}_id}}/move"
+       for kind in LIFECYCLE_MOVE_KINDS if kind != "story"},
+    "evaluate_ideation": "POST:/api/v1/ideations/{ideation_id}/evaluate",
+}
 PLANNING_HISTORY_TOOLS = {f"get_{kind}_history": kind for kind in ("ideation", "refinement", "spec")}
 PLANNING_SNAPSHOT_KINDS = ("ideation", "refinement")
 NATIVE_SPEC_REQUIREMENT_LISTS = {
@@ -1027,6 +1035,14 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "explicit lifecycle status and native move fields", LIFECYCLE_TRANSPORT_TEST)
+        for name, route in LIFECYCLE_REST_ROUTES.items() if name != "evaluate_ideation"
+    },
+    "evaluate_ideation": (
+        (LIFECYCLE_REST_ROUTES["evaluate_ideation"],),
+        "authored scope scores and justifications during evaluation", LIFECYCLE_TRANSPORT_TEST,
+    ),
     **{
         name: ((route,), "Delivery and Decision review contracts, scope and state", DELIVERY_REST_TRANSPORT_TEST)
         for name, route in DELIVERY_REST_ROUTES.items()

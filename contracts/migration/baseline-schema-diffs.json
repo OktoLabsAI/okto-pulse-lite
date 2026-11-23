@@ -6128,15 +6128,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ambiguity",
-      "ambiguity_justification",
-      "dependencies",
-      "dependencies_justification",
-      "domains",
-      "domains_justification",
-      "ideation_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -6148,7 +6140,20 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-lifecycle-transition-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/ideations/{ideation_id}/evaluate",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Ideation; check that it matches the source Board",
+      "ideation_id": "path.ideation_id",
+      "domains": "body.domains; omit the empty legacy value",
+      "ambiguity": "body.ambiguity; omit the empty legacy value",
+      "dependencies": "body.dependencies; omit the empty legacy value",
+      "domains_justification": "body.domains_justification with actual newline characters; omit the empty legacy value",
+      "ambiguity_justification": "body.ambiguity_justification with actual newline characters; omit the empty legacy value",
+      "dependencies_justification": "body.dependencies_justification with actual newline characters; omit the empty legacy value"
+    },
+    "transport_rule": "pulse_transition evaluate enters the evaluating state. The native REST evaluate operation records scores without moving the Ideation."
   },
   "okto_pulse_execute_test_scenario_evidence": {
     "destination": "REST/UI-only",
@@ -15024,20 +15029,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "cancellation_reason",
-      "card_id",
-      "completeness",
-      "completeness_justification",
-      "conclusion",
-      "delivery_selection",
-      "drift",
-      "drift_justification",
-      "impact_evidence",
-      "learning_submission",
-      "position",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -15049,7 +15041,44 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-lifecycle-transition-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/cards/{card_id}/move",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized card; check that it matches the source Board",
+      "card_id": "path.card_id",
+      "status": "body.status; subject to the native lifecycle registry",
+      "cancellation_reason": "body.cancellation_reason; omit the empty legacy value",
+      "position": "body.position; omit a negative legacy value to use default placement",
+      "conclusion": "body.conclusion with actual newline characters; omit the empty legacy value",
+      "completeness": "body.completeness; omit the negative legacy sentinel",
+      "completeness_justification": "body.completeness_justification; omit the empty legacy value",
+      "drift": "body.drift; omit the negative legacy sentinel",
+      "drift_justification": "body.drift_justification; omit the empty legacy value",
+      "impact_evidence": "body.impact_evidence",
+      "delivery_selection": "body.delivery_selection",
+      "learning_submission": "body.learning_submission"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "entity_ref.id with entity_ref.type matching the Task, Test or Bug",
+      "status": "choose action from the current state and desired status; use REST for explicit status",
+      "cancellation_reason": "reason on cancel",
+      "conclusion": "report.conclusion on validate or complete",
+      "completeness": "report.completeness on validate or complete",
+      "completeness_justification": "report.completeness_justification on validate or complete",
+      "drift": "report.drift on validate or complete",
+      "drift_justification": "report.drift_justification on validate or complete",
+      "impact_evidence": "report.impact_evidence on validate or complete",
+      "delivery_selection": "report.delivery_selection on validate or complete",
+      "learning_submission": "report.learning_submission on validate or complete",
+      "position": "REST only"
+    },
+    "lite_added_required_fields": {
+      "request_id": "idempotency key",
+      "expected_revision": "transition_revision from pulse_next"
+    },
+    "lite_report_rule": "Omit report when no execution report is authored. A Lite report requires all five core fields. Use native REST for partial reports and placement."
   },
   "okto_pulse_move_ideation": {
     "destination": "pulse_transition",
@@ -15083,11 +15112,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "cancellation_reason",
-      "ideation_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -15099,7 +15124,25 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-lifecycle-transition-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/ideations/{ideation_id}/move",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized ideation; check that it matches the source Board",
+      "ideation_id": "path.ideation_id",
+      "status": "body.status; subject to the native lifecycle registry",
+      "cancellation_reason": "body.cancellation_reason; omit the empty legacy value"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "ideation_id": "entity_ref.id with entity_ref.type=ideation",
+      "status": "choose action from the current state and desired status; use REST for explicit status",
+      "cancellation_reason": "reason on cancel"
+    },
+    "lite_added_required_fields": {
+      "request_id": "idempotency key",
+      "expected_revision": "transition_revision from pulse_next"
+    }
   },
   "okto_pulse_move_refinement": {
     "destination": "pulse_transition",
@@ -15133,11 +15176,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "cancellation_reason",
-      "refinement_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -15149,7 +15188,25 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-lifecycle-transition-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/refinements/{refinement_id}/move",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized refinement; check that it matches the source Board",
+      "refinement_id": "path.refinement_id",
+      "status": "body.status; subject to the native lifecycle registry",
+      "cancellation_reason": "body.cancellation_reason; omit the empty legacy value"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "refinement_id": "entity_ref.id with entity_ref.type=refinement",
+      "status": "choose action from the current state and desired status; use REST for explicit status",
+      "cancellation_reason": "reason on cancel"
+    },
+    "lite_added_required_fields": {
+      "request_id": "idempotency key",
+      "expected_revision": "transition_revision from pulse_next"
+    }
   },
   "okto_pulse_move_spec": {
     "destination": "pulse_transition",
@@ -15183,11 +15240,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "cancellation_reason",
-      "spec_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -15199,7 +15252,25 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-lifecycle-transition-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/specs/{spec_id}/move",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized spec; check that it matches the source Board",
+      "spec_id": "path.spec_id",
+      "status": "body.status; subject to the native lifecycle registry",
+      "cancellation_reason": "body.cancellation_reason; omit the empty legacy value"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "entity_ref.id with entity_ref.type=spec",
+      "status": "choose action from the current state and desired status; use REST for explicit status",
+      "cancellation_reason": "reason on cancel"
+    },
+    "lite_added_required_fields": {
+      "request_id": "idempotency key",
+      "expected_revision": "transition_revision from pulse_next"
+    }
   },
   "okto_pulse_move_story": {
     "destination": "pulse_transition",
@@ -15229,10 +15300,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "status",
-      "story_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -15244,7 +15312,23 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-lifecycle-transition-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/stories/{story_id}/move",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized story; check that it matches the source Board",
+      "story_id": "path.story_id",
+      "status": "body.status; subject to the native lifecycle registry"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "story_id": "entity_ref.id with entity_ref.type=story",
+      "status": "choose action from the current state and desired status; use REST for explicit status"
+    },
+    "lite_added_required_fields": {
+      "request_id": "idempotency key",
+      "expected_revision": "transition_revision from pulse_next"
+    }
   },
   "okto_pulse_preview_bug_allocation_repair": {
     "destination": "REST/UI-only",

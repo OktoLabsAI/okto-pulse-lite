@@ -941,8 +941,17 @@ for native evidence, reviews and readiness requeue.
 The Lite Spec detail matches the native result, including derived Cards,
 structured families, archive state and effective coverage policy. The
 typed full read covers historical Specs with a null execution contract.
-A44 has 24 rows pending.
 [Spec detail evidence](inventory/r5-spec-detail-transport-parity.json).
+
+The lifecycle integration verifies five Lite MCP moves against persisted
+REST state and compares authored Ideation scope scores with the legacy
+tool. It covers explicit Card placement, a historical Spec blocked by
+the native context gate, request replay after a subsequent REST move and
+stale revision rejection. The six REST operations and their referenced
+schemas match the pinned contracts except for three Card report field
+descriptions that reflect the approved lifecycle change.
+A44 has 18 rows pending.
+[Lifecycle transition evidence](inventory/r5-lifecycle-transition-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

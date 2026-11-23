@@ -49072,7 +49072,8 @@
     "mcp_tools:core:okto_pulse_evaluate_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-lifecycle-transition-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_execute_test_scenario_evidence": {
@@ -50044,31 +50045,36 @@
     "mcp_tools:core:okto_pulse_move_card": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-lifecycle-transition-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_move_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-lifecycle-transition-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_move_refinement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-lifecycle-transition-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_move_spec": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-lifecycle-transition-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_move_story": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-lifecycle-transition-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_preview_bug_allocation_repair": {

@@ -368,6 +368,20 @@ keeps the Core registry fields and the full, redacted and subject-required
 Policy Compliance decisions.
 [Field mappings and transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
 
+## Lifecycle writes
+
+The five legacy move tools map to `pulse_transition` and their native REST
+`/move` operations. In Lite, the legacy entity ID becomes `entity_ref.id`
+and the destination status determines the action from the current state.
+Supply a `request_id` and the `transition_revision` returned by `pulse_next`.
+Native REST accepts explicit status, Card position and the native report fields.
+
+`okto_pulse_evaluate_ideation` records scope assessment in the existing
+`POST /api/v1/ideations/{ideation_id}/evaluate` operation. Omit empty legacy
+fields and send actual line breaks in justifications. The operation keeps
+the Ideation in its current lifecycle state.
+[Field mappings and transport evidence](../inventory/r5-lifecycle-transition-transport-parity.json).
+
 ## Planning history and snapshots
 
 The three planning history tools use `pulse_read` with `profile=history`.

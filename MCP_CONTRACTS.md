@@ -310,6 +310,14 @@ receipt. The response gives the new state, the next transition revision
 and any visible gates. Repeat an identical request with the same
 `request_id` to recover its response, including after a later move.
 
+Use the native REST `/move` route to pass a destination status explicitly,
+reposition a Card, or send a partial execution report. The route uses the
+current lifecycle registry. To record Ideation scope scores and their
+justifications, call `POST /api/v1/ideations/{ideation_id}/evaluate`.
+This updates the assessment while the Ideation is evaluating. The
+`pulse_transition` action `evaluate` enters that state.
+[Field mappings and transport evidence](inventory/r5-lifecycle-transition-transport-parity.json).
+
 ## Spec decomposition evaluations
 
 Use `pulse_read` with `target_type: "spec"`, the Spec ID as `target_id`

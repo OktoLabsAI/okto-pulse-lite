@@ -1,0 +1,471 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A68",
+    "A81",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "M04",
+    "M08",
+    "R08",
+    "K15",
+    "K17",
+    "A1-06",
+    "A1-07"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "868f90bb9e40f332b4b8e5ef25b5f1f7759514f3a41dca60dcabf981cab4bc4e",
+  "previous_wheel_sha256": "6ec65163004bc6ea62e2c6093c8cd312626d27ac8308183ad2bbc2862be6e314",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "verification": {
+    "source_sqlite": {
+      "passed": 1,
+      "failed": 0,
+      "junit_sha256": "8ee7bea3416d34885e421699f2092f8bdf4f70a6735f84928f00ca0d940c0c6c"
+    },
+    "installed_sqlite_and_controls": {
+      "passed": 24,
+      "failed": 0,
+      "junit_sha256": "d04bd7b9155a3c60bc149a8fcf7598cb3147dde59d70a7955efaae9b5dfccd61"
+    }
+  },
+  "runtime_observations": [
+    "Story enters Triage in Lite and Ready through native REST. Identical retry replays its original response and a fresh request with the old revision is rejected.",
+    "Lite puts the Ideation into Evaluating. The REST scoring operation preserves all three scores and justifications and rejects an invalid score. Legacy MCP stores the same assessment when the REST client sends actual newline characters. Scoring preserves lifecycle state.",
+    "Native REST records an explicit Ideation cancellation and its reason. Refinement and Spec enter Review through Lite and return to Draft through REST.",
+    "The Spec move honors the native source context gate, including refusal of a historical unclassified draft.",
+    "A historical standalone Task with native semantic authority starts through Lite. Native REST reorders it within the same column and both SQLite positions persist."
+  ],
+  "operations": {
+    "okto_pulse_move_story": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/stories/{story_id}/move",
+        "field_mapping": {
+          "board_id": "resolved from the authorized story; check that it matches the source Board",
+          "story_id": "path.story_id",
+          "status": "body.status; subject to the native lifecycle registry"
+        }
+      },
+      "old_required": [
+        "board_id",
+        "story_id",
+        "status"
+      ],
+      "old_defaults": {},
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "story_id": "entity_ref.id with entity_ref.type=story",
+        "status": "choose action from the current state and desired status; use REST for explicit status"
+      },
+      "lite_added_required_fields": {
+        "request_id": "idempotency key",
+        "expected_revision": "transition_revision from pulse_next"
+      },
+      "baseline_use_cases": [
+        "McpMoveStoryUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/MockupAnnotation",
+        "#/components/schemas/ScreenMockup",
+        "#/components/schemas/StoryIdeationLinkResponse",
+        "#/components/schemas/StoryMove",
+        "#/components/schemas/StoryResponse",
+        "#/components/schemas/StoryStatus",
+        "#/components/schemas/TopicResponse",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_move_card": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/cards/{card_id}/move",
+        "field_mapping": {
+          "board_id": "resolved from the authorized card; check that it matches the source Board",
+          "card_id": "path.card_id",
+          "status": "body.status; subject to the native lifecycle registry",
+          "cancellation_reason": "body.cancellation_reason; omit the empty legacy value",
+          "position": "body.position; omit a negative legacy value to use default placement",
+          "conclusion": "body.conclusion with actual newline characters; omit the empty legacy value",
+          "completeness": "body.completeness; omit the negative legacy sentinel",
+          "completeness_justification": "body.completeness_justification; omit the empty legacy value",
+          "drift": "body.drift; omit the negative legacy sentinel",
+          "drift_justification": "body.drift_justification; omit the empty legacy value",
+          "impact_evidence": "body.impact_evidence",
+          "delivery_selection": "body.delivery_selection",
+          "learning_submission": "body.learning_submission"
+        }
+      },
+      "old_required": [
+        "board_id",
+        "card_id",
+        "status"
+      ],
+      "old_defaults": {
+        "position": -1,
+        "conclusion": "",
+        "completeness": -1,
+        "completeness_justification": "",
+        "drift": -1,
+        "drift_justification": "",
+        "cancellation_reason": "",
+        "impact_evidence": null,
+        "delivery_selection": null,
+        "learning_submission": null
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "card_id": "entity_ref.id with entity_ref.type matching the Task, Test or Bug",
+        "status": "choose action from the current state and desired status; use REST for explicit status",
+        "cancellation_reason": "reason on cancel",
+        "conclusion": "report.conclusion on validate or complete",
+        "completeness": "report.completeness on validate or complete",
+        "completeness_justification": "report.completeness_justification on validate or complete",
+        "drift": "report.drift on validate or complete",
+        "drift_justification": "report.drift_justification on validate or complete",
+        "impact_evidence": "report.impact_evidence on validate or complete",
+        "delivery_selection": "report.delivery_selection on validate or complete",
+        "learning_submission": "report.learning_submission on validate or complete",
+        "position": "REST only"
+      },
+      "lite_added_required_fields": {
+        "request_id": "idempotency key",
+        "expected_revision": "transition_revision from pulse_next"
+      },
+      "baseline_use_cases": [
+        "McpMoveCardUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/ArchitectureDesignSummary",
+        "#/components/schemas/AttachmentResponse",
+        "#/components/schemas/CardMove",
+        "#/components/schemas/CardPriority",
+        "#/components/schemas/CardResponse",
+        "#/components/schemas/CardScenarioReferenceContext",
+        "#/components/schemas/ChoiceOption",
+        "#/components/schemas/ChoiceResponse",
+        "#/components/schemas/CommentResponse",
+        "#/components/schemas/ConclusionEntry",
+        "#/components/schemas/DeliveryImpactBasis",
+        "#/components/schemas/DeliverySelectedRecord",
+        "#/components/schemas/DeliverySelectionInput",
+        "#/components/schemas/DeliverySelectionManifest",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ImpactEvidence",
+        "#/components/schemas/ImpactEvidenceFile",
+        "#/components/schemas/ImpactEvidenceSurface",
+        "#/components/schemas/ImpactEvidenceSymbol",
+        "#/components/schemas/ImpactEvidenceTest",
+        "#/components/schemas/LearningCreateIntent",
+        "#/components/schemas/LearningReuseIntent",
+        "#/components/schemas/LearningSubmission",
+        "#/components/schemas/LearningSupersedeIntent",
+        "#/components/schemas/MissingLinkContext",
+        "#/components/schemas/MissingLinkFindingView",
+        "#/components/schemas/MockupAnnotation",
+        "#/components/schemas/QAResponse",
+        "#/components/schemas/ResolvedTaskValidationConfig",
+        "#/components/schemas/ResolvedTaskValidationSources",
+        "#/components/schemas/ScenarioReferenceFindingView",
+        "#/components/schemas/ScreenMockup",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {
+        "conclusion": {
+          "baseline": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+          "lite": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        },
+        "completeness": {
+          "baseline": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+          "lite": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+        },
+        "completeness_justification": {
+          "baseline": "Justificativa para o score de completeness (obrigatorio em validation/done).",
+          "lite": "Justificativa para a pontuacao de completude do relatorio de execucao."
+        }
+      }
+    },
+    "okto_pulse_move_ideation": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/move",
+        "field_mapping": {
+          "board_id": "resolved from the authorized ideation; check that it matches the source Board",
+          "ideation_id": "path.ideation_id",
+          "status": "body.status; subject to the native lifecycle registry",
+          "cancellation_reason": "body.cancellation_reason; omit the empty legacy value"
+        }
+      },
+      "old_required": [
+        "board_id",
+        "ideation_id",
+        "status"
+      ],
+      "old_defaults": {
+        "cancellation_reason": ""
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "ideation_id": "entity_ref.id with entity_ref.type=ideation",
+        "status": "choose action from the current state and desired status; use REST for explicit status",
+        "cancellation_reason": "reason on cancel"
+      },
+      "lite_added_required_fields": {
+        "request_id": "idempotency key",
+        "expected_revision": "transition_revision from pulse_next"
+      },
+      "baseline_use_cases": [
+        "MoveIdeationUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/ArchitectureDesignSummary",
+        "#/components/schemas/DeliveryContext",
+        "#/components/schemas/DirectSpecDeliveryContextProvenance",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/IdeationComplexity",
+        "#/components/schemas/IdeationKnowledgeSummary",
+        "#/components/schemas/IdeationMove",
+        "#/components/schemas/IdeationQAChoiceOption",
+        "#/components/schemas/IdeationQAResponse",
+        "#/components/schemas/IdeationResponse",
+        "#/components/schemas/IdeationStatus",
+        "#/components/schemas/MockupAnnotation",
+        "#/components/schemas/RefinementStatus",
+        "#/components/schemas/RefinementSummary",
+        "#/components/schemas/ScreenMockup",
+        "#/components/schemas/SpecDeliveryContextProvenance",
+        "#/components/schemas/SpecStatus",
+        "#/components/schemas/SpecSummary",
+        "#/components/schemas/StoryIdeationLinkResponse",
+        "#/components/schemas/StoryStatus",
+        "#/components/schemas/StorySummary",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_move_refinement": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/move",
+        "field_mapping": {
+          "board_id": "resolved from the authorized refinement; check that it matches the source Board",
+          "refinement_id": "path.refinement_id",
+          "status": "body.status; subject to the native lifecycle registry",
+          "cancellation_reason": "body.cancellation_reason; omit the empty legacy value"
+        }
+      },
+      "old_required": [
+        "board_id",
+        "refinement_id",
+        "status"
+      ],
+      "old_defaults": {
+        "cancellation_reason": ""
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "refinement_id": "entity_ref.id with entity_ref.type=refinement",
+        "status": "choose action from the current state and desired status; use REST for explicit status",
+        "cancellation_reason": "reason on cancel"
+      },
+      "lite_added_required_fields": {
+        "request_id": "idempotency key",
+        "expected_revision": "transition_revision from pulse_next"
+      },
+      "baseline_use_cases": [
+        "McpMoveRefinementUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/ArchitectureDesignSummary",
+        "#/components/schemas/DeliveryContext",
+        "#/components/schemas/DirectSpecDeliveryContextProvenance",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/MockupAnnotation",
+        "#/components/schemas/RefinementKnowledgeSummary",
+        "#/components/schemas/RefinementMove",
+        "#/components/schemas/RefinementQAChoiceOption",
+        "#/components/schemas/RefinementQAResponse",
+        "#/components/schemas/RefinementResponse",
+        "#/components/schemas/RefinementStatus",
+        "#/components/schemas/ScreenMockup",
+        "#/components/schemas/SpecDeliveryContextProvenance",
+        "#/components/schemas/SpecStatus",
+        "#/components/schemas/SpecSummary",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_move_spec": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/move",
+        "field_mapping": {
+          "board_id": "resolved from the authorized spec; check that it matches the source Board",
+          "spec_id": "path.spec_id",
+          "status": "body.status; subject to the native lifecycle registry",
+          "cancellation_reason": "body.cancellation_reason; omit the empty legacy value"
+        }
+      },
+      "old_required": [
+        "board_id",
+        "spec_id",
+        "status"
+      ],
+      "old_defaults": {
+        "cancellation_reason": ""
+      },
+      "lite_field_mapping": {
+        "board_id": "board_id",
+        "spec_id": "entity_ref.id with entity_ref.type=spec",
+        "status": "choose action from the current state and desired status; use REST for explicit status",
+        "cancellation_reason": "reason on cancel"
+      },
+      "lite_added_required_fields": {
+        "request_id": "idempotency key",
+        "expected_revision": "transition_revision from pulse_next"
+      },
+      "baseline_use_cases": [
+        "McpMoveSpecUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/ApiContract",
+        "#/components/schemas/ArchitectureDesignSummary",
+        "#/components/schemas/BusinessRule",
+        "#/components/schemas/CardPriority",
+        "#/components/schemas/CardSummaryForSpec",
+        "#/components/schemas/Decision",
+        "#/components/schemas/DecisionInspection",
+        "#/components/schemas/DecisionInspectionScope",
+        "#/components/schemas/DecisionVerification",
+        "#/components/schemas/DeliveryContext",
+        "#/components/schemas/DemonstrationReport",
+        "#/components/schemas/DirectSpecDeliveryContextProvenance",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ImplementationContribution",
+        "#/components/schemas/InspectionReport",
+        "#/components/schemas/IntegrationRequirement",
+        "#/components/schemas/MissingLinkContext",
+        "#/components/schemas/MissingLinkFindingView",
+        "#/components/schemas/MockupAnnotation",
+        "#/components/schemas/ObservabilityRequirement",
+        "#/components/schemas/ProjectStructureClassification",
+        "#/components/schemas/ProjectStructureNode",
+        "#/components/schemas/ProjectStructureNodeKind",
+        "#/components/schemas/ProjectStructureNodeState",
+        "#/components/schemas/ProjectStructureNodeStatus",
+        "#/components/schemas/ProjectStructureTaskReference",
+        "#/components/schemas/ProjectStructureTaskRole",
+        "#/components/schemas/ProjectStructureTestReference",
+        "#/components/schemas/ProjectStructureTestRole",
+        "#/components/schemas/RequirementImplementationPlan",
+        "#/components/schemas/RequirementVerification",
+        "#/components/schemas/ScreenMockup",
+        "#/components/schemas/SpecDeliveryContextProvenance",
+        "#/components/schemas/SpecDependencyBlockerResponse",
+        "#/components/schemas/SpecDependencyReadinessResponse",
+        "#/components/schemas/SpecExecutionContract",
+        "#/components/schemas/SpecKnowledgeSummary",
+        "#/components/schemas/SpecMove",
+        "#/components/schemas/SpecQAChoiceOption",
+        "#/components/schemas/SpecQAResponse",
+        "#/components/schemas/SpecResponse",
+        "#/components/schemas/SpecStatus",
+        "#/components/schemas/StaticAnalysisReport",
+        "#/components/schemas/TestCompanionSourceRevision",
+        "#/components/schemas/TestEvidenceAssertionV2",
+        "#/components/schemas/TestEvidenceProvenanceV2",
+        "#/components/schemas/TestExecutionAttestationV2",
+        "#/components/schemas/TestExecutionBasis",
+        "#/components/schemas/TestScenario",
+        "#/components/schemas/TestScenarioEvidence",
+        "#/components/schemas/TestScenarioStatus",
+        "#/components/schemas/ValidationError",
+        "#/components/schemas/VerificationContext",
+        "#/components/schemas/VerificationFinding",
+        "#/components/schemas/VerificationInheritanceSelection",
+        "#/components/schemas/VerificationObservation",
+        "#/components/schemas/VerificationRequirementRef",
+        "#/components/schemas/VersionedVerificationObject"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_evaluate_ideation": {
+      "rest": {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/evaluate",
+        "field_mapping": {
+          "board_id": "resolved from the authorized Ideation; check that it matches the source Board",
+          "ideation_id": "path.ideation_id",
+          "domains": "body.domains; omit the empty legacy value",
+          "ambiguity": "body.ambiguity; omit the empty legacy value",
+          "dependencies": "body.dependencies; omit the empty legacy value",
+          "domains_justification": "body.domains_justification with actual newline characters; omit the empty legacy value",
+          "ambiguity_justification": "body.ambiguity_justification with actual newline characters; omit the empty legacy value",
+          "dependencies_justification": "body.dependencies_justification with actual newline characters; omit the empty legacy value"
+        }
+      },
+      "old_required": [
+        "board_id",
+        "ideation_id"
+      ],
+      "old_defaults": {
+        "domains": "",
+        "domains_justification": "",
+        "ambiguity": "",
+        "ambiguity_justification": "",
+        "dependencies": "",
+        "dependencies_justification": ""
+      },
+      "transport_rule": "pulse_transition evaluate enters the evaluating state. The native REST evaluate operation records scores without moving the Ideation.",
+      "baseline_use_cases": [
+        "McpEvaluateIdeationUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/ArchitectureDesignSummary",
+        "#/components/schemas/DeliveryContext",
+        "#/components/schemas/DirectSpecDeliveryContextProvenance",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/IdeationComplexity",
+        "#/components/schemas/IdeationKnowledgeSummary",
+        "#/components/schemas/IdeationQAChoiceOption",
+        "#/components/schemas/IdeationQAResponse",
+        "#/components/schemas/IdeationResponse",
+        "#/components/schemas/IdeationStatus",
+        "#/components/schemas/MockupAnnotation",
+        "#/components/schemas/RefinementStatus",
+        "#/components/schemas/RefinementSummary",
+        "#/components/schemas/ScreenMockup",
+        "#/components/schemas/SpecDeliveryContextProvenance",
+        "#/components/schemas/SpecStatus",
+        "#/components/schemas/SpecSummary",
+        "#/components/schemas/StoryIdeationLinkResponse",
+        "#/components/schemas/StoryStatus",
+        "#/components/schemas/StorySummary",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    }
+  },
+  "crosswalk_counts": {
+    "CHECKPOINT": 264,
+    "PENDING": 18,
+    "PASS": 8
+  }
+}

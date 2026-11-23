@@ -20,6 +20,8 @@ from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DELIVERY_REST_TRANSPORT_TEST,
     DESIGN_SYSTEM_TRANSPORT_TEST,
+    LIFECYCLE_MOVE_KINDS,
+    LIFECYCLE_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
     NATIVE_SPEC_REQUIREMENT_LISTS,
     PLANNING_CONTEXT_TRANSPORT_TEST,
@@ -211,7 +213,60 @@ DELIVERY_REST_FIELDS = {
     "record_decision_reviews": {"review": "entire Decision review request body"},
 }
 
+CARD_MOVE_REPORT_FIELDS = (
+    "conclusion", "completeness", "completeness_justification", "drift", "drift_justification",
+    "impact_evidence", "delivery_selection", "learning_submission",
+)
+CARD_MOVE_REPORT_MAPPING = {
+    **{field: f"body.{field}" for field in CARD_MOVE_REPORT_FIELDS},
+    "conclusion": "body.conclusion with actual newline characters; omit the empty legacy value",
+    "completeness": "body.completeness; omit the negative legacy sentinel",
+    "completeness_justification": "body.completeness_justification; omit the empty legacy value",
+    "drift": "body.drift; omit the negative legacy sentinel",
+    "drift_justification": "body.drift_justification; omit the empty legacy value",
+}
+LIFECYCLE_REST_FIELDS = {
+    f"move_{kind}": {
+        "board_id": f"resolved from the authorized {kind}; check that it matches the source Board",
+        f"{kind}_id": f"path.{kind}_id",
+        "status": "body.status; subject to the native lifecycle registry",
+        **({"cancellation_reason": "body.cancellation_reason; omit the empty legacy value"} if kind != "story" else {}),
+        **({"position": "body.position; omit a negative legacy value to use default placement",
+            **CARD_MOVE_REPORT_MAPPING} if kind == "card" else {}),
+    } for kind in LIFECYCLE_MOVE_KINDS
+}
+LIFECYCLE_REST_FIELDS["evaluate_ideation"] = {
+    "board_id": "resolved from the authorized Ideation; check that it matches the source Board",
+    "ideation_id": "path.ideation_id",
+    **{
+        dimension: f"body.{dimension}; omit the empty legacy value"
+        for dimension in ("domains", "ambiguity", "dependencies")
+    },
+    **{
+        f"{dimension}_justification": (
+            f"body.{dimension}_justification with actual newline characters; omit the empty legacy value"
+        )
+        for dimension in ("domains", "ambiguity", "dependencies")
+    },
+}
+LIFECYCLE_LITE_FIELDS = {
+    f"move_{kind}": {
+        "board_id": "board_id",
+        f"{kind}_id": (
+            "entity_ref.id with entity_ref.type matching the Task, Test or Bug"
+            if kind == "card" else f"entity_ref.id with entity_ref.type={kind}"
+        ),
+        "status": "choose action from the current state and desired status; use REST for explicit status",
+        **({"cancellation_reason": "reason on cancel"} if kind != "story" else {}),
+        **({
+            **{field: f"report.{field} on validate or complete" for field in CARD_MOVE_REPORT_FIELDS},
+            "position": "REST only",
+        } if kind == "card" else {}),
+    } for kind in LIFECYCLE_MOVE_KINDS
+}
+
 REST_FIELD_VERIFICATION = {
+    **{name: (LIFECYCLE_TRANSPORT_TEST, fields) for name, fields in LIFECYCLE_REST_FIELDS.items()},
     **{
         name: (DELIVERY_REST_TRANSPORT_TEST, {"board_id": "path.board_id", "spec_id": "path.spec_id", **fields})
         for name, fields in DELIVERY_REST_FIELDS.items()
@@ -2475,6 +2530,27 @@ def main() -> None:
             diffs[name].update(
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
                 verification=SPEC_EVALUATION_TRANSPORT_TEST,
+            )
+        if short_name in LIFECYCLE_LITE_FIELDS:
+            fields = LIFECYCLE_LITE_FIELDS[short_name]
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite lifecycle field mapping for {name}")
+            diffs[name].update(
+                lite_field_mapping=fields,
+                lite_added_required_fields={
+                    "request_id": "idempotency key",
+                    "expected_revision": "transition_revision from pulse_next",
+                },
+            )
+            if short_name == "move_card":
+                diffs[name]["lite_report_rule"] = (
+                    "Omit report when no execution report is authored. A Lite report requires all five core fields. "
+                    "Use native REST for partial reports and placement."
+                )
+        if short_name == "evaluate_ideation":
+            diffs[name]["transport_rule"] = (
+                "pulse_transition evaluate enters the evaluating state. "
+                "The native REST evaluate operation records scores without moving the Ideation."
             )
         if short_name in PLANNING_CONTEXT_LITE_FIELDS:
             fields = PLANNING_CONTEXT_LITE_FIELDS[short_name]
