@@ -929,8 +929,14 @@ and dropped items are unavailable.
 The native Knowledge list retains metadata and MIME filtering across
 Ideations, Refinements, Specs and Cards. The Card assignment fixture
 compares the four REST operations with legacy MCP, including stale revision
-rejection, snapshot refresh and cross-transport replay. A44 has 32 rows pending.
+rejection, snapshot refresh and cross-transport replay.
 [Knowledge list and assignment evidence](inventory/r5-knowledge-list-and-assignments-transport-parity.json).
+
+Seven Delivery and Decision review operations have verified REST destinations.
+The fixtures compare all Delivery evidence views, persisted generation and
+cursor behavior, Decision review scope and revision, and idempotent replay
+for native evidence, reviews and readiness requeue. A44 has 25 rows pending.
+[Delivery and Decision review evidence](inventory/r5-delivery-and-decision-review-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

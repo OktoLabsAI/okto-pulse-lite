@@ -166,6 +166,26 @@ mutation response carries the native fields directly, including revision,
 replay and the assignment state. The legacy MCP adapter adds `success`.
 [Field mappings and transport evidence](../inventory/r5-knowledge-list-and-assignments-transport-parity.json).
 
+## Delivery and Decision review
+
+All paths below start with `/api/v1/boards/{board_id}`. The original REST
+permissions, entity scope, revisions and idempotency keys apply.
+
+| Legacy operation | REST contract |
+|---|---|
+| `get_delivery_evidence` | GET `/specs/{spec_id}/delivery-evidence`. The optional legacy arguments become query parameters, including the progress, ledger, resume and readiness view selector. |
+| `get_delivery_readiness_summary` | GET `/specs/{spec_id}/delivery-readiness-summary` reads the published Board, Spec and Card summaries. |
+| `get_persisted_delivery_readiness` | GET `/specs/{spec_id}/delivery-readiness-projection` keeps `card_id`, `unit_limit` and `cursor`. The cursor stays bound to the generation. |
+| `requeue_persisted_delivery_readiness` | POST `/specs/{spec_id}/readiness/requeue` takes `edition`, `expected_target_revision`, `idempotency_key` and `reason` in the body. `/specs/{spec_id}/delivery-readiness-projection/requeue` is the compatibility alias. |
+| `get_decision_reviews` and `record_decision_reviews` | GET and POST `/specs/{spec_id}/decision-reviews` read the diagnosis and submit a review. The legacy `review` becomes the entire POST body. |
+| `record_delivery_evidence` | POST `/cards/{card_id}/specs/{spec_id}/delivery-evidence` accepts the closed Card proof, batch or report body from `evidence`. |
+
+The Card report schema retains its structural fields and constraints.
+The descriptions of conclusion and completeness reflect the approved R5
+lifecycle changes. The retained endpoints expose optional native Delivery
+history and reviews alongside the R5 progress flow.
+[Transport comparison](../inventory/r5-delivery-and-decision-review-transport-parity.json).
+
 ## Guideline revisions, adoption and assessments
 
 The retained REST paths use the original closed policy contracts. The

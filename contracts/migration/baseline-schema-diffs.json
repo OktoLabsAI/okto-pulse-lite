@@ -7180,12 +7180,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id"
+    }
   },
   "okto_pulse_get_delivery_evidence": {
     "destination": "REST/UI-only",
@@ -7316,21 +7319,24 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "cursor",
-      "edition",
-      "issue_id",
-      "limit",
-      "phase",
-      "record_id",
-      "snapshot_id",
-      "spec_id",
-      "view"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "card_id": "query.card_id",
+      "cursor": "query.cursor",
+      "record_id": "query.record_id",
+      "limit": "query.limit",
+      "view": "query.view",
+      "edition": "query.edition",
+      "phase": "query.phase",
+      "issue_id": "query.issue_id",
+      "snapshot_id": "query.snapshot_id"
+    }
   },
   "okto_pulse_get_delivery_readiness_summary": {
     "destination": "REST/UI-only",
@@ -7359,12 +7365,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id"
+    }
   },
   "okto_pulse_get_design_system": {
     "destination": "pulse_read",
@@ -7885,15 +7894,18 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "cursor",
-      "spec_id",
-      "unit_limit"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "card_id": "query.card_id",
+      "unit_limit": "query.unit_limit",
+      "cursor": "query.cursor"
+    }
   },
   "okto_pulse_get_publish_health": {
     "destination": "REST/UI-only",
@@ -15788,13 +15800,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "review",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "review": "entire Decision review request body"
+    }
   },
   "okto_pulse_record_delivery_evidence": {
     "destination": "REST/UI-only",
@@ -17276,14 +17291,17 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "evidence",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "card_id": "path.card_id",
+      "evidence": "entire Card-scoped request body"
+    }
   },
   "okto_pulse_record_requirement_lint": {
     "destination": "REST/UI-only",
@@ -18338,16 +18356,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "edition",
-      "expected_target_revision",
-      "idempotency_key",
-      "reason",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-delivery-and-decision-review-transport-parity.json",
+    "rest_method": "POST",
+    "rest_path": "/api/v1/boards/{board_id}/specs/{spec_id}/readiness/requeue",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "edition": "body.edition",
+      "expected_target_revision": "body.expected_target_revision",
+      "idempotency_key": "body.idempotency_key",
+      "reason": "body.reason"
+    }
   },
   "okto_pulse_resolve_bug_regression_scenarios": {
     "destination": "REST/UI-only",

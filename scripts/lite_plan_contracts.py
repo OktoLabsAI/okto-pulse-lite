@@ -18,6 +18,7 @@ from lite_baseline_matrix import (
     KNOWLEDGE_LIST_TRANSPORT_TEST,
     CARD_READ_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
+    DELIVERY_REST_TRANSPORT_TEST,
     DESIGN_SYSTEM_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
     NATIVE_SPEC_REQUIREMENT_LISTS,
@@ -191,7 +192,29 @@ SPEC_COLLECTION_LITE_FIELDS["list_test_scenarios"] = {
     "scenario_type": "filter.scenario_type", "linked": "filter.linked", "offset": "offset", "limit": "limit",
 }
 
+DELIVERY_REST_FIELDS = {
+    "get_delivery_evidence": {
+        field: f"query.{field}" for field in (
+            "card_id", "cursor", "record_id", "limit", "view", "edition", "phase", "issue_id", "snapshot_id",
+        )
+    },
+    "record_delivery_evidence": {"card_id": "path.card_id", "evidence": "entire Card-scoped request body"},
+    "get_delivery_readiness_summary": {},
+    "get_persisted_delivery_readiness": {
+        field: f"query.{field}" for field in ("card_id", "unit_limit", "cursor")
+    },
+    "requeue_persisted_delivery_readiness": {
+        field: f"body.{field}" for field in ("edition", "expected_target_revision", "idempotency_key", "reason")
+    },
+    "get_decision_reviews": {},
+    "record_decision_reviews": {"review": "entire Decision review request body"},
+}
+
 REST_FIELD_VERIFICATION = {
+    **{
+        name: (DELIVERY_REST_TRANSPORT_TEST, {"board_id": "path.board_id", "spec_id": "path.spec_id", **fields})
+        for name, fields in DELIVERY_REST_FIELDS.items()
+    },
     **{
         name: (KNOWLEDGE_LIST_TRANSPORT_TEST, {
             "board_id": "resolved from the authorized Card",

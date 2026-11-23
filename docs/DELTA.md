@@ -428,6 +428,11 @@ drop remain on their native REST paths, with the same revision and replay
 contracts.
 [Knowledge list and assignment evidence](../inventory/r5-knowledge-list-and-assignments-transport-parity.json).
 
+The Delivery evidence, readiness and Decision review operations continue
+through their native REST routes and contracts. The Card report schema
+describes the approved R5 lifecycle in its conclusion and completeness fields.
+[Delivery and Decision review evidence](../inventory/r5-delivery-and-decision-review-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only

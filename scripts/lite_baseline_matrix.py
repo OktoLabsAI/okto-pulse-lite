@@ -809,6 +809,17 @@ CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES = {
     "drop_card_knowledge_assignments": f"POST:{CARD_KNOWLEDGE_ASSIGNMENTS_PATH}/drop",
     "refresh_card_knowledge_assignments": f"POST:{CARD_KNOWLEDGE_ASSIGNMENTS_PATH}/refresh",
 }
+DELIVERY_REST_TRANSPORT_TEST = "inventory/r5-delivery-and-decision-review-transport-parity.json"
+DELIVERY_SPEC_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}"
+DELIVERY_REST_ROUTES = {
+    "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
+    "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
+    "get_delivery_readiness_summary": f"GET:{DELIVERY_SPEC_PATH}/delivery-readiness-summary",
+    "get_persisted_delivery_readiness": f"GET:{DELIVERY_SPEC_PATH}/delivery-readiness-projection",
+    "requeue_persisted_delivery_readiness": f"POST:{DELIVERY_SPEC_PATH}/readiness/requeue",
+    "get_decision_reviews": f"GET:{DELIVERY_SPEC_PATH}/decision-reviews",
+    "record_decision_reviews": f"POST:{DELIVERY_SPEC_PATH}/decision-reviews",
+}
 DISCOVERY_DETAIL_REST = {
     f"get_{kind}": f"GET:/api/v1/{kind}s/{{{kind}_id}}"
     for kind in ("ideation", "refinement")
@@ -1014,6 +1025,10 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    **{
+        name: ((route,), "Delivery and Decision review contracts, scope and state", DELIVERY_REST_TRANSPORT_TEST)
+        for name, route in DELIVERY_REST_ROUTES.items()
+    },
     **{
         name: ((route,), "Card Knowledge assignments, scope, revision and replay", KNOWLEDGE_LIST_TRANSPORT_TEST)
         for name, route in CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES.items()

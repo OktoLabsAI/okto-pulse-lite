@@ -1,0 +1,280 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A68",
+    "A74",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M03",
+    "R08",
+    "K15",
+    "K17",
+    "A1-04",
+    "A1-05",
+    "A1-07"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "a5911ac02ca7f7f659c00429ea32d896004e233e35ab5beb707a2a666e054f45",
+  "preceding_control_wheel_sha256": "05950d273d66c00c1db86ab2c39a6d4120c89cb760d72aea9303ae0913aa2c36",
+  "changed_wheel_members_since_control": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "source_shared_delivery_and_decision_contracts": {
+      "passed": 7,
+      "failed": 0,
+      "junit_sha256": "7af851e7bb6e518249ddb4eea3cef25b3fccea36b640cc0c71665e0b75efb6c0"
+    },
+    "installed_shared_delivery_and_decision_contracts": {
+      "passed": 12,
+      "failed": 0,
+      "junit_sha256": "dda3ca744a932431d99cb41cfbcef0446f6c352dff36df7e82202ddceef66079"
+    },
+    "preceding_wheel_controls_first_run": {
+      "passed": 49,
+      "failed": 7,
+      "junit_sha256": "dd3ef616be12b284049fc80e1e31fd765582973136a4dea37b583b3c15e4105c"
+    },
+    "same_seven_controls_with_required_test_settings": {
+      "passed": 7,
+      "failed": 0,
+      "junit_sha256": "2b4b5a40c9ca0b5211a3166a03b1dba4827d882e64a4ec81c19cf2eb0aa8b20f"
+    }
+  },
+  "preceding_control_reconciliation": "Seven REST authority cases initially lacked fixture Core settings in the isolated test process. All seven exact cases passed with disposable settings. The final wheel changes contract metadata and its RECORD.",
+  "runtime_tests": {
+    "decision_review_and_replay": "tests/test_lite_delivery_transport.py::test_decision_review_read_and_write_match_native_mcp",
+    "evidence_replay": "tests/test_lite_delivery_transport.py::test_delivery_evidence_replays_across_rest_and_native_mcp",
+    "persisted_generation_cursor": "tests/test_lite_delivery_transport.py::test_persisted_readiness_cursor_crosses_rest_and_native_mcp",
+    "canonical_and_compatibility_requeue": "tests/test_lite_delivery_transport.py::test_readiness_requeue_keeps_both_http_paths_and_native_replay",
+    "evidence_history_views": "tests/test_delivery_progress_read.py::test_rest_mcp_read_parity_and_no_cache",
+    "readiness_view": "tests/test_delivery_readiness_surfaces.py::test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls",
+    "summary": "tests/test_delivery_readiness_surfaces.py::test_P08_board_summary_rest_mcp_parity",
+    "persisted_read": "tests/test_delivery_readiness_surfaces.py::test_persisted_rest_and_mcp_never_enter_source_evaluator_or_diagnostics"
+  },
+  "observed": [
+    "Equivalent REST and MCP results for progress, ledger, resume and readiness, including Board summary and Spec/Card metrics.",
+    "An HTTP cursor resumed the same published generation in MCP; the persisted reader did not rerun source evaluation or commit.",
+    "Decision review changed the opaque review revision, replayed the same ID, and preserved state on a conflicting payload.",
+    "A native Card implementation proof replayed across transports with one committed record and no additional state change.",
+    "A stale readiness request returned the same typed conflict. The canonical HTTP route queued the job and both the compatibility alias and MCP replayed the same audit ID."
+  ],
+  "compatibility_alias": {
+    "method": "POST",
+    "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue",
+    "success_status": 202,
+    "published_openapi": false
+  },
+  "fixture": "Disposable SQLite with native Delivery, Decision review and readiness stores; FastAPI and the native Core MCP catalogue.",
+  "rest_operations": {
+    "okto_pulse_get_delivery_evidence": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "card_id": "query.card_id",
+        "cursor": "query.cursor",
+        "record_id": "query.record_id",
+        "limit": "query.limit",
+        "view": "query.view",
+        "edition": "query.edition",
+        "phase": "query.phase",
+        "issue_id": "query.issue_id",
+        "snapshot_id": "query.snapshot_id"
+      },
+      "legacy_defaults": {
+        "card_id": null,
+        "cursor": null,
+        "record_id": null,
+        "limit": 20,
+        "view": "progress",
+        "edition": null,
+        "phase": "all",
+        "issue_id": null,
+        "snapshot_id": null
+      },
+      "native_use_cases": [
+        "GetDeliveryEvidenceUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_record_delivery_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "card_id": "path.card_id",
+        "evidence": "entire Card-scoped request body"
+      },
+      "legacy_defaults": {},
+      "native_use_cases": [
+        "RecordCardDeliveryEvidenceUseCase",
+        "SubmitImplementationTargetExecutionUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/CardDeliveryEvidenceBatchInput",
+        "#/components/schemas/CardDeliveryEvidenceEntry",
+        "#/components/schemas/CardDeliveryEvidenceInput",
+        "#/components/schemas/CardDeliveryReportInput",
+        "#/components/schemas/CardImplementationBinding",
+        "#/components/schemas/DeliveryExecutionReference",
+        "#/components/schemas/DeliveryProgress",
+        "#/components/schemas/DeliveryProgressReference",
+        "#/components/schemas/DeliveryProgressSource",
+        "#/components/schemas/DeliveryReportMove",
+        "#/components/schemas/DeliverySelectionInput",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ImpactEvidence",
+        "#/components/schemas/ImpactEvidenceFile",
+        "#/components/schemas/ImpactEvidenceSurface",
+        "#/components/schemas/ImpactEvidenceSymbol",
+        "#/components/schemas/ImpactEvidenceTest",
+        "#/components/schemas/ImplementationTargetExecutionDisposition",
+        "#/components/schemas/ImplementationTargetExecutionFields",
+        "#/components/schemas/LearningCreateIntent",
+        "#/components/schemas/LearningReuseIntent",
+        "#/components/schemas/LearningSubmission",
+        "#/components/schemas/LearningSupersedeIntent",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {
+        "conclusion": {
+          "baseline": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
+          "lite": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        },
+        "completeness": {
+          "baseline": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done).",
+          "lite": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+        },
+        "completeness_justification": {
+          "baseline": "Justificativa para o score de completeness (obrigatorio em validation/done).",
+          "lite": "Justificativa para a pontuacao de completude do relatorio de execucao."
+        }
+      }
+    },
+    "okto_pulse_get_delivery_readiness_summary": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id"
+      },
+      "legacy_defaults": {},
+      "native_use_cases": [
+        "GetDeliveryReadinessBoardSummaryUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_get_persisted_delivery_readiness": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "card_id": "query.card_id",
+        "unit_limit": "query.unit_limit",
+        "cursor": "query.cursor"
+      },
+      "legacy_defaults": {
+        "card_id": null,
+        "unit_limit": 0,
+        "cursor": null
+      },
+      "native_use_cases": [
+        "GetPersistedDeliveryReadinessUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_requeue_persisted_delivery_readiness": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/readiness/requeue",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "edition": "body.edition",
+        "expected_target_revision": "body.expected_target_revision",
+        "idempotency_key": "body.idempotency_key",
+        "reason": "body.reason"
+      },
+      "legacy_defaults": {},
+      "native_use_cases": [
+        "RequeuePersistedReadinessUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ReadinessRequeueInput",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_get_decision_reviews": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id"
+      },
+      "legacy_defaults": {},
+      "native_use_cases": [
+        "GetDecisionReviewsUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError"
+      ],
+      "r5_description_changes": {}
+    },
+    "okto_pulse_record_decision_reviews": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews",
+      "field_mapping": {
+        "board_id": "path.board_id",
+        "spec_id": "path.spec_id",
+        "review": "entire Decision review request body"
+      },
+      "legacy_defaults": {},
+      "native_use_cases": [
+        "RecordDecisionReviewsUseCase"
+      ],
+      "referenced_components_compared": [
+        "#/components/schemas/DecisionReviewEntry",
+        "#/components/schemas/DecisionReviewInput",
+        "#/components/schemas/HTTPValidationError",
+        "#/components/schemas/ValidationError",
+        "#/components/schemas/VersionedVerificationObject"
+      ],
+      "r5_description_changes": {}
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 257,
+    "PENDING": 25,
+    "PASS": 8
+  },
+  "qualification": "Selected Delivery and Decision review coverage. Aggregate A44 and A92 remain open."
+}
