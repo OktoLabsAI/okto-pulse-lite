@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .report import GateReport
+from .repository_checkout import RepositoryEdition, repository_package_path
 
 FORBIDDEN_DIRECT_WORKER_SYMBOLS: tuple[str, ...] = (
     "EventDispatcher",
@@ -55,18 +56,15 @@ class RuntimeWorkerBoundaryFinding:
 
 
 def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
+    return Path(__file__).resolve().parents[3]
 
 
-def _package_root(source_root: Path | None, package: str) -> Path | None:
+def _package_root(source_root: Path | None, edition: RepositoryEdition) -> Path | None:
     root = source_root or _default_source_root()
-    direct = root / "okto_pulse" / package
-    if direct.exists():
-        return direct
-    nested = root / "src" / "okto_pulse" / package
-    if nested.exists():
-        return nested
-    return None
+    nested = repository_package_path(root, edition)
+    direct = root / "okto_pulse" / edition
+    lite = root / ("core" if edition == "core" else "pulse_lite")
+    return next((candidate for candidate in (nested, lite, direct) if candidate.is_dir()), None)
 
 
 class RuntimeWorkerBoundaryGate:
@@ -80,26 +78,30 @@ class RuntimeWorkerBoundaryGate:
         source_root: Path | None = None,
         community_source_root: Path | None = None,
     ) -> GateReport:
-        scan_targets: list[Path] = []
+        scan_targets: list[tuple[Path, Path]] = []
         core_root = _package_root(source_root, "core")
         if core_root is not None:
-            scan_targets.append(core_root / "app.py")
+            scan_targets.append((core_root, core_root / "app.py"))
             processor_root = core_root / "application" / "processors"
-            if processor_root.exists():
-                scan_targets.extend(sorted(processor_root.glob("*.py")))
+            scan_targets.extend((core_root, path) for path in sorted(processor_root.glob("*.py")))
         community_root = _package_root(
             community_source_root if community_source_root is not None else source_root,
             "community",
         )
         if community_root is not None:
-            scan_targets.append(community_root / "main.py")
+            scan_targets.append((community_root, community_root / "main.py"))
+            if community_root.name == "pulse_lite":
+                scan_targets.append((community_root, community_root / "app.py"))
 
         findings: list[RuntimeWorkerBoundaryFinding] = []
         scanned_files: list[str] = []
-        for path in scan_targets:
+        for package_root, path in scan_targets:
             if not path.exists():
                 continue
-            rel = _rel(path)
+            base = package_root.parent
+            if base.name == "okto_pulse":
+                base = base.parent
+            rel = path.relative_to(base).as_posix()
             scanned_files.append(rel)
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
@@ -381,14 +383,6 @@ def _dotted_name(node: ast.AST) -> str:
         prefix = _dotted_name(node.value)
         return f"{prefix}.{node.attr}" if prefix else node.attr
     return ""
-
-
-def _rel(path: Path) -> str:
-    parts = path.parts
-    if "okto_pulse" in parts:
-        idx = parts.index("okto_pulse")
-        return Path(*parts[idx:]).as_posix()
-    return path.as_posix()
 
 
 __all__ = [

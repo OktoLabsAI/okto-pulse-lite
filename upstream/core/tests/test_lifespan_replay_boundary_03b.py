@@ -496,7 +496,7 @@ def test_runtime_worker_boundary_gate_real_core_tree_passes() -> None:
     report = RuntimeWorkerBoundaryGate().run()
     assert report.status == "passed", report.as_dict()
     assert (
-        "okto_pulse/core/application/processors/global_outbox.py"
+        "core/application/processors/global_outbox.py"
         in report.evidence["scanned_files"]
     )
     assert report.evidence["offenders"] == []
@@ -557,10 +557,17 @@ def test_runtime_worker_boundary_gate_blocks_worker_module_alias(tmp_path) -> No
     )
 
 
-def test_runtime_worker_boundary_gate_blocks_private_tick_import(tmp_path) -> None:
-    community = tmp_path / "okto_pulse" / "community"
+@pytest.mark.parametrize("layout, entry_point", [
+    ("okto_pulse/community", "main.py"),
+    ("src/pulse_lite", "main.py"),
+    ("src/pulse_lite", "app.py"),
+])
+def test_runtime_worker_boundary_gate_blocks_private_tick_import(
+    tmp_path, layout, entry_point,
+) -> None:
+    community = tmp_path / layout
     community.mkdir(parents=True)
-    (community / "main.py").write_text(
+    (community / entry_point).write_text(
         "from pulse_lite.app import _emit_daily_tick\n",
         encoding="utf-8",
     )

@@ -1,5 +1,5 @@
 {
-  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain in its results. Independent retests have passed for the first 50 frozen failures and three cases from group 24. Reconciliation of the other 20 late-group failures and edition-wide qualification remain open.",
+  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain recorded. Independent retests have passed for 65 of those failures. Review of the other eight failures and edition-wide qualification remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -1992,6 +1992,134 @@
           "sha256": "34f080a48dd75f0e4bb6b0735808d50ed1fd25a35900a853d828b5f2a6f439d3"
         }
       }
+    },
+    "later_group_followup": {
+      "runs": {
+        "community-late-relocated": {
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-relocated/junit.xml",
+            "sha256": "b10ae85485539040bf1c8012c40b5617bbcc59288e9a176615f4f55723da1d4c"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-relocated/pytest.log",
+            "sha256": "236060ec8634a48a9149716523539b3b41febc590e163a56d5554b094e7fe2a9"
+          }
+        },
+        "community-late-current-25": {
+          "tests": 7,
+          "failures": 6,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-current-25/junit.xml",
+            "sha256": "6af4a409d443bede4d609e33bc4d9e3ffdd3728cfd5df9b8d830f202ee6ad930"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-current-25/pytest.log",
+            "sha256": "05591355418cd05eea0c48cf9bbe8adb4a82cfdee2509e1513769e622f9e3008"
+          }
+        },
+        "community-late-current-28": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-current-28/junit.xml",
+            "sha256": "2721fd9aea7235de23cf37be1371ec6972cd0a260b992fa10589556daa6068eb"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-current-28/pytest.log",
+            "sha256": "01128247d319265f7e8944564061d9eb80c97fc4915a7bf5e52575514cbb347c"
+          }
+        },
+        "community-late-readiness-reconciled": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-readiness-reconciled/junit.xml",
+            "sha256": "152623d659dc7f40fcd846880bac79884f60734ad19f11bb4f671047c176ddf0"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-readiness-reconciled/pytest.log",
+            "sha256": "82be855aa3824a09a4f9d6874fc16286ea25469d0dba39a770caa1dbec732e40"
+          }
+        }
+      },
+      "frozen_failures_with_passing_targeted_retests": {
+        "tests/test_r05b_community_adapters.py::test_ts_2b099962_deferred_adapters_not_physically_moved": "community-late-relocated",
+        "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match": "community-late-current-25",
+        "tests/test_r08c_worker_registry.py::test_r08c_worker_boundary_real_core_and_community_trees_pass": "community-late-relocated",
+        "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc25_instrumentation_samples_and_parity": "community-late-readiness-reconciled",
+        "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc26_overload_and_resource_isolation": "community-late-readiness-reconciled",
+        "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc27_safe_diagnostics": "community-late-readiness-reconciled",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-broad-agent-native_schema]": "community-late-current-28",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-separate-reviewer-native_schema]": "community-late-current-28",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-broad-agent-native_schema]": "community-late-current-28",
+        "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-separate-reviewer-native_schema]": "community-late-current-28",
+        "tests/test_ska_permission_lineage_adapter.py::test_ska_tests_import_core_from_the_active_sibling_checkout": "community-late-current-28",
+        "tests/test_skb3_semantic_guideline_persistence.py::test_canonical_resource_agent_journey_reassesses_same_edition_subject": "community-late-current-28"
+      },
+      "core_worker_check": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit": {
+          "path": "D:/tmp/r5q/core-late-worker-boundary/junit.xml",
+          "sha256": "f263ee251ee5c0ab91e64880b054c73a93f5049f5fa03c3541412998f6f250ed"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/core-late-worker-boundary/pytest.log",
+          "sha256": "54d003b842b8d1a0496eddb1037ded7288c64deea506bb7bc975cdb1554be502"
+        }
+      },
+      "wheel_worker_check": {
+        "wheel": {
+          "path": "D:/tmp/r5q/late-worker-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "2e4572c86a1935cff34e1f3101f15f1429dc55bb721b601530110f2e558e7e6a"
+        },
+        "scanner_source": {
+          "path": "src/core/application/boundary/runtime_worker_gate.py",
+          "sha256": "52d7d3a79d72f9afdef2d5fbfcabf3eea7df189bb3bb51d64f18a567df9afd6e"
+        },
+        "report": {
+          "path": "D:/tmp/r5q/late-worker-pkg/probe.json",
+          "sha256": "9f631cdf14b622b393fa23f75c7fada2bc0c39c72e1991ad9fd5516a6288d7c3"
+        },
+        "scope": "The installed gate scanned both Lite application entry files and the original Core processor paths. The installed gate blocked a synthetic direct worker import from the Lite application."
+      },
+      "retained_tag_group_25": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit": {
+          "path": "D:/tmp/r5q/community-late-tag-25/junit.xml",
+          "sha256": "9f0738bd77ee89e70dc000cc193d4e600a406fa6e3ba64ca4a5c576c35058f66"
+        },
+        "log": {
+          "path": "D:/tmp/r5q/community-late-tag-25/pytest.log",
+          "sha256": "384b794fb309765e9ecc7a6fc8bef22007a2d0b06d819efc6a198159d3d30a4b"
+        }
+      },
+      "pending_late_frozen_failures": [
+        "tests/test_r05e_imp2_community_preservation.py::test_json_evidence_defaults_to_loaded_release_versions",
+        "tests/test_r05e_imp2_community_preservation.py::test_community_functional_preservation_offline",
+        "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init",
+        "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract",
+        "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed",
+        "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
+        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation",
+        "tests/test_spec_takedown_ts17_ts27.py::test_ts21_second_serve_instance_fails_before_worker_or_queue_touch"
+      ],
+      "readiness_diagnostics_scope": "The relocated wrapper executed the original SC25 instrumentation and parity, SC26 overload isolation and SC27 diagnostics cases against the consolidated tree."
     }
   }
 }

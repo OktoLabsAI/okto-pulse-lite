@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26503,
-    "MODIFY": 3825,
+    "KEEP": 26487,
+    "MODIFY": 3841,
     "REMOVE": 3
   },
   "surfaces": {
@@ -4534,7 +4534,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/saas_closure_report.py": {
       "disposition": "MODIFY",
@@ -29918,8 +29920,10 @@
       "evidence": []
     },
     "files:community:tests/test_r05b_community_adapters.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_r05c_kg_adapters.py": {
       "disposition": "KEEP",
@@ -29950,8 +29954,10 @@
       "evidence": []
     },
     "files:community:tests/test_r08c_worker_registry.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_r10b_telemetry_store_adapter.py": {
       "disposition": "KEEP",
@@ -30026,8 +30032,10 @@
       "evidence": []
     },
     "files:community:tests/test_readiness_diagnostic_scenarios.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_readiness_gc.py": {
       "disposition": "KEEP",
@@ -30241,8 +30249,10 @@
       "evidence": []
     },
     "files:community:tests/test_ska_permission_lineage_adapter.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_ska_structured_spec_snapshot.py": {
       "disposition": "KEEP",
@@ -30261,8 +30271,10 @@
       "evidence": []
     },
     "files:community:tests/test_skb3_semantic_guideline_persistence.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_skb3_semantic_policy_governance_rest.py": {
       "disposition": "MODIFY",
@@ -32926,7 +32938,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/saas_closure_report.py": {
       "disposition": "MODIFY",
@@ -39679,8 +39693,10 @@
       "evidence": []
     },
     "files:core:tests/test_lifespan_replay_boundary_03b.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:core:tests/test_lineage_graph_view_contract.py": {
       "disposition": "KEEP",
@@ -45108,8 +45124,10 @@
       "evidence": []
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py#RuntimeWorkerBoundaryGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py#SchedulerControlSymbolGate.run": {
       "disposition": "KEEP",
@@ -65251,8 +65269,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_r05b_community_adapters.py#test_ts_2b099962_deferred_adapters_not_physically_moved": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_r05b_community_adapters.py#test_ts_34ab1390_cross_encoder_registrable_and_fallback": {
       "disposition": "KEEP",
@@ -65487,8 +65507,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_r08c_worker_registry.py#test_r08c_worker_boundary_real_core_and_community_trees_pass": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_r08c_worker_registry.py#test_worker_relational_scope_returns_checkout_after_hard_cancel": {
       "disposition": "KEEP",
@@ -65763,16 +65785,22 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_readiness_diagnostic_scenarios.py#CommunityReadinessDiagnosticScenarios.test_sc25_instrumentation_samples_and_parity": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_diagnostic_scenarios.py#CommunityReadinessDiagnosticScenarios.test_sc26_overload_and_resource_isolation": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_diagnostic_scenarios.py#CommunityReadinessDiagnosticScenarios.test_sc27_safe_diagnostics": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_readiness_gc.py#test_gc_finds_expired_generation_beyond_many_active_scopes": {
       "disposition": "KEEP",
@@ -67491,8 +67519,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_ska_tests_import_core_from_the_active_sibling_checkout": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_unrecognized_direct_agent_requires_owner_review_across_adapters": {
       "disposition": "KEEP",
@@ -67611,8 +67641,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_skb3_semantic_guideline_persistence.py#test_canonical_resource_agent_journey_reassesses_same_edition_subject": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_skb3_semantic_guideline_persistence.py#test_composite_revision_adoption_assessment_cas_and_replay": {
       "disposition": "KEEP",
@@ -96956,8 +96988,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_runtime_worker_boundary_gate_blocks_private_tick_import": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_runtime_worker_boundary_gate_blocks_private_tick_module_alias": {
       "disposition": "KEEP",
@@ -96968,8 +97002,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_runtime_worker_boundary_gate_real_core_tree_passes": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_runtime_worker_registry_retains_handle_on_native_drain_timeout": {
       "disposition": "KEEP",

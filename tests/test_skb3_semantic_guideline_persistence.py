@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
+from importlib.resources import files
 from pathlib import Path
 import uuid
 
@@ -142,7 +143,6 @@ from core.services.main import GuidelineService
 from core.events.types import (
     SEMANTIC_GUIDELINE_PROJECTION_EVENT_TYPE,
 )
-from repo_layout import resolve_core_repo
 
 
 def _id() -> str:
@@ -1424,16 +1424,8 @@ async def test_canonical_resource_agent_journey_reassesses_same_edition_subject(
     tmp_path,
 ):
     from pulse_lite.adapters.sqlalchemy_semantic_guideline_v2 import CommunitySqlAlchemySemanticGuidelineAssessmentV2
-    core_repo = resolve_core_repo(Path(__file__).resolve().parents[1])
-    protocol = (
-        core_repo
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "mcp"
-        / "resources"
-        / "reference"
-        / "policy-compliance.md"
+    protocol = files("core.mcp").joinpath(
+        "resources", "reference", "policy-compliance.md",
     ).read_text(encoding="utf-8")
     ordered_tools = (
         "okto_pulse_get_guideline_revision",

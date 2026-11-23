@@ -11,6 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from repo_layout import resolve_core_repo
+from core.application.boundary.repository_checkout import repository_package_path
 
 from core.domain.permissions import (
     SKA_PERMISSION_INTRODUCTION_V1,
@@ -47,15 +48,11 @@ async def _factory():
 def test_ska_tests_import_core_from_the_active_sibling_checkout() -> None:
     import core.domain.permissions as permissions_module
 
-    expected = (
-        resolve_core_repo(Path(__file__).resolve().parents[1])
-        / "src"
-        / "okto_pulse"
-        / "core"
-    ).resolve()
+    checkout = resolve_core_repo(Path(__file__).resolve().parents[1])
+    expected = repository_package_path(checkout, "core").resolve()
     origin = Path(permissions_module.__file__).resolve()
     assert origin.is_relative_to(expected), (
-        f"SK-A tests loaded Core from {origin}, expected sibling {expected}"
+        f"SK-A tests loaded Core from {origin}, expected package {expected}"
     )
 
 

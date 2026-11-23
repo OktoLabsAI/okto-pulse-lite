@@ -9,17 +9,22 @@ import os
 from pathlib import Path
 import runpy
 import unittest
+from unittest.mock import patch
+
+from core.application.boundary.repository_checkout import resolve_repository_checkout
 
 
 class CommunityReadinessDiagnosticScenarios(unittest.TestCase):
     def _run_core_scenario(self, name: str) -> None:
-        core = os.environ.get("OKTO_PULSE_CORE_REPO")
-        if not core:
-            raise AssertionError("paired Core checkout is required")
-        os.environ["OKTO_PULSE_COMMUNITY_REPO"] = str(Path(__file__).resolve().parents[1])
-        source = Path(core) / "tests" / "test_readiness_native_scenarios.py"
-        scenarios = runpy.run_path(str(source))["PersistedReadinessNativeScenarios"]
-        getattr(scenarios(name), name)()
+        community = Path(__file__).resolve().parents[1]
+        checkout = resolve_repository_checkout("core", anchor_repo=community)
+        assert checkout is not None
+        core = checkout.repo_root
+        core_tests = (core / "upstream" / "core" if core == community else core) / "tests"
+        source = core_tests / "test_readiness_native_scenarios.py"
+        with patch.dict(os.environ, OKTO_PULSE_COMMUNITY_REPO=str(community)):
+            scenarios = runpy.run_path(str(source))["PersistedReadinessNativeScenarios"]
+            getattr(scenarios(name), name)()
 
     def test_sc25_instrumentation_samples_and_parity(self) -> None:
         self._run_core_scenario("test_sc25_instrumentation_samples_and_parity")

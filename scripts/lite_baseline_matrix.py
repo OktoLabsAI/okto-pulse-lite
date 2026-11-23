@@ -151,6 +151,27 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_lifespan_replay_boundary_03b.py": {
+        "test_runtime_worker_boundary_gate_real_core_tree_passes",
+        "test_runtime_worker_boundary_gate_blocks_private_tick_import",
+    },
+    "tests/test_r05b_community_adapters.py": {
+        "test_ts_2b099962_deferred_adapters_not_physically_moved",
+    },
+    "tests/test_r08c_worker_registry.py": {
+        "test_r08c_worker_boundary_real_core_and_community_trees_pass",
+    },
+    "tests/test_ska_permission_lineage_adapter.py": {
+        "test_ska_tests_import_core_from_the_active_sibling_checkout",
+    },
+    "tests/test_skb3_semantic_guideline_persistence.py": {
+        "test_canonical_resource_agent_journey_reassesses_same_edition_subject",
+    },
+    "tests/test_readiness_diagnostic_scenarios.py": {
+        "CommunityReadinessDiagnosticScenarios.test_sc25_instrumentation_samples_and_parity",
+        "CommunityReadinessDiagnosticScenarios.test_sc26_overload_and_resource_isolation",
+        "CommunityReadinessDiagnosticScenarios.test_sc27_safe_diagnostics",
+    },
     "tests/test_native_verification_context.py": {
         "test_inherited_br_promoted_ir_and_partial_work_remain_distinct",
     },
@@ -1424,6 +1445,34 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/application/boundary/runtime_worker_gate.py"): (
+        "M01/R07",
+        "Scan the original processor boundary and both Lite application entry files after the package relocation.",
+    ),
+    ("core", "tests/test_lifespan_replay_boundary_03b.py"): (
+        "M01/R07",
+        "Verify the consolidated Core scan and retain private tick import rejection on both supported source layouts.",
+    ),
+    ("community", "tests/test_r05b_community_adapters.py"): (
+        "M01/R07",
+        "Check the original Community adapter ownership at the loaded Lite package path.",
+    ),
+    ("community", "tests/test_r08c_worker_registry.py"): (
+        "M01/R07",
+        "Require that the worker boundary scanner inspects both relocated application entry files and Core processors.",
+    ),
+    ("community", "tests/test_ska_permission_lineage_adapter.py"): (
+        "M01/R07",
+        "Check the active Core package against the resolved source tree.",
+    ),
+    ("community", "tests/test_skb3_semantic_guideline_persistence.py"): (
+        "M01/K07",
+        "Load the original policy guide from the active Core resource package.",
+    ),
+    ("community", "tests/test_readiness_diagnostic_scenarios.py"): (
+        "M01/R07",
+        "Dispatch the same diagnostic cases from the consolidated Core test tree and retain the paired checkout path.",
+    ),
     ("community", "tests/test_native_verification_context.py"): (
         "K15/K17/A1-04/A1-05",
         "Reserve and publish native verification before checking the inherited rule, promoted integration requirements and partial delivery over REST and the original MCP service.",
@@ -2754,6 +2803,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or (path in REFINEMENT_AMBIGUITY_DOCS and entry["id"].startswith("resource_candidates:"))
         or entry["id"] in {
+            "gate_candidates:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py#RuntimeWorkerBoundaryGate.run",
             "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate",
             "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
             "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141",

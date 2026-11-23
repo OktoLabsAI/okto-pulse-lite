@@ -506,9 +506,7 @@ def test_ts_2b099962_deferred_adapters_not_physically_moved():
     ):
         assert not (CORE_PKG / rel).exists(), f"moved adapter still in core: {rel}"
 
-    community_pkg = (
-        Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "community"
-    )
+    community_pkg = Path(_main_mod.__file__).resolve().parent
     for rel in (
         "adapters/sqlite_outbox_event_bus.py",
         "adapters/sqlalchemy_audit_repo.py",

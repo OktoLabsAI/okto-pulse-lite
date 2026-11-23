@@ -156,8 +156,9 @@ def test_r08c_worker_boundary_real_core_and_community_trees_pass() -> None:
 
     assert report.status == "passed", report.as_dict()
     assert {
-        "okto_pulse/core/application/processors/consolidation.py",
-        "okto_pulse/community/main.py",
+        "core/application/processors/consolidation.py",
+        "pulse_lite/main.py",
+        "pulse_lite/app.py",
     } <= set(report.evidence["scanned_files"])
     assert report.evidence["offenders"] == []
 
