@@ -39,14 +39,14 @@
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 808,
+    "MODIFY": 809,
     "KEEP": 2199,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 79,
+  "distinct_evidence_paths": 80,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "733fc2b62ed54f95ef6d4716e4122e41902526ee",
-  "rows_without_evidence_links": 27321,
+  "candidate_commit": "d4421853e0c3d30980b9b75001f3eef6bad6b843",
+  "rows_without_evidence_links": 27320,
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
     "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
