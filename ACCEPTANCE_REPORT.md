@@ -789,8 +789,17 @@ full immutable receipt. Replays in both transport orders returned the same
 IDs. The stale binding returned a typed conflict, and an accessible foreign
 Board could not read the receipt. The installed OpenAPI confirms all five
 routes. The complete focused Lite REST and persistence selection passed 54
-cases. The crosswalk now has 126 rows marked pending under A44.
+cases.
 [Checklist transport evidence](inventory/r5-checklist-transport-parity.json).
+
+The five native amendment revision operations preserve the pinned REST path
+parameters, request and response schemas, and closed write models. The
+SQLite HTTP test passed from the checkout and the installed wheel. It
+verified authenticated draft creation, additive artifact association, the
+Path B resolution on list reads, scoped lookup and terminal status replay.
+Terminal association returns a typed conflict. The focused native suite
+passed 26 cases. The crosswalk now has 121 rows marked pending under A44.
+[Amendment revision transport evidence](inventory/r5-amendment-revision-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

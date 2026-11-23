@@ -1,0 +1,132 @@
+{
+  "acceptance": [
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "1bcd6aedaed93caa808cc004121f15bf80ae2cfadd4681b62c76f8199d27af0c",
+  "verified_members": [
+    "pulse_lite/api/amendment_revisions.py",
+    "pulse_lite/api/router.py",
+    "core/application/use_cases/admin_catalog.py",
+    "core/services/amendment_revision_api.py"
+  ],
+  "runtime_test": "tests/test_amendment_revision_rest.py::test_rest_preserves_amendment_revision_lifecycle_and_scope",
+  "tests": {
+    "source": {
+      "passed": 1,
+      "junit_sha256": "d6f6cdd2a55adfb68e04ebb15095beef57e9f1a15343766f1963c635cde114b3"
+    },
+    "installed_wheel": {
+      "passed": 1,
+      "junit_sha256": "6b1b956b88489ce5d41a8f212ee878125b668b62ad89f0558c98bd26e2a52669"
+    },
+    "native_regression": {
+      "passed": 26,
+      "junit_sha256": "6904211fa1be48c4862c69980f684553fad7f1bfa34874223da2494e74c04215"
+    }
+  },
+  "operations": {
+    "okto_pulse_create_amendment_revision": {
+      "rest": "POST /api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions",
+      "rest_route_id": "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions",
+      "core_use_case": "CreateAmendmentRevisionUseCase",
+      "path_fields": [
+        "board_id",
+        "bug_id"
+      ],
+      "body_fields": [
+        "affected_task_ids",
+        "automated_regression_refs",
+        "initial_status",
+        "origin_task_ids",
+        "original_spec_id",
+        "regression_scenario_ids",
+        "regression_test_task_ids",
+        "revision_spec_id"
+      ],
+      "rest_fields_already_absent_from_legacy_tool": [
+        "initial_status"
+      ],
+      "result": "native draft creation, authenticated author and typed rejection of bypass and ineligible initial status"
+    },
+    "okto_pulse_list_amendment_revisions": {
+      "rest": "GET /api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions",
+      "rest_route_id": "api_routes:community:GET:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions",
+      "core_use_case": "ListAmendmentRevisionsUseCase",
+      "path_fields": [
+        "board_id",
+        "bug_id"
+      ],
+      "body_fields": [],
+      "rest_fields_already_absent_from_legacy_tool": [],
+      "result": "Bug-scoped revision list with the native Path B resolution"
+    },
+    "okto_pulse_get_amendment_revision": {
+      "rest": "GET /api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}",
+      "rest_route_id": "api_routes:community:GET:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}",
+      "core_use_case": "GetAmendmentRevisionUseCase",
+      "path_fields": [
+        "amendment_id",
+        "board_id",
+        "bug_id"
+      ],
+      "body_fields": [],
+      "rest_fields_already_absent_from_legacy_tool": [],
+      "result": "persisted revision and typed not-found for wrong Board or inaccessible scope"
+    },
+    "okto_pulse_associate_amendment_revision_artifacts": {
+      "rest": "POST /api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/associate",
+      "rest_route_id": "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/associate",
+      "core_use_case": "AssociateAmendmentRevisionUseCase",
+      "path_fields": [
+        "amendment_id",
+        "board_id",
+        "bug_id"
+      ],
+      "body_fields": [
+        "automated_regression_refs",
+        "regression_scenario_ids",
+        "regression_test_task_ids"
+      ],
+      "rest_fields_already_absent_from_legacy_tool": [],
+      "result": "additive deduplicated artifacts and a typed conflict for terminal amendments"
+    },
+    "okto_pulse_transition_amendment_revision": {
+      "rest": "POST /api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/lifecycle",
+      "rest_route_id": "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/lifecycle",
+      "core_use_case": "TransitionAmendmentRevisionUseCase",
+      "path_fields": [
+        "amendment_id",
+        "board_id",
+        "bug_id"
+      ],
+      "body_fields": [
+        "lineage_state",
+        "status"
+      ],
+      "rest_fields_already_absent_from_legacy_tool": [],
+      "result": "terminal status replay with unchanged timestamp and closed coverage fields"
+    }
+  },
+  "rest_request_body": "The three installed closed request models match the pinned REST models. REST create already allowed initial_status for draft, while the old MCP tool omitted it.",
+  "openapi": "The five installed operations preserve the tagged path parameters, request body schemas and declared response schemas.",
+  "covered_rejections": {
+    "bypass_field": 400,
+    "invalid_create_status_and_lifecycle_coverage_field": 422,
+    "terminal_association": 409,
+    "inaccessible_and_mismatched_board": 404
+  },
+  "runtime_limits": "The transport fixture uses the production API router, local authentication principal and SQLite unit of work. It isolates application dependency injection and does not start a network listener.",
+  "pending_mcp_crosswalk_rows": 121,
+  "qualification": "CHECKPOINT for the verified REST operations and selected contracts. Wider A44 and A92 remain open."
+}

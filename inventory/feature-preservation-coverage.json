@@ -533,13 +533,15 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/cards": {
@@ -1807,19 +1809,22 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/associate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/lifecycle": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards": {
@@ -48637,7 +48642,8 @@
     "mcp_tools:core:okto_pulse_associate_amendment_revision_artifacts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_classify_architecture_candidates": {
@@ -48695,7 +48701,8 @@
     "mcp_tools:core:okto_pulse_create_amendment_revision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_card": {
@@ -48945,7 +48952,8 @@
     "mcp_tools:core:okto_pulse_get_amendment_revision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_analytics": {
@@ -49550,7 +49558,8 @@
     "mcp_tools:core:okto_pulse_list_amendment_revisions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_api_contracts": {
@@ -50091,7 +50100,8 @@
     "mcp_tools:core:okto_pulse_transition_amendment_revision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-amendment-revision-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_unlink_board_design_system": {

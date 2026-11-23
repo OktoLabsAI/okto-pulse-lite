@@ -931,9 +931,40 @@ CHECKLIST_TRANSPORT_TEST = (
     "tests/test_sqlalchemy_checklist.py::test_checklist_retained_rest_matches_native_mcp_over_sqlite"
     f"; {CHECKLIST_TRANSPORT_EVIDENCE}"
 )
+AMENDMENT_REVISION_COLLECTION = "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions"
+AMENDMENT_REVISION_ITEM = f"{AMENDMENT_REVISION_COLLECTION}/{{amendment_id}}"
+AMENDMENT_REVISION_TRANSPORT_TEST = (
+    "tests/test_amendment_revision_rest.py::test_rest_preserves_amendment_revision_lifecycle_and_scope; "
+    "inventory/r5-amendment-revision-transport-parity.json"
+)
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "create_amendment_revision": (
+        (f"POST:{AMENDMENT_REVISION_COLLECTION}",),
+        "native draft creation, authenticated author and typed rejection of bypass and ineligible initial status",
+        AMENDMENT_REVISION_TRANSPORT_TEST,
+    ),
+    "list_amendment_revisions": (
+        (f"GET:{AMENDMENT_REVISION_COLLECTION}",),
+        "Bug-scoped revision list with the native Path B resolution",
+        AMENDMENT_REVISION_TRANSPORT_TEST,
+    ),
+    "get_amendment_revision": (
+        (f"GET:{AMENDMENT_REVISION_ITEM}",),
+        "persisted revision and typed not-found for wrong Board or inaccessible scope",
+        AMENDMENT_REVISION_TRANSPORT_TEST,
+    ),
+    "associate_amendment_revision_artifacts": (
+        (f"POST:{AMENDMENT_REVISION_ITEM}/associate",),
+        "additive deduplicated artifacts and a typed conflict for terminal amendments",
+        AMENDMENT_REVISION_TRANSPORT_TEST,
+    ),
+    "transition_amendment_revision": (
+        (f"POST:{AMENDMENT_REVISION_ITEM}/lifecycle",),
+        "terminal status replay with unchanged timestamp and closed coverage fields",
+        AMENDMENT_REVISION_TRANSPORT_TEST,
+    ),
     "get_checklist_binding": (
         (
             "GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
