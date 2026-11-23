@@ -8414,6 +8414,7 @@
     ],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "board_blockers",
       "cursor",
       "limit",
       "target_id",
@@ -8863,6 +8864,7 @@
     ],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "board_blockers",
       "cursor",
       "target_id",
       "target_type",
@@ -9040,6 +9042,7 @@
     ],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "board_blockers",
       "cursor",
       "limit",
       "target_id",
@@ -12011,11 +12014,9 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "filter_type",
-      "stale_hours"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "board_blockers",
       "cursor",
       "limit",
       "target_id",
@@ -12023,7 +12024,22 @@
       "validation_cycle",
       "validation_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-board-blockers-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/boards/{board_id}/analytics/blockers",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "stale_hours": "query.stale_hours",
+      "filter_type": "query.filter_type"
+    },
+    "lite_field_mapping": {
+      "board_id": "board_id and target_id with target_type=board",
+      "stale_hours": "board_blockers.stale_hours",
+      "filter_type": "board_blockers.filter_type"
+    },
+    "lite_result_mapping": {
+      "$": "board_blockers"
+    }
   },
   "okto_pulse_list_board_members": {
     "destination": "REST/UI-only",

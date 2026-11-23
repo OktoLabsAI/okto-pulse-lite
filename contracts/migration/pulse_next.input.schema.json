@@ -67,6 +67,21 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 255
+    },
+    "board_blockers": {
+      "type": "object",
+      "properties": {
+        "stale_hours": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 72
+        },
+        "filter_type": {
+          "type": "string",
+          "default": ""
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,
@@ -76,6 +91,20 @@
     "target_id"
   ],
   "allOf": [
+    {
+      "if": {
+        "required": [
+          "board_blockers"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "board"
+          }
+        }
+      }
+    },
     {
       "if": {
         "required": [

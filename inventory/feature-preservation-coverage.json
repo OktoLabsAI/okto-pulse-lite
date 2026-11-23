@@ -392,7 +392,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/blockers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-board-blockers-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/bug-clusters": {
@@ -49822,7 +49823,8 @@
     "mcp_tools:core:okto_pulse_list_blockers": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-board-blockers-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_board_members": {

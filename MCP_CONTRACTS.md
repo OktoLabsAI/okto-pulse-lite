@@ -377,6 +377,17 @@ POST to the same path with the selected link IDs, the preview's Spec
 version and scope digest, and an idempotency key.
 [Field mappings and transport evidence](inventory/r5-scenario-and-bug-repair-transport-parity.json).
 
+## Board blockers
+
+Pass `target_type: "board"`, set `target_id` to the Board ID and add
+`board_blockers: {}` to `pulse_next` for the native triage report. Set
+`board_blockers.stale_hours` to change the default of 72 hours and use
+`board_blockers.filter_type` to select a category. The report includes the
+counts, affected entities and evidence permitted by Board access.
+The REST endpoint uses the same filters and projection. The progress guide
+continues to return its own pending items and cursor.
+[Field mappings and transport evidence](inventory/r5-board-blockers-transport-parity.json).
+
 ## Spec decomposition evaluations
 
 Use `pulse_read` with `target_type: "spec"`, the Spec ID as `target_id`

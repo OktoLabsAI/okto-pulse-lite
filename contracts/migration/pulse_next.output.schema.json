@@ -118,6 +118,9 @@
         "related_bug": {
           "$ref": "#/$defs/LiteEntityReference"
         },
+        "board_blockers": {
+          "$ref": "#/$defs/LiteBoardBlockers"
+        },
         "validation_cycle": {
           "$ref": "#/$defs/SpecValidationCycleResponse"
         },
@@ -610,6 +613,609 @@
       "type": "object",
       "title": "FlowHealthSettings",
       "description": "Closed, revisioned board policy for Flow Health analytics.\n\n``version`` is the policy revision used by the governed settings write\ncontract.  It is deliberately distinct from the fixed Analytics settings\nschema version.  Thresholds are whole hours and match the canonical Flow\nHealth defaults published by Core."
+    },
+    "LiteBoardBlockers": {
+      "type": "object",
+      "properties": {
+        "board_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "dependency_blocked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "on_hold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "rework_required": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "stale": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "spec_pending_validation": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "spec_no_cards": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "spec_dependency_blocked": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uncovered_scenario": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stale_hours_threshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "filter_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "dependency_blocked"
+                  },
+                  "card_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "card_title": {
+                    "type": "string"
+                  },
+                  "card_status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "blocking_cards": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "title": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "status": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "title",
+                            "status"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "blocking_cards"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "card_id",
+                  "card_title",
+                  "card_status",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "on_hold"
+                  },
+                  "card_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "card_title": {
+                    "type": "string"
+                  },
+                  "card_status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "updated_at": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "updated_at"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "card_id",
+                  "card_title",
+                  "card_status",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "rework_required"
+                  },
+                  "card_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "card_title": {
+                    "type": "string"
+                  },
+                  "card_status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "cause_kind": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "cause_code": {
+                            "anyOf": [
+                              {
+                                "type": "string"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "cause_kind",
+                          "cause_code"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "card_id",
+                  "card_title",
+                  "card_status",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "stale"
+                  },
+                  "card_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "card_title": {
+                    "type": "string"
+                  },
+                  "card_status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "last_updated": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "age_hours": {
+                        "type": "number"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "last_updated",
+                      "age_hours"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "card_id",
+                  "card_title",
+                  "card_status",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "spec_pending_validation"
+                  },
+                  "spec_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "spec_title": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "total_evaluations": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "total_evaluations"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "spec_id",
+                  "spec_title",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "spec_no_cards"
+                  },
+                  "spec_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "spec_title": {
+                    "type": "string"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "status"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "spec_id",
+                  "spec_title",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "spec_dependency_blocked"
+                  },
+                  "spec_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "spec_title": {
+                    "type": "string"
+                  },
+                  "spec_status": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "active_dependency_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "blocking_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "archived_blocking_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "unfinished_blocking_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "blockers_truncated": {
+                        "type": "boolean"
+                      },
+                      "blocking_specs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "dependency_id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "status": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 255
+                            },
+                            "archived": {
+                              "type": "boolean"
+                            },
+                            "edition": {
+                              "type": "integer",
+                              "minimum": 0
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "dependency_id",
+                            "id",
+                            "title",
+                            "status",
+                            "archived",
+                            "edition",
+                            "version"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "active_dependency_count",
+                      "blocking_count",
+                      "archived_blocking_count",
+                      "unfinished_blocking_count",
+                      "blockers_truncated",
+                      "blocking_specs"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "spec_id",
+                  "spec_title",
+                  "spec_status",
+                  "reason",
+                  "evidence"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "uncovered_scenario"
+                  },
+                  "spec_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "spec_title": {
+                    "type": "string"
+                  },
+                  "scenario_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "scenario_title": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "evidence": {
+                    "type": "object",
+                    "properties": {
+                      "scenario_status": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "scenario_status"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "spec_id",
+                  "spec_title",
+                  "scenario_id",
+                  "scenario_title",
+                  "reason",
+                  "evidence"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "board_id",
+        "summary",
+        "total",
+        "stale_hours_threshold",
+        "filter_type",
+        "blockers"
+      ]
     },
     "LiteEntityReference": {
       "type": "object",

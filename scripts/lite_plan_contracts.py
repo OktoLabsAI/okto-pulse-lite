@@ -8,6 +8,7 @@ import json
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
+    BOARD_BLOCKERS_TRANSPORT_TEST,
     BOARD_DIRECTORY_TRANSPORT_TEST,
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
     BOARD_OVERVIEW_TRANSPORT_TEST,
@@ -377,6 +378,9 @@ SCENARIO_REST_FIELDS = {
 }
 
 REST_FIELD_VERIFICATION = {
+    "list_blockers": (BOARD_BLOCKERS_TRANSPORT_TEST, {
+        "board_id": "path.board_id", "stale_hours": "query.stale_hours", "filter_type": "query.filter_type",
+    }),
     **{name: (SCENARIO_TRANSPORT_TEST, fields) for name, fields in SCENARIO_REST_FIELDS.items()},
     **{name: (VALIDATION_TRANSPORT_TEST, fields) for name, fields in VALIDATION_REST_FIELDS.items()},
     **{name: (LIFECYCLE_TRANSPORT_TEST, fields) for name, fields in LIFECYCLE_REST_FIELDS.items()},
@@ -1642,7 +1646,15 @@ def input_for(models: dict, tools: dict) -> dict:
                 "include_planning": {"type": "boolean", "default": False},
             }),
             "validation_id": IDENTIFIER,
+            "board_blockers": closed({
+                "stale_hours": {"type": "integer", "minimum": 1, "default": 72},
+                "filter_type": {"type": "string", "default": ""},
+            }),
         }, "board_id", "target_type", "target_id", allOf=[
+            {
+                "if": {"required": ["board_blockers"]},
+                "then": {"properties": {"target_type": constant("board")}},
+            },
             {
                 "if": {"required": ["validation_cycle"]},
                 "then": {"properties": {"target_type": constant("spec")}},
@@ -1954,6 +1966,7 @@ def lite_models() -> dict:
             "scope": ref("LiteEntityReference"), "revision": REVISION,
             "evaluation_reason": TEXT, "result": choices("pass", "fail", "skipped"),
         }, "id", "enabled", "scope", "revision", "evaluation_reason", "result"),
+        "LiteBoardBlockers": board_blockers_schema(),
     }
 
 
@@ -2354,11 +2367,59 @@ def output_for() -> dict:
     }, "deleted_comment_id", "thread_revision")]}
     success["pulse_next"] = {**next_guide, "properties": {
         **next_guide["properties"],
+        "board_blockers": ref("LiteBoardBlockers"),
         "validation_cycle": ref("SpecValidationCycleResponse"),
         "task_validation": ref("TaskValidationResponse"),
     }}
     error = closed({"error": ref("LiteError")}, "error")
     return {name: {"oneOf": [payload, error]} for name, payload in success.items()}
+
+
+def board_blockers_schema() -> dict:
+    count = {"type": "integer", "minimum": 0}
+    text = {"type": "string"}
+    card = {"card_id": IDENTIFIER, "card_title": text, "card_status": IDENTIFIER}
+    spec = {"spec_id": IDENTIFIER, "spec_title": text}
+    blocking_card = {"id": IDENTIFIER, "title": nullable(text), "status": nullable(text)}
+    blocking_spec = {
+        "dependency_id": IDENTIFIER, "id": IDENTIFIER, "title": text, "status": IDENTIFIER,
+        "archived": BOOLEAN, "edition": REVISION, "version": REVISION,
+    }
+    spec_dependencies = {
+        **dict.fromkeys(("active_dependency_count", "blocking_count", "archived_blocking_count",
+                         "unfinished_blocking_count"), count),
+        "blockers_truncated": BOOLEAN,
+        "blocking_specs": array(closed(blocking_spec, *blocking_spec)),
+    }
+    variants = {
+        "dependency_blocked": (card, closed({"blocking_cards": array(closed(blocking_card, *blocking_card))}, "blocking_cards")),
+        "on_hold": (card, closed({"updated_at": nullable(TEXT)}, "updated_at")),
+        "rework_required": (card, {"oneOf": [
+            closed({"cause_kind": nullable(text), "cause_code": nullable(text)}, "cause_kind", "cause_code"),
+            closed({}),
+        ]}),
+        "stale": (card, closed({"last_updated": TEXT, "age_hours": {"type": "number"}}, "last_updated", "age_hours")),
+        "spec_pending_validation": (spec, closed({"total_evaluations": count}, "total_evaluations")),
+        "spec_no_cards": (spec, closed({"status": IDENTIFIER}, "status")),
+        "spec_dependency_blocked": ({**spec, "spec_status": IDENTIFIER}, closed(spec_dependencies, *spec_dependencies)),
+        "uncovered_scenario": (
+            {**spec, "scenario_id": IDENTIFIER, "scenario_title": nullable(text)},
+            closed({"scenario_status": nullable(text)}, "scenario_status"),
+        ),
+    }
+    fields = {
+        "board_id": IDENTIFIER,
+        "summary": closed(dict.fromkeys(variants, count)),
+        "total": count,
+        "stale_hours_threshold": {"type": "integer", "minimum": 1},
+        "filter_type": nullable(text),
+        "blockers": array({"oneOf": [
+            closed({"type": constant(kind), **subject, "reason": TEXT, "evidence": evidence},
+                   "type", *subject, "reason", "evidence")
+            for kind, (subject, evidence) in variants.items()
+        ]}),
+    }
+    return closed(fields, *fields)
 
 
 def refinement_resource_propagation() -> dict:
@@ -2726,6 +2787,18 @@ def main() -> None:
                     "expected_spec_revision": "Spec revision from pulse_next. Use for validated_revision too.",
                     "request_id": "idempotency key",
                 },
+            )
+        if short_name == "list_blockers":
+            fields = {
+                "board_id": "board_id and target_id with target_type=board",
+                "stale_hours": "board_blockers.stale_hours",
+                "filter_type": "board_blockers.filter_type",
+            }
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite Board blockers field mapping for {name}")
+            diffs[name].update(
+                lite_field_mapping=fields,
+                lite_result_mapping={"$": "board_blockers"},
             )
         if short_name in PLANNING_CONTEXT_LITE_FIELDS:
             fields = PLANNING_CONTEXT_LITE_FIELDS[short_name]

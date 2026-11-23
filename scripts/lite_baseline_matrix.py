@@ -1063,6 +1063,8 @@ SCENARIO_REST_ROUTES = {
     "apply_bug_allocation_repair": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/bugs/{bug_id}/allocation-repair",
 }
 SCENARIO_EXECUTION_ROUTE_ID = f"api_routes:community:{SCENARIO_REST_ROUTES['execute_test_scenario_evidence']}"
+BOARD_BLOCKERS_TRANSPORT_TEST = "inventory/r5-board-blockers-transport-parity.json"
+BOARD_BLOCKERS_REST = "GET:/api/v1/boards/{board_id}/analytics/blockers"
 SCENARIO_REPLAY_DELTA = (
     "M02/R08/K17", "Accept the legacy inline local replay through the existing authenticated evidence execution route.",
 )
@@ -1079,6 +1081,10 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_blockers": (
+        (BOARD_BLOCKERS_REST,), "Board triage categories, filters and validation redaction",
+        BOARD_BLOCKERS_TRANSPORT_TEST,
+    ),
     **{
         name: ((route,), "scenario evidence and native Bug allocation repair", SCENARIO_TRANSPORT_TEST)
         for name, route in SCENARIO_REST_ROUTES.items()

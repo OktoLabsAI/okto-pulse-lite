@@ -8,6 +8,7 @@ from typing import Any
 
 from core.application.lite_scope_progress import AuthoredProgressScope, LiteCompletion, evaluate_completion
 from core.application.use_cases.allowed_transitions import ListAllowedTransitionsCommand, ListAllowedTransitionsUseCase
+from core.application.use_cases.analytics_helpers import BoardBlockersCommand, BoardBlockersUseCase
 from core.application.use_cases.authorization import PermissionRequirement, decide_authorization, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
@@ -435,7 +436,18 @@ async def read_scope_progress(
 async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_consistent_read()
     target = await _target(arguments["board_id"], arguments["target_type"], arguments["target_id"], actor, uow)
-    validation = {}
+    details = {}
+    if "board_blockers" in arguments:
+        selectors = arguments["board_blockers"]
+        result = await BoardBlockersUseCase().execute(
+            BoardBlockersCommand(
+                target.board.id,
+                stale_hours=int(selectors.get("stale_hours", 72)),
+                filter_type=selectors.get("filter_type") or None,
+            ),
+            actor=actor, uow=uow,
+        )
+        details["board_blockers"] = result.data
     if "validation_cycle" in arguments:
         selectors = arguments["validation_cycle"]
 
@@ -454,15 +466,15 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
             raise PermissionDeniedError(exc.code) from exc
         except SpecPlanningManifestUnavailable as exc:
             raise LiteToolError("CONFLICT", exc.code, "Planning revision authority is unavailable.") from exc
-        validation["validation_cycle"] = project_validation_cycle(cycle)
+        details["validation_cycle"] = project_validation_cycle(cycle)
     if "validation_id" in arguments:
         result = await GetTaskValidationUseCase().execute(
             GetTaskValidationCommand(target.entity.id, arguments["validation_id"]), actor=actor, uow=uow,
         )
-        validation["task_validation"] = project_task_validation_public(result.validation, card_id=target.entity.id)
+        details["task_validation"] = project_task_validation_public(result.validation, card_id=target.entity.id)
 
     guide = await _guide(target, actor=actor, uow=uow, cursor=arguments.get("cursor"), limit=int(arguments.get("limit", 25)))
-    return {**guide, **validation}
+    return {**guide, **details}
 
 
 async def transition_revision(target: _Target, uow: CommunityUnitOfWork, *, revision: int | None = None) -> int:

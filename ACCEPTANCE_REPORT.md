@@ -975,8 +975,15 @@ separate reservation transaction, unchanged scenario state during issuance,
 duplicate-key rejection, authored report admission and authenticated status
 publication. Bug allocation preview and selected repair share the native
 scope fence, rollback and replay. All 73 focused installed tests passed.
-A44 has three rows pending.
 [Scenario evidence and Bug repair](inventory/r5-scenario-and-bug-repair-transport-parity.json).
+
+The Board guide can include the native blockers report on request. The
+SQLite fixture matches all eight categories, linked references, counts
+and selectors across REST, legacy MCP and Lite MCP. The same authorization
+projection protects Task Validation details. The ordinary guide and the
+installed REST contract retain their existing behavior. All nine focused
+installed tests passed. A44 has two rows pending.
+[Board blocker evidence](inventory/r5-board-blockers-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

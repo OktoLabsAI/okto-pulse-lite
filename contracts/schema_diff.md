@@ -428,6 +428,15 @@ the route. The apply body carries its original preview fences, selected
 link IDs and idempotency key.
 [Field mappings and transport evidence](../inventory/r5-scenario-and-bug-repair-transport-parity.json).
 
+## Board blockers
+
+The legacy `okto_pulse_list_blockers` call maps to `pulse_next` on a Board.
+Put `stale_hours` and `filter_type` inside `board_blockers`. The opt-in
+result uses the same property for the native report. The REST route
+`GET /api/v1/boards/{board_id}/analytics/blockers` retains the query
+parameters and diagnostic results.
+[Field mappings and transport evidence](../inventory/r5-board-blockers-transport-parity.json).
+
 ## Planning history and snapshots
 
 The three planning history tools use `pulse_read` with `profile=history`.
