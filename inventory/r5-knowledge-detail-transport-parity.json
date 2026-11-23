@@ -61,11 +61,16 @@
       "passed": 14,
       "failed": 0,
       "junit_sha256": "04e25c7cd2c74fff7261a609df25b589baab91c948926f6c2130f93626af22b0"
+    },
+    "installed_native_traceability_and_separate_lite_card_knowledge_witnesses": {
+      "passed": 6,
+      "failed": 0,
+      "junit_sha256": "3b7b73aa389d6da3f3e44e3cfa21aa2533eeb4e427f46eea8d56b69f9d7ba50a"
     }
   },
   "runtime_tests": [
     "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance",
-    "tests/test_spec_b_knowledge_propagation_e2e.py::test_traceability_reports_native_card_knowledge_selection"
+    "tests/test_lite_mcp_knowledge_detail.py::test_card_knowledge_detail_preserves_effective_assignments"
   ],
   "schema_cases_verified": {
     "inputs": 18,
@@ -74,7 +79,7 @@
   "observed": [
     "The preceding installed wheel rejected the Knowledge profile in the input schema.",
     "Nine records created through native MCP, Lite MCP and REST were retrieved as exact native Knowledge projections for Ideation, Refinement and Spec.",
-    "The Card projection matched the native reader for selected references and snapshots. An unselected or dropped source was unavailable.",
+    "The Card projection matched the native reader for selected references and snapshots. An unselected or dropped source was unavailable. The dedicated Lite test leaves the native traceability fixture source intact.",
     "The Lite response has a typed Knowledge profile marker, scoped provenance and a revision digest while preserving the complete native result object.",
     "The schema requires a parent and Knowledge ID, and rejects paging fields and invalid body and assignment types for this profile."
   ],
