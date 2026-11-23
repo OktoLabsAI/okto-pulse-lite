@@ -1,0 +1,468 @@
+{
+  "acceptance": [
+    "A26",
+    "A44",
+    "A68",
+    "A85",
+    "A88",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K09",
+    "K15",
+    "K17",
+    "A1-09",
+    "A1-10"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "848ef490be5d0a1c94119fb90b2e34e7d5765af90031c52a84b8931a7d8245c4",
+  "packaged_members_verified": [
+    "pulse_lite/inbound/lite_mcp_resources.py",
+    "pulse_lite/resources/lite/project-resources.md",
+    "pulse_lite/resources/lite/manifest.json",
+    "pulse_lite/api/architecture.py",
+    "pulse_lite/api/screen_mockups.py"
+  ],
+  "installed_guide": {
+    "name": "project-resources",
+    "uri": "pulse-lite://guides/project-resources",
+    "version": 6,
+    "sha256": "019b66ddd3dbce9bdc9f4b5e7aa9e26844378054db99aaa1cc3b29572582530f",
+    "content_bytes": 2832,
+    "token_budget": 2832,
+    "mime_type": "text/markdown"
+  },
+  "checks": {
+    "initial_architecture_and_resource_regression": {
+      "passed": 116,
+      "failed": 0,
+      "junit_sha256": "bd275612092f44ce7ccf3df6bb6fa2153536d2629e7eb2c57b7675e4899da2e5"
+    },
+    "card_scope_red": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "c29c9a29b388cb71b77dd8e07e7540ca29b3c2b0ec46cccfc58e2f1ce86013af"
+    },
+    "current_source_integration": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "e972fa10fe5727928cd34d24ebc78bfa43533acbeb2c06dc7eb60d50f8337410"
+    },
+    "current_installed_integration": {
+      "passed": 5,
+      "failed": 0,
+      "junit_sha256": "be91d6775d2da1368fa1427a3dd4d6fc3125063f9d0423dc4977f6b494a7b8dd"
+    },
+    "isolated_native_mockup_suite": {
+      "passed": 29,
+      "failed": 0,
+      "junit_sha256": "fdc10553df331c3fc6fa075160ccbc7d2aa2b3090ea82ef4f0148950870be51e"
+    }
+  },
+  "mixed_run_fixture_issue": {
+    "missing_adapter": [
+      "test_list_card_knowledge_is_bounded_no_content_leak",
+      "test_native_rest_copies_effective_mockups_and_answered_qa",
+      "test_same_board_copy_mockup_crud_and_lists_remain_functional"
+    ],
+    "all_passed_in_isolated_native_run": true,
+    "combined_junit_sha256": "d58d9a046a32cb963c72f8727f693563aa794188ab08f57b97f16271ea5a3941"
+  },
+  "card_snapshot_read": {
+    "original_failure": "UNSUPPORTED_ACTION with resource_scope_unsupported after a successful native REST copy",
+    "scope": "The Board, Card type, subject and resource ownership are checked before returning preview metadata.",
+    "architecture": "REST copy retains source design ID, source version and exact Mermaid payload.",
+    "mockup": "The copied screen retains the title and sanitized HTML preview hash.",
+    "direct_write": "The public input contract rejects direct Card edits and both stored references still match after rejection.",
+    "data_home": "Disposable SQLite fixture."
+  },
+  "effective_list": "REST and Lite full pages returned the same representative resources, cursor, projected fields and body or omission reason.",
+  "rest_operations": {
+    "DELETE:/api/v1/architecture/{design_id}": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/architecture/propagation-report": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/architecture/{design_id}": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload": {
+      "signature_delta": {
+        "parameters": {
+          "baseline": [
+            {
+              "name": "design_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Design Id"
+              }
+            },
+            {
+              "name": "diagram_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Diagram Id"
+              }
+            }
+          ],
+          "installed": [
+            {
+              "name": "design_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Design Id"
+              }
+            },
+            {
+              "name": "diagram_id",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "title": "Diagram Id"
+              }
+            },
+            {
+              "name": "version",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Read Mermaid source recorded in this design version.",
+                "title": "Version"
+              },
+              "description": "Read Mermaid source recorded in this design version."
+            }
+          ]
+        }
+      }
+    },
+    "GET:/api/v1/cards/{card_id}/architecture": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/ideations/{ideation_id}/architecture": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/refinements/{refinement_id}/architecture": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/specs/{spec_id}/architecture": {
+      "signature_delta": {}
+    },
+    "GET:/api/v1/stories/{story_id}": {
+      "signature_delta": {}
+    },
+    "PATCH:/api/v1/architecture/{design_id}": {
+      "signature_delta": {}
+    },
+    "PATCH:/api/v1/{entity_type}/{entity_id}/screen-mockups/{screen_id}": {
+      "signature_delta": {}
+    },
+    "POST:/api/v1/architecture/validate": {
+      "signature_delta": {}
+    },
+    "POST:/api/v1/architecture/{design_id}/diagrams/import-excalidraw": {
+      "signature_delta": {}
+    },
+    "POST:/api/v1/ideations/{ideation_id}/architecture": {
+      "signature_delta": {}
+    },
+    "POST:/api/v1/refinements/{refinement_id}/architecture": {
+      "signature_delta": {}
+    },
+    "POST:/api/v1/specs/{spec_id}/architecture": {
+      "signature_delta": {}
+    },
+    "POST:/api/v1/{entity_type}/{entity_id}/screen-mockups": {
+      "signature_delta": {}
+    }
+  },
+  "operations": {
+    "okto_pulse_add_architecture_design": {
+      "destination": "pulse_resource_save",
+      "retained_rest": [
+        "POST:/api/v1/ideations/{ideation_id}/architecture",
+        "POST:/api/v1/refinements/{refinement_id}/architecture",
+        "POST:/api/v1/specs/{spec_id}/architecture"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "parent_type",
+        "parent_id",
+        "title",
+        "global_description",
+        "entities",
+        "interfaces",
+        "diagrams",
+        "architecture_warning_acknowledgement"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "parent_type",
+        "parent_id",
+        "title",
+        "global_description"
+      ],
+      "mapping": "native authoring and warning gates on Ideation, Refinement and Spec; the Lite writer returns a resource revision and preview reference"
+    },
+    "okto_pulse_add_screen_mockup": {
+      "destination": "pulse_resource_save",
+      "retained_rest": [
+        "POST:/api/v1/{entity_type}/{entity_id}/screen-mockups"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "entity_id",
+        "title",
+        "entity_type",
+        "description",
+        "screen_type",
+        "html_content",
+        "design_system_ref",
+        "design_system_version",
+        "design_system_evidence"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "entity_id",
+        "title"
+      ],
+      "mapping": "native HTML sanitization and Design System gate; Lite writes the same resource with replay and revision"
+    },
+    "okto_pulse_delete_architecture_design": {
+      "destination": "REST/UI-only",
+      "retained_rest": [
+        "DELETE:/api/v1/architecture/{design_id}"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "design_id",
+        "expected_version"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "design_id"
+      ],
+      "mapping": "native versioned deletion with the authoring and snapshot gates"
+    },
+    "okto_pulse_dump_architecture_diagram": {
+      "destination": "REST/UI-only",
+      "retained_rest": [
+        "GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "design_id",
+        "diagram_id"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "design_id",
+        "diagram_id"
+      ],
+      "mapping": "native typed diagram payload with format and hash; the old MCP also serialized the adapter payload as text"
+    },
+    "okto_pulse_get_architecture_design": {
+      "destination": "pulse_read",
+      "retained_rest": [
+        "GET:/api/v1/architecture/{design_id}"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "design_id",
+        "include_payloads"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "design_id"
+      ],
+      "mapping": "full native design and optional payloads; Lite scoped metadata and revision also support the governed Card copy"
+    },
+    "okto_pulse_import_excalidraw_architecture_diagram": {
+      "destination": "REST/UI-only",
+      "retained_rest": [
+        "POST:/api/v1/architecture/{design_id}/diagrams/import-excalidraw"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "design_id",
+        "title",
+        "payload_json",
+        "diagram_type",
+        "replace_diagram_id",
+        "description",
+        "order_index",
+        "change_summary",
+        "expected_version"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "design_id",
+        "title",
+        "payload_json"
+      ],
+      "mapping": "native import uses payload for legacy payload_json and keeps replacement and version checks"
+    },
+    "okto_pulse_list_architecture_designs": {
+      "destination": "pulse_list",
+      "retained_rest": [
+        "GET:/api/v1/ideations/{ideation_id}/architecture",
+        "GET:/api/v1/refinements/{refinement_id}/architecture",
+        "GET:/api/v1/specs/{spec_id}/architecture",
+        "GET:/api/v1/cards/{card_id}/architecture",
+        "GET:/api/v1/architecture/{design_id}"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "parent_type",
+        "parent_id",
+        "include_payloads"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "parent_type",
+        "parent_id"
+      ],
+      "mapping": "direct parent results and design payload reads; Lite lists effective resources with provenance"
+    },
+    "okto_pulse_list_architecture_propagation_report": {
+      "destination": "REST/UI-only",
+      "retained_rest": [
+        "GET:/api/v1/architecture/propagation-report"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "limit",
+        "offset",
+        "include_clean",
+        "parent_type_filter"
+      ],
+      "required_legacy_fields": [
+        "board_id"
+      ],
+      "mapping": "read-only native source eligibility, bounds and remediation"
+    },
+    "okto_pulse_list_screen_mockups": {
+      "destination": "pulse_list",
+      "retained_rest": [
+        "GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources",
+        "GET:/api/v1/stories/{story_id}"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "entity_id",
+        "entity_type",
+        "screen_type",
+        "offset",
+        "limit",
+        "include_content"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "entity_id"
+      ],
+      "mapping": "effective mockup pages and source provenance on supported parents; Story detail contains its direct screen collection"
+    },
+    "okto_pulse_update_architecture_design": {
+      "destination": "pulse_resource_save",
+      "retained_rest": [
+        "PATCH:/api/v1/architecture/{design_id}"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "design_id",
+        "title",
+        "global_description",
+        "entities",
+        "interfaces",
+        "diagrams",
+        "change_summary",
+        "architecture_warning_acknowledgement",
+        "expected_version"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "design_id"
+      ],
+      "mapping": "native partial edit with authored version and warning checks; the Lite writer uses an opaque revision"
+    },
+    "okto_pulse_update_screen_mockup": {
+      "destination": "pulse_resource_save",
+      "retained_rest": [
+        "PATCH:/api/v1/{entity_type}/{entity_id}/screen-mockups/{screen_id}"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "entity_id",
+        "screen_id",
+        "entity_type",
+        "title",
+        "description",
+        "html_content",
+        "screen_type",
+        "design_system_ref",
+        "design_system_version",
+        "design_system_evidence"
+      ],
+      "required_legacy_fields": [
+        "board_id",
+        "entity_id",
+        "screen_id"
+      ],
+      "mapping": "native partial screen update and Design System check on affected fields"
+    },
+    "okto_pulse_validate_architecture_design_payload": {
+      "destination": "REST/UI-only",
+      "retained_rest": [
+        "POST:/api/v1/architecture/validate",
+        "PATCH:/api/v1/architecture/{design_id}",
+        "POST:/api/v1/ideations/{ideation_id}/architecture",
+        "POST:/api/v1/refinements/{refinement_id}/architecture",
+        "POST:/api/v1/specs/{spec_id}/architecture"
+      ],
+      "published_legacy_input_fields": [
+        "board_id",
+        "parent_type",
+        "parent_id",
+        "design_id",
+        "title",
+        "global_description",
+        "entities",
+        "interfaces",
+        "diagrams",
+        "architecture_warning_acknowledgement",
+        "commit",
+        "include_design"
+      ],
+      "required_legacy_fields": [
+        "board_id"
+      ],
+      "mapping": "dry-run critique on the full candidate and native gated writes for the legacy commit intent"
+    }
+  },
+  "pending_mcp_crosswalk_rows": 108,
+  "qualification": "CHECKPOINT for the cited selected contracts. Full field-level and cross-surface coverage under A44 and A92 remain open."
+}

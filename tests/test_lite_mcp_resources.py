@@ -34,6 +34,7 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFacto
 from pulse_lite.adapters.storage import CommunityFileSystemStorage
 from pulse_lite.api import ideations, refinements, specs
 from pulse_lite.api.auth_deps import get_current_principal
+from pulse_lite.api.router import api_router
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_resources
 from test_kb_governance_metadata_projections import _valid_metadata
@@ -58,6 +59,13 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
     async def authorize(board_id):
         return actor if board_id == actor.board_id else None
 
+    app = FastAPI()
+    app.include_router(api_router)
+    app.state.runtime_composition = SimpleNamespace(uow_factory=uows)
+    app.dependency_overrides[get_current_principal] = lambda: Principal(
+        subject="owner", realm_id="local", actor_kind="human",
+    )
+
     try:
         await initialize_current_schema(runtime.engine, current_schema_contract())
         async with runtime.session_factory.begin() as session:
@@ -69,7 +77,10 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
 
         spec = {"type": "spec", "id": "spec"}
         card = {"type": "task", "id": "task"}
-        async with Client(build_lite_mcp_host(authorize, lambda resolved: uows(actor=resolved))) as client:
+        async with (
+            Client(build_lite_mcp_host(authorize, lambda resolved: uows(actor=resolved))) as client,
+            AsyncClient(transport=ASGITransport(app=app), base_url="http://test/api/v1/") as rest,
+        ):
             async def call(name="pulse_resource_save", *, error=None, **arguments):
                 reply = await client.call_tool_mcp(name, {"board_id": "work", **arguments})
                 if error:
@@ -219,6 +230,81 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
             async with uows(actor=actor) as uow:
                 stored_spec = await uow.services.specs.get_spec("spec")
                 assert stored_spec.screen_mockups[0]["html_content"] == "<main><h1>Summary</h1></main>"
+
+            source = await rest.get(f"architecture/{identity}", params={"include_payloads": True})
+            assert source.status_code == 200, source.text
+            source_design = source.json()
+            assert source_design["version"] == 2
+            assert source_design["diagrams"][0]["adapter_payload"] == next_source
+
+            copied_designs = await rest.post(
+                "cards/task/copy-architecture-from-spec/spec", json={"design_ids": [identity]},
+            )
+            assert copied_designs.status_code == 200, copied_designs.text
+            (card_design,) = copied_designs.json()
+            assert card_design["source_design_id"] == source_design["id"]
+            assert card_design["source_version"] == source_design["version"]
+            card_design_ref = {"scope_ref": card, "resource_type": "diagram"}
+            card_diagram = await call("pulse_read", **card_design_ref, target_type="resource",
+                                      profile="native", target_id=card_design["id"])
+            assert card_diagram["result"]["resource"]["title"] == source_design["title"]
+            assert card_diagram["result"]["preview"]["content_ref"]["scope_ref"] == card
+            (copied_diagram,) = card_design["diagrams"]
+            payload = await rest.get(f"architecture/{card_design['id']}/diagrams/{copied_diagram['id']}/payload")
+            assert payload.status_code == 200, payload.text
+            assert payload.json()["payload"] == next_source
+            assert payload.json()["content_hash"] == source_design["diagrams"][0]["content_hash"]
+            await call("pulse_read", scope_ref=spec, resource_type="diagram", target_type="resource",
+                       profile="native", target_id=card_design["id"], error="NOT_FOUND")
+            await call(**card_design_ref, resource_id=card_design["id"], request_id="edit-card-diagram",
+                       expected_revision=card_diagram["revision"], patch={"title": "Forbidden edit"},
+                       error="VALIDATION_ERROR")
+            assert await read(card_diagram["result"]) == card_diagram
+
+            copied_mockups = await rest.post(
+                "boards/work/specs/spec/cards/task/copy-mockups",
+                json={"screen_ids": [mockup["resource"]["id"]]},
+            )
+            assert copied_mockups.status_code == 200, copied_mockups.text
+            assert copied_mockups.json()["copied"] == 1
+            stored_card = await rest.get("cards/task")
+            assert stored_card.status_code == 200, stored_card.text
+            (card_screen,) = stored_card.json()["screen_mockups"]
+            card_mockup_ref = {"scope_ref": card, "resource_type": "mockup"}
+            card_mockup = await call("pulse_read", **card_mockup_ref, target_type="resource",
+                                    profile="native", target_id=card_screen["id"])
+            assert card_mockup["result"]["resource"]["title"] == "Reviewed screen"
+            assert card_mockup["result"]["preview"]["hash"] == edited_mockup["preview"]["hash"]
+            await call(**card_mockup_ref, resource_id=card_screen["id"], request_id="edit-card-mockup",
+                       expected_revision=card_mockup["revision"], patch={"title": "Forbidden edit"},
+                       error="VALIDATION_ERROR")
+            assert await read(card_mockup["result"]) == card_mockup
+
+            for kind, required_ids in (
+                ("architecture", {design["resource"]["id"], source_design["id"]}),
+                ("mockup", {mockup["resource"]["id"]}),
+            ):
+                scope = {"parent_type": "spec", "parent_id": "spec", "resource_type": kind}
+                cursor = {}
+                seen = set()
+                for _ in required_ids:
+                    lite_page = await call("pulse_list", entity_type="resource", projection="full",
+                                           filter=scope, limit=1, **cursor)
+                    rest_page = await rest.get("resource-gate/spec/spec/effective-resources", params={
+                        "board_id": "work", "resource_type": kind, "profile": "full", "limit": 1, **cursor,
+                    })
+                    assert rest_page.status_code == 200, rest_page.text
+                    rest_projection = rest_page.json()
+                    assert lite_page["total_hint"] == rest_projection["total_count"] == len(required_ids)
+                    assert lite_page["next_cursor"] == rest_projection["next_cursor"]
+                    (lite_item,) = lite_page["items"]
+                    (rest_item,) = rest_projection["items"]
+                    assert lite_item == {key: rest_item[key] for key in lite_item}
+                    assert lite_item.get("body") or lite_item.get("body_omitted_reason")
+                    seen.add(lite_item["representative_resource_id"])
+                    cursor = {"cursor": lite_page["next_cursor"]}
+                assert seen == required_ids
+                assert cursor["cursor"] is None
 
             attachment = {
                 "scope_ref": card, "resource_type": "attachment", "request_id": "file",

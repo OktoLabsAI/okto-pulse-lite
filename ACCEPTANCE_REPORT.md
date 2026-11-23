@@ -806,9 +806,18 @@ entry through REST in the checkout and the installed wheel. An exact retry
 returned the original entry and revision, and a stale head returned HTTP 409.
 Native MCP listed both stored entries in order. REST resolves the Board and
 Refinement version from the Refinement path, as in the tagged contract.
-The focused ledger and route regression passed 34 cases. The crosswalk now
-has 120 rows marked pending under A44.
+The focused ledger and route regression passed 34 cases.
 [Research decision writer evidence](inventory/r5-research-decision-rest-writer.json).
+
+The Lite native resource profile now reads governed architecture and mockup
+copies on Cards. SQLite checks verified Card scope, the exact copied Mermaid
+payload, sanitized mockup preview hashes and rejection of direct writes. The
+REST and MCP effective pages shared the same IDs, cursor and selected fields.
+The scoped source run passed 11 cases, and five cases passed against the
+installed wheel. The separate native selections passed 116 architecture and
+29 mockup cases. Twelve architecture and mockup tool entries now point to
+those checks. The crosswalk has 108 rows marked pending under A44.
+[Architecture and mockup transport evidence](inventory/r5-architecture-resource-transport.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

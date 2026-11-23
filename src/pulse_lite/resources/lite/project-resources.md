@@ -11,7 +11,8 @@ Link new architecture diagrams to their parent with `format: "mermaid"` and
 Mermaid text as `adapter_payload`. Record decisions in the description. The
 Architecture tab previews Mermaid and retains the Excalidraw editor/import
 (`format: "excalidraw_json"`). The scoped `native` profile returns the revision
-and reusable content reference.
+and content reference, including for read-only architecture and mockup snapshots
+on Cards. Refresh Card snapshots through the native copy operations.
 
 Read the native architecture contract at
 `GET /api/v1/boards/{board_id}/architecture/schema`. Validate a draft with

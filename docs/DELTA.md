@@ -551,6 +551,13 @@ after a rejected syntax error.
 The SDLC lineage contract remains under A1-11.
 [Addendum crosswalk](../inventory/r5-addendum-crosswalk.csv).
 
+The Lite `pulse_read` native resource profile accepts architecture and mockup
+snapshots attached to Cards. It verifies the Board, Card and resource scope
+before returning the revision and preview metadata. The authoring schema keeps
+direct writes on the source entities. The Card copy operations use the native
+propagation rules, with the copied diagram payload available through REST.
+[Transport evidence](../inventory/r5-architecture-resource-transport.json).
+
 ## Design System editor
 
 `DesignSystemPanel.tsx` displays a mixed payload as editable structured JSON.

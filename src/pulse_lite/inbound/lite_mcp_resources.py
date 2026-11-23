@@ -64,6 +64,7 @@ _RESOURCE_SCOPES = {
     "mockup": frozenset({*_KNOWLEDGE_DTOS, "story"}),
     "attachment": frozenset({"card"}),
 }
+_CARD_SNAPSHOT_KINDS = frozenset({"diagram", "mockup"})
 MAX_ATTACHMENT_BYTES = 1024 * 1024
 _DIAGRAM_AUTHOR_FIELDS = (
     "id", "title", "diagram_type", "format", "is_conceptual", "connectivity_justifications",
@@ -244,12 +245,13 @@ async def _save_attachment(target: _Target, fields: dict, actor: ActorContext, u
 
 async def _resource_target(
     board_id: str, scope_ref: dict, kind: str, actor: ActorContext, uow: CommunityUnitOfWork, *, board=None,
-    include_archived: bool = False,
+    include_archived: bool = False, read_card_snapshot: bool = False,
 ) -> _Target:
     target = await _target(
         board_id, scope_ref["type"], scope_ref["id"], actor, uow, board=board, include_archived=include_archived,
     )
-    if target.native_kind not in _RESOURCE_SCOPES[kind]:
+    is_readable_snapshot = read_card_snapshot and target.native_kind == "card" and kind in _CARD_SNAPSHOT_KINDS
+    if target.native_kind not in _RESOURCE_SCOPES[kind] and not is_readable_snapshot:
         raise LiteToolError("UNSUPPORTED_ACTION", "resource_scope_unsupported", "Use a supported parent for this resource.")
     return target
 
@@ -257,7 +259,7 @@ async def _resource_target(
 async def read_resource(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
     await uow.begin_consistent_read()
     board_id, scope_ref, kind = arguments["board_id"], arguments["scope_ref"], arguments["resource_type"]
-    target = await _resource_target(board_id, scope_ref, kind, actor, uow)
+    target = await _resource_target(board_id, scope_ref, kind, actor, uow, read_card_snapshot=True)
     item = await _load_resource(target, kind, arguments["target_id"], actor, uow)
     result = item.response(board_id=board_id, scope_ref=scope_ref, kind=kind)
     return {"result": result, "revision": item.revision, "provenance": [scope_ref]}

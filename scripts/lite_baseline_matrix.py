@@ -802,8 +802,10 @@ LITE_KNOWLEDGE_ERROR_FILES = {
     "src/pulse_lite/adapters/lite_mcp_host.py": "_LiteTool",
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
+LITE_RESOURCE_SAVE_AUTHORITY = "M02/K09/K15/K17/A1-08/A1-09/A1-10"
 LITE_RESOURCE_SAVE_DESCRIPTION = (
-    "Preserve native Knowledge governance errors and replay committed resource writes after checking scope access."
+    "Preserve native Knowledge governance errors and replay committed resource writes after checking scope access. "
+    "Read governed architecture and mockup snapshots on Cards through the scoped native resource profile."
 )
 LITE_REST_DESTINATIONS = {
     **{
@@ -937,6 +939,14 @@ AMENDMENT_REVISION_TRANSPORT_TEST = (
     "tests/test_amendment_revision_rest.py::test_rest_preserves_amendment_revision_lifecycle_and_scope; "
     "inventory/r5-amendment-revision-transport-parity.json"
 )
+ARCHITECTURE_RESOURCE_TEST = "inventory/r5-architecture-resource-transport.json"
+ARCHITECTURE_PARENT_ROUTES = tuple(
+    f"/api/v1/{parent}s/{{{parent}_id}}/architecture"
+    for parent in ("ideation", "refinement", "spec", "card")
+)
+ARCHITECTURE_DESIGN_PATH = "/api/v1/architecture/{design_id}"
+SCREEN_MOCKUP_PATH = "/api/v1/{entity_type}/{entity_id}/screen-mockups"
+EFFECTIVE_RESOURCE_LIST = "GET:/api/v1/resource-gate/{entity_type}/{entity_id}/effective-resources"
 
 
 VERIFIED_REST_DESTINATIONS = {
@@ -1055,6 +1065,67 @@ VERIFIED_REST_DESTINATIONS = {
         ("POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",),
         "native effective Architecture snapshots with selection, warning acknowledgement and explicit summary or full response profiles",
         "upstream/core/tests/test_mcp_copy_architecture_projection.py::test_copy_architecture_handler_summary_full_and_unsupported",
+    ),
+    "add_architecture_design": (
+        tuple(f"POST:{path}" for path in ARCHITECTURE_PARENT_ROUTES if "/cards/" not in path),
+        "native authoring and warning gates on Ideation, Refinement and Spec; the Lite writer returns a resource revision and preview reference",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "update_architecture_design": (
+        (f"PATCH:{ARCHITECTURE_DESIGN_PATH}",),
+        "native partial edit with authored version and warning checks; the Lite writer uses an opaque revision",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "delete_architecture_design": (
+        (f"DELETE:{ARCHITECTURE_DESIGN_PATH}",),
+        "native versioned deletion with the authoring and snapshot gates",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "get_architecture_design": (
+        (f"GET:{ARCHITECTURE_DESIGN_PATH}",),
+        "full native design and optional payloads; Lite scoped metadata and revision also support the governed Card copy",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "list_architecture_designs": (
+        tuple(f"GET:{path}" for path in ARCHITECTURE_PARENT_ROUTES) + (f"GET:{ARCHITECTURE_DESIGN_PATH}",),
+        "direct parent results and design payload reads; Lite lists effective resources with provenance",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "list_architecture_propagation_report": (
+        ("GET:/api/v1/architecture/propagation-report",),
+        "read-only native source eligibility, bounds and remediation",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "dump_architecture_diagram": (
+        (f"GET:{ARCHITECTURE_DESIGN_PATH}/diagrams/{{diagram_id}}/payload",),
+        "native typed diagram payload with format and hash; the old MCP also serialized the adapter payload as text",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "import_excalidraw_architecture_diagram": (
+        (f"POST:{ARCHITECTURE_DESIGN_PATH}/diagrams/import-excalidraw",),
+        "native import uses payload for legacy payload_json and keeps replacement and version checks",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "validate_architecture_design_payload": (
+        ("POST:/api/v1/architecture/validate", f"PATCH:{ARCHITECTURE_DESIGN_PATH}")
+        + tuple(f"POST:{path}" for path in ARCHITECTURE_PARENT_ROUTES if "/cards/" not in path),
+        "dry-run critique on the full candidate and native gated writes for the legacy commit intent",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "add_screen_mockup": (
+        (f"POST:{SCREEN_MOCKUP_PATH}",),
+        "native HTML sanitization and Design System gate; Lite writes the same resource with replay and revision",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "update_screen_mockup": (
+        (f"PATCH:{SCREEN_MOCKUP_PATH}/{{screen_id}}",),
+        "native partial screen update and Design System check on affected fields",
+        ARCHITECTURE_RESOURCE_TEST,
+    ),
+    "list_screen_mockups": (
+        (EFFECTIVE_RESOURCE_LIST, "GET:/api/v1/stories/{story_id}"),
+        "effective mockup pages and source provenance on supported parents; Story detail contains its direct screen collection",
+        ARCHITECTURE_RESOURCE_TEST,
     ),
     "list_default_board_config_versions": (
         ("GET:/api/v1/default-board-config/versions",),
@@ -3019,7 +3090,8 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         })
     matrix.append({
         "id": f"files:lite:{LITE_RESOURCE_SAVE_FILE}", "repository": "lite", "path": LITE_RESOURCE_SAVE_FILE,
-        "symbol": "_resource_error, save_resource", "disposition": "MODIFY", "authority": "M02/K09/K15/K17/A1-08",
+        "symbol": "_resource_error, save_resource, read_resource", "disposition": "MODIFY",
+        "authority": LITE_RESOURCE_SAVE_AUTHORITY,
         "justification": LITE_RESOURCE_SAVE_DESCRIPTION,
     })
     for path, (authority, justification) in LITE_FRONTEND_ADDITIONS.items():
