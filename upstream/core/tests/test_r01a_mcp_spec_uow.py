@@ -379,6 +379,7 @@ async def _seed():
                     "evaluator_id": USER_ID,
                     "evaluator_name": USER_ID,
                     "evaluator_type": "agent",
+                    "spec_edition": 4,
                     "overall_score": 80,
                     "recommendation": "approve",
                     "stale": False,

@@ -9257,7 +9257,7 @@ files:core:tests/test_r01a_mcp_kg_health_cluster.py,core,tests/test_r01a_mcp_kg_
 files:core:tests/test_r01a_mcp_kg_inspector_cluster.py,core,tests/test_r01a_mcp_kg_inspector_cluster.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_mcp_kg_query_uow.py,core,tests/test_r01a_mcp_kg_query_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_mcp_refinement_uow.py,core,tests/test_r01a_mcp_refinement_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r01a_mcp_spec_uow.py,core,tests/test_r01a_mcp_spec_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r01a_mcp_spec_uow.py,core,tests/test_r01a_mcp_spec_uow.py,,MODIFY,K12/K15,Supply the native Spec edition on the evaluation fixture for the retained internal history path.
 files:core:tests/test_r01a_refinements_uow.py,core,tests/test_r01a_refinements_uow.py,,MODIFY,M01/R07,Bind the REST fixture to the registered unit of work and retain the original CRUD assertions.
 files:core:tests/test_r01a_relational_consumer_inventory.py,core,tests/test_r01a_relational_consumer_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r01a_relational_ratchet_gate.py,core,tests/test_r01a_relational_ratchet_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation

@@ -204,6 +204,17 @@ author-owned PATCH and DELETE operations. Card and planning Q&A deletion
 use the native REST paths, which return HTTP 204.
 [Field mappings and transport evidence](../inventory/r5-topic-discussion-transport-parity.json).
 
+## Native deletion and attachment listing
+
+| Legacy operations | Equivalent path and selectors |
+|---|---|
+| Card, Ideation, Refinement and Spec delete | The DELETE path identifies the entity. The service resolves and checks its Board and applies the native cascade. |
+| Ideation, Refinement and Spec Knowledge delete | The DELETE path contains the parent and `knowledge_id`. The item must belong to that parent. |
+| Attachment delete | The DELETE path contains `board_id`, `card_id` and `attachment_id`. A successful response is empty with status 204. |
+| Attachment list | `pulse_read` with `profile=full` and the appropriate `task`, `test` or `bug` target returns `result.attachments`. REST Card detail exposes the same items. Use `original_filename` for the filename returned by the old MCP list. |
+
+[Field mappings and transport evidence](../inventory/r5-native-deletion-transport-parity.json).
+
 ## Installed REST registry and schema diff
 
 The wheel retains the 424 OpenAPI operations and the internal readiness

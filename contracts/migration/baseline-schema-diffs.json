@@ -5011,12 +5011,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "attachment_id",
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/attachments/{board_id}/{card_id}/{attachment_id}",
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "attachment_id": "path.attachment_id within the path.card_id parent"
+    }
   },
   "okto_pulse_delete_card": {
     "destination": "REST/UI-only",
@@ -5040,12 +5043,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/cards/{card_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized card",
+      "card_id": "path.card_id"
+    }
   },
   "okto_pulse_delete_comment": {
     "destination": "pulse_message_post",
@@ -5148,12 +5154,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "ideation_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/ideations/{ideation_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized ideation",
+      "ideation_id": "path.ideation_id"
+    }
   },
   "okto_pulse_delete_ideation_knowledge": {
     "destination": "REST/UI-only",
@@ -5181,13 +5190,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "ideation_id",
-      "knowledge_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized ideation",
+      "ideation_id": "path.ideation_id",
+      "knowledge_id": "path.knowledge_id within the selected parent"
+    }
   },
   "okto_pulse_delete_ideation_question": {
     "destination": "REST/UI-only",
@@ -5280,12 +5292,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/refinements/{refinement_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized refinement",
+      "refinement_id": "path.refinement_id"
+    }
   },
   "okto_pulse_delete_refinement_knowledge": {
     "destination": "REST/UI-only",
@@ -5313,13 +5328,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "knowledge_id",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized refinement",
+      "refinement_id": "path.refinement_id",
+      "knowledge_id": "path.knowledge_id within the selected parent"
+    }
   },
   "okto_pulse_delete_refinement_question": {
     "destination": "REST/UI-only",
@@ -5426,12 +5444,15 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/specs/{spec_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized spec",
+      "spec_id": "path.spec_id"
+    }
   },
   "okto_pulse_delete_spec_evaluation": {
     "destination": "REST/UI-only",
@@ -5493,13 +5514,16 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "knowledge_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "DELETE",
+    "rest_path": "/api/v1/specs/{spec_id}/knowledge/{knowledge_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized spec",
+      "spec_id": "path.spec_id",
+      "knowledge_id": "path.knowledge_id within the selected parent"
+    }
   },
   "okto_pulse_delete_spec_question": {
     "destination": "REST/UI-only",
@@ -11561,7 +11585,7 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_list_attachments": {
-    "destination": "pulse_list",
+    "destination": "pulse_read",
     "authority": "M02/R08",
     "input_before": {
       "properties": {
@@ -11579,22 +11603,28 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_list.input.schema.json",
-    "candidate_output_schema": "pulse_list.output.schema.json",
+    "candidate_input_schema": "pulse_read.input.schema.json",
+    "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
-      "entity_type",
-      "filter",
       "limit",
-      "projection"
+      "profile",
+      "resource_type",
+      "scope_ref",
+      "target_id",
+      "target_type"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-native-deletion-transport-parity.json",
+    "rest_method": "GET",
+    "rest_path": "/api/v1/cards/{card_id}",
+    "rest_field_mapping": {
+      "board_id": "resolved from the authorized Card in REST; required in Lite pulse_read",
+      "card_id": "path.card_id in REST or Lite target_id with a matching Card subtype and profile=full"
+    }
   },
   "okto_pulse_list_blockers": {
     "destination": "pulse_next",

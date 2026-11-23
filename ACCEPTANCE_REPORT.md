@@ -849,8 +849,18 @@ comments on active Cards through `pulse_message_post`, using the current discuss
 revision. Tests exercised authorship, scope, stale revisions, replay and rollback.
 The installed regression passed 16 cases, and ten Topic, comment and question
 REST operations matched their tagged signatures and referenced schema components.
-A44 has 74 rows still pending.
 [Topic and discussion transport evidence](inventory/r5-topic-discussion-transport-parity.json).
+
+The original REST deletes for Cards, Ideations, Refinements, Specs,
+planning Knowledge and attachments exercised the stored records and native
+cascades. The installed regression checked wrong parents and Boards,
+remaining siblings, filesystem bytes, and reversible Lite retirement.
+The legacy attachment list maps to the full Card read. The installed MCP
+and REST responses agreed on its attachment records before and after deletion.
+Nine REST signatures matched the tag. A44 has 65 rows still pending, including
+author-owned deletion of a Spec evaluation, which only has a legacy internal
+MCP entry point in this candidate.
+[Native deletion and attachment evidence](inventory/r5-native-deletion-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

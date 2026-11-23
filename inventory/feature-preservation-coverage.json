@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26471,
-    "MODIFY": 3857,
+    "KEEP": 26470,
+    "MODIFY": 3858,
     "REMOVE": 3
   },
   "surfaces": {
@@ -98,7 +98,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}": {
@@ -156,7 +157,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-card-dependency-read-rest.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/cards/{card_id}/dependencies/{depends_on_id}": {
@@ -194,13 +196,15 @@
     "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}/knowledge/{knowledge_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/ideations/{ideation_id}/qa/{qa_id}": {
@@ -238,13 +242,15 @@
     "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}/knowledge/{knowledge_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/refinements/{refinement_id}/qa/{qa_id}": {
@@ -264,13 +270,15 @@
     "api_routes:community:DELETE:/api/v1/specs/{spec_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/specs/{spec_id}/knowledge/{knowledge_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/specs/{spec_id}/qa/{qa_id}": {
@@ -932,7 +940,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-card-dependency-read-rest.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/activity": {
@@ -40402,8 +40411,10 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_mcp_spec_uow.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-deletion-transport-parity.json"
+      ]
     },
     "files:core:tests/test_r01a_refinements_uow.py": {
       "disposition": "MODIFY",
@@ -48860,13 +48871,15 @@
     "mcp_tools:core:okto_pulse_delete_attachment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_card": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_comment": {
@@ -48886,13 +48899,15 @@
     "mcp_tools:core:okto_pulse_delete_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_ideation_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_ideation_question": {
@@ -48912,13 +48927,15 @@
     "mcp_tools:core:okto_pulse_delete_refinement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_refinement_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_refinement_question": {
@@ -48937,7 +48954,8 @@
     "mcp_tools:core:okto_pulse_delete_spec": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_spec_evaluation": {
@@ -48949,7 +48967,8 @@
     "mcp_tools:core:okto_pulse_delete_spec_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_spec_question": {
@@ -49688,7 +49707,8 @@
     "mcp_tools:core:okto_pulse_list_attachments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-native-deletion-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_blockers": {

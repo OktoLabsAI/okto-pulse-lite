@@ -409,3 +409,13 @@ The write returns lifecycle status, archive state, updated revision and
 references for the entities changed. Archive operations and archive
 restorations record the optional reason. Reopening cancelled work uses
 the native reopen command and adds the optional reason to its activity history.
+
+The legacy permanent deletes for Cards, Ideations, Refinements, Specs,
+their planning Knowledge entries and Card attachments use the native REST
+paths. A successful delete returns HTTP 204. The attachment path includes
+its Board and Card. The Knowledge path includes its planning parent.
+
+For the old attachment list, use `pulse_read` with the Card subtype,
+the Card ID as `target_id` and `profile: "full"`. Read the `attachments`
+array in the result. The same array is in the native REST Card detail.
+[Field mappings and transport evidence](inventory/r5-native-deletion-transport-parity.json).

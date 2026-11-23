@@ -625,11 +625,11 @@ MCP_GROUPS = {
     "pulse_list": (
         "list_my_boards", "list_by_board", "list_cards_by_status", "list_api_contracts",
         "list_test_scenarios", "list_integration_requirements", "list_observability_requirements",
-        "list_business_rules", "list_architecture_designs", "list_screen_mockups", "list_attachments",
+        "list_business_rules", "list_architecture_designs", "list_screen_mockups",
         "list_comments", "list_qa", "list_knowledge",
     ),
     "pulse_read": (
-        "get_board", "get_card", "get_ideation", "get_refinement", "get_spec",
+        "get_board", "get_card", "get_ideation", "get_refinement", "get_spec", "list_attachments",
         "get_ideation_context", "get_refinement_context", "get_spec_context", "get_task_context",
         "get_ideation_history", "get_refinement_history", "get_spec_history",
         "get_board_design_system", "get_board_guidelines", "get_card_dependencies",
@@ -965,11 +965,38 @@ DESIGN_SYSTEM_CATALOG = "/api/v1/design-systems"
 DESIGN_SYSTEM_DETAIL = f"{DESIGN_SYSTEM_CATALOG}/{{design_system_id}}"
 DESIGN_SYSTEM_BOARD = "/api/v1/boards/{board_id}/design-system"
 TOPIC_DISCUSSION_TRANSPORT_TEST = "inventory/r5-topic-discussion-transport-parity.json"
+NATIVE_DELETION_TRANSPORT_TEST = "inventory/r5-native-deletion-transport-parity.json"
 TOPIC_PATH = "/api/v1/topics/{topic_id}"
 COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "list_attachments": (
+        ("GET:/api/v1/cards/{card_id}",),
+        "full native Card attachments projection in REST and Lite pulse_read",
+        NATIVE_DELETION_TRANSPORT_TEST,
+    ),
+    "delete_attachment": (
+        ("DELETE:/api/v1/attachments/{board_id}/{card_id}/{attachment_id}",),
+        "Board- and Card-scoped native attachment removal with storage compensation",
+        NATIVE_DELETION_TRANSPORT_TEST,
+    ),
+    **{
+        f"delete_{kind}": (
+            (f"DELETE:/api/v1/{kind}s/{{{kind}_id}}",),
+            "native deletion under the entity's Board authority and existing cascade rules",
+            NATIVE_DELETION_TRANSPORT_TEST,
+        )
+        for kind in ("card", "ideation", "refinement", "spec")
+    },
+    **{
+        f"delete_{kind}_knowledge": (
+            (f"DELETE:/api/v1/{kind}s/{{{kind}_id}}/knowledge/{{knowledge_id}}",),
+            "native Knowledge removal scoped to the parent and preserving other entries",
+            NATIVE_DELETION_TRANSPORT_TEST,
+        )
+        for kind in ("ideation", "refinement", "spec")
+    },
     "create_topic": (
         ("POST:/api/v1/boards/{board_id}/topics",),
         "Board-scoped creation with native Topic identity and counts",
@@ -1753,6 +1780,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 FILE_DELTAS = {
     ("community", "tests/test_c10_topic_group_counts.py"): (
         "M14/K05/K15", "Verify native Topic create, edit, deletion and Board-contained merge while preserving Story-Ideation links.",
+    ),
+    ("core", "tests/test_r01a_mcp_spec_uow.py"): (
+        "K12/K15", "Supply the native Spec edition on the evaluation fixture for the retained internal history path.",
     ),
     ("core", "tests/test_r01a_specs_knowledge_qa_eval_uow.py"): (
         "M03/R02/K12", "Verify the authorized same-actor Spec answer while preserving both attribution fields.",

@@ -9,6 +9,7 @@ from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
+    NATIVE_DELETION_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
@@ -104,6 +105,26 @@ CHECKLIST_REST_FIELDS = {
 
 
 REST_FIELD_VERIFICATION = {
+    "list_attachments": (NATIVE_DELETION_TRANSPORT_TEST, {
+        "board_id": "resolved from the authorized Card in REST; required in Lite pulse_read",
+        "card_id": "path.card_id in REST or Lite target_id with a matching Card subtype and profile=full",
+    }),
+    "delete_attachment": (NATIVE_DELETION_TRANSPORT_TEST, {
+        "board_id": "path.board_id", "attachment_id": "path.attachment_id within the path.card_id parent",
+    }),
+    **{
+        f"delete_{kind}": (NATIVE_DELETION_TRANSPORT_TEST, {
+            "board_id": f"resolved from the authorized {kind}", f"{kind}_id": f"path.{kind}_id",
+        })
+        for kind in ("card", "ideation", "refinement", "spec")
+    },
+    **{
+        f"delete_{kind}_knowledge": (NATIVE_DELETION_TRANSPORT_TEST, {
+            "board_id": f"resolved from the authorized {kind}", f"{kind}_id": f"path.{kind}_id",
+            "knowledge_id": "path.knowledge_id within the selected parent",
+        })
+        for kind in ("ideation", "refinement", "spec")
+    },
     "create_topic": (TOPIC_DISCUSSION_TRANSPORT_TEST, {
         "board_id": "path.board_id", "name": "body.name", "description": "body.description",
     }),
