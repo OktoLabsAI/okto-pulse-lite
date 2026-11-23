@@ -1,5 +1,5 @@
 {
-  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain recorded. Independent retests have passed for 68 of those failures. Review of the other five failures and edition-wide qualification remain open.",
+  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain recorded. Independent retests have passed for 71 of those failures. Review of the other two failures and edition-wide qualification remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -2055,11 +2055,14 @@
       "frozen_failures_with_passing_targeted_retests": {
         "tests/test_r05b_community_adapters.py::test_ts_2b099962_deferred_adapters_not_physically_moved": "community-late-relocated",
         "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match": "community-late-current-25",
+        "tests/test_r05e_imp2_community_preservation.py::test_community_functional_preservation_offline": "runtime_probe_and_smoke_followup",
+        "tests/test_r05e_imp2_community_preservation.py::test_json_evidence_defaults_to_loaded_release_versions": "runtime_probe_and_smoke_followup",
         "tests/test_r08c_worker_registry.py::test_r08c_worker_boundary_real_core_and_community_trees_pass": "community-late-relocated",
         "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc25_instrumentation_samples_and_parity": "community-late-readiness-reconciled",
         "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc26_overload_and_resource_isolation": "community-late-readiness-reconciled",
         "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc27_safe_diagnostics": "community-late-readiness-reconciled",
         "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init": "startup_and_distribution_followup",
+        "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract": "runtime_probe_and_smoke_followup",
         "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed": "startup_and_distribution_followup",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-broad-agent-native_schema]": "community-late-current-28",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-separate-reviewer-native_schema]": "community-late-current-28",
@@ -2113,9 +2116,6 @@
         }
       },
       "pending_late_frozen_failures": [
-        "tests/test_r05e_imp2_community_preservation.py::test_json_evidence_defaults_to_loaded_release_versions",
-        "tests/test_r05e_imp2_community_preservation.py::test_community_functional_preservation_offline",
-        "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract",
         "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
         "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation"
       ],
@@ -2170,6 +2170,93 @@
           "sha256": "2e4572c86a1935cff34e1f3101f15f1429dc55bb721b601530110f2e558e7e6a"
         },
         "scope": "Test data-home ownership before racing serve, reject a preexisting operator-owned handoff before initialization and preserve the installed distribution retirement check."
+      },
+      "runtime_probe_and_smoke_followup": {
+        "source": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-smoke-reconciled/junit.xml",
+            "sha256": "60e0a3cec483fe45f00a894669b59f35b467d3e9242148486c0133567523d661"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-smoke-reconciled/pytest.log",
+            "sha256": "ff01f0aa5c42fb7e084304a744255c8f00ff911b008415a50e7db582caf1ddcc"
+          }
+        },
+        "installed": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-smoke-installed/junit.xml",
+            "sha256": "8d39103f6a2497d3bef7398c7caccb5b9ded9c9194a637e8bb9c27023525f5fc"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-smoke-installed/pytest.log",
+            "sha256": "f7a287978344a0e0263cf6aa1d332c2f62b7b120e38c05f273730c7fe1a7f099"
+          }
+        },
+        "wheel": {
+          "path": "D:/tmp/r5q/late-worker-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "2e4572c86a1935cff34e1f3101f15f1429dc55bb721b601530110f2e558e7e6a"
+        },
+        "full_source_runtime_matrix": {
+          "path": "D:/tmp/r5q/community-late-oracle-runtime/probe.log",
+          "sha256": "7e3eca96fea9b138542e04b6ad5b124533438a89e8d6c6a9ef81b83a630ba932"
+        },
+        "standalone_smoke_evidence": {
+          "path": "D:/tmp/r5q/community-late-smoke-json/evidence.json",
+          "sha256": "715cec8d1141ed285e9c1c6a460180d64bc4b8c81971ba63c0631e7ed6f04a2f"
+        },
+        "scope": "Core and Community module selection follows the active package layout. The original native catalog, CLI, composition, seed and route smoke passed. The Lite public catalog contained 19 tools and eight resources. The full source runtime matrix verified five projection families and SQLite fresh, rerun, crash-recovery and concurrent startup."
+      },
+      "late_scenario_diagnostics": {
+        "tag_and_current_controls": {
+          "tag": {
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "skipped": 0,
+            "junit": {
+              "path": "D:/tmp/r5q/community-late-tag-27/junit.xml",
+              "sha256": "8b5e91740a2c21c0c0b6e2a46dc5656ef8dde4cc9992dd1e302cebc2d1560ca6"
+            },
+            "log": {
+              "path": "D:/tmp/r5q/community-late-tag-27/pytest.log",
+              "sha256": "bfc507cf9f26d37b759b04d435ed89e21d44ce4d00ab21f5f820d637ac28d3eb"
+            }
+          },
+          "lite": {
+            "tests": 2,
+            "failures": 2,
+            "errors": 0,
+            "skipped": 0,
+            "junit": {
+              "path": "D:/tmp/r5q/community-late-current-27/junit.xml",
+              "sha256": "c6a40e59d1a29f93171e97a08387d793a4ad850d6442c865128c28ce5827e7b9"
+            },
+            "log": {
+              "path": "D:/tmp/r5q/community-late-current-27/pytest.log",
+              "sha256": "cbb4f0a8f674a7eb1208bcc502cd499c991f5e6ee2da02fc628ea35d6e89111e"
+            }
+          }
+        },
+        "authenticated_http_replay": "Adding the native reservation let the HTTP replay issue an authenticated receipt. The actual status route returned verification_result_invalid because the operational HTTP attestation lacks the mandatory source execution basis. The original method test remains open.",
+        "readiness_invalidation": "A renewed source-bound run let the original rollup reach passing. The status writer then committed through an authenticated UoW but changed the persisted Spec version from 1 to 2. The original same-version assertion remains open.",
+        "controls": [
+          {
+            "path": "D:/tmp/r5q/community-late-scenario-reconciled/pytest.log",
+            "sha256": "a30129aed77d7b8a94acec5e1a026b1cf56d09c48e3840b8986368ce03002b07"
+          },
+          {
+            "path": "D:/tmp/r5q/community-late-currentness4/pytest.log",
+            "sha256": "46301a7718b41bd608c135d76192d10c64cee8188c97715963414668b7559f33"
+          }
+        ]
       }
     }
   }

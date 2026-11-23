@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26481,
-    "MODIFY": 3847,
+    "KEEP": 26479,
+    "MODIFY": 3849,
     "REMOVE": 3
   },
   "surfaces": {
@@ -25586,8 +25586,10 @@
       "evidence": []
     },
     "files:community:scripts/r05e_community_preservation_smoke.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:scripts/release_artifact_gate.py": {
       "disposition": "KEEP",
@@ -25598,8 +25600,10 @@
       "evidence": []
     },
     "files:community:scripts/release_runtime_matrix_probe.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:scripts/stress_readiness_fixture.py": {
       "disposition": "MODIFY",

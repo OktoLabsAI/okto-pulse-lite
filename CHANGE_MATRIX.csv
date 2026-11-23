@@ -5675,10 +5675,10 @@ files:community:scripts/measure_mcp_registry.py,community,scripts/measure_mcp_re
 files:community:scripts/probe_readiness_copy.py,community,scripts/probe_readiness_copy.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/profile_readiness_record_decode.py,community,scripts/profile_readiness_record_decode.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/profile_readiness_source_query.py,community,scripts/profile_readiness_source_query.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:scripts/r05e_community_preservation_smoke.py,community,scripts/r05e_community_preservation_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/r05e_community_preservation_smoke.py,community,scripts/r05e_community_preservation_smoke.py,,MODIFY,M01/M02/K17/R07/R08,Run the offline preservation smoke against the active package roots and verify the Lite public catalog alongside the preserved native operations.
 files:community:scripts/release_artifact_gate.py,community,scripts/release_artifact_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/release_mcp_smoke.py,community,scripts/release_mcp_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:scripts/release_runtime_matrix_probe.py,community,scripts/release_runtime_matrix_probe.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:scripts/release_runtime_matrix_probe.py,community,scripts/release_runtime_matrix_probe.py,,MODIFY,M01/K17/R07,Run the same SQLite and projection release matrix against the active Lite or legacy package roots.
 files:community:scripts/stress_readiness_fixture.py,community,scripts/stress_readiness_fixture.py,,MODIFY,M01/K17,Resolve the retained readiness stress fixture imports in the consolidated package layout.
 files:community:scripts/upgrade_readiness_schema.py,community,scripts/upgrade_readiness_schema.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:scripts/validate_readiness_upgrade.py,community,scripts/validate_readiness_upgrade.py,,KEEP,DEFAULT KEEP,Baseline preservation

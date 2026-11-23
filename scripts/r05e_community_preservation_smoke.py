@@ -18,7 +18,8 @@ It exercises six runtime surfaces with NO port binding and NO model download:
   4. serve       — ``create_community_app`` builds the FastAPI app and its route
                    inventory is preserved (``/health`` + the ``/api/v1`` surface).
   5. mcp         — the MCP tool inventory is preserved (the FastMCP registry still
-                   exposes the full tool set, e.g. ``okto_pulse_create_ideation``).
+                   retains native operations, including ``okto_pulse_create_ideation``).
+                   In Lite, also inspect the distinct public MCP catalog.
   6. cli         — the CLI still advertises its sub-commands (init/serve/...).
 
 Offline is forced via ``KG_EMBEDDING_MODE=stub`` (no sentence-transformers load)
@@ -33,12 +34,15 @@ Usage:
 from __future__ import annotations
 
 import asyncio
+from importlib import import_module
 import inspect
 import json
 import os
 import sys
 import tempfile
 from pathlib import Path
+
+from release_runtime_matrix_probe import _package_roots
 
 _SUCCESS_SENTINEL = "PRESERVATION_OK"
 _FAILURE_SENTINEL = "PRESERVATION_FAIL"
@@ -75,31 +79,26 @@ def run_preservation_smoke() -> dict[str, object]:
         "TRANSFORMERS_OFFLINE",
     )
     saved_env = {key: os.environ.get(key) for key in env_keys}
-    tmp = _force_offline_env()
-
     # --- 1. imports --------------------------------------------------------- #
-    from okto_pulse.community import cli, seed  # noqa: F401
-    from okto_pulse.community import main as community_main  # noqa: F401
-    from okto_pulse.community.adapters import composition as comp
-    from okto_pulse.community.app import create_app  # noqa: F401
-    from okto_pulse.community.config import CommunitySettings
-    from okto_pulse.core.infra import config as _config
-    from okto_pulse.core.infra import database as _db
-    from okto_pulse.core.kg.interfaces import registry as _reg
-    from okto_pulse.core.mcp import server as _srv
+    core, community = _package_roots()
+    cli = import_module(f"{community}.cli")
+    seed = import_module(f"{community}.seed")
+    community_main = import_module(f"{community}.main")
+    comp = import_module(f"{community}.adapters.composition")
+    import_module(f"{community}.app")
+    CommunitySettings = import_module(f"{community}.config").CommunitySettings
+    _config = import_module(f"{core}.infra.config")
+    _db = import_module(f"{core}.infra.database")
+    _reg = import_module(f"{core}.kg.interfaces.registry")
+    _srv = import_module(f"{core}.mcp.server")
 
     evidence: dict[str, object] = {"imports_ok": True}
-
-    from okto_pulse.core.runtime_context import (
-        capture_runtime_values_for_tests,
-        reset_runtime_values,
-        restore_runtime_values_for_tests,
-    )
-
-    saved_runtime = capture_runtime_values_for_tests()
-    reset_runtime_values()
+    context = import_module(f"{core}.runtime_context")
+    saved_runtime = context.capture_runtime_values_for_tests()
+    tmp = _force_offline_env()
 
     try:
+        context.reset_runtime_values()
         settings = CommunitySettings(data_dir=str(tmp), kg_embedding_mode="stub")
         evidence["embedding_mode"] = settings.kg_embedding_mode
         assert settings.kg_embedding_mode == "stub", (
@@ -109,23 +108,16 @@ def run_preservation_smoke() -> dict[str, object]:
         _reg.reset_registry_for_tests()
 
         async def _init_db() -> None:
-            from okto_pulse.community.adapters.sqlalchemy_database import (
-                configure_community_database,
-            )
-            from okto_pulse.community.adapters.relational_schema_lifecycle import (
-                register_community_relational_schema_lifecycle,
-            )
-
-            configure_community_database(f"sqlite+aiosqlite:///{tmp / 'r05e_imp2.db'}")
-            register_community_relational_schema_lifecycle()
+            database = import_module(f"{community}.adapters.sqlalchemy_database")
+            lifecycle = import_module(f"{community}.adapters.relational_schema_lifecycle")
+            database.configure_community_database(f"sqlite+aiosqlite:///{(tmp / 'r05e_imp2.db').as_posix()}")
+            lifecycle.register_community_relational_schema_lifecycle()
             await _db.init_db()
 
         asyncio.run(_init_db())
-        from okto_pulse.community.adapters.relational_effects import (
-            register_community_relational_effects,
-        )
+        effects = import_module(f"{community}.adapters.relational_effects")
 
-        register_community_relational_effects(
+        effects.register_community_relational_effects(
             settings=settings,
             api_base_url=f"http://127.0.0.1:{settings.port}",
         )
@@ -199,10 +191,8 @@ def run_preservation_smoke() -> dict[str, object]:
         # unfrozen projection; the app-owned transaction supplies the exact
         # frozen catalog + projection identity plus the runtime composition, and
         # the transaction is rolled back afterwards.
-        from okto_pulse.community.adapters.mcp_host import (
-            build_community_mcp_asgi_app,
-        )
-        from okto_pulse.core.composition import runtime_composition_scope
+        native_host = import_module(f"{community}.adapters.mcp_host")
+        composition = import_module(f"{core}.composition")
 
         mcp_transaction = app.state.mcp_cold_start_transaction
         mcp_composition = app.state.runtime_composition
@@ -210,14 +200,14 @@ def run_preservation_smoke() -> dict[str, object]:
             frozen_resources, projection_identity = (
                 mcp_transaction.require_frozen_projection()
             )
-            mcp_app = build_community_mcp_asgi_app(
+            mcp_app = native_host.build_community_mcp_asgi_app(
                 catalog=_srv.mcp,
                 resource_catalog=frozen_resources,
                 projection_identity=projection_identity,
                 composition=mcp_composition,
             )
             evidence["mcp_asgi_app"] = type(mcp_app).__name__
-            with runtime_composition_scope(mcp_composition):
+            with composition.runtime_composition_scope(mcp_composition):
                 tools = asyncio.run(_srv.mcp.get_tools())
         finally:
             mcp_transaction.rollback()
@@ -238,6 +228,24 @@ def run_preservation_smoke() -> dict[str, object]:
         assert evidence["has_create_ideation_tool"], (
             "okto_pulse_create_ideation tool missing"
         )
+        if community == "pulse_lite":
+            from fastmcp import Client
+
+            def fail_if_called(*args):
+                raise AssertionError("Listing the public catalog must not resolve an actor or open a UoW")
+
+            async def lite_catalog():
+                module = import_module(f"{community}.adapters.lite_mcp_host")
+                host = module.build_lite_mcp_host(fail_if_called, fail_if_called)
+                async with Client(host) as client:
+                    return await client.list_tools(), await client.list_resources()
+
+            public_tools, public_resources = asyncio.run(lite_catalog())
+            public_names = sorted(tool.name for tool in public_tools)
+            assert len(public_names) == 19 and "pulse_discovery_save" in public_names
+            assert len(public_resources) == 8
+            evidence["lite_mcp_tools"] = public_names
+            evidence["lite_mcp_resource_count"] = len(public_resources)
 
         # --- 6. cli --------------------------------------------------------- #
         cli_src = inspect.getsource(cli)
@@ -255,7 +263,7 @@ def run_preservation_smoke() -> dict[str, object]:
             asyncio.run(_db.close_db())
         except Exception:
             pass
-        restore_runtime_values_for_tests(saved_runtime)
+        context.restore_runtime_values_for_tests(saved_runtime)
         for key, value in saved_env.items():
             if value is None:
                 os.environ.pop(key, None)
@@ -278,12 +286,11 @@ def run_runtime_smoke_evidence(
     community_adapters_registered: tuple[str, ...] = (),
 ) -> dict[str, object]:
     """Run the Community smoke and emit the R15B evidence package."""
-    from okto_pulse.community.adapters.smoke_evidence import (
-        build_community_runtime_smoke_evidence,
-    )
+    _, community = _package_roots()
+    smoke_evidence = import_module(f"{community}.adapters.smoke_evidence")
 
     evidence = run_preservation_smoke()
-    return build_community_runtime_smoke_evidence(
+    return smoke_evidence.build_community_runtime_smoke_evidence(
         core_version=core_version,
         community_version=community_version,
         core_commit=core_commit,
@@ -304,8 +311,9 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(argv if argv is not None else sys.argv[1:])
     try:
         if "--json-evidence" in argv:
-            from okto_pulse.core import __version__ as core_code_version
-            from okto_pulse.community import __version__ as community_code_version
+            core, community = _package_roots()
+            core_code_version = import_module(core).__version__
+            community_code_version = import_module(community).__version__
 
             payload = run_runtime_smoke_evidence(
                 core_version=os.environ.get("R15B_CORE_VERSION", core_code_version),

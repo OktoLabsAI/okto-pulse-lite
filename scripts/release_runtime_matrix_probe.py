@@ -39,6 +39,12 @@ _SEMANTIC_TABLES = (
 )
 
 
+def _package_roots() -> tuple[str, str]:
+    if importlib.util.find_spec("pulse_lite") is not None:
+        return "core", "pulse_lite"
+    return "okto_pulse.core", "okto_pulse.community"
+
+
 def _database_url(path: Path) -> str:
     return f"sqlite+aiosqlite:///{path.resolve().as_posix()}"
 
@@ -46,26 +52,21 @@ def _database_url(path: Path) -> str:
 async def _initialize_database(path: Path) -> None:
     # Import the Community app first so every productive ORM model is
     # registered on Base.metadata before the create_all boundary runs.
-    import okto_pulse.community.app as _community_app  # noqa: F401
-    from okto_pulse.community.adapters.relational_schema_lifecycle import (
-        register_community_relational_schema_lifecycle,
-    )
-    from okto_pulse.community.adapters.sqlalchemy_database import (
-        close_db,
-        configure_community_database,
-        init_db,
-    )
-
-    configure_community_database(_database_url(path))
-    register_community_relational_schema_lifecycle()
+    _, community = _package_roots()
+    importlib.import_module(f"{community}.app")
+    lifecycle = importlib.import_module(f"{community}.adapters.relational_schema_lifecycle")
+    database = importlib.import_module(f"{community}.adapters.sqlalchemy_database")
+    database.configure_community_database(_database_url(path))
+    lifecycle.register_community_relational_schema_lifecycle()
     try:
-        await init_db()
+        await database.init_db()
     finally:
-        await close_db()
+        await database.close_db()
 
 
 async def _crash_during_bootstrap(path: Path, marker: Path) -> None:
-    from okto_pulse.community.adapters import current_data_seeds
+    _, community = _package_roots()
+    current_data_seeds = importlib.import_module(f"{community}.adapters.current_data_seeds")
 
     reconcile = current_data_seeds.reconcile_community_permission_presets
 
@@ -279,21 +280,18 @@ def _concurrent_fresh_start(script: Path, path: Path) -> dict[str, Any]:
 
 
 def _non_sqlite_rejection() -> dict[str, Any]:
-    from okto_pulse.community.adapters.sqlalchemy_database import (
-        build_community_engine,
-        is_database_runtime_configured,
-    )
-
-    configured_before = is_database_runtime_configured()
+    _, community = _package_roots()
+    database = importlib.import_module(f"{community}.adapters.sqlalchemy_database")
+    configured_before = database.is_database_runtime_configured()
     try:
-        build_community_engine(
+        database.build_community_engine(
             "postgresql+asyncpg://release:release@127.0.0.1/release"
         )
     except ValueError as exc:
         error = str(exc)
     else:
         raise RuntimeError("non-SQLite backend was accepted")
-    configured_after = is_database_runtime_configured()
+    configured_after = database.is_database_runtime_configured()
     if error != "community_database_requires_sqlite":
         raise RuntimeError(f"unexpected non-SQLite rejection: {error!r}")
     if configured_after != configured_before:
@@ -366,9 +364,10 @@ def _kg_projection_parity() -> dict[str, Any]:
     integration coverage.
     """
 
-    from okto_pulse.core.application.processors.deterministic_kg import (
-        DeterministicWorker,
-    )
+    core, _ = _package_roots()
+    DeterministicWorker = importlib.import_module(
+        f"{core}.application.processors.deterministic_kg"
+    ).DeterministicWorker
 
     board_id = "release-parity-board"
     quality = [
@@ -727,11 +726,8 @@ def run_matrix(work_dir: Path) -> dict[str, Any]:
 
 def _module_origins() -> dict[str, str]:
     origins: dict[str, str] = {}
-    for module_name in (
-        "okto_pulse.core",
-        "okto_pulse.community",
-        "okto_pulse.community.adapters.sqlalchemy_database",
-    ):
+    core, community = _package_roots()
+    for module_name in (core, community, f"{community}.adapters.sqlalchemy_database"):
         spec = importlib.util.find_spec(module_name)
         if spec is None or spec.origin is None:
             raise RuntimeError(f"installed runtime module missing: {module_name}")

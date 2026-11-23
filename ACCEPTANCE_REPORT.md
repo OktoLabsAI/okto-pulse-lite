@@ -71,8 +71,8 @@ The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. The broad selection finished all
 33 groups with 7,784 passes, 73 failures and three skips in 7,860 cases.
-Targeted retests have passed for 68 of the frozen failures. Review of the
-other five failures is open.
+Targeted retests have passed for 71 of the frozen failures. Review of the
+other two failures is open.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -190,6 +190,14 @@ Three startup and distribution cases passed from source and the installed
 wheel. A second serve left the active owner's queue untouched, init
 preserved the existing credential handoff before opening the database,
 and the wheel exposed the Lite command and omitted the retired recovery command.
+The restored offline smoke and projection oracle passed from source and
+the isolated wheel. The smoke verifies both the native MCP catalog and
+the public Lite catalog of 19 tools and eight resources. The full source
+release matrix passed SQLite fresh, repeat, recovery and concurrent startup
+and agreed across five projection families. Two group 27 cases remain
+open. Source-less HTTP replay can issue a signed result that publication
+rejects, and the fixture with current proof still observes a Spec version
+change when resetting operational scenario status.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

@@ -1454,6 +1454,14 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "scripts/r05e_community_preservation_smoke.py"): (
+        "M01/M02/K17/R07/R08",
+        "Run the offline preservation smoke against the active package roots and verify the Lite public catalog alongside the preserved native operations.",
+    ),
+    ("community", "scripts/release_runtime_matrix_probe.py"): (
+        "M01/K17/R07",
+        "Run the same SQLite and projection release matrix against the active Lite or legacy package roots.",
+    ),
     ("community", "tests/test_release_credential_handoff.py"): (
         "M01/M12/K15",
         "Exercise credential-handoff rejection using a compatible local store identity before any database initialization.",
