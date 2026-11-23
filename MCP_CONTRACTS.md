@@ -691,8 +691,10 @@ native cancellation transition. Use `cancel` for any supported native
 cancellation and include a reason.
 
 `restore` restores archived Stories and planning trees, or reopens
-cancelled work where its native lifecycle allows it. Restore an archived
-Card through its parent Spec. Supply the current `expected_revision`
+cancelled work where its native lifecycle allows it. An active planning
+root can restore descendants that are still archived. For a cancelled root,
+use the archive-only REST restoration when you need to preserve its lifecycle.
+Restore an archived Card through its parent Spec. Supply the current `expected_revision`
 and a `request_id`. Read with `pulse_read` using `profile: "lifecycle"`
 to get the revision even when the target is archived. Active targets
 also expose this token as `pulse_next.transition_revision`.

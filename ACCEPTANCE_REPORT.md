@@ -997,9 +997,15 @@ reports against legacy MCP and compare Bug clusters, Spec coverage, Decision
 impact and lineage against legacy MCP and REST. The installed REST
 contract matches the preceding wheel. All 290 crosswalk rows now have a
 destination and a recorded checkpoint or pass. The schema-diff ledger
-still has 155 field-level mappings or bindings pending, so A44 remains
-partial.
+had 155 field-level mappings or bindings pending at this checkpoint.
 [Traceability report evidence](inventory/r5-traceability-report-transport-parity.json).
+
+The authoring and retirement comparison records field mappings and
+transport evidence for 13 legacy commands. The restored scope includes
+archived descendants of an active planning root. The public Lite registry
+continues to serve 19 tools and eight resources. A44 remains partial with
+142 field-level mappings or bindings pending.
+[Authoring and retirement evidence](inventory/r5-authoring-retirement-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

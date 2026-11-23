@@ -1,4 +1,7 @@
 import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 from fastapi import FastAPI
 from fastmcp import Client
@@ -8,6 +11,7 @@ from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
 from core.domain.realm import RealmScope
+from core.mcp import server as native_mcp
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
 from pulse_lite.adapters.current_relational_schema import current_schema_contract, initialize_current_schema
@@ -282,5 +286,42 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
                     "work", "agent", "owner", "pulse_spec_save", "rollback",
                 )) is None
             assert (await success("pulse_spec_save", **rollback))["spec"]["title"] == "Atomic write"
+
+            native_agent = SimpleNamespace(agent_id=owner.actor_id, agent_name=owner.actor_name,
+                                           realm_id=owner.realm_id, permissions=["*"])
+            with monkeypatch.context() as legacy:
+                legacy.setattr(native_mcp, "_get_agent_ctx", AsyncMock(return_value=native_agent))
+                legacy.setattr(native_mcp, "get_unit_of_work_factory_for_mcp", lambda: uow_factory)
+                direct = {
+                    "title": "Compare native authoring", "description": "Store progress", "context": "Local database",
+                    "delivery_context": "greenfield", "status": "draft", "labels": ["results"],
+                    "functional_requirements": [{"id": "fr_compare", "text": "Display results"}],
+                    "technical_requirements": [{"id": "tr_compare", "text": "Read SQLite"}],
+                    "acceptance_criteria": [{"id": "ac_compare", "text": "Progress is displayed"}],
+                }
+                old_create = json.loads(await native_mcp.okto_pulse_create_spec.fn(board_id="work", **direct))
+                assert old_create["success"], old_create
+                new_create = await success("pulse_spec_save", request_id="compare-native-create", patch=direct)
+                old_id = old_create["spec"]["id"]
+                new_id = new_create["spec"]["id"]
+                for key, value in old_create["spec"].items():
+                    if key != "id":
+                        assert value == new_create["spec"][key], key
+                edit_fields = {
+                    "title": "Compare native update", "description": "Describe progress", "context": "Current records",
+                    "functional_requirements": [], "technical_requirements": [], "acceptance_criteria": [],
+                    "labels": ["reviewed"],
+                }
+                old_edit = json.loads(await native_mcp.okto_pulse_update_spec.fn(
+                    board_id="work", spec_id=old_id, **edit_fields,
+                ))
+                assert old_edit["success"], old_edit
+                new_edit = await success("pulse_spec_save", request_id="compare-native-edit", patch=edit_fields,
+                                         spec_id=new_id, expected_revision=new_create["revision"])
+                original = await rest.get(f"/specs/{old_id}")
+                assert original.status_code == 200, original.text
+                for key in edit_fields:
+                    assert original.json()[key] == new_edit["spec"][key], key
+                assert old_edit["missing_link_context"] == new_edit["spec"]["missing_link_context"]
     finally:
         await runtime.engine.dispose()

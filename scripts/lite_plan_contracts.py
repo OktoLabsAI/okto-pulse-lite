@@ -8,6 +8,8 @@ import json
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
+    AUTHORING_RETIREMENT_EVIDENCE,
+    AUTHORING_RETIREMENT_ROUTES,
     BOARD_BLOCKERS_TRANSPORT_TEST,
     BOARD_DIRECTORY_TRANSPORT_TEST,
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
@@ -2799,6 +2801,99 @@ def draft_examples() -> dict:
     }
 
 
+_DISCOVERY_AUTHORING_FIELDS = {
+    "story": ("topic_id", "title", "description", "actor", "goal", "benefit", "labels"),
+    "ideation": ("title", "description", "problem_statement", "proposed_approach", "assignee_id", "labels"),
+    "refinement": ("title", "description", "in_scope", "out_of_scope", "analysis", "decisions",
+                   "delivery_context", "assignee_id", "labels"),
+    "spec": ("title", "description", "context", "functional_requirements", "technical_requirements",
+             "acceptance_criteria", "delivery_context", "delivery_context_override_reason", "assignee_id", "labels"),
+}
+_AUTHORING_CREATE_FIELDS = {
+    "story": ("status",),
+    "ideation": (),
+    "refinement": ("ideation_id", "mockup_ids", "kb_ids", "architecture_design_ids", "architecture_propagation_mode"),
+    "spec": ("status", "ideation_id", "refinement_id"),
+}
+
+
+def authoring_retirement_mapping(name: str, before: set[str]) -> dict:
+    action, kind = name.split("_", 1)
+    fields = {"board_id": "board_id"}
+    required = {"request_id": "Reuse the same key and body for exact retry."}
+    result = {"success": "Successful operation envelope"}
+    transport_rules = []
+    if action in {"create", "update"}:
+        patch = _DISCOVERY_AUTHORING_FIELDS[kind]
+        selectors = {} if kind == "spec" else {"kind": kind}
+        if action == "create":
+            patch += _AUTHORING_CREATE_FIELDS[kind]
+        else:
+            fields[f"{kind}_id"] = "spec_id" if kind == "spec" else "entity_id"
+            required["expected_revision"] = (
+                "Current Spec version from pulse_read." if kind == "spec"
+                else "Current transition_revision from pulse_next."
+            )
+        fields.update({field: f"patch.{field}" for field in patch})
+        if "status" in patch:
+            fields["status"] = "patch.status accepts draft. Use native REST body.status for other initial states."
+        if kind == "spec":
+            result["spec"] = "spec"
+            if action == "update":
+                result["missing_link_context"] = "spec.missing_link_context"
+        else:
+            result[kind] = "entity"
+        if kind in {"spec", "refinement"} and action == "create":
+            result["resource_propagation"] = "resource_propagation when native resource propagation applies"
+        if kind == "refinement" and action == "create":
+            transport_rules.append(
+                "delivery_context is explicitly required. Omit resource filters for native defaults. "
+                "To migrate a legacy empty filter, omit it because the legacy wrapper treated it as absent."
+            )
+        if kind == "spec" and action == "create":
+            transport_rules.append("A direct Spec requires patch.delivery_context. A completed Refinement can supply it.")
+        if action == "create":
+            transport_rules.append("Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines.")
+        else:
+            transport_rules.append(
+                "Omit fields the legacy wrapper skipped. Explicit null and empty lists follow the native update DTO. "
+                "Translate literal backslash-n into JSON newlines."
+            )
+    elif name == "link_story_to_ideation":
+        fields.update(story_id="source.id", ideation_id="target.id")
+        selectors = {"source.type": "story", "target.type": "ideation", "relation_type": "feeds_ideation", "operation": "add"}
+        required["expected_revision"] = "Story transition_revision from pulse_next."
+        result.update({"link.id": "relation.id", "link.story_id": "relation.source.id", "link.ideation_id": "relation.target.id",
+                       "story": "Read the converted Story with pulse_read target_type=story and profile=full."})
+    else:
+        selectors = {"action": action}
+        required["expected_revision"] = "Current revision from pulse_read profile=lifecycle."
+        if kind == "story":
+            fields["story_id"] = "entity_ref.id"
+            selectors["entity_ref.type"] = "story"
+            result.update({"story.status": "status", "story.archived": "archived",
+                           "story": "Full Story from pulse_read target_type=story and profile=full."})
+        else:
+            fields.update(entity_type="entity_ref.type", entity_id="entity_ref.id")
+            result[f"{action}d_count"] = "Count impacts by type. Unrepresented families have count zero."
+        if action == "restore":
+            transport_rules.append(
+                "Lite restore reopens an unarchived cancelled root. Use native REST for archive-only restoration of "
+                "a cancelled root. A planning root that is already active can restore archived descendants."
+            )
+
+    if before != fields.keys():
+        raise ValueError(f"Incomplete authoring or retirement mapping for {name}: {sorted(before ^ fields.keys())}")
+    method, path = AUTHORING_RETIREMENT_ROUTES[name].split(":", 1)
+    return {
+        "old_envelope_names_requiring_field_mapping": [], "lite_field_mapping": fields,
+        "lite_selectors": selectors, "lite_added_required_fields": required, "lite_result_mapping": result,
+        "transport_rules": transport_rules,
+        "retained_rest_operation": {"method": method, "path": path},
+        "verification": AUTHORING_RETIREMENT_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -2908,6 +3003,8 @@ def main() -> None:
                 verification="inventory/r5-default-board-version-pages.json",
             )
         short_name = name.removeprefix("okto_pulse_")
+        if short_name in AUTHORING_RETIREMENT_ROUTES:
+            diffs[name].update(authoring_retirement_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

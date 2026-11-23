@@ -825,7 +825,27 @@ DISCOVERY_DETAIL_REST = {
     for kind in ("ideation", "refinement")
 }
 DISCOVERY_DETAIL_TEST = "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
+AUTHORING_RETIREMENT_EVIDENCE = "inventory/r5-authoring-retirement-transport-parity.json"
+AUTHORING_RETIREMENT_ROUTES = {
+    "create_story": "POST:/api/v1/boards/{board_id}/stories",
+    "update_story": "PATCH:/api/v1/stories/{story_id}",
+    "create_ideation": "POST:/api/v1/boards/{board_id}/ideations",
+    "update_ideation": "PATCH:/api/v1/ideations/{ideation_id}",
+    "create_refinement": "POST:/api/v1/ideations/{ideation_id}/refinements",
+    "update_refinement": "PATCH:/api/v1/refinements/{refinement_id}",
+    "create_spec": "POST:/api/v1/boards/{board_id}/specs",
+    "update_spec": "PATCH:/api/v1/specs/{spec_id}",
+    "link_story_to_ideation": "POST:/api/v1/stories/{story_id}/ideations",
+    "archive_story": "DELETE:/api/v1/stories/{story_id}",
+    "restore_story": "POST:/api/v1/stories/{story_id}/restore",
+    "archive_tree": "POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
+    "restore_tree": "POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}",
+}
 LITE_MCP_FILE_DELTAS = {
+    "src/pulse_lite/inbound/lite_mcp_retire.py": (
+        "retire_work", "M02/M03/R08/K05/K15/K17",
+        "Dispatch native archive restoration when a planning root is active and descendants remain archived.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_traceability.py": (
         "read_traceability", "M02/R08/K05/K15/K17/A1-11",
         "Expose the native SDLC report and four bounded traceability queries under the same Lite read operation.",
@@ -3264,6 +3284,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             "remove_spec_dependency", "link_story_to_ideation",
         }:
             verification += "; inventory/r5-mcp-relation-idempotency-verification.json"
+        if name in AUTHORING_RETIREMENT_ROUTES:
+            verification += f"; {AUTHORING_RETIREMENT_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

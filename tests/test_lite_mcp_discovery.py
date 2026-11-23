@@ -26,7 +26,7 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFacto
 from pulse_lite.api import ideations as ideation_api, refinements as refinement_api, stories as story_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_discovery
-from pulse_lite.inbound.lite_mcp_access import local_mcp_actor, resolve_granted_board
+from pulse_lite.inbound.lite_mcp_access import _BOARD_OPERATIONS, local_mcp_actor, resolve_granted_board
 
 
 @pytest.mark.asyncio
@@ -304,5 +304,88 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                     "error": "Ideation not found",
                 }
                 await expect_error("NOT_FOUND", "pulse_read", target_type="ideation", target_id="other-idea", profile="full")
+
+                agent.permissions = list(_BOARD_OPERATIONS)
+                writes = (
+                    ("story", {
+                        "topic_id": topic_ids[0], "title": "Return order", "description": "Check\nthen return",
+                        "actor": "Operator", "goal": "Return an order", "benefit": "Keep stock correct",
+                        "labels": ["returns"], "status": "draft",
+                    }, {"topic_id": topic_ids[1], "title": "Return ordered item", "description": "Scan and return",
+                        "actor": "Warehouse operator", "goal": "Return the item", "benefit": "Count stock", "labels": []}),
+                    ("ideation", {
+                        "title": "Return workflow", "description": "Support a return", "problem_statement": "Missing status",
+                        "proposed_approach": "Persist the status", "assignee_id": executor.actor_id, "labels": ["returns"],
+                    }, {"title": "Handle returns", "description": "Track a return", "problem_statement": "Store the status",
+                        "proposed_approach": "Use SQLite", "assignee_id": "viewer", "labels": ["reviewed"]}),
+                    ("refinement", {
+                        **refinement_patch, "title": "Refine returns", "out_of_scope": ["Refunds"], "analysis": "Existing state",
+                        "decisions": ["Keep local"], "assignee_id": executor.actor_id, "labels": ["returns"],
+                        "architecture_propagation_mode": "reference_only",
+                    }, {"title": "Plan returns", "description": "Describe the lifecycle", "in_scope": ["Track returns"],
+                        "out_of_scope": ["Credit"], "analysis": "Use native service", "decisions": ["Reuse database"],
+                        "delivery_context": "hybrid", "assignee_id": "viewer", "labels": ["reviewed"]}),
+                )
+                written = {}
+                for kind, create_fields, update_fields in writes:
+                    collection = "stories" if kind == "story" else f"{kind}s"
+                    old_create = getattr(native_mcp, f"okto_pulse_create_{kind}")
+                    native_fields = {**create_fields}
+                    if kind == "story":
+                        native_fields["description"] = r"Check\nthen return"
+                    old = json.loads(await old_create.fn(board_id="work", **native_fields))
+                    assert old.get("success"), (kind, old)
+                    new = await save(kind, f"compare-create-{kind}", create_fields)
+                    stable = ("title", "status") if kind == "story" else ("title", "status", "edition")
+                    assert {field: old[kind][field] for field in stable} == {
+                        field: new["entity"][field] for field in stable
+                    }
+                    if kind == "refinement":
+                        old_propagation = old["resource_propagation"]
+                        new_propagation = new["resource_propagation"]
+                        assert old_propagation["counts"] == new_propagation["counts"]
+                        assert old_propagation["source"] == new_propagation["source"]
+                    old_id = old[kind]["id"]
+                    new_id = new["entity"]["id"]
+                    persisted = await rest.get(f"/{collection}/{old_id}")
+                    assert persisted.status_code == 200, persisted.text
+                    assert persisted.json()["description"] == new["entity"]["description"], kind
+                    if kind != "story":
+                        assert persisted.json()["version"] == new["entity"]["version"], kind
+                    old_update = getattr(native_mcp, f"okto_pulse_update_{kind}")
+                    old_updated = json.loads(await old_update.fn(board_id="work", **{kind + "_id": old_id}, **update_fields))
+                    assert old_updated.get("success"), (kind, old_updated)
+                    new_updated = await save(kind, f"compare-update-{kind}", update_fields,
+                                             entity_id=new_id, expected_revision=new["revision"])
+                    actual = await rest.get(f"/{collection}/{old_id}")
+                    assert actual.status_code == 200, (kind, actual.text)
+                    for field in update_fields:
+                        assert new_updated["entity"][field] == actual.json()[field], (kind, field)
+                    written[kind] = (old_id, new_id, new_updated["revision"])
+
+                old_story, new_story, new_revision = written["story"]
+                old_idea, new_idea, _ = written["ideation"]
+                for state in ("triage", "ready"):
+                    moved = json.loads(await native_mcp.okto_pulse_move_story.fn(
+                        board_id="work", story_id=old_story, status=state,
+                    ))
+                    assert moved["story"]["status"] == state, moved
+                for action in ("evaluate", "complete"):
+                    moved = await success("pulse_transition", entity_ref={"type": "story", "id": new_story},
+                                          action=action, request_id=f"compare-{action}", expected_revision=new_revision)
+                    new_revision = moved["revision"]
+                old_relation = json.loads(await native_mcp.okto_pulse_link_story_to_ideation.fn(
+                    board_id="work", story_id=old_story, ideation_id=old_idea,
+                ))
+                new_relation = await success(
+                    "pulse_relation_save", source={"type": "story", "id": new_story},
+                    target={"type": "ideation", "id": new_idea}, relation_type="feeds_ideation",
+                    operation="add", request_id="compare-link-story", expected_revision=new_revision,
+                )
+                assert old_relation["link"]["story_id"] == old_story and old_relation["link"]["ideation_id"] == old_idea
+                linked_story = await rest.get(f"/stories/{new_story}")
+                assert linked_story.status_code == 200
+                assert linked_story.json()["status"] == old_relation["story"]["status"] == "converted"
+                assert linked_story.json()["ideation_links"][0]["id"] == new_relation["relation"]["id"]
     finally:
         await runtime.engine.dispose()

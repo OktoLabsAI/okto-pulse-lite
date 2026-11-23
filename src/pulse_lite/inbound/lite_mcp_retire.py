@@ -104,9 +104,7 @@ async def retire_work(arguments: dict, actor: ActorContext, uow: CommunityUnitOf
         fields = {"status": _destination(target, "cancel"), "cancellation_reason": reason}
         updated = await _apply_move(target, fields, actor, uow)
         outcome, impacts = "cancelled", [_ref(updated)]
-    elif action == "restore" and not archived:
-        if target.status != "cancelled":
-            raise LiteToolError("UNSUPPORTED_ACTION", "retire_restore_unavailable", "Restore requires archived or cancelled work.")
+    elif action == "restore" and not archived and target.status == "cancelled":
         updated = await _apply_move(target, {"status": _destination(target, "reopen")}, actor, uow)
         if reason is not None:
             await uow.services.boards._log_activity(
@@ -116,6 +114,8 @@ async def retire_work(arguments: dict, actor: ActorContext, uow: CommunityUnitOf
                 details={"entity_type": updated.kind, "entity_id": updated.entity.id, "reason": reason},
             )
         outcome, impacts = "restored", [_ref(updated)]
+    elif action == "restore" and target.native_kind == "card" and not archived:
+        raise LiteToolError("UNSUPPORTED_ACTION", "retire_restore_unavailable", "Restore requires archived or cancelled work.")
     else:
         updated, impacts = await _archive(target, archived=action != "restore", reason=reason, actor=actor, uow=uow)
         outcome = "restored" if action == "restore" else "archived"

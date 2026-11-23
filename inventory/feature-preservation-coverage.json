@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30334,
+  "total_inventory": 30335,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26459,
-    "MODIFY": 3872,
+    "MODIFY": 3873,
     "REMOVE": 3
   },
   "surfaces": {
@@ -48768,7 +48768,8 @@
     "mcp_tools:core:okto_pulse_archive_story": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_archive_topic": {
@@ -48780,7 +48781,8 @@
     "mcp_tools:core:okto_pulse_archive_tree": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_ask": {
@@ -48908,7 +48910,8 @@
     "mcp_tools:core:okto_pulse_create_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_implementation_target": {
@@ -48921,19 +48924,22 @@
     "mcp_tools:core:okto_pulse_create_refinement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_spec": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_story": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_topic": {
@@ -49770,7 +49776,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-mcp-relation-idempotency-verification.json"
+        "inventory/r5-mcp-relation-idempotency-verification.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_task": {
@@ -50237,7 +50244,8 @@
     "mcp_tools:core:okto_pulse_restore_story": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_restore_topic": {
@@ -50249,7 +50257,8 @@
     "mcp_tools:core:okto_pulse_restore_tree": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_retire_guideline": {
@@ -50436,7 +50445,8 @@
     "mcp_tools:core:okto_pulse_update_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_implementation_target": {
@@ -50455,7 +50465,8 @@
     "mcp_tools:core:okto_pulse_update_refinement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_screen_mockup": {
@@ -50468,7 +50479,8 @@
     "mcp_tools:core:okto_pulse_update_spec": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_spec_api_contract": {
@@ -50486,7 +50498,8 @@
     "mcp_tools:core:okto_pulse_update_story": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_test_scenario": {
@@ -128144,6 +128157,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-traceability-report-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_retire.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-authoring-retirement-transport-parity.json"
       ]
     }
   }

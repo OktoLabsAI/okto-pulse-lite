@@ -2174,9 +2174,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "story_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -2184,7 +2182,30 @@
       "reason",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "story_id": "entity_ref.id"
+    },
+    "lite_selectors": {
+      "action": "archive",
+      "entity_ref.type": "story"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current revision from pulse_read profile=lifecycle."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "story.status": "status",
+      "story.archived": "archived",
+      "story": "Full Story from pulse_read target_type=story and profile=full."
+    },
+    "transport_rules": [],
+    "retained_rest_operation": {
+      "method": "DELETE",
+      "path": "/api/v1/stories/{story_id}"
+    }
   },
   "okto_pulse_archive_topic": {
     "destination": "REST/UI-only",
@@ -2243,10 +2264,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "entity_id",
-      "entity_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -2254,7 +2272,28 @@
       "reason",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "entity_ref.type",
+      "entity_id": "entity_ref.id"
+    },
+    "lite_selectors": {
+      "action": "archive"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current revision from pulse_read profile=lifecycle."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "archived_count": "Count impacts by type. Unrepresented families have count zero."
+    },
+    "transport_rules": [],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}"
+    }
   },
   "okto_pulse_ask": {
     "destination": "pulse_message_post",
@@ -4222,14 +4261,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "assignee_id",
-      "description",
-      "labels",
-      "problem_statement",
-      "proposed_approach",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "entity_id",
       "expected_revision",
@@ -4237,7 +4269,33 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "problem_statement": "patch.problem_statement",
+      "proposed_approach": "patch.proposed_approach",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels"
+    },
+    "lite_selectors": {
+      "kind": "ideation"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "ideation": "entity"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/ideations"
+    }
   },
   "okto_pulse_create_implementation_target": {
     "destination": "REST/UI-only",
@@ -4640,22 +4698,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "analysis",
-      "architecture_design_ids",
-      "architecture_propagation_mode",
-      "assignee_id",
-      "decisions",
-      "delivery_context",
-      "description",
-      "ideation_id",
-      "in_scope",
-      "kb_ids",
-      "labels",
-      "mockup_ids",
-      "out_of_scope",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "entity_id",
       "expected_revision",
@@ -4663,7 +4706,43 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "in_scope": "patch.in_scope",
+      "out_of_scope": "patch.out_of_scope",
+      "analysis": "patch.analysis",
+      "decisions": "patch.decisions",
+      "delivery_context": "patch.delivery_context",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels",
+      "ideation_id": "patch.ideation_id",
+      "mockup_ids": "patch.mockup_ids",
+      "kb_ids": "patch.kb_ids",
+      "architecture_design_ids": "patch.architecture_design_ids",
+      "architecture_propagation_mode": "patch.architecture_propagation_mode"
+    },
+    "lite_selectors": {
+      "kind": "refinement"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "refinement": "entity",
+      "resource_propagation": "resource_propagation when native resource propagation applies"
+    },
+    "transport_rules": [
+      "delivery_context is explicitly required. Omit resource filters for native defaults. To migrate a legacy empty filter, omit it because the legacy wrapper treated it as absent.",
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/ideations/{ideation_id}/refinements"
+    }
   },
   "okto_pulse_create_spec": {
     "destination": "pulse_spec_save",
@@ -4780,28 +4859,47 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "acceptance_criteria",
-      "assignee_id",
-      "context",
-      "delivery_context",
-      "delivery_context_override_reason",
-      "description",
-      "functional_requirements",
-      "ideation_id",
-      "labels",
-      "refinement_id",
-      "status",
-      "technical_requirements",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "patch",
       "request_id",
       "spec_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "context": "patch.context",
+      "functional_requirements": "patch.functional_requirements",
+      "technical_requirements": "patch.technical_requirements",
+      "acceptance_criteria": "patch.acceptance_criteria",
+      "delivery_context": "patch.delivery_context",
+      "delivery_context_override_reason": "patch.delivery_context_override_reason",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels",
+      "status": "patch.status accepts draft. Use native REST body.status for other initial states.",
+      "ideation_id": "patch.ideation_id",
+      "refinement_id": "patch.refinement_id"
+    },
+    "lite_selectors": {},
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "spec": "spec",
+      "resource_propagation": "resource_propagation when native resource propagation applies"
+    },
+    "transport_rules": [
+      "A direct Spec requires patch.delivery_context. A completed Refinement can supply it.",
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs"
+    }
   },
   "okto_pulse_create_story": {
     "destination": "pulse_discovery_save",
@@ -4865,16 +4963,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "actor",
-      "benefit",
-      "description",
-      "goal",
-      "labels",
-      "status",
-      "title",
-      "topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "entity_id",
       "expected_revision",
@@ -4882,7 +4971,35 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "topic_id": "patch.topic_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "actor": "patch.actor",
+      "goal": "patch.goal",
+      "benefit": "patch.benefit",
+      "labels": "patch.labels",
+      "status": "patch.status accepts draft. Use native REST body.status for other initial states."
+    },
+    "lite_selectors": {
+      "kind": "story"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "story": "entity"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/stories"
+    }
   },
   "okto_pulse_create_topic": {
     "destination": "REST/UI-only",
@@ -11608,10 +11725,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ideation_id",
-      "story_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "criterion_ids",
       "expected_edition",
@@ -11624,7 +11738,34 @@
       "source",
       "target"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "story_id": "source.id",
+      "ideation_id": "target.id"
+    },
+    "lite_selectors": {
+      "source.type": "story",
+      "target.type": "ideation",
+      "relation_type": "feeds_ideation",
+      "operation": "add"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Story transition_revision from pulse_next."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "link.id": "relation.id",
+      "link.story_id": "relation.source.id",
+      "link.ideation_id": "relation.target.id",
+      "story": "Read the converted Story with pulse_read target_type=story and profile=full."
+    },
+    "transport_rules": [],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/stories/{story_id}/ideations"
+    }
   },
   "okto_pulse_link_task": {
     "destination": "pulse_relation_save",
@@ -18829,9 +18970,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "story_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -18839,7 +18978,32 @@
       "reason",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "story_id": "entity_ref.id"
+    },
+    "lite_selectors": {
+      "action": "restore",
+      "entity_ref.type": "story"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current revision from pulse_read profile=lifecycle."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "story.status": "status",
+      "story.archived": "archived",
+      "story": "Full Story from pulse_read target_type=story and profile=full."
+    },
+    "transport_rules": [
+      "Lite restore reopens an unarchived cancelled root. Use native REST for archive-only restoration of a cancelled root. A planning root that is already active can restore archived descendants."
+    ],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/stories/{story_id}/restore"
+    }
   },
   "okto_pulse_restore_topic": {
     "destination": "REST/UI-only",
@@ -18898,10 +19062,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "entity_id",
-      "entity_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -18909,7 +19070,30 @@
       "reason",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "entity_ref.type",
+      "entity_id": "entity_ref.id"
+    },
+    "lite_selectors": {
+      "action": "restore"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current revision from pulse_read profile=lifecycle."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "restored_count": "Count impacts by type. Unrepresented families have count zero."
+    },
+    "transport_rules": [
+      "Lite restore reopens an unarchived cancelled root. Use native REST for archive-only restoration of a cancelled root. A planning root that is already active can restore archived descendants."
+    ],
+    "retained_rest_operation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}"
+    }
   },
   "okto_pulse_retire_guideline": {
     "destination": "REST/UI-only",
@@ -22213,15 +22397,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "assignee_id",
-      "description",
-      "ideation_id",
-      "labels",
-      "problem_statement",
-      "proposed_approach",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "entity_id",
       "expected_revision",
@@ -22229,7 +22405,35 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "ideation_id": "entity_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "problem_statement": "patch.problem_statement",
+      "proposed_approach": "patch.proposed_approach",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels"
+    },
+    "lite_selectors": {
+      "kind": "ideation"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current transition_revision from pulse_next."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "ideation": "entity"
+    },
+    "transport_rules": [
+      "Omit fields the legacy wrapper skipped. Explicit null and empty lists follow the native update DTO. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "PATCH",
+      "path": "/api/v1/ideations/{ideation_id}"
+    }
   },
   "okto_pulse_update_implementation_target": {
     "destination": "REST/UI-only",
@@ -22693,18 +22897,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "analysis",
-      "assignee_id",
-      "decisions",
-      "delivery_context",
-      "description",
-      "in_scope",
-      "labels",
-      "out_of_scope",
-      "refinement_id",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "entity_id",
       "expected_revision",
@@ -22712,7 +22905,38 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "refinement_id": "entity_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "in_scope": "patch.in_scope",
+      "out_of_scope": "patch.out_of_scope",
+      "analysis": "patch.analysis",
+      "decisions": "patch.decisions",
+      "delivery_context": "patch.delivery_context",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels"
+    },
+    "lite_selectors": {
+      "kind": "refinement"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current transition_revision from pulse_next."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "refinement": "entity"
+    },
+    "transport_rules": [
+      "Omit fields the legacy wrapper skipped. Explicit null and empty lists follow the native update DTO. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "PATCH",
+      "path": "/api/v1/refinements/{refinement_id}"
+    }
   },
   "okto_pulse_update_screen_mockup": {
     "destination": "pulse_resource_save",
@@ -22920,24 +23144,44 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "acceptance_criteria",
-      "assignee_id",
-      "context",
-      "delivery_context",
-      "delivery_context_override_reason",
-      "description",
-      "functional_requirements",
-      "labels",
-      "technical_requirements",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "context": "patch.context",
+      "functional_requirements": "patch.functional_requirements",
+      "technical_requirements": "patch.technical_requirements",
+      "acceptance_criteria": "patch.acceptance_criteria",
+      "delivery_context": "patch.delivery_context",
+      "delivery_context_override_reason": "patch.delivery_context_override_reason",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels"
+    },
+    "lite_selectors": {},
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current Spec version from pulse_read."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "spec": "spec",
+      "missing_link_context": "spec.missing_link_context"
+    },
+    "transport_rules": [
+      "Omit fields the legacy wrapper skipped. Explicit null and empty lists follow the native update DTO. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "PATCH",
+      "path": "/api/v1/specs/{spec_id}"
+    }
   },
   "okto_pulse_update_spec_api_contract": {
     "destination": "pulse_requirement_save",
@@ -23247,16 +23491,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "actor",
-      "benefit",
-      "description",
-      "goal",
-      "labels",
-      "story_id",
-      "title",
-      "topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "entity_id",
       "expected_revision",
@@ -23264,7 +23499,36 @@
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-authoring-retirement-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "story_id": "entity_id",
+      "topic_id": "patch.topic_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "actor": "patch.actor",
+      "goal": "patch.goal",
+      "benefit": "patch.benefit",
+      "labels": "patch.labels"
+    },
+    "lite_selectors": {
+      "kind": "story"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current transition_revision from pulse_next."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "story": "entity"
+    },
+    "transport_rules": [
+      "Omit fields the legacy wrapper skipped. Explicit null and empty lists follow the native update DTO. Translate literal backslash-n into JSON newlines."
+    ],
+    "retained_rest_operation": {
+      "method": "PATCH",
+      "path": "/api/v1/stories/{story_id}"
+    }
   },
   "okto_pulse_update_test_scenario": {
     "destination": "pulse_scenario_save",

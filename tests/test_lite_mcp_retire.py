@@ -1,4 +1,7 @@
 import asyncio
+import json
+from types import SimpleNamespace
+from unittest.mock import AsyncMock
 
 from fastmcp import Client
 import pytest
@@ -7,6 +10,7 @@ from sqlalchemy import select
 from core.application.use_cases.base import ActorContext
 from core.domain.enums import CardType, SpecStatus
 from core.domain.realm import RealmScope
+from core.mcp import server as native_mcp
 from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
 from pulse_lite.adapters.composition import configure_community_kg_registry
@@ -20,6 +24,7 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFacto
 from pulse_lite.api import boards
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_retire
+from pulse_lite.inbound.lite_mcp_access import _BOARD_OPERATIONS
 from test_lite_mcp_spec_children import _draft_spec
 
 
@@ -58,6 +63,7 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
             active.status = SpecStatus.IN_PROGRESS
             session.add_all([
                 _draft_spec(owner, "spec"), _draft_spec(owner, "atomic"), _draft_spec(owner, "bad-tree"), active,
+                _draft_spec(owner, "lite-mixed"), _draft_spec(owner, "legacy-mixed"),
                 _draft_spec(ActorContext("someone", "rest", board_id="elsewhere"), "foreign"),
                 Topic(id="topic", board_id="work", name="Intake", created_by="owner"),
             ])
@@ -69,6 +75,8 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
                 Card(id="tree-test", board_id="work", spec_id="spec", title="Tree test", card_type=CardType.TEST, created_by="owner"),
                 Card(id="task", board_id="work", spec_id="active", title="Retire this task", created_by="owner"),
                 Card(id="foreign-child", board_id="elsewhere", spec_id="bad-tree", title="Legacy corrupt link", created_by="someone"),
+                *(Card(id=f"{channel}-archived-child", board_id="work", spec_id=f"{channel}-mixed", title="Archived child",
+                       archived=True, pre_archive_status="done", created_by="owner") for channel in ("lite", "legacy")),
             ])
 
         async with Client(build_lite_mcp_host(authorize, lambda actor: uows(actor=actor))) as client:
@@ -139,6 +147,33 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
             assert restored["lifecycle_result"] == "restored" and not restored["archived"]
             assert restored["impacts"] == second["impacts"]
 
+            agent = SimpleNamespace(agent_id="owner", agent_name="Owner", realm_id="local", permissions=list(_BOARD_OPERATIONS))
+            with monkeypatch.context() as native:
+                native.setattr(native_mcp, "_get_agent_ctx", AsyncMock(return_value=agent))
+                native.setattr(native_mcp, "get_unit_of_work_factory_for_mcp", lambda: uows)
+                for action, expected_counts in (
+                    ("restore", {"ideations": 0, "refinements": 0, "specs": 0, "cards": 1}),
+                    ("archive", {"ideations": 0, "refinements": 0, "specs": 1, "cards": 1}),
+                    ("restore", {"ideations": 0, "refinements": 0, "specs": 1, "cards": 1}),
+                    ("restore", {"ideations": 0, "refinements": 0, "specs": 0, "cards": 0}),
+                ):
+                    old = getattr(native_mcp, f"okto_pulse_{action}_tree")
+                    payload = json.loads(await old.fn(board_id="work", entity_type="spec", entity_id="legacy-mixed"))
+                    assert payload == {"success": True, f"{action}d_count": expected_counts}
+                    fresh = await lifecycle("lite-mixed", "spec")
+                    result = await tool(
+                        "pulse_retire", entity_ref=fresh["result"]["entity_ref"], action=action,
+                        request_id=f"mixed-{action}-{fresh['revision']}", expected_revision=fresh["revision"],
+                    )
+                    assert result["archived"] is (action == "archive")
+                    assert {family: sum(ref["type"] + "s" == family for ref in result["impacts"])
+                            for family in expected_counts} == expected_counts
+                for action in ("archive", "restore", "restore"):
+                    old = getattr(native_mcp, f"okto_pulse_{action}_story")
+                    payload = json.loads(await old.fn(board_id="work", story_id="story"))
+                    assert payload.get("success"), payload
+                    assert payload["story"]["archived"] is (action == "archive")
+
             story = {"id": "story", "type": "story"}
             story_revision = (await lifecycle("story", "story"))["revision"]
             story_archive = await tool("pulse_retire", entity_ref=story, action="archive", request_id="story-archive",
@@ -148,6 +183,9 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
             story_restore = await tool("pulse_retire", entity_ref=story, action="restore", request_id="story-restore",
                                        expected_revision=story_archive["revision"])
             assert not story_restore["archived"] and story_restore["revision"] != story_revision
+            active_story = await tool("pulse_retire", entity_ref=story, action="restore", request_id="story-active",
+                                      expected_revision=story_restore["revision"])
+            assert active_story["lifecycle_result"] == "restored" and active_story["impacts"] == []
 
             task = {"id": "task", "type": "task"}
             cancelling = {

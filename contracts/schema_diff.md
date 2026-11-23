@@ -79,6 +79,26 @@ architecture designs, plus the architecture mode and selected and resulting
 IDs. The field is optional so receipts saved before this projection was
 added can still be replayed. [Discovery integration test](../tests/test_lite_mcp_discovery.py).
 
+## Story origin and archive restoration
+
+`okto_pulse_link_story_to_ideation` maps to `pulse_relation_save` with
+the Story as `source`, the Ideation as `target`, `feeds_ideation` and
+`add`. The native link ID is `relation.id`. Read the converted Story
+through `pulse_read` with `target_type="story"` and `profile="full"`.
+
+The two legacy Story archive operations and the two planning tree
+operations use `pulse_retire` with `archive` or `restore`. The old
+type and ID become `entity_ref`. Lite requires a request ID and the
+revision from the lifecycle projection. The legacy tree counts are the
+number of changed references per family in `impacts`. Families absent
+from the list have count zero. The archive flag and status are in the
+mutation response, and the full Story is still available through the
+Story read. A planning root that is already active can restore archived
+descendants. The original REST restore is the archive-only path for
+a cancelled root.
+
+[Transport and field mapping evidence](../inventory/r5-authoring-retirement-transport-parity.json).
+
 ## Spec authoring
 
 Both [Spec mutations](migration/pulse_spec_save.input.schema.json) preserve
