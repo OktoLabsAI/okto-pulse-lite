@@ -43,7 +43,7 @@
     "KEEP": 2199,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 57,
+  "distinct_evidence_paths": 58,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
@@ -80,6 +80,6 @@
     "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
     "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
   },
-  "candidate_commit": "10f5b80ec303ce26d8ba7dff960230c74a76948f",
+  "candidate_commit": "414296f61734c84fd2f7e2181724c7d501577825",
   "rows_without_evidence_links": 27333
 }
