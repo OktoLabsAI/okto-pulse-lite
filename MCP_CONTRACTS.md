@@ -327,6 +327,21 @@ native gate inputs. The returned `revision` identifies the view. Use the
 separate lifecycle revision for a transition.
 [Field mappings and transport evidence](inventory/r5-card-context-transport-parity.json).
 
+## Board overview
+
+Use `pulse_read` with `target_type: "board"` and `profile: "overview"`
+for Board settings, counts and the effective Design System, including
+the pinned and catalog versions. Counts include archived Cards and all
+member agents. Ideation and Spec counts cover unarchived records.
+
+Pass `include` as an array of `ideations`, `specs`, `cards` or `agents` to
+request those collections. Each uses the supplied `offset` and `limit`,
+with a default limit of 25 and maximum of 100. Follow
+`collection_page.next_offset` or request a single collection to page it
+independently. Cards are ordered by ID. The other collections use native
+timestamp ordering with ID tie breaks.
+[Field mappings and transport evidence](inventory/r5-board-overview-transport-parity.json).
+
 ## Board entity lists
 
 Use `pulse_list` with `projection: "native"` for `spec`, `ideation`,

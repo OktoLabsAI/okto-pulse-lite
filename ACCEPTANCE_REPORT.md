@@ -906,8 +906,14 @@ status and archive filters, both totals, pagination and Board scope.
 The Board entity list preserves native pages for Specs, Ideations,
 Refinements, Stories and Topics. The transport fixture covers exact labels,
 pending derivation, required parent scope, links, archive selection, both
-totals and cursor identity. A44 has 43 rows still pending.
+totals and cursor identity.
 [Board entity list evidence](inventory/r5-board-entity-list-transport-parity.json).
+
+The Board overview runs scoped count queries for all four collections and
+loads bounded rows for requested previews. The fixture compares native
+scope rules, Design System fallback and version drift, pagination and
+concurrent reads. A44 has 42 rows still pending.
+[Board overview evidence](inventory/r5-board-overview-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

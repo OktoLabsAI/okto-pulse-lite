@@ -60,7 +60,8 @@ from pulse_lite.inbound.lite_mcp_list import (
 from pulse_lite.inbound.lite_mcp_progress import next_progress, report_progress
 from pulse_lite.inbound.lite_mcp_projects import read_project, save_project
 from pulse_lite.inbound.lite_mcp_read import (
-    read_allowed_transitions, read_card_detail, read_dependencies, read_design_system, read_entity, read_guide, read_history, read_lineage,
+    read_allowed_transitions, read_board_overview, read_card_detail, read_dependencies, read_design_system,
+    read_entity, read_guide, read_history, read_lineage,
 )
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
 from pulse_lite.inbound.lite_mcp_resources import read_resource, save_resource
@@ -128,6 +129,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         if target_id not in {None, arguments["board_id"]}:
             raise EntityNotFoundError("board", target_id)
         return await read_project(**scope)
+    if target == "board" and profile == "overview":
+        return await read_board_overview(arguments, actor, uow)
     if target == "design_system":
         return await read_design_system(**scope, target_id=target_id, profile=profile or "full")
     if target == "card" and profile == "detail":

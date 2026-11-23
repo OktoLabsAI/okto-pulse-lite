@@ -1,0 +1,133 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M09",
+    "M14",
+    "R08",
+    "K06",
+    "K08",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "22ab5d985f12b76608dcf2b710a986483939c033743875cefb348e31add2d2d3",
+  "packaged_members_verified": [
+    "core/mcp/server.py",
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/adapters/sqlalchemy_board_overview.py",
+    "pulse_lite/adapters/sqlalchemy_unit_of_work.py",
+    "pulse_lite/inbound/lite_mcp_read.py",
+    "pulse_lite/inbound/lite_mcp_list.py",
+    "pulse_lite/resources/lite/project-resources.md",
+    "pulse_lite/resources/lite/manifest.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "installed_project_resources_guide": {
+    "name": "project-resources",
+    "uri": "pulse-lite://guides/project-resources",
+    "version": 9,
+    "sha256": "653beae984ff9929a51e74a35e6d463f2cb7e72e5b6b95ad008d9a051d41d73a",
+    "content_bytes": 3286,
+    "token_budget": 3286,
+    "mime_type": "text/markdown"
+  },
+  "rest_schema_matches_preceding_installed_candidate": true,
+  "test_runs": {
+    "missing_lite_board_overview_in_preceding_wheel": {
+      "passed": 0,
+      "failed": 1,
+      "junit_sha256": "27e77d5a4a0d0d579ee00d53897f9347c39d4a492138c5cff308bbf8f9fd2da8"
+    },
+    "pinned_board_and_design_system_control": {
+      "passed": 24,
+      "failed": 0,
+      "junit_sha256": "6b70588f2cf5974b159abb1a08beeda8ff75d458cac5aed0bc70c05502c2b7c2"
+    },
+    "retained_board_control_before_direct_delegation_fix": {
+      "passed": 23,
+      "failed": 1,
+      "junit_sha256": "1d7efa83ae508b0c836814d2f8eab883630be48f1c1fb2c72a9b3778c7fcecb6"
+    },
+    "retained_board_and_design_system_after_delegation_fix": {
+      "passed": 24,
+      "failed": 0,
+      "junit_sha256": "48e975e07927a96e3b6e140af2d363780d9ced7e52bd69893c1626b72a113cfe"
+    },
+    "retained_native_board_list_pagination_regression": {
+      "passed": 27,
+      "failed": 0,
+      "junit_sha256": "5ec2d3c60e40c1c0c8f1519e6965b1c082b8a84c846f8c99b0ac00d9bae50879"
+    },
+    "source_overview_board_lists_projects_and_host": {
+      "passed": 8,
+      "failed": 0,
+      "junit_sha256": "1b70f50a5e5a30cfe65ec5cdd5cd2846f1819a1be843c3726e99a6b358276a6e"
+    },
+    "installed_overview_board_lists_projects_host_and_guides": {
+      "passed": 12,
+      "failed": 0,
+      "junit_sha256": "594ddd2dc4a9ab4194aafef9df96a28c58bc5b1085b58d67e517251342f69b87"
+    },
+    "final_wheel_overview_and_guide": {
+      "passed": 2,
+      "failed": 0,
+      "junit_sha256": "4d7ee70212721d92f63839095e99ef9b8486f87c58ae9261ec01986a4b3a7898"
+    }
+  },
+  "earlier_tested_wheel_delta": "Only UnitOfWork line endings and its wheel RECORD hash differ.",
+  "runtime_test": "tests/test_lite_mcp_board_overview.py::test_board_overview_matches_native_totals_and_reads_only_requested_pages",
+  "selector_schema_cases_verified": 18,
+  "observed": [
+    "Default reads matched the complete native overview for Board link, default snapshot and no configured Design System.",
+    "The runtime fixture preserved pinned and catalog version drift, mandate, and gate mode from Board settings.",
+    "The default ran four scoped SQL count queries for collections. Explicit previews selected bounded rows without selecting rich Card details or agent credentials.",
+    "Counts included archived Cards and inactive member agents. Ideations and Specs used the native unarchived scope.",
+    "Paged previews reconstructed the native lists, with an empty window at a signed 64-bit maximum offset. Cross-realm access was rejected.",
+    "A concurrent insert after the Board lookup appeared on the next read. Counts and preview rows stayed consistent within the earlier snapshot and the read never committed.",
+    "The retained legacy Board list now invokes its native use case directly while both transports share input normalization and output shaping."
+  ],
+  "fixture": "Disposable SQLite with four Boards across two realms and a real Design System catalog link.",
+  "operation": {
+    "source": "okto_pulse_get_board",
+    "destination": "pulse_read",
+    "selectors": {
+      "target_type": "board",
+      "profile": "overview"
+    },
+    "field_mapping": {
+      "board_id": "board_id",
+      "include": "include"
+    },
+    "legacy_defaults": {
+      "include": ""
+    },
+    "legacy_required_fields": [
+      "board_id"
+    ],
+    "collection_page": {
+      "default_limit": 25,
+      "maximum_limit": 100,
+      "collections": [
+        "ideations",
+        "specs",
+        "cards",
+        "agents"
+      ]
+    }
+  },
+  "mcp_crosswalk": {
+    "CHECKPOINT": 240,
+    "PENDING": 42,
+    "PASS": 8
+  },
+  "qualification": "Selected Board overview coverage. Aggregate A44 and A92 remain open."
+}

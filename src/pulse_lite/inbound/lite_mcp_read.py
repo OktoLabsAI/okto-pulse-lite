@@ -24,7 +24,7 @@ from core.application.use_cases.refinements_crud import GetRefinementCommand, Ge
 from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase, ListSpecHistoryCommand, ListSpecHistoryUseCase
 from core.domain.delivery_inventory import delivery_digest
 from core.mcp.history_projection import project_history_page
-from core.mcp.server import project_native_card_detail
+from core.mcp.server import project_native_board_overview, project_native_card_detail
 from core.models.lineage_query import LineageRequest, LineageResponse
 from core.models.schemas import (
     BoardResponse, BoardSummary, CardResponse, CardSummary, IdeationResponse, IdeationSummary,
@@ -35,6 +35,7 @@ from core.ports.lineage_query import MAX_LINEAGE_BYTES
 from core.ports.traceability import TraceabilityReadError
 from core.services.design_system import DesignSystemError
 from pulse_lite.adapters.lite_operational_resources import read_operational_resource
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 
 
@@ -114,6 +115,32 @@ async def read_entity(
         "revision": revision,
         "provenance": [{"type": target_type, "id": target_id}],
     }
+
+
+async def read_board_overview(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    board_id = arguments["board_id"]
+    identity = arguments.get("target_id", board_id)
+    if identity != board_id:
+        raise EntityNotFoundError("board", identity)
+    await uow.begin_consistent_read()
+    board = await load_accessible_board(uow, board_id, actor)
+    if board is None:
+        raise EntityNotFoundError("board", board_id)
+    await require_all(actor, PermissionRequirement("board.read"), uow=uow, board_id=board_id)
+
+    include = set(arguments.get("include", ()))
+    offset, limit = arguments.get("offset", 0), arguments.get("limit", 25)
+    counts, collections = await uow.board_overview.read_collections(board_id, include, offset=offset, limit=limit)
+    design = await uow.services.design_systems.get_board_effective_design_system(board_id)
+    payload = project_native_board_overview(board, counts, design, collections)
+    if include:
+        end = offset + limit
+        payload["collection_page"] = {
+            "offset": offset, "limit": limit,
+            "next_offset": end if any(counts[kind] > end for kind in include) else None,
+        }
+    result = json.loads(json.dumps(payload, default=str))
+    return {"result": result, "revision": delivery_digest(result), "provenance": [{"type": "board", "id": board_id}]}
 
 
 async def read_card_detail(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> dict:

@@ -257,6 +257,15 @@ Card with a foreign Spec is unavailable in this view. Dependencies shown
 in the view are scoped to its Board.
 [Field mappings and transport evidence](../inventory/r5-card-context-transport-parity.json).
 
+## Board overview
+
+`okto_pulse_get_board` uses `pulse_read(target_type=board, profile=overview)`.
+The legacy CSV `include` becomes a typed array. Expand `*` to all four
+collection names. Collection previews add an offset window and
+`collection_page.next_offset`. The Board fields, stored settings, exact
+counts and effective Design System remain available in the default overview.
+[Field mappings and transport evidence](../inventory/r5-board-overview-transport-parity.json).
+
 ## Board entity lists
 
 `okto_pulse_list_by_board` uses `pulse_list(projection=native)` for each

@@ -6,6 +6,9 @@ and the Design System ID as `target_id`. Check `pinned_version` and
 `catalog_version` in the Board context before authoring a mockup.
 Read the pinned guideline text at
 `GET /api/v1/boards/{board_id}/guidelines/{id}/revisions/{content_ref}`.
+For Board totals and the effective Design System, read `target_type: "board"`
+with `profile: "overview"`. Use `include` to page selected collections.
+
 Create boards with `pulse_project_save` and a unique
 request ID. The `project` profile returns the edit revision. Adopt guidelines
 with the impact receipt and digest. A null design system link restores the

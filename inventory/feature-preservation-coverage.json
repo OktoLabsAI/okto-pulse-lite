@@ -26675,7 +26675,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-overview-transport-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py": {
       "disposition": "MODIFY",
@@ -35460,7 +35462,8 @@
         "inventory/r5-spec-collection-transport-parity.json",
         "inventory/r5-planning-history-transport-parity.json",
         "inventory/r5-card-read-transport-parity.json",
-        "inventory/r5-board-entity-list-transport-parity.json"
+        "inventory/r5-board-entity-list-transport-parity.json",
+        "inventory/r5-board-overview-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/ska_resource_manifest.py": {
@@ -41661,7 +41664,8 @@
         "inventory/r5-spec-collection-transport-parity.json",
         "inventory/r5-planning-history-transport-parity.json",
         "inventory/r5-card-read-transport-parity.json",
-        "inventory/r5-board-entity-list-transport-parity.json"
+        "inventory/r5-board-entity-list-transport-parity.json",
+        "inventory/r5-board-overview-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49106,7 +49110,8 @@
     "mcp_tools:core:okto_pulse_get_board": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-board-overview-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_board_default_config_diff": {
@@ -49776,7 +49781,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-board-entity-list-transport-parity.json"
+        "inventory/r5-board-entity-list-transport-parity.json",
+        "inventory/r5-board-overview-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_cards_by_status": {

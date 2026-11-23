@@ -270,6 +270,9 @@ class CommunityUnitOfWork:
         if application_persistence is None:
             register_application_persistence_port(self._application_persistence)
         self.boards = CommunityBoardRepository(session, self.realm_scope)
+        from .sqlalchemy_board_overview import CommunityBoardOverviewStore
+
+        self.board_overview = CommunityBoardOverviewStore(session, self.realm_scope)
         self.ideations = CommunityIdeationRepository(session, self.realm_scope)
         self.specs = CommunitySpecRepository(session, self.realm_scope)
         self.services = build_application_service_catalog(session)

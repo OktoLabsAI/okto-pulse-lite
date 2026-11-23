@@ -62,8 +62,24 @@
         "evaluations",
         "context",
         "allowed_transitions",
-        "history"
+        "history",
+        "overview"
       ]
+    },
+    "include": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ideations",
+          "specs",
+          "cards",
+          "agents"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true
     },
     "current_status": {
       "type": "string",
@@ -418,7 +434,11 @@
         "if": {
           "properties": {
             "profile": {
-              "const": "evaluations"
+              "type": "string",
+              "enum": [
+                "evaluations",
+                "overview"
+              ]
             }
           },
           "required": [
@@ -489,6 +509,54 @@
           "target_type": {
             "const": "board"
           }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "overview"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "properties": {
+          "target_type": {
+            "const": "board"
+          },
+          "offset": {
+            "maximum": 9223372036854775807
+          }
+        },
+        "if": {
+          "anyOf": [
+            {
+              "required": [
+                "limit"
+              ]
+            },
+            {
+              "required": [
+                "offset"
+              ]
+            }
+          ]
+        },
+        "then": {
+          "required": [
+            "include"
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "include"
+          ]
         }
       }
     },
@@ -889,23 +957,32 @@
             "enum": [
               "summary",
               "full",
-              "project"
+              "project",
+              "overview"
             ]
           }
         },
         "not": {
-          "anyOf": [
-            {
-              "required": [
-                "cursor"
-              ]
-            },
-            {
-              "required": [
-                "limit"
-              ]
-            }
+          "required": [
+            "cursor"
           ]
+        },
+        "if": {
+          "properties": {
+            "profile": {
+              "const": "overview"
+            }
+          },
+          "required": [
+            "profile"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "limit"
+            ]
+          }
         }
       }
     },

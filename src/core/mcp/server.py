@@ -2634,99 +2634,104 @@ async def okto_pulse_get_board(board_id: str, include: str = "") -> str:
             )
         except EntityNotFoundError:
             return json.dumps({"error": "Board not found"})
-        board = _r.board
-        board_agents = _r.agents
-        board_specs = _r.specs
-        board_ideations = _r.ideations
-        board_cards = list(board.cards or [])
-
-        payload: dict[str, Any] = {
-            "id": board.id,
-            "name": board.name,
-            "description": board.description,
-            "owner_id": board.owner_id,
-            "settings": board.settings or {},
-            "created_at": board.created_at.isoformat(),
-            "updated_at": board.updated_at.isoformat(),
-            "counts": {
-                "ideations": len(board_ideations),
-                "specs": len(board_specs),
-                "cards": len(board_cards),
-                "agents": len(board_agents),
-            },
+        collections = {
+            "ideations": _r.ideations,
+            "specs": _r.specs,
+            "cards": list(_r.board.cards or []),
+            "agents": _r.agents,
         }
-
-        # Surface the board's effective Design System + canonical gate mode so an agent
-        # sees the mockup mandate in the board overview (spec 24f2e786, FR1-FR4) instead of
-        # only discovering it by being rejected at the MockupDesignSystemGate. The resolver
-        # dict shape differs by source (board_link carries title/status/scope/exists;
-        # default_snapshot carries gate_mode but NOT title), so normalize to a stable
-        # {design_system_id, title|None, version, source}. gate_mode is read ONLY from
-        # BoardSettings (canonical) — never the snapshot mirror. Read-only: the gate itself
-        # is untouched.
-        from core.services.design_system import (
-            project_effective_design_system,
+        payload = project_native_board_overview(
+            _r.board, {name: len(rows) for name, rows in collections.items()},
+            _r.ds_effective_raw, {name: collections[name] for name in wanted},
         )
-
-        _ds_effective_raw = _r.ds_effective_raw
-        _ds_gate_mode = (board.settings or {}).get(
-            "design_system_gate_mode", "off"
-        ) or "off"
-        payload["design_system"] = project_effective_design_system(
-            _ds_effective_raw,
-            gate_mode=_ds_gate_mode,
-        )
-        if "ideations" in wanted:
-            payload["ideations"] = [
-                {
-                    "id": i.id,
-                    "title": i.title,
-                    "status": i.status.value,
-                    "complexity": i.complexity.value if i.complexity else None,
-                    "edition": int(getattr(i, "edition", 1) or 1),
-                    "version": i.version,
-                    "labels": i.labels,
-                }
-                for i in board_ideations
-            ]
-        if "specs" in wanted:
-            payload["specs"] = [
-                {
-                    "id": s.id,
-                    "title": s.title,
-                    "status": s.status.value,
-                    "edition": int(getattr(s, "edition", 1) or 1),
-                    "version": s.version,
-                    "labels": s.labels,
-                }
-                for s in board_specs
-            ]
-        if "cards" in wanted:
-            payload["cards"] = [
-                {
-                    "id": c.id,
-                    "title": c.title,
-                    "description": c.description,
-                    "status": c.status.value,
-                    "position": c.position,
-                    "assignee_id": c.assignee_id,
-                    "spec_id": c.spec_id,
-                    "due_date": (c.due_date.isoformat() if c.due_date else None),
-                    "labels": c.labels,
-                }
-                for c in board_cards
-            ]
-        if "agents" in wanted:
-            payload["agents"] = [
-                {
-                    "id": a.id,
-                    "name": a.name,
-                    "description": a.description,
-                    "is_active": a.is_active,
-                }
-                for a in board_agents
-            ]
         return json.dumps(payload, default=str)
+
+
+def project_native_board_overview(
+    board: Any, counts: dict[str, int], effective_design_system: dict[str, Any] | None,
+    collections: Mapping[str, Any],
+) -> dict[str, Any]:
+    payload: dict[str, Any] = {
+        "id": board.id,
+        "name": board.name,
+        "description": board.description,
+        "owner_id": board.owner_id,
+        "settings": board.settings or {},
+        "created_at": board.created_at.isoformat(),
+        "updated_at": board.updated_at.isoformat(),
+        "counts": counts,
+    }
+
+    # Surface the board's effective Design System + canonical gate mode so an agent
+    # sees the mockup mandate in the board overview (spec 24f2e786, FR1-FR4) instead of
+    # only discovering it by being rejected at the MockupDesignSystemGate. The resolver
+    # dict shape differs by source (board_link carries title/status/scope/exists;
+    # default_snapshot carries gate_mode but NOT title), so normalize to a stable
+    # {design_system_id, title|None, version, source}. gate_mode is read ONLY from
+    # BoardSettings (canonical) — never the snapshot mirror. Read-only: the gate itself
+    # is untouched.
+    from core.services.design_system import (
+        project_effective_design_system,
+    )
+
+    _ds_gate_mode = (board.settings or {}).get(
+        "design_system_gate_mode", "off"
+    ) or "off"
+    payload["design_system"] = project_effective_design_system(
+        effective_design_system,
+        gate_mode=_ds_gate_mode,
+    )
+    if "ideations" in collections:
+        payload["ideations"] = [
+            {
+                "id": i.id,
+                "title": i.title,
+                "status": i.status.value,
+                "complexity": i.complexity.value if i.complexity else None,
+                "edition": int(getattr(i, "edition", 1) or 1),
+                "version": i.version,
+                "labels": i.labels,
+            }
+            for i in collections["ideations"]
+        ]
+    if "specs" in collections:
+        payload["specs"] = [
+            {
+                "id": s.id,
+                "title": s.title,
+                "status": s.status.value,
+                "edition": int(getattr(s, "edition", 1) or 1),
+                "version": s.version,
+                "labels": s.labels,
+            }
+            for s in collections["specs"]
+        ]
+    if "cards" in collections:
+        payload["cards"] = [
+            {
+                "id": c.id,
+                "title": c.title,
+                "description": c.description,
+                "status": c.status.value,
+                "position": c.position,
+                "assignee_id": c.assignee_id,
+                "spec_id": c.spec_id,
+                "due_date": (c.due_date.isoformat() if c.due_date else None),
+                "labels": c.labels,
+            }
+            for c in collections["cards"]
+        ]
+    if "agents" in collections:
+        payload["agents"] = [
+            {
+                "id": a.id,
+                "name": a.name,
+                "description": a.description,
+                "is_active": a.is_active,
+            }
+            for a in collections["agents"]
+        ]
+    return payload
 
 
 @mcp.tool()
@@ -19763,18 +19768,18 @@ async def okto_pulse_list_by_board(
 
     from core.inbound.mcp_adapter import MCPAdapterContract
 
+    from core.application.use_cases.mcp_board_crud import McpListByBoardUseCase
+
     actor = MCPAdapterContract.actor(ctx, board_id=board_id)
+    command = native_board_page_command(board_id, entity_type, filters, offset=offset, limit=limit)
     async with get_unit_of_work_factory_for_mcp()(actor=actor) as uow:
-        payload = await read_native_board_page(
-            board_id, entity_type, filters, offset=offset, limit=limit, actor=actor, uow=uow,
-        )
-        return json.dumps(payload, default=str)
+        result = await McpListByBoardUseCase().execute(command, actor=actor, uow=uow)
+        return json.dumps(project_native_board_page(command, result.data), default=str)
 
 
-async def read_native_board_page(
+def native_board_page_command(
     board_id: str, entity_type: str, filters: dict, *, offset: int, limit: int,
-    actor: ActorContext, uow: PulseUnitOfWork,
-) -> dict[str, Any]:
+):
     # story/topic bool-arg computation uses server-local transport helpers — keep
     # it in the adapter and pass the pre-computed kwargs into the use case.
     story_args = None
@@ -19798,20 +19803,22 @@ async def read_native_board_page(
             "include_archived": bool(filters.get("include_archived", False)),
         }
 
-    from core.application.use_cases import (
-        McpListByBoardCommand,
-        McpListByBoardUseCase,
+    from core.application.use_cases.mcp_board_crud import McpListByBoardCommand
+
+    return McpListByBoardCommand(
+        board_id, entity_type, filters, story_args=story_args, topic_args=topic_args,
+        offset=offset, limit=limit,
     )
+
+
+def project_native_board_page(command, page) -> dict[str, Any]:
     from core.application.use_cases.mcp_board_crud import (
         is_derivation_pending_ideation,
         is_derivation_pending_refinement,
     )
 
-    page = (await McpListByBoardUseCase().execute(
-        McpListByBoardCommand(board_id, entity_type, filters, story_args=story_args, topic_args=topic_args,
-                              offset=offset, limit=limit),
-        actor=actor, uow=uow,
-    )).data
+    entity_type = command.entity_type
+    filters = command.filters
     if entity_type == "spec":
         items = [
             {
@@ -19894,8 +19901,8 @@ async def read_native_board_page(
     else:
         items = [_topic_payload(topic) for topic in page.items]
     result = {
-        "board_id": board_id, "entity_type": entity_type, "total": page.total_filtered,
-        "total_overall": page.total_overall, "offset": offset, "limit": limit,
+        "board_id": command.board_id, "entity_type": entity_type, "total": page.total_filtered,
+        "total_overall": page.total_overall, "offset": command.offset, "limit": command.limit,
         "include_archived": bool(filters.get("include_archived", False)), "items": items,
     }
     if entity_type == "refinement":

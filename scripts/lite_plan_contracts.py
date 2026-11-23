@@ -9,6 +9,7 @@ from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
+    BOARD_OVERVIEW_TRANSPORT_TEST,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_READ_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
@@ -172,6 +173,9 @@ CARD_READ_LITE_FIELDS = {
 BOARD_ENTITY_LIST_FIELDS = {
     "board_id": "board_id", "entity_type": "entity_type", "filters": "filter", "offset": "offset", "limit": "limit",
 }
+
+BOARD_OVERVIEW_FIELDS = {"board_id": "board_id", "include": "include"}
+BOARD_OVERVIEW_COLLECTIONS = ("ideations", "specs", "cards", "agents")
 
 SPEC_COLLECTION_LITE_FIELDS = {
     name: {"board_id": "board_id", "spec_id": "filter.parent_id", "include_inactive": "filter.include_inactive"}
@@ -1189,7 +1193,8 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context", "allowed_transitions", "history"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context", "allowed_transitions", "history", "overview"),
+            "include": array(choices(*BOARD_OVERVIEW_COLLECTIONS), minItems=1, maxItems=4, uniqueItems=True),
             "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
             "current_status": IDENTIFIER,
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
@@ -1246,7 +1251,7 @@ def input_for(models: dict, tools: dict) -> dict:
                 },
                 "else": {
                     "properties": {"limit": {"maximum": LIMIT["maximum"]}},
-                    "if": {"properties": {"profile": constant("evaluations")}, "required": ["profile"]},
+                    "if": {"properties": {"profile": choices("evaluations", "overview")}, "required": ["profile"]},
                     "else": {"not": {"required": ["offset"]}},
                 },
             },
@@ -1261,6 +1266,15 @@ def input_for(models: dict, tools: dict) -> dict:
             {
                 "if": {"properties": {"profile": constant("project")}, "required": ["profile"]},
                 "then": {"properties": {"target_type": constant("board")}},
+            },
+            {
+                "if": {"properties": {"profile": constant("overview")}, "required": ["profile"]},
+                "then": {
+                    "properties": {"target_type": constant("board"), "offset": {"maximum": PAGE_OFFSET_MAX}},
+                    "if": {"anyOf": [{"required": ["limit"]}, {"required": ["offset"]}]},
+                    "then": {"required": ["include"]},
+                },
+                "else": {"not": {"required": ["include"]}},
             },
             {
                 "if": {"properties": {"profile": constant("lifecycle")}, "required": ["profile"]},
@@ -1343,8 +1357,10 @@ def input_for(models: dict, tools: dict) -> dict:
             {
                 "if": {"properties": {"target_type": constant("board")}, "required": ["target_type"]},
                 "then": {
-                    "properties": {"profile": choices("summary", "full", "project")},
-                    "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
+                    "properties": {"profile": choices("summary", "full", "project", "overview")},
+                    "not": {"required": ["cursor"]},
+                    "if": {"properties": {"profile": constant("overview")}, "required": ["profile"]},
+                    "else": {"not": {"required": ["limit"]}},
                 },
             },
             {
@@ -1679,6 +1695,52 @@ def output_for() -> dict:
         "limit": {"type": "integer", "minimum": 1, "maximum": PAGE_LIMIT_MAX},
         "include_archived": BOOLEAN,
     }
+    board_overview_entity = {
+        "id": IDENTIFIER, "title": {"type": "string"}, "status": IDENTIFIER,
+        "labels": nullable(array({"type": "string"})), "edition": REVISION, "version": REVISION,
+    }
+    board_overview_collections = {
+        "ideations": {**board_overview_entity, "complexity": nullable(IDENTIFIER)},
+        "specs": board_overview_entity,
+        "cards": {
+            "id": IDENTIFIER, "title": {"type": "string"}, "description": nullable({"type": "string"}),
+            "status": IDENTIFIER, "position": {"type": "integer"}, "assignee_id": nullable(IDENTIFIER),
+            "spec_id": nullable(IDENTIFIER), "due_date": nullable(TEXT), "labels": nullable(array({"type": "string"})),
+        },
+        "agents": {
+            "id": IDENTIFIER, "name": {"type": "string"}, "description": nullable({"type": "string"}), "is_active": BOOLEAN,
+        },
+    }
+    design_version = nullable({"anyOf": [REVISION, {"type": "string", "pattern": "^[0-9]+$"}]})
+    design_flags = {"configured": BOOLEAN, "resolvable": BOOLEAN, "mandate": BOOLEAN, "gate_mode": TEXT}
+    overview_design_ref = {
+        **design_flags, "source": choices("board_link", "default_snapshot"),
+        "design_system_id": nullable(IDENTIFIER), "title": nullable({"type": "string"}),
+        "status": nullable(IDENTIFIER), "scope": nullable(IDENTIFIER),
+        "version": design_version, "pinned_version": design_version, "catalog_version": nullable(REVISION),
+        "version_is_current": BOOLEAN, "exists": BOOLEAN,
+    }
+    overview_design = {
+        **design_flags, "effective": nullable(closed(overview_design_ref, *overview_design_ref)),
+    }
+    board_overview = {
+        "id": IDENTIFIER, "name": {"type": "string"}, "description": nullable({"type": "string"}),
+        "owner_id": IDENTIFIER, "settings": {"type": "object"}, "created_at": TEXT, "updated_at": TEXT,
+        "design_system": closed(overview_design, *overview_design),
+        "counts": closed(dict.fromkeys(BOARD_OVERVIEW_COLLECTIONS, REVISION), *BOARD_OVERVIEW_COLLECTIONS),
+    }
+    board_overview_result = closed({
+        **board_overview,
+        **{key: array(closed(fields, *fields)) for key, fields in board_overview_collections.items()},
+        "collection_page": closed({
+            "offset": REVISION | {"maximum": PAGE_OFFSET_MAX}, "limit": LIMIT,
+            "next_offset": nullable(REVISION | {"maximum": PAGE_OFFSET_MAX}),
+        }, "offset", "limit", "next_offset"),
+    }, *board_overview, allOf=[{
+        "if": {"anyOf": [{"required": [kind]} for kind in BOARD_OVERVIEW_COLLECTIONS]},
+        "then": {"required": ["collection_page"]},
+        "else": {"not": {"required": ["collection_page"]}},
+    }])
     board_row = {
         "id": IDENTIFIER, "description": nullable({"type": "string"}),
         "archived": BOOLEAN, "created_at": TEXT, "updated_at": TEXT,
@@ -1816,7 +1878,7 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
-                planning_context, card_context, compact_card_detail, ref("AllowedTransitionsResponse"),
+                planning_context, card_context, compact_card_detail, board_overview_result, ref("AllowedTransitionsResponse"),
                 *(closed({**history_page, f"{kind}_id": IDENTIFIER}, *history_page, f"{kind}_id")
                   for kind in PLANNING_HISTORY_TOOLS.values()),
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
@@ -2289,6 +2351,14 @@ def main() -> None:
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping=BOARD_ENTITY_LIST_FIELDS,
                 lite_filter_aliases={"ideation_id": "filter.parent_id", "topic_id": "filter.parent_id"},
                 verification=BOARD_ENTITY_LIST_TRANSPORT_TEST,
+            )
+        if short_name == "get_board":
+            if before != BOARD_OVERVIEW_FIELDS.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=BOARD_OVERVIEW_FIELDS,
+                lite_include_encoding="array of known collections. Expand legacy '*' to all four values.",
+                verification=BOARD_OVERVIEW_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

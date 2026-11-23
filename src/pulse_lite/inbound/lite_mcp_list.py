@@ -16,7 +16,9 @@ from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.entity_pagination import (
     ListEntityPageCommand, ListEntityUseCase, SURFACES,
 )
-from core.application.use_cases.mcp_board_crud import McpListCardsByStatusCommand, McpListCardsByStatusUseCase
+from core.application.use_cases.mcp_board_crud import (
+    McpListByBoardUseCase, McpListCardsByStatusCommand, McpListCardsByStatusUseCase,
+)
 from core.application.use_cases.mcp_spec_crud import (
     McpListApiContractsCommand, McpListApiContractsUseCase,
     McpListBusinessRulesCommand, McpListBusinessRulesUseCase,
@@ -26,8 +28,8 @@ from core.application.use_cases.mcp_spec_crud import (
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
 from core.mcp.server import (
-    project_native_api_contracts, project_native_business_rules, project_native_card_list, project_native_test_scenarios,
-    read_native_board_page,
+    native_board_page_command, project_native_api_contracts, project_native_board_page,
+    project_native_business_rules, project_native_card_list, project_native_test_scenarios,
 )
 from core.models.schemas import TopicResponse
 from core.models.spec_coverage_query import Closed
@@ -332,7 +334,9 @@ async def list_native_board_entities(arguments: dict, actor: ActorContext, uow: 
     if "parent_id" in filters:
         parent_key = "topic_id" if kind == "story" else "ideation_id"
         filters[parent_key] = filters.pop("parent_id")
-    payload = await read_native_board_page(board_id, kind, filters, offset=offset, limit=limit, actor=actor, uow=uow)
+    command = native_board_page_command(board_id, kind, filters, offset=offset, limit=limit)
+    page = await McpListByBoardUseCase().execute(command, actor=actor, uow=uow)
+    payload = project_native_board_page(command, page.data)
     meta = json.loads(json.dumps(payload, default=str))
     items = meta.pop("items")
     next_offset = offset + len(items)
