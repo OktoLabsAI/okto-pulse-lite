@@ -151,6 +151,15 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_release_credential_handoff.py": {
+        "test_init_preflight_rejects_existing_handoff_before_database_init",
+    },
+    "tests/test_retired_public_rebuild.py": {
+        "test_removed_modules_and_console_entrypoint_are_not_distributed",
+    },
+    "tests/test_spec_takedown_ts17_ts27.py": {
+        "test_ts21_second_serve_instance_fails_before_worker_or_queue_touch",
+    },
     "tests/test_lifespan_replay_boundary_03b.py": {
         "test_runtime_worker_boundary_gate_real_core_tree_passes",
         "test_runtime_worker_boundary_gate_blocks_private_tick_import",
@@ -1445,6 +1454,18 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_release_credential_handoff.py"): (
+        "M01/M12/K15",
+        "Exercise credential-handoff rejection using a compatible local store identity before any database initialization.",
+    ),
+    ("community", "tests/test_retired_public_rebuild.py"): (
+        "M01/R07",
+        "Verify the Lite console entry and the absence of the retired public recovery command in the installed distribution.",
+    ),
+    ("community", "tests/test_spec_takedown_ts17_ts27.py"): (
+        "M01/M12/K15",
+        "Claim a disposable Lite home before asserting that a live-lock owner blocks the second serve command and preserves the queue.",
+    ),
     ("core", "src/okto_pulse/core/application/boundary/runtime_worker_gate.py"): (
         "M01/R07",
         "Scan the original processor boundary and both Lite application entry files after the package relocation.",

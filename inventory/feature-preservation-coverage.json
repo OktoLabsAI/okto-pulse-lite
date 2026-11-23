@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26487,
-    "MODIFY": 3841,
+    "KEEP": 26481,
+    "MODIFY": 3847,
     "REMOVE": 3
   },
   "surfaces": {
@@ -30110,8 +30110,10 @@
       "evidence": []
     },
     "files:community:tests/test_release_credential_handoff.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_release_mcp_smoke.py": {
       "disposition": "KEEP",
@@ -30148,8 +30150,10 @@
       "evidence": []
     },
     "files:community:tests/test_retired_public_rebuild.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_routed_board_graph_composition.py": {
       "disposition": "MODIFY",
@@ -30456,8 +30460,10 @@
       "evidence": []
     },
     "files:community:tests/test_spec_takedown_ts17_ts27.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_spec_takedown_ts9_ts16.py": {
       "disposition": "KEEP",
@@ -66427,8 +66433,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_release_credential_handoff.py#test_init_preflight_rejects_existing_handoff_before_database_init": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_release_credential_handoff.py#test_publication_race_preserves_destination_and_complete_pending_secret": {
       "disposition": "KEEP",
@@ -66629,8 +66637,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_retired_public_rebuild.py#test_removed_modules_and_console_entrypoint_are_not_distributed": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_retired_public_rebuild.py#test_removed_permissions_are_absent_from_registry_and_presets": {
       "disposition": "KEEP",
@@ -68889,8 +68899,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_spec_takedown_ts17_ts27.py#test_ts21_second_serve_instance_fails_before_worker_or_queue_touch": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_spec_takedown_ts17_ts27.py#test_ts23_committed_2xx_boundary_survives_reopen_and_drains_delivered": {
       "disposition": "KEEP",

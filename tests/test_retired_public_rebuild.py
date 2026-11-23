@@ -104,9 +104,11 @@ def test_removed_modules_and_console_entrypoint_are_not_distributed():
     assert importlib.util.find_spec("core.application.use_cases.list_stale_canonical_parity") is None
     for name in ("dlq_reprocess", "list_dead_letter_rows", "queue_health", "list_cognitive_dlq"):
         assert importlib.util.find_spec(f"core.application.use_cases.{name}") is None
-    assert "okto-pulse-kg-recovery-only" not in {
-        entry.name for entry in importlib.metadata.distribution("okto-pulse").entry_points
+    entry_points = {
+        entry.name for entry in importlib.metadata.distribution("okto-pulse-lite").entry_points
     }
+    assert "pulse-lite" in entry_points
+    assert "okto-pulse-kg-recovery-only" not in entry_points
     scripts = Path(sysconfig.get_path("scripts"))
     assert not (scripts / "okto-pulse-kg-recovery-only.exe").exists()
     assert not (scripts / "okto-pulse-kg-recovery-only").exists()

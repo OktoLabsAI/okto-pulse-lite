@@ -433,8 +433,16 @@ def test_ts21_second_serve_instance_fails_before_worker_or_queue_touch(
     """TS21 uses a test-local live-owner lock; no server or worker is started."""
 
     from pulse_lite import cli, serve_lock
+    from pulse_lite.config import CommunitySettings
+    from pulse_lite.data_home import claim_lite_data_home
 
     data_dir = tmp_path / "ts21-data"
+    monkeypatch.setenv("DATA_DIR", str(data_dir))
+    for variable in ("DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR"):
+        monkeypatch.delenv(variable, raising=False)
+    settings = CommunitySettings(_env_file=None)
+    with serve_lock.acquire_serve_lock(settings):
+        claim_lite_data_home(settings)
     database_path = data_dir / "data" / "pulse.db"
     database_path.parent.mkdir(parents=True)
     with sqlite3.connect(database_path) as connection:
@@ -464,7 +472,6 @@ def test_ts21_second_serve_instance_fails_before_worker_or_queue_touch(
     fake_main.run = _forbidden_run  # type: ignore[attr-defined]
     monkeypatch.setitem(sys.modules, "pulse_lite.main", fake_main)
     monkeypatch.setattr(cli, "_is_port_in_use", lambda _port: False)
-    monkeypatch.setenv("DATA_DIR", str(data_dir))
     monkeypatch.setenv("OKTO_PULSE_NO_BANNER", "1")
 
     with pytest.raises(SystemExit) as caught:

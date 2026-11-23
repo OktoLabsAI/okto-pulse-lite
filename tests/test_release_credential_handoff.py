@@ -173,7 +173,9 @@ def test_init_preflight_rejects_existing_handoff_before_database_init(
     class Settings:
         data_dir = str(tmp_path / "pulse")
         upload_dir = str(tmp_path / "pulse" / "uploads")
-        database_url = "sqlite+aiosqlite:///:memory:"
+        kg_base_dir = str(tmp_path / "pulse" / "kg")
+        metrics_dir = str(tmp_path / "pulse" / "metrics")
+        database_url = f"sqlite+aiosqlite:///{(tmp_path / 'pulse' / 'data' / 'pulse.db').as_posix()}"
         mcp_port = 8101
 
     async def forbidden_init_db() -> None:

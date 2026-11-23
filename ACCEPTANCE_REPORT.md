@@ -71,8 +71,8 @@ The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. The broad selection finished all
 33 groups with 7,784 passes, 73 failures and three skips in 7,860 cases.
-Targeted retests have passed for 65 of the frozen failures. Review of the
-other eight failures is open.
+Targeted retests have passed for 68 of the frozen failures. Review of the
+other five failures is open.
 The selection omits 14 Community e2e or stress cases, six of which passed
 separately.
 
@@ -186,6 +186,10 @@ original adapter ownership and guideline resource scenarios. The full
 six-case group 28 retest also passed.
 The relocated diagnostics wrapper passed SC25 instrumentation and parity,
 SC26 overload isolation and SC27 diagnostics on the combined repository.
+Three startup and distribution cases passed from source and the installed
+wheel. A second serve left the active owner's queue untouched, init
+preserved the existing credential handoff before opening the database,
+and the wheel exposed the Lite command and omitted the retired recovery command.
 [Community qualification](inventory/r5-community-sharded-qualification.json).
 
 The frozen Core run at `8971081d` finished with 15,483 passes, 306 failures,

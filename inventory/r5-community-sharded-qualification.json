@@ -1,5 +1,5 @@
 {
-  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain recorded. Independent retests have passed for 65 of those failures. Review of the other eight failures and edition-wide qualification remain open.",
+  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain recorded. Independent retests have passed for 68 of those failures. Review of the other five failures and edition-wide qualification remain open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -2059,12 +2059,15 @@
         "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc25_instrumentation_samples_and_parity": "community-late-readiness-reconciled",
         "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc26_overload_and_resource_isolation": "community-late-readiness-reconciled",
         "tests/test_readiness_diagnostic_scenarios.py::CommunityReadinessDiagnosticScenarios::test_sc27_safe_diagnostics": "community-late-readiness-reconciled",
+        "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init": "startup_and_distribution_followup",
+        "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed": "startup_and_distribution_followup",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-broad-agent-native_schema]": "community-late-current-28",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-separate-reviewer-native_schema]": "community-late-current-28",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-broad-agent-native_schema]": "community-late-current-28",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-separate-reviewer-native_schema]": "community-late-current-28",
         "tests/test_ska_permission_lineage_adapter.py::test_ska_tests_import_core_from_the_active_sibling_checkout": "community-late-current-28",
-        "tests/test_skb3_semantic_guideline_persistence.py::test_canonical_resource_agent_journey_reassesses_same_edition_subject": "community-late-current-28"
+        "tests/test_skb3_semantic_guideline_persistence.py::test_canonical_resource_agent_journey_reassesses_same_edition_subject": "community-late-current-28",
+        "tests/test_spec_takedown_ts17_ts27.py::test_ts21_second_serve_instance_fails_before_worker_or_queue_touch": "startup_and_distribution_followup"
       },
       "core_worker_check": {
         "tests": 7,
@@ -2112,14 +2115,62 @@
       "pending_late_frozen_failures": [
         "tests/test_r05e_imp2_community_preservation.py::test_json_evidence_defaults_to_loaded_release_versions",
         "tests/test_r05e_imp2_community_preservation.py::test_community_functional_preservation_offline",
-        "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init",
         "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract",
-        "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed",
         "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
-        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation",
-        "tests/test_spec_takedown_ts17_ts27.py::test_ts21_second_serve_instance_fails_before_worker_or_queue_touch"
+        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation"
       ],
-      "readiness_diagnostics_scope": "The relocated wrapper executed the original SC25 instrumentation and parity, SC26 overload isolation and SC27 diagnostics cases against the consolidated tree."
+      "readiness_diagnostics_scope": "The relocated wrapper executed the original SC25 instrumentation and parity, SC26 overload isolation and SC27 diagnostics cases against the consolidated tree.",
+      "startup_and_distribution_followup": {
+        "source": {
+          "passed": 3,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-startup-reconciled/junit.xml",
+            "sha256": "d029238614d7fc96163b9211ae606e931795dbe2da20f87ced62e1ff7beb7eaf"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-startup-reconciled/pytest.log",
+            "sha256": "b78da42e68fcbff955194829074027f8e66cab1cca7615c73f58d352b5666c9f"
+          }
+        },
+        "installed": {
+          "passed": 3,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-startup-installed2/junit.xml",
+            "sha256": "b49e7933eb08715c65ae3bb45586f0015c16b812a786d38eb8502d9c32369593"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-startup-installed2/pytest.log",
+            "sha256": "d0db1f8eb14a13c42282a2a99ba284d559936ae9bbc365439fb8dece2ce74a8f"
+          }
+        },
+        "tag_lock": {
+          "passed": 1,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-tag-30-control/junit.xml",
+            "sha256": "eedfaf9701564136d23f01092b62215806dca625b982803a7c1f9675bf4bf679"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-tag-30-control/pytest.log",
+            "sha256": "3196247e27659e966398b1cea7d171cef3c6e7d4199783ba16627a5a9096c39a"
+          }
+        },
+        "tag_group_26": {
+          "passed": 3,
+          "junit": {
+            "path": "D:/tmp/r5q/community-late-tag-26/junit.xml",
+            "sha256": "22eda979019ec6612d25759f7288ae4b56471feda0c81d904e13443c62265bdf"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-late-tag-26/pytest.log",
+            "sha256": "355a285f8a066e3efaee005f360c92800b0a95ddd2e47726b2e40a64a86ac931"
+          }
+        },
+        "wheel": {
+          "path": "D:/tmp/r5q/late-worker-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "2e4572c86a1935cff34e1f3101f15f1429dc55bb721b601530110f2e558e7e6a"
+        },
+        "scope": "Test data-home ownership before racing serve, reject a preexisting operator-owned handoff before initialization and preserve the installed distribution retirement check."
+      }
     }
   }
 }
