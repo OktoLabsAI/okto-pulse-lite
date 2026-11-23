@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30331,
+  "total_inventory": 30332,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26459,
-    "MODIFY": 3869,
+    "MODIFY": 3870,
     "REMOVE": 3
   },
   "surfaces": {
@@ -69,7 +69,9 @@
     },
     "A1-14": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-link-transport-parity.json"
+      ]
     },
     "A1-15": {
       "disposition": "KEEP",
@@ -5014,7 +5016,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/card_traceability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-link-transport-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/checklist.py": {
       "disposition": "MODIFY",
@@ -5244,7 +5248,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/spec_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-link-transport-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py": {
       "disposition": "MODIFY",
@@ -33460,7 +33466,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/card_traceability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-task-link-transport-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/checklist.py": {
       "disposition": "MODIFY",
@@ -33700,7 +33708,8 @@
     "files:core:src/okto_pulse/core/application/use_cases/spec_crud.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-evaluation-transport-parity.json"
+        "inventory/r5-spec-evaluation-transport-parity.json",
+        "inventory/r5-task-link-transport-parity.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py": {
@@ -41705,7 +41714,8 @@
         "inventory/r5-board-directory-transport-parity.json",
         "inventory/r5-knowledge-detail-transport-parity.json",
         "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
-        "inventory/r5-spec-detail-transport-parity.json"
+        "inventory/r5-spec-detail-transport-parity.json",
+        "inventory/r5-task-link-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49762,7 +49772,8 @@
     "mcp_tools:core:okto_pulse_link_task": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-task-link-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_agents": {
@@ -128112,6 +128123,12 @@
     "ui_components:community:frontend/src/vite-env.d.ts#<module>::1": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-task-link-transport-parity.json"
+      ]
     }
   }
 }

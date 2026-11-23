@@ -826,6 +826,10 @@ DISCOVERY_DETAIL_REST = {
 }
 DISCOVERY_DETAIL_TEST = "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
 LITE_MCP_FILE_DELTAS = {
+    "src/pulse_lite/inbound/lite_mcp_task_links.py": (
+        "link_task", "M02/R08/K15/K17",
+        "Bind the nine native Card traceability targets to Lite relation writes and their atomic receipts.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
         "LiteToolError", "M02/K09/K17/A1-08",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
@@ -841,7 +845,7 @@ LITE_MCP_FILE_DELTAS = {
         "Dispatch native Board entities, Cards and Spec collections through the paginated Lite list. "
         "Page the native metadata-only Knowledge projection through pulse_list. "
         "Expose the authenticated credential's Board directory through pulse_list. "
-        "Advertise author-owned comment and Spec evaluation mutations.",
+        "Advertise author-owned comment and Spec evaluation mutations and native Card traceability links.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
@@ -1065,6 +1069,13 @@ SCENARIO_REST_ROUTES = {
 SCENARIO_EXECUTION_ROUTE_ID = f"api_routes:community:{SCENARIO_REST_ROUTES['execute_test_scenario_evidence']}"
 BOARD_BLOCKERS_TRANSPORT_TEST = "inventory/r5-board-blockers-transport-parity.json"
 BOARD_BLOCKERS_REST = "GET:/api/v1/boards/{board_id}/analytics/blockers"
+TASK_LINK_TRANSPORT_TEST = "inventory/r5-task-link-transport-parity.json"
+TASK_LINK_REST_ROUTES = (
+    "POST:/api/v1/specs/{spec_id}/link-card/{card_id}",
+    "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}",
+    "POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}",
+    "POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}",
+)
 SCENARIO_REPLAY_DELTA = (
     "M02/R08/K17", "Accept the legacy inline local replay through the existing authenticated evidence execution route.",
 )
@@ -1081,6 +1092,11 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "link_task": (
+        TASK_LINK_REST_ROUTES,
+        "Spec, scenario, integration and observability links; Lite MCP covers all nine native targets",
+        TASK_LINK_TRANSPORT_TEST,
+    ),
     "list_blockers": (
         (BOARD_BLOCKERS_REST,), "Board triage categories, filters and validation redaction",
         BOARD_BLOCKERS_TRANSPORT_TEST,
@@ -2970,7 +2986,8 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/kg/interfaces/graph_query_execution.py"): ("M02/M11", "Declare the existing-only query option used by Lite search."),
     ("core", "src/okto_pulse/core/mcp/__init__.py"): ("M02/M11/M14", "Expose request-scoped authentication for Lite board access and Knowledge search."),
     ("community", "src/okto_pulse/community/adapters/grafx_query_execution.py"): ("M08/M11", "Keep reported query time within the configured budget despite monotonic clock rounding."),
-    ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03/M10/R08/K12/K15", "Share Spec update permissions with Lite authoring. Stage native moves and author-owned evaluation writes with the aggregate request receipt."),
+    ("core", "src/okto_pulse/core/application/use_cases/card_traceability.py"): ("M02/R08/K15/K17", "Stage native child traceability writes with the Lite relation request receipt."),
+    ("core", "src/okto_pulse/core/application/use_cases/spec_crud.py"): ("M02/M03/M10/R08/K12/K15/K17", "Share Spec update permissions with Lite authoring. Stage native moves, author-owned evaluation writes and Card-to-Spec links with the aggregate request receipt."),
     ("core", "tests/test_delivery_readiness_authorization.py"): ("M02/M03", "Use the shared Spec update permission helper in the original readiness tests."),
     ("core", "tests/test_ir_or_requirements.py"): ("M02/M03", "Use the shared Spec update permission helper in the original requirement tests."),
     ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"): ("M02/M03/K09", "Use native Knowledge assignments for the Lite Spec create path."),

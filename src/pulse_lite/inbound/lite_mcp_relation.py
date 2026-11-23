@@ -21,6 +21,7 @@ from pulse_lite.inbound.lite_mcp_corrections import save_correction
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _target, transition_revision
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
+from pulse_lite.inbound.lite_mcp_task_links import link_task
 
 _CARD_SCOPES = {*CARD_TYPE_BY_TARGET, "card"}
 
@@ -81,6 +82,8 @@ async def save_relation(arguments: dict, actor: ActorContext, uow: CommunityUnit
         receipt_operation = CORRECTION_RECEIPT
     elif relation == "feeds_ideation":
         handler = _link_discovery
+    elif relation == "link_task":
+        handler = link_task
     elif relation == "precedes" and source["type"] in _CARD_SCOPES and target["type"] in _CARD_SCOPES:
         handler = save_card_dependency
     elif relation == "precedes" and source["type"] == target["type"] == "spec":

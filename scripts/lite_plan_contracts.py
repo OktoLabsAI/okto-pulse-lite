@@ -34,6 +34,8 @@ from lite_baseline_matrix import (
     SPEC_EVALUATION_TRANSPORT_TEST,
     SPEC_COLLECTION_TRANSPORT_TEST,
     SPEC_DETAIL_TRANSPORT_TEST,
+    TASK_LINK_REST_ROUTES,
+    TASK_LINK_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
@@ -980,6 +982,7 @@ def resource_save_output() -> dict:
 
 def input_for(models: dict, tools: dict) -> dict:
     from core.mcp.kg_query_safety import NATURAL_QUERY_MAX_CHARS
+    from pulse_lite.inbound.lite_mcp_task_links import TASK_LINK_TARGETS
     from pulse_lite.inbound.lite_mcp_transition import LITE_TRANSITION_DESTINATIONS
 
     def dto(name: str, *, patch: bool = False) -> dict:
@@ -1163,10 +1166,32 @@ def input_for(models: dict, tools: dict) -> dict:
         "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
         "request_id": IDENTIFIER | {"pattern": r"\S"},
         "expected_edition": {"type": "integer", "minimum": 1},
+        "spec_id": IDENTIFIER,
+        "expected_card_revision": {"type": "integer", "minimum": 1},
         "reason": TEXT | {"maxLength": SPEC_DEPENDENCY_REMOVAL_REASON_MAX_LENGTH, "pattern": r"\S"},
         "criterion_ids": array(IDENTIFIER, minItems=1, maxItems=100, uniqueItems=True),
         "scenario_ids": array(IDENTIFIER, minItems=1, maxItems=100, uniqueItems=True),
     }, "board_id", "source", "target", "relation_type", "operation", "request_id", "expected_revision", allOf=[
+        {
+            "if": {"properties": {"relation_type": constant("link_task")}},
+            "then": {
+                "required": ["expected_edition", "expected_card_revision"],
+                "properties": {
+                    "source": {"properties": {"type": choices(*CARD_SCOPE_TYPES)}},
+                    "target": {"properties": {
+                        "type": choices(*TASK_LINK_TARGETS),
+                        "id": {"pattern": r"^\S(?:.*\S)?$"},
+                    }},
+                    "operation": constant("add"),
+                    "expected_revision": {"minimum": 1},
+                },
+                "not": {"required": ["reason"]},
+                "if": {"properties": {"target": {"properties": {"type": constant("spec")}}}},
+                "then": {"not": {"required": ["spec_id"]}},
+                "else": {"required": ["spec_id"]},
+            },
+            "else": {"not": {"anyOf": [{"required": ["spec_id"]}, {"required": ["expected_card_revision"]}]}},
+        },
         {
             "if": {"properties": {"relation_type": constant("feeds_ideation")}},
             "then": {
@@ -2289,6 +2314,26 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    relation_fields = fields["pulse_relation_save"]
+    task_link = closed({
+        "card_revision": REVISION,
+        "link_changed": BOOLEAN,
+        "traceability_only": BOOLEAN,
+        "linked_task_ids": array(IDENTIFIER, minItems=1),
+        "saturation": closed({
+            "pct": {"type": "number", "minimum": 0, "maximum": 100},
+            "blocking": array(IDENTIFIER),
+        }, "pct", "blocking"),
+        "coverage_note": TEXT,
+    }, "card_revision", "link_changed", "traceability_only", "linked_task_ids")
+    success["pulse_relation_save"] = closed(
+        {**relation_fields, "task_link": task_link}, *relation_fields,
+        allOf=[{
+            "if": {"properties": {"relation": {"properties": {"type": constant("link_task")}}}},
+            "then": {"required": ["task_link"]},
+            "else": {"not": {"required": ["task_link"]}},
+        }],
+    )
     read_fields = fields["pulse_read"]
     success["pulse_read"] = closed(
         {**read_fields, "profile": choices("knowledge", "detail")}, *read_fields,
@@ -2653,6 +2698,8 @@ def main() -> None:
         candidates = inputs.get(target)
         variants = candidates.get("oneOf", [candidates]) if candidates else []
         after = {field for variant in variants for field in variant.get("properties", {})}
+        if target == "pulse_relation_save" and name != "okto_pulse_link_task":
+            after -= {"spec_id", "expected_card_revision"}
         diffs[name] = {
             "destination": target, "authority": row["authority"],
             "input_before": original["published_input_schema"],
@@ -2799,6 +2846,48 @@ def main() -> None:
             diffs[name].update(
                 lite_field_mapping=fields,
                 lite_result_mapping={"$": "board_blockers"},
+            )
+        if short_name == "link_task":
+            fields = {
+                "board_id": "board_id",
+                "card_id": "source.id (source.type=card or the actual Card type)",
+                "target_id": "target.id",
+                "target_type": "target.type (map the legacy aliases to canonical target types)",
+                "spec_id": "spec_id for Spec children. For target.type=spec, use target.id.",
+            }
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite task-link field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                lite_field_mapping=fields,
+                lite_selectors={"relation_type": "link_task", "operation": "add"},
+                lite_target_aliases={
+                    "scenario": "test_scenario", "fr": "functional_requirement", "rule": "business_rule",
+                    "tr": "technical_requirement", "contract": "api_contract",
+                    "ir": "integration_requirement", "or": "observability_requirement",
+                },
+                lite_added_required_fields={
+                    "request_id": "Idempotency key",
+                    "expected_revision": "Spec version",
+                    "expected_edition": "Spec edition",
+                    "expected_card_revision": "Card progress revision from pulse_next",
+                },
+                lite_result_mapping={
+                    "success": "Successful relation envelope",
+                    "linked_tasks": "task_link.linked_task_ids",
+                    "link_changed": "task_link.link_changed",
+                    "idempotent": "Inverse of task_link.link_changed for the original execution",
+                    "traceability_only": "task_link.traceability_only",
+                    "saturation": "task_link.saturation",
+                    "coverage_note": "task_link.coverage_note",
+                    "card_id": "relation.source.id",
+                    "target-specific id": "relation.target.id",
+                },
+                rest_operations=[
+                    {"method": method, "path": path}
+                    for method, path in (route.split(":", 1) for route in TASK_LINK_REST_ROUTES)
+                ],
+                verification=TASK_LINK_TRANSPORT_TEST,
             )
         if short_name in PLANNING_CONTEXT_LITE_FIELDS:
             fields = PLANNING_CONTEXT_LITE_FIELDS[short_name]

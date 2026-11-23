@@ -855,6 +855,7 @@ class LinkCardToSpecUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> LinkCardToSpecResult:
         service = uow.services.specs
         spec = await _require_actor_board_spec(uow, command.spec_id, actor, write=True)
@@ -868,7 +869,8 @@ class LinkCardToSpecUseCase:
         )
         if not linked:
             raise EntityNotFoundError("spec_or_card", command.spec_id)
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return LinkCardToSpecResult(command.spec_id, command.card_id)
 
 

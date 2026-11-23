@@ -11595,16 +11595,13 @@
     "candidate_input_schema": "pulse_relation_save.input.schema.json",
     "candidate_output_schema": "pulse_relation_save.output.schema.json",
     "same_envelope_names": [
-      "board_id"
+      "board_id",
+      "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "spec_id",
-      "target_id",
-      "target_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "criterion_ids",
+      "expected_card_revision",
       "expected_edition",
       "expected_revision",
       "operation",
@@ -11615,7 +11612,62 @@
       "source",
       "target"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-task-link-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "source.id (source.type=card or the actual Card type)",
+      "target_id": "target.id",
+      "target_type": "target.type (map the legacy aliases to canonical target types)",
+      "spec_id": "spec_id for Spec children. For target.type=spec, use target.id."
+    },
+    "lite_selectors": {
+      "relation_type": "link_task",
+      "operation": "add"
+    },
+    "lite_target_aliases": {
+      "scenario": "test_scenario",
+      "fr": "functional_requirement",
+      "rule": "business_rule",
+      "tr": "technical_requirement",
+      "contract": "api_contract",
+      "ir": "integration_requirement",
+      "or": "observability_requirement"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Idempotency key",
+      "expected_revision": "Spec version",
+      "expected_edition": "Spec edition",
+      "expected_card_revision": "Card progress revision from pulse_next"
+    },
+    "lite_result_mapping": {
+      "success": "Successful relation envelope",
+      "linked_tasks": "task_link.linked_task_ids",
+      "link_changed": "task_link.link_changed",
+      "idempotent": "Inverse of task_link.link_changed for the original execution",
+      "traceability_only": "task_link.traceability_only",
+      "saturation": "task_link.saturation",
+      "coverage_note": "task_link.coverage_note",
+      "card_id": "relation.source.id",
+      "target-specific id": "relation.target.id"
+    },
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/link-card/{card_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}"
+      }
+    ]
   },
   "okto_pulse_list_agents": {
     "destination": "REST/UI-only",

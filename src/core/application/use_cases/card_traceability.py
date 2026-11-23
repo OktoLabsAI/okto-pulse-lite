@@ -53,6 +53,7 @@ class LinkCardTraceabilityUseCase:
         *,
         actor: ActorContext,
         uow: PulseUnitOfWork,
+        commit_changes: bool = True,
     ) -> LinkCardTraceabilityResult:
         spec = await uow.services.specs.get_spec(command.spec_id)
         if not spec:
@@ -103,7 +104,8 @@ class LinkCardTraceabilityUseCase:
             details={"spec_id": spec.id, **link.to_dict()},
         )
         await uow.synchronize()
-        await commit(uow)
+        if commit_changes:
+            await commit(uow)
         return LinkCardTraceabilityResult(link)
 
 

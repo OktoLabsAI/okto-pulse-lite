@@ -163,6 +163,28 @@ dependent Card's current `revision` as `expected_revision`. The native
 Card dependency guard checks both endpoints and rejects cycles.
 Retry the same arguments with the original `request_id` for exact replay.
 
+## Card traceability links
+
+Use `pulse_relation_save` with `relation_type="link_task"` and
+`operation="add"`. Set `source.id` to the Card ID and `source.type`
+to `card` or the Card's actual type. To attach a Card to a Spec, set
+`target.type="spec"` and use the Spec ID as `target.id`.
+
+For a Spec child, pass its parent `spec_id` and the child's ID and type
+in `target`. The supported child types are `test_scenario`,
+`functional_requirement`, `business_rule`, `decision`,
+`technical_requirement`, `api_contract`, `integration_requirement`
+and `observability_requirement`.
+
+Read the Spec's current version and edition for `expected_revision` and
+`expected_edition`. Use the Card's `pulse_next` revision for
+`expected_card_revision`. The response includes the committed Spec and
+Card revisions, whether the link changed and the linked Card IDs. Child
+links also return native saturation. Functional Requirement coverage
+continues to derive from linked Business Rules. Use the original request
+ID and body to retry the write.
+[Legacy field mappings and transport checks](inventory/r5-task-link-transport-parity.json).
+
 ## Knowledge search
 
 `pulse_knowledge_search` accepts a `query` of up to 2,000 characters.

@@ -41,6 +41,15 @@
       "type": "integer",
       "minimum": 1
     },
+    "spec_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "expected_card_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
     "reason": {
       "type": "string",
       "minLength": 1,
@@ -81,6 +90,107 @@
     "expected_revision"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "relation_type": {
+            "const": "link_task"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "expected_edition",
+          "expected_card_revision"
+        ],
+        "properties": {
+          "source": {
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "card",
+                  "task",
+                  "test",
+                  "bug"
+                ]
+              }
+            }
+          },
+          "target": {
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "spec",
+                  "test_scenario",
+                  "functional_requirement",
+                  "business_rule",
+                  "decision",
+                  "technical_requirement",
+                  "api_contract",
+                  "integration_requirement",
+                  "observability_requirement"
+                ]
+              },
+              "id": {
+                "pattern": "^\\S(?:.*\\S)?$"
+              }
+            }
+          },
+          "operation": {
+            "const": "add"
+          },
+          "expected_revision": {
+            "minimum": 1
+          }
+        },
+        "not": {
+          "required": [
+            "reason"
+          ]
+        },
+        "if": {
+          "properties": {
+            "target": {
+              "properties": {
+                "type": {
+                  "const": "spec"
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "not": {
+            "required": [
+              "spec_id"
+            ]
+          }
+        },
+        "else": {
+          "required": [
+            "spec_id"
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "spec_id"
+              ]
+            },
+            {
+              "required": [
+                "expected_card_revision"
+              ]
+            }
+          ]
+        }
+      }
+    },
     {
       "if": {
         "properties": {

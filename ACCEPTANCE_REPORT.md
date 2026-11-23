@@ -982,8 +982,15 @@ SQLite fixture matches all eight categories, linked references, counts
 and selectors across REST, legacy MCP and Lite MCP. The same authorization
 projection protects Task Validation details. The ordinary guide and the
 installed REST contract retain their existing behavior. All nine focused
-installed tests passed. A44 has two rows pending.
+installed tests passed.
 [Board blocker evidence](inventory/r5-board-blockers-transport-parity.json).
+
+The Card-link mutation covers the parent Spec and all eight Spec child
+targets from legacy MCP. The SQLite tests verify persisted backlinks,
+saturation, the current validation on locked Specs, permission and
+revision fences, exact retries and the four corresponding REST writers.
+The remaining A44 row is the consolidated traceability report.
+[Card-link evidence](inventory/r5-task-link-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
