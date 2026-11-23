@@ -1,5 +1,5 @@
 {
-  "scope": "The frozen Community run has ended for the broad 7,860-case selector. The original 73 failures and three skips remain recorded. Independent retests have passed for 71 of those failures. Review of the other two failures and edition-wide qualification remain open.",
+  "scope": "All 33 groups in the frozen 7,860-case Community selection have completed. Its original 73 failures and three skips remain recorded. Each failed case later passed its targeted retest. Qualification of the complete current edition remains open.",
   "monolithic_run": {
     "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
     "terminal": true,
@@ -2064,6 +2064,8 @@
         "tests/test_release_credential_handoff.py::test_init_preflight_rejects_existing_handoff_before_database_init": "startup_and_distribution_followup",
         "tests/test_release_projection_oracle.py::test_release_projection_oracle_runs_with_current_worker_contract": "runtime_probe_and_smoke_followup",
         "tests/test_retired_public_rebuild.py::test_removed_modules_and_console_entrypoint_are_not_distributed": "startup_and_distribution_followup",
+        "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump": "operational_scenario_resolution",
+        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation": "operational_scenario_resolution",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-broad-agent-native_schema]": "community-late-current-28",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[False-separate-reviewer-native_schema]": "community-late-current-28",
         "tests/test_single_agent_spec_execution.py::test_one_agent_preserves_assessments_and_evidence_through_spec_done[True-broad-agent-native_schema]": "community-late-current-28",
@@ -2115,10 +2117,7 @@
           "sha256": "384b794fb309765e9ecc7a6fc8bef22007a2d0b06d819efc6a198159d3d30a4b"
         }
       },
-      "pending_late_frozen_failures": [
-        "tests/test_scenario_readiness_currentness.py::test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
-        "tests/test_scenario_verification_method.py::test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation"
-      ],
+      "pending_late_frozen_failures": [],
       "readiness_diagnostics_scope": "The relocated wrapper executed the original SC25 instrumentation and parity, SC26 overload isolation and SC27 diagnostics cases against the consolidated tree.",
       "startup_and_distribution_followup": {
         "source": {
@@ -2257,6 +2256,62 @@
             "sha256": "46301a7718b41bd608c135d76192d10c64cee8188c97715963414668b7559f33"
           }
         ]
+      },
+      "operational_scenario_resolution": {
+        "source": {
+          "tests": 148,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-scenario-operational-rest2/junit.xml",
+            "sha256": "4470f18da3ac31a2519bc79cf6bfe0f460705d810f8c2e077279243afd39ff9b"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-scenario-operational-rest2/pytest.log",
+            "sha256": "7e4ea0d4f1471e155fa4a2871d11bafa2d5925ddb2708a25339fd688cb07a5d9"
+          }
+        },
+        "installed": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "junit": {
+            "path": "D:/tmp/r5q/community-scenario-operational-installed/junit.xml",
+            "sha256": "e898d50dce62801a7a2b7aec610741b57be437a07c49f1e0a728aeac2c704e5d"
+          },
+          "log": {
+            "path": "D:/tmp/r5q/community-scenario-operational-installed/pytest.log",
+            "sha256": "5ddf8cd9ba796005a26af01657e111beb7ac2b744f71ebe6f38663d4798c8393"
+          }
+        },
+        "wheel": {
+          "path": "D:/tmp/r5q/scenario-operational-pkg/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "sha256": "b9eddf7ec2c256b849a21fa9314cab6c9d493ff1be930d355032c89cc3e2fec6"
+        },
+        "production_sources": [
+          {
+            "path": "src/core/domain/verification_currentness.py",
+            "sha256": "6bc0ee23396ff1c6c7693f1f29a043fbd2383c71b68ec63f8b9ce4f5b603dfc9"
+          },
+          {
+            "path": "src/pulse_lite/adapters/sqlalchemy_policy_subject_versioning.py",
+            "sha256": "894c5b93d54e9ba46f061c2e3304a862d381e40a30e437f9a24423eb45721507"
+          }
+        ],
+        "test_sources": [
+          {
+            "path": "tests/test_scenario_readiness_currentness.py",
+            "sha256": "c5dbfece81fa8421a92fb7d1d0cfc783096ea07d9c625c427c6f9d6213f5f6d9"
+          },
+          {
+            "path": "tests/test_scenario_verification_method.py",
+            "sha256": "c48ca13db7e0c59e46673af66e2c59c36608cbd9ecf143733c6aebb603f6b276"
+          }
+        ],
+        "http_replay": "Native HTTP execution and status publication both succeeded. Exact retry returned the same acceptance. The authenticated current result retained its manifest identity, satisfied the existing method binding and did not match any implementation source revisions.",
+        "readiness_reset": "The original readiness assertions passed with a renewed source-bound run and an authenticated writer. Resetting the operational state invalidated the prior passing result, preserved Spec.version and retained the original signed evidence and delivery history."
       }
     }
   }

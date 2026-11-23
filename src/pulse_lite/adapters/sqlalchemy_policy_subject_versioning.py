@@ -250,6 +250,22 @@ def _changed_attribute_names(instance: object) -> set[str]:
     return changed
 
 
+def _only_scenario_observations_changed(spec: Spec) -> bool:
+    history = inspect(spec).attrs.test_scenarios.history
+    if not history.deleted or not history.added:
+        return False
+    previous, updated = history.deleted[0], history.added[0]
+    if not isinstance(previous, list) or not isinstance(updated, list) or len(previous) != len(updated):
+        return False
+    operational = {"status", "evidence"}
+    return all(
+        isinstance(old, dict) and isinstance(new, dict)
+        and {key: value for key, value in old.items() if key not in operational}
+        == {key: value for key, value in new.items() if key not in operational}
+        for old, new in zip(previous, updated, strict=True)
+    )
+
+
 def _history_values(instance: object, attribute_name: str) -> set[str]:
     history = inspect(instance).attrs[attribute_name].history
     values = {
@@ -528,6 +544,10 @@ def _before_flush(
                     history.deleted[0], history.added[0]
                 ):
                     semantic_changes.discard("analysis")
+            if isinstance(instance, Spec) and "test_scenarios" in semantic_changes:
+                if _only_scenario_observations_changed(instance):
+                    # The operational update still advances the scenario policy epoch below.
+                    semantic_changes.discard("test_scenarios")
             if semantic_changes and instance.id:
                 direct_version_targets[type(instance)].add(instance.id)
         if isinstance(instance, Spec):

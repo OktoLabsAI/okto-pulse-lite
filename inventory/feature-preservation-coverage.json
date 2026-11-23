@@ -2,8 +2,8 @@
   "total_inventory": 30331,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26479,
-    "MODIFY": 3849,
+    "KEEP": 26474,
+    "MODIFY": 3854,
     "REMOVE": 3
   },
   "surfaces": {
@@ -3752,7 +3752,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_policy_subject_versioning.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py": {
       "disposition": "MODIFY",
@@ -5576,7 +5578,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/verification_currentness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/verification_plan.py": {
       "disposition": "MODIFY",
@@ -12396,8 +12400,10 @@
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/domain/verification_currentness.py#AuthenticatedVerificationResult": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/domain/verification_currentness.py#VerificationBasis": {
       "disposition": "KEEP",
@@ -26498,7 +26504,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_policy_subject_versioning.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py": {
       "disposition": "MODIFY",
@@ -30225,12 +30233,16 @@
       "evidence": []
     },
     "files:community:tests/test_scenario_readiness_currentness.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_scenario_verification_method.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:community:tests/test_schema_lifecycle_reentry.py": {
       "disposition": "KEEP",
@@ -34010,7 +34022,9 @@
     },
     "files:core:src/okto_pulse/core/domain/verification_currentness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/verification_plan.py": {
       "disposition": "MODIFY",
@@ -67317,12 +67331,16 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_scenario_readiness_currentness.py#test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-community-sharded-qualification.json"
+      ]
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_rest_edit_authority_and_board_scope_are_preserved": {
       "disposition": "KEEP",

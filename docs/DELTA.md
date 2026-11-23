@@ -144,6 +144,18 @@ inconclusive current observation as blocked. Prior generations and
 editions remain available through native history.
 [Native scenario progress verification](../inventory/r5-native-scenario-scope-progress-verification.json).
 
+The status endpoint now accepts the authenticated result from the local HTTP
+replay issuer. The verified manifest identifies the operational result within
+its reserved scenario generation. Exact retries return the stored acceptance.
+Code delivery still requires a run bound to the implementation sources and
+revisions. The operational result carries no source revisions.
+
+Changing only the status or evidence of a scenario advances the scenario
+policy epoch and refreshes readiness. Authored scenario edits still advance
+the Spec revision. A reset retains the previous evidence and acceptance
+history while removing that result from current readiness.
+[Scenario publication verification](../inventory/r5-community-sharded-qualification.json).
+
 A Lite scenario report now records the current Spec edition and native
 verification generation in its stored result. The public request, response
 and immutable replay receipt retain their existing shapes. A material

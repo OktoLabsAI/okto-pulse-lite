@@ -8,19 +8,32 @@ import httpx
 import pytest
 from sqlalchemy import update
 
+from pulse_lite.adapters.delivery_verification import native_verification_population
+from pulse_lite.adapters.sqlalchemy_database import build_community_session_factory
 from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
+    CommunityVerificationCurrentnessStore,
+    CommunityVerificationReservationPort,
+)
 from pulse_lite.adapters.test_evidence import (
     CommunityTestEvidenceExecutionIssuer,
     CommunityTestEvidenceWriteVerifier,
     CommunityHttpManifestExecutor,
 )
+from pulse_lite.api.deps import get_unit_of_work_factory
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from core.application.use_cases.base import ActorContext
+from core.domain.delivery_verification import verification_runs_for_sources
 from core.domain.permissions import ALL_FLAGS
 from core.ports.permission_policy import PermissionSet, set_permission_flag
 from core.ports.test_evidence import (
-    TestEvidenceExecutionRequest as ExecutionRequest,
+    register_test_evidence_execution_issuer,
     register_test_evidence_write_verifier,
+)
+from core.ports.verification_currentness import (
+    register_verification_currentness_store_factory,
+    register_verification_reservation_port,
 )
 from core.services.test_scenario_lifecycle import (
     compute_test_scenario_semantic_sha256,
@@ -53,6 +66,7 @@ def actor(*, deny=False, board_id="board"):
                 "spec.tests.create",
                 "spec.interact_in.draft",
                 "test_scenario.interact_in.ready",
+                "test_scenario.interact_in.passed",
                 "test_scenario.move.ready_to_passed",
             }
             and not (deny and flag == "spec.tests.edit"),
@@ -222,6 +236,7 @@ async def test_rest_method_edit_cannot_change_non_draft_content(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("adopted_context", ["native_schema"], indirect=True)
 async def test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation(
     classified_context, monkeypatch, tmp_path
 ):
@@ -236,6 +251,11 @@ async def test_real_http_replay_receipt_binds_method_and_rejects_reinterpretatio
     ledger = adapter_tests._ledger(tmp_path)
     verifier = CommunityTestEvidenceWriteVerifier(ledger=ledger)
     register_test_evidence_write_verifier(verifier)
+    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
+    sessions = build_community_session_factory(classified_context.bind)
+    register_verification_reservation_port(CommunityVerificationReservationPort(sessions))
+    factory = CommunityUnitOfWorkFactory(sessions)
+    app.dependency_overrides[get_unit_of_work_factory] = lambda: factory
     digest = compute_test_scenario_semantic_sha256(
         board_id="board", spec_id="spec", scenario=scenario, acceptance_criteria=[]
     )
@@ -252,27 +272,34 @@ async def test_real_http_replay_receipt_binds_method_and_rejects_reinterpretatio
         ),
         environment="method-test",
     )
-    result = await issuer.execute(
-        ExecutionRequest(
-            board_id="board",
-            spec_id="spec",
-            scenario_id="ts",
-            status="passed",
-            manifest_ref="method.json",
-            actor_id="author",
-            scenario_sha256=digest,
-        )
-    )
-    evidence = dict(result.evidence)
+    register_test_evidence_execution_issuer(issuer)
     assert verifier.verification_methods == frozenset({"automated_test", "static_analysis", "inspection", "demonstration"})
+    path = "/api/v1/specs/spec/scenarios/ts"
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app), base_url="http://test"
     ) as client:
-        passed = await client.patch(
-            "/api/v1/specs/spec/scenarios/ts/status",
-            json={"status": "passed", "evidence": evidence},
+        issued = await client.post(
+            f"{path}/evidence/execute", json={"status": "passed", "manifest_ref": "method.json"},
         )
+        assert issued.status_code == 200, issued.text
+        evidence = issued.json()["evidence"]
+        assert "execution_basis" not in evidence["execution_attestation"]
+        payload = {"status": "passed", "evidence": evidence}
+        passed = await client.patch(f"{path}/status", json=payload)
         assert passed.status_code == 200, passed.text
+        accepted = passed.json()["result"]
+        replayed = await client.patch(f"{path}/status", json=payload)
+        assert replayed.status_code == 200, replayed.text
+        assert replayed.json()["result"]["replayed"] is True
+        assert replayed.json()["result"]["accepted_result_id"] == accepted["accepted_result_id"]
+    async with sessions() as db:
+        spec = await db.get(Spec, "spec")
+        population = await native_verification_population(spec, db)
+        assert population.complete, population.native_reason_codes
+        run, = population.runs
+        assert run.current and run.authenticated and run.outcome == "passed"
+        assert run.sources == ()
+        assert not verification_runs_for_sources((run,), (("source-main", "a" * 40),))
     observed = {**scenario, "status": "passed", "evidence": evidence}
     assert scenario_has_authenticated_required_evidence(
         board_id="board", spec_id="spec", scenario=observed, acceptance_criteria=[]

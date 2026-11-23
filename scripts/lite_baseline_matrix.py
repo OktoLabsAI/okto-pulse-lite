@@ -151,6 +151,12 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_scenario_readiness_currentness.py": {
+        "test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
+    },
+    "tests/test_scenario_verification_method.py": {
+        "test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation",
+    },
     "tests/test_release_credential_handoff.py": {
         "test_init_preflight_rejects_existing_handoff_before_database_init",
     },
@@ -1454,6 +1460,22 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/domain/verification_currentness.py"): (
+        "M01/M05/M08/K15/A1-05/A1-07",
+        "Publish authenticated native HTTP replay with manifest identity while retaining exact source-based applicability for delivery credit.",
+    ),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_policy_subject_versioning.py"): (
+        "M01/M05/M08/K15/A1-05/A1-07",
+        "Fence scenario status and evidence with the scenario policy epoch while reserving the Spec revision for changes to authored content.",
+    ),
+    ("community", "tests/test_scenario_readiness_currentness.py"): (
+        "M05/M08/K15/A1-07",
+        "Refresh the post-adoption fixture through native verification and run the original invalidation assertions with an authenticated writer.",
+    ),
+    ("community", "tests/test_scenario_verification_method.py"): (
+        "M05/M08/K15/K17/A1-07",
+        "Exercise native HTTP issuance, publication and exact retry while checking that an operational observation grants no source-bound credit.",
+    ),
     ("community", "scripts/r05e_community_preservation_smoke.py"): (
         "M01/M02/K17/R07/R08",
         "Run the offline preservation smoke against the active package roots and verify the Lite public catalog alongside the preserved native operations.",
@@ -2832,6 +2854,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or (path in REFINEMENT_AMBIGUITY_DOCS and entry["id"].startswith("resource_candidates:"))
         or entry["id"] in {
+            "domain:core:src/okto_pulse/core/domain/verification_currentness.py#AuthenticatedVerificationResult",
             "gate_candidates:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py#RuntimeWorkerBoundaryGate.run",
             "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate",
             "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",

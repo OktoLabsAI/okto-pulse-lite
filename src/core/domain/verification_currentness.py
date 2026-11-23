@@ -142,6 +142,20 @@ class VerificationBasis(_ImmutableValue):
             raise VerificationCurrentnessError("verification_basis_invalid")
 
 
+class OperationalReplayBasis(_ImmutableValue):
+    """A verified runtime observation has a manifest identity and no code sources."""
+
+    manifest_sha256: Digest
+
+    @property
+    def sources(self) -> tuple[()]:
+        return ()
+
+    @property
+    def digest(self) -> str:
+        return hashlib.sha256(f"operational-http-replay:{self.manifest_sha256}".encode("ascii")).hexdigest()
+
+
 class VerificationReservation(_ImmutableValue):
     context: VerificationContext
     actor_id: Reference
@@ -161,7 +175,7 @@ class AuthenticatedVerificationResult(_ImmutableValue):
     actor_kind: Reference
     receipt_id: Reference
     evidence_sha256: Digest
-    basis: VerificationBasis
+    basis: VerificationBasis | OperationalReplayBasis
     outcome: VerificationOutcome
 
 
@@ -197,29 +211,39 @@ def result_from_authenticated_legacy_evidence(evidence, *, context: Verification
 
 def _normalize_authenticated_evidence(evidence, *, context, actor_id, actor_kind):
     try:
-        if evidence.get("evidence_class") == "verification_report":
+        evidence_class = evidence.get("evidence_class")
+        if evidence_class == "verification_report":
             from core.domain.verification_report import parse_verification_report
 
             report = parse_verification_report(evidence["verification_report"])
             if report.method != context.verification_method:
                 raise ValueError("method mismatch")
-            sources = tuple(VerificationSourceVersion(source_ref=s.reference, revision=s.revision)
-                            for s in report.sources)
+            basis = VerificationBasis(sources=tuple(
+                VerificationSourceVersion(source_ref=s.reference, revision=s.revision)
+                for s in report.sources
+            ))
             outcome = report.result
         else:
             if context.verification_method != "automated_test":
                 raise ValueError("method mismatch")
             attestation = evidence["execution_attestation"]
-            execution_basis = attestation["execution_basis"]
-            companions = execution_basis.get("companion_sources", [])
-            if not isinstance(companions, list) or len(companions) > 1:
-                raise ValueError("companion sources invalid")
-            sources = tuple(VerificationSourceVersion(source_ref=s["source_ref"], revision=s["revision"])
-                            for s in [execution_basis, *companions])
+            if (
+                evidence_class == "mcp_replay_manifest"
+                and "verification_context" in evidence
+                and "execution_basis" not in attestation
+            ):
+                basis = OperationalReplayBasis(manifest_sha256=attestation["manifest_sha256"].removeprefix("sha256:"))
+            else:
+                execution_basis = attestation["execution_basis"]
+                companions = execution_basis.get("companion_sources", [])
+                if not isinstance(companions, list) or len(companions) > 1:
+                    raise ValueError("companion sources invalid")
+                basis = VerificationBasis(sources=tuple(
+                    VerificationSourceVersion(source_ref=source["source_ref"], revision=source["revision"])
+                    for source in [execution_basis, *companions]
+                ))
+                basis.require_runner_shape()
             outcome = attestation["outcome"]
-        basis = VerificationBasis(sources=sources)
-        if context.verification_method == "automated_test":
-            basis.require_runner_shape()
         unsigned = {key: value for key, value in evidence.items() if key != "execution_receipt"}
         digest = hashlib.sha256(json.dumps(unsigned, ensure_ascii=False, sort_keys=True,
             separators=(",", ":"), allow_nan=False).encode("utf-8")).hexdigest()
