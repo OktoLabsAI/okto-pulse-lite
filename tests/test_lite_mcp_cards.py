@@ -16,6 +16,7 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
+from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
 from pulse_lite.adapters.sqlalchemy_models import (
     Board, Card, KnowledgeSnapshotRecord, LiteMutationReceiptRow, Spec, SpecKnowledgeBase,
 )
@@ -163,6 +164,48 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             assert not added.isError, added.content
             assert added.structuredContent["graph_impacts"] == [edge["source"], edge["target"]]
             assert (await mcp.call_tool_mcp("pulse_relation_save", edge)).structuredContent == added.structuredContent
+            spec_edge = {
+                "board_id": "work", "source": {"type": "spec", "id": "spec"},
+                "target": {"type": "spec", "id": "other"}, "relation_type": "precedes",
+                "operation": "add", "request_id": "edge", "expected_revision": 1, "expected_edition": 1,
+            }
+            reused = await mcp.call_tool_mcp("pulse_relation_save", spec_edge)
+            assert reused.isError, reused.structuredContent
+            assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            reused_correction = await mcp.call_tool_mcp("pulse_relation_save", {
+                **edge, "source": {"type": "bug", "id": edited_bug["card"]["id"]},
+                "target": {"type": "task", "id": task}, "relation_type": "corrects",
+                "expected_revision": edited_bug["revision"],
+            })
+            assert reused_correction.isError, reused_correction.structuredContent
+            assert reused_correction.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            spec_edge["request_id"] = "spec-edge"
+            spec_added = await mcp.call_tool_mcp("pulse_relation_save", spec_edge)
+            assert not spec_added.isError, spec_added.content
+            reused = await mcp.call_tool_mcp("pulse_relation_save", {
+                **edge, "request_id": spec_edge["request_id"],
+                "operation": "remove", "expected_revision": added.structuredContent["revision"],
+            })
+            assert reused.isError, reused.structuredContent
+            assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
+            assert (await mcp.call_tool_mcp("pulse_relation_save", spec_edge)).structuredContent == spec_added.structuredContent
+
+            # Reproduce receipts from a store that accepted the same public ID
+            # through both branches before this shared check existed.
+            legacy_remove = {
+                **spec_edge, "request_id": edge["request_id"], "operation": "remove",
+                "expected_revision": spec_added.structuredContent["revision"], "reason": "Remove the Spec dependency",
+            }
+
+            async def allow_legacy_receipts(*args, **kwargs):
+                return None
+
+            with monkeypatch.context() as legacy:
+                legacy.setattr(CommunityLiteProgressStore, "guard_relation_request", allow_legacy_receipts)
+                legacy_removed = await mcp.call_tool_mcp("pulse_relation_save", legacy_remove)
+                assert not legacy_removed.isError, legacy_removed.content
+            assert (await mcp.call_tool_mcp("pulse_relation_save", legacy_remove)).structuredContent == legacy_removed.structuredContent
+            assert (await mcp.call_tool_mcp("pulse_relation_save", edge)).structuredContent == added.structuredContent
             graph = await mcp.call_tool_mcp("pulse_read", {
                 "board_id": "work", "target_type": "lineage", "target_id": f"card:{test}", "profile": "dependencies",
             })
@@ -176,6 +219,19 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             assert not removed.isError, removed.content
             assert removed.structuredContent["revision"] > added.structuredContent["revision"]
             assert (await rest.get(f"/cards/{test}/dependencies")).json() == []
+
+            race = (
+                {**edge, "request_id": "cross-race", "expected_revision": removed.structuredContent["revision"]},
+                {**spec_edge, "request_id": "cross-race", "expected_revision": legacy_removed.structuredContent["revision"]},
+            )
+            attempts = await asyncio.gather(*(mcp.call_tool_mcp("pulse_relation_save", item) for item in race))
+            winner, = [index for index, attempt in enumerate(attempts) if not attempt.isError]
+            conflict = attempts[1 - winner].structuredContent["error"]
+            assert conflict["code"] == "CONFLICT" and conflict["details"]["reason"] == "request_id_reused"
+            replay = await mcp.call_tool_mcp("pulse_relation_save", race[winner])
+            assert replay.structuredContent == attempts[winner].structuredContent
+            dependencies = (await rest.get(f"/cards/{test}/dependencies")).json()
+            assert [card["id"] for card in dependencies] == ([task] if winner == 0 else [])
 
             original = lite_mcp_cards.read_entity
 

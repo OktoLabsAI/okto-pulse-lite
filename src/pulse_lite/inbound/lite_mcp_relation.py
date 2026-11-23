@@ -10,10 +10,11 @@ from core.application.use_cases.spec_dependencies import (
     AddSpecDependencyUseCase,
     RemoveSpecDependencyCommand,
     RemoveSpecDependencyUseCase,
+    _actor_type as spec_dependency_actor_type,
 )
 from core.domain.delivery_inventory import delivery_digest
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import CORRECTION_RECEIPT, RELATION_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_cards import save_card_dependency
 from pulse_lite.inbound.lite_mcp_corrections import save_correction
@@ -33,7 +34,7 @@ async def _link_discovery(arguments: dict, actor: ActorContext, uow: CommunityUn
     board_id, source, target = arguments["board_id"], arguments["source"], arguments["target"]
     board = await _accessible_board(board_id, actor, uow)
     key = {
-        "actor": actor, "board_id": board_id, "operation": "pulse_relation_save",
+        "actor": actor, "board_id": board_id, "operation": RELATION_RECEIPT,
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
     }
     replay = await uow.lite_progress.recall(**key)
@@ -73,27 +74,44 @@ async def save_relation(arguments: dict, actor: ActorContext, uow: CommunityUnit
     source = arguments["source"]
     target = arguments["target"]
     operation = arguments["operation"]
-    if arguments["relation_type"] == "corrects":
-        return await save_correction(arguments, actor, uow)
-    if arguments["relation_type"] == "feeds_ideation":
-        return await _link_discovery(arguments, actor, uow)
-    if arguments["relation_type"] == "precedes" and source["type"] in _CARD_SCOPES and target["type"] in _CARD_SCOPES:
-        return await save_card_dependency(arguments, actor, uow)
-    if arguments["relation_type"] != "precedes" or source["type"] != "spec" or target["type"] != "spec":
+    relation = arguments["relation_type"]
+    receipt_operation = RELATION_RECEIPT
+    if relation == "corrects":
+        handler = save_correction
+        receipt_operation = CORRECTION_RECEIPT
+    elif relation == "feeds_ideation":
+        handler = _link_discovery
+    elif relation == "precedes" and source["type"] in _CARD_SCOPES and target["type"] in _CARD_SCOPES:
+        handler = save_card_dependency
+    elif relation == "precedes" and source["type"] == target["type"] == "spec":
+        handler = None
+        receipt_operation = None
+    else:
         raise UnsupportedRelation("relation_binding_unavailable")
+
+    await uow.begin_write()
+    board_id = arguments["board_id"]
+    await _accessible_board(board_id, actor, uow)
+    request_id = arguments["request_id"]
+    native_key = f"lite-relation:{sha256(request_id.encode('utf-8')).hexdigest()}"
+    await uow.lite_progress.guard_relation_request(
+        actor=actor, board_id=board_id, request_id=request_id, native_key=native_key,
+        native_actor_type=spec_dependency_actor_type(actor), receipt_operation=receipt_operation,
+        native_action=operation if handler is None else None,
+    )
+    if handler is not None:
+        return await handler(arguments, actor, uow)
 
     # The public edge points from prerequisite to dependent. The native
     # command is addressed to the dependent Spec, whose version it advances.
-    request_id = sha256(arguments["request_id"].encode("utf-8")).hexdigest()
     scope = {
-        "board_id": arguments["board_id"],
+        "board_id": board_id,
         "spec_id": target["id"],
         "target_spec_id": source["id"],
         "expected_spec_version": int(arguments["expected_revision"]),
         "expected_spec_edition": int(arguments["expected_edition"]),
-        "idempotency_key": f"lite-relation:{request_id}",
+        "idempotency_key": native_key,
     }
-    await uow.begin_write()
     if operation == "add":
         result = await AddSpecDependencyUseCase().execute(
             AddSpecDependencyCommand(**scope), actor=actor, uow=uow, commit_changes=False,

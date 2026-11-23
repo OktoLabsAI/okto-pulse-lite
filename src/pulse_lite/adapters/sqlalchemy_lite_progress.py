@@ -21,7 +21,7 @@ from core.events.types import (
 from pulse_lite.adapters.sqlalchemy_models import (
     ActivityLog, AppSetting, Board, Card, Comment, DomainEventRow, Ideation, IdeationQAItem,
     LiteCardProgressRevisionRow, LiteCorrectiveLinkRow, LiteMutationReceiptRow,
-    LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecQAItem,
+    LiteProgressResultRow, QAItem, Refinement, RefinementQAItem, Spec, SpecDependencyOperation, SpecQAItem,
     VerificationScenarioStateRow,
 )
 from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVerificationCurrentnessStore
@@ -29,6 +29,10 @@ from pulse_lite.adapters.sqlalchemy_verification_currentness import CommunityVer
 
 class LiteMutationConflict(ValueError):
     """The caller must refresh its scope or choose a new request ID."""
+
+
+RELATION_RECEIPT = "pulse_relation_save"
+CORRECTION_RECEIPT = "pulse_relation_save.corrects"
 
 
 _LIFECYCLE_EVENTS = {
@@ -169,6 +173,36 @@ class CommunityLiteProgressStore:
         if row.request_digest != request_digest:
             raise LiteMutationConflict("request_id_reused")
         return row.response
+
+    async def guard_relation_request(
+        self, *, actor: ActorContext, board_id: str, request_id: str, native_key: str,
+        native_actor_type: str, receipt_operation: str | None, native_action: str | None,
+    ) -> None:
+        """Fence a public request ID across the existing relation receipt stores."""
+        lite_operations = set(await self.session.scalars(
+            select(LiteMutationReceiptRow.operation).where(
+                LiteMutationReceiptRow.board_id == board_id,
+                LiteMutationReceiptRow.actor_kind == actor.actor_kind,
+                LiteMutationReceiptRow.actor_id == actor.actor_id,
+                LiteMutationReceiptRow.operation.in_((RELATION_RECEIPT, CORRECTION_RECEIPT)),
+                LiteMutationReceiptRow.request_id == request_id,
+            )
+        ))
+        if receipt_operation in lite_operations:
+            return
+        native_actions = set(await self.session.scalars(
+            select(SpecDependencyOperation.operation).where(
+                SpecDependencyOperation.board_id == board_id,
+                SpecDependencyOperation.actor_id == actor.actor_id,
+                SpecDependencyOperation.actor_type == native_actor_type,
+                SpecDependencyOperation.operation.in_(("add", "remove")),
+                SpecDependencyOperation.idempotency_key == native_key,
+            )
+        ))
+        if native_action in native_actions:
+            return
+        if lite_operations or native_actions:
+            raise LiteMutationConflict("request_id_reused")
 
     def remember(
         self, *, actor: ActorContext, board_id: str, operation: str, request_id: str,

@@ -5,7 +5,7 @@ from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.mutation_permissions import card_requirement, entity_state
 from core.domain.delivery_inventory import delivery_digest
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import CORRECTION_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
@@ -77,7 +77,7 @@ async def save_correction(arguments: dict, actor: ActorContext, uow: CommunityUn
         await require_all(actor, card_requirement("card.entity.manage_dependencies", state=entity_state(origin)),
                           uow=uow, board_id=board_id)
     key = {
-        "actor": actor, "board_id": board_id, "operation": "pulse_relation_save.corrects",
+        "actor": actor, "board_id": board_id, "operation": CORRECTION_RECEIPT,
         "request_id": arguments["request_id"],
         "request_digest": delivery_digest({**arguments, "expected_revision": expected}),
     }

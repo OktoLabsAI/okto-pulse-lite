@@ -18,7 +18,7 @@ from core.models.schemas import CardCreate, CardUpdate
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.application.errors import CardOperationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import RELATION_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_progress import _Target, _accessible_board, _guide, _target
@@ -135,7 +135,7 @@ async def save_card_dependency(arguments: dict, actor: ActorContext, uow: Commun
     board_id, source, target = (arguments[field] for field in ("board_id", "source", "target"))
     board = await _accessible_board(board_id, actor, uow)
     key = {
-        "actor": actor, "board_id": board_id, "operation": "pulse_relation_save",
+        "actor": actor, "board_id": board_id, "operation": RELATION_RECEIPT,
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
     }
     replay = await uow.lite_progress.recall(**key)

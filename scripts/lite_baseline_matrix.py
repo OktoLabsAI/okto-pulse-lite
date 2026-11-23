@@ -1651,7 +1651,7 @@ FILE_DELTAS = {
     ),
     ("community", "tests/test_skm_spec_dependency_persistence.py"): (
         "M02/R08/K04/K15/K17",
-        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions.",
+        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove.",
     ),
     ("community", "tests/test_skm_spec_dependency_schema.py"): (
         "M05/M08/K15",
@@ -2689,6 +2689,11 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = "CHECKPOINT native archive and restore impacts and replay; tests/test_lite_mcp_retire.py"
         elif name == "submit_spec_validation":
             verification = "PASS native conclusion, currentness and replay; tests/test_lite_completion.py"
+        if name in {
+            "add_card_dependency", "remove_card_dependency", "add_spec_dependency",
+            "remove_spec_dependency", "link_story_to_ideation",
+        }:
+            verification += "; inventory/r5-mcp-relation-idempotency-verification.json"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

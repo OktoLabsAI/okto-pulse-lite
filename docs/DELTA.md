@@ -410,6 +410,13 @@ the same transaction as its content. A `precedes` edge between Cards
 uses the same native add and remove commands. Native changes to the
 dependency graph advance the dependent Card's revision for both tools.
 
+`pulse_relation_save` checks the Board and actor's existing request IDs
+across the native Spec dependency ledger and the Lite relation receipts.
+Reusing an ID across relation writers or across native Spec add and remove
+returns `request_id_reused`. Exact retries use their original writer and
+receipt, including when an older store contains an acceptance in each ledger.
+[Relation idempotency evidence](../inventory/r5-mcp-relation-idempotency-verification.json).
+
 `pulse_knowledge_search` reuses the native canonical graph and global
 discovery index for semantic search and the Knowledge Workspace reader
 for an explicit entity scope. The global path filters search to the key's

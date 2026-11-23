@@ -30382,7 +30382,8 @@
     "files:community:tests/test_skm_spec_dependency_persistence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-dependency-rest.json"
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-mcp-relation-idempotency-verification.json"
       ]
     },
     "files:community:tests/test_skm_spec_dependency_postgresql.py": {
@@ -48462,7 +48463,8 @@
     "mcp_tools:core:okto_pulse_add_card_dependency": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-mcp-relation-idempotency-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_choice_comment": {
@@ -48519,7 +48521,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-mcp-relation-idempotency-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_spec_knowledge": {
@@ -49528,7 +49531,8 @@
     "mcp_tools:core:okto_pulse_link_story_to_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-mcp-relation-idempotency-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_task": {
@@ -49903,14 +49907,16 @@
     "mcp_tools:core:okto_pulse_remove_card_dependency": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-mcp-relation-idempotency-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_remove_spec_dependency": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-mcp-relation-idempotency-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_remove_spec_entity": {

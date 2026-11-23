@@ -549,6 +549,12 @@ async def test_lite_spec_precedence_uses_the_native_graph_revision_and_receipts(
             relation = added.structuredContent["relation"]
             assert relation == {"id": relation["id"], "type": "precedes", "operation": "add", "source": source, "target": target}
             assert (await save(add)).structuredContent == added.structuredContent
+            same_key_remove = await save({
+                **add, "operation": "remove", "expected_revision": 2,
+                "reason": "This would change the committed request.",
+            })
+            assert same_key_remove.isError, same_key_remove.structuredContent
+            assert same_key_remove.structuredContent["error"]["details"]["reason"] == "request_id_reused"
 
             graph = await client.call_tool_mcp("pulse_read", graph_request)
             assert not graph.isError, graph.content

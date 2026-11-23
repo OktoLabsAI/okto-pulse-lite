@@ -1044,6 +1044,16 @@ The installed REST and MCP contract audits returned the same declarations
 as the previous wheel. A46 and A47 remain partial across all entry points.
 [Resource retry and concurrency evidence](inventory/r5-resource-replay-verification.json).
 
+The current 21-case MCP suite passed before the relation-specific audit.
+The added controls reproduced two accepted request ID collisions between
+the Card and Spec writers and between native Spec add and remove. The
+correction checks their existing receipts in the write transaction. A
+concurrent Card and Spec request with the same new ID committed one
+write and returned `request_id_reused` for the other. Exact retries of both
+historical receipts remained recoverable in a store with a prior collision.
+The 26-case source regression and the installed relation cases passed.
+[Relation retry and concurrency evidence](inventory/r5-mcp-relation-idempotency-verification.json).
+
 The focused archive control reproduced five unexpected `NOT_FOUND`
 responses when retrying committed MCP requests. Progress, corrective
 relations, structured Spec children and resources now return those receipts

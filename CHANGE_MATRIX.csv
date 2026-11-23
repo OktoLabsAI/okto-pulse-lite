@@ -6808,7 +6808,7 @@ files:community:tests/test_skb_b14_kg_health.py,community,tests/test_skb_b14_kg_
 files:community:tests/test_skb_b14_policy_constraint_projection.py,community,tests/test_skb_b14_policy_constraint_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_skb_b14_unlink_rest_authorization.py,community,tests/test_skb_b14_unlink_rest_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_skm_consistent_read_uow.py,community,tests/test_skm_consistent_read_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_skm_spec_dependency_persistence.py,community,tests/test_skm_spec_dependency_persistence.py,,MODIFY,M02/R08/K04/K15/K17,Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions.
+files:community:tests/test_skm_spec_dependency_persistence.py,community,tests/test_skm_spec_dependency_persistence.py,,MODIFY,M02/R08/K04/K15/K17,Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove.
 files:community:tests/test_skm_spec_dependency_postgresql.py,community,tests/test_skm_spec_dependency_postgresql.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_skm_spec_dependency_rest.py,community,tests/test_skm_spec_dependency_rest.py,,MODIFY,M02/K15/K17,Verify legacy records without audit snapshots preserve their response shape.
 files:community:tests/test_skm_spec_dependency_schema.py,community,tests/test_skm_spec_dependency_schema.py,,MODIFY,M05/M08/K15,Check the dependency census remains unique in the revised trigger manifest.
