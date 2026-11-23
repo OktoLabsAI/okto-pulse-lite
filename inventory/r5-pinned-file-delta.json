@@ -1,17 +1,17 @@
 {
-  "candidate_commit": "62d3c650a6ddc44fe0dbad0d0224a61e67da5358",
-  "change_matrix_git_blob": "8882a281d11c92de26dd772d51e343c480d5dddf",
+  "candidate_commit": "d16b387100382d5c26c8d5bfca28aae047d66901",
+  "change_matrix_git_blob": "a2d005914d172e51b0e127bc5aee1d1f55b8a53b",
   "pinned_git_files": 5338,
   "pinned_file_outcomes": {
     "KEEP": {
       "identical": 1953,
-      "recorded_namespace_rewrite": 1660
+      "recorded_namespace_rewrite": 1659
     },
     "MODIFY": {
       "changed": 128,
       "recorded_namespace_rewrite": 863,
       "identical": 317,
-      "further_changes_after_namespace_rewrite": 387,
+      "further_changes_after_namespace_rewrite": 388,
       "destination_missing": 30
     }
   },
@@ -105,6 +105,12 @@
   ],
   "stale_file_review_ids": [],
   "scope": "Git modes and blobs at the pinned source paths and established destinations. Namespace rewrites are checked against the existing relocation manifest. Semantic equivalence and authorized changes beyond those rewrites require separate evidence.",
+  "completed_m01_review": {
+    "prior_candidate_commit": "4633c9a1ab1d93afcc7a0a7eb788f8bdae02986b",
+    "verified_files": 84,
+    "specific_authority_assignments": 58,
+    "evidence": "inventory/r5-m01-file-review.json"
+  },
   "retained_test_delta_review": {
     "prior_candidate_commit": "8c95b340b703599a81f458862d1d8c62cff354a1",
     "reviewed_file_count": 34,
@@ -603,11 +609,5 @@
       }
     ],
     "scope": "Compare test sources after the recorded namespace rewrite. This review classified edits and found no removed test declarations in these 34 files."
-  },
-  "completed_m01_review": {
-    "prior_candidate_commit": "4633c9a1ab1d93afcc7a0a7eb788f8bdae02986b",
-    "verified_files": 84,
-    "specific_authority_assignments": 58,
-    "evidence": "inventory/r5-m01-file-review.json"
   }
 }

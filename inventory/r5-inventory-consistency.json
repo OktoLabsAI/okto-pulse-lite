@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "3306b52be3e4160a5775c29bcb63155e745b7646b3b1fac7cc1bb4b2167b554d",
+  "matrix_sha256": "f0b66dd7e45231ba2588d1c1245f79fc635e0bc62712db0015944426b33bc533",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,17 +34,19 @@
   },
   "matrix_rows": 30331,
   "matrix_dispositions": {
-    "KEEP": 26466,
-    "MODIFY": 3862,
+    "KEEP": 26464,
+    "MODIFY": 3864,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 805,
+    "MODIFY": 807,
     "KEEP": 2199,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 66,
+  "distinct_evidence_paths": 67,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
+  "candidate_commit": "d16b387100382d5c26c8d5bfca28aae047d66901",
+  "rows_without_evidence_links": 27322,
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
     "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
@@ -79,7 +81,5 @@
   "transplant_recheck": {
     "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
     "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
-  },
-  "candidate_commit": "62d3c650a6ddc44fe0dbad0d0224a61e67da5358",
-  "rows_without_evidence_links": 27324
+  }
 }
