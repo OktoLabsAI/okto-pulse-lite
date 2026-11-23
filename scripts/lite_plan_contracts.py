@@ -12,6 +12,8 @@ from lite_baseline_matrix import (
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
     BOARD_OVERVIEW_TRANSPORT_TEST,
     CARD_CONTEXT_TRANSPORT_TEST,
+    KNOWLEDGE_DETAIL_TOOLS,
+    KNOWLEDGE_DETAIL_TRANSPORT_TEST,
     CARD_READ_TRANSPORT_TEST,
     CHECKLIST_TRANSPORT_EVIDENCE,
     DESIGN_SYSTEM_TRANSPORT_TEST,
@@ -1206,7 +1208,7 @@ def input_for(models: dict, tools: dict) -> dict:
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
             "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "evaluations", "context", "allowed_transitions", "history", "overview"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview"),
             "include": array(choices(*BOARD_OVERVIEW_COLLECTIONS), minItems=1, maxItems=4, uniqueItems=True),
             "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
             "current_status": IDENTIFIER,
@@ -1274,7 +1276,18 @@ def input_for(models: dict, tools: dict) -> dict:
                     "properties": {"target_type": constant("resource")},
                     "required": ["scope_ref", "resource_type"],
                 },
-                "else": {"not": {"anyOf": [{"required": ["scope_ref"]}, {"required": ["resource_type"]}]}},
+                "else": {
+                    "not": {"required": ["resource_type"]},
+                    "if": {"properties": {"profile": constant("knowledge")}, "required": ["profile"]},
+                    "then": {
+                        "properties": {
+                            "target_type": constant("resource"),
+                            "scope_ref": resource_scope(*RESOURCE_PARENT_TYPES["knowledge"], "card"),
+                        },
+                        "required": ["scope_ref"],
+                    },
+                    "else": {"not": {"required": ["scope_ref"]}},
+                },
             },
             {
                 "if": {"properties": {"profile": constant("project")}, "required": ["profile"]},
@@ -1345,7 +1358,7 @@ def input_for(models: dict, tools: dict) -> dict:
             {
                 "if": {"properties": {"target_type": constant("resource")}, "required": ["target_type"]},
                 "then": {
-                    "required": ["target_id"], "properties": {"profile": choices("full", "native")},
+                    "required": ["target_id"], "properties": {"profile": choices("full", "native", "knowledge")},
                     "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]},
                 },
             },
@@ -1474,6 +1487,18 @@ def lite_models() -> dict:
         "scope_ref": closed({"type": choices(*QUESTION_SCOPE_TYPES), "id": IDENTIFIER}, "type", "id"),
         "revision": {"anyOf": [REVISION, IDENTIFIER]},
     }
+    knowledge_fields = {
+        "id": IDENTIFIER, "title": nullable({"type": "string"}), "description": nullable({"type": "string"}),
+        "mime_type": TEXT, "content": nullable({"type": "string"}), "content_hash": SHA256,
+        "governance": closed({
+            "authority": constant("advisory"), "metadata_status": choices("complete", "omitted"),
+            "missing_fields": array(TEXT), "metadata": nullable({"type": "object"}),
+        }, "authority", "metadata_status", "missing_fields", "metadata"),
+    }
+    knowledge_assignment = {
+        "assignment_id": IDENTIFIER, "mode": nullable(TEXT), "state": nullable(TEXT),
+        "stale": BOOLEAN, "origin_class": nullable(TEXT),
+    }
     return {
         # SpecCreate exposes free-form objects for these rows. Use the typed
         # fields from SpecTextRequirement and TechnicalRequirement in the UI.
@@ -1485,6 +1510,16 @@ def lite_models() -> dict:
             "verification": nullable(ref("RequirementVerification")),
         }, "text"),
         "LiteEntityReference": closed({"type": IDENTIFIER, "id": IDENTIFIER}, "type", "id"),
+        "LiteKnowledgeDetail": closed({
+            **knowledge_fields,
+            **dict.fromkeys((
+                "ideation_id", "refinement_id", "spec_id", "card_id", "story_id", "source",
+                "source_type", "source_id", "source_title", "source_kb_id", "root_source_kb_id",
+                "immediate_parent_kb_id", "created_by", "created_at", "updated_at",
+            ), {"type": "string"}),
+            "source_version": {"type": ["string", "integer"]},
+            "knowledge_assignment": closed(knowledge_assignment, *knowledge_assignment),
+        }, *knowledge_fields),
         "LiteDesignSystemItem": closed({
             "id": IDENTIFIER, "scope": choices("global", "inline"), "board_id": nullable(IDENTIFIER),
             "title": TEXT, "version": {"type": "integer", "minimum": 1},
@@ -1891,7 +1926,8 @@ def output_for() -> dict:
             "result": {"anyOf": [
                 entity, thread, ref("LineageResponse"), ref("LiteDependencyGraph"), ref("LiteBoardContext"), ref("LiteOperationalResource"),
                 ref("LiteKnowledgeProposal"), ref("LiteLifecycleState"), ref("LiteDesignSystemItem"),
-                planning_context, card_context, compact_card_detail, board_overview_result, ref("AllowedTransitionsResponse"),
+                planning_context, card_context, compact_card_detail, board_overview_result, ref("LiteKnowledgeDetail"),
+                ref("AllowedTransitionsResponse"),
                 *(closed({**history_page, f"{kind}_id": IDENTIFIER}, *history_page, f"{kind}_id")
                   for kind in PLANNING_HISTORY_TOOLS.values()),
                 closed({"evaluation": evaluation_history_item}, "evaluation"), closed(evaluation_page, *evaluation_page),
@@ -1965,6 +2001,17 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    read_fields = fields["pulse_read"]
+    success["pulse_read"] = closed(
+        {**read_fields, "profile": constant("knowledge")}, *read_fields,
+        allOf=[{
+            "if": {"required": ["profile"]},
+            "then": {"properties": {
+                "result": ref("LiteKnowledgeDetail"), "revision": SHA256,
+                "provenance": array(resource_scope(*RESOURCE_PARENT_TYPES["knowledge"], "card"), minItems=1, maxItems=1),
+            }},
+        }],
+    )
     list_fields = fields["pulse_list"]
     native_board_pages = []
     for kind, item in native_board_items.items():
@@ -2387,6 +2434,17 @@ def main() -> None:
                 old_envelope_names_requiring_field_mapping=[], lite_field_mapping={},
                 lite_selectors={"entity_type": "board", "projection": "native"},
                 verification=BOARD_DIRECTORY_TRANSPORT_TEST,
+            )
+        if short_name in KNOWLEDGE_DETAIL_TOOLS:
+            kind = KNOWLEDGE_DETAIL_TOOLS[short_name]
+            fields = {"board_id": "board_id", f"{kind}_id": "scope_ref.id", "knowledge_id": "target_id"}
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[], lite_field_mapping=fields,
+                lite_selectors={"target_type": "resource", "profile": "knowledge", "scope_ref.type": kind},
+                lite_result_mapping={"knowledge" if kind == "card" else "$": "result"},
+                verification=KNOWLEDGE_DETAIL_TRANSPORT_TEST,
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))

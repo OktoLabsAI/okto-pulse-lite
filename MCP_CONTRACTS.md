@@ -181,6 +181,17 @@ hits carry the effective scope and the native revision when available.
 Graph hits and unstamped resources carry a content fingerprint. A cursor
 is valid for the same query, scope and result revisions.
 
+## Knowledge detail
+
+Use `pulse_read` with `target_type: "resource"`, `profile: "knowledge"`,
+the Knowledge ID as `target_id` and `scope_ref` naming the Ideation,
+Refinement, Spec or Card. Set `scope_ref.type` to `card` for Task, Test
+and Bug items. The result includes the body, MIME type, content hash and
+governance. For an effective Spec or Card item, it also carries any native
+source and assignment metadata. The response includes `profile: "knowledge"`
+and a revision identifying the returned projection.
+[Field mappings and transport evidence](inventory/r5-knowledge-detail-transport-parity.json).
+
 ## Knowledge proposals
 
 Use `pulse_knowledge_propose` with a board, `scope_ref`, a title and body,

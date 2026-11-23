@@ -41666,7 +41666,8 @@
         "inventory/r5-card-read-transport-parity.json",
         "inventory/r5-board-entity-list-transport-parity.json",
         "inventory/r5-board-overview-transport-parity.json",
-        "inventory/r5-board-directory-transport-parity.json"
+        "inventory/r5-board-directory-transport-parity.json",
+        "inventory/r5-knowledge-detail-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -41680,7 +41681,8 @@
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
         "inventory/r5-resource-replay-verification.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-knowledge-detail-transport-parity.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
@@ -49153,7 +49155,8 @@
     "mcp_tools:core:okto_pulse_get_card_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-detail-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_card_knowledge_propagation": {
@@ -49270,7 +49273,8 @@
     "mcp_tools:core:okto_pulse_get_ideation_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-detail-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_ideation_snapshot": {
@@ -49335,7 +49339,8 @@
     "mcp_tools:core:okto_pulse_get_refinement_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-detail-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_refinement_snapshot": {
@@ -49408,7 +49413,8 @@
     "mcp_tools:core:okto_pulse_get_spec_knowledge": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-detail-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_spec_validation_cycle": {

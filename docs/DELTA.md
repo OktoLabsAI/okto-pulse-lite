@@ -417,6 +417,11 @@ and realm. It returns the native identity and Board fields using a scoped
 SQL count and a bounded read from the same snapshot.
 [Board directory evidence](../inventory/r5-board-directory-transport-parity.json).
 
+The Lite Knowledge detail profile uses the native single-item readers for
+Ideation, Refinement, Spec and Card. It carries the body, fingerprint,
+governance and effective source metadata.
+[Knowledge detail evidence](../inventory/r5-knowledge-detail-transport-parity.json).
+
 `pulse_read` with `profile: "allowed_transitions"` uses the native Core
 lifecycle registry for Story, Ideation, Refinement, Spec, Card and executable
 scenario transitions. It supports entity-scoped previews and status-only

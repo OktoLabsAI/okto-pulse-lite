@@ -6769,10 +6769,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "knowledge_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -6788,7 +6785,20 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-detail-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "scope_ref.id",
+      "knowledge_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "resource",
+      "profile": "knowledge",
+      "scope_ref.type": "card"
+    },
+    "lite_result_mapping": {
+      "knowledge": "result"
+    }
   },
   "okto_pulse_get_card_knowledge_propagation": {
     "destination": "REST/UI-only",
@@ -7688,10 +7698,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ideation_id",
-      "knowledge_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -7707,7 +7714,20 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-detail-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "ideation_id": "scope_ref.id",
+      "knowledge_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "resource",
+      "profile": "knowledge",
+      "scope_ref.type": "ideation"
+    },
+    "lite_result_mapping": {
+      "$": "result"
+    }
   },
   "okto_pulse_get_ideation_snapshot": {
     "destination": "REST/UI-only",
@@ -8116,10 +8136,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "knowledge_id",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -8135,7 +8152,20 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-detail-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "refinement_id": "scope_ref.id",
+      "knowledge_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "resource",
+      "profile": "knowledge",
+      "scope_ref.type": "refinement"
+    },
+    "lite_result_mapping": {
+      "$": "result"
+    }
   },
   "okto_pulse_get_refinement_snapshot": {
     "destination": "REST/UI-only",
@@ -8688,10 +8718,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "knowledge_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -8707,7 +8734,20 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-detail-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "scope_ref.id",
+      "knowledge_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "resource",
+      "profile": "knowledge",
+      "scope_ref.type": "spec"
+    },
+    "lite_result_mapping": {
+      "$": "result"
+    }
   },
   "okto_pulse_get_spec_validation_cycle": {
     "destination": "pulse_next",

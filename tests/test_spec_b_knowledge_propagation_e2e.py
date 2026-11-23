@@ -1042,9 +1042,13 @@ async def test_ts_f9c3c8e0_drop_survives_reconcilers_and_source_delete(
 async def test_traceability_reports_native_card_knowledge_selection(
     spec_b_runtime: _Runtime, monkeypatch: pytest.MonkeyPatch, mode: str,
 ) -> None:
+    from fastmcp import Client
+
+    from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
     from pulse_lite.adapters.sqlalchemy_traceability_read_model import (
         build_traceability_report,
     )
+    from pulse_lite.inbound.lite_mcp_access import _BOARD_OPERATIONS
     from core.application.effective_knowledge_read import load_effective_card_knowledge
 
     runtime = spec_b_runtime
@@ -1081,6 +1085,30 @@ async def test_traceability_reports_native_card_knowledge_selection(
         effective = await load_effective_card_knowledge(uow.services, card)
     expected_ids = {item["id"] for item in effective}
     assert len(expected_ids) == (0 if mode == "drop" else 1)
+
+    async def resolve_actor(board_id):
+        if board_id == BOARD_ID:
+            return ActorContext(ACTOR_ID, "mcp", actor_kind="agent", board_id=BOARD_ID, realm_id="local",
+                                permissions=_BOARD_OPERATIONS)
+        return None
+
+    async with Client(build_lite_mcp_host(resolve_actor, lambda actor: runtime.uow_factory(actor=actor))) as lite:
+        request = {
+            "board_id": BOARD_ID, "target_type": "resource", "profile": "knowledge",
+            "scope_ref": {"type": "card", "id": card_id},
+        }
+        for identity in expected_ids:
+            native = json.loads(await mcp_server.okto_pulse_get_card_knowledge.fn(
+                board_id=BOARD_ID, card_id=card_id, knowledge_id=identity,
+            ))
+            read = await lite.call_tool_mcp("pulse_read", {**request, "target_id": identity})
+            assert not read.isError, read.content
+            assert read.structuredContent["result"] == native["knowledge"]
+            assert read.structuredContent["provenance"] == [request["scope_ref"]]
+        for unselected in set(roots) - expected_ids:
+            refused = await lite.call_tool_mcp("pulse_read", {**request, "target_id": unselected})
+            assert refused.isError and refused.structuredContent["error"]["code"] == "NOT_FOUND", refused.content
+
     async with runtime.sessions() as session:
         full = await build_traceability_report(
             session, BOARD_ID, spec_id=spec_id, include_artifacts=True,

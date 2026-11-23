@@ -139,6 +139,17 @@ exposes their resource references. Refresh copies through the existing REST
 operations. Source authoring and content access continue through the routes above.
 [Architecture and mockup transport evidence](../inventory/r5-architecture-resource-transport.json).
 
+## Knowledge detail
+
+`okto_pulse_get_ideation_knowledge`, `okto_pulse_get_refinement_knowledge`,
+`okto_pulse_get_spec_knowledge` and `okto_pulse_get_card_knowledge` use
+`pulse_read(target_type=resource, profile=knowledge)`. The parent ID
+becomes `scope_ref.id`, the parent kind becomes `scope_ref.type`, and
+`knowledge_id` becomes `target_id`. The native Knowledge object is
+returned under `result`, including the Card tool's former `knowledge`
+object. Lite adds `profile`, `revision` and the parent `provenance`.
+[Field mappings and transport evidence](../inventory/r5-knowledge-detail-transport-parity.json).
+
 ## Guideline revisions, adoption and assessments
 
 The retained REST paths use the original closed policy contracts. The

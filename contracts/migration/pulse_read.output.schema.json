@@ -1199,6 +1199,9 @@
               ]
             },
             {
+              "$ref": "#/$defs/LiteKnowledgeDetail"
+            },
+            {
               "$ref": "#/$defs/AllowedTransitionsResponse"
             },
             {
@@ -2245,6 +2248,9 @@
           "items": {
             "$ref": "#/$defs/LiteEntityReference"
           }
+        },
+        "profile": {
+          "const": "knowledge"
         }
       },
       "additionalProperties": false,
@@ -2252,6 +2258,55 @@
         "result",
         "revision",
         "provenance"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "profile"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "$ref": "#/$defs/LiteKnowledgeDetail"
+              },
+              "revision": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "provenance": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "ideation",
+                        "refinement",
+                        "spec",
+                        "card"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        }
       ]
     },
     {
@@ -8802,6 +8857,208 @@
       ],
       "title": "LiteGuidelineContext",
       "type": "object"
+    },
+    "LiteKnowledgeDetail": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mime_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "governance": {
+          "type": "object",
+          "properties": {
+            "authority": {
+              "const": "advisory"
+            },
+            "metadata_status": {
+              "type": "string",
+              "enum": [
+                "complete",
+                "omitted"
+              ]
+            },
+            "missing_fields": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "metadata": {
+              "anyOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "authority",
+            "metadata_status",
+            "missing_fields",
+            "metadata"
+          ]
+        },
+        "ideation_id": {
+          "type": "string"
+        },
+        "refinement_id": {
+          "type": "string"
+        },
+        "spec_id": {
+          "type": "string"
+        },
+        "card_id": {
+          "type": "string"
+        },
+        "story_id": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string"
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "source_title": {
+          "type": "string"
+        },
+        "source_kb_id": {
+          "type": "string"
+        },
+        "root_source_kb_id": {
+          "type": "string"
+        },
+        "immediate_parent_kb_id": {
+          "type": "string"
+        },
+        "created_by": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "knowledge_assignment": {
+          "type": "object",
+          "properties": {
+            "assignment_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "state": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "stale": {
+              "type": "boolean"
+            },
+            "origin_class": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "assignment_id",
+            "mode",
+            "state",
+            "stale",
+            "origin_class"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "description",
+        "mime_type",
+        "content",
+        "content_hash",
+        "governance"
+      ]
     },
     "LiteKnowledgeProposal": {
       "type": "object",

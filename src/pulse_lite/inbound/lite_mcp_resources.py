@@ -1,4 +1,4 @@
-"""Board-scoped authoring and preview of the native project resources."""
+"""Board-scoped authoring and reads for native project resources."""
 
 from base64 import b64decode
 from binascii import Error as Base64Error
@@ -8,6 +8,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
+from core.application.knowledge_propagation_projection import project_knowledge_propagation_error
 from core.application.use_cases.architecture_crud import (
     CreateArchitectureCommand,
     CreateArchitectureUseCase,
@@ -19,12 +20,17 @@ from core.application.use_cases.architecture_crud import (
 from core.application.use_cases.authorization import PermissionRequirement, require_all
 from core.application.use_cases.base import ActorContext, ConflictError, EntityNotFoundError
 from core.application.use_cases.mcp_collaboration import McpUploadAttachmentCommand, McpUploadAttachmentUseCase
+from core.application.use_cases.mcp_ideation_crud import McpGetIdeationKnowledgeCommand, McpGetIdeationKnowledgeUseCase
 from core.application.use_cases.mcp_mockups_copy_lists import (
     McpAddScreenMockupUseCase,
+    McpGetCardKnowledgeCommand,
+    McpGetCardKnowledgeUseCase,
     McpScreenMockupCommand,
     McpUpdateScreenMockupUseCase,
 )
+from core.application.use_cases.mcp_refinement_crud import McpGetRefinementKnowledgeCommand, McpGetRefinementKnowledgeUseCase
 from core.application.use_cases.mutation_permissions import card_requirement, entity_state
+from core.application.use_cases.spec_crud import GetSpecKnowledgeCommand, GetSpecKnowledgeUseCase
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
 from core.domain.knowledge_governance import KnowledgeGovernanceInvalidMetadata
@@ -39,12 +45,15 @@ from core.models.schemas import (
     SpecKnowledgeCreate,
     SpecKnowledgeUpdate,
 )
+from core.ports.knowledge_propagation import KnowledgePropagationPortError
 from core.services.architecture import (
     ArchitecturePayloadValidationError,
     ArchitecturePropagationBlocked,
     ArchitectureVersionConflict,
     ArchitectureWarningAcknowledgementRequired,
 )
+from core.services.knowledge_governance_projection import serialize_knowledge_base
+from core.services.knowledge_propagation import KnowledgePropagationServiceError
 from core.application.errors import CardOperationError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -263,6 +272,51 @@ async def read_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     item = await _load_resource(target, kind, arguments["target_id"], actor, uow)
     result = item.response(board_id=board_id, scope_ref=scope_ref, kind=kind)
     return {"result": result, "revision": item.revision, "provenance": [scope_ref]}
+
+
+async def read_knowledge_detail(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    board_id, scope, knowledge_id = arguments["board_id"], arguments["scope_ref"], arguments["target_id"]
+    kind, parent_id = scope["type"], scope["id"]
+    await uow.begin_consistent_read()
+    await _accessible_board(board_id, actor, uow)
+    permission = "card.entity.read" if kind == "card" else f"{kind}.knowledge.read"
+    await require_all(actor, PermissionRequirement(permission), uow=uow, board_id=board_id)
+    try:
+        if kind == "card":
+            found = await McpGetCardKnowledgeUseCase().execute(
+                McpGetCardKnowledgeCommand(board_id, parent_id, knowledge_id), actor=actor, uow=uow,
+            )
+            result = found.payload["knowledge"]
+        elif kind == "spec":
+            found = await GetSpecKnowledgeUseCase().execute(
+                GetSpecKnowledgeCommand(parent_id, knowledge_id), actor=actor, uow=uow,
+            )
+            result = serialize_knowledge_base(found.knowledge)
+        else:
+            if kind == "ideation":
+                found = await McpGetIdeationKnowledgeUseCase().execute(
+                    McpGetIdeationKnowledgeCommand(parent_id, board_id, knowledge_id), actor=actor, uow=uow,
+                )
+            else:
+                found = await McpGetRefinementKnowledgeUseCase().execute(
+                    McpGetRefinementKnowledgeCommand(parent_id, board_id, knowledge_id), actor=actor, uow=uow,
+                )
+            if found.kb_not_found:
+                raise EntityNotFoundError("resource", knowledge_id)
+            result = serialize_knowledge_base(found.kb)
+    except KnowledgeGovernanceInvalidMetadata as exc:
+        raise LiteToolError(
+            "STORE_INCOMPATIBLE", exc.code, "Stored Knowledge governance metadata is invalid.",
+            details={"issues": exc.to_error_dict()["issues"]},
+        ) from exc
+    except (KnowledgePropagationPortError, KnowledgePropagationServiceError) as exc:
+        error = project_knowledge_propagation_error(exc)
+        retryable = error["retryable"] is True
+        raise LiteToolError(
+            "CONFLICT" if retryable else "STORE_INCOMPATIBLE",
+            exc.code, "The effective Knowledge source is unavailable.", retryable=retryable,
+        ) from exc
+    return {"profile": "knowledge", "result": result, "revision": delivery_digest(result), "provenance": [scope]}
 
 
 async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:

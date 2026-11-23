@@ -797,6 +797,10 @@ KNOWLEDGE_CREATION_REST = {
 KNOWLEDGE_CREATION_TEST = (
     "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
 )
+KNOWLEDGE_DETAIL_TOOLS = {
+    f"get_{kind}_knowledge": kind for kind in ("ideation", "refinement", "spec", "card")
+}
+KNOWLEDGE_DETAIL_TRANSPORT_TEST = "inventory/r5-knowledge-detail-transport-parity.json"
 DISCOVERY_DETAIL_REST = {
     f"get_{kind}": f"GET:/api/v1/{kind}s/{{{kind}_id}}"
     for kind in ("ideation", "refinement")
@@ -813,6 +817,7 @@ LITE_MCP_FILE_DELTAS = {
         "Dispatch scoped Design System catalog, Spec evaluations, allowed transitions and native Card and planning contexts through pulse_read. "
         "Expose bounded native change history in pulse_read. "
         "Expose native Board overview counts and bounded collection previews in pulse_read. "
+        "Expose native Knowledge detail for Ideations, Refinements, Specs and Cards in pulse_read. "
         "Dispatch native Board entities, Cards and Spec collections through the paginated Lite list. "
         "Expose the authenticated credential's Board directory through pulse_list. "
         "Advertise author-owned comment and Spec evaluation mutations.",
@@ -822,7 +827,8 @@ LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
 LITE_RESOURCE_SAVE_AUTHORITY = "M02/K09/K15/K17/A1-08/A1-09/A1-10"
 LITE_RESOURCE_SAVE_DESCRIPTION = (
     "Preserve native Knowledge governance errors and replay committed resource writes after checking scope access. "
-    "Read governed architecture and mockup snapshots on Cards through the scoped native resource profile."
+    "Read governed architecture and mockup snapshots on Cards through the scoped native resource profile. "
+    "Read native Knowledge bodies and governance for Ideations, Refinements, Specs and Cards."
 )
 LITE_REST_DESTINATIONS = {
     **{
@@ -3056,6 +3062,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification = f"CHECKPOINT native Board totals and effective Design System with paginated previews; {BOARD_OVERVIEW_TRANSPORT_TEST}"
         elif name == "list_my_boards":
             verification = f"CHECKPOINT native credential-scoped Board membership, identity and bounded pages; {BOARD_DIRECTORY_TRANSPORT_TEST}"
+        elif name in KNOWLEDGE_DETAIL_TOOLS:
+            verification = f"CHECKPOINT native scoped Knowledge body, fingerprint, governance and assignment; {KNOWLEDGE_DETAIL_TRANSPORT_TEST}"
         elif name == "get_allowed_transitions":
             verification = f"CHECKPOINT canonical lifecycle discovery with scoped policy previews; {ALLOWED_TRANSITIONS_TRANSPORT_TEST}"
         elif name in NATIVE_SPEC_REQUIREMENT_LISTS or name == "list_test_scenarios":
@@ -3382,7 +3390,7 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         })
     matrix.append({
         "id": f"files:lite:{LITE_RESOURCE_SAVE_FILE}", "repository": "lite", "path": LITE_RESOURCE_SAVE_FILE,
-        "symbol": "_resource_error, save_resource, read_resource", "disposition": "MODIFY",
+        "symbol": "_resource_error, save_resource, read_resource, read_knowledge_detail", "disposition": "MODIFY",
         "authority": LITE_RESOURCE_SAVE_AUTHORITY,
         "justification": LITE_RESOURCE_SAVE_DESCRIPTION,
     })

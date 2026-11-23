@@ -917,8 +917,14 @@ concurrent reads.
 
 The MCP Board directory matches the native agent identity and membership
 fields. The transport fixtures cover grant revocation, realm isolation,
-credential-bound cursors and the read-only SQL page. A44 has 41 rows pending.
+credential-bound cursors and the read-only SQL page.
 [Board directory evidence](inventory/r5-board-directory-transport-parity.json).
+
+The Knowledge detail profile preserves the native body, content hash and
+governance for Ideations, Refinements, Specs and Cards. The Card fixtures
+compare effective references and snapshots, and verify that unselected
+and dropped items are unavailable. A44 has 37 rows pending.
+[Knowledge detail evidence](inventory/r5-knowledge-detail-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

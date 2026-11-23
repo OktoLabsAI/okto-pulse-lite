@@ -37,6 +37,7 @@ from pulse_lite.api.auth_deps import get_current_principal
 from pulse_lite.api.router import api_router
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_resources
+from pulse_lite.inbound.lite_mcp_access import _BOARD_OPERATIONS
 from test_kb_governance_metadata_projections import _valid_metadata
 from test_lite_mcp_spec_children import _draft_spec
 
@@ -362,8 +363,10 @@ async def test_native_lite_and_rest_preserve_entity_knowledge_and_governance(tmp
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_community_content_ingestion_resolver(root=tmp_path)
     factory = CommunityUnitOfWorkFactory(runtime.session_factory)
-    actor = ActorContext("author", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=["*"])
-    native_context = SimpleNamespace(agent_id="author", agent_name="Author", realm_id="local", permissions=["*"])
+    actor = ActorContext("author", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                         permissions=_BOARD_OPERATIONS)
+    native_context = SimpleNamespace(agent_id="author", agent_name="Author", realm_id="local",
+                                     permissions=_BOARD_OPERATIONS)
     monkeypatch.setattr(native_mcp, "_get_agent_ctx", AsyncMock(return_value=native_context))
     monkeypatch.setattr(native_mcp, "get_unit_of_work_factory_for_mcp", lambda: factory)
 
@@ -419,6 +422,7 @@ async def test_native_lite_and_rest_preserve_entity_knowledge_and_governance(tmp
                 identifiers = {plain["id"], posted.json()["id"], resource["id"]}
                 assert len(identifiers) == 3
                 fields = ("title", "description", "content", "mime_type", "governance")
+                native_get = await native_mcp.mcp.get_tool(f"okto_pulse_get_{kind}_knowledge")
                 for identity in identifiers:
                     detail = await rest.get(f"{path}/{identity}")
                     assert detail.status_code == 200, detail.text
@@ -427,6 +431,23 @@ async def test_native_lite_and_rest_preserve_entity_knowledge_and_governance(tmp
                     assert record["governance_metadata"] == plain["governance"]["metadata"]
                     assert record["content_hash"] == knowledge_content_sha256(record)
                     assert {field: record[field] for field in fields} == {field: plain[field] for field in fields}
+                    request = {
+                        "board_id": "work", "target_type": "resource", "profile": "knowledge", "target_id": identity,
+                        "scope_ref": {"type": kind, "id": parent_id},
+                    }
+                    read = await lite.call_tool_mcp("pulse_read", request)
+                    assert not read.isError, read.content
+                    expected = json.loads(await native_get.fn(**native_scope, knowledge_id=identity))
+                    assert read.structuredContent["profile"] == "knowledge"
+                    assert read.structuredContent["result"] == expected
+                    assert read.structuredContent["provenance"] == [request["scope_ref"]]
+                    assert len(read.structuredContent["revision"]) == 64
+
+                missing = {**request, "scope_ref": {"type": kind, "id": "missing-parent"}}
+                refused = await lite.call_tool_mcp("pulse_read", missing)
+                assert refused.isError and refused.structuredContent["error"]["code"] == "NOT_FOUND"
+                invalid_read = await lite.call_tool_mcp("pulse_read", {**request, "cursor": "next"})
+                assert invalid_read.isError and invalid_read.structuredContent["error"]["code"] == "VALIDATION_ERROR"
 
                 invalid = {**payload, "governance_metadata": {**payload["governance_metadata"], "classification": "invalid"}}
                 native_error = json.loads(await native.fn(**native_scope, **invalid, content=content))
