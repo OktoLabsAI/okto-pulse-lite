@@ -1216,6 +1216,12 @@ VERIFIED_REST_DESTINATIONS = {
         "immutable Refinement entries, order and filters, with the native REST offset and MCP keyset envelopes",
         "tests/test_sqlalchemy_research_decision_ledger.py::test_research_decision_list_retains_native_entries_in_rest",
     ),
+    "append_research_decision": (
+        ("POST:/api/v1/refinements/{refinement_id}/research-decisions",),
+        "immutable append and supersedence, exact REST replay and stale head conflict against the native ledger",
+        "tests/test_sqlalchemy_research_decision_ledger.py::test_research_decision_list_retains_native_entries_in_rest; "
+        "inventory/r5-research-decision-rest-writer.json",
+    ),
     "kg_explain_constraint": (
         (KG_CONSTRAINT_CONTEXT_REST,),
         "native graph Constraint ID and recorded Bug associations with attribution. Pinned Grafx returns an empty origins set",
@@ -1855,7 +1861,7 @@ FILE_DELTAS = {
         "M01/M11/K15/A1-04", "Validate native decision IDs before indexing explicit supersedence in KG projection.",
     ),
     ("community", "tests/test_sqlalchemy_research_decision_ledger.py"): (
-        "M02/R08/K17/A1-04", "Compare native MCP and REST pagination over the same persisted decision entries.",
+        "M02/R08/K17/A1-04", "Compare native MCP and REST pagination over the same persisted decision entries. Verify REST append, replay and supersedence against the same ledger.",
     ),
     ("community", "tests/test_c7_rdl_erasure_contract.py"): (
         "M01/R07/K15", "Compose the native projection fence before testing relational Board erasure ordering.",

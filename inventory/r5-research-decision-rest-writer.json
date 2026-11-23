@@ -1,0 +1,100 @@
+{
+  "acceptance": [
+    "A44",
+    "A68",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A1-04"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_sha256": "1bcd6aedaed93caa808cc004121f15bf80ae2cfadd4681b62c76f8199d27af0c",
+  "verified_members": [
+    "pulse_lite/api/refinements.py",
+    "core/models/research_decision_ledger.py",
+    "core/application/use_cases/research_decision_ledger.py",
+    "pulse_lite/adapters/sqlalchemy_research_decision_ledger.py"
+  ],
+  "legacy_tool": "okto_pulse_append_research_decision",
+  "rest_route": "POST /api/v1/refinements/{refinement_id}/research-decisions",
+  "core_use_case": "WriteResearchDecisionUseCase",
+  "request_mapping": {
+    "identical_models_to_tagged_rest": [
+      "ResearchDecisionAnchorInput",
+      "ResearchDecisionContentInput",
+      "ResearchDecisionWriteRequest",
+      "ResearchDecisionWriteResponse"
+    ],
+    "rest_path": [
+      "refinement_id"
+    ],
+    "rest_resolves": [
+      "board_id",
+      "expected_refinement_version"
+    ],
+    "rest_content_wrapper": "entry",
+    "rest_anchor_wrapper": "entry.anchor",
+    "rest_operation": [
+      "append",
+      "supersede"
+    ],
+    "same_flattened_content_and_head_fences": [
+      "alternatives",
+      "anchor_ref",
+      "anchor_type",
+      "confidence",
+      "decision",
+      "evidence_absence_justification",
+      "evidence_refs",
+      "expected_head_revision",
+      "idempotency_key",
+      "ledger_id",
+      "rationale",
+      "status",
+      "supersedes_entry_id",
+      "unknown"
+    ]
+  },
+  "runtime_test": "tests/test_sqlalchemy_research_decision_ledger.py::test_research_decision_list_retains_native_entries_in_rest",
+  "tests": {
+    "source_sqlite_transport": {
+      "passed": 1,
+      "junit_sha256": "2b2ee9d4d6b2da3ee39ea224d8017266a713c7407fd6f718bf0a78a042492fe0"
+    },
+    "installed_sqlite_transport": {
+      "passed": 1,
+      "junit_sha256": "eebb88100007ddd0d1246c0239000a3e1169d084bf42f6b175746e6c93ac1553"
+    },
+    "focused_regression_before_new_http_assertions": {
+      "passed": 34,
+      "junit_sha256": "66f6d49eba11250969ad8a1c4accd7ab6ef68ce38f3b0af0ef98b8a91ce1a062"
+    }
+  },
+  "observed": {
+    "append": {
+      "http": 201,
+      "refinement_version": 5,
+      "head_revision": 1
+    },
+    "replay": {
+      "http": 201,
+      "same_entry_and_revision": true,
+      "replayed": true
+    },
+    "supersede": {
+      "http": 201,
+      "refinement_version": 6,
+      "head_revision": 2
+    },
+    "stale_head": 409,
+    "native_history": "Both REST revisions return in order with the same structured entry view."
+  },
+  "pending_mcp_crosswalk_rows": 120,
+  "qualification": "CHECKPOINT for the retained writer and selected contracts. Wider A44 and A92 remain open."
+}

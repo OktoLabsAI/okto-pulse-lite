@@ -798,8 +798,17 @@ SQLite HTTP test passed from the checkout and the installed wheel. It
 verified authenticated draft creation, additive artifact association, the
 Path B resolution on list reads, scoped lookup and terminal status replay.
 Terminal association returns a typed conflict. The focused native suite
-passed 26 cases. The crosswalk now has 121 rows marked pending under A44.
+passed 26 cases.
 [Amendment revision transport evidence](inventory/r5-amendment-revision-transport-parity.json).
+
+The retained research decision writer appended and superseded a Refinement
+entry through REST in the checkout and the installed wheel. An exact retry
+returned the original entry and revision, and a stale head returned HTTP 409.
+Native MCP listed both stored entries in order. REST resolves the Board and
+Refinement version from the Refinement path, as in the tagged contract.
+The focused ledger and route regression passed 34 cases. The crosswalk now
+has 120 rows marked pending under A44.
+[Research decision writer evidence](inventory/r5-research-decision-rest-writer.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

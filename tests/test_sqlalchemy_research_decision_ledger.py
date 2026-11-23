@@ -584,6 +584,38 @@ async def test_research_decision_list_retains_native_entries_in_rest(rig, monkey
         assert native_filtered["outcome"] == "success", native_filtered
         assert filtered.json()["items"] == native_filtered["data"]["items"] == [rest["items"][1]]
 
+        content = {
+            "unknown": "What should the REST writer retain?",
+            "status": "open",
+            "anchor": {"anchor_type": "functional_requirement", "anchor_ref": "fr_checkout"},
+        }
+        append = {"operation": "append", "idempotency_key": "rest-append", "entry": content}
+        response = await client.post(path, json=append)
+        assert response.status_code == 201, response.text
+        created = response.json()
+        assert created["head_revision"] == 1 and created["refinement_version"] == 5
+        assert created["replayed"] is False
+        retry = await client.post(path, json=append)
+        assert retry.status_code == 201, retry.text
+        assert retry.json() == {**created, "replayed": True}
+
+        thread_id = created["thread_id"]
+        supersede = {
+            "operation": "supersede", "idempotency_key": "rest-supersede",
+            "ledger_id": thread_id, "supersedes_entry_id": created["entry_id"],
+            "expected_head_revision": 1, "entry": {**content, "status": "investigating"},
+        }
+        response = await client.post(path, json=supersede)
+        assert response.status_code == 201, response.text
+        successor = response.json()
+        assert successor["head_revision"] == 2 and successor["refinement_version"] == 6
+        stale = await client.post(path, json={**supersede, "idempotency_key": "rest-stale"})
+        assert stale.status_code == 409, stale.text
+
+        native_history = await native_list(ledger_id=thread_id)
+        assert native_history["outcome"] == "success", native_history
+        assert native_history["data"]["items"] == [successor["entry"], created["entry"]]
+
 
 async def test_rest_offset_page_has_exact_filtered_and_overall_totals(
     rig,

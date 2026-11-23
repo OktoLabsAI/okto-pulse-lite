@@ -2476,7 +2476,8 @@
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/research-decisions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-research-decision-rest-writer.json"
       ]
     },
     "api_routes:community:POST:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable": {
@@ -30546,7 +30547,8 @@
     "files:community:tests/test_sqlalchemy_research_decision_ledger.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-decision-identity-verification.json"
+        "inventory/r5-native-decision-identity-verification.json",
+        "inventory/r5-research-decision-rest-writer.json"
       ]
     },
     "files:community:tests/test_sqlalchemy_semantic_session_composition.py": {
@@ -48588,7 +48590,8 @@
     "mcp_tools:core:okto_pulse_append_research_decision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-research-decision-rest-writer.json"
       ]
     },
     "mcp_tools:core:okto_pulse_apply_bug_allocation_repair": {
