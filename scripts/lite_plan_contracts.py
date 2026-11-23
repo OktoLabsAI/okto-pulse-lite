@@ -37,6 +37,8 @@ from lite_baseline_matrix import (
     TASK_LINK_REST_ROUTES,
     TASK_LINK_TRANSPORT_TEST,
     TOPIC_DISCUSSION_TRANSPORT_TEST,
+    TRACEABILITY_REST_ROUTES,
+    TRACEABILITY_TRANSPORT_TEST,
     FORMAL_RECEIPT_REMOVAL_EVIDENCE,
     MCP_GROUPS,
     VALIDATION_TRANSPORT_TEST,
@@ -980,9 +982,19 @@ def resource_save_output() -> dict:
     }
 
 
+def traceability_report_selector() -> dict:
+    return closed({
+        "view": constant("sdlc"),
+        "ideation_id": IDENTIFIER,
+        "spec_id": IDENTIFIER,
+        "include_artifacts": BOOLEAN | {"default": False},
+    }, "view")
+
+
 def input_for(models: dict, tools: dict) -> dict:
     from core.mcp.kg_query_safety import NATURAL_QUERY_MAX_CHARS
     from pulse_lite.inbound.lite_mcp_task_links import TASK_LINK_TARGETS
+    from pulse_lite.inbound.lite_mcp_traceability import TRACEABILITY_REQUESTS
     from pulse_lite.inbound.lite_mcp_transition import LITE_TRANSITION_DESTINATIONS
 
     def dto(name: str, *, patch: bool = False) -> dict:
@@ -1452,7 +1464,7 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario"),
+            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario", "traceability"),
             "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview"),
             "include": array(choices(*BOARD_OVERVIEW_COLLECTIONS), minItems=1, maxItems=4, uniqueItems=True),
             "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
@@ -1460,6 +1472,10 @@ def input_for(models: dict, tools: dict) -> dict:
             "scope_ref": resource_scope("story", *QUESTION_SCOPE_TYPES),
             "resource_type": choices(*RESOURCE_PARENT_TYPES),
             "evaluation_id": IDENTIFIER, "view": choices("all", "current", "previous"), "offset": REVISION,
+            "traceability": {"oneOf": [
+                traceability_report_selector(),
+                *(model.model_json_schema() for model in TRACEABILITY_REQUESTS),
+            ]},
             "context": closed({
                 "profile": choices("summary", "detail", "full"), "include_knowledge": BOOLEAN,
                 "include_mockups": BOOLEAN, "include_qa": BOOLEAN, "include_architecture": BOOLEAN,
@@ -1469,6 +1485,14 @@ def input_for(models: dict, tools: dict) -> dict:
                 "then": {"properties": {"profile": constant("full")}, "required": ["profile"]},
             }]),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"properties": {"target_type": constant("traceability")}},
+                "then": {
+                    "required": ["traceability"],
+                    "not": {"anyOf": [{"required": [field]} for field in ("target_id", "profile", "cursor", "limit")]},
+                },
+                "else": {"not": {"required": ["traceability"]}},
+            },
             {
                 "if": {"properties": {"profile": constant("context")}, "required": ["profile"]},
                 "then": {
@@ -1831,6 +1855,12 @@ def lite_models() -> dict:
             *(key for key in knowledge_fields if key != "content"),
         ),
         "LiteKnowledgeDetail": closed(knowledge_metadata, *knowledge_fields),
+        "LiteTraceabilityResolvedKnowledge": closed({
+            **{key: value for key, value in knowledge_metadata.items() if key != "content"},
+            "source_id": nullable(IDENTIFIER), "source_title": nullable(stored_text),
+            "reference_type": choices("direct", "parent_spec"),
+        }, *(key for key in knowledge_fields if key != "content"),
+            "source_id", "source_title", "source_type", "reference_type"),
         "LiteDesignSystemItem": closed({
             "id": IDENTIFIER, "scope": choices("global", "inline"), "board_id": nullable(IDENTIFIER),
             "title": TEXT, "version": {"type": "integer", "minimum": 1},
@@ -1995,7 +2025,142 @@ def lite_models() -> dict:
     }
 
 
+def traceability_report_schema() -> dict:
+    from core.models.spec_coverage_query import CoverageSummary
+    from core.ports.traceability import CodeTraceabilityReportSummary
+
+    text = {"type": "string"}
+    identity = {"id": IDENTIFIER, "title": text, "status": IDENTIFIER}
+    stored_ref = nullable(IDENTIFIER)
+
+    def typed(fields: dict) -> dict:
+        return closed(fields, *fields)
+
+    def counts(*names: str) -> dict:
+        return typed(dict.fromkeys(names, REVISION))
+
+    drilldown = typed({
+        "available": BOOLEAN, "include_artifacts": constant(True), "tool_name": constant("pulse_read"),
+        "entity_type": choices("ideation", "refinement", "spec", "card"), "entity_id": IDENTIFIER,
+        "arguments": typed({
+            "board_id": IDENTIFIER, "target_type": constant("traceability"),
+            "traceability": traceability_report_selector() | {"required": ["view", "include_artifacts"]},
+        }),
+    })
+    summary = typed({
+        **dict.fromkeys(("mockups_count", "knowledge_bases_count", "architecture_designs_count"), REVISION),
+        "artifact_ids": typed(dict.fromkeys(
+            ("mockups", "knowledge_bases", "architecture_designs"), array(stored_ref),
+        )),
+        "artifact_drilldown": drilldown,
+    })
+    mockup = {"id": stored_ref, "title": nullable(text), "origin_id": stored_ref}
+    architecture = {
+        "id": IDENTIFIER, "title": text, "parent_type": text,
+        "source_design_id": stored_ref, "version": REVISION,
+    }
+    artifacts = typed({
+        "mockups": array(typed(mockup)), "knowledge_bases": array(ref("LiteKnowledgeListItem")),
+        "architecture_designs": array(typed(architecture)),
+    })
+    source = {
+        "source_type": choices("card", "spec"), "source_id": stored_ref,
+        "source_title": nullable(text), "reference_type": choices("direct", "parent_spec"),
+    }
+    resolved_mockup = {
+        **mockup, **source, "description": nullable(text), "screen_type": nullable(text),
+        "source": text, "html_content": text, "annotations": array(ref("MockupAnnotation")), "order": REVISION,
+    }
+    resolved_architecture = {
+        **architecture, **source, "parent_id": stored_ref, "source_ref": stored_ref,
+        "source_version": nullable(REVISION),
+    }
+    resolved = typed({
+        "knowledge_bases": array(ref("LiteTraceabilityResolvedKnowledge")),
+        "screen_mockups": array(closed(resolved_mockup, *mockup, *source, "description", "screen_type")),
+        "architecture_designs": array(typed(resolved_architecture)),
+    })
+
+    def node(fields: dict, *, card: bool = False, optional: tuple = ()) -> dict:
+        full_fields = {"artifacts": ref("LiteTraceabilityArtifacts")}
+        if card:
+            full_fields["resolved_artifacts"] = ref("LiteTraceabilityResolvedArtifacts")
+        return closed(
+            {**identity, **fields, "artifact_summary": ref("LiteTraceabilityArtifactSummary"), **full_fields},
+            *identity, *(key for key in fields if key not in optional),
+            oneOf=[
+                {"required": ["artifact_summary"], "not": {"anyOf": [{"required": [key]} for key in full_fields]}},
+                {"required": list(full_fields), "not": {"required": ["artifact_summary"]}},
+            ],
+        )
+
+    bug = typed({
+        "severity": nullable(text), "expected_behavior": nullable(text), "observed_behavior": nullable(text),
+        "linked_test_task_ids": array(IDENTIFIER),
+    })
+    card = node({
+        "card_type": choices("normal", "test", "bug"), "test_scenario_ids": array(IDENTIFIER),
+        "origin_task_id": stored_ref, "conclusions_count": REVISION, "validations_count": REVISION, "bug": bug,
+    }, card=True, optional=("bug",))
+    dependency = typed({
+        "dependency_id": IDENTIFIER, "prerequisite_spec_id": IDENTIFIER, "title": text, "status": IDENTIFIER,
+        "archived": BOOLEAN, "edition": REVISION, "version": REVISION, "satisfied": BOOLEAN,
+    })
+    coverage = CoverageSummary.model_json_schema()
+    aliases = {
+        **dict.fromkeys((
+            "acceptance_criteria_total", "acceptance_criteria_covered", "test_scenarios_total",
+            "business_rules_total", "api_contracts_total", "integration_requirements_total",
+            "observability_requirements_total",
+        ), REVISION),
+        "uncovered_indices": array(REVISION),
+    }
+    spec = node({
+        "ideation_id": stored_ref, "refinement_id": stored_ref,
+        "dependency_readiness": typed({
+            "can_start": BOOLEAN, "active_dependency_count": REVISION, "unmet_count": REVISION,
+            "dependencies": array(dependency), "blockers": array(dependency),
+        }),
+        "coverage_summary": typed({**coverage["properties"], **aliases}),
+        "cards": array(card),
+        "tests": array(typed({
+            "id": stored_ref, "title": nullable(text), "status": nullable(text),
+            "linked_criteria": array({"anyOf": [text, REVISION]}), "linked_task_ids": array(IDENTIFIER),
+        })),
+        "bugs": array(typed({**identity, "origin_task_id": stored_ref, "bug": bug})),
+        "card_counts": counts("total", "normal", "test", "bug", "done"),
+    })
+    return typed({
+        "board_id": IDENTIFIER, "filters": typed({"ideation_id": stored_ref, "spec_id": stored_ref}),
+        "summary": counts(
+            "stories", "ideations", "refinements", "specs", "orphan_specs", "cards",
+            "specs_blocked_by_dependencies", "spec_dependency_blockers",
+        ),
+        "ideations": array(node({
+            "stories": array(typed({**identity, "topic_id": stored_ref, "mockups_count": REVISION})),
+            "refinements": array(node({"specs": array(ref("LiteTraceabilitySpec"))})),
+            "direct_specs": array(ref("LiteTraceabilitySpec")),
+        })),
+        "orphan_specs": array(ref("LiteTraceabilitySpec")),
+        "code_traceability": counts(*CodeTraceabilityReportSummary.__annotations__),
+    }) | {"$defs": {
+        "LiteTraceabilitySpec": spec,
+        "LiteTraceabilityArtifactSummary": summary,
+        "LiteTraceabilityArtifacts": artifacts,
+        "LiteTraceabilityResolvedArtifacts": resolved,
+    }}
+
+
 def output_for() -> dict:
+    from pulse_lite.inbound.lite_mcp_traceability import TRACEABILITY_RESPONSES
+
+    traceability_models = [("sdlc", "LiteTraceabilityReport", traceability_report_schema())]
+    for model in TRACEABILITY_RESPONSES:
+        schema = model.model_json_schema(mode="serialization", ref_template="#/$defs/LiteTraceability{model}")
+        schema["$defs"] = {f"LiteTraceability{name}": body for name, body in schema.get("$defs", {}).items()}
+        traceability_models.append((model.model_fields["view"].annotation.__args__[0],
+                                    f"LiteTraceability{model.__name__}", schema))
+    traceability_results = [(view, ref(name)) for view, name, _ in traceability_models]
     discovery = {"anyOf": [ref(model) for model in ("StoryResponse", "IdeationResponse", "RefinementResponse")]}
     discovery_relation = closed({
         "source_ref": TEXT, "target_ref": TEXT, "provenance_ref": TEXT,
@@ -2336,7 +2501,8 @@ def output_for() -> dict:
     )
     read_fields = fields["pulse_read"]
     success["pulse_read"] = closed(
-        {**read_fields, "profile": choices("knowledge", "detail")}, *read_fields,
+        {**read_fields, "result": {}, "profile": choices("knowledge", "detail", "traceability"),
+         "view": choices(*(view for view, _ in traceability_results))}, *read_fields,
         allOf=[{
             "if": {"required": ["profile"], "properties": {"profile": constant("knowledge")}},
             "then": {"properties": {
@@ -2349,7 +2515,18 @@ def output_for() -> dict:
                 "result": ref("LiteSpecDetail"), "revision": SHA256,
                 "provenance": array(resource_scope("spec"), minItems=1, maxItems=1),
             }},
+        }, {
+            "if": {"required": ["profile"], "properties": {"profile": constant("traceability")}},
+            "then": {
+                "required": ["view"], "properties": {"revision": SHA256},
+                "allOf": [
+                    {"if": {"properties": {"view": constant(view)}}, "then": {"properties": {"result": schema}}}
+                    for view, schema in traceability_results
+                ],
+            },
+            "else": {"properties": {"result": read_fields["result"]}, "not": {"required": ["view"]}},
         }],
+        **{"$defs": {name: schema for _, name, schema in traceability_models}},
     )
     list_fields = fields["pulse_list"]
     native_board_pages = []
@@ -2700,6 +2877,8 @@ def main() -> None:
         after = {field for variant in variants for field in variant.get("properties", {})}
         if target == "pulse_relation_save" and name != "okto_pulse_link_task":
             after -= {"spec_id", "expected_card_revision"}
+        if target == "pulse_read" and name != "okto_pulse_get_traceability_report":
+            after.discard("traceability")
         diffs[name] = {
             "destination": target, "authority": row["authority"],
             "input_before": original["published_input_schema"],
@@ -2888,6 +3067,42 @@ def main() -> None:
                     for method, path in (route.split(":", 1) for route in TASK_LINK_REST_ROUTES)
                 ],
                 verification=TASK_LINK_TRANSPORT_TEST,
+            )
+        if short_name == "get_traceability_report":
+            fields = {
+                "board_id": "board_id",
+                "ideation_id": "traceability.ideation_id in view=sdlc. Omit the empty legacy default.",
+                "spec_id": "traceability.spec_id in view=sdlc. Omit the empty legacy default.",
+                "include_artifacts": "traceability.include_artifacts in view=sdlc, default false",
+                "query": "traceability with the same bugs, coverage, impact or lineage discriminator and selectors",
+            }
+            if before != fields.keys():
+                raise ValueError(f"Incomplete Lite traceability field mapping for {name}")
+            diffs[name].update(
+                old_envelope_names_requiring_field_mapping=[],
+                lite_field_mapping=fields,
+                lite_selectors={"target_type": "traceability", "default_report": {"traceability": {"view": "sdlc"}}},
+                lite_result_mapping={
+                    "$": "result",
+                    "artifact_summary.artifact_drilldown": "pulse_read and executable arguments, with native entity context",
+                    "typed_errors": "error.code and error.details.reason",
+                },
+                rest_operations=[
+                    {"view": view, "method": method, "path": path}
+                    for view, route in TRACEABILITY_REST_ROUTES.items()
+                    for method, path in (route.split(":", 1),)
+                ],
+                rest_field_mapping={
+                    "bugs": {"date_from": "query.from", "date_to": "query.to", "status": "query.status",
+                             "group_by": "query.group_by", "severity": "query.severity"},
+                    "coverage": {"subject_ref": "path.spec_id from spec:<id>", "graph_mode": "query.graph_mode"},
+                    "impact": {"subject_ref": "path.spec_id and path.decision_id from spec:<id>:decision:<id>",
+                               "max_depth": "query.max_depth"},
+                    "lineage": {"subject_ref": "query.subject_ref", "max_depth": "query.max_depth"},
+                    "shared": {"board_id": "path.board_id", "limit": "query.limit",
+                               "cursor": "query.cursor within the same transport", "timeout_ms": "query.timeout_ms"},
+                },
+                verification=TRACEABILITY_TRANSPORT_TEST,
             )
         if short_name in PLANNING_CONTEXT_LITE_FIELDS:
             fields = PLANNING_CONTEXT_LITE_FIELDS[short_name]

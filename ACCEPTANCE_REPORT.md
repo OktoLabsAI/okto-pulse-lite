@@ -989,8 +989,17 @@ The Card-link mutation covers the parent Spec and all eight Spec child
 targets from legacy MCP. The SQLite tests verify persisted backlinks,
 saturation, the current validation on locked Specs, permission and
 revision fences, exact retries and the four corresponding REST writers.
-The remaining A44 row is the consolidated traceability report.
 [Card-link evidence](inventory/r5-task-link-transport-parity.json).
+
+The consolidated SDLC report and all four specialist queries are exposed
+through one `pulse_read` projection. Tests compare compact and full artifact
+reports against legacy MCP and compare Bug clusters, Spec coverage, Decision
+impact and lineage against legacy MCP and REST. The installed REST
+contract matches the preceding wheel. All 290 crosswalk rows now have a
+destination and a recorded checkpoint or pass. The schema-diff ledger
+still has 155 field-level mappings or bindings pending, so A44 remains
+partial.
+[Traceability report evidence](inventory/r5-traceability-report-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

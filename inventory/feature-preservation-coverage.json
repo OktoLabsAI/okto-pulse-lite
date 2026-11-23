@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30332,
+  "total_inventory": 30334,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26459,
-    "MODIFY": 3870,
+    "MODIFY": 3872,
     "REMOVE": 3
   },
   "surfaces": {
@@ -55,7 +55,9 @@
     },
     "A1-11": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-traceability-report-transport-parity.json"
+      ]
     },
     "A1-12": {
       "disposition": "KEEP",
@@ -41715,7 +41717,8 @@
         "inventory/r5-knowledge-detail-transport-parity.json",
         "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
         "inventory/r5-spec-detail-transport-parity.json",
-        "inventory/r5-task-link-transport-parity.json"
+        "inventory/r5-task-link-transport-parity.json",
+        "inventory/r5-traceability-report-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -49510,7 +49513,8 @@
     "mcp_tools:core:okto_pulse_get_traceability_report": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-traceability-report-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_unseen_summary": {
@@ -128128,6 +128132,18 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-task-link-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_traceability.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-traceability-report-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-traceability-report-transport-parity.json"
       ]
     }
   }

@@ -68,6 +68,7 @@ from pulse_lite.inbound.lite_mcp_resources import read_knowledge_detail, read_re
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
 from pulse_lite.inbound.lite_mcp_spec_evaluations import read_spec_evaluations
+from pulse_lite.inbound.lite_mcp_traceability import read_traceability
 from pulse_lite.inbound.lite_mcp_transition import save_transition
 
 
@@ -137,6 +138,8 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_card_detail(arguments, actor, uow)
     if target == "spec" and profile == "detail":
         return await read_spec_detail(arguments, actor, uow)
+    if target == "traceability":
+        return await read_traceability(arguments, actor, uow)
     if target == "lineage" and profile in {None, "summary"}:
         return await read_lineage(**scope, **page, target_id=target_id)
     if target == "lineage" and profile == "dependencies":
@@ -350,7 +353,7 @@ def build_lite_mcp_host(
     for name, description, handler, read_only, commit_on_success in (
         ("pulse_project_save", "Create or edit a board, its policy and resource bindings.", save_project, False, True),
         ("pulse_resource_save", "Save native knowledge, diagrams, mockups and attachments.", save_resource, False, True),
-        ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, design system, Knowledge or guide.", _read, True, False),
+        ("pulse_read", "Read a board-scoped entity, change history, allowed transitions, Card or planning context, Spec evaluations, lineage, traceability, design system, Knowledge or guide.", _read, True, False),
         ("pulse_list", "Discover boards granted to the credential or list work within a board in bounded pages.", _list, True, False),
         ("pulse_next", "Read the progress, lifecycle gates and next actions for a target.", next_progress, True, False),
         ("pulse_report_progress", "Report criterion or scenario results and get the updated Card guide.", report_progress, False, True),

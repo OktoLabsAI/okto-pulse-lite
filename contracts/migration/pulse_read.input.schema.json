@@ -42,7 +42,8 @@
         "resource",
         "knowledge_proposal",
         "design_system",
-        "test_scenario"
+        "test_scenario",
+        "traceability"
       ]
     },
     "profile": {
@@ -141,6 +142,338 @@
       "type": "integer",
       "minimum": 0
     },
+    "traceability": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "view": {
+              "const": "sdlc"
+            },
+            "ideation_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "spec_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "include_artifacts": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "view"
+          ]
+        },
+        {
+          "additionalProperties": false,
+          "description": "Closed variant of the existing traceability facade, never arbitrary JSON.",
+          "properties": {
+            "view": {
+              "const": "bugs",
+              "title": "View",
+              "type": "string"
+            },
+            "date_from": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Date From"
+            },
+            "date_to": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Date To"
+            },
+            "group_by": {
+              "default": "proxy",
+              "enum": [
+                "proxy",
+                "spec",
+                "learning",
+                "severity"
+              ],
+              "title": "Group By",
+              "type": "string"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Status"
+            },
+            "severity": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Severity"
+            },
+            "limit": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "timeout_ms": {
+              "anyOf": [
+                {
+                  "maximum": 30000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Timeout Ms"
+            }
+          },
+          "required": [
+            "view"
+          ],
+          "title": "BugClustersRequest",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "view": {
+              "const": "coverage",
+              "title": "View",
+              "type": "string"
+            },
+            "subject_ref": {
+              "maxLength": 4096,
+              "pattern": "^spec:[^:\\s]+$",
+              "title": "Subject Ref",
+              "type": "string"
+            },
+            "limit": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "timeout_ms": {
+              "anyOf": [
+                {
+                  "maximum": 30000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Timeout Ms"
+            },
+            "graph_mode": {
+              "default": "summary",
+              "enum": [
+                "summary",
+                "detail"
+              ],
+              "title": "Graph Mode",
+              "type": "string"
+            }
+          },
+          "required": [
+            "view",
+            "subject_ref"
+          ],
+          "title": "SpecCoverageRequest",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "view": {
+              "const": "impact",
+              "title": "View",
+              "type": "string"
+            },
+            "subject_ref": {
+              "maxLength": 4096,
+              "pattern": "^spec:[^:\\s]+:decision:[^:\\s]+$",
+              "title": "Subject Ref",
+              "type": "string"
+            },
+            "limit": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "max_depth": {
+              "default": 3,
+              "maximum": 8,
+              "minimum": 1,
+              "title": "Max Depth",
+              "type": "integer"
+            },
+            "timeout_ms": {
+              "anyOf": [
+                {
+                  "maximum": 30000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Timeout Ms"
+            }
+          },
+          "required": [
+            "view",
+            "subject_ref"
+          ],
+          "title": "DecisionImpactRequest",
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "view": {
+              "const": "lineage",
+              "title": "View",
+              "type": "string"
+            },
+            "subject_ref": {
+              "maxLength": 4096,
+              "pattern": "^(spec|card|ideation|refinement|story|amendment_hotfix_revision):[^:\\s]+$",
+              "title": "Subject Ref",
+              "type": "string"
+            },
+            "limit": {
+              "default": 200,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            },
+            "cursor": {
+              "anyOf": [
+                {
+                  "maxLength": 256,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Cursor"
+            },
+            "max_depth": {
+              "default": 3,
+              "maximum": 32,
+              "minimum": 1,
+              "title": "Max Depth",
+              "type": "integer"
+            },
+            "timeout_ms": {
+              "anyOf": [
+                {
+                  "maximum": 30000,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Timeout Ms"
+            }
+          },
+          "required": [
+            "view",
+            "subject_ref"
+          ],
+          "title": "LineageRequest",
+          "type": "object"
+        }
+      ]
+    },
     "context": {
       "type": "object",
       "properties": {
@@ -211,6 +544,51 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "target_type": {
+            "const": "traceability"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "traceability"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "target_id"
+              ]
+            },
+            {
+              "required": [
+                "profile"
+              ]
+            },
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "traceability"
+          ]
+        }
+      }
+    },
     {
       "if": {
         "properties": {

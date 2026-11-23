@@ -163,6 +163,22 @@ dependent Card's current `revision` as `expected_revision`. The native
 Card dependency guard checks both endpoints and rejects cycles.
 Retry the same arguments with the original `request_id` for exact replay.
 
+## Traceability report
+
+Use `pulse_read` with `target_type="traceability"` and
+`traceability.view="sdlc"` for the consolidated Board report. You can select
+an Ideation, a Spec or both with `traceability.ideation_id` and
+`traceability.spec_id`. Compact reports list artifact IDs and counts.
+Follow `artifact_drilldown.arguments` or set `include_artifacts=true`
+inside `traceability` to load the native artifact and reference detail.
+
+The same operation accepts the native `bugs`, `coverage`, `impact`
+and `lineage` query objects inside `traceability`. Read the requested
+payload under `result`. On paged queries, send `result.next_cursor` in
+the same query. For Bug clusters, pass `result.window.from` and
+`result.window.to` as `traceability.date_from` and `traceability.date_to`.
+[Legacy mappings and transport evidence](inventory/r5-traceability-report-transport-parity.json).
+
 ## Card traceability links
 
 Use `pulse_relation_save` with `relation_type="link_task"` and

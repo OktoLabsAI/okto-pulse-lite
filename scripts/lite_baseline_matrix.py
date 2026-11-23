@@ -826,6 +826,14 @@ DISCOVERY_DETAIL_REST = {
 }
 DISCOVERY_DETAIL_TEST = "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
 LITE_MCP_FILE_DELTAS = {
+    "src/pulse_lite/inbound/lite_mcp_traceability.py": (
+        "read_traceability", "M02/R08/K05/K15/K17/A1-11",
+        "Expose the native SDLC report and four bounded traceability queries under the same Lite read operation.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_access.py": (
+        "_BOARD_OPERATIONS", "M02/M14/R08/K05/K17",
+        "Bind the native related-context, Bug learning and amendment read flags to the local Board grant.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_task_links.py": (
         "link_task", "M02/R08/K15/K17",
         "Bind the nine native Card traceability targets to Lite relation writes and their atomic receipts.",
@@ -845,7 +853,8 @@ LITE_MCP_FILE_DELTAS = {
         "Dispatch native Board entities, Cards and Spec collections through the paginated Lite list. "
         "Page the native metadata-only Knowledge projection through pulse_list. "
         "Expose the authenticated credential's Board directory through pulse_list. "
-        "Advertise author-owned comment and Spec evaluation mutations and native Card traceability links.",
+        "Advertise author-owned comment and Spec evaluation mutations and native Card traceability links. "
+        "Dispatch the native consolidated SDLC report and four specialist traceability queries.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
@@ -1076,6 +1085,13 @@ TASK_LINK_REST_ROUTES = (
     "POST:/api/v1/specs/{spec_id}/integration-requirements/{requirement_id}/link-task/{card_id}",
     "POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}",
 )
+TRACEABILITY_TRANSPORT_TEST = "inventory/r5-traceability-report-transport-parity.json"
+TRACEABILITY_REST_ROUTES = {
+    "bugs": "GET:/api/v1/boards/{board_id}/analytics/bug-clusters",
+    "coverage": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+    "impact": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+    "lineage": "GET:/api/v1/boards/{board_id}/lineage",
+}
 SCENARIO_REPLAY_DELTA = (
     "M02/R08/K17", "Accept the legacy inline local replay through the existing authenticated evidence execution route.",
 )
@@ -1092,6 +1108,11 @@ COMMENT_PATH = "/api/v1/comments/{comment_id}"
 
 
 VERIFIED_REST_DESTINATIONS = {
+    "get_traceability_report": (
+        tuple(TRACEABILITY_REST_ROUTES.values()),
+        "Bug clusters, Spec coverage, Decision impact and lineage; Lite MCP also carries the consolidated SDLC report",
+        TRACEABILITY_TRANSPORT_TEST,
+    ),
     "link_task": (
         TASK_LINK_REST_ROUTES,
         "Spec, scenario, integration and observability links; Lite MCP covers all nine native targets",
