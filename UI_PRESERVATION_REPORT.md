@@ -312,6 +312,17 @@ additions. The per-path evidence includes the governing matrix row. Paired
 visual and behavioral checks remain the evidence for functionality under A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
 
+Paired browser tests cover negative canvas coordinates, resizing after a
+drag, read-only zoom and fullscreen, Cognitive Center navigation and help,
+evidence associations and directional lineage rendering. The KG Health
+case checked responsive navigation and accessibility in both editions.
+The revised onboarding assertions also passed in both editions, including
+the welcome announcement and four dismissal paths. Imported archive and
+historical context navigation failed at the same controls on the pinned
+tag and R5. The baseline Spec and Card tests explicitly expect the imported
+Historical context tab to be absent.
+[Browser results](inventory/r5-paired-playwright-results.json).
+
 Chromium exercised the rebuilt Header with the keyboard in the installed
 wheel. Desktop focus entered and stayed within Board until Escape restored
 the menu button. Mobile focus returned to the menu after closing About.

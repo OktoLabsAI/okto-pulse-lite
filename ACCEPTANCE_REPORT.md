@@ -2155,6 +2155,24 @@ records 3,068 shared names, 37 tag-only records and 43 Lite-only records.
 The 37 tag-only records occur in 12 test files classified MODIFY.
 [Paired Vitest results by file](inventory/r5-frontend-v043-paired-results.json).
 
+A paired Chromium run exercised 25 browser cases per edition from 11 pinned
+files. The tag passed 12 and R5 passed 18. The seven canvas cases and the
+responsive KG Health flow passed on both. The R5 lineage case and five
+persisted-readiness cases passed with their previously updated fixtures.
+
+Three onboarding assertions failed in both editions. The repaired test
+checks the accessible heading and announcement separately, reaches slide
+four before activating Get started, and waits for initial focus before
+pressing Escape. All seven onboarding cases passed on the R5 tree and on
+the pinned frontend with only that test file overlaid.
+
+The three remaining nonpassing files in this pair cover the mocked
+Kanban readiness indicator and two imported historical views. The tag
+exhibited the same four failing cases. The separate native Delivery
+canvas attempt also failed its two browser assertions. The inventory now
+links evidence for 313 of 330 pinned frontend test files.
+[Browser outcomes, source identities and remaining files](inventory/r5-paired-playwright-results.json).
+
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not
 stress`. The summary includes retained tests that still targeted the old

@@ -25515,7 +25515,9 @@
     },
     "files:community:frontend/tests/e2e/onboarding.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
       "disposition": "MODIFY",
@@ -44180,11 +44182,15 @@
     },
     "frontend_test_files:community:frontend/tests/canvas/architecture-margins.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/canvas/cognitive-center.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/canvas/delivery-evidence.spec.ts": {
       "disposition": "KEEP",
@@ -44192,11 +44198,15 @@
     },
     "frontend_test_files:community:frontend/tests/canvas/evidence-matrix.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/canvas/lineage-routing.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/delivery-readiness.spec.ts": {
       "disposition": "KEEP",
@@ -44244,20 +44254,27 @@
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-health.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-paired-playwright-results.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-readiness-scenario-verification.json"
+        "inventory/r5-readiness-scenario-verification.json",
+        "inventory/r5-paired-playwright-results.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts": {
