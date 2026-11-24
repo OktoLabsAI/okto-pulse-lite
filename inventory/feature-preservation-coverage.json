@@ -87,7 +87,8 @@
       "evidence": [
         "inventory/r5-traceability-report-transport-parity.json",
         "inventory/r5-a1-lineage-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "A1-12": {
@@ -24535,7 +24536,8 @@
       "evidence": [
         "inventory/r5-cross-reference-verification.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
@@ -27467,7 +27469,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/array-BifhSqXX.js": {
@@ -27511,7 +27514,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
@@ -27519,7 +27523,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-BSJP7CBP-ixL7P0PJ.js": {
@@ -27563,7 +27568,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
@@ -27571,7 +27577,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/cose-bilkent-S5V4N54A-DburZpQV.js": {
@@ -27587,7 +27594,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-Bx709z4p.js": {
@@ -27599,7 +27607,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
@@ -27607,7 +27616,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-KO2AKTUF-BEdSJKRk.js": {
@@ -27619,7 +27629,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
@@ -27627,7 +27638,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dist-Beqw4fXJ.js": {
@@ -27639,7 +27651,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/eventmodeling-FCH6USID-2F5gwpjH.js": {
@@ -27651,7 +27664,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
@@ -27659,7 +27673,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/gitGraph-WXDBUCRP-qkCa_mTh.js": {
@@ -27679,7 +27694,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
@@ -27687,7 +27703,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/info-J43DQDTF---7BOnfc.js": {
@@ -27699,7 +27716,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
@@ -27707,7 +27725,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": {
@@ -27719,7 +27738,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/katex-B11obVnJ.js": {
@@ -27747,7 +27767,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/oktolabs-icon-CTo2UV0H.svg": {
@@ -27771,7 +27792,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/pulse-icon-DpkC5foU.svg": {
@@ -27783,7 +27805,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/radar-GUYGQ44K-DU9f2ZHP.js": {
@@ -27795,7 +27818,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/rough.esm-CSKSodPl.js": {
@@ -27807,7 +27831,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
@@ -27815,7 +27840,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/src-BKR-Ap-5.js": {
@@ -27827,7 +27853,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
@@ -27835,7 +27862,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
@@ -27843,7 +27871,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/treeView-BLDUP644-CdQGG7Jz.js": {
@@ -27859,7 +27888,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/wardley-L42UT6IY-g8ecCPEa.js": {
@@ -27871,7 +27901,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
@@ -27879,7 +27910,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/index.html": {
@@ -27887,7 +27919,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
@@ -27895,7 +27928,8 @@
       "evidence": [
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/inbound/__init__.py": {
@@ -42128,7 +42162,8 @@
     "files:lite:frontend/tests/e2e/installed-lineage.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lineage-narrow-verification.json"
+        "inventory/r5-lineage-narrow-verification.json",
+        "inventory/r5-lineage-overlays-verification.json"
       ]
     },
     "files:lite:frontend/tests/fixtures/installed-kg-graph.ts": {

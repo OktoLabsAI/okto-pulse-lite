@@ -1112,8 +1112,8 @@ GUIDELINE_COMPAT_REST_DELTAS = {
 }
 LITE_FILE_DELTAS = {
     "frontend/tests/e2e/installed-lineage.spec.ts": (
-        "expectHeaderControlReachable", "K03/K13/A1-11/A13/A62",
-        "Verify reachability of the existing graph modes and dialog controls in both layouts at narrow viewport widths.",
+        "expectDialogControlReachable, expectNoOverlap", "K03/K13/A1-11/A13/A62",
+        "Verify narrow graph controls, unobstructed legends, and keyboard navigation in both dialog layouts.",
     ),
     "scripts/run_lite_lineage_pair.py": (
         "verify", "K03/K13/A1-11/A13/A62",
@@ -2872,7 +2872,7 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
         "K03/K13/A1-11/A13/A27/A62",
-        "Keep graph links reachable from nested details and wrap the existing controls on narrow viewports in both dialog layouts.",
+        "Keep nested graph links reachable and give the existing controls and legends space on narrow viewports in both dialog layouts.",
     ),
     ("community", "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx"): (
         "K03/A1-11/A27/A62", "Supply the entity modal stack to the existing lineage test harness.",

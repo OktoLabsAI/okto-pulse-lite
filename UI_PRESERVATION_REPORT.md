@@ -414,9 +414,21 @@ The installed lineage dialog now wraps its existing header controls on narrow
 screens. Chromium verified that all six controls stay within the dialog and
 receive pointer input at 320, 390 and 430 px in both layouts. Closing the
 dialog restores focus to its trigger. The 1440 px fullscreen header matched
-the prior wheel across 81,664 pixels. The selected node panel can still overlap
-the graph legend on narrow screens.
+the prior wheel across 81,664 pixels. That comparison also captured the
+selected-node panel overlapping the graph legend on narrow screens.
 [Previous 320 px fullscreen](output/playwright/r5-lineage-narrow/previous-fullscreen-320.png) ·
 [Current 320 px fullscreen](output/playwright/r5-lineage-narrow/lite-fullscreen-320.png) ·
 [Current 390 px dialog](output/playwright/r5-lineage-narrow/lite-contained-390.png) ·
 [Lineage accessibility evidence](inventory/r5-lineage-narrow-verification.json).
+
+The current lineage dialog keeps the stage legend, selected node and Status
+colors in a scrollable area above the canvas on narrow screens. Chromium
+checked separation from the minimap and tested the expanded status legend.
+At 320 × 440 px, Tab revealed Show details. Enter opened the Spec and Escape
+closed the detail and then the graph, restoring focus to the original trigger.
+The 1440 × 900 px fullscreen image matched the preceding wheel across all
+1,296,000 pixels.
+[Previous overlap](output/playwright/r5-lineage-overlays/previous-contained-320.png) ·
+[Current 320 px dialog](output/playwright/r5-lineage-overlays/lite-contained-320.png) ·
+[Short viewport focus](output/playwright/r5-lineage-overlays/lite-short-viewport-focus.png) ·
+[Chromium and bundle evidence](inventory/r5-lineage-overlays-verification.json).

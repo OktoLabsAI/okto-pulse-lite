@@ -55,7 +55,7 @@ async function assertEdges(dialog: Locator, expected: string[]) {
   await expect.poll(() => edges.locator('path[marker-end]').count()).toBe(expected.length);
 }
 
-async function expectHeaderControlReachable(dialog: Locator, name: string) {
+async function expectDialogControlReachable(dialog: Locator, name: string) {
   const control = dialog.getByRole('button', { name, ...exact });
   await expect(control).toBeVisible();
   await expect.poll(() => control.evaluate(button => {
@@ -70,6 +70,14 @@ async function expectHeaderControlReachable(dialog: Locator, name: string) {
   }), { message: `${name} fits in the dialog and receives pointer input` }).toEqual({
     insideDialog: true, receivesPointer: true,
   });
+}
+
+async function expectNoOverlap(first: Locator, second: Locator, description: string) {
+  await expect.poll(async () => {
+    const [a, b] = await Promise.all([first.boundingBox(), second.boundingBox()]);
+    return !!a && !!b && (a.x + a.width <= b.x || b.x + b.width <= a.x
+      || a.y + a.height <= b.y || b.y + b.height <= a.y);
+  }, { message: description }).toBe(true);
 }
 
 test.beforeEach(async ({ page }) => {
@@ -220,17 +228,49 @@ test('narrow lineage keeps both graph modes and dialog controls reachable', asyn
   await assertEdges(dialog, [...originEdges, ...precedenceIds]);
 
   const controls = ['Source paths', 'Origin / derivation', 'Dependencies', 'Refresh', 'Close'];
+  const stages = dialog.getByTestId('lineage-stage-bar');
+  const showDetails = dialog.getByRole('button', { name: 'Show details', ...exact });
+  const selectedNode = showDetails.locator('..');
+  const statusColors = dialog.getByText('Status colors', exact);
+  const minimap = dialog.locator('.react-flow__minimap');
   for (const width of [320, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const name of [...controls, 'Fullscreen']) await expectHeaderControlReachable(dialog, name);
     await page.screenshot({ path: info.outputPath(`contained-${width}.png`), animations: 'disabled' });
+    for (const name of [...controls, 'Fullscreen']) await expectDialogControlReachable(dialog, name);
+    await expectNoOverlap(stages, selectedNode, `The selected node leaves the stage legend clear at ${width}px`);
+    await expectNoOverlap(statusColors, minimap, `Status colors leaves the minimap clear at ${width}px`);
     await dialog.getByRole('button', { name: 'Fullscreen', ...exact }).click();
-    for (const name of [...controls, 'Exit fullscreen']) await expectHeaderControlReachable(dialog, name);
+    for (const name of [...controls, 'Exit fullscreen']) await expectDialogControlReachable(dialog, name);
+    await expectNoOverlap(stages, selectedNode, `The fullscreen stage legend stays clear at ${width}px`);
+    await expectNoOverlap(statusColors, minimap, `The fullscreen minimap stays clear at ${width}px`);
+    await expectDialogControlReachable(dialog, 'Show details');
+    if (width === 430) {
+      await statusColors.click();
+      await expect(dialog.getByLabel('Node status legend').getByText('validated', exact)).toBeVisible();
+      await expectNoOverlap(statusColors.locator('..'), minimap, 'Expanded status colors leave the minimap clear');
+      await statusColors.click();
+    }
     await page.screenshot({ path: info.outputPath(`fullscreen-${width}.png`), animations: 'disabled' });
     await dialog.getByRole('button', { name: 'Exit fullscreen', ...exact }).click();
   }
 
-  await dialog.getByRole('button', { name: 'Close', ...exact }).click();
+  await dialog.getByRole('button', { name: 'Origin / derivation', ...exact }).click();
+  await assertEdges(dialog, originEdges);
+  await expectNoOverlap(stages, selectedNode, 'The origin stage legend stays clear');
+
+  await page.setViewportSize({ width: 320, height: 440 });
+  await dialog.getByRole('button', { name: 'Close', ...exact }).focus();
+  await page.keyboard.press('Tab');
+  await expect(showDetails).toBeFocused();
+  await expectDialogControlReachable(dialog, 'Show details');
+  await page.screenshot({ path: info.outputPath('short-viewport-focus.png'), animations: 'disabled' });
+  await page.keyboard.press('Enter');
+  const detail = page.getByRole('dialog', { name: 'Lineage Spec A', ...exact });
+  await expect(detail).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(detail).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(open).toBeFocused();
 });

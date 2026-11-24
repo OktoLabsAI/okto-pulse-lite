@@ -691,6 +691,12 @@ Refresh, Fullscreen and Close reachable in both layouts. The packaged
 Chromium regression checks each control at 320, 390 and 430 px.
 [Responsive lineage evidence](../inventory/r5-lineage-narrow-verification.json).
 
+The stage legend, selected-node panel and Status colors occupy a separate
+scrollable area on narrow viewports. The existing React Flow canvas keeps
+its own space for pan, zoom and the minimap. The desktop dialog retains
+the original overlay positions.
+[Lineage overlay evidence](../inventory/r5-lineage-overlays-verification.json).
+
 ## Mockup lineage on collection edits
 
 The public `ScreenMockup` shape carries authorable fields. The 0.4.3

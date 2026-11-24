@@ -98,6 +98,14 @@ before and after the current browser run. The bundle audit verified all
 80 packaged frontend files and their 32 updated file reviews.
 [Narrow lineage evidence](inventory/r5-lineage-narrow-verification.json).
 
+On the current wheel, the selected node and stage legend remain separate
+at 320, 390 and 430 px in both dialog layouts. The regression also covers
+the separate status legend and minimap and the keyboard path to a Spec
+detail at 320 × 440 px. All five installed Chromium cases and 37 focused
+frontend tests passed. The five persisted graph source tables matched
+before and after the browser run.
+[Lineage overlay evidence](inventory/r5-lineage-overlays-verification.json).
+
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
 fixed sources and a new process per group of whole test files. The broad selection finished all

@@ -1301,7 +1301,7 @@ export function LineageGraphModal({ boardId }: Props) {
           role="region"
           aria-label={`${viewMode === 'dependencies' ? 'Dependencies' : 'Origin and derivation'} graph for ${activeGraphTitle}`}
           aria-busy={loading || (viewMode === 'dependencies' && dependencyLoading)}
-          className={pathsSubject ? 'hidden' : 'relative flex-1 bg-gray-50 dark:bg-gray-950'}
+          className={pathsSubject ? 'hidden' : 'relative flex min-h-0 flex-1 flex-col bg-gray-50 dark:bg-gray-950'}
         >
           {(loading || (viewMode === 'dependencies' && dependencyLoading)) && (
             <div
@@ -1379,91 +1379,103 @@ export function LineageGraphModal({ boardId }: Props) {
                   }
                 `}
               </style>
-              <div
-                data-testid="lineage-stage-bar"
-                data-view={viewMode}
-                role="group"
-                aria-label={viewMode === 'dependencies'
-                  ? 'Graph legend: SDLC stages and dependency order'
-                  : 'Graph legend: SDLC stages'}
-                className="absolute left-4 top-4 z-10 flex flex-wrap gap-2 overflow-visible rounded-lg border border-gray-200 bg-white/95 px-2 py-1.5 shadow-sm dark:border-gray-800 dark:bg-gray-900/95"
-                style={{ maxWidth: 'min(760px, calc(100% - 2rem))' }}
-              >
-                {stageLabels.map(({ stage, label }) => (
-                  <span
-                    key={stage}
-                    className="whitespace-nowrap rounded bg-gray-100 px-2 py-1 text-[11px] font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300"
-                  >
-                    {label}
-                  </span>
-                ))}
-                {viewMode === 'dependencies' && (
-                  <>
-                    <span className="sr-only">
-                      Horizontal position follows dependency order.
-                    </span>
+              <div className="relative z-10 flex max-h-[55%] shrink-0 flex-col items-start gap-2 overflow-y-auto px-4 pb-2 pt-4 xl:contents">
+                <div
+                  data-testid="lineage-stage-bar"
+                  data-view={viewMode}
+                  role="group"
+                  aria-label={viewMode === 'dependencies'
+                    ? 'Graph legend: SDLC stages and dependency order'
+                    : 'Graph legend: SDLC stages'}
+                  className="flex max-w-full flex-wrap gap-2 overflow-visible rounded-lg border border-gray-200 bg-white/95 px-2 py-1.5 shadow-sm dark:border-gray-800 dark:bg-gray-900/95 xl:absolute xl:left-4 xl:top-4 xl:z-10 xl:max-w-[min(760px,calc(100%_-_2rem))]"
+                >
+                  {stageLabels.map(({ stage, label }) => (
                     <span
-                      aria-hidden="true"
-                      className="mx-0.5 self-stretch border-l border-gray-300 dark:border-gray-700"
-                    />
-                    <span className="whitespace-nowrap rounded bg-amber-100 px-2 py-1 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
-                      Spec / Task dependencies
+                      key={stage}
+                      className="whitespace-nowrap rounded bg-gray-100 px-2 py-1 text-[11px] font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                    >
+                      {label}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-1 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                  ))}
+                  {viewMode === 'dependencies' && (
+                    <>
+                      <span className="sr-only">
+                        Horizontal position follows dependency order.
+                      </span>
                       <span
                         aria-hidden="true"
-                        className="inline-block w-7 border-t-2 border-dashed border-amber-700 dark:border-amber-500"
+                        className="mx-0.5 self-stretch border-l border-gray-300 dark:border-gray-700"
                       />
-                      precedes
-                    </span>
-                  </>
-                )}
-              </div>
-              {selectedNode && (
-                <div className="absolute right-4 top-4 z-10 max-w-sm rounded-lg border border-gray-200 bg-white/95 p-3 shadow-sm dark:border-gray-800 dark:bg-gray-900/95">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
-                    <span className="text-cyan-600 dark:text-cyan-300">
-                      {nodeIcon(selectedNode.entity_type)}
-                    </span>
-                    <span className="truncate">{selectedNode.title}</span>
-                  </div>
-                  <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    {selectedNode.entity_type}
-                    {selectedNode.status ? ` / ${selectedNode.status}` : ''}
-                  </div>
-                  {selectedResourceCounts && (
-                    <div
-                      className="mt-2 grid grid-cols-3 gap-1.5"
-                      data-testid="lineage-resource-counts"
-                    >
-                      {[
-                        ['Roots', selectedResourceCounts.unique_effective_count],
-                        ['Physical', selectedResourceCounts.raw_attachment_count],
-                        [
-                          'Versions',
-                          selectedResourceCounts.unique_root_version_count
-                            ?? selectedResourceCounts.workspace_item_count,
-                        ],
-                      ].map(([label, value]) => (
-                        <div key={String(label)} className="rounded bg-gray-100 px-1.5 py-1 text-center dark:bg-gray-800">
-                          <div className="text-[9px] uppercase tracking-wide text-gray-400">{label}</div>
-                          <div className="text-xs font-semibold text-gray-700 dark:text-gray-200">{value}</div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  {canOpenDetails(selectedNode) && (
-                    <button
-                      type="button"
-                      onClick={() => openNodeDetails(selectedNode)}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-cyan-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-cyan-500"
-                    >
-                      <ExternalLink size={13} />
-                      Show details
-                    </button>
+                      <span className="whitespace-nowrap rounded bg-amber-100 px-2 py-1 text-[11px] font-semibold text-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
+                        Spec / Task dependencies
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap px-1 py-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                        <span
+                          aria-hidden="true"
+                          className="inline-block w-7 border-t-2 border-dashed border-amber-700 dark:border-amber-500"
+                        />
+                        precedes
+                      </span>
+                    </>
                   )}
                 </div>
-              )}
+                {selectedNode && (
+                  <div className="max-w-full rounded-lg border border-gray-200 bg-white/95 p-3 shadow-sm dark:border-gray-800 dark:bg-gray-900/95 xl:absolute xl:right-4 xl:top-4 xl:z-10 xl:max-w-sm">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white">
+                      <span className="text-cyan-600 dark:text-cyan-300">
+                        {nodeIcon(selectedNode.entity_type)}
+                      </span>
+                      <span className="truncate">{selectedNode.title}</span>
+                    </div>
+                    <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                      {selectedNode.entity_type}
+                      {selectedNode.status ? ` / ${selectedNode.status}` : ''}
+                    </div>
+                    {selectedResourceCounts && (
+                      <div
+                        className="mt-2 grid grid-cols-3 gap-1.5"
+                        data-testid="lineage-resource-counts"
+                      >
+                        {[
+                          ['Roots', selectedResourceCounts.unique_effective_count],
+                          ['Physical', selectedResourceCounts.raw_attachment_count],
+                          [
+                            'Versions',
+                            selectedResourceCounts.unique_root_version_count
+                              ?? selectedResourceCounts.workspace_item_count,
+                          ],
+                        ].map(([label, value]) => (
+                          <div key={String(label)} className="rounded bg-gray-100 px-1.5 py-1 text-center dark:bg-gray-800">
+                            <div className="text-[9px] uppercase tracking-wide text-gray-400">{label}</div>
+                            <div className="text-xs font-semibold text-gray-700 dark:text-gray-200">{value}</div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                    {canOpenDetails(selectedNode) && (
+                      <button
+                        type="button"
+                        onClick={() => openNodeDetails(selectedNode)}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-md bg-cyan-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-cyan-500"
+                      >
+                        <ExternalLink size={13} />
+                        Show details
+                      </button>
+                    )}
+                  </div>
+                )}
+                <details className="max-w-full rounded-lg border border-gray-300 bg-white/95 p-2 text-xs text-gray-900 shadow-sm dark:border-gray-700 dark:bg-gray-900/95 dark:text-gray-100 xl:absolute xl:bottom-4 xl:left-16 xl:z-10 xl:max-w-[70%]">
+                  <summary className="cursor-pointer">Status colors</summary>
+                  <div className="mt-2 flex max-h-40 flex-wrap gap-3 overflow-auto" aria-label="Node status legend">
+                    {Array.from(new Set(activeGraph.nodes.map((node) => node.status || ''))).sort().map((status) => (
+                      <span key={status} className="inline-flex items-center gap-1.5">
+                        <span className="h-3 w-3 rounded-sm" aria-hidden="true" style={{ backgroundColor: lineageStatusColor(status) }} />
+                        {formatStatus(status)}
+                      </span>
+                    ))}
+                  </div>
+                </details>
+              </div>
               {viewMode === 'dependencies'
                 && dependencyGraph
                 && dependencyGraph.edges.length === 0
@@ -1490,43 +1502,34 @@ export function LineageGraphModal({ boardId }: Props) {
                   )}
                 </ul>
               )}
-              <details className="absolute bottom-4 left-16 z-10 max-w-[70%] rounded-lg border border-gray-300 bg-white/95 p-2 text-xs text-gray-900 shadow-sm dark:border-gray-700 dark:bg-gray-900/95 dark:text-gray-100">
-                <summary className="cursor-pointer">Status colors</summary>
-                <div className="mt-2 flex max-h-40 flex-wrap gap-3 overflow-auto" aria-label="Node status legend">
-                  {Array.from(new Set(activeGraph.nodes.map((node) => node.status || ''))).sort().map((status) => (
-                    <span key={status} className="inline-flex items-center gap-1.5">
-                      <span className="h-3 w-3 rounded-sm" aria-hidden="true" style={{ backgroundColor: lineageStatusColor(status) }} />
-                      {formatStatus(status)}
-                    </span>
-                  ))}
-                </div>
-              </details>
-              <ReactFlow
-                key={`${request.entityType}:${request.entityId}:${viewMode}:${activeGraphRevision}`}
-                className="lineage-flow"
-                nodes={nodes}
-                onNodesChange={onNodesChange}
-                edges={edges}
-                nodeTypes={nodeTypes}
-                fitView
-                fitViewOptions={{ padding: 0.22 }}
-                minZoom={0.25}
-                maxZoom={1.6}
-                onNodeClick={(_, node) => setSelectedNodeId(node.id)}
-                onPaneClick={() => setSelectedNodeId(null)}
-                onNodeDoubleClick={handleNodeDoubleClick}
-                proOptions={{ hideAttribution: true }}
-              >
-                <Background color="#64748b" gap={24} size={1} />
-                <MiniMap
-                  pannable
-                  zoomable
-                  nodeColor={miniMapNodeColor}
-                  nodeStrokeColor="#0f172a"
-                  nodeStrokeWidth={3}
-                />
-                <Controls showInteractive={false} />
-              </ReactFlow>
+              <div className="relative min-h-0 flex-1">
+                <ReactFlow
+                  key={`${request.entityType}:${request.entityId}:${viewMode}:${activeGraphRevision}`}
+                  className="lineage-flow"
+                  nodes={nodes}
+                  onNodesChange={onNodesChange}
+                  edges={edges}
+                  nodeTypes={nodeTypes}
+                  fitView
+                  fitViewOptions={{ padding: 0.22 }}
+                  minZoom={0.25}
+                  maxZoom={1.6}
+                  onNodeClick={(_, node) => setSelectedNodeId(node.id)}
+                  onPaneClick={() => setSelectedNodeId(null)}
+                  onNodeDoubleClick={handleNodeDoubleClick}
+                  proOptions={{ hideAttribution: true }}
+                >
+                  <Background color="#64748b" gap={24} size={1} />
+                  <MiniMap
+                    pannable
+                    zoomable
+                    nodeColor={miniMapNodeColor}
+                    nodeStrokeColor="#0f172a"
+                    nodeStrokeWidth={3}
+                  />
+                  <Controls showInteractive={false} />
+                </ReactFlow>
+              </div>
             </>
           )}
         </div>
