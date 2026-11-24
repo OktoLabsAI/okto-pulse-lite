@@ -530,7 +530,7 @@ export function AnalyticsPage() {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <Breadcrumb segments={buildBreadcrumbSegments()} />
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
           {!['flow-health-settings', 'canonical-coverage', 'delivery-intelligence', 'kg-effectiveness', 'bug-clusters'].includes(state.level) && <DateFilter from={from} to={to} onChange={handleDateChange} />}
           {state.level === 'board' && <button className="border rounded px-3 py-1.5 text-sm" type="button" onClick={() => {
             const next: AnalyticsState = { ...state, level: 'bug-clusters' };

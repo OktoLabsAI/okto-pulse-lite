@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const specTitle = 'Delivery progress fixture';
 const oldSpecTitle = 'Empty delivery scope fixture';
@@ -141,3 +142,80 @@ test('board analytics exposes coverage obligations and delivery status', async (
   await expect(intelligence.getByRole('combobox', { name: 'Contribution role' })).toHaveValue('implementation_agent');
   await expect(intelligence.getByRole('cell', { name: 'Implementation agent', exact: true })).toBeVisible();
 });
+
+for (const theme of ['light', 'dark'] as const) {
+  test('analytics date and export controls fit in ' + theme, async ({ page }, info) => {
+    test.setTimeout(120_000);
+    await page.emulateMedia({ colorScheme: theme });
+    const query = '?from=2026-11-01&to=2026-11-30';
+    await page.goto('/analytics' + query);
+    await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
+    const dates = page.locator('input[type="date"]');
+    const start = dates.nth(0);
+    const end = dates.nth(1);
+    const exportButton = page.getByRole('button', { name: 'Export CSV', exact: true });
+    const controls = {
+      '7d': page.getByRole('button', { name: '7d', exact: true }),
+      '30d': page.getByRole('button', { name: '30d', exact: true }),
+      '90d': page.getByRole('button', { name: '90d', exact: true }),
+      Custom: page.getByRole('button', { name: 'Custom', exact: true }),
+      start,
+      end,
+      export: exportButton,
+    };
+    const geometry: Record<string, unknown> = {};
+
+    async function verifyLayout(view: string, width: number, visibleControls: Record<string, Locator>) {
+      await page.setViewportSize({ width, height: 844 });
+      const positions = await Promise.all(Object.entries(visibleControls).map(async ([name, locator]) => {
+        const box = await locator.boundingBox();
+        expect(box, name + ' has a visible box').not.toBeNull();
+        return { name, ...box! };
+      }));
+      geometry[view + '-' + width] = positions;
+      const overflowing = positions.filter(box =>
+        box.x < -0.5 || box.x + box.width > width + 0.5 || box.width <= 0 || box.height <= 0,
+      );
+      expect.soft(overflowing, view + ' controls fit at ' + width + ' px').toEqual([]);
+      await page.screenshot({ path: info.outputPath(view + '-' + width + '.png'), animations: 'disabled' });
+    }
+
+    for (const width of [320, 390, 768, 1440]) await verifyLayout('overview', width, controls);
+    const board = await boardPath(page);
+    await page.goto(board + query);
+    const clusters = page.getByRole('button', { name: 'Bug clusters', exact: true });
+    await expect(clusters).toBeEnabled();
+    await verifyLayout('board', 390, { ...controls, clusters });
+    await writeFile(info.outputPath('date-controls.json'), JSON.stringify(geometry, null, 2) + '\n');
+    if (info.errors.length > 0) return;
+
+    await page.goto('/analytics' + query);
+    await page.setViewportSize({ width: 320, height: 844 });
+    await expect(start).toHaveAccessibleName('Start date');
+    await expect(end).toHaveAccessibleName('End date');
+    await controls.Custom.focus();
+    await page.keyboard.press('Tab');
+    await expect(start).toBeFocused();
+    for (const field of [end, exportButton]) {
+      for (let step = 0; step < 8 && !await field.evaluate(node => node === document.activeElement); step++) {
+        await page.keyboard.press('Tab');
+      }
+      await expect(field).toBeFocused();
+    }
+    await controls['7d'].press('Enter');
+    await expect(page).toHaveURL(url => url.searchParams.get('from') !== '2026-11-01');
+    await start.fill('2026-11-08');
+    await end.fill('2026-11-22');
+    const hasEditedDates = (url: URL) =>
+      url.searchParams.get('from') === '2026-11-08' && url.searchParams.get('to') === '2026-11-22';
+    await expect(page).toHaveURL(hasEditedDates);
+    const response = page.waitForResponse(result => {
+      const url = new URL(result.url());
+      return url.pathname === '/api/v1/analytics/overview/export' && hasEditedDates(url);
+    });
+    const download = page.waitForEvent('download');
+    await exportButton.press('Enter');
+    expect((await response).ok()).toBe(true);
+    expect((await download).suggestedFilename()).toMatch(/\.csv$/);
+  });
+}

@@ -468,3 +468,12 @@ right edge. Three captures have different loading states. Populated
 detail and canvas states outside the suite remain
 part of the broader visual acceptance.
 [Dark theme comparison](inventory/r5-dark-theme-pair-verification.json).
+
+The previous package clipped the Analytics date range and export at 320
+and 390 px in both themes. The updated toolbar wraps the original controls
+and names both date inputs. Chromium verified the overview at 320, 390,
+768 and 1440 px and included Bug clusters in the 390 px Board view.
+At 320 px the date controls and CSV export were reachable with Tab. The
+native endpoint downloaded a CSV for the edited range. The desktop
+control strip matches pixel for pixel in both themes.
+[Installed Analytics date controls](inventory/r5-analytics-date-layout-verification.json).

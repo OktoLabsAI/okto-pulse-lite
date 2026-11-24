@@ -1,19 +1,31 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "03e8bae788ba6dde144fcb1369187af2abdd7cc6",
-  "change_matrix_blob": "52bd3501620950cd81c691f7c873e98c4b99a487",
+  "candidate_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
+  "change_matrix_blob": "1f5acb94f9d69723b62e3f0d06b1004fb7fa5358",
   "original_paths": 736,
-  "unchanged_paths": 679,
-  "modified_paths": 57,
+  "unchanged_paths": 677,
+  "modified_paths": 59,
   "added_paths": 5,
   "removed_paths": 0,
   "changes": [
     {
       "change": "M",
+      "path": "frontend/src/components/analytics/AnalyticsPage.tsx",
+      "authority": "K01/A60/A62",
+      "matrix_id": "files:community:frontend/src/components/analytics/AnalyticsPage.tsx"
+    },
+    {
+      "change": "M",
       "path": "frontend/src/components/analytics/BoardDashboard.tsx",
       "authority": "M05/A1-05",
       "matrix_id": "files:community:frontend/src/components/analytics/BoardDashboard.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/analytics/DateFilter.tsx",
+      "authority": "K01/A60/A62",
+      "matrix_id": "files:community:frontend/src/components/analytics/DateFilter.tsx"
     },
     {
       "change": "M",

@@ -46,7 +46,7 @@ export function DateFilter({ from, to, onChange }: DateFilterProps) {
   ];
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
       <div className="flex items-center gap-0.5 bg-gray-200 dark:bg-gray-700 rounded-md p-0.5">
         {presets.map((preset) => (
           <button
@@ -66,19 +66,23 @@ export function DateFilter({ from, to, onChange }: DateFilterProps) {
         ))}
       </div>
 
-      <input
-        type="date"
-        value={from}
-        onChange={(e) => handleFromChange(e.target.value)}
-        className="px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-      />
-      <span className="text-gray-400 text-xs">to</span>
-      <input
-        type="date"
-        value={to}
-        onChange={(e) => handleToChange(e.target.value)}
-        className="px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
-      />
+      <div className="flex min-w-0 max-w-full items-center gap-2">
+        <input
+          type="date"
+          aria-label="Start date"
+          value={from}
+          onChange={(e) => handleFromChange(e.target.value)}
+          className="min-w-0 px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        />
+        <span aria-hidden="true" className="text-gray-400 text-xs">to</span>
+        <input
+          type="date"
+          aria-label="End date"
+          value={to}
+          onChange={(e) => handleToChange(e.target.value)}
+          className="min-w-0 px-2 py-1 text-xs rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white"
+        />
+      </div>
     </div>
   );
 }
