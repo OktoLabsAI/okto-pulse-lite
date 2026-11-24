@@ -1,9 +1,9 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "0c8bbdc60251827b247889fe6ae522137e93096d53691969a5bf78704ce2f207",
+  "installed_openapi_canonical_sha256": "f68b94cace104c62156dfee6384bd1475693afab95ad019a21264797d014a45b",
   "baseline_route_registrations": 425,
-  "installed_route_registrations": 461,
+  "installed_route_registrations": 464,
   "framework_registrations": {
     "GET:/docs": "swagger_ui_html",
     "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
@@ -15,12 +15,12 @@
     "HEAD:/redoc": "redoc_html"
   },
   "baseline_route_registrations_including_framework": 433,
-  "installed_route_registrations_including_framework": 469,
+  "installed_route_registrations_including_framework": 472,
   "preserved_registrations_outside_openapi": [
     "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
   ],
   "baseline_operations": 424,
-  "installed_operations": 460,
+  "installed_operations": 463,
   "removed_operations": [],
   "added_operations": {
     "DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}": "M02/M14/R08/K12/K15/K17",
@@ -58,7 +58,10 @@
     "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes": "M02/M11/M14/R08/K15/K17",
     "POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation": "M02/M11/M14/R08/K15/K17",
     "POST:/api/v1/kg/boards/{board_id}/grounding": "M02/M11/R08/K17",
-    "POST:/api/v1/kg/boards/{board_id}/query/reflective": "M02/M11/M14/R08/K15/K17"
+    "POST:/api/v1/kg/boards/{board_id}/query/cypher": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/query/natural": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/boards/{board_id}/query/reflective": "M02/M11/M14/R08/K15/K17",
+    "POST:/api/v1/kg/query/global": "M02/M11/M14/R08/K15/K17"
   },
   "changed_operations": {
     "GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload": {
@@ -220,7 +223,7 @@
     }
   },
   "baseline_schema_count": 729,
-  "installed_schema_count": 811,
+  "installed_schema_count": 816,
   "added_schemas": [
     "AbortConsolidationResponse",
     "AbortSessionBody",
@@ -270,10 +273,14 @@
     "CopySpecMockupsResponse",
     "CoverageBasis",
     "CriticAction",
+    "CypherQueryBody",
     "DecisionHistoryResponse",
     "EntityGroundingRequest",
     "EntityGroundingResponse",
     "GetSimilarNodesResponse",
+    "GlobalQueryBody",
+    "GlobalQueryResponse",
+    "GlobalResult",
     "GraphExportPage",
     "GuidelineExportAggregateV3",
     "GuidelineExportRevisionV3",
@@ -288,6 +295,7 @@
     "LearningsResponse",
     "MarkMentionsSeenRequest",
     "MarkMentionsSeenResponse",
+    "NaturalQueryBody",
     "NodeCandidate",
     "ProposeReconciliationResponse",
     "PublicEdgeCandidate",
@@ -994,7 +1002,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "cbfa0969e3f828c8967cad94f05958ecb8a72953",
-  "wheel_sha256": "cb19f6d689fb9ecd1b1b7e8596fd9834cef7c05cb1ecaf6d5316ef7080be855e",
+  "wheel_source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }

@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "a034413c3619b2f1e14551b788b069af29b76c6ad6b336fd489bdf6f076ba5e9",
+  "matrix_sha256": "7c1f23a22519a37c08d147211309e8e8a6b099e45f22366e0ff8e36d360af65d",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,27 +30,27 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 67,
     "addendum_rows": 15,
-    "lite_additions": 53
+    "lite_additions": 56
   },
-  "matrix_rows": 30342,
+  "matrix_rows": 30345,
   "matrix_dispositions": {
     "KEEP": 26424,
-    "MODIFY": 3915,
+    "MODIFY": 3918,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 910,
+    "MODIFY": 915,
     "KEEP": 2175,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 100,
+  "distinct_evidence_paths": 101,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "cbfa0969e3f828c8967cad94f05958ecb8a72953",
-  "rows_without_evidence_links": 27254,
+  "candidate_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "rows_without_evidence_links": 27252,
   "installed_rest": {
-    "source_commit": "cbfa0969e3f828c8967cad94f05958ecb8a72953",
-    "wheel_sha256": "cb19f6d689fb9ecd1b1b7e8596fd9834cef7c05cb1ecaf6d5316ef7080be855e",
-    "application_registrations": 461,
+    "source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+    "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+    "application_registrations": 464,
     "framework_registrations": {
       "GET:/docs": "swagger_ui_html",
       "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
@@ -61,14 +61,14 @@
       "HEAD:/openapi.json": "openapi",
       "HEAD:/redoc": "redoc_html"
     },
-    "total_registrations": 469,
+    "total_registrations": 472,
     "rest_audit": {
       "path": "inventory/r5-a92-installed-rest-contract.json",
-      "sha256": "9bce437646fb65b67093e5f5daf0167861386daf59765379b9c598e3ff9fd1b8"
+      "sha256": "4a409b7a741cbe844323dff678ce1a1db2674398be585c5fed44709b7cffdcbd"
     },
     "mcp_audit": {
       "path": "inventory/r5-installed-mcp-crosswalk.json",
-      "sha256": "dde448eefe6b13c75928fa8afcf47738964f56aeaaa0152b8922db2608e928f1"
+      "sha256": "3d6496cf53bae55f0e5f8e71b825a7b1d1d8bee7d7f864fc7ed5fb794cf545ad"
     }
   },
   "rejects_injected_inconsistencies": {

@@ -39,11 +39,10 @@
   ],
   "destination_counts": {
     "FORMAL_REMOVAL": 2,
-    "REST/UI-only": 179,
+    "REST/UI-only": 181,
     "pulse_card_save": 2,
     "pulse_decision_save": 1,
     "pulse_discovery_save": 6,
-    "pulse_knowledge_search": 2,
     "pulse_list": 11,
     "pulse_message_post": 13,
     "pulse_next": 4,
@@ -449,7 +448,13 @@
       "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation"
     ],
     "okto_pulse_kg_query_cypher": [
-      "POST /api/v1/kg/boards/{board_id}/cypher"
+      "POST /api/v1/kg/boards/{board_id}/query/cypher"
+    ],
+    "okto_pulse_kg_query_global": [
+      "POST /api/v1/kg/query/global"
+    ],
+    "okto_pulse_kg_query_natural": [
+      "POST /api/v1/kg/boards/{board_id}/query/natural"
     ],
     "okto_pulse_kg_query_reflective": [
       "POST /api/v1/kg/boards/{board_id}/query/reflective"
@@ -763,7 +768,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "cbfa0969e3f828c8967cad94f05958ecb8a72953",
-  "wheel_sha256": "cb19f6d689fb9ecd1b1b7e8596fd9834cef7c05cb1ecaf6d5316ef7080be855e",
+  "wheel_source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }

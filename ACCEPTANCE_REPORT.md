@@ -31,9 +31,10 @@ registers 39 classified additions. The installed comparison records 17
 declaration changes with MODIFY rows and 17 existing component schema deltas.
 The original Guideline export resolves to the same wire schema.
 The audited Lite MCP endpoint lists 19 public tools and 8 resources. The
-separate native registry audit covers all 290 original tool names from the
-pinned `v0.4.3` catalog and traces their disposition in the crosswalk. Functional
-qualification remains open under A92.
+A44 crosswalk passes for all 290 original tool names from the pinned
+`v0.4.3` catalog. Of those, 181 have verified REST destinations, 107 map
+to public tools and two were authorized for removal. All input binding
+follow-ups are recorded. Functional qualification remains open under A92.
 [Frontend source audit](inventory/ui-preservation-source.json) ·
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
 [Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
@@ -1217,7 +1218,8 @@ The prior wheel returned HTTP 200 for a mismatched Board. The new wheel
 returns the same HTTP 404 error code as for a missing Bug. The tests exercised
 generation-scoped skip and reopen, technical debt protection, reflective
 retrieval and pending-item outcome persistence. All 100 Core tests, 36
-Community tests and seven public MCP tests passed. Three A44 mappings remain.
+Community tests and seven public MCP tests passed. Three A44 mappings
+remained at this checkpoint.
 [Cognitive workflow field parity](inventory/r5-kg-cognitive-field-parity.json).
 
 The next installed build verified the remaining 18 input bindings for native
