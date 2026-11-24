@@ -8,6 +8,8 @@ import json
 from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_VALUES
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
+    AGENT_ACTIVITY_FIELD_EVIDENCE,
+    AGENT_ACTIVITY_FIELD_TOOLS,
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
     ARCHITECTURE_MOCKUP_FIELD_EVIDENCE,
     ARCHITECTURE_MOCKUP_FIELD_TOOLS,
@@ -3734,6 +3736,55 @@ def planning_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def agent_activity_field_mapping(name: str, before: set[str]) -> dict:
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    method, path = routes[0].split(":", 1)
+    fields = {}
+    rules = []
+    result = {"data": "REST response body"}
+    if name in {"get_my_profile", "update_my_profile"}:
+        rules.append("The active local bearer key supplies the global agent identity. No Board or agent ID is required.")
+        if name == "get_my_profile":
+            result = {
+                "data": "REST response body with identity, profile, active state and timestamps",
+                "permissions_and_role_summary": "Legacy role metadata retired under M14/R04.",
+            }
+        else:
+            fields = {"description": "body.description", "objective": "body.objective"}
+            rules.append("Omit either field or pass null to keep its value. Pass an empty string to clear it.")
+            result = {"success": "body.success", "profile": "body.profile"}
+    else:
+        fields["board_id"] = "path.board_id"
+        rules.append("The active local bearer key must belong to an agent assigned to the Board.")
+        if name == "list_my_mentions":
+            fields["include_seen"] = "query.include_seen"
+            rules.append("Omit include_seen for the unseen-only default.")
+        elif name == "mark_as_seen":
+            fields["item_ids"] = "body.item_ids"
+            rules.append("Blank IDs are discarded. Replays and duplicate IDs do not create duplicate seen records.")
+        elif name == "get_activity_log":
+            fields.update({
+                field: f"query.{field}"
+                for field in ("action", "card_id", "cursor", "envelope", "include_details", "limit", "offset")
+            })
+            result = {"data": "Raw list by default; {items, next_cursor} when query.envelope is true"}
+            rules.extend([
+                "Limit defaults to 50 and clamps to 200. Offset applies only before keyset pagination.",
+                "Continue with the opaque next_cursor and the same Board, Card and action. HTTP 400 carries invalid cursor details.",
+                "Use include_details for the sanitized native detail fields.",
+            ])
+    if before != fields.keys():
+        raise ValueError(f"Incomplete agent activity field mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path}],
+        "rest_field_mapping": dict(sorted(fields.items())),
+        "rest_result_mapping": result,
+        "transport_rules": rules,
+        "verification": AGENT_ACTIVITY_FIELD_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3864,6 +3915,8 @@ def main() -> None:
             diffs[name].update(code_traceability_field_mapping(name, before, code_traceability[name]))
         if short_name in PLANNING_FIELD_TOOLS:
             diffs[name].update(planning_field_mapping(short_name, before))
+        if short_name in AGENT_ACTIVITY_FIELD_TOOLS:
+            diffs[name].update(agent_activity_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

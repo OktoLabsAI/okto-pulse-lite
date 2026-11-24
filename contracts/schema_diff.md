@@ -25,6 +25,22 @@ in the Delivery report input. The audit lists the precise schema paths and
 the legacy rows still missing a REST or UI route candidate.
 [Installed crosswalk audit](../inventory/r5-installed-mcp-crosswalk.json).
 
+## Agent profile, mentions and activity
+
+`GET` and `PATCH /api/v1/me/agent-profile` resolve the agent from the active
+local bearer key. The read returns the agent's identity, description,
+objective, active state and timestamps. M14/R04 retires the old permissions
+and role summary fields. PATCH retains the native success and profile
+envelope and accepts only `description` and `objective`. Null and omitted
+values keep the stored fields. An empty string clears them. Missing,
+invalid and inactive keys return HTTP 401.
+
+The Board mentions routes retain the unseen default, per-agent counts and
+seen record replay behavior. Board activity retains Card and action filters,
+compact and sanitized detail rows, and its native cursor and offset
+semantics. Use `envelope=true` to receive `items` and `next_cursor`.
+[Installed contract evidence](../inventory/r5-agent-activity-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.

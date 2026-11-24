@@ -45,12 +45,12 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,331 unique
+The inventory and coverage index contain the same 30,340 unique
 classified IDs. CI now checks those identities, dispositions, authority
 references and evidence links. The 433 tagged REST registrations comprise
 425 application registrations and eight FastAPI documentation registrations.
-The installed audit matched all eight framework handlers and reported 465
-registrations in total, including 457 from the application.
+The installed audit matched all eight framework handlers and reported 467
+registrations in total, including 459 from the application.
 [Inventory consistency evidence](inventory/r5-inventory-consistency.json).
 
 The file audit compares all 5,338 pinned blobs to their candidate locations.
@@ -1076,6 +1076,17 @@ and amendment scope. All 65 input fields were verified and 65 focused tests
 passed in the installed wheel. A44 remains partial with 40 field-level
 mappings or bindings pending.
 [Planning and derivation evidence](inventory/r5-planning-derivation-field-parity.json).
+
+Six more legacy operations now have field-level REST mappings for agent
+self-profile, mentions and activity. An active local agent can read and
+change its own global profile using its bearer key. Tests verify the native
+profile fields, null and empty values, simultaneous changes to separate
+fields, isolation between agents and rejection of inactive or invalid keys.
+The Board regressions compare native mention responses, seen replay, cursor
+ordering and sanitized activity detail. The installed OpenAPI comparison
+adds the two self-profile methods. A44 remains partial with 34 operations
+awaiting field-level mapping or binding.
+[Agent profile, mentions and activity evidence](inventory/r5-agent-activity-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

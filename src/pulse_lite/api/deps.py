@@ -103,6 +103,17 @@ async def get_agent_board_unit_of_work(
         yield uow
 
 
+async def get_agent_unit_of_work(
+    request: Request,
+    principal: Principal = Depends(require_agent_principal),
+) -> AsyncIterator[PulseUnitOfWork]:
+    """Scope a request to the authenticated agent without resolving a Board."""
+    async with _request_unit_of_work(
+        request, principal, write_intent=request.method in WRITE_HTTP_METHODS,
+    ) as uow:
+        yield uow
+
+
 async def require_agent_board_access(uow: PulseUnitOfWork, principal: Principal, board_id: str) -> Board:
     if not await uow.services.agent_authentication.agent_has_board_access(principal.subject, board_id):
         raise HTTPException(status_code=404, detail="Board not found")

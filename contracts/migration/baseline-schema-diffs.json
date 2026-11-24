@@ -7047,18 +7047,34 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "action",
-      "board_id",
-      "card_id",
-      "cursor",
-      "envelope",
-      "include_details",
-      "limit",
-      "offset"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-agent-activity-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/activity"
+      }
+    ],
+    "rest_field_mapping": {
+      "action": "query.action",
+      "board_id": "path.board_id",
+      "card_id": "query.card_id",
+      "cursor": "query.cursor",
+      "envelope": "query.envelope",
+      "include_details": "query.include_details",
+      "limit": "query.limit",
+      "offset": "query.offset"
+    },
+    "rest_result_mapping": {
+      "data": "Raw list by default; {items, next_cursor} when query.envelope is true"
+    },
+    "transport_rules": [
+      "The active local bearer key must belong to an agent assigned to the Board.",
+      "Limit defaults to 50 and clamps to 200. Offset applies only before keyset pagination.",
+      "Continue with the opaque next_cursor and the same Board, Card and action. HTTP 400 carries invalid cursor details.",
+      "Use include_details for the sanitized native detail fields."
+    ]
   },
   "okto_pulse_get_allowed_transitions": {
     "destination": "pulse_read",
@@ -8758,7 +8774,21 @@
     "same_envelope_names": [],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-agent-activity-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/me/agent-profile"
+      }
+    ],
+    "rest_field_mapping": {},
+    "rest_result_mapping": {
+      "data": "REST response body with identity, profile, active state and timestamps",
+      "permissions_and_role_summary": "Legacy role metadata retired under M14/R04."
+    },
+    "transport_rules": [
+      "The active local bearer key supplies the global agent identity. No Board or agent ID is required."
+    ]
   },
   "okto_pulse_get_persisted_delivery_readiness": {
     "destination": "REST/UI-only",
@@ -10429,11 +10459,24 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-agent-activity-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/me/mentions/summary"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must belong to an agent assigned to the Board."
+    ]
   },
   "okto_pulse_import_excalidraw_architecture_diagram": {
     "destination": "REST/UI-only",
@@ -14314,12 +14357,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "include_seen"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-agent-activity-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/me/mentions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "include_seen": "query.include_seen"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must belong to an agent assigned to the Board.",
+      "Omit include_seen for the unseen-only default."
+    ]
   },
   "okto_pulse_list_observability_requirements": {
     "destination": "pulse_list",
@@ -15845,12 +15902,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "item_ids"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-agent-activity-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/me/mentions/seen"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "item_ids": "body.item_ids"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must belong to an agent assigned to the Board.",
+      "Blank IDs are discarded. Replays and duplicate IDs do not create duplicate seen records."
+    ]
   },
   "okto_pulse_mark_code_traceability_not_applicable": {
     "destination": "REST/UI-only",
@@ -24313,12 +24384,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "description",
-      "objective"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-agent-activity-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/me/agent-profile"
+      }
+    ],
+    "rest_field_mapping": {
+      "description": "body.description",
+      "objective": "body.objective"
+    },
+    "rest_result_mapping": {
+      "success": "body.success",
+      "profile": "body.profile"
+    },
+    "transport_rules": [
+      "The active local bearer key supplies the global agent identity. No Board or agent ID is required.",
+      "Omit either field or pass null to keep its value. Pass an empty string to clear it."
+    ]
   },
   "okto_pulse_update_refinement": {
     "destination": "pulse_discovery_save",

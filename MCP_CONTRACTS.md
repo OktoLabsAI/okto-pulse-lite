@@ -10,6 +10,13 @@ models from the captured 0.4.3 contracts and records the delta in
 pinned `v0.4.3` baseline to its replacement, retained application surface
 or authorized removal.
 
+An active agent can read or update its own profile at
+`/api/v1/me/agent-profile` using its local bearer key. Send PATCH with
+`description`, `objective` or both. Omit a field or pass null to leave its
+value unchanged. Send an empty string to clear it. Board activity and
+mentions use the assigned Board's REST endpoints.
+[Agent profile, mentions and activity mappings](inventory/r5-agent-activity-field-parity.json).
+
 To submit a Spec validation, use `pulse_transition` with action `validate`.
 Place the native submission under `spec_validation`. Take the transition
 revision, planning manifest and submission fence from one `pulse_next`

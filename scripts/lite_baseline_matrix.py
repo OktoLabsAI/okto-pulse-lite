@@ -736,8 +736,16 @@ KG_AGENT_WORKFLOW_AUTHORITY = "M02/M11/M14/R08/K15/K17"
 AGENT_MENTIONS_REST = "GET:/api/v1/boards/{board_id}/me/mentions"
 AGENT_MENTIONS_SEEN_REST = "POST:/api/v1/boards/{board_id}/me/mentions/seen"
 AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary"
+AGENT_SELF_PROFILE_READ_REST = "GET:/api/v1/me/agent-profile"
+AGENT_SELF_PROFILE_UPDATE_REST = "PATCH:/api/v1/me/agent-profile"
 BOARD_ACTIVITY_REST = "GET:/api/v1/boards/{board_id}/activity"
 AGENT_MENTIONS_AUTHORITY = "M02/M14/R08/K15/K17"
+AGENT_SELF_PROFILE_AUTHORITY = "M02/M14/R04/R08/K17"
+AGENT_ACTIVITY_FIELD_EVIDENCE = "inventory/r5-agent-activity-field-parity.json"
+AGENT_ACTIVITY_FIELD_TOOLS = frozenset({
+    "get_activity_log", "get_my_profile", "update_my_profile",
+    "get_unseen_summary", "list_my_mentions", "mark_as_seen",
+})
 CONSOLIDATION_AUTHORITY = "M02/M11/M14/R08/K15/K17"
 CONSOLIDATION_BASE = "/api/v1/kg/boards/{board_id}/consolidation/sessions"
 CONSOLIDATION_REST = {
@@ -1067,6 +1075,14 @@ LITE_REST_DESTINATIONS = {
         "src/pulse_lite/api/me.py", "get_my_unseen_mentions",
         (AGENT_MENTIONS_AUTHORITY, "Read the agent's native mention counts and recent Board activity."),
     ),
+    AGENT_SELF_PROFILE_READ_REST: (
+        "src/pulse_lite/api/me.py", "get_my_agent_profile",
+        (AGENT_SELF_PROFILE_AUTHORITY, "Read the global profile of the authenticated local agent."),
+    ),
+    AGENT_SELF_PROFILE_UPDATE_REST: (
+        "src/pulse_lite/api/me.py", "update_my_agent_profile",
+        (AGENT_SELF_PROFILE_AUTHORITY, "Update the authenticated agent's own description and objective."),
+    ),
 }
 
 
@@ -1078,6 +1094,9 @@ def rest_destination_id(method_route: str) -> str:
 AGENT_PROFILE_REST_TEST = (
     "upstream/core/tests/test_r01a_agents_crud_uow.py::"
     "test_native_rest_preserves_agent_profile_and_board_members"
+)
+AGENT_SELF_PROFILE_REST_TEST = (
+    "tests/test_agent_self_profile_rest.py::test_agent_self_profile_preserves_native_fields_and_authentication"
 )
 
 KG_QUERY_REST_TEST = (
@@ -1917,14 +1936,14 @@ VERIFIED_REST_DESTINATIONS = {
         "upstream/core/tests/test_activity_log_cursor_pagination.py::test_board_activity_rest_matches_native_filters_and_cursor; upstream/core/tests/test_card_cross_board_hardening.py::test_native_rest_preserves_card_scoped_activity",
     ),
     "get_my_profile": (
-        ("GET:/api/v1/agents/{agent_id}",),
-        "owned agent identity, description, objective and active state for the local operator",
-        AGENT_PROFILE_REST_TEST,
+        (AGENT_SELF_PROFILE_READ_REST,),
+        "the bearer key selects the active agent's global profile without caller-supplied IDs or role metadata",
+        AGENT_SELF_PROFILE_REST_TEST,
     ),
     "update_my_profile": (
-        ("PATCH:/api/v1/agents/{agent_id}",),
-        "local operator can edit or clear the owned agent's description and objective",
-        AGENT_PROFILE_REST_TEST,
+        (AGENT_SELF_PROFILE_UPDATE_REST,),
+        "the active agent can edit or clear its own description and objective through the native profile writer",
+        AGENT_SELF_PROFILE_REST_TEST,
     ),
     "list_agents": (
         ("GET:/api/v1/agents/board/{board_id}",),
@@ -2999,7 +3018,7 @@ FILE_DELTAS = {
     ),
     ("community", "src/okto_pulse/community/api/deps.py"): (
         CODE_ATTESTATION_DELTA[0] + "/R08/K15/K17",
-        CODE_ATTESTATION_DELTA[1] + " Check the mention route's Board assignment in the request transaction.",
+        CODE_ATTESTATION_DELTA[1] + " Check the mention route's Board assignment and bind global self-profile requests to the active agent.",
     ),
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
     ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): ("A1-14", "Preserve structured tokens and rules when the editor loads a payload containing prose."),
@@ -3100,7 +3119,10 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04/R08/K17", "Resolve authenticated local ownership and match agent mentions literally."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M08/R01/M14/R04/A1-06", "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review."),
-    ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
+    ("community", "src/okto_pulse/community/api/me.py"): (
+        AGENT_SELF_PROFILE_AUTHORITY + "/K15",
+        "Preserve the operator capability response. Add agent-key routes for native mentions and global self-profile.",
+    ),
     ("community", "src/okto_pulse/community/api/ideations.py"): (
         "M02/M08/R08/K09/K17/A1-06/A1-10",
         "Keep typed Resource Gate conflicts and project native derivation resource-selection errors.",
@@ -3469,6 +3491,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {CODE_TRACEABILITY_FIELD_EVIDENCE}"
         if name in PLANNING_FIELD_TOOLS:
             verification += f"; {PLANNING_FIELD_EVIDENCE}"
+        if name in AGENT_ACTIVITY_FIELD_TOOLS:
+            verification += f"; {AGENT_ACTIVITY_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

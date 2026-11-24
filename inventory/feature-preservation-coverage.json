@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30338,
+  "total_inventory": 30340,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26442,
-    "MODIFY": 3893,
+    "MODIFY": 3895,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2941,10 +2941,22 @@
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
+    "api_routes:lite:GET:/api/v1/me/agent-profile": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-agent-activity-field-parity.json"
+      ]
+    },
     "api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json"
+      ]
+    },
+    "api_routes:lite:PATCH:/api/v1/me/agent-profile": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": {
@@ -4181,7 +4193,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/deps.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-agent-activity-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/design_systems.py": {
       "disposition": "MODIFY",
@@ -4267,7 +4281,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/me.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-agent-activity-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/metrics.py": {
       "disposition": "MODIFY",
@@ -26969,7 +26985,9 @@
     },
     "files:community:src/okto_pulse/community/api/deps.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-agent-activity-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/design_systems.py": {
       "disposition": "MODIFY",
@@ -27055,7 +27073,9 @@
     },
     "files:community:src/okto_pulse/community/api/me.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-agent-activity-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/metrics.py": {
       "disposition": "MODIFY",
@@ -49256,7 +49276,8 @@
     "mcp_tools:core:okto_pulse_get_activity_log": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_allowed_transitions": {
@@ -49492,7 +49513,8 @@
     "mcp_tools:core:okto_pulse_get_my_profile": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_persisted_delivery_readiness": {
@@ -49660,7 +49682,8 @@
     "mcp_tools:core:okto_pulse_get_unseen_summary": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_import_excalidraw_architecture_diagram": {
@@ -50108,7 +50131,8 @@
     "mcp_tools:core:okto_pulse_list_my_mentions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_observability_requirements": {
@@ -50229,7 +50253,8 @@
     "mcp_tools:core:okto_pulse_mark_as_seen": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_mark_code_traceability_not_applicable": {
@@ -50638,7 +50663,8 @@
     "mcp_tools:core:okto_pulse_update_my_profile": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-agent-activity-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_refinement": {
