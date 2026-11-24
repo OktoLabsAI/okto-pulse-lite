@@ -54,6 +54,9 @@ LITE_FRONTEND_ADDITIONS = {
     "frontend/tests/e2e/installed-analytics-preservation.spec.ts": (
         "K01/A59/A60/A62", "Verify the installed Analytics date controls, keyboard access, CSV export and mobile and desktop layout.",
     ),
+    "frontend/tests/e2e/installed-guidelines-parity.spec.ts": (
+        "K01/A18/A59/A60/A62", "Verify the installed Guidelines catalog and board workflows, including narrow layout and keyboard access.",
+    ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
         "K01/A59/A60/A62", "Compare desktop and mobile flows in light and dark themes, verify About scrolling, exercise keyboard tab navigation and measure Global Default action fit.",
     ),
@@ -3739,7 +3742,10 @@ FILE_DELTAS = {
     ("community", "frontend/src/services/policy-governance-api.ts"): ("A1-13", "Use the context-only import request type and the full historical export response type."),
     ("community", "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx"): ("A1-13", "Display legacy metric definitions as read-only and preserve guideline text revision authoring."),
     ("community", "frontend/src/components/guidelines/GuidelineImpactDialog.tsx"): ("A1-13", "Display inherited legacy thresholds as read-only and preserve enforcement, confidence, preview and adoption."),
-    ("community", "frontend/src/components/guidelines/GuidelinesPanel.tsx"): ("A1-13", "Omit the metric authoring shortcut and pass the stored thresholds to the read-only dialog."),
+    ("community", "frontend/src/components/guidelines/GuidelinesPanel.tsx"): (
+        "A1-13/K01/A60/A62",
+        "Omit metric authoring and pass stored thresholds to the read-only dialog. Keep the existing Guidelines controls reachable on narrow screens.",
+    ),
     ("community", "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"): ("A1-13", "Verify read-only legacy thresholds, preview requests and the preserved adoption workflow."),
     ("community", "frontend/src/components/guidelines/guidelineEditorShared.ts"): ("A1-13", "Remove entity choices that were specific to editing custom metric definitions."),
     ("community", "frontend/src/components/guidelines/semanticMetricEditorModel.ts"): ("A1-13", "Remove metric draft helpers and keep confidence and legacy metric key validation."),

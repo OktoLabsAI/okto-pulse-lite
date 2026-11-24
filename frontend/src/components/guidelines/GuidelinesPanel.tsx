@@ -712,12 +712,12 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
         className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 dark:border-gray-700 sm:flex-nowrap sm:gap-0 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2">
             <BookOpen size={20} className="text-blue-500" />
             <h2 id="guidelines-panel-title" className="text-lg font-semibold text-gray-900 dark:text-white">Guidelines</h2>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap">
             {(canReadRevisions || canCreateRevisions) && (
               <GuidelinePolicyTransfer
                 boardId={boardId}
@@ -751,9 +751,9 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
           </div>
         </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-[240px_minmax(0,1fr)]">
-          <aside className="border-r border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-950/30">
-            <nav className="space-y-1 text-sm">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:grid md:grid-cols-[240px_minmax(0,1fr)] md:overflow-visible">
+          <aside className="min-w-0 border-b border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-950/30 md:border-b-0 md:border-r md:p-4">
+            <nav aria-label="Guideline views" className="space-y-1 text-sm">
               {([
                 ...(canReadRevisions
                   ? [
@@ -772,6 +772,8 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
               ]).map(tab => (
                 <button
                   key={tab.id}
+                  type="button"
+                  aria-pressed={activeTab === tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 font-medium transition-colors ${
                     activeTab === tab.id
@@ -807,7 +809,7 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
                     <p className="font-medium text-amber-700 dark:text-amber-300">
                       Unsaved default changes
                     </p>
-                    <div className="flex gap-1">
+                      <div className="flex flex-wrap gap-1 md:flex-nowrap">
                       <button
                         type="button"
                         disabled={savingDefaults || !canManageAdoption}
@@ -835,7 +837,7 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
           </aside>
 
           {/* Body */}
-          <main className="min-w-0 flex-1 overflow-y-auto p-6">
+          <main className="min-w-0 flex-1 p-3 md:overflow-y-auto md:p-6">
           {helpPanel}
           {!permissions.isLoading
             && !canReadRevisions
@@ -1059,7 +1061,7 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
           {activeTab === 'global' && canReadRevisions && (
             <div className="space-y-4">
               {/* Actions */}
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 md:flex-nowrap">
                 {canCreateRevisions && (
                   <button
                     type="button"
@@ -1069,9 +1071,16 @@ export function GuidelinesPanel({ boardId, onClose }: GuidelinesPanelProps) {
                     <Plus size={14} /> New Global Guideline
                   </button>
                 )}
-                <div className="relative flex-1">
+                <div className="relative min-w-0 flex-1 basis-full sm:basis-0">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                  <input type="text" value={globalSearch} onChange={e => setGlobalSearch(e.target.value)} placeholder="Search..." className="w-full pl-9 pr-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white outline-none" />
+                  <input
+                    type="text"
+                    aria-label="Search global guidelines"
+                    value={globalSearch}
+                    onChange={e => setGlobalSearch(e.target.value)}
+                    placeholder="Search..."
+                    className="w-full pl-9 pr-3 py-1.5 text-sm border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                  />
                 </div>
               </div>
 
