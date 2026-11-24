@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,367 classified IDs.
+The inventory and coverage index contain the same 30,368 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -1898,6 +1898,17 @@ before opening My Board.
 The focused runs passed 144 frontend and installed backend cases.
 A16 remains partial and A92 remains pending.
 [Board lint language verification](inventory/r5-lint-language-board-verification.json).
+
+The installed server saved all 58 paths declared by the pinned Board Settings
+schema through the normal Board and Flow Health REST routes. After a restart,
+every value matched the saved configuration and the control Board retained its
+own settings. An older Flow Health revision returned HTTP 409. An invalid
+impact mode and a preflight freshness value below the allowed range returned
+HTTP 422. The coverage index links all 58 settings to this run and preserves
+the existing evidence for individual gate decisions. The installed suites
+passed 65 Core cases and 31 delivery, decision review and public MCP cases.
+A16 remains partial across the full set of effective gate decisions.
+[Board Settings runtime evidence](inventory/r5-board-settings-runtime-verification.json).
 
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to

@@ -87,6 +87,7 @@ BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verific
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
+BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -1129,7 +1130,11 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/verify_lite_inventory.py": (
         "verify", "M01/A03/A04/A68/A92",
-        "Verify matrix and inventory consistency, including pinned addendum paths and required evidence links.",
+        "Verify matrix and inventory consistency, including required addendum and gate evidence links.",
+    ),
+    "scripts/verify_lite_board_settings_runtime.py": (
+        "exercise", "K06/M08/A15/A16/A68",
+        "Verify that all pinned Board Settings fields survive REST writes and restart in the installed application.",
     ),
     "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
         "thread_records, recall_progress", "M02/M05/R08/K12/K15/K17",
@@ -3952,7 +3957,9 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 "test_reference_candidates": json.dumps(tests[name]),
                 "disposition": "KEEP" if authority == "DEFAULT KEEP" else "MODIFY",
                 "authority": authority, "resulting_rule": resulting_rule,
-                "test_evidence": GATE_TEST_EVIDENCE.get(f"board_setting:{field}", ""),
+                "test_evidence": "; ".join(filter(None, (
+                    GATE_TEST_EVIDENCE.get(f"board_setting:{field}"), BOARD_SETTINGS_RUNTIME_EVIDENCE,
+                ))),
             })
             reference = schema.get("$ref", "").removeprefix("#/components/schemas/")
             if reference not in ancestors and schemas.get(reference, {}).get("properties"):
@@ -4280,13 +4287,13 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         row["id"]: row["evidence"].split("; ")
         for row in read_csv(INVENTORY / "r5-addendum-crosswalk.csv")
     }
+    gate_evidence = {row["id"]: row["test_evidence"].split("; ") for row in settings if row["test_evidence"]}
     coverage = {}
     for row in order:
         identity, disposition = row["id"], row["disposition"]
         previous = recorded.get(identity, {})
         evidence = previous.get("evidence", []) if previous.get("disposition") == disposition else []
-        if identity in addendum_evidence:
-            evidence = list(dict.fromkeys([*evidence, *addendum_evidence[identity]]))
+        evidence = list(dict.fromkeys([*evidence, *addendum_evidence.get(identity, ()), *gate_evidence.get(identity, ())]))
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {
         "total_inventory": len(order),

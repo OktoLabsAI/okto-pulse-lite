@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30367,
+  "total_inventory": 30368,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26361,
-    "MODIFY": 4003,
+    "MODIFY": 4004,
     "REMOVE": 3
   },
   "surfaces": {
@@ -8216,297 +8216,399 @@
     },
     "board_setting:allow_agent_self_answering": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics.flow_health": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics.flow_health.general_stale_hours": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics.flow_health.overrides": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics.flow_health.rejected_stale_hours": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics.flow_health.version": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:analytics.version": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:auto_derive_spec_resource_types": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-resource-coverage-board-verification.json"
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:auto_derive_spec_resources_enabled": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-resource-coverage-board-verification.json"
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:bug_learning_closeout": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-cognitive-closeout-board-verification.json"
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:bug_test_gate_min_severity": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-bug-regression-severity-verification.json"
+        "inventory/r5-bug-regression-severity-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:code_traceability": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.accepted_attestor_policy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.evidence_attestation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.minimum_trust": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.mode": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.observed_state_policy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.overlap_policy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.preflight_freshness_seconds": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.receipt_content": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:code_traceability.target_resolution": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:delivery_evidence_gate": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-lite-declared-scenario-authority.json",
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:design_system_gate_mode": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-design-system-gate-settings-verification.json"
+        "inventory/r5-design-system-gate-settings-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:impact_evidence_mode": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:kg_query_timeout_ms": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-policy-controls-verification.json"
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:lint_languages": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-lint-language-board-verification.json"
+        "inventory/r5-lint-language-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:max_drift": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-task-validation-thresholds-verification.json"
+        "inventory/r5-task-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:max_ideation_ambiguity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:max_refinement_ambiguity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:max_scenarios_per_card": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-limit-board-verification.json"
+        "inventory/r5-scenario-limit-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:max_spec_ambiguity": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:min_completeness": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-task-validation-thresholds-verification.json"
+        "inventory/r5-task-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:min_confidence": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-task-validation-thresholds-verification.json"
+        "inventory/r5-task-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:min_spec_assertiveness": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:min_spec_clarity": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:min_spec_confidence": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:min_spec_decidability": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:missing_link_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-policy-controls-verification.json"
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:require_full_context_for_critical_actions": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:require_ideation_ambiguity_gate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:require_refinement_ambiguity_gate": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:require_spec_resource_task_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-resource-coverage-board-verification.json"
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:require_spec_validation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "tests/test_lite_completion.py",
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_planning_policy_parity.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-checklist-gate-board-settings-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:require_task_validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-task-validation-thresholds-verification.json"
+        "inventory/r5-task-validation-thresholds-verification.json",
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:require_test_task_for_bug": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-bug-regression-severity-verification.json"
+        "inventory/r5-bug-regression-severity-verification.json",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-native-scenario-scope-progress-verification.json",
+        "inventory/r5-lite-declared-scenario-authority.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:reviewer_separation_mode": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:skip_code_evidence_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_cognitive_consolidation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-cognitive-closeout-board-verification.json"
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_contract_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_decisions_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-settings-runtime-verification.json"
+      ]
     },
     "board_setting:skip_ir_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_or_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_rules_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_task_requirement_link_gate_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-policy-controls-verification.json"
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_test_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_test_evidence_global": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-scenario-evidence-verification.json"
+        "inventory/r5-board-scenario-evidence-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:skip_trs_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "domain:community:src/okto_pulse/community/acceptance.py#acceptance_status": {
@@ -42209,6 +42311,10 @@
         "inventory/r5-lineage-narrow-verification.json"
       ]
     },
+    "files:lite:scripts/verify_lite_board_settings_runtime.py": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "files:lite:scripts/verify_lite_file_delta.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -49350,7 +49456,9 @@
     "gate_contract:resource_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-resource-coverage-board-verification.json"
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-a1-resource-gate-verification.json",
+        "inventory/r5-gate-policy-verification.json"
       ]
     },
     "gate_contract:spec_checklist": {
@@ -49375,7 +49483,12 @@
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-native-spec-validation-replay.json"
+        "inventory/r5-native-spec-validation-replay.json",
+        "tests/test_lite_completion.py",
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_planning_policy_parity.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-checklist-gate-board-settings-verification.json"
       ]
     },
     "gate_contract:state_transition": {
@@ -49384,7 +49497,9 @@
     },
     "gate_contract:test_card_completion": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-gate-policy-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/card_types": {
       "disposition": "MODIFY",

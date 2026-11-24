@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "5ff88d3ebc73a3f0b108a924cf76b2e81169bc5eada2949292ba60ea5acbe9b1",
+  "matrix_sha256": "443e9431646cd1a27e53c516c4a0acd9e70e616107d18ef56f4d9b11ec2f1cc4",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,23 +30,23 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 67,
     "addendum_rows": 15,
-    "lite_additions": 78
+    "lite_additions": 79
   },
-  "matrix_rows": 30367,
+  "matrix_rows": 30368,
   "matrix_dispositions": {
     "KEEP": 26361,
-    "MODIFY": 4003,
+    "MODIFY": 4004,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 14973,
-    "MODIFY": 1115,
+    "KEEP": 14995,
+    "MODIFY": 1121,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 143,
+  "distinct_evidence_paths": 147,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "rows_without_evidence_links": 14276,
+  "rows_without_evidence_links": 14249,
   "installed_rest": {
     "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
     "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
@@ -87,7 +87,7 @@
     "linked_declarations": 13500
   },
   "change_matrix_replay": {
-    "classifications_verified": 30367,
+    "classifications_verified": 30368,
     "rest_inventory_classifications_verified": 433,
     "original_authority_or_justification_differences": 41,
     "stale_rest_dispositions_corrected": 39,
@@ -176,5 +176,6 @@
       "invalid_baseline_path": "Addendum row A1-15 does not refer to an inventoried baseline file",
       "dangling_report_path": "Missing preservation evidence: inventory/absent-addendum-evidence-path.json"
     }
-  }
+  },
+  "board_settings_persistence_evidence": 58
 }

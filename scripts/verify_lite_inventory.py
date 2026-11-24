@@ -11,7 +11,7 @@ from pathlib import Path
 
 from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
-from lite_baseline_matrix import build_matrix
+from lite_baseline_matrix import BOARD_SETTINGS_RUNTIME_EVIDENCE, build_matrix
 
 
 INVENTORY = Path("inventory")
@@ -233,6 +233,21 @@ def verify(root: Path) -> dict:
         if missing := set(reports) - set(entries[identity]["evidence"]):
             raise ValueError(f"Missing addendum coverage links for {identity}: {sorted(missing)}")
         addendum_reports.update(reports)
+    runtime_report = json.loads((root / BOARD_SETTINGS_RUNTIME_EVIDENCE).read_bytes())
+    runtime_paths = runtime_report["paths_verified_after_restart"]
+    if len(runtime_paths) != len(set(runtime_paths)):
+        raise ValueError("Board Settings runtime evidence contains duplicate paths")
+    same_ids(
+        "Board Settings runtime evidence",
+        (gate["setting"] for identity, gate in gates.items() if identity.startswith("board_setting:")),
+        runtime_paths,
+    )
+    for identity, gate in gates.items():
+        reports = set(gate["test_evidence"].split("; ")) if gate["test_evidence"] else set()
+        if identity.startswith("board_setting:") and BOARD_SETTINGS_RUNTIME_EVIDENCE not in reports:
+            raise ValueError(f"Missing Board Settings runtime evidence for {identity}")
+        if missing := reports - set(entries[identity]["evidence"]):
+            raise ValueError(f"Missing gate coverage links for {identity}: {sorted(missing)}")
     for name in evidence_paths:
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
@@ -261,6 +276,7 @@ def verify(root: Path) -> dict:
         "rows_with_evidence_links": dict(entries_with_evidence),
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
+        "board_settings_persistence_evidence": len(runtime_paths),
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }

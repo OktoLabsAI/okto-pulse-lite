@@ -1,0 +1,118 @@
+{
+  "paths_verified_after_restart": [
+    "allow_agent_self_answering",
+    "analytics",
+    "analytics.flow_health",
+    "analytics.flow_health.general_stale_hours",
+    "analytics.flow_health.overrides",
+    "analytics.flow_health.rejected_stale_hours",
+    "analytics.flow_health.version",
+    "analytics.version",
+    "auto_derive_spec_resource_types",
+    "auto_derive_spec_resources_enabled",
+    "bug_learning_closeout",
+    "bug_test_gate_min_severity",
+    "code_traceability",
+    "code_traceability.accepted_attestor_policy",
+    "code_traceability.evidence_attestation",
+    "code_traceability.minimum_trust",
+    "code_traceability.mode",
+    "code_traceability.observed_state_policy",
+    "code_traceability.overlap_policy",
+    "code_traceability.preflight_freshness_seconds",
+    "code_traceability.receipt_content",
+    "code_traceability.target_resolution",
+    "delivery_evidence_gate",
+    "design_system_gate_mode",
+    "impact_evidence_mode",
+    "kg_query_timeout_ms",
+    "lint_languages",
+    "max_drift",
+    "max_ideation_ambiguity",
+    "max_refinement_ambiguity",
+    "max_scenarios_per_card",
+    "max_spec_ambiguity",
+    "min_completeness",
+    "min_confidence",
+    "min_spec_assertiveness",
+    "min_spec_clarity",
+    "min_spec_confidence",
+    "min_spec_decidability",
+    "missing_link_gate",
+    "require_full_context_for_critical_actions",
+    "require_ideation_ambiguity_gate",
+    "require_refinement_ambiguity_gate",
+    "require_spec_resource_task_coverage",
+    "require_spec_validation",
+    "require_task_validation",
+    "require_test_task_for_bug",
+    "reviewer_separation_mode",
+    "skip_code_evidence_coverage_global",
+    "skip_cognitive_consolidation",
+    "skip_contract_coverage_global",
+    "skip_decisions_coverage_global",
+    "skip_ir_coverage_global",
+    "skip_or_coverage_global",
+    "skip_rules_coverage_global",
+    "skip_task_requirement_link_gate_global",
+    "skip_test_coverage_global",
+    "skip_test_evidence_global",
+    "skip_trs_coverage_global"
+  ],
+  "board_settings_patch_and_readback": true,
+  "partial_edit_preserved_other_fields": true,
+  "control_board_unchanged": true,
+  "rejected_flow_health_revision": "flow_health_settings_version_conflict",
+  "rejected_invalid_values": [
+    "impact_evidence_mode",
+    "code_traceability.preflight_freshness_seconds"
+  ],
+  "scope": "Live REST persistence and validation for Board Settings, using a fresh home outside the checkout.",
+  "source_commit": "3c70be7dee2b5f50eb357070a6677c45e420a9d9",
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "5b3413078da4fc0762efd5fe9902ca5264d678f67decd74c904a9c6c881a8917",
+    "wheel_sha256": "be82be8d0c93942518fb15fb417b92fdb5a163c22a9b346e8f65fec5810fae68",
+    "installed_member_count": 1484
+  },
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7"
+  },
+  "server_logs_sha256": {
+    "serve-1.log": "fd7dce096ec98716491df1cdf030ae3576b845d5a273880c216f81de24b1873b",
+    "serve-2.log": "21ed464875d24eed574ceca6273b9c7d863c97cdce49d576ce2bceeaf17d20c7"
+  },
+  "installed_core_policies": {
+    "passed": 65,
+    "junit_sha256": "c3381fbb9a3fc59a41053c44503ce1ef82d9e28d73d2b5e871baff3505d3668a",
+    "cases_by_module": {
+      "test_board_governance_settings": 10,
+      "test_code_traceability_gate": 17,
+      "test_code_traceability_settings_permissions": 11,
+      "test_decision_verification": 15,
+      "test_impact_evidence_enforcement": 12
+    }
+  },
+  "installed_delivery_decision_and_public_mcp": {
+    "passed": 31,
+    "junit_sha256": "4b7a28b99cf5baa3d08ba3357029ca0de2b8873379f6d5a63360588bd734815d",
+    "cases_by_module": {
+      "test_decision_reviews": 14,
+      "test_delivery_reused_impact": 16,
+      "test_lite_completion": 1
+    }
+  },
+  "qualification": {
+    "A15": "The installed REST path preserved every field in the pinned Board Settings schema.",
+    "A16": "Field persistence is covered. Native tests cover the selected gate decisions. Aggregate gate behavior remains partial."
+  },
+  "inventory_verifier_negative_controls": {
+    "Board Settings runtime evidence: missing": "rejected",
+    "Board Settings runtime evidence contains duplicate paths": "rejected",
+    "Missing gate coverage links for board_setting:skip_decisions_coverage_global": "rejected"
+  }
+}
