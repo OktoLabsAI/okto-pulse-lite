@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30353,
+  "total_inventory": 30354,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26361,
-    "MODIFY": 3989,
+    "MODIFY": 3990,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42110,7 +42110,8 @@
     "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_progress.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-conversation-transport-parity.json"
+        "inventory/r5-conversation-transport-parity.json",
+        "inventory/r5-progress-relink-replay.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
@@ -42134,7 +42135,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_progress.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-planning-authority-unavailable.json"
+        "inventory/r5-spec-planning-authority-unavailable.json",
+        "inventory/r5-progress-relink-replay.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py": {
@@ -42177,6 +42179,12 @@
       "evidence": [
         "tests/test_lite_completion.py",
         "inventory/r5-native-spec-validation-replay.json"
+      ]
+    },
+    "files:lite:tests/test_lite_mcp_progress.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-progress-relink-replay.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {

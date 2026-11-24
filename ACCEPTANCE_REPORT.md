@@ -48,7 +48,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,353 classified IDs.
+The inventory and coverage index contain the same 30,354 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -1446,6 +1446,19 @@ wheel returned `NOT_FOUND` for the exact replay. Nine focused tests passed.
 The installed REST and MCP contract audits returned the same declarations
 as the previous wheel. A46 and A47 remain partial across all entry points.
 [Resource retry and concurrency evidence](inventory/r5-resource-replay-verification.json).
+
+The previous installed wheel returned `POLICY_BLOCKED/progress_spec_required`
+on exact retries of a committed progress report after native REST detached
+its Card. The corrected wheel returned the stored response after detach
+and after relinking the Card to another Spec on the same Board. Replay
+still required access to the original Spec. A changed request body with the
+same ID returned `CONFLICT/request_id_reused`. A copy of a disposable store
+written by the previous wheel preserved its schema, Cards, results and
+receipts after the replay. Each of the source and installed suites passed
+eight cases, including the concurrent scenario-result conflict. The installed
+smoke test verified startup and restart, full backup and restore, and the
+live catalog of 19 tools and eight resources.
+[Progress replay evidence](inventory/r5-progress-relink-replay.json).
 
 The current 21-case MCP suite passed before the relation-specific audit.
 The added controls reproduced two accepted request ID collisions between

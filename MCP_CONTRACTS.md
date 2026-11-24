@@ -781,8 +781,13 @@ or a resource save can recover its committed response after the target is
 archived. The requester still needs current Board, target and operation
 permissions. A fresh write against archived work returns `NOT_FOUND`.
 
-The wheel ships all 38 schema files. The active listener serves the baseline
-catalog during the migration. The
+An exact progress retry can also recover the saved response after a Card
+is detached or moved to another Spec on the same Board. Access to the
+original Spec is still required. An unlinked Card needs a Spec before a new
+progress report can be submitted.
+
+The wheel ships all 38 schema files. The public listener exposes 19 tools
+and eight operational guides. The
 [acceptance report](ACCEPTANCE_REPORT.md) tracks the remaining integration
 and operational validation.
 

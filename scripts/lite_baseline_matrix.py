@@ -1112,8 +1112,8 @@ GUIDELINE_COMPAT_REST_DELTAS = {
 }
 LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
-        "thread_records", "M02/R08/K12/K15/K17",
-        "Read stored timestamp representations so conversation write receipts and subsequent read revisions agree.",
+        "thread_records, recall_progress", "M02/M05/R08/K12/K15/K17",
+        "Read stored timestamps for conversation revisions and recover the original Spec binding of a committed progress receipt.",
     ),
     "src/pulse_lite/inbound/lite_mcp_messages.py": (
         "read_thread, read_choice_comment", "M02/R08/K12/K15/K17",
@@ -1144,8 +1144,12 @@ LITE_MCP_FILE_DELTAS = {
         "Recover native Spec Validation receipts across lifecycle transitions and classify reused validation keys.",
     ),
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
-        "next_progress", "M02/R08/K15/K17",
-        "Use the shared Lite transport projection when the native Spec planning revision is unavailable.",
+        "next_progress, report_progress", "M02/M05/R08/K15/K17",
+        "Project unavailable planning revisions consistently and replay progress after a native Card unlink or relink with the original Spec read fence.",
+    ),
+    "tests/test_lite_mcp_progress.py": (
+        "test_report_commits_the_same_guide_as_next_and_preserves_scope", "M05/K15/A46/A47",
+        "Exercise exact progress replay after native REST unlink and relink, including typed collisions and current permissions.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
         "LiteToolError", "M02/K09/K17/A1-08",

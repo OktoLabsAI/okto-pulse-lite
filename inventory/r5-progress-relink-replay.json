@@ -1,0 +1,120 @@
+{
+  "scope": "Progress receipt compatibility under REST Card unlink and relink. All persisted inputs and runtime homes are disposable.",
+  "authority": [
+    "M05",
+    "K15",
+    "A46",
+    "A47",
+    "A56",
+    "A92"
+  ],
+  "previous_installed_runtime_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "previous_wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+  "candidate_previous_head": "a06d3bf16fc37371c5c0ff188f0e875460e0145a",
+  "candidate_source_git_blobs": {
+    "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": "608f200dd9e4bbbda92b13417bb2748b1baacd58",
+    "src/pulse_lite/inbound/lite_mcp_progress.py": "5a268c2109cb2c540e8d6e07924c81dfe61ae78d",
+    "tests/test_lite_mcp_progress.py": "aa0d243a8919148f5e0b88c67200303d7035c747"
+  },
+  "tested_schema_preservation": "The wheel comparison compares previous and candidate membership and bytes. Only the two progress Python modules and wheel RECORD differ.",
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "dbd5de890cf1e7f605c228aebb2b24dabf4b03aa0cff04ab57276dea396e2e54",
+    "wheel_sha256": "ad1fee3b3ea3ba32fe4dd9220228b0fad1540dff26bbd12acca91e4295d53e71",
+    "installed_member_count": 1484,
+    "changed_package_members": [
+      "pulse_lite/adapters/sqlalchemy_lite_progress.py",
+      "pulse_lite/inbound/lite_mcp_progress.py"
+    ]
+  },
+  "control": {
+    "passed": 0,
+    "failed": 1,
+    "junit_sha256": "8eb61d56d3e643bac8c2ca72c1389ffbf4828a436b52b40e36a72aca481a4ffe",
+    "failed_case": "exact retry after native unlink with already committed result",
+    "error": {
+      "code": "POLICY_BLOCKED",
+      "details": {
+        "reason": "progress_spec_required"
+      },
+      "retryable": false
+    }
+  },
+  "regression": {
+    "source": {
+      "passed": 8,
+      "failed": 0,
+      "junit_sha256": "e42135d06196c6b5b7f5a033d699012df16f8da2552b99659b3d846b4968a64d"
+    },
+    "installed": {
+      "passed": 8,
+      "failed": 0,
+      "junit_sha256": "c77ac682e52221570526b206194caa81385ae85c4e988e3b256bafca37e4e059"
+    },
+    "files": [
+      "tests/test_lite_mcp_progress.py",
+      "tests/test_lite_progress_storage.py",
+      "tests/test_lite_mcp_corrections.py",
+      "tests/test_lite_mcp_host.py"
+    ],
+    "verified": [
+      "The native REST unlink and relink each returned 200. The Card finished linked to the second Spec.",
+      "Exact retries returned the original result and original guide after unlink and relink.",
+      "Requests with modified contents and an existing request ID returned a nonretryable CONFLICT with request_id_reused.",
+      "A fresh report on the unlinked Card was blocked and a retry without read permission on the original Spec was denied.",
+      "The retry created no progress rows for the second Spec and refused requests produced no receipts.",
+      "Concurrent reports from two Cards linked to the same scenario committed one result and rejected the other with card_revision_changed."
+    ]
+  },
+  "previous_database_copy_replay": {
+    "prior_fixture_database_sha256": "17bdb997bd9243607bb1974975ef346667bf07e97a6735ee3ad29da9d980ad6c",
+    "committed_receipt_digest": "a4457d29f7d7aabcb60bfa3583508f51b36bf004311cc42b42ed04b6b40282d8",
+    "old_receipt_schema_unchanged": true,
+    "receipt_response_equal": true,
+    "card_has_no_current_spec": true,
+    "progress_and_receipts_unchanged": true,
+    "fresh_payload_same_key_error": {
+      "code": "CONFLICT",
+      "message": "Use a new request ID for different contents.",
+      "details": {
+        "reason": "request_id_reused"
+      },
+      "retryable": false
+    }
+  },
+  "installed_live_smoke": {
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "b11e7595-0260-4d50-95ae-97f552a86b47",
+        "b84cbf58-c262-5827-81f1-8913f1fc0478"
+      ],
+      "html_sha256": "6019666610fc7db15c750178dfb0362f6926f2a5dbc89913a699881b78de7f25",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "b84cbf58-c262-5827-81f1-8913f1fc0478",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "dbd5de890cf1e7f605c228aebb2b24dabf4b03aa0cff04ab57276dea396e2e54",
+      "wheel_sha256": "ad1fee3b3ea3ba32fe4dd9220228b0fad1540dff26bbd12acca91e4295d53e71",
+      "installed_member_count": 1484
+    },
+    "log_sha256": "219f416dc7b3d78e4be02743149db5085a2c30544a2c1d3381ac5fa9918a6679"
+  }
+}

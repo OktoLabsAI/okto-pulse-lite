@@ -18,10 +18,12 @@ from core.events import publish as event_publish
 from core.events.types import CardMoved, StructuredSpecEntityCreated
 from core.ports.authentication import Principal
 from core.ports.relational_application import register_relational_application_adapter
+from core.ports.spec_resource_propagation import register_spec_resource_propagation_store
 from core.ports.structured_spec import register_structured_spec_store
 from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
-from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, LiteMutationReceiptRow, Spec
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, DomainEventRow, LiteMutationReceiptRow, LiteProgressResultRow, Spec
+from pulse_lite.adapters.sqlalchemy_spec_resource_propagation import CommunitySqlAlchemySpecResourcePropagationStore
 from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound import lite_mcp_progress
@@ -40,6 +42,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
     _register_effect_ports()
     register_relational_application_adapter(CommunityRelationalApplicationAdapter())
     register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
+    register_spec_resource_propagation_store(CommunitySqlAlchemySpecResourcePropagationStore())
     permissions = ["board.read", "card.entity.read", "spec.entity.read", "card.conclusion.write", "spec.tests.execute"]
     actor = ActorContext("operator", "mcp", actor_kind="agent", board_id="board", realm_id="local",
                          permissions=permissions)
@@ -150,6 +153,7 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             actor.permissions = [permission for permission in permissions if permission != "spec.tests.execute"]
             denied = await report(**arguments)
             assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+
             actor.permissions = permissions
             unauthorized = await report(**{**arguments, "criterion_results": [{"criterion_id": "unowned", "status": "done"}]})
             assert unauthorized.isError and unauthorized.structuredContent["error"]["code"] == "NOT_FOUND"
@@ -404,5 +408,46 @@ async def test_report_commits_the_same_guide_as_next_and_preserves_scope(tmp_pat
             actor.permissions = [permission for permission in permissions if permission != "spec.tests.execute"]
             denied = await report(**arguments)
             assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+
+            actor.permissions = permissions
+            async with factory() as session, CommunityUnitOfWork(session, actor=actor) as uow:
+                await uow.begin_write()
+                (await session.get(Spec, "spec")).archived = False
+                (await session.get(Card, "task")).archived = False
+                await uow.commit()
+
+            async with AsyncClient(transport=ASGITransport(app=rest), base_url="http://testserver") as rest_client:
+                unlink = await rest_client.post("/api/v1/specs/spec/unlink-card/task")
+                assert unlink.status_code == 200, unlink.text
+                detached_replay = await report(**arguments)
+                assert not detached_replay.isError, detached_replay.content
+                assert detached_replay.structuredContent == payload
+                changed_request = await report(**{**arguments, "summary": "Different request after unlink"})
+                assert changed_request.isError and changed_request.structuredContent["error"] == {
+                    "code": "CONFLICT", "message": "Use a new request ID for different contents.",
+                    "details": {"reason": "request_id_reused"}, "retryable": False,
+                }
+                fresh = await report(**{**arguments, "request_id": "while-unlinked"})
+                assert fresh.isError
+                assert fresh.structuredContent["error"]["details"]["reason"] == "progress_spec_required"
+
+                actor.permissions = [permission for permission in permissions if permission != "spec.entity.read"]
+                denied = await report(**arguments)
+                assert denied.isError and denied.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+                actor.permissions = permissions
+
+                relink = await rest_client.post("/api/v1/specs/second/link-card/task")
+                assert relink.status_code == 200, relink.text
+                relinked_replay = await report(**arguments)
+                assert not relinked_replay.isError, relinked_replay.content
+                assert relinked_replay.structuredContent == payload
+
+            async with factory() as session:
+                assert (await session.get(Card, "task")).spec_id == "second"
+                assert not (await session.scalars(select(LiteProgressResultRow).where(
+                    LiteProgressResultRow.spec_id == "second",
+                ))).all()
+                keys = set(await session.scalars(select(LiteMutationReceiptRow.request_id)))
+                assert keys.isdisjoint({"while-unlinked", "after-archive", "old-scope"})
     finally:
         await engine.dispose()

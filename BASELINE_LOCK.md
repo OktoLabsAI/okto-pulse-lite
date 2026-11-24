@@ -31,18 +31,22 @@ Core lock contains 159 entries and the Community lock contains 156. The
 Community frontend reports `0.4.3` and uses npm lockfile format 3. The exact
 frontend sources compiled with Node 24.15.0 after `npm ci`.
 
-## Measured inventory
+## Measured upstream v0.4.3 inventory
 
 | Evidence | Count | Source |
 |---|---:|---|
 | Core Git blobs | 2,649 | Recursive Git tree |
 | Community Git blobs | 2,689 | Recursive Git tree |
-| MCP tools | 290 | Core registry and materialized Community transport, with equal name sets |
-| MCP resources | 54 | Materialized Community transport |
+| Upstream MCP tools | 290 | Core registry and materialized Community transport, with equal name sets |
+| Upstream MCP resources | 54 | Materialized Community transport |
 | HTTP method/route pairs | 433 | Community application registrations with OpenAPI cross-check |
 | Python test declarations | 14,763 | Python source AST, before pytest parametrization and collection |
 | Frontend test files | 330 | Pinned file manifest |
 | Frontend test/group declarations | 2,614 | TypeScript source AST, before runner parametrization and collection |
+
+The Pulse Lite public MCP endpoint exposes 19 tools and eight resources.
+The [MCP tool crosswalk](MCP_TOOL_CROSSWALK.csv) records the disposition
+of all 290 upstream tools.
 
 The MCP and REST inventories were extracted with Python 3.11.14, Pydantic
 2.13.3, FastAPI 0.136.1, FastMCP 2.14.7 and MCP 1.27.0. The probe constructs the

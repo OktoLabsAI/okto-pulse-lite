@@ -13,6 +13,7 @@ from sqlalchemy.orm import aliased
 
 from core.application.lite_scope_progress import AuthoredProgressScope, ProgressObservation, resolve_authored_progress_scope
 from core.application.use_cases.base import ActorContext
+from core.domain.delivery_inventory import delivery_digest
 from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.scope_progress import ScopeProgress
 from core.events.types import (
@@ -33,6 +34,7 @@ class LiteMutationConflict(ValueError):
 
 RELATION_RECEIPT = "pulse_relation_save"
 CORRECTION_RECEIPT = "pulse_relation_save.corrects"
+PROGRESS_RECEIPT = "pulse_report_progress"
 
 
 _LIFECYCLE_EVENTS = {
@@ -174,6 +176,33 @@ class CommunityLiteProgressStore:
         if row.request_digest != request_digest:
             raise LiteMutationConflict("request_id_reused")
         return row.response
+
+    async def recall_progress(
+        self, *, actor: ActorContext, board_id: str, request: dict, current_spec_id: str | None,
+    ) -> tuple[str, dict] | None:
+        key = (board_id, actor.actor_kind, actor.actor_id, PROGRESS_RECEIPT, request["request_id"])
+        row = await self.session.get(LiteMutationReceiptRow, key)
+        if row is None:
+            return None
+
+        def matches(spec_id: str) -> bool:
+            return row.request_digest == delivery_digest({**request, "spec_id": spec_id})
+
+        if current_spec_id is not None and matches(current_spec_id):
+            return current_spec_id, row.response
+
+        # Receipts bind the original Spec in their digest. Recover that binding
+        # within the same Board when the Card's parent has changed.
+        spec_ids = await self.session.stream_scalars(
+            select(Spec.id).where(Spec.board_id == board_id, Spec.id != current_spec_id),
+        )
+        try:
+            async for spec_id in spec_ids:
+                if matches(spec_id):
+                    return spec_id, row.response
+        finally:
+            await spec_ids.close()
+        raise LiteMutationConflict("request_id_reused")
 
     async def guard_relation_request(
         self, *, actor: ActorContext, board_id: str, request_id: str, native_key: str,

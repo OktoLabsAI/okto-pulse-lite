@@ -20,7 +20,7 @@ from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from pulse_lite.adapters.lite_operational_resources import operational_resources
-from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
+from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -498,8 +498,6 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
     await uow.begin_write()
     board_id, card_id = arguments["board_id"], arguments["card_id"]
     target = await _target(board_id, "card", card_id, actor, uow, include_archived=True)
-    if target.spec is None:
-        raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
     criteria = arguments.get("criterion_results", [])
     scenarios = arguments.get("scenario_results", [])
     permissions = [PermissionRequirement("card.conclusion.write")]
@@ -507,23 +505,30 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
         permissions.append(PermissionRequirement("spec.tests.execute"))
     await require_all(actor, *permissions, uow=uow, board_id=board_id)
 
-    spec_id = target.spec.id
     expected_revision = int(arguments["expected_revision"])
     expected_spec_revision = int(arguments["expected_spec_revision"])
     # Draft JSON Schema treats equivalent integral JSON values as integers.
     scenarios = [{**patch, "validated_revision": int(patch["validated_revision"])} for patch in scenarios]
     store = uow.lite_progress
-    key = {
-        "actor": actor, "board_id": board_id, "operation": "pulse_report_progress",
-        "request_id": arguments["request_id"],
-        "request_digest": delivery_digest({
-            **arguments, "expected_revision": expected_revision, "expected_spec_revision": expected_spec_revision,
-            "scenario_results": scenarios, "spec_id": spec_id,
-        }),
+    request = {
+        **arguments, "expected_revision": expected_revision, "expected_spec_revision": expected_spec_revision,
+        "scenario_results": scenarios,
     }
-    replay = await store.recall(**key)
+    current_spec_id = target.spec.id if target.spec is not None else None
+    replay = await store.recall_progress(actor=actor, board_id=board_id, request=request, current_spec_id=current_spec_id)
     if replay is not None:
-        return replay
+        original_spec_id, response = replay
+        if original_spec_id != current_spec_id:
+            await _target(board_id, "spec", original_spec_id, actor, uow, board=target.board, include_archived=True)
+        return response
+    if target.spec is None:
+        raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")
+    spec_id = target.spec.id
+    key = {
+        "actor": actor, "board_id": board_id, "operation": PROGRESS_RECEIPT,
+        "request_id": arguments["request_id"],
+        "request_digest": delivery_digest({**request, "spec_id": spec_id}),
+    }
     if target.entity.archived:
         raise EntityNotFoundError("card", card_id)
     if target.spec.archived:
