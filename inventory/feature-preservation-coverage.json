@@ -27416,7 +27416,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/array-BifhSqXX.js": {
@@ -27458,13 +27459,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-BSJP7CBP-ixL7P0PJ.js": {
@@ -27506,13 +27509,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/cose-bilkent-S5V4N54A-DburZpQV.js": {
@@ -27526,7 +27531,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-Bx709z4p.js": {
@@ -27536,13 +27542,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-KO2AKTUF-BEdSJKRk.js": {
@@ -27552,13 +27560,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dist-Beqw4fXJ.js": {
@@ -27568,7 +27578,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/eventmodeling-FCH6USID-2F5gwpjH.js": {
@@ -27578,13 +27589,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/gitGraph-WXDBUCRP-qkCa_mTh.js": {
@@ -27602,13 +27615,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/info-J43DQDTF---7BOnfc.js": {
@@ -27618,13 +27633,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": {
@@ -27634,7 +27651,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/katex-B11obVnJ.js": {
@@ -27660,7 +27678,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/oktolabs-icon-CTo2UV0H.svg": {
@@ -27682,7 +27701,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/pulse-icon-DpkC5foU.svg": {
@@ -27692,7 +27712,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/radar-GUYGQ44K-DU9f2ZHP.js": {
@@ -27702,7 +27723,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/rough.esm-CSKSodPl.js": {
@@ -27712,13 +27734,15 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/src-BKR-Ap-5.js": {
@@ -27728,19 +27752,22 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/treeView-BLDUP644-CdQGG7Jz.js": {
@@ -27754,7 +27781,8 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/wardley-L42UT6IY-g8ecCPEa.js": {
@@ -27764,25 +27792,29 @@
     "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/index.html": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-current-embedded-frontend-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/inbound/__init__.py": {

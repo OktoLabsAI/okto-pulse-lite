@@ -64,15 +64,18 @@ Core manifest and lock, the Mermaid build commands and the reviewed fixture
 changes. Reviewing the 34 test files with additional edits classified 53
 file and test rows. The updated file audit verifies all 84 remaining M01
 follow-ups against exact Git modes and blobs, assigning more specific plan
-authority to 58 of them. The tagged and Lite frontend manifests matched
-all tracked asset digests. The packaging check verified all 80 Lite files
-and both Mermaid bundles. The replay at `1faac85d` found zero new KEEP or
-M01 file follow-ups. Of the 84 reviewed files, 52 still matched the recorded
-Git blobs. The other 32 reviews require rebinding to the current generated
-frontend bundles and manifests. A03, A04, A68 and A92 remain open for the
-behavioral and cross-surface evidence.
+authority to 58 of them. The current embedded frontend audit reverified the
+32 generated-file reviews against the installed wheel, the embedded Git
+tree and a clean rebuild. It matched 30 superseded chunks to reachable
+replacement chunks and verified all 80 Lite package files, including the
+distribution manifest. The two local servers returned 157 verified assets
+and entry points in total. Chromium rendered the persisted Excalidraw
+scene in both editions and the packaged Mermaid preview in Lite. All 60
+focused architecture tests passed. A03, A04, A68 and A92 remain open for
+the behavioral and cross-surface evidence.
 [Pinned file delta audit](inventory/r5-pinned-file-delta.json).
 [File review and targeted verification](inventory/r5-m01-file-review.json).
+[Current embedded frontend evidence](inventory/r5-current-embedded-frontend-verification.json).
 
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses
