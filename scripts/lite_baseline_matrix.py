@@ -59,6 +59,7 @@ RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verific
 BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verification.json"
 BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.json"
 BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verification.json"
+COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -72,10 +73,11 @@ GATE_TEST_EVIDENCE = {
         )
     },
     "board_setting:missing_link_gate": BOARD_POLICY_READBACK_EVIDENCE,
-    "board_setting:bug_learning_closeout": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
+    "board_setting:skip_cognitive_consolidation": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
     "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,
     **{
         f"board_setting:{field}": RESOURCE_COVERAGE_BOARD_EVIDENCE
@@ -117,6 +119,7 @@ GATE_TEST_EVIDENCE = {
         f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}"
     ),
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
+    "gate_contract:cognitive_readiness": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
     "gate_contract:resource_gate": (
         f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}; {RESOURCE_COVERAGE_BOARD_EVIDENCE}"
     ),

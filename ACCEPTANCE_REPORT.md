@@ -1719,6 +1719,25 @@ both wheels. One fixture omits Bug origin metadata and two expect the
 former `Started` entry state. A16 remains partial and A92 remains pending.
 [Bug regression severity verification](inventory/r5-bug-regression-severity-verification.json).
 
+The installed Board Config cognitive closeout switch and its typed setting
+matched the pinned baseline. The Task closeout preview and mutation blocked
+with `cognitive_consolidation_pending` on both Boards. The preview repeats
+the reason-code prefix in its diagnostic. Enabling the override
+in Chromium cleared the preview blocker and let the selected Task finish.
+The control Board continued to block its Task. The choice persisted across a
+fresh process and Chromium session. Restoring enforcement blocked the second
+Task on the edited Board. Rejected transitions preserved the Card state.
+
+The installed Cognitive Action Center returned the same two pending items
+before the override, after the Task completed and after enforcement was
+restored. The fixture seeded only the starting execution statuses in a
+stopped disposable database. Board edits and closeout operations used their
+public surfaces. The focused runs passed 71 installed Core tests, 27
+installed Community tests and 121 frontend tests. Separate Bug Learning
+cases retained their configured capture requirement with the cognitive
+override enabled. A16 remains partial and A92 remains pending.
+[Board cognitive closeout verification](inventory/r5-cognitive-closeout-board-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

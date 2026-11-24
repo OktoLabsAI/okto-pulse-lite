@@ -387,7 +387,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-bug-regression-severity-verification.json"
+        "inventory/r5-bug-regression-severity-verification.json",
+        "inventory/r5-cognitive-closeout-board-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/agents": {
@@ -1387,7 +1388,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kg-learning-capture-readiness-list.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-cognitive-closeout-board-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics": {
@@ -2292,7 +2294,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-bug-regression-severity-verification.json"
+        "inventory/r5-bug-regression-severity-verification.json",
+        "inventory/r5-cognitive-closeout-board-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks": {
@@ -8190,7 +8193,8 @@
     "board_setting:bug_learning_closeout": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-policy-controls-verification.json"
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-cognitive-closeout-board-verification.json"
       ]
     },
     "board_setting:bug_test_gate_min_severity": {
@@ -8377,7 +8381,9 @@
     },
     "board_setting:skip_cognitive_consolidation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-cognitive-closeout-board-verification.json"
+      ]
     },
     "board_setting:skip_contract_coverage_global": {
       "disposition": "KEEP",
@@ -48629,7 +48635,9 @@
     },
     "gate_contract:cognitive_readiness": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-cognitive-closeout-board-verification.json"
+      ]
     },
     "gate_contract:human_control_required": {
       "disposition": "MODIFY",

@@ -1,0 +1,241 @@
+{
+  "authority": [
+    "K06",
+    "A1-06",
+    "A1-07",
+    "A16",
+    "A17",
+    "A68",
+    "A82",
+    "A83",
+    "A92"
+  ],
+  "runtime_source_commit": "5151b187a0dd4a396e9176e578e2fff33bb48892",
+  "workspace_validation_head": "73ffe86b8c91914e6cf6c07c7e9bb78ea99fbe2b",
+  "wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+  "original_stores_used": false,
+  "fixture": {
+    "isolated_home": true,
+    "creation": "Original Board, Spec, Card and resource REST operations.",
+    "starting_status": "The stopped disposable database was seeded with in-progress Specs and Cards.",
+    "cognitive_source": "Persisted pending items in the runtime's filesystem artifact store.",
+    "independent_readiness_rollout_enabled": false
+  },
+  "baseline_contract": {
+    "unchanged_board_config_switch_sha256": "1003b317af77522c6ecd4acd1f46f6702a6ebffb53320cc8ece5f13ec5ec9dfa",
+    "unchanged_installed_board_setting_schema": {
+      "type": "boolean",
+      "title": "Skip Cognitive Consolidation",
+      "default": false
+    }
+  },
+  "browser": {
+    "driver": "Fresh Playwright CLI Chromium sessions on both launches",
+    "processes": {
+      "edit": {
+        "pid": 38108,
+        "exit_code": 0,
+        "forced": false
+      },
+      "reopened": {
+        "pid": 7344,
+        "exit_code": 0,
+        "forced": false
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-cognitive-closeout-board/cognitive-closeout-skip.png",
+        "sha256": "41677bcfbfd9f0981a3c20268dec176a7ea7e8f3a78bcfb8c6205605adc8600d"
+      },
+      {
+        "path": "output/playwright/r5-cognitive-closeout-board/cognitive-closeout-restored.png",
+        "sha256": "72520c2412953c9d8a8e122d4a79c0882e443a8d5d96bad3578a092466485d2c"
+      }
+    ]
+  },
+  "target_board": {
+    "board_id": "d4ac5ced-aba7-4f03-912a-06bcc9c93ced",
+    "spec_id": "f8cacd0d-12ae-4198-9278-8f0d59e9ad7d",
+    "card_ids": [
+      "d6533e2c-18e9-5152-a7ab-d5d4ae2523c4",
+      "c6bdc1ff-a3c2-5ef2-bb72-55e50ff6ab40"
+    ],
+    "generation": "cognitive-closeout-test"
+  },
+  "control_board": {
+    "board_id": "3328a160-b778-460f-b08d-a7830b319cf8",
+    "spec_id": "ca2ce8b8-e8cd-4794-a6a7-3289c5ec913b",
+    "card_ids": [
+      "69fa3a76-8e07-553e-8479-b3e666a2d5e9"
+    ],
+    "generation": "cognitive-closeout-test"
+  },
+  "observed": {
+    "edited_board": {
+      "initial": {
+        "preview": "cognitive_consolidation_pending: cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)",
+        "mutation": "cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)",
+        "state": {
+          "status": "in_progress",
+          "conclusions": null,
+          "subject_version": 1
+        }
+      },
+      "control": {
+        "preview": "cognitive_consolidation_pending: cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)",
+        "mutation": "cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)",
+        "state": {
+          "status": "in_progress",
+          "conclusions": null,
+          "subject_version": 1
+        }
+      },
+      "target": {
+        "status": "done",
+        "conclusions": [
+          {
+            "text": "Cognitive closeout probe finished.",
+            "author_id": "local-user",
+            "created_at": "2026-11-24T05:53:57.188688Z",
+            "completeness": 100,
+            "completeness_justification": "No declared work outstanding.",
+            "drift": 0,
+            "drift_justification": "No drift from the fixture scope.",
+            "source": "move_to_done",
+            "impact_evidence": null,
+            "delivery_manifest": null
+          }
+        ],
+        "subject_version": 1
+      },
+      "target_source": [
+        {
+          "source_ref": "task:d6533e2c-18e9-5152-a7ab-d5d4ae2523c4",
+          "status": "pending"
+        },
+        {
+          "source_ref": "task:c6bdc1ff-a3c2-5ef2-bb72-55e50ff6ab40",
+          "status": "pending"
+        }
+      ],
+      "control_source": [
+        {
+          "source_ref": "task:69fa3a76-8e07-553e-8479-b3e666a2d5e9",
+          "status": "pending"
+        }
+      ]
+    },
+    "after_restart": {
+      "status": "done",
+      "conclusions": [
+        {
+          "text": "Cognitive closeout probe finished.",
+          "author_id": "local-user",
+          "created_at": "2026-11-24T05:53:57.188688Z",
+          "completeness": 100,
+          "completeness_justification": "No declared work outstanding.",
+          "drift": 0,
+          "drift_justification": "No drift from the fixture scope.",
+          "source": "move_to_done",
+          "impact_evidence": null,
+          "delivery_manifest": null
+        }
+      ],
+      "subject_version": 1
+    },
+    "restored_gate": {
+      "target": {
+        "preview": "cognitive_consolidation_pending: cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)",
+        "mutation": "cognitive_consolidation_pending: card done transition blocked by active cognitive consolidation items (1)",
+        "state": {
+          "status": "in_progress",
+          "conclusions": null,
+          "subject_version": 1
+        }
+      },
+      "completed_card": {
+        "status": "done",
+        "conclusions": [
+          {
+            "text": "Cognitive closeout probe finished.",
+            "author_id": "local-user",
+            "created_at": "2026-11-24T05:53:57.188688Z",
+            "completeness": 100,
+            "completeness_justification": "No declared work outstanding.",
+            "drift": 0,
+            "drift_justification": "No drift from the fixture scope.",
+            "source": "move_to_done",
+            "impact_evidence": null,
+            "delivery_manifest": null
+          }
+        ],
+        "subject_version": 1
+      },
+      "target_source": [
+        {
+          "source_ref": "task:d6533e2c-18e9-5152-a7ab-d5d4ae2523c4",
+          "status": "pending"
+        },
+        {
+          "source_ref": "task:c6bdc1ff-a3c2-5ef2-bb72-55e50ff6ab40",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  "cognitive_action_center": {
+    "before": [
+      {
+        "source_ref_original": "task:c6bdc1ff-a3c2-5ef2-bb72-55e50ff6ab40",
+        "status": "pending",
+        "signal": "cognitive_pending"
+      },
+      {
+        "source_ref_original": "task:d6533e2c-18e9-5152-a7ab-d5d4ae2523c4",
+        "status": "pending",
+        "signal": "cognitive_pending"
+      }
+    ],
+    "enabled": [
+      {
+        "source_ref_original": "task:c6bdc1ff-a3c2-5ef2-bb72-55e50ff6ab40",
+        "status": "pending",
+        "signal": "cognitive_pending"
+      },
+      {
+        "source_ref_original": "task:d6533e2c-18e9-5152-a7ab-d5d4ae2523c4",
+        "status": "pending",
+        "signal": "cognitive_pending"
+      }
+    ],
+    "restored": [
+      {
+        "source_ref_original": "task:c6bdc1ff-a3c2-5ef2-bb72-55e50ff6ab40",
+        "status": "pending",
+        "signal": "cognitive_pending"
+      },
+      {
+        "source_ref_original": "task:d6533e2c-18e9-5152-a7ab-d5d4ae2523c4",
+        "status": "pending",
+        "signal": "cognitive_pending"
+      }
+    ]
+  },
+  "verification": {
+    "installed_core": {
+      "passed": 71,
+      "junit_sha256": "05187d3af95832d9360671f2733583b1b6977eff7d5ae5924578eb532f05abf5"
+    },
+    "installed_community": {
+      "passed": 27,
+      "junit_sha256": "10fe6beba762b238dd1b573da9adde597e23ec2d5219548cc0e9c33f55401563"
+    },
+    "frontend": {
+      "passed": 121,
+      "junit_sha256": "581d21fe292a251bbe0371b9c0ee30d2e21addaf669e4f591ea96e0edbf2adb8"
+    },
+    "learning_policy_matrix": "tests/test_native_learning_closeout.py"
+  },
+  "scope": "Board cognitive closeout override on Task completion, persisted choice and pending diagnostics, and the independent Bug Learning policy. A16 remains partial and A92 remains pending."
+}
