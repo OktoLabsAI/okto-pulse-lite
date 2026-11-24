@@ -67,10 +67,25 @@ _STRUCTURAL_PENDING = frozenset({
 
 
 @dataclass(frozen=True, slots=True)
+class ScopeProgressRequirements:
+    implementation_results_required: bool
+    criterion_links_required: bool
+    scenario_results_required: bool
+
+
+@dataclass(frozen=True, slots=True)
 class LiteCompletion:
     pending: tuple[ScopePending, ...]
     blockers: tuple[ScopePending, ...]
-    enforced: bool
+    requirements: ScopeProgressRequirements
+
+    @property
+    def enforced(self) -> bool:
+        return (
+            self.requirements.implementation_results_required
+            or self.requirements.criterion_links_required
+            or self.requirements.scenario_results_required
+        )
 
 
 def evaluate_completion(
@@ -86,13 +101,19 @@ def evaluate_completion(
     task_validation = card is not None and not test_card and resolve_task_validation_config(spec, settings)["required"]
     test_links = test_card and (delivery or not settings.get("skip_test_coverage_global", False))
     validation = delivery or task_validation or test_links
+    requirements = ScopeProgressRequirements(
+        implementation_results_required=delivery,
+        criterion_links_required=structure,
+        scenario_results_required=validation,
+    )
 
     pending = list(progress.pending)
     blockers = [
         item for item in pending
         if (
-            validation if item.source_type == "scenario" else
-            structure if item.kind in _STRUCTURAL_PENDING else delivery
+            requirements.scenario_results_required if item.source_type == "scenario" else
+            requirements.criterion_links_required if item.kind in _STRUCTURAL_PENDING else
+            requirements.implementation_results_required
         )
     ]
     if card is None and delivery and not progress.implementation.total and not any(
@@ -110,7 +131,7 @@ def evaluate_completion(
             blockers.append(ScopePending(
                 f"scenario:{identity}:missing", "scenario_link_missing", "scenario", identity, "link_scenario",
             ))
-    return LiteCompletion(tuple(dict.fromkeys([*pending, *blockers])), tuple(blockers), structure or validation)
+    return LiteCompletion(tuple(dict.fromkeys([*pending, *blockers])), tuple(blockers), requirements)
 
 
 def resolve_authored_progress_scope(

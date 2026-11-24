@@ -25,6 +25,18 @@ in the Delivery report input. The audit lists the precise schema paths and
 the legacy rows still missing a REST or UI route candidate.
 [Installed crosswalk audit](../inventory/r5-installed-mcp-crosswalk.json).
 
+## Gate origin and effective configuration
+
+Each newly evaluated gate in `pulse_next`, `pulse_report_progress` and
+`pulse_transition` includes `origin` and `configuration`. `lite_scope_progress`
+reports the effective requirements for implementation results, criterion
+links and scenario results. `core_sdlc_registry_v1` reports the gate identifier,
+request preconditions and policy applicability from the native transition
+preview. The output schemas accept existing receipts that precede these
+two fields. New records that include metadata must supply both fields and
+the configuration for their declared origin.
+[Installed gate metadata and schema checks](../inventory/r5-public-gate-metadata-verification.json).
+
 ## Agent profile, mentions and activity
 
 `GET` and `PATCH /api/v1/me/agent-profile` resolve the agent from the active

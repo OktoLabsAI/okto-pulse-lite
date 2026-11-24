@@ -497,7 +497,14 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             await move("card", "test", failure="scenario_not_run")
             await move("spec", "orphan", failure="criterion_unassigned")
             before = await guide("task", "task")
-            assert any(g["id"] == "card.done.scope_progress" and g["result"] == "fail" for g in before["gates"])
+            blocking_progress = next(g for g in before["gates"] if g["id"] == "card.done.scope_progress")
+            assert blocking_progress["origin"] == "lite_scope_progress"
+            assert blocking_progress["configuration"] == {
+                "implementation_results_required": True,
+                "criterion_links_required": True,
+                "scenario_results_required": True,
+            }
+            assert (blocking_progress["enabled"], blocking_progress["result"]) == (True, "fail")
             assert any(item["kind"] == "transition_blocked" and item["reason"].startswith("scope_progress_incomplete:")
                        for item in before["pending"])
             blocked = await transition("task", "task", "complete", "incomplete", before["transition_revision"])
@@ -509,6 +516,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert concurrent_replay.structuredContent == held.structuredContent
             assert not held.isError, held.content
             assert held.structuredContent["state"] == "on_hold"
+            held_progress = next(gate for gate in held.structuredContent["gates"] if gate["origin"] == "lite_scope_progress")
+            assert held_progress["configuration"] == blocking_progress["configuration"]
             resumed = await transition("task", "task", "resume", "resume", held.structuredContent["revision"])
             assert not resumed.isError, resumed.content
             assert resumed.structuredContent["state"] == "in_progress"
@@ -536,12 +545,27 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     "entity_type": "card", "entity_id": "unplanned",
                 })
                 assert preview.status_code == 200, preview.text
-                done_edge = next(edge for edge in preview.json()["allowed_transitions"] if edge["to_status"] == "done")
+                native_preview = preview.json()
+                done_edge = next(edge for edge in native_preview["allowed_transitions"] if edge["to_status"] == "done")
                 next_work = await guide("task", "unplanned", "advisory")
                 assert next_work["policy"]["missing_link_gate"] == mode
                 done_gate = next(gate for gate in next_work["gates"] if gate["id"].startswith("card.done.")
                                  and gate["id"] != "card.done.scope_progress")
+                assert done_gate["origin"] == native_preview["source"]
+                assert done_gate["configuration"] == {
+                    "registry_gate": done_edge["gate"],
+                    "preconditions": done_edge["preconditions"],
+                    "policy_compliance": done_edge["policy_compliance"],
+                }
+                progress_gate = next(gate for gate in next_work["gates"] if gate["id"] == "card.done.scope_progress")
+                assert progress_gate["origin"] == "lite_scope_progress"
+                assert progress_gate["configuration"] == {
+                    "implementation_results_required": False,
+                    "criterion_links_required": mode == "blocking",
+                    "scenario_results_required": False,
+                }
                 if mode == "blocking":
+                    assert (progress_gate["enabled"], progress_gate["result"]) == (True, "fail")
                     assert done_edge["blocked_reason"].startswith("missing_links_open:")
                     assert done_gate["evaluation_reason"] == done_edge["blocked_reason"]
                     assert done_gate["result"] == "fail" and "transition:done" not in next_work["next_actions"]
@@ -553,13 +577,30 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                         assert unplanned.status == CardStatus.IN_PROGRESS
                         assert unplanned.linked_test_task_ids == ["missing-test"]
                 else:
+                    assert (progress_gate["enabled"], progress_gate["result"]) == (False, "skipped")
                     assert done_edge["blocked_reason"] is None
                     assert done_gate["result"] in {"pass", "skipped"} and "transition:done" in next_work["next_actions"]
                     assert any(item["kind"] == "card_without_criteria" and not item["blocking"]
                                for item in next_work["pending"])
+
+            validation_policy = await rest.patch(board_path, json={"settings": {"require_task_validation": True}})
+            assert validation_policy.status_code == 200, validation_policy.text
+            validation_guide = await guide("task", "unplanned", "advisory")
+            validation_gate = next(gate for gate in validation_guide["gates"] if gate["id"] == "card.done.scope_progress")
+            assert validation_gate["configuration"] == {
+                "implementation_results_required": False,
+                "criterion_links_required": False,
+                "scenario_results_required": True,
+            }
+            assert (validation_gate["enabled"], validation_gate["result"]) == (True, "fail")
+            assert any(item["kind"] == "card_without_scenarios" and item["blocking"] for item in validation_guide["pending"])
+            restored = await rest.patch(board_path, json={"settings": {"require_task_validation": False}})
+            assert restored.status_code == 200, restored.text
             await move("card", "unplanned")
 
-            await report("task", "task", "implementation", criterion_results=[{"criterion_id": "result", "status": "done"}])
+            reported = await report("task", "task", "implementation", criterion_results=[{"criterion_id": "result", "status": "done"}])
+            reported_progress = next(gate for gate in reported["next"]["gates"] if gate["origin"] == "lite_scope_progress")
+            assert reported_progress["configuration"] == blocking_progress["configuration"]
             await report("bug", "bug", "regression-only",
                          scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 1}])
             assert (await bug_completion_preview())["blocked_reason"].startswith("scope_progress_incomplete:")

@@ -210,6 +210,7 @@ async def _guide(
             "id": f"{target.native_kind}.done.scope_progress", "enabled": completion.enforced,
             "severity": "blocking" if completion.enforced else "advisory",
             "scope": reference, "revision": revision,
+            "origin": "lite_scope_progress", "configuration": asdict(completion.requirements),
             "evaluation_reason": (
                 "Current scope has blocking progress items." if blockers else
                 "Current scope satisfies the configured progress requirements." if completion.enforced else
@@ -239,6 +240,12 @@ async def _guide(
             gates.append({
                 "id": gate_id, "enabled": gated, "severity": "blocking" if gated else "advisory",
                 "scope": reference, "revision": revision,
+                "origin": preview.read_model.source,
+                "configuration": {
+                    "registry_gate": transition.gate,
+                    "preconditions": list(transition.preconditions),
+                    "policy_compliance": transition.policy_compliance,
+                },
                 "evaluation_reason": blocked_reason or (
                     "The transition preview allows this edge." if gated else "This edge has no configured gate."
                 ),

@@ -1905,6 +1905,16 @@ same Task. Two focused tests passed. A16 remains partial across the full set
 of gate decisions.
 [Installed Missing reference closeout evidence](inventory/r5-missing-reference-closeout-verification.json).
 
+The installed MCP wheel now returns the origin and typed configuration of
+the gates in `pulse_next`, `pulse_report_progress` and `pulse_transition`.
+The SDLC transition data matched the native REST preview. On the same Task,
+blocking references required criterion links, advisory policy kept the scope
+gate visible as skipped, and requiring Task Validation enabled only the
+scenario requirement. The three output schemas accept earlier receipt
+shapes and reject incomplete or mismatched metadata. Eight installed cases
+passed. A16 remains partial across additional policy sources and the UI.
+[Public gate metadata verification](inventory/r5-public-gate-metadata-verification.json).
+
 Chromium turned off resource-to-Task coverage from the original Board Config.
 The same Spec retained its mockup obligation and the coverage decision became
 allowed. A fresh installed process and browser reopened the same Board with

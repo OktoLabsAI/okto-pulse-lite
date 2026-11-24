@@ -8367,7 +8367,8 @@
         "tests/test_lite_completion.py",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-lite-declared-scenario-authority.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json"
       ]
     },
     "board_setting:design_system_gate_mode": {
@@ -8480,7 +8481,8 @@
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-missing-reference-closeout-verification.json"
+        "inventory/r5-missing-reference-closeout-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json"
       ]
     },
     "board_setting:require_full_context_for_critical_actions": {
@@ -8529,7 +8531,8 @@
         "inventory/r5-task-validation-thresholds-verification.json",
         "tests/test_lite_completion.py",
         "inventory/r5-gate-policy-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json"
       ]
     },
     "board_setting:require_test_task_for_bug": {
@@ -50851,7 +50854,8 @@
     "gate_contract:state_transition": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-gate-outcomes-verification.json"
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json"
       ]
     },
     "gate_contract:test_card_completion": {

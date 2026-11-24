@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "authority": [
+    "M09",
+    "K17",
+    "A16",
+    "A43"
+  ],
+  "scope": "Typed origins and configuration on the existing public MCP previews and mutation responses",
+  "wheel": {
+    "source_base_commit": "022f58d232f894f271ad5f427cc90f4617ccb9eb",
+    "previous_sha256": "fe422b7645b20c05be4a9129ad5ab819fe32ebee3bdad0368c00b1371ef0b1ed",
+    "candidate_sha256": "478afd3021dd2badf7c4a084a44e986594561bd502d873441a482d62ce98bebf",
+    "changed_members": [
+      "core/application/lite_scope_progress.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/inbound/lite_mcp_progress.py",
+      "pulse_lite/resources/mcp-contracts/pulse_next.output.schema.json",
+      "pulse_lite/resources/mcp-contracts/pulse_report_progress.output.schema.json",
+      "pulse_lite/resources/mcp-contracts/pulse_transition.output.schema.json"
+    ],
+    "runtime_source_files_lf_sha256": {
+      "src/core/application/lite_scope_progress.py": "e90acf7eddddffeb83d422800eff73d3d8f4348a4c02f4c075a7f08a7f3ade8b",
+      "src/pulse_lite/inbound/lite_mcp_progress.py": "14397efb379af8502be623a3097f0427caa970763d829a2f79cf40e5107bbda4"
+    },
+    "package_import_scope": "isolated site-packages target with the same runtime dependencies as the previous wheel"
+  },
+  "published_output_schemas": {
+    "pulse_next": {
+      "path": "contracts/migration/pulse_next.output.schema.json",
+      "previous_sha256": "4c44bb58ee60683d4204b53823b76df142cb4707aa6c11692c9794588153dbc4",
+      "candidate_sha256": "b3cb810adf1ff83b22b0778d51383f701c6a4db41bf9e5c1e0e4e480e6277cfd",
+      "legacy_gate_response_valid": true,
+      "added_properties": [
+        "origin",
+        "configuration"
+      ],
+      "required_properties_unchanged": true,
+      "malformed_metadata_rejected": 5
+    },
+    "pulse_report_progress": {
+      "path": "contracts/migration/pulse_report_progress.output.schema.json",
+      "previous_sha256": "aa50cd6d5539656545a8fb92691255fea93909b065ae79bace03348959847952",
+      "candidate_sha256": "0fb040f73520fb7cc5872a7f98714ddfff5e0b222b60e732cdc33a26ce318277",
+      "legacy_gate_response_valid": true,
+      "added_properties": [
+        "origin",
+        "configuration"
+      ],
+      "required_properties_unchanged": true,
+      "malformed_metadata_rejected": 5
+    },
+    "pulse_transition": {
+      "path": "contracts/migration/pulse_transition.output.schema.json",
+      "previous_sha256": "32f0880e77417478c9ad31aca0dd90d0820275ecec3a32fdabdbd170806a3a78",
+      "candidate_sha256": "cbe6dc785861a0ca8769129b65170d1c93a1be534b340d718c1be8ce64a4e014",
+      "legacy_gate_response_valid": true,
+      "added_properties": [
+        "origin",
+        "configuration"
+      ],
+      "required_properties_unchanged": true,
+      "malformed_metadata_rejected": 5
+    }
+  },
+  "observed": {
+    "origin": "Native transition metadata matches the REST preview source, registry gate, preconditions and policy applicability.",
+    "blocking_delivery": "The configured work Board exposed all three requirements and the pending implementation blocked closeout.",
+    "blocking_references": "On the advisory delivery Board, making missing references blocking required criterion links without requiring implementation or scenario results.",
+    "advisory": "The same scope progress gate was still present with three false requirements, disabled and skipped.",
+    "task_validation": "On the same Board, requiring task validation enabled scenario results alone. The missing scenario appeared as a blocking pending item.",
+    "other_mcp_responses": "The transition response and the next guide returned by report_progress carried the same typed scope requirements. Replay remained exact."
+  },
+  "tests": {
+    "passed": 8,
+    "failed": 0,
+    "junit_sha256": "ccfc7081f353f83a0c218db5d89934434ba631c3bd3cc758ccad84fb2be8f2f4",
+    "test_files_sha256": {
+      "tests/test_lite_completion.py": "8c2c8e726bb209d07ab0d756c02e8be24f1a1dfd77caf384ce02bc039ef3544d",
+      "tests/test_native_missing_link_gate.py": "cd37e4298f4c290cf59e1c333c3c33b8b1979178b4e10265f31884acfe270159",
+      "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9"
+    },
+    "checked": [
+      "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "test_current_reference_gate_over_native_source_does_not_wait_on_graph[native_schema]",
+      "test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "test_lite_admission_saturation_uses_the_public_error_contract",
+      "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "test_lite_resource_list_uses_the_workspace_resolver_and_revision"
+    ]
+  },
+  "remaining": "A16 remains partial across additional effective-policy sources and gate display in the UI."
+}

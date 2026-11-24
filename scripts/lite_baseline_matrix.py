@@ -100,6 +100,7 @@ LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.js
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 MISSING_REFERENCE_CLOSEOUT_EVIDENCE = "inventory/r5-missing-reference-closeout-verification.json"
 DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
+PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -112,7 +113,9 @@ GATE_TEST_EVIDENCE = {
             "min_spec_decidability", "max_spec_ambiguity",
         )
     },
-    "board_setting:missing_link_gate": f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}",
+    "board_setting:missing_link_gate": (
+        f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}"
+    ),
     "board_setting:skip_decisions_coverage_global": DECISION_COVERAGE_TRANSPORT_EVIDENCE,
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
@@ -142,10 +145,12 @@ GATE_TEST_EVIDENCE = {
     },
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
-        f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}"
+        f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}; "
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}"
     ),
     "board_setting:require_task_validation": (
-        f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}"
+        f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}; "
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}"
     ),
     "board_setting:require_spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
@@ -166,7 +171,7 @@ GATE_TEST_EVIDENCE = {
     "gate_contract:spec_checklist": CHECKLIST_BOARD_EVIDENCE,
     "gate_contract:spec_dependencies": "inventory/r5-spec-dependency-rest.json",
     "gate_contract:spec_qualitative_evaluation": NATIVE_GATE_OUTCOMES_EVIDENCE,
-    "gate_contract:state_transition": NATIVE_GATE_OUTCOMES_EVIDENCE,
+    "gate_contract:state_transition": f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}",
     "gate_contract:human_control_required": NATIVE_GATE_OUTCOMES_EVIDENCE,
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
     "gate_contract:cognitive_readiness": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
@@ -1370,7 +1375,8 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
         "next_progress, _guide, report_progress", "M02/M05/M09/R08/K15/K17",
-        "Project native gate explanations with Lite operations, preserve planning revisions and replay progress with the original Spec read fence.",
+        "Project native gate explanations, origins and effective requirements with Lite operations. "
+        "Preserve planning revisions and replay progress with the original Spec read fence.",
     ),
     "tests/test_lite_mcp_progress.py": (
         "test_report_commits_the_same_guide_as_next_and_preserves_scope", "M05/K15/A46/A47",

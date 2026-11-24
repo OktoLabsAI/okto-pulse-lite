@@ -1306,6 +1306,16 @@
             "fail",
             "skipped"
           ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": [
+            "lite_scope_progress",
+            "core_sdlc_registry_v1"
+          ]
+        },
+        "configuration": {
+          "type": "object"
         }
       },
       "additionalProperties": false,
@@ -1316,6 +1326,92 @@
         "revision",
         "evaluation_reason",
         "result"
+      ],
+      "dependentRequired": {
+        "origin": [
+          "configuration"
+        ],
+        "configuration": [
+          "origin"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "lite_scope_progress"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "implementation_results_required": {
+                    "type": "boolean"
+                  },
+                  "criterion_links_required": {
+                    "type": "boolean"
+                  },
+                  "scenario_results_required": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "implementation_results_required",
+                  "criterion_links_required",
+                  "scenario_results_required"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "core_sdlc_registry_v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "registry_gate": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "preconditions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "policy_compliance": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "registry_gate",
+                  "preconditions",
+                  "policy_compliance"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
       ]
     },
     "LiteMetric": {
