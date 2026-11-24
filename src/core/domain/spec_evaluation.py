@@ -27,6 +27,14 @@ class SpecEvaluationInput(BaseModel):
     recommendation: Literal["approve", "request_changes", "reject"]
 
 
+class SpecDecompositionGateError(ValueError):
+    """A blocked decomposition verdict with a transport-independent reason."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(message)
+        self.code = code
+
+
 @dataclass(frozen=True, slots=True)
 class SpecDecompositionVerdict:
     """Native decomposition judgment, independent from Spec quality scores."""
@@ -46,20 +54,23 @@ class SpecDecompositionVerdict:
 
     def require_allowed(self, *, target: str = "in_progress") -> None:
         if self.blocker == "rejected":
-            raise ValueError(
+            raise SpecDecompositionGateError(
+                "spec_evaluation_rejected",
                 f"Cannot move spec to '{target}': {len(self.rejection_ids)} evaluation(s) "
                 f"with 'reject' recommendation exist (by: {', '.join(self.rejection_names)}). "
                 "Reopen the Spec to Draft, correct its plan and obtain "
                 "new evaluations for the new edition."
             )
         if self.blocker == "approval_missing":
-            raise ValueError(
+            raise SpecDecompositionGateError(
+                "spec_evaluation_required",
                 f"Cannot move spec to '{target}': no evaluation with "
                 "'approve' recommendation found. At least one approval is required. "
                 "Submit an evaluation via okto_pulse_submit_spec_evaluation."
             )
         if self.blocker == "score_below_threshold":
-            raise ValueError(
+            raise SpecDecompositionGateError(
+                "spec_evaluation_below_threshold",
                 f"Cannot move spec to '{target}': average approval score "
                 f"({self.average_approval_score:.0f}) is below threshold ({self.threshold}). "
                 "Submit additional evaluations with higher scores or lower the threshold."

@@ -897,12 +897,7 @@ class ListAllowedTransitionsUseCase:
             try:
                 verdict.require_allowed(target=target_status)
             except ValueError as exc:
-                code = {
-                    "rejected": "spec_evaluation_rejected",
-                    "approval_missing": "spec_evaluation_required",
-                    "score_below_threshold": "spec_evaluation_below_threshold",
-                }[verdict.blocker]
-                return f"{code}: {exc}"
+                return self._exception_reason(exc)
 
         if transition_starts_spec_execution(spec.status, target_status):
             try:

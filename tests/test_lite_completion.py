@@ -263,12 +263,38 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
 
             async with factory.begin() as session:
                 board = await session.get(Board, "work")
-                board.settings = {**board.settings, "require_spec_validation": True}
+                board.settings = {**board.settings, "auto_validate": False}
+
+            invalid_start = await transition("spec", "ready-to-start", "start", "start-from-draft")
+            assert invalid_start.isError
+            assert invalid_start.structuredContent["error"]["code"] == "UNSUPPORTED_ACTION"
+            assert invalid_start.structuredContent["error"]["details"]["reason"] == "transition_not_available"
+
             assessment = await transition("spec", "ready-to-start", "evaluate", "evaluate-ready-spec")
             assert not assessment.isError, assessment.content
             assert assessment.structuredContent["state"] == "review"
             revision = assessment.structuredContent["revision"]
             assert revision == (await guide("spec", "ready-to-start"))["transition_revision"]
+            preview = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
+                                 profile="allowed_transitions")
+            start_edge = next(edge for edge in preview["result"]["allowed_transitions"]
+                              if edge["to_status"] == "in_progress")
+            assert start_edge["blocked_reason"].startswith("spec_evaluation_required:")
+
+            missing_review = await transition("spec", "ready-to-start", "start", "start-without-review", revision)
+            assert missing_review.isError
+            assert missing_review.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            assert missing_review.structuredContent["error"]["details"]["reason"] == "spec_evaluation_required"
+            assert (await guide("spec", "ready-to-start"))["transition_revision"] == revision
+            async with factory.begin() as session:
+                spec = await session.get(Spec, "ready-to-start")
+                assert spec.status == SpecStatus.REVIEW
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_transition", "start-without-review",
+                )) is None
+                board = await session.get(Board, "work")
+                board.settings = {**board.settings, "require_spec_validation": True}
+            revision = (await guide("spec", "ready-to-start"))["transition_revision"]
 
             blocked_start = await transition("spec", "ready-to-start", "start", "start-from-review", revision)
             assert blocked_start.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_required"
@@ -371,6 +397,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             async with factory.begin() as session:
                 spec = await session.get(Spec, "ready-to-start")
                 assert [(v["head_revision"], v["reviewer_id"]) for v in spec.validations] == [(1, "owner"), (2, "owner")]
+                assert spec.created_by == "owner"
+                assert [(review["evaluator_id"], review["recommendation"]) for review in spec.evaluations] == [
+                    ("owner", "approve"),
+                ]
                 for request_id in ("native-key-reused", "validated-new-request"):
                     assert await session.get(LiteMutationReceiptRow, (
                         "work", "agent", "owner", "pulse_transition", request_id,
@@ -383,7 +413,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     if field != "recommendation":
                         assert second[f"{field}_justification"] == current_validation[f"{field}_justification"]
                 board = await session.get(Board, "work")
-                board.settings = {**board.settings, "require_spec_validation": False}
+                board.settings = {**board.settings, "require_spec_validation": False, "auto_validate": True}
 
             for kind, identity, expected_state in (
                 ("story", "story", "triage"), ("ideation", "idea", "evaluating"), ("refinement", "plan", "review"),

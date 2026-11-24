@@ -2,8 +2,8 @@
   "total_inventory": 30376,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26266,
-    "MODIFY": 4107,
+    "KEEP": 26264,
+    "MODIFY": 4109,
     "REMOVE": 3
   },
   "surfaces": {
@@ -9805,7 +9805,7 @@
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._spec_blocked_reason": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._test_scenario_blocked_reason": {
@@ -12647,7 +12647,7 @@
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/domain/spec_evaluation.py#SpecDecompositionVerdict": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "domain:core:src/okto_pulse/core/domain/spec_evaluation.py#SpecEvaluationInput": {
@@ -49653,7 +49653,9 @@
     },
     "gate_contract:human_control_required": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "gate_contract:resource_gate": {
       "disposition": "KEEP",
@@ -49678,7 +49680,9 @@
     },
     "gate_contract:spec_qualitative_evaluation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "gate_contract:spec_validation": {
       "disposition": "MODIFY",
@@ -49695,7 +49699,9 @@
     },
     "gate_contract:state_transition": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "gate_contract:test_card_completion": {
       "disposition": "KEEP",

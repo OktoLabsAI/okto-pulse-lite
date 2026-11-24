@@ -75,6 +75,7 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_spec_planning_policy_parity.py"
 )
 SPEC_VALIDATION_REPLAY_EVIDENCE = "inventory/r5-native-spec-validation-replay.json"
+NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
@@ -154,6 +155,9 @@ GATE_TEST_EVIDENCE = {
     ),
     "gate_contract:spec_checklist": CHECKLIST_BOARD_EVIDENCE,
     "gate_contract:spec_dependencies": "inventory/r5-spec-dependency-rest.json",
+    "gate_contract:spec_qualitative_evaluation": NATIVE_GATE_OUTCOMES_EVIDENCE,
+    "gate_contract:state_transition": NATIVE_GATE_OUTCOMES_EVIDENCE,
+    "gate_contract:human_control_required": NATIVE_GATE_OUTCOMES_EVIDENCE,
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
     "gate_contract:cognitive_readiness": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
     "gate_contract:resource_gate": (
@@ -1324,8 +1328,8 @@ LITE_FILE_DELTAS = {
         "Verify read-authorized evaluation replay and a single committed response for simultaneous writes on the same revision.",
     ),
     "tests/test_lite_completion.py": (
-        "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M14/K15/A46/A47",
-        "Verify current target and native validation read access on exact lifecycle retries.",
+        "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M08/M14/K15/A16/A46/A47",
+        "Verify an unavailable Draft transition, equivalent Spec evaluation blocker reasons, admission by the authorized author and exact lifecycle retries.",
     ),
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
         "next_progress, report_progress", "M02/M05/R08/K15/K17",
@@ -3753,7 +3757,10 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/ports/application_services.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py"): ("M02/M03/M04/M08/R01/A1-06", "Share the transaction-local summary and show the same frozen validation gates in Review and Approved."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"): ("M02/M03/K09", "Resolve eligible ancestor Knowledge for a Refinement fallback and preserve existing source assignments."),
-    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R01/R06/A1-06/A1-07", "Project native Spec validation from Review and the configured start and progress gates. Reuse recorded Bug regression evidence."),
+    ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R01/R06/A1-06/A1-07", "Project native Spec validation from Review and the configured start and progress gates. Reuse recorded Bug regression evidence and the native decomposition blocker code."),
+    ("core", "src/okto_pulse/core/domain/spec_evaluation.py"): (
+        "M02/M08/A1-06", "Expose the existing decomposition gate verdicts as typed errors for Lite transitions.",
+    ),
     **{
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
             "M02/M03", "Let the Lite transport commit native discovery authoring with its request receipt.",
@@ -4162,7 +4169,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 "disposition": "MODIFY" if is_human else "KEEP",
                 "authority": "M04/M08/R01/R02" if is_human else "DEFAULT KEEP",
                 "resulting_rule": (
-                    "Remove mandatory human and identity admission conditions. Retain historical decisions."
+                    "Remove mandatory human approval and actor separation on lifecycle admission. Preserve authored decisions and the operator controls for explicit policy overrides."
                     if is_human else "Preserve the deterministic gate and decision contract."
                 ),
                 "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
@@ -4215,6 +4222,12 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._spec_blocked_reason": (
+        "M02/M08/A1-06", "Use the decomposition verdict's reason code in the transition preview.",
+    ),
+    "domain:core:src/okto_pulse/core/domain/spec_evaluation.py#SpecDecompositionVerdict": (
+        "M02/M08/A1-06", "Publish stable codes for the existing rejection, missing approval and insufficient score conditions.",
+    ),
     **dict.fromkeys((
         "api_routes:community:GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
         "api_routes:community:PATCH:/api/v1/architecture/{design_id}",
