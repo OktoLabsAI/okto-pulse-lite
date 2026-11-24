@@ -173,5 +173,69 @@
     "junit_path": "D:/tmp/r5-board-template-responsive/frontend-full-current.xml",
     "log_path": "D:/tmp/r5-board-template-responsive/frontend-full-current.log",
     "log_sha256": "b71c51fabc30ebd0603e003bd28ecd5e869aac08c9e445049d1974ff368942b3"
+  },
+  "analytics_date_controls_full_run_and_serial_retest": {
+    "scope": "The attached full-run and serial evidence qualify the earlier Analytics layout source.",
+    "frontend_source_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
+    "frontend_tree": "a5814e3d844b83437bea6932bab971079244843e",
+    "embedded_frontend_tree": "1421e3648511a31ee67c9d5539e50b1abec90f9f",
+    "complete_run": {
+      "suites": 307,
+      "results": {
+        "passed": 3107,
+        "failure": 5
+      },
+      "exit_code": 1,
+      "workers": 2,
+      "global_test_timeout_ms": 15000,
+      "junit": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-full.xml",
+        "sha256": "a0738aae3ef81f12d0ebb2a5cda0f4f8d9dad9cffe502ecaa389c6df0e7b7dbd"
+      },
+      "log": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-full.log",
+        "sha256": "719422084e91713369d0ca3b90798305c43961cc422ab9b7d7b635ad63e2a391"
+      }
+    },
+    "timed_out": [
+      {
+        "file": "src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+        "test": "ArchitectureTab > keeps the authored draft after an external version and requires review before saving"
+      },
+      {
+        "file": "src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+        "test": "ArchitectureTab > recovers only the read after a confirmed save whose detail request fails"
+      },
+      {
+        "file": "src/components/kanban/__tests__/CardModal.test.tsx",
+        "test": "CardModal > applies the Done Spec content restriction only to bug normal work"
+      },
+      {
+        "file": "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "test": "SpecModal validation navigation > refreshes Resources without replacing hidden drafts and saves mockups on the reviewed snapshot"
+      },
+      {
+        "file": "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "test": "SpecModal validation navigation > refreshes real Coverage in the Spec modal and opens the shared English Help through the application Header"
+      }
+    ],
+    "serial_retest": {
+      "suites": 3,
+      "results": {
+        "passed": 5,
+        "skipped": 204
+      },
+      "exit_code": 0,
+      "workers": 1,
+      "global_test_timeout_ms": 30000,
+      "junit": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-five-timeouts-serial.xml",
+        "sha256": "529de3474c83f631f8d16a361a3b29f2212447e82b15bc58c18f3d36a0204d66"
+      },
+      "log": {
+        "path": "D:/tmp/r5-analytics-date-layout/frontend-five-timeouts-serial.log",
+        "sha256": "e870106b12f414f6cdbfd42edf4406d3a657c95b548aeb8c2c0f4deefd83ef87"
+      }
+    }
   }
 }

@@ -2130,6 +2130,12 @@ native endpoint downloaded a CSV for the edited range. The desktop
 control strip matches pixel for pixel in both themes.
 [Installed Analytics date controls](inventory/r5-analytics-date-layout-verification.json).
 
+The full Vitest run against the Analytics layout source passed 3,107
+cases across 307 files. Five cases reached the 15-second limit. The same
+five cases all passed when selected and rerun on that source with one
+worker. The report retains both executions and the exact source tree.
+[Analytics frontend suite and serial retest](inventory/r5-current-frontend-suite.json).
+
 On the installed wheel, simultaneous Board title and policy edits used the
 same revision and distinct request IDs. One edit produced a new revision and
 one stored receipt. The competing edit returned a retryable
