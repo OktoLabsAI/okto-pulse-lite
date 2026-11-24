@@ -1002,7 +1002,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "5151b187a0dd4a396e9176e578e2fff33bb48892",
-  "wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+  "wheel_source_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
+  "wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }

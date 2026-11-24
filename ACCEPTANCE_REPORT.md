@@ -1060,6 +1060,24 @@ The 56 source cases and 66 installed cases passed. A44 remains partial with
 67 field-level mappings or bindings pending.
 [Execution and quality field evidence](inventory/r5-execution-and-quality-field-parity.json).
 
+The previous wheel rejected native Spec Validation receipt recovery after
+promotion to Validated. It also described reuse of the native key with
+different contents as retryable. The corrected wheel accepts the original
+native submission with a new outer request ID and the current transition
+revision. It preserves the native assessment history and replays the
+stored Lite response after execution starts. A new assessment from
+Validated remains blocked. A changed submission with the old validation
+key returns a non-retryable conflict, and an outdated validation fence
+returns a retryable conflict.
+
+The installed wheel passed 51 focused cases, including representative
+operations for all 15 public writers and the existing REST validation
+flows. The external smoke verified 19 public tools and eight resources
+through startup, restart and full restore. The installed catalog and
+464 REST application registrations matched the preceding wheel.
+A46 and A47 remain partial. A92 remains pending.
+[Spec Validation replay evidence](inventory/r5-native-spec-validation-replay.json).
+
 The Code Traceability field audit covers 17 Board-scoped REST operations
 for investigations, evidence, implementation targets, overlaps and waivers.
 It checks every published input against both the pinned and installed REST

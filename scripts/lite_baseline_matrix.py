@@ -50,6 +50,7 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
     "tests/test_lite_completion.py; tests/test_spec_planning_lint_parity.py; "
     "tests/test_spec_planning_policy_parity.py"
 )
+SPEC_VALIDATION_REPLAY_EVIDENCE = "inventory/r5-native-spec-validation-replay.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
@@ -120,7 +121,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:max_refinement_ambiguity": AMBIGUITY_GATE_VERIFICATION,
     "gate_contract:spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
-        f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}"
+        f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_VALIDATION_REPLAY_EVIDENCE}"
     ),
     "gate_contract:spec_checklist": CHECKLIST_BOARD_EVIDENCE,
     "gate_contract:spec_dependencies": "inventory/r5-spec-dependency-rest.json",
@@ -3642,7 +3643,10 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         elif destination == "pulse_retire":
             verification = "CHECKPOINT native archive and restore impacts and replay; tests/test_lite_mcp_retire.py"
         elif name == "submit_spec_validation":
-            verification = "PASS native conclusion, currentness and replay; tests/test_lite_completion.py"
+            verification = (
+                "PASS native conclusion, currentness and replay; "
+                f"tests/test_lite_completion.py; {SPEC_VALIDATION_REPLAY_EVIDENCE}"
+            )
         if name in {
             "add_card_dependency", "remove_card_dependency", "add_spec_dependency",
             "remove_spec_dependency", "link_story_to_ideation",

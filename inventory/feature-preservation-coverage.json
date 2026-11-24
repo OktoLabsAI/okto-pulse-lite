@@ -2741,7 +2741,8 @@
     "api_routes:community:POST:/api/v1/specs/{spec_id}/validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-spec-validation-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/stories/{story_id}/ideations": {
@@ -42040,7 +42041,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_transition.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_lite_completion.py"
+        "tests/test_lite_completion.py",
+        "inventory/r5-native-spec-validation-replay.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
@@ -48687,7 +48689,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-validation-thresholds-verification.json",
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-native-spec-validation-replay.json"
       ]
     },
     "gate_contract:state_transition": {
@@ -50811,7 +50814,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-execution-and-quality-field-parity.json"
+        "inventory/r5-execution-and-quality-field-parity.json",
+        "inventory/r5-native-spec-validation-replay.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_task_validation": {

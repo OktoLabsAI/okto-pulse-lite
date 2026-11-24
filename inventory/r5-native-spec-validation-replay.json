@@ -1,0 +1,163 @@
+{
+  "authority": [
+    "K15",
+    "K17",
+    "M02",
+    "R08",
+    "A04",
+    "A41",
+    "A42",
+    "A43",
+    "A46",
+    "A47",
+    "A50",
+    "A68",
+    "A81",
+    "A92"
+  ],
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
+  "wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
+  "previous_wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+  "wheel_members_changed": [
+    "pulse_lite/inbound/lite_mcp_transition.py"
+  ],
+  "fixture": {
+    "original_stores_used": false,
+    "database": "Disposable SQLite",
+    "transport": "Public FastMCP Client calls and existing REST routes"
+  },
+  "previous_candidate": {
+    "test": "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+    "failed": 1,
+    "junit_sha256": "343a0d7b8ee0c6ce49330f58858f0bdeae0c999263169be43bb8243353eb4dd4",
+    "validation_key_conflict": {
+      "code": "CONFLICT",
+      "retryable": true
+    },
+    "native_recovery_from_validated": "error"
+  },
+  "current_candidate": {
+    "typed_conflict_on_changed_native_key": {
+      "code": "CONFLICT",
+      "reason": "spec_validation_request_changed",
+      "retryable": false
+    },
+    "stale_submission_fence": {
+      "code": "CONFLICT",
+      "reason": "spec_validation_source_changed",
+      "retryable": true
+    },
+    "native_recovery_with_current_outer_revision": "Returns the original validation result after promotion to Validated.",
+    "replay_after_start": "The stored public response is returned after the Spec starts execution.",
+    "fresh_submission_from_validated": {
+      "code": "POLICY_BLOCKED",
+      "reason": "spec_validation_gate_not_ready"
+    },
+    "stored_assessment_head_revisions": [
+      1,
+      2
+    ],
+    "denied_requests_wrote_lite_receipts": false
+  },
+  "tests": {
+    "primary_regression": {
+      "passed": 1,
+      "junit_sha256": "179c1d578bf8c9e181c0b232f10e8bb4956066f9de1b9c6165ae509924ca36cc",
+      "by_module": {
+        "test_lite_completion": 1
+      }
+    },
+    "public_mcp_writers": {
+      "passed": 21,
+      "junit_sha256": "f1e091c582b09bec07560e51f0d2419bd7466b89b22ee7331d1cae04bf28f272",
+      "by_module": {
+        "test_lite_lifecycle_transition_transport": 1,
+        "test_lite_mcp_cards": 1,
+        "test_lite_mcp_corrections": 1,
+        "test_lite_mcp_discovery": 1,
+        "test_lite_mcp_host": 5,
+        "test_lite_mcp_knowledge": 2,
+        "test_lite_mcp_messages": 1,
+        "test_lite_mcp_progress": 1,
+        "test_lite_mcp_projects": 1,
+        "test_lite_mcp_resources": 2,
+        "test_lite_mcp_retire": 1,
+        "test_lite_mcp_spec_children": 2,
+        "test_lite_mcp_spec_evaluations": 1,
+        "test_lite_mcp_specs": 1
+      }
+    },
+    "native_validation_transport": {
+      "passed": 29,
+      "junit_sha256": "5699e8c3c8d39dbff693f6a53b2b4ad045c691e744864bd012c4d057fa4201a3",
+      "by_module": {
+        "test_lite_validation_transport": 3,
+        "test_spec_planning_lint_parity": 26
+      }
+    }
+  },
+  "representative_public_writer_modules": {
+    "pulse_project_save": "test_lite_mcp_projects",
+    "pulse_resource_save": "test_lite_mcp_resources",
+    "pulse_report_progress": "test_lite_mcp_progress",
+    "pulse_relation_save": "test_lite_mcp_cards",
+    "pulse_criterion_save": "test_lite_mcp_spec_children",
+    "pulse_scenario_save": "test_lite_mcp_spec_children",
+    "pulse_requirement_save": "test_lite_mcp_spec_children",
+    "pulse_decision_save": "test_lite_mcp_spec_children",
+    "pulse_transition": "test_lite_completion",
+    "pulse_discovery_save": "test_lite_mcp_discovery",
+    "pulse_message_post": "test_lite_mcp_messages",
+    "pulse_spec_save": "test_lite_mcp_specs",
+    "pulse_card_save": "test_lite_mcp_cards",
+    "pulse_knowledge_propose": "test_lite_mcp_knowledge",
+    "pulse_retire": "test_lite_mcp_retire"
+  },
+  "installed_wheel_smoke": {
+    "result": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "09d4aee3-afec-510b-94d4-ba79e6c382e8",
+          "caa7bb1d-8786-4384-bbad-af3fcdde4402"
+        ],
+        "html_sha256": "a7bb139b807647467f25b21f23cc34188ae87cad31898aba691350973012e1fe",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "09d4aee3-afec-510b-94d4-ba79e6c382e8",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1480,
+        "payload_sha256": "fb3f312d7f9adaded68ef4fe6a5ba7957c2b89fb832f851791f15a1b69a04772",
+        "wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
+        "installed_member_count": 1484
+      }
+    },
+    "sha256": "c5f653764764958dcf4b45ac482496a0012d2040dc77eb5d79b697fab5ccf7ed"
+  },
+  "declaration_audits": {
+    "rest": "inventory/r5-a92-installed-rest-contract.json",
+    "mcp": "inventory/r5-installed-mcp-crosswalk.json",
+    "pinned_files": 5338,
+    "rest_and_mcp_declarations_match_prior_wheel": true,
+    "pinned_file_delta": "inventory/r5-pinned-file-delta.json"
+  },
+  "scope": "Native Spec Validation replay and typed conflicts, with representative tests on every public write tool. A46 and A47 remain partial and A92 remains pending."
+}
