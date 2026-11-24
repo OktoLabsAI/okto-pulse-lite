@@ -1685,6 +1685,24 @@ from Review while preserving the current-edition and action checks.
 A16 remains partial and A92 remains pending.
 [Board coverage override verification](inventory/r5-board-coverage-override-verification.json).
 
+The installed Board Config preserved the scenario evidence override and its
+warning banner. The banner followed the selected Board and persisted after
+restart. Its link reopened Board Config, where restoring the evidence
+requirement hid the banner and blocked the next evidence-free status change.
+The control Board returned HTTP 422 throughout. The status operation, request
+schemas, switch and banner matched the pinned baseline.
+
+On the Board with the override enabled, the scoped status route accepted
+`passed`, `automated` and `failed` without evidence. Each action recorded the
+human actor and the `bypassed` verdict. The Spec stayed at zero of five
+validated scenarios, and the two Specs had zero verification acceptances.
+A scenario with a declared verification method still required an authenticated
+result. The route also rejected an invalid receipt payload and preserved the
+other scenarios. The focused runs passed 72 installed Core tests, eight
+installed Community tests and 126 frontend tests. A16 remains partial and A92
+remains pending.
+[Scenario evidence override verification](inventory/r5-board-scenario-evidence-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

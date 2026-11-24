@@ -1,11 +1,14 @@
 """Board coverage overrides act independently at the native planning gates."""
 
 import pytest
+from sqlalchemy import select
 
 from core.domain.realm import RealmScope
+from core.ports import test_evidence
 from core.services.main import SpecService
-from pulse_lite.adapters.sqlalchemy_models import Board, Spec
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, Spec, VerificationAcceptanceRow
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.test_evidence import CommunityEvidenceLedger, CommunityTestEvidenceWriteVerifier
 from test_spec_planning_lint_parity import (
     _record_lint, _validation_payload, composition_client, current_manifest, db_factory,
 )
@@ -130,3 +133,69 @@ async def test_board_coverage_overrides_preserve_other_blockers_and_can_be_reena
         else:
             assert result.status_code == (201 if quality_enabled else 200), result.text
             assert (await _state(db_factory, spec_id))[0] == "validated"
+
+
+@pytest.mark.asyncio
+async def test_board_evidence_override_audits_a_status_without_publishing_verified_evidence(
+    composition_client, db_factory, monkeypatch, tmp_path,
+):
+    verifier = CommunityTestEvidenceWriteVerifier(ledger=CommunityEvidenceLedger(evidence_root=tmp_path / "evidence"))
+    monkeypatch.setattr(test_evidence, "resolve_test_evidence_write_verifier", lambda: verifier)
+    client, fixture_id, _ = composition_client
+    async with db_factory() as db:
+        board_id = (await db.get(Spec, fixture_id)).board_id
+    board_path = f"/api/v1/boards/{board_id}"
+    created = client.post(f"{board_path}/specs", json={
+        "title": "Scoped scenario evidence override",
+        "delivery_context": "greenfield",
+        "test_scenarios": [
+            {"id": "ts_plain", "title": "Read a note", "status": "ready"},
+            {"id": "ts_declared", "title": "Verify the note", "status": "ready",
+             "verification_method": "automated_test"},
+        ],
+    })
+    assert created.status_code == 201, created.text
+    spec_id = created.json()["id"]
+    async with db_factory() as db:
+        original_bound_scenario = (await db.get(Spec, spec_id)).test_scenarios[1]
+    scenario_path = f"/api/v1/specs/{spec_id}/scenarios"
+    payload = {"status": "passed"}
+    payload_path = f"{scenario_path}/ts_plain/status"
+    before = await _state(db_factory, spec_id)
+    required = client.patch(payload_path, json=payload)
+    assert required.status_code == 422, required.text
+    assert required.json()["detail"].startswith("evidence_required:")
+    assert await _state(db_factory, spec_id) == before
+
+    saved = client.patch(board_path, json={"settings": {"skip_test_evidence_global": True}})
+    assert saved.status_code == 200, saved.text
+    bypass = client.patch(payload_path, json=payload)
+    assert bypass.status_code == 200, bypass.text
+    result = bypass.json()["result"]
+    assert result["new_status"] == "passed"
+    assert result["evidence_gate_skipped"] is True
+    assert result["evidence_verification_status"] == "bypassed"
+    assert result["evidence_provided"] is False
+    assert "accepted_result_id" not in result
+
+    declared = client.patch(f"{scenario_path}/ts_declared/status", json=payload)
+    assert declared.status_code == 422, declared.text
+    assert declared.json()["detail"] == "verification_evidence_authenticated_result_required"
+    async with db_factory() as db:
+        persisted = await db.get(Spec, spec_id)
+        plain, bound = persisted.test_scenarios
+        assert plain["status"] == "passed" and plain.get("evidence") is None
+        assert bound == original_bound_scenario
+        audit, = (await db.scalars(select(ActivityLog).where(
+            ActivityLog.board_id == board_id,
+            ActivityLog.action == "test_scenario_status_changed",
+            ActivityLog.details["spec_id"].as_string() == spec_id,
+        ))).all()
+        assert audit.actor_id == USER_ID
+        assert audit.details["scenario_id"] == "ts_plain"
+        assert audit.details["evidence_verification_status"] == "bypassed"
+        assert audit.details["evidence_provided"] is False
+        acceptance = await db.scalar(select(VerificationAcceptanceRow).where(
+            VerificationAcceptanceRow.spec_id == spec_id,
+        ))
+        assert acceptance is None

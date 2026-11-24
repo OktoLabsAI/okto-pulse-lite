@@ -1,0 +1,179 @@
+{
+  "authority": [
+    "M08",
+    "R05",
+    "A1-07",
+    "A16",
+    "A17",
+    "A68",
+    "A82",
+    "A83",
+    "A92"
+  ],
+  "runtime_source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "workspace_validation_head": "47e7da663d44166e3b9de4ff7ce7666dcc1c0a1a",
+  "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+  "isolated_home": true,
+  "original_stores_used": false,
+  "baseline_contract": {
+    "unchanged_status_operation": "PATCH /api/v1/specs/{spec_id}/scenarios/{scenario_id}/status",
+    "unchanged_schemas": [
+      "ScenarioStatusUpdate",
+      "TestScenarioEvidence",
+      "BoardSettings.skip_test_evidence_global"
+    ],
+    "unchanged_banner_sha256": "9f3af20037eb784ec866e233a4d2f1d11978a3c3598cbca159599e8e94d14abd",
+    "unchanged_config_switch_sha256": "eeb26ceedbc59d2778d8dbe228720818b51ffd40f0b8d56ee5c482d56dfb47c7"
+  },
+  "browser": {
+    "driver": "Fresh Playwright CLI Chromium sessions against successive installed processes",
+    "processes": {
+      "edit": {
+        "pid": 38196,
+        "exit_code": 0,
+        "forced": false
+      },
+      "reopened": {
+        "pid": 22660,
+        "exit_code": 0,
+        "forced": false
+      }
+    },
+    "banner_followed_selected_board": true,
+    "banner_opened_board_config_after_restart": true,
+    "banner_hidden_after_restoration": true,
+    "unconfigured_checklist_lookup_statuses": {
+      "edit": [
+        422
+      ],
+      "reopened": [
+        422
+      ]
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-board-scenario-evidence/evidence-override-banner.png",
+        "sha256": "77e1536059c3143dc7df87b343276e8e75a2c22b6d95448f545c9b5f3b46cd69"
+      },
+      {
+        "path": "output/playwright/r5-board-scenario-evidence/evidence-override-reopened.png",
+        "sha256": "6f0c4b22872f4990510422cc7b31d13b8d6d66fcd2b5eb5adfe762fa5fd346a4"
+      }
+    ]
+  },
+  "status_and_evidence": {
+    "initial_rejections": {
+      "passed": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+      "automated": "evidence_required: test_file_path, test_function",
+      "failed": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields"
+    },
+    "control_rejections": {
+      "passed": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+      "automated": "evidence_required: test_file_path, test_function",
+      "failed": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields"
+    },
+    "target_acceptances": {
+      "passed": {
+        "scenario_id": "ts_editable_passed",
+        "old_status": "ready",
+        "new_status": "passed",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      },
+      "automated": {
+        "scenario_id": "ts_editable_automated",
+        "old_status": "ready",
+        "new_status": "automated",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      },
+      "failed": {
+        "scenario_id": "ts_editable_failed",
+        "old_status": "ready",
+        "new_status": "failed",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      }
+    },
+    "bound_method_rejection": "verification_evidence_authenticated_result_required",
+    "unverified_receipt_rejection": "evidence_unverified: evidence_v2.manifest_ref_required, evidence_v2.execution_attestation_required",
+    "validation_before": {
+      "completed": 0,
+      "total": 5,
+      "percent": 0
+    },
+    "validation_after": {
+      "completed": 0,
+      "total": 5,
+      "percent": 0
+    }
+  },
+  "restored": {
+    "blocked_reason": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+    "validation": {
+      "completed": 0,
+      "total": 5,
+      "percent": 0
+    }
+  },
+  "sqlite_read_only_audit": {
+    "bypassed_status_actions": [
+      {
+        "actor_type": "human",
+        "spec_id": "5bf61c85-c3f3-476c-8702-32a1fcff5c21",
+        "scenario_id": "ts_editable_automated",
+        "from_status": "ready",
+        "to_status": "automated",
+        "observed_status": "automated",
+        "actor_kind": "human",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      },
+      {
+        "actor_type": "human",
+        "spec_id": "5bf61c85-c3f3-476c-8702-32a1fcff5c21",
+        "scenario_id": "ts_editable_failed",
+        "from_status": "ready",
+        "to_status": "failed",
+        "observed_status": "failed",
+        "actor_kind": "human",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      },
+      {
+        "actor_type": "human",
+        "spec_id": "5bf61c85-c3f3-476c-8702-32a1fcff5c21",
+        "scenario_id": "ts_editable_passed",
+        "from_status": "ready",
+        "to_status": "passed",
+        "observed_status": "passed",
+        "actor_kind": "human",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      }
+    ],
+    "verification_acceptances_for_test_specs": 0
+  },
+  "verification": {
+    "installed_core": {
+      "passed": 72,
+      "junit_sha256": "af9841874a5139e4cec9b93261814416cfab2eb59039ee3ca781583501706391"
+    },
+    "installed_community": {
+      "passed": 8,
+      "junit_sha256": "b5d4e9f30494d1d639cd27f4ee68579bbc335e03f24bf63b1a3ed59f111487f5"
+    },
+    "frontend": {
+      "passed": 126,
+      "junit_sha256": "388238c3e8b55c5e3a95c488ab616c88cce25f33bb7250dbab9006ccdc8569dd"
+    },
+    "community_regression": "tests/test_board_coverage_override_parity.py::test_board_evidence_override_audits_a_status_without_publishing_verified_evidence"
+  },
+  "scope": "Board-level scenario evidence bypass, scoped status and audit, selected-board banner, and validation credit. Aggregate A16 remains partial."
+}
