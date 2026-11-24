@@ -58,6 +58,7 @@ BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verificatio
 RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verification.json"
 BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verification.json"
 BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.json"
+BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -75,6 +76,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
+    "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,
     **{
         f"board_setting:{field}": RESOURCE_COVERAGE_BOARD_EVIDENCE
         for field in (
@@ -104,7 +106,7 @@ GATE_TEST_EVIDENCE = {
     ),
     "board_setting:require_test_task_for_bug": (
         f"{GATE_POLICY_VERIFICATION}; inventory/r5-native-scenario-scope-progress-verification.json; "
-        f"{DECLARED_SCENARIO_EVIDENCE}"
+        f"{DECLARED_SCENARIO_EVIDENCE}; {BUG_REGRESSION_SEVERITY_EVIDENCE}"
     ),
     "board_setting:require_ideation_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
     "board_setting:max_ideation_ambiguity": AMBIGUITY_GATE_VERIFICATION,

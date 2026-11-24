@@ -1,20 +1,58 @@
+from collections.abc import Iterator
 from datetime import datetime, timezone
 from types import SimpleNamespace
 
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 import pytest
 
 from core.domain.enums import BugSeverity, CardType, SpecStatus
 from core.domain.realm import RealmScope
+from core.ports.amendment_revision import register_amendment_revision_store
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
+from core.ports.relational_application import register_relational_application_adapter
+from core.runtime_context import runtime_value_scope, snapshot_runtime_values
 from core.services.bug_regression_scenarios import direct_regression_scenario_ready
-from pulse_lite.adapters.relational_effects import register_community_relational_effects
-from pulse_lite.adapters.sqlalchemy_models import Card, Spec
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_amendment_revision import CommunitySqlAlchemyAmendmentRevisionStore
+from pulse_lite.adapters.sqlalchemy_models import Board, Card
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.api import cards as cards_api
-from pulse_lite.config import CommunitySettings
-from test_spec_planning_lint_parity import composition_client, db_factory
-from test_spec_validation_native_gate import ACTOR, USER_ID
+from pulse_lite.api import allowed_transitions, auth_deps, boards, cards, deps
+from test_spec_validation_lifecycle_gate import _new_spec
+from test_spec_validation_native_gate import ACTOR, USER_ID, db_factory
 
-__all__ = ["composition_client", "db_factory"]
+__all__ = ["db_factory"]
+
+
+@pytest.fixture
+def scoped_regression_ports():
+    with runtime_value_scope(snapshot_runtime_values()):
+        register_amendment_revision_store(CommunitySqlAlchemyAmendmentRevisionStore())
+        register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+        yield
+
+
+@pytest.fixture
+def bug_transition_client(scoped_regression_ports, db_factory) -> Iterator[TestClient]:
+    async def scoped_uow():
+        async with db_factory() as db:
+            async with CommunityUnitOfWork(db, actor=ACTOR, realm_scope=RealmScope.local()) as uow:
+                yield uow
+
+    app = FastAPI()
+    app.include_router(boards.router, prefix="/api/v1/boards")
+    app.include_router(cards.router, prefix="/api/v1/cards")
+    app.include_router(allowed_transitions.router, prefix="/api/v1")
+    app.dependency_overrides[deps.get_unit_of_work] = scoped_uow
+    app.dependency_overrides[auth_deps.require_user] = lambda: USER_ID
+    app.dependency_overrides[auth_deps.get_realm_id] = lambda: "local"
+    app.dependency_overrides[auth_deps.require_principal] = lambda: Principal(
+        subject=USER_ID, realm_id="local", actor_kind="human",
+        claims={"permissions": registered_permission_flags()},
+    )
+    with TestClient(app) as client:
+        yield client
 
 
 @pytest.fixture
@@ -70,19 +108,18 @@ def test_direct_regression_refuses_an_unrelated_origin(linked_bug):
     ("major", "critical", False, False),
 ])
 async def test_board_bug_severity_threshold_matches_preview_and_move(
-    composition_client, db_factory, tmp_path, threshold, severity, enforced, blocked,
+    bug_transition_client, db_factory, threshold, severity, enforced, blocked,
 ):
-    client, spec_id, _ = composition_client
-    client.app.include_router(cards_api.router, prefix="/api/v1/cards")
-    register_community_relational_effects(settings=CommunitySettings(
-        data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"), kg_embedding_mode="stub",
-    ))
+    client = bug_transition_client
+    board_id, spec_id = "threshold-board", "threshold-spec"
     origin_id, bug_id = "threshold-origin", "threshold-bug"
     async with db_factory() as db:
         async with CommunityUnitOfWork(db, actor=ACTOR, realm_scope=RealmScope.local()) as uow:
-            spec = await db.get(Spec, spec_id)
-            board_id = spec.board_id
-            spec.status = SpecStatus.IN_PROGRESS
+            db.add(Board(id=board_id, realm_id="local", name="Bug severity Board", owner_id=USER_ID))
+            await db.flush()
+            db.add(_new_spec(id=spec_id, board_id=board_id, title="Note import", created_by=USER_ID,
+                             status=SpecStatus.IN_PROGRESS))
+            await db.flush()
             db.add(Card(id=origin_id, board_id=board_id, spec_id=spec_id,
                         title="Origin task", created_by=USER_ID))
             await db.flush()

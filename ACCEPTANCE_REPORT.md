@@ -1703,6 +1703,22 @@ installed Community tests and 126 frontend tests. A16 remains partial and A92
 remains pending.
 [Scenario evidence override verification](inventory/r5-board-scenario-evidence-verification.json).
 
+The previous installed candidate previewed a Bug regression blocker in
+three threshold cases, then moved the same Bug into execution. The status
+writer converted the persisted severity enum into its qualified name, which
+the threshold predicate interpreted as `minor`. The preview, transition and
+completion checks now use the persisted severity value. Seven installed
+REST cases covered all three severities, enabled and disabled policy, and
+matching and below-threshold outcomes. Rejected moves returned the native
+`missing_regression_test_task` code and left the Bug in `not_started`.
+The threshold remains configurable through the original Board API.
+The new wheel passed startup, restart and startup after a full backup
+restore. It exposed 19 public MCP tools, eight MCP resources and 464
+application REST registrations. Three Core test failures reproduced on
+both wheels. One fixture omits Bug origin metadata and two expect the
+former `Started` entry state. A16 remains partial and A92 remains pending.
+[Bug regression severity verification](inventory/r5-bug-regression-severity-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

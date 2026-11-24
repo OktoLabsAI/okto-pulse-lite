@@ -386,7 +386,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-bug-regression-severity-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/agents": {
@@ -2290,7 +2291,8 @@
     "api_routes:community:POST:/api/v1/cards/{card_id}/move": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-bug-regression-severity-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks": {
@@ -8193,7 +8195,9 @@
     },
     "board_setting:bug_test_gate_min_severity": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-bug-regression-severity-verification.json"
+      ]
     },
     "board_setting:code_traceability": {
       "disposition": "KEEP",
@@ -8357,7 +8361,9 @@
     },
     "board_setting:require_test_task_for_bug": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-bug-regression-severity-verification.json"
+      ]
     },
     "board_setting:reviewer_separation_mode": {
       "disposition": "MODIFY",
@@ -46093,7 +46099,9 @@
     },
     "gate_candidates:core:src/okto_pulse/core/domain/card_transition.py#bug_regression_gate_applies": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-bug-regression-severity-verification.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/domain/card_transition.py#validation_gate_block": {
       "disposition": "KEEP",
@@ -84310,7 +84318,9 @@
     },
     "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-bug-regression-severity-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_cancellation_does_not_start_execution": {
       "disposition": "KEEP",
