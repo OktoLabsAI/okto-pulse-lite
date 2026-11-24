@@ -42702,7 +42702,9 @@
     },
     "files:lite:tests/test_lite_mcp_projects.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-installed-mcp-suite.json"
+      ]
     },
     "files:lite:tests/test_lite_mcp_retire.py": {
       "disposition": "MODIFY",

@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,390 classified IDs.
+The inventory and coverage index contain the same 30,391 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -2083,6 +2083,13 @@ Five source tests and eight installed tests passed on the affected and
 adjacent paths. The installed public contract still contains 19 Lite tools
 and eight resources.
 [Discovery and relation receipt authority](inventory/r5-discovery-and-relation-receipt-authority.json).
+
+On the installed wheel, simultaneous Board title and policy edits used the
+same revision and distinct request IDs. One edit produced a new revision and
+one stored receipt. The competing edit returned a retryable
+project_revision_changed conflict. The current MCP read and persisted
+Board row matched the winning edit, and its retry returned the saved result.
+[Installed Board concurrency test](inventory/r5-current-installed-mcp-suite.json).
 
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to

@@ -115,5 +115,38 @@
     "passed": 1,
     "case": "tests/test_mcp_host_adapter.py::test_host_adapter_does_not_import_core_mcp_server[lite_mcp_host.py]",
     "junit_sha256": "a46655661cba0678fde5592c0043da1d9ee6be5ad1aebfac2c3a1dbb19305919"
+  },
+  "project_title_policy_race": {
+    "test_commit": "cee4ef0c012f0680d8677df0a2afdfa564fb13fa",
+    "runtime_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+    "wheel_sha256": "43474820bf05b1481e9fde49944cf75d03f63d2058abdea1408ba518f0240d0a",
+    "case": "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+    "passed": 1,
+    "test_file_sha256": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+    "junit_sha256": "65a7370a66b3479447fc16c66df9f9790e42607c168de08db6956b5c5491246a",
+    "log_sha256": "947d02dd2cc4267a1fd54b90fdcf04ce831aa15b1230cf35be12a94895932e89",
+    "origins": {
+      "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+      "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+    },
+    "verified": {
+      "attempted_changes": [
+        "Board title",
+        "Board policy require_task_validation"
+      ],
+      "shared_initial_revision": true,
+      "saved_edits": 1,
+      "saved_receipts": 1,
+      "loser_error": {
+        "code": "CONFLICT",
+        "details": {
+          "reason": "project_revision_changed"
+        },
+        "retryable": true
+      },
+      "winner_exact_replay": true,
+      "mcp_read_and_database_row_match_winner": true
+    },
+    "storage": "Disposable SQLite test database with stub Knowledge Graph providers."
   }
 }
