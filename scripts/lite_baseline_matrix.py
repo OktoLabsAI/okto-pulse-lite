@@ -3974,14 +3974,82 @@ def bind_api_clients(routes: list[dict]) -> None:
         route["frontend_callsite_candidates"] = json.dumps(
             clients.get((route["method"], route_key(route["route"])), []),
         )
-    write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
+
+
+# Apply the reviewed delta to each affected surface. A file can carry
+# additional changes beyond a particular endpoint or declaration.
+REVIEWED_SURFACE_DELTAS = {
+    **dict.fromkeys((
+        "api_routes:community:GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+        "api_routes:community:PATCH:/api/v1/architecture/{design_id}",
+        "api_routes:community:POST:/api/v1/architecture/validate",
+        "api_routes:community:POST:/api/v1/ideations/{ideation_id}/architecture",
+        "api_routes:community:POST:/api/v1/refinements/{refinement_id}/architecture",
+        "api_routes:community:POST:/api/v1/specs/{spec_id}/architecture",
+        "api_routes:community:PUT:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+    ), ("A1-10", "Accept authored Mermaid and optionally read its source from a design version.")),
+    **dict.fromkeys((
+        "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import",
+        "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
+        "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
+        "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
+    ), (
+        "A1-13",
+        "Close revision, import and impact preview requests to metric authoring. "
+        "Adopt inherited thresholds and retain historical response fields.",
+    )),
+    **{
+        f"api_routes:community:POST:/api/v1/{kind.lower()}s/{{{kind.lower()}_id}}/move": (
+            "M08/A1-06", f"Project native Resource Gate rejection as a typed conflict during {kind} transitions.",
+        )
+        for kind in ("Ideation", "Refinement")
+    },
+    **dict.fromkeys((
+        "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
+        "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
+    ), (
+        f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
+        f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",
+    )),
+    **dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS, (
+        "M02/K17", "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
+    )),
+    "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": (
+        "M01/M02/M11/R08/K17",
+        "Accept native max_rows on the retained contradictions route and preserve the existing UI input and response.",
+    ),
+    "api_routes:community:GET:/api/v1/me/permissions": (
+        "M14/R04", "Describe the local operator projection while retaining the REST response schema.",
+    ),
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py": (
+        "M03/M10/M11", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction.",
+    ),
+    "architecture:core:src/okto_pulse/core/mcp/server.py": (
+        "M01/M02/M08/R02/R08/K09/K17",
+        "Document advisory attribution and share native copy outcomes, default-board version pages, Spec dependency audits and Card dependency reads across transports.",
+    ),
+    **dict.fromkeys((
+        "architecture:core:src/okto_pulse/core/services/main.py",
+        "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
+    ), (
+        "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13",
+        "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, "
+        "board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and "
+        "inherited Guidelines thresholds. Treat agent names as literal text in mention searches.",
+    )),
+    "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_version_history_uses_bounded_adjacent_pages": (
+        "M02/R08/K17",
+        "Verify native history pagination through the REST destination while keeping the existing unpaged response.",
+    ),
+}
 
 
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
     if delta := (
-        GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"])
+        REVIEWED_SURFACE_DELTAS.get(entry["id"])
+        or GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"])
         or EXECUTION_COMPAT_REST_DELTAS.get(entry["id"])
         or PLANNING_COMPAT_REST_DELTAS.get(entry["id"])
         or PROJECT_STRUCTURE_COLLECTION_REST_DELTAS.get(entry["id"])
@@ -4014,35 +4082,16 @@ def apply_source_delta(entry: dict) -> None:
             "domain:core:src/okto_pulse/core/domain/verification_currentness.py#AuthenticatedVerificationResult",
             "gate_candidates:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py#RuntimeWorkerBoundaryGate.run",
             "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate",
-            "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
             "domain:core:src/okto_pulse/core/mcp/kg_tools.py#_VALID_LIST_STATUS_FILTERS@141",
             "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status",
             "test_baseline:community:tests/test_verification_issuance_rest_transactions.py#test_real_rest_issuance_releases_writer_before_independent_reservation",
         }
         or entry["id"] in CODE_ATTESTATION_ROUTE_IDS
         or entry["id"] in SPEC_DEPENDENCY_REST_ROUTE_IDS
-        or entry["id"] in REQUIREMENT_LINT_WRITE_ROUTE_IDS
         or entry["id"] in {
-            "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions",
             "api_routes:community:GET:/api/v1/kg/{board_id}/cognitive-readiness/items",
-            "api_routes:community:GET:/api/v1/me/permissions",
             "api_routes:community:GET:/api/v1/default-board-config/versions",
             "api_routes:community:POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}",
-            "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
-            "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
-            "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move",
-            "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move",
-            "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions",
-            "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews",
-            "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions",
-            "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/import",
-            "api_routes:community:POST:/api/v1/specs/{spec_id}/architecture",
-            "api_routes:community:POST:/api/v1/ideations/{ideation_id}/architecture",
-            "api_routes:community:POST:/api/v1/refinements/{refinement_id}/architecture",
-            "api_routes:community:PATCH:/api/v1/architecture/{design_id}",
-            "api_routes:community:POST:/api/v1/architecture/validate",
-            "api_routes:community:GET:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
-            "api_routes:community:PUT:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
         }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
@@ -4059,13 +4108,14 @@ def apply_source_delta(entry: dict) -> None:
         )
 
 
-def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict]) -> None:
-    matrix = read_csv(INVENTORY / "SOURCE_CHANGE_MATRIX.csv")
-    fields = tuple(matrix[0])
+def build_matrix(
+    inventory: Path, routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict],
+) -> list[dict]:
+    matrix = read_csv(inventory / "SOURCE_CHANGE_MATRIX.csv")
     groups = (
-        (routes, "community", lambda row: row["disposition"], lambda row: "DEFAULT KEEP",
+        (routes, "community", lambda row: "KEEP", lambda row: "DEFAULT KEEP",
          "Preserve the HTTP operation and its original consumers."),
-        (read_csv(INVENTORY / "ui_components.csv"), "community", lambda row: row["disposition"],
+        (read_csv(inventory / "ui_components.csv"), "community", lambda row: row["disposition"],
          lambda row: "DEFAULT KEEP", "Preserve the Community UI surface."),
         (tools, "core", lambda row: "REMOVE" if row["destination"] == "FORMAL_REMOVAL" else "MODIFY",
          lambda row: row["authority"], "Apply the approved change to MCP exposure."),
@@ -4084,7 +4134,7 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
                 "symbol": row.get("symbol") or row.get("handler") or row.get("old_tool") or row["setting"],
                 "disposition": disposition(row), "authority": authority(row), "justification": justification,
             })
-    review_path = INVENTORY / "r5-m01-file-review.json"
+    review_path = inventory / "r5-m01-file-review.json"
     reviewed = {
         row["id"]: row for row in read_json(review_path)["files"]
         if row["authority"] != "M01"
@@ -4098,7 +4148,7 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
             row.update(authority=review["authority"], justification=review["review"])
     if reviewed:
         raise ValueError(f"Unknown IDs in file authority review: {sorted(reviewed)}")
-    for row in read_csv(INVENTORY / "r5-addendum-crosswalk.csv"):
+    for row in read_csv(inventory / "r5-addendum-crosswalk.csv"):
         matrix.append({
             "id": row["id"], "repository": row["repository"], "path": row["path"],
             "symbol": row["baseline_symbol"], "disposition": row["disposition"],
@@ -4154,8 +4204,19 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
     ids = {row["id"] for row in matrix}
     if len(ids) != len(matrix):
         raise ValueError("Duplicate surface in change matrix")
-    order = sorted(matrix, key=lambda row: row["id"])
-    write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(fields), order)
+    if unknown := REVIEWED_SURFACE_DELTAS.keys() - ids:
+        raise ValueError(f"Unknown IDs in reviewed surface deltas: {sorted(unknown)}")
+    return sorted(matrix, key=lambda row: row["id"])
+
+
+def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict]) -> None:
+    order = build_matrix(INVENTORY, routes, tools, settings, resources)
+    write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(order[0]), order)
+    dispositions = {row["id"]: row["disposition"] for row in order}
+    for route in routes:
+        route["disposition"] = dispositions[route["id"]]
+    write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
+
     coverage_path = INVENTORY / "feature-preservation-coverage.json"
     recorded = read_json(coverage_path)["surfaces"] if coverage_path.is_file() else {}
     coverage = {}
@@ -4165,11 +4226,12 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         evidence = previous.get("evidence", []) if previous.get("disposition") == disposition else []
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {
-        "total_inventory": len(ids),
+        "total_inventory": len(order),
         "status": "PENDING acceptance evidence",
         "dispositions": {
-            disposition: sum(row["disposition"] == disposition for row in order)
+            disposition: count
             for disposition in ("KEEP", "MODIFY", "REMOVE", "UNDECIDED_BLOCKING")
+            if (count := sum(row["disposition"] == disposition for row in order))
         },
         "surfaces": coverage,
     })

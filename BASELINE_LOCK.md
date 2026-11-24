@@ -69,6 +69,15 @@ python -B scripts/verify_lite_inventory.py
 python -B scripts/verify_lite_file_delta.py --candidate HEAD
 ```
 
+The matrix generator derives the REST dispositions from the reviewed rules
+and writes them to the route inventory. The CI verifier replays the
+classifications from the checked-in inventories and compares each row's
+disposition, authority and justification.
+
+The source census replay uses Python 3.13.1 and the UI census uses TypeScript
+5.6.3 from the frontend lock. The Python AST printer varies the formatting of
+some generated f-string expressions across Python versions.
+
 The inventory records declarations and registrations. Runtime test outcomes,
 screenshot coverage and tool-by-tool migration evidence are tracked separately.
 The pinned Community baseline includes tests of the retirement of Sprint

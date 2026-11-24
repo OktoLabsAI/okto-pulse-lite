@@ -11,6 +11,7 @@ from pathlib import Path
 
 from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
+from lite_baseline_matrix import build_matrix
 
 
 INVENTORY = Path("inventory")
@@ -159,6 +160,21 @@ def verify(root: Path) -> dict:
     expected_ids = source.keys() | tools.keys() | routes.keys() | resources.keys() | ui.keys() | gates.keys() | addendum.keys()
     same_ids("Change matrix", expected_ids | additions, matrix)
 
+    replayed = build_matrix(
+        root / INVENTORY, list(routes.values()), list(crosswalk.values()), list(gates.values()),
+        [row for row in resources.values() if row["kind"] == "MCP documentation exposure"],
+    )
+    same_ids("Generated change matrix", (row["id"] for row in replayed), matrix)
+    for row in replayed:
+        identity = row["id"]
+        require_fields(f"Generated classification for {identity}", matrix[identity], {
+            key: row[key] for key in ("disposition", "authority", "justification")
+        })
+    for identity, route in routes.items():
+        require_fields(f"REST inventory classification for {identity}", route, {
+            "disposition": matrix[identity]["disposition"],
+        })
+
     for table, symbol_field in ((source, "symbol"), (routes, "handler"), (tools, "handler"),
                                (ui, "symbol"), (resources, "symbol"), (addendum, "baseline_symbol")):
         for identity, row in table.items():
@@ -225,11 +241,15 @@ def verify(root: Path) -> dict:
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),
+        "change_matrix_replay": {
+            "classifications_verified": len(replayed),
+            "rest_inventory_classifications_verified": len(routes),
+        },
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),
         "distinct_evidence_paths": len(evidence_paths),
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
-        "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
+        "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }
 
 

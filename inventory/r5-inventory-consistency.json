@@ -44,7 +44,7 @@
     "REMOVE": 3
   },
   "distinct_evidence_paths": 123,
-  "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
+  "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "rows_without_evidence_links": 14282,
   "installed_rest": {
@@ -85,5 +85,113 @@
   "retained_pytest_observations": {
     "recorded_declarations": 14651,
     "linked_declarations": 13500
+  },
+  "change_matrix_replay": {
+    "classifications_verified": 30353,
+    "rest_inventory_classifications_verified": 433,
+    "original_authority_or_justification_differences": 41,
+    "stale_rest_dispositions_corrected": 39,
+    "source_census_python": "3.13.1",
+    "typescript_parser": "5.6.3",
+    "fresh_pinned_replay": {
+      "fresh_pinned_registry": {
+        "python": "3.11.14",
+        "dependencies": {
+          "fastapi": "0.136.1",
+          "fastmcp": "2.14.7",
+          "mcp": "1.27.0",
+          "pydantic": "2.13.3"
+        },
+        "core_and_transport_tool_count": 290,
+        "community_resource_count": 54,
+        "http_route_method_count": 433,
+        "websocket_route_count": 0,
+        "scope": "Registration and contract introspection only. No app lifespan, store, or tools called."
+      },
+      "fresh_registry_all_rest_rows_start_keep": true,
+      "reviewed_rest_rows": 433,
+      "reviewed_rest_modify_rows": 56,
+      "logical_comparison": {
+        "matched": 27,
+        "differences": {},
+        "canonical_sha256": {
+          "CHANGE_MATRIX.csv": "b952c3e06b5f754a00517c642ad560289a7b03bd14c5c383b643528843e5ee6c",
+          "MCP_TOOL_CROSSWALK.csv": "532055cb9b294180156c55979b201fdd29fe524a75bd211debbdf5b6e5968493",
+          "GATE_MATRIX.csv": "e1b14a005e01b4afff7a34bf9740bc610f9929367688ed5ec11a1392c0219949",
+          "inventory/SOURCE_CHANGE_MATRIX.csv": "edd82ee9d3687484ad06000eb0fc8100c1431ce3f90fb97e924d79dac36a97c6",
+          "inventory/api_routes.csv": "30fb97eb03f30a6d3c02a79448fa1417935edfb58c3715373101bb4ad52e4b98",
+          "inventory/architecture.csv": "9c7f6e074a0a295bfffbe1b4cbf39b21adf0e544b9760fa525cb52eb7378547b",
+          "inventory/baseline-contract-counts.json": "63a9002a2ca0c034c0e79b17e41de587f2d05f3ba127033242588342080e66b0",
+          "inventory/baseline-identity.json": "c90896d37399054e5697c3da6466d1e4d8c10603042cdf9469a2a5d5dbfbb860",
+          "inventory/baseline-mcp-resources.json": "4ae9567de596385875415b48a9037b82abb43996c309e0d13a6170ff3c7395c6",
+          "inventory/baseline-mcp-schemas.json": "df7a091ac0380c61b4f18ec15898cc6fd0e56b1a6e497d32f89089108114bbd1",
+          "inventory/baseline-openapi.json": "8ebddd5f40f2ecd649619d24fb3ff1f40865e561ba54110cf93d531305e9e0da",
+          "inventory/baseline-websockets.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "inventory/domain.csv": "ff2bf293bf67dcd03e1c6186a77554d9c222bf80e5437d39bb63beae7a0f9cf7",
+          "inventory/feature-preservation-coverage.json": "81645186d6270d7768ef8157a4d14ea5bae0a0db3c3556d0406338e222851840",
+          "inventory/files.csv": "e546464daa15f90278884d196bd269977fde0d497f2c56706b80cb96d932cb17",
+          "inventory/frontend_api_calls.csv": "7c06bc3f52230fafa8cf573b5f4729af10453ac84d945f433037ee08260de18d",
+          "inventory/frontend_test_files.csv": "aed3747c64fa10d3cdd128405a4e9e9b3ebba22069b7ae579309f13704b14bfb",
+          "inventory/frontend_tests.csv": "09604058df6b2f7f4d72dce814236109f6acb59b53581fdf127793752a5da08b",
+          "inventory/frontend-api-by-module.json": "cc87f75642162a80e0999ce6b1146f34220d869bb433deb1ffd003d088be9920",
+          "inventory/frontend-api-reference-candidates.json": "95cb7600b3449aa6cd948e6d40a167ffb5dd3da7165f8aed702ea0601b822446",
+          "inventory/gate_candidates.csv": "7a63b3f761dba925ef568473824abb5d660690e1900e559de2af6417c3c4472b",
+          "inventory/mcp_tools.csv": "e644316097f90733ac13dc23f34e64b97d6b41a13f8f98274cd9c3ade759c0b7",
+          "inventory/resource_candidates.csv": "c8f0e80578ae472f69d26179d46318a382e90ae694fb9e7b7bac8eb1152e2bd0",
+          "inventory/resources.csv": "34074bd38b1763c93eaa13cca5173d545e1bd65bc6f9df21f4c3eddd492c3274",
+          "inventory/source-census.json": "8d589cc1af0b55ba07bb5d057d5b987b110ee9eeef57db625dd4aed8030bd068",
+          "inventory/test_baseline.csv": "f73501b707523b91a6553fc5e5d61b03fdd56e2d4589af71a37f87e7d1b82429",
+          "inventory/ui_components.csv": "a6f2d3a7767f678f5b5b914d4980a992b6a17fdcbd31f747a28ac664a8859847"
+        }
+      }
+    },
+    "canonicalization": "CSV as ordered rows and JSON as parsed values serialized to UTF-8 with sorted keys and no extra whitespace.",
+    "rejected_injected_deltas": [
+      "matrix authority",
+      "matrix justification",
+      "REST inventory disposition"
+    ]
+  },
+  "current_file_review_replay": {
+    "candidate_commit": "1faac85d9af35da958dc857a1f7c203b3765a565",
+    "change_matrix_git_blob": "a754f49b675eb65345b9d24fff95e5de516a5e95",
+    "pinned_git_files": 5338,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review_beyond_namespace_rewrite": 0,
+    "verified_file_reviews": 52,
+    "stale_file_review_ids": [
+      "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js",
+      "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js",
+      "files:community:src/okto_pulse/community/frontend_dist/index.html",
+      "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json"
+    ]
   }
 }

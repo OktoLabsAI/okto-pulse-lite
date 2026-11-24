@@ -48,16 +48,17 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,342 unique
-classified IDs. CI now checks those identities, dispositions, authority
-references and evidence links. The 433 tagged REST registrations comprise
-425 application registrations and eight FastAPI documentation registrations.
-The installed audit matched all eight framework handlers and reported 469
-registrations in total, including 461 from the application.
+The inventory and coverage index contain the same 30,353 classified IDs.
+CI regenerates the matrix classifications and checks each disposition,
+authority and justification. The REST inventory now agrees with the matrix
+on all 433 tagged registrations, including the 39 rows with stale dispositions.
+A fresh run from byte-preserving archives of both tags reproduced 27 inventory
+and matrix artifacts. The installed audit matched the eight framework handlers
+and recorded 464 application registrations.
 [Inventory consistency evidence](inventory/r5-inventory-consistency.json).
 
 The file audit compares all 5,338 pinned blobs to their candidate locations.
-It verified byte-identical KEEP files and exact M01 namespace rewrites by
+It verifies byte-identical KEEP files and exact M01 namespace rewrites by
 their recorded hashes. The matrix now explicitly covers the consolidated
 Core manifest and lock, the Mermaid build commands and the reviewed fixture
 changes. Reviewing the 34 test files with additional edits classified 53
@@ -65,8 +66,10 @@ file and test rows. The updated file audit verifies all 84 remaining M01
 follow-ups against exact Git modes and blobs, assigning more specific plan
 authority to 58 of them. The tagged and Lite frontend manifests matched
 all tracked asset digests. The packaging check verified all 80 Lite files
-and both Mermaid bundles. The source audit has no remaining KEEP or M01
-file follow-ups in its scope. A03, A04, A68 and A92 remain open for the
+and both Mermaid bundles. The replay at `1faac85d` found zero new KEEP or
+M01 file follow-ups. Of the 84 reviewed files, 52 still matched the recorded
+Git blobs. The other 32 reviews require rebinding to the current generated
+frontend bundles and manifests. A03, A04, A68 and A92 remain open for the
 behavioral and cross-surface evidence.
 [Pinned file delta audit](inventory/r5-pinned-file-delta.json).
 [File review and targeted verification](inventory/r5-m01-file-review.json).
