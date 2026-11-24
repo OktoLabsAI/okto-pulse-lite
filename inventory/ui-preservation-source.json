@@ -1,8 +1,8 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "change_matrix_blob": "caf98794132cb43ad10a6573ab4d22731bb22320",
+  "candidate_commit": "90c165d5f1db95be7939652bff9ccebc67be3b79",
+  "change_matrix_blob": "d4878a770d4abfafe02c39009f32862d5a65a334",
   "original_paths": 736,
   "unchanged_paths": 681,
   "modified_paths": 55,
@@ -306,7 +306,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/traceability/LineageGraphModal.tsx",
-      "authority": "K03/A1-11/A27/A62",
+      "authority": "K03/K13/A1-11/A13/A27/A62",
       "matrix_id": "files:community:frontend/src/components/traceability/LineageGraphModal.tsx"
     },
     {

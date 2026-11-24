@@ -30,7 +30,7 @@ coverage index restores the declared links from the crosswalk.
 [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv).
 
 The current candidate retains all 736 original frontend source paths. The
-audit matched 685 identical paths, 51 modifications and 5 additions to the
+audit matched 681 identical paths, 55 modifications and 5 additions to the
 pinned tag and matrix. The installed REST registry retains all 425 original
 operations, including the internal readiness requeue outside OpenAPI, and
 registers 39 classified additions. The installed comparison records 17
@@ -70,7 +70,7 @@ Core manifest and lock, the Mermaid build commands and the reviewed fixture
 changes. Reviewing the 34 test files with additional edits classified 53
 file and test rows. The updated file audit verifies all 84 remaining M01
 follow-ups against exact Git modes and blobs, assigning more specific plan
-authority to 58 of them. The current embedded frontend audit reverified the
+authority to 58 of them. The paired embedded frontend audit reverified the
 32 generated-file reviews against the installed wheel, the embedded Git
 tree and a clean rebuild. It matched 30 superseded chunks to reachable
 replacement chunks and verified all 80 Lite package files, including the
