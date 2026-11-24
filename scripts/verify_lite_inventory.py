@@ -5,10 +5,11 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import csv
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 
+from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
 
 
@@ -41,6 +42,44 @@ def same_ids(label: str, expected, actual) -> None:
 def require_fields(label: str, recorded: dict, expected: dict) -> None:
     if any(recorded.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{label} disagrees with {expected}")
+
+
+def verify_retained_pytest_results(root: Path, declarations: dict, entries: dict) -> dict:
+    results_path = INVENTORY / RESULTS_FILE
+    linked = {identity for identity, entry in entries.items() if results_path.as_posix() in entry["evidence"]}
+    if not linked and not (root / INVENTORY / SUMMARY_FILE).is_file():
+        return {}
+
+    report = json.loads((root / INVENTORY / SUMMARY_FILE).read_bytes())
+    results_bytes = (root / results_path).read_bytes().replace(b"\r\n", b"\n")
+    require_fields(SUMMARY_FILE, report, {
+        "results_file": RESULTS_FILE,
+        "results_sha256": sha256(results_bytes).hexdigest(),
+    })
+    rows = indexed_csv(root, results_path)
+    eligible = set()
+    observed = {run_id: Counter() for run_id in report["runs"]}
+    for identity, row in rows.items():
+        run_id = row["run_id"]
+        if identity not in declarations or run_id not in observed:
+            raise ValueError(f"Unknown test declaration or recorded run for {identity}")
+        if declarations[identity]["repository"] != report["runs"][run_id]["edition"]:
+            raise ValueError(f"Test declaration and run edition disagree for {identity}")
+        totals = {outcome: int(row[outcome]) for outcome in OUTCOMES}
+        if min(totals.values()) < 0 or sum(totals.values()) == 0:
+            raise ValueError(f"Invalid JUnit counts for {identity}")
+        observed[run_id].update(totals)
+        same_source = row["same_test_source_at_candidate"]
+        if same_source not in {"true", "false"}:
+            raise ValueError(f"Invalid source comparison for {identity}")
+        if same_source == "true" and totals["passed"] == sum(totals.values()):
+            eligible.add(identity)
+    same_ids("Retained Pytest evidence links", eligible, linked)
+    for run_id, run in report["runs"].items():
+        for outcome in OUTCOMES:
+            if observed[run_id][outcome] + run["outside_pinned_declarations"][outcome] != run["outcomes"][outcome]:
+                raise ValueError(f"Retained Pytest outcomes disagree in {run_id}")
+    return {"recorded_declarations": len(rows), "linked_declarations": len(linked)}
 
 
 def verify(root: Path) -> dict:
@@ -170,6 +209,7 @@ def verify(root: Path) -> dict:
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing preservation evidence: {name}")
+    retained_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -188,6 +228,7 @@ def verify(root: Path) -> dict:
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),
         "distinct_evidence_paths": len(evidence_paths),
+        **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
         "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
     }
 

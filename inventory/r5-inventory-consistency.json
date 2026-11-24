@@ -39,14 +39,14 @@
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 919,
-    "KEEP": 2196,
+    "MODIFY": 1031,
+    "KEEP": 14958,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 111,
+  "distinct_evidence_paths": 112,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
-  "rows_without_evidence_links": 27228,
+  "rows_without_evidence_links": 14354,
   "installed_rest": {
     "source_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
     "wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
@@ -81,5 +81,9 @@
   "transplant_recheck": {
     "path": "D:/tmp/r5q/transplant-blob-verification-rechecked.json",
     "sha256": "8efc2ac98c753883e79b22331cc714235804fdb24025f2235d3f5fef1ce7258e"
+  },
+  "retained_pytest_observations": {
+    "recorded_declarations": 14651,
+    "linked_declarations": 13500
   }
 }

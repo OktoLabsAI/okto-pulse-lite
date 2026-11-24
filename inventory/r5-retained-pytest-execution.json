@@ -1,0 +1,834 @@
+{
+  "candidate_for_test_source_comparison": "d45a0e66d741e6d71f5fdf8c5084474af0321d57",
+  "results_file": "r5-retained-pytest-results.csv",
+  "results_sha256": "5916a06e68c745925a746190c8bb867fffbeb4f29cfcfec740334aad7dd7c0e4",
+  "editions": {
+    "core": {
+      "pinned_declarations": 10196,
+      "declarations_with_results": 10177,
+      "declarations_with_only_passed_records": 9894,
+      "linkable_declarations": 9427
+    },
+    "community": {
+      "pinned_declarations": 4567,
+      "declarations_with_results": 4474,
+      "declarations_with_only_passed_records": 4416,
+      "linkable_declarations": 4073
+    }
+  },
+  "runs": {
+    "core": {
+      "edition": "core",
+      "checkpoint": "inventory/r5-core-and-opt-in-qualification.json",
+      "source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+      "marker_expression": "not e2e and not stress",
+      "junit_sha256": "e5d0b9838091478ab98df973b6fb38c0ed3c4ae2dd8b7274354d5283019cb851",
+      "junit_records": 15811,
+      "outcomes": {
+        "passed": 15483,
+        "failures": 306,
+        "errors": 5,
+        "skipped": 17
+      },
+      "outside_pinned_declarations": {
+        "passed": 47,
+        "failures": 1,
+        "errors": 1,
+        "skipped": 1
+      }
+    },
+    "community-01": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "b14f49ff19f98f71e1b2fff4387833aa274aa373d4ca5e36d100cc9a27864fd2",
+      "junit_records": 255,
+      "outcomes": {
+        "passed": 255,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-02": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "2b0be92dc00d63a5d33d57dd707a1381ab94b8687a445c1d4629876c5e38e17f",
+      "junit_records": 237,
+      "outcomes": {
+        "passed": 237,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-03": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "b5062c8b0e2c94785eb8cc31dae11cea888311d8f33c4046e0dc16ec503385ec",
+      "junit_records": 249,
+      "outcomes": {
+        "passed": 249,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-04": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "68870ab97c225a508af9366eda56bb6eaf9b6f58d39f39dd07f8c14d77a29967",
+      "junit_records": 254,
+      "outcomes": {
+        "passed": 253,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-05": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "61f18aec7317773c1529b830bed7f0fffee0024f8c4b09dc420258cd75c2d496",
+      "junit_records": 256,
+      "outcomes": {
+        "passed": 255,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-06": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "180ce3a104aa6fd856a96393f6218efa1ac9f97a70f4b023946d43aaedcc711f",
+      "junit_records": 260,
+      "outcomes": {
+        "passed": 260,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-07": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "4f40812fd67cc55c55e7916ebbc8581093a00938468222d2835bd0fef10c2b5d",
+      "junit_records": 249,
+      "outcomes": {
+        "passed": 246,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-08": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "3141b8978eed5e97e7f8d529eafc67ba94ca83b90909aff2f195dca65f4fe2fd",
+      "junit_records": 236,
+      "outcomes": {
+        "passed": 230,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-09": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "0e8cf7e06014ebf6dfbc4a35ad0d367e222efceb7f378803fcc896b98885b451",
+      "junit_records": 257,
+      "outcomes": {
+        "passed": 252,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-10": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "0f6b67e5d4d9fee688822a76097ce5a42b008a58970dfee2931e6fa3275fd1e2",
+      "junit_records": 254,
+      "outcomes": {
+        "passed": 252,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-11": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "6ca99a8d8b6b1230d4d2bf5a357a07406c4140c499a5d7a095df60a24f0fe421",
+      "junit_records": 257,
+      "outcomes": {
+        "passed": 252,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    "community-12": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "8ed10664081cab9917b486bab7c51d055dac7bbdef3b96d8626b830d4bf7a519",
+      "junit_records": 242,
+      "outcomes": {
+        "passed": 240,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-13": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "fdbf3b06b5aefac8a1f6f2f3b15b54b171e6cee34638e526060c7bf26c209ec8",
+      "junit_records": 258,
+      "outcomes": {
+        "passed": 258,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-14": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "f0e3a160521e9fcaecd74d0f3cc067345deebb6208daf2af26794cde2edffb59",
+      "junit_records": 251,
+      "outcomes": {
+        "passed": 251,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-15": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "69d27185a62b2d33e2b97e155327e35b83ca9eaff2be8eb5bba0875430701d2f",
+      "junit_records": 245,
+      "outcomes": {
+        "passed": 244,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-16": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "5af60648fb2110faf12d13f365e79671d1e8c1eb145c1e86e66e46914c1c6e64",
+      "junit_records": 257,
+      "outcomes": {
+        "passed": 257,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-17": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "df6ae6e916626d4fa7e84dc4166618e3933f00c5ef2438f39578f50cab702e07",
+      "junit_records": 241,
+      "outcomes": {
+        "passed": 235,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-18": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "3e2fa17cdd2c2b46963bc5bd584a62b4cc1161ed1f69d0fb9c514a926a1e1711",
+      "junit_records": 254,
+      "outcomes": {
+        "passed": 252,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-19": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "d3959604e9fb0b8ad19db80a3c486eaf02388b9289b6e4e0d05c88d3fded0bde",
+      "junit_records": 258,
+      "outcomes": {
+        "passed": 256,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-20": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "430610dcb2bfba31e58f0bf980f02a3578107e158f6d17d2c2e14de97e92f640",
+      "junit_records": 229,
+      "outcomes": {
+        "passed": 229,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-21": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "6405e91ebcc2392257041ec9285617e6e8ae1d2f640c5f3786df6255ff9cf08a",
+      "junit_records": 260,
+      "outcomes": {
+        "passed": 256,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-22": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "31b5518cbcf240e0abb0019b1058235858087dffaa8692f64f40937386b88040",
+      "junit_records": 237,
+      "outcomes": {
+        "passed": 231,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-23": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "f421f8c6d44e5e912b35123d21b20ac514f2401101b2d15942212f283ffda74f",
+      "junit_records": 90,
+      "outcomes": {
+        "passed": 83,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-24": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "c7cbbf8ea67a76e2959a26f35084c059eff7739993cd8eb5393654228090c7d4",
+      "junit_records": 253,
+      "outcomes": {
+        "passed": 249,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-25": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "5bd514addcb2a9a48809de849de53337085d5ac03c1fa6088deff9644e9f68ed",
+      "junit_records": 227,
+      "outcomes": {
+        "passed": 220,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-26": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "ff30b32174525e967609f9dea4e9d3297506ac844cbc58c817b193e6dfeea71b",
+      "junit_records": 230,
+      "outcomes": {
+        "passed": 227,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-27": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "347f659b538148ab8b6df426a52a7c2b1dc4024609c8c6092730eb3b4d21fe12",
+      "junit_records": 244,
+      "outcomes": {
+        "passed": 242,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-28": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "b913378292bb51c401d2f38ef479f1ba7be0cddf9d925189b895557252f18ac4",
+      "junit_records": 240,
+      "outcomes": {
+        "passed": 234,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-29": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "e80f816558752540113a47f935c20c81c9e4d90c8ad7712f5c19a3ed01801493",
+      "junit_records": 247,
+      "outcomes": {
+        "passed": 247,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-30": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "43b7b406bd2bc5c98a075d5d6f60e1c929b945594123375a191f5bc75cb86d1c",
+      "junit_records": 242,
+      "outcomes": {
+        "passed": 241,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-31": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "6477141c6a3c9c5d9472f8ccaded2d836f9674e64d2e34faf638483e9216c5bb",
+      "junit_records": 258,
+      "outcomes": {
+        "passed": 258,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-32": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "0f3507b50826ccc32041e82f2a3568bd8c31c7456e70856421dbf10ce1f14b26",
+      "junit_records": 247,
+      "outcomes": {
+        "passed": 247,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "community-33": {
+      "edition": "community",
+      "checkpoint": "inventory/r5-community-sharded-qualification.json",
+      "source_commit": "1edd560a4af81700e5674dc915ef9d97a4f48607",
+      "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
+      "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+      "marker_expression": "not e2e and not stress",
+      "manifest_sha256": "64cd5e606c455a83f1d197a7662b6b4bab00bde2589bcd0bd8bef0e0877f9ee0",
+      "terminal_events_sha256": "b9edcda5bcee34946fad903792c76c43d39b4012f976c2bd22e74f5b46d47d38",
+      "junit_sha256": "55047fb1343b1c10ee7d49f40fef04f22e4cad60a86d0eb1aad5a5c6a5bbb474",
+      "junit_records": 86,
+      "outcomes": {
+        "passed": 86,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "scope": "Historical execution under each recorded revision, wheel and marker selection. Links cover declarations whose observed records all passed and whose Git test file matches the candidate. Application and release qualification require their own evidence."
+}

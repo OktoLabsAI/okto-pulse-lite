@@ -2151,6 +2151,27 @@ of the launcher installed from the current wheel. Two graph-backed Learning
 tests also passed with the relocated Core helper in the current layout.
 [Broad Community result](inventory/r5-community-broad-regression.json).
 
+The frozen Core run and all 33 Community groups contributed 23,671
+JUnit records. The index verified the recorded digests and matched
+23,475 records to 14,651 pinned declarations by module, class and test
+name. It retains failure, error and skip counts. Each linked declaration
+has only passing records in its selected run and the same Git test-file
+blob at the R5 comparison commit `d45a0e66`.
+
+| Frozen suite | Pinned declarations | Declarations observed | Evidence linked |
+|---|---:|---:|---:|
+| Core | 10,196 | 10,177 | 9,427 |
+| Community | 4,567 | 4,474 | 4,073 |
+
+The index adds evidence to 12,874 previously unlinked matrix rows.
+The 196 unmatched JUnit records remain in the run totals. The covered
+records establish execution on the checkpoint commits and marker
+selections recorded in the index. A03 and A68 remain partial. A92
+remains pending.
+[Run provenance](inventory/r5-retained-pytest-execution.json),
+[declaration results](inventory/r5-retained-pytest-results.csv) and
+[index generator](scripts/index_retained_pytest_results.py).
+
 A detached R5 checkout reproduced 29 verification storage setup errors.
 The fixture only copied its source to schema 408. It now follows the verified
 copy chain through schema 411 and checks admission before opening sessions.
