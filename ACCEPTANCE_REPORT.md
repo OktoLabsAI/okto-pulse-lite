@@ -2139,6 +2139,7 @@ tag passed all 3,105 tests across 305 files. R5 passed all 3,111 tests
 across 307 files, including each of the 305 files exercised on the tag.
 The three earlier tag failures did not recur. The case-name comparison
 records 3,068 shared names, 37 tag-only records and 43 Lite-only records.
+The 37 tag-only records occur in 12 test files classified MODIFY.
 [Paired Vitest results by file](inventory/r5-frontend-v043-paired-results.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
@@ -2179,6 +2180,16 @@ remains pending.
 [Run provenance](inventory/r5-retained-pytest-execution.json),
 [declaration results](inventory/r5-retained-pytest-results.csv) and
 [index generator](scripts/index_retained_pytest_results.py).
+
+Seventeen pinned cases still carried KEEP after their assertions were
+replaced for authorized changes. The matrix now records the corresponding
+MODIFY rows and links each to its existing successor tests. These
+cover the single-wheel contract, storage home, the retained amendment
+confirmation, historical Guideline metrics and Spec Validation from Review.
+Fifty focused cases and two isolated wheel probes passed. The initial Core
+wheel build inherited `PYTHONHOME` from the Windows launcher. The probe
+passed after clearing that variable from the child environment.
+[Test replacement evidence](inventory/r5-retained-test-replacements.json).
 
 A detached R5 checkout reproduced 29 verification storage setup errors.
 The fixture only copied its source to schema 408. It now follows the verified

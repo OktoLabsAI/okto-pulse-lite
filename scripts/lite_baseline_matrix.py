@@ -585,6 +585,34 @@ TEST_DELTA_SYMBOLS = {
     },
     "tests/test_architecture_repository.py": {"test_create_rejects_non_excalidraw_diagram_format"},
     "tests/test_architecture_rest.py": {"test_rest_rejects_non_excalidraw_diagram_format"},
+    "tests/test_bug_flow_doc_reconciliation.py": {"test_bug03_no_rest_twin_of_confirm_coverage"},
+    "tests/test_f14_distribution_dependency_ownership.py": {
+        "test_core_wheel_imports_in_clean_environment_without_edition_runtimes",
+    },
+    "tests/test_data_home_identity.py": {
+        "test_default_uninitialized_home_fails_before_creating_any_path",
+        "test_existing_default_serve_prints_warning_and_identity_before_urls",
+        "test_cmd_serve_default_preflight_exits_two_without_lock_or_directory",
+        "test_main_run_default_preflight_returns_two_before_lock_or_directory",
+    },
+    "tests/test_distribution_compatibility.py": {
+        "test_mismatched_core_refuses_before_creating_runtime_state",
+        "test_matching_installed_pair_is_admitted",
+        "test_direct_application_factory_cannot_bypass_pair_check",
+    },
+    "tests/test_f14_distribution_packaging.py": {
+        "test_community_declares_every_runtime_dependency_directly",
+        "test_build_script_bootstraps_build_frontend_before_wheels",
+        "test_community_wheel_builds_the_local_app_from_declared_metadata",
+    },
+    "tests/test_release_artifact_gate.py": {"test_ts24_release_harness_freezes_installed_inventory_and_provenance"},
+    "tests/test_skb3_semantic_policy_governance_rest.py": {
+        "test_rest_metric_code_accepts_exact_core_alphabet_across_inputs",
+        "test_rest_metric_code_rejects_values_outside_core_alphabet",
+    },
+    "tests/test_skb_b13_policy_governance_rest.py": {
+        "test_metric_and_priority_storage_boundaries_are_closed_at_rest",
+    },
     "tests/test_af16_rebuild_audit_generation.py": {
         "test_af16_kg_health_current_generation_does_not_recreate_tempdir",
         "test_af16_rest_mcp_health_wire_generation_through_artifact_store",
@@ -612,7 +640,8 @@ TEST_DELTA_SYMBOLS = {
     "tests/test_code_traceability_settings_permissions.py": {"test_code_traceability_permission_generation_is_fail_closed"},
     "tests/test_spec_planning_lint_parity.py": {"test_native_lint_readiness_and_public_promotions"},
     "tests/test_spec_validation_lifecycle_gate.py": {
-        "test_review_status_rejects_submit", "test_multiple_submissions_append",
+        "TestStateGuard.test_review_status_rejects_submit", "test_review_status_rejects_submit",
+        "test_multiple_submissions_append",
     },
     "tests/test_af04_core_test_suite_import_gate.py": {
         "test_af04_checked_out_core_and_community_modules_win_over_site_packages",

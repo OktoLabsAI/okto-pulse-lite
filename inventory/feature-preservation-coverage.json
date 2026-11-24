@@ -2,8 +2,8 @@
   "total_inventory": 30346,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26424,
-    "MODIFY": 3919,
+    "KEEP": 26407,
+    "MODIFY": 3936,
     "REMOVE": 3
   },
   "surfaces": {
@@ -58916,8 +58916,10 @@
       ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_cmd_serve_default_preflight_exits_two_without_lock_or_directory": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_data_home_origin_precedence_is_resolved_once": {
       "disposition": "KEEP",
@@ -58926,8 +58928,10 @@
       ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_default_uninitialized_home_fails_before_creating_any_path": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_dotenv_data_dir_equal_to_default_keeps_source_provenance": {
       "disposition": "KEEP",
@@ -58936,8 +58940,10 @@
       ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_existing_default_serve_prints_warning_and_identity_before_urls": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_explicit_empty_data_dir_uses_current_environment": {
       "disposition": "KEEP",
@@ -58958,8 +58964,10 @@
       ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_main_run_default_preflight_returns_two_before_lock_or_directory": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_data_home_identity.py#test_new_explicit_home_acquires_lock_with_resolved_origin": {
       "disposition": "KEEP",
@@ -60408,12 +60416,16 @@
       ]
     },
     "test_baseline:community:tests/test_distribution_compatibility.py#test_direct_application_factory_cannot_bypass_pair_check": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_distribution_compatibility.py#test_matching_installed_pair_is_admitted": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_distribution_compatibility.py#test_matching_versions_do_not_hide_an_incompatible_core_contract": {
       "disposition": "KEEP",
@@ -60422,8 +60434,10 @@
       ]
     },
     "test_baseline:community:tests/test_distribution_compatibility.py#test_mismatched_core_refuses_before_creating_runtime_state": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_draft_only_rest_contract.py#test_all_semantic_rest_writes_project_exact_draft_conflict_without_writes": {
       "disposition": "KEEP",
@@ -61447,16 +61461,22 @@
       ]
     },
     "test_baseline:community:tests/test_f14_distribution_packaging.py#test_build_script_bootstraps_build_frontend_before_wheels": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_declares_every_runtime_dependency_directly": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_wheel_builds_the_local_app_from_declared_metadata": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_audit_blocks_server_database_markers_in_source_and_metadata": {
       "disposition": "KEEP",
@@ -73817,8 +73837,10 @@
       ]
     },
     "test_baseline:community:tests/test_release_artifact_gate.py#test_ts24_release_harness_freezes_installed_inventory_and_provenance": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_release_credential_handoff.py#test_concurrent_consumers_deliver_credential_to_exactly_one": {
       "disposition": "KEEP",
@@ -75677,12 +75699,16 @@
       ]
     },
     "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_rest_metric_code_accepts_exact_core_alphabet_across_inputs": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_rest_metric_code_rejects_values_outside_core_alphabet": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_skb3_semantic_policy_governance_rest.py#test_semantic_detail_page_preserves_nested_required_nulls": {
       "disposition": "KEEP",
@@ -76255,8 +76281,10 @@
       ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_metric_and_priority_storage_boundaries_are_closed_at_rest": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_skb_b13_policy_governance_rest.py#test_missing_cursor_secret_fails_closed_as_503": {
       "disposition": "KEEP",
@@ -77597,8 +77625,10 @@
       ]
     },
     "test_baseline:community:tests/test_spec_validation_lifecycle_gate.py#TestStateGuard.test_review_status_rejects_submit": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_spec_validation_lifecycle_gate.py#TestStateGuard.test_successful_submit_emits_status_consolidation_event": {
       "disposition": "KEEP",
@@ -86120,8 +86150,10 @@
       ]
     },
     "test_baseline:core:tests/test_bug_flow_doc_reconciliation.py#test_bug03_no_rest_twin_of_confirm_coverage": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:core:tests/test_bug_learning_policy.py#test_capture_policy_only_applies_to_bugs_and_legacy_skip_cannot_waive_it": {
       "disposition": "KEEP",
@@ -98625,8 +98657,10 @@
       ]
     },
     "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_core_wheel_imports_in_clean_environment_without_edition_runtimes": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_f14_contract_and_all_distribution_surfaces_are_conformant": {
       "disposition": "KEEP",
