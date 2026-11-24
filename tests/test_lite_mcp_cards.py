@@ -378,6 +378,10 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                     "request_id": "atomic", "patch": {"title": "Atomic", "depends_on": [task]},
                 })
                 assert failure.isError
+                error = failure.structuredContent["error"]
+                assert (error["code"], error["details"], error["retryable"]) == (
+                    "VALIDATION_ERROR", {"reason": "response_contract_mismatch"}, False,
+                )
             async with factory() as session:
                 assert not await session.scalar(select(Card).where(Card.title == "Atomic"))
                 assert await session.get(LiteMutationReceiptRow, ("work", "agent", "owner", "pulse_card_save", "atomic")) is None

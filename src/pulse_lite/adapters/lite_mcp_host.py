@@ -240,7 +240,10 @@ class _LiteTool(Tool):
             async with self._open_uow(actor) as uow:
                 payload = await self._handler(arguments, actor, uow)
                 if not self._output_validator.is_valid(payload):
-                    raise RuntimeError("lite_output_contract_mismatch")
+                    raise LiteToolError(
+                        "VALIDATION_ERROR", "response_contract_mismatch",
+                        "The operation produced a response outside its contract.",
+                    )
                 response = _result(payload)
                 if self._commit_on_success:
                     await uow.commit()

@@ -131,6 +131,10 @@ async def test_mcp_authors_spec_children_with_revision_and_atomic_replay(tmp_pat
                 context.setattr(CommunityLiteProgressStore, "scenario_card_links", malformed_projection)
                 refused = await save("scenario", **scenario_edit)
                 assert refused.isError
+                error = refused.structuredContent["error"]
+                assert (error["code"], error["details"], error["retryable"]) == (
+                    "VALIDATION_ERROR", {"reason": "response_contract_mismatch"}, False,
+                )
             async with factory() as session:
                 spec = await session.get(Spec, "spec")
                 assert spec.version == 4
@@ -392,6 +396,10 @@ async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp
                 context.setitem(_WRITERS, "decision", malformed_projection)
                 failed = await decide(**successor)
                 assert failed.isError
+                error = failed.structuredContent["error"]
+                assert (error["code"], error["details"], error["retryable"]) == (
+                    "VALIDATION_ERROR", {"reason": "response_contract_mismatch"}, False,
+                )
             async with factory() as session:
                 spec = await session.get(Spec, "spec")
                 assert spec.version == revision and spec.decisions[0]["status"] == "active"

@@ -288,7 +288,9 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
 
             with monkeypatch.context() as patch:
                 patch.setattr(lite_mcp_messages, "_mutate_comment", invalid_delete_output)
-                assert (await tool("pulse_message_post", **remove)).isError
+                assert await error("VALIDATION_ERROR", "pulse_message_post", **remove) == {
+                    "reason": "response_contract_mismatch",
+                }
             unchanged = await read(bug, "discussion")
             assert unchanged["revision"] == edited["thread_revision"]
             assert comment_id in {item["id"] for item in unchanged["result"]["items"]}
@@ -319,7 +321,9 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
             rollback = dict(scope_ref=bug, message_type="comment", request_id="rollback", body="Atomic write")
             with monkeypatch.context() as patch:
                 patch.setattr(lite_mcp_messages, "_thread_snapshot", invalid_snapshot)
-                assert (await tool("pulse_message_post", **rollback)).isError
+                assert await error("VALIDATION_ERROR", "pulse_message_post", **rollback) == {
+                    "reason": "response_contract_mismatch",
+                }
             async with factory() as session:
                 assert await session.get(LiteMutationReceiptRow, (
                     "work", "agent", "owner", "pulse_message_post", "rollback",
