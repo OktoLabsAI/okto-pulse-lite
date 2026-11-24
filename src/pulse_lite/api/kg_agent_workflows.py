@@ -8,7 +8,7 @@ from functools import partial
 import json
 from typing import Annotated, Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -34,10 +34,15 @@ from core.kg.query_contract import (
     parse_related_context_rel_types,
     validate_related_context_artifact_ref,
 )
+from core.kg.query_response_budget import KGNaturalQueryBoundaryGuard, round_kg_numbers
 from core.kg.rebuild_audit import CognitiveItemListSurface, CognitiveItemStatus, CognitiveUnsafePayloadSurface
-from core.kg.reflective_query import ReflectiveQueryInputError, execute_reflective_query, validate_reflective_query
-from core.kg.tier_power import TierPowerError
-from core.kg.tool_schemas import ContextHop, RelatedContextResponse
+from core.kg.reflective_query import (
+    ReflectiveQueryInputError, execute_reflective_query, run_budgeted_query, validate_reflective_query,
+)
+from core.kg.tier_power import TierPowerError, execute_cypher_read_only, execute_natural_query
+from core.kg.tool_schemas import ContextHop, GlobalQueryResponse, GlobalResult, RelatedContextResponse
+from core.mcp.kg_power_tools import schedule_cypher_hits
+from core.mcp.kg_query_safety import KGCypherResponseSanitizer, annotate_truncation, resolve_cypher_max_rows
 from core.ports.authentication import Principal
 from core.ports.kg_query_policy import KGQueryPolicy
 from pulse_lite.api import kg_routes as kg
@@ -47,8 +52,40 @@ from pulse_lite.api.kg_cognitive_pending import CognitivePendingCounts, Cognitiv
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 
 
-router = APIRouter(prefix="/kg/boards/{board_id}", tags=["knowledge-graph"])
+router = APIRouter(prefix="/kg", tags=["knowledge-graph"])
+_BOARD = "/boards/{board_id}"
 AgentPrincipal = Annotated[Principal, Depends(require_agent_principal)]
+
+
+class NaturalQueryBody(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+    nl_query: str
+    limit: int = 20
+    min_confidence: float = 0.5
+    since: str = ""
+    until: str = ""
+    graph_layer: str = "canonical"
+    timeout_ms: int | None = None
+
+
+class CypherQueryBody(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+
+    cypher: str
+    params: dict[str, Any] | None = None
+    max_rows: int = 0
+    timeout_ms: int | None = None
+    include_working: bool = False
+
+
+class GlobalQueryBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    board_id: str = ""
+    nl_query: str = ""
+    top_k: int = 10
+    graph_layer: str = "canonical"
 
 
 class ReflectiveQueryBody(BaseModel):
@@ -201,7 +238,123 @@ async def _authorize_graph_read(
         return access.allowed
 
 
-@router.get("/export/jsonld", response_model=GraphExportPage, response_class=GraphExportResponse)
+async def _board_query_policy(
+    request: Request, principal: Principal, board_id: str, operation: str,
+) -> KGQueryPolicy:
+    scoped = replace(principal, claims={
+        **principal.claims,
+        "permissions": ("board.read", operation, *CODE_TRACEABILITY_KG_READ_PERMISSIONS),
+    })
+    actor = RESTAdapterContract.actor_from_principal(scoped, board_id=board_id)
+    async with _request_unit_of_work(request, scoped, write_intent=False, board_id=board_id) as uow:
+        board = await require_agent_board_access(uow, principal, board_id)
+        await kg._require_kg_operation(
+            actor, operation=operation, uow=uow, board_id=board_id, require_board_read=True,
+        )
+        access = await kg._code_traceability_kg_read_access(actor=actor, board_id=board_id, uow=uow)
+        try:
+            require_code_traceability_safe_arbitrary_query(access)
+        except PermissionDeniedError as exc:
+            raise RESTAdapterContract.http_error(exc) from exc
+        return KGQueryPolicy.from_settings(board.settings)
+
+
+def _native_query_problem(exc: GraphError | TierPowerError | ValueError) -> JSONResponse:
+    if isinstance(exc, GraphQueryTimeout):
+        return kg._problem(504, "timeout", "Query exceeded its native execution deadline", "timeout")
+    if isinstance(exc, GraphError):
+        return kg._graph_problem(exc)
+    if isinstance(exc, TierPowerError):
+        code = exc.code
+        status = 400 if code in {"invalid_param", "invalid_cypher", "unsafe_cypher"} else 503
+        return kg._problem(status, code, exc.message, code)
+    return kg._problem(400, "invalid_param", str(exc), "invalid_param")
+
+
+@router.post(f"{_BOARD}/query/natural", response_model=dict[str, Any])
+async def query_natural(board_id: str, body: NaturalQueryBody, request: Request, principal: AgentPrincipal):
+    """Run the native deterministic language search for an assigned Board."""
+    try:
+        policy = await _board_query_policy(request, principal, board_id, "kg.power.natural")
+        rejection = KGNaturalQueryBoundaryGuard().check(body.nl_query)
+        if rejection is not None:
+            raise HTTPException(422, detail={
+                "code": rejection["error"], "message": rejection["detail"],
+                **{key: value for key, value in rejection["rejection"].items() if key != "reason"},
+            })
+        result = await run_budgeted_query(
+            board_id, policy.effective_timeout(body.timeout_ms),
+            partial(
+                execute_natural_query, board_id, body.nl_query, limit=body.limit,
+                min_confidence=body.min_confidence, since=body.since or None,
+                until=body.until or None, graph_layer=body.graph_layer,
+            ),
+        )
+        return Response(json.dumps(round_kg_numbers(result), default=str), media_type="application/json")
+    except (GraphError, TierPowerError, ValueError) as exc:
+        return _native_query_problem(exc)
+
+
+@router.post(f"{_BOARD}/query/cypher", response_model=dict[str, Any])
+async def query_agent_cypher(board_id: str, body: CypherQueryBody, request: Request, principal: AgentPrincipal):
+    """Run a native read-only Cypher query with the agent result projection."""
+    try:
+        policy = await _board_query_policy(request, principal, board_id, "kg.power.cypher")
+        timeout_ms = policy.effective_timeout(body.timeout_ms)
+        row_limit, error = resolve_cypher_max_rows(body.max_rows)
+        if error is not None:
+            raise HTTPException(422, detail={
+                "code": error["error"], "message": error["detail"],
+                "requested_max_rows": error["requested_max_rows"], "hard_cap": error["hard_cap"],
+            })
+        result = await run_budgeted_query(
+            board_id, timeout_ms,
+            partial(
+                execute_cypher_read_only, board_id, body.cypher, body.params,
+                max_rows=row_limit, timeout_ms=timeout_ms, include_working=body.include_working,
+            ),
+        )
+        schedule_cypher_hits(board_id, result)
+        safe = annotate_truncation(KGCypherResponseSanitizer().sanitize(result), row_limit)
+        return Response(json.dumps(round_kg_numbers(safe), default=str), media_type="application/json")
+    except (GraphError, TierPowerError, ValueError) as exc:
+        return _native_query_problem(exc)
+
+
+@router.post("/query/global", response_model=GlobalQueryResponse)
+async def query_agent_global(body: GlobalQueryBody, request: Request, principal: AgentPrincipal):
+    """Search discovery digests within explicitly assigned Boards."""
+    async with _request_unit_of_work(request, principal, write_intent=False) as uow:
+        if body.board_id:
+            board = await require_agent_board_access(uow, principal, body.board_id)
+            allowed = {board.id}
+        else:
+            assignments = await uow.services.agent_authentication.list_accessible_board_ids_for_agent(
+                principal.subject,
+            )
+            allowed = set()
+            for identity in assignments:
+                board = await uow.boards.get(identity)
+                if board is not None and (board.realm_id or principal.realm_id) == principal.realm_id:
+                    allowed.add(identity)
+    try:
+        layer = normalize_graph_layer(body.graph_layer)
+        rows = await run_blocking_graph_io(
+            partial(
+                get_kg_service().query_global, body.nl_query, user_boards=sorted(allowed),
+                top_k=body.top_k, graph_layer=layer,
+            ),
+            task_name="lite.kg.query.global",
+        )
+    except KGToolError as exc:
+        return kg._handle_kg_error(exc)
+    except GraphError as exc:
+        return _native_query_problem(exc)
+    results = [GlobalResult(**row) for row in rows if row.get("board_id") in allowed]
+    return GlobalQueryResponse(results=results, count=len(results), applied_graph_layer=layer)
+
+
+@router.get(f"{_BOARD}/export/jsonld", response_model=GraphExportPage, response_class=GraphExportResponse)
 async def export_jsonld(
     board_id: str, request: Request, principal: AgentPrincipal,
     cursor: str = "", page_size: int = 200,
@@ -227,7 +380,7 @@ async def export_jsonld(
         }) from error
 
 
-@router.get("/related-context", response_model=RelatedContextResponse)
+@router.get(f"{_BOARD}/related-context", response_model=RelatedContextResponse)
 async def get_related_context(
     board_id: str, request: Request, principal: AgentPrincipal, artifact_id: str,
     min_confidence: float = 0.5, max_rows: int = 100, rel_types: str = "",
@@ -262,7 +415,7 @@ async def get_related_context(
         return kg._graph_problem(error)
 
 
-@router.post("/query/reflective", response_model=ReflectiveQueryResponse)
+@router.post(f"{_BOARD}/query/reflective", response_model=ReflectiveQueryResponse)
 async def query_reflective(
     board_id: str, body: ReflectiveQueryBody, request: Request, principal: AgentPrincipal,
 ):
@@ -307,7 +460,7 @@ async def query_reflective(
         }) from exc
 
 
-@router.get("/cognitive-readiness/evaluate", response_model=CognitiveReadinessResponse)
+@router.get(f"{_BOARD}/cognitive-readiness/evaluate", response_model=CognitiveReadinessResponse)
 async def evaluate_cognitive_readiness(
     board_id: str, request: Request, principal: AgentPrincipal,
     source_ref: str, kg_generation_id: str | None = None,
@@ -348,7 +501,7 @@ _LIST_ERROR_STATUS = {
 }
 
 
-@router.get("/cognitive-pending/items", response_model=CognitivePendingPageResponse)
+@router.get(f"{_BOARD}/cognitive-pending/items", response_model=CognitivePendingPageResponse)
 async def get_cognitive_pending_page(
     board_id: str, request: Request, principal: AgentPrincipal,
     kg_generation_id: str | None = None, status: str | None = None,
@@ -386,7 +539,7 @@ _UPDATE_ERROR_STATUS = {"item_not_found": 404, "human_only_reason_code": 403, "s
 
 
 @router.patch(
-    "/cognitive-pending/generations/{kg_generation_id}/items/{item_id}",
+    f"{_BOARD}/cognitive-pending/generations/{{kg_generation_id}}/items/{{item_id}}",
     response_model=CognitivePendingUpdateResponse,
 )
 async def update_cognitive_pending_item(

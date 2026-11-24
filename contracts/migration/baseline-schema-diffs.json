@@ -12227,20 +12227,35 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "cypher",
-      "include_working",
-      "max_rows",
-      "params",
-      "timeout_ms"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-native-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/query/cypher"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "cypher": "body.cypher",
+      "include_working": "body.include_working",
+      "max_rows": "body.max_rows",
+      "params": "body.params",
+      "timeout_ms": "body.timeout_ms"
+    },
+    "rest_result_mapping": {
+      "data": "Native query result in the REST response body"
+    },
+    "transport_rules": [
+      "Use the assigned Board's read-only query. Bind values through params rather than the query text.",
+      "The native default returns a bounded 200-row agent page. Positive windows up to 1000 are accepted.",
+      "The native projection strips embeddings, reports the row bounds and rounds numeric scores."
+    ]
   },
   "okto_pulse_kg_query_global": {
-    "destination": "pulse_knowledge_search",
-    "authority": "M02/R08",
+    "destination": "REST/UI-only",
+    "authority": "M02/R08/K17",
     "input_before": {
       "properties": {
         "board_id": {
@@ -12263,27 +12278,35 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_knowledge_search.input.schema.json",
-    "candidate_output_schema": "pulse_knowledge_search.output.schema.json",
-    "same_envelope_names": [
-      "board_id"
+    "candidate_input_schema": null,
+    "candidate_output_schema": null,
+    "same_envelope_names": [],
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [],
+    "verification": "inventory/r5-kg-native-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/query/global"
+      }
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "graph_layer",
-      "nl_query",
-      "top_k"
-    ],
-    "new_envelope_names": [
-      "cursor",
-      "limit",
-      "query",
-      "scope"
-    ],
-    "verification": "pending field-level mapping and binding"
+    "rest_field_mapping": {
+      "board_id": "body.board_id",
+      "graph_layer": "body.graph_layer",
+      "nl_query": "body.nl_query",
+      "top_k": "body.top_k"
+    },
+    "rest_result_mapping": {
+      "data": "Native query result in the REST response body"
+    },
+    "transport_rules": [
+      "An empty Board ID searches all assigned Boards. A supplied ID scopes the query to that assigned Board.",
+      "The native requested graph layer, result count and digest ordering apply."
+    ]
   },
   "okto_pulse_kg_query_natural": {
-    "destination": "pulse_knowledge_search",
-    "authority": "M02/R08",
+    "destination": "REST/UI-only",
+    "authority": "M02/R08/K17",
     "input_before": {
       "properties": {
         "board_id": {
@@ -12331,26 +12354,35 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_knowledge_search.input.schema.json",
-    "candidate_output_schema": "pulse_knowledge_search.output.schema.json",
-    "same_envelope_names": [
-      "board_id",
-      "limit"
+    "candidate_input_schema": null,
+    "candidate_output_schema": null,
+    "same_envelope_names": [],
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [],
+    "verification": "inventory/r5-kg-native-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/query/natural"
+      }
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "graph_layer",
-      "min_confidence",
-      "nl_query",
-      "since",
-      "timeout_ms",
-      "until"
-    ],
-    "new_envelope_names": [
-      "cursor",
-      "query",
-      "scope"
-    ],
-    "verification": "pending field-level mapping and binding"
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "graph_layer": "body.graph_layer",
+      "limit": "body.limit",
+      "min_confidence": "body.min_confidence",
+      "nl_query": "body.nl_query",
+      "since": "body.since",
+      "timeout_ms": "body.timeout_ms",
+      "until": "body.until"
+    },
+    "rest_result_mapping": {
+      "data": "Native query result in the REST response body"
+    },
+    "transport_rules": [
+      "Use since and until as latest source-update bounds. The native result includes the applied layer and audit.",
+      "The Board deadline, natural-query length limit and serialized response budget continue to apply."
+    ]
   },
   "okto_pulse_kg_query_reflective": {
     "destination": "REST/UI-only",

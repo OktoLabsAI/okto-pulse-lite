@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30342,
+  "total_inventory": 30345,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26424,
-    "MODIFY": 3915,
+    "MODIFY": 3918,
     "REMOVE": 3
   },
   "surfaces": {
@@ -3072,11 +3072,29 @@
         "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/query/cypher": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-native-query-field-parity.json"
+      ]
+    },
+    "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/query/natural": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-native-query-field-parity.json"
+      ]
+    },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/query/reflective": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-kg-cognitive-field-parity.json"
+      ]
+    },
+    "api_routes:lite:POST:/api/v1/kg/query/global": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-kg-native-query-field-parity.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/__init__.py": {
@@ -6849,7 +6867,9 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/kg_power_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-native-query-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/kg_query_safety.py": {
       "disposition": "MODIFY",
@@ -35383,7 +35403,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/kg_power_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-native-query-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/kg_query_safety.py": {
       "disposition": "MODIFY",
@@ -41910,10 +41932,28 @@
         "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
+    "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_progress.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-conversation-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-traceability-report-transport-parity.json"
+      ]
+    },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_messages.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py": {
@@ -41925,6 +41965,30 @@
         "inventory/r5-knowledge-detail-transport-parity.json",
         "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
         "inventory/r5-architecture-mockup-field-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_retire.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-authoring-retirement-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_spec_children.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-child-authoring-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-task-link-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_traceability.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-traceability-report-transport-parity.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
@@ -49972,19 +50036,22 @@
     "mcp_tools:core:okto_pulse_kg_query_cypher": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-native-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_query_global": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-native-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_query_natural": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-native-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_query_reflective": {
@@ -128482,48 +128549,6 @@
     "ui_components:community:frontend/src/vite-env.d.ts#<module>::1": {
       "disposition": "KEEP",
       "evidence": []
-    },
-    "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-task-link-transport-parity.json"
-      ]
-    },
-    "files:lite:src/pulse_lite/inbound/lite_mcp_traceability.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-traceability-report-transport-parity.json"
-      ]
-    },
-    "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-traceability-report-transport-parity.json"
-      ]
-    },
-    "files:lite:src/pulse_lite/inbound/lite_mcp_retire.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-authoring-retirement-transport-parity.json"
-      ]
-    },
-    "files:lite:src/pulse_lite/inbound/lite_mcp_spec_children.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-spec-child-authoring-transport-parity.json"
-      ]
-    },
-    "files:lite:src/pulse_lite/inbound/lite_mcp_messages.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-conversation-transport-parity.json"
-      ]
-    },
-    "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_progress.py": {
-      "disposition": "MODIFY",
-      "evidence": [
-        "inventory/r5-conversation-transport-parity.json"
-      ]
     }
   }
 }

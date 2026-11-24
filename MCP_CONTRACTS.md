@@ -29,6 +29,11 @@ on Bug evaluation must match the Bug's Board. The human skip and reopen
 controls preserve the generation selector and protect technical debt.
 [Cognitive workflow field mappings](inventory/r5-kg-cognitive-field-parity.json).
 
+Use the assigned-agent REST query routes for native Cypher, language search
+with source-update filters, and cross-Board digest search. The public
+`pulse_knowledge_search` operation provides the Lite knowledge view.
+[Native query field mappings](inventory/r5-kg-native-query-field-parity.json).
+
 An active agent can read or update its own profile at
 `/api/v1/me/agent-profile` using its local bearer key. Send PATCH with
 `description`, `objective` or both. Omit a field or pass null to leave its

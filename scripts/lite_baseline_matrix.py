@@ -692,7 +692,7 @@ MCP_GROUPS = {
         "evaluate_ideation", "submit_spec_evaluation", "submit_spec_validation", "delete_spec_evaluation",
     ),
     "pulse_retire": ("archive_story", "restore_story", "archive_tree", "restore_tree"),
-    "pulse_knowledge_search": ("kg_query_natural", "kg_query_global"),
+    "pulse_knowledge_search": (),
     "pulse_knowledge_propose": (),
 }
 
@@ -760,6 +760,24 @@ KG_COGNITIVE_UPDATE_REST = (
     "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
 )
 KG_AGENT_WORKFLOW_AUTHORITY = "M02/M11/M14/R08/K15/K17"
+KG_NATIVE_QUERY_FIELD_EVIDENCE = "inventory/r5-kg-native-query-field-parity.json"
+KG_NATIVE_QUERY_REST = {
+    "kg_query_natural": (
+        "POST:/api/v1/kg/boards/{board_id}/query/natural", "query_natural",
+        "Retain the native time window, graph layer, confidence, deadline and response budget.",
+        "test_agent_natural_query_preserves_source_time_and_layer",
+    ),
+    "kg_query_global": (
+        "POST:/api/v1/kg/query/global", "query_agent_global",
+        "Retain native global digest selection with explicit or all assigned Board scopes and the requested graph layer.",
+        "test_agent_global_query_preserves_native_scope_and_layers",
+    ),
+    "kg_query_cypher": (
+        "POST:/api/v1/kg/boards/{board_id}/query/cypher", "query_agent_cypher",
+        "Retain the native read-only agent projection, row and payload budgets, and query hit accounting.",
+        "test_agent_cypher_preserves_projection_and_read_only_bounds",
+    ),
+}
 KG_COGNITIVE_FIELD_EVIDENCE = "inventory/r5-kg-cognitive-field-parity.json"
 KG_COGNITIVE_FIELD_TOOLS = frozenset({
     "kg_clear_cognitive_skip", "kg_evaluate_bug_cognitive_closure", "kg_query_reflective",
@@ -1071,6 +1089,10 @@ LITE_REST_DESTINATIONS = {
         "src/pulse_lite/api/kg_agent_workflows.py", "query_reflective",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Expose the native critic loop with Board policy and bounded retrieval."),
     ),
+    **{
+        route: ("src/pulse_lite/api/kg_agent_workflows.py", handler, (KG_AGENT_WORKFLOW_AUTHORITY, explanation))
+        for route, handler, explanation, _test in KG_NATIVE_QUERY_REST.values()
+    },
     KG_JSONLD_EXPORT_REST: (
         "src/pulse_lite/api/kg_agent_workflows.py", "export_jsonld",
         (KG_AGENT_WORKFLOW_AUTHORITY, "Export the assigned Board graph with native cursor pagination and PROV-O provenance."),
@@ -1968,11 +1990,10 @@ VERIFIED_REST_DESTINATIONS = {
         "native graph node type, Decision default, bounded chain, depth and current active identifier",
         "tests/test_grafx_composed_store_reads.py::test_rest_supersedence_preserves_native_learning_type",
     ),
-    "kg_query_cypher": (
-        ("POST:/api/v1/kg/boards/{board_id}/cypher",),
-        "board-scoped read-only execution with bound parameters, row cap and native deadline; transport projections differ",
-        "tests/test_kg_read_dispatch.py; tests/test_kg_power_rest_authorization.py; tests/test_grafx_cypher_executor.py",
-    ),
+    **{
+        name: ((route,), explanation, f"tests/test_kg_agent_workflows_rest.py::{test}")
+        for name, (route, _handler, explanation, test) in KG_NATIVE_QUERY_REST.items()
+    },
     "kg_query_reflective": (
         (KG_REFLECTIVE_REST,),
         "native retrieval and critic terminal decisions, Board deadline, iteration and query budget, and Code Traceability access",
@@ -2754,8 +2775,12 @@ FILE_DELTAS = {
             "M01/M02/M11/R08/K17",
             "Reuse the deterministic entity grounding verdict across the native MCP and scoped REST transport.",
         )
-        for path in ("kg/grounding/__init__.py", "kg/grounding/grounding.py", "kg/tool_schemas.py", "mcp/kg_power_tools.py")
+        for path in ("kg/grounding/__init__.py", "kg/grounding/grounding.py", "kg/tool_schemas.py")
     },
+    ("core", "src/okto_pulse/core/mcp/kg_power_tools.py"): (
+        f"M01/{KG_AGENT_WORKFLOW_AUTHORITY}",
+        "Reuse deterministic grounding and native Cypher query hit accounting across MCP and scoped REST.",
+    ),
     ("community", "tests/test_card9_takedown_telemetry.py"): (
         "M02/M11/R08/K15/K17",
         "Compare native and REST audit timelines and entity verdicts on a disposable Board.",
@@ -3577,8 +3602,6 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             )
         elif destination == "pulse_card_save" or name in {"add_card_dependency", "remove_card_dependency"}:
             verification = "CHECKPOINT native Card authoring, dependencies and REST reads; tests/test_lite_mcp_cards.py"
-        elif name in {"kg_query_natural", "kg_query_global"}:
-            verification = "CHECKPOINT native Knowledge retrieval dispatch and permissions; tests/test_lite_mcp_knowledge.py"
         elif destination == "pulse_retire":
             verification = "CHECKPOINT native archive and restore impacts and replay; tests/test_lite_mcp_retire.py"
         elif name == "submit_spec_validation":
@@ -3618,6 +3641,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {KG_QUERY_FIELD_EVIDENCE}"
         if name in KG_COGNITIVE_FIELD_TOOLS:
             verification += f"; {KG_COGNITIVE_FIELD_EVIDENCE}"
+        if name in KG_NATIVE_QUERY_REST:
+            verification += f"; {KG_NATIVE_QUERY_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

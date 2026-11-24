@@ -128,6 +128,20 @@ and decision identifiers in the selected generation. The native validation of
 summary text and protection for operator-only holds also apply.
 [Field mappings and installed evidence](../inventory/r5-kg-cognitive-field-parity.json).
 
+## Assigned-agent graph queries
+
+Use the Board's `/query/natural` route to pass the native confidence, limit,
+source-update window, layer and timeout filters. The result reports the
+applied layer and its audit. Use the Board's `/query/cypher` route for bound
+read-only queries. The result uses the native agent projection and reports
+the applied row limit and truncation.
+
+Use `POST /api/v1/kg/query/global` for native cross-Board digest search.
+Send an empty object for the default query or give a Board ID to limit the
+search to that assignment. The result includes the applied graph layer.
+The existing UI query operations retain their response contracts.
+[Field mappings and installed evidence](../inventory/r5-kg-native-query-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.

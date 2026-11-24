@@ -1,8 +1,11 @@
 """Exercise retained agent workflows through REST and native MCP."""
 
+import asyncio
+from datetime import datetime, timezone
 import hashlib
 import json
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 from fastapi import FastAPI
@@ -94,7 +97,10 @@ async def workflows(tmp_path):
             register_kg_power_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent)
             register_kg_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent, get_uow=factory)
             register_kg_export_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent)
-            register_kg_query_tools(catalog, get_agent=get_agent, get_board_agent=get_board_agent, get_uow=factory)
+            register_kg_query_tools(
+                catalog, get_agent=get_agent, get_board_agent=get_board_agent,
+                get_global_agent=get_agent, get_uow=factory,
+            )
             try:
                 async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
                     yield client, catalog, registry, {"Authorization": f"Bearer {secret}"}
@@ -267,6 +273,154 @@ async def test_related_context_rest_preserves_native_filters(workflows):
     assert native_error["code"] == "graph_error"
     assert response.status_code == 500
     assert response.json()["detail"] == native_error["message"]
+
+
+@pytest.mark.asyncio
+async def test_agent_natural_query_preserves_source_time_and_layer(workflows, monkeypatch):
+    client, catalog, registry, headers = workflows
+    path = "/api/v1/kg/boards/assigned/query/natural"
+    payload = {
+        "nl_query": "temporal needle", "limit": 1, "min_confidence": 0.8,
+        "since": "2026-10-04", "until": "2026-10-06", "graph_layer": "working", "timeout_ms": 21_000,
+    }
+    assert (await client.post(path, json=payload)).status_code == 401
+    assert (await client.post(path.replace("assigned", "foreign"), headers=headers, json=payload)).status_code == 404
+    oversized = await client.post(path, headers=headers, json={"nl_query": "x" * 2001})
+    assert oversized.status_code == 422
+    assert oversized.json()["detail"]["embedding_invoked"] is False
+    assert oversized.json()["detail"]["code"] == "query_too_large"
+
+    require_community_routed_graph_composition(registry).initialize_board_route("assigned")
+    await registry.graph_schema_manager.ensure_bootstrapped("assigned")
+    monkeypatch.setattr(registry, "embedding_provider", SimpleNamespace(encode=lambda _query: None))
+    for identity, layer, day, confidence in (
+        ("current", "working", 5, 0.9), ("old", "working", 2, 0.9),
+        ("canonical", "canonical", 5, 0.9), ("low-confidence", "working", 5, 0.5),
+    ):
+        registry.graph_store.create_node("assigned", "Bug", identity, {
+            "title": "temporal needle", "content": "temporal needle",
+            "graph_layer": layer, "source_confidence": confidence,
+            "relevance_score": 0.5, "source_updated_at": datetime(2026, 10, day, tzinfo=timezone.utc),
+        })
+
+    tool = await catalog.get_tool("okto_pulse_kg_query_natural")
+    response = await client.post(path, headers=headers, json=payload)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result == json.loads(await tool.fn(board_id="assigned", **payload))
+    assert result["applied_graph_layer"] == "working"
+    assert [row["node_id"] for row in result["nodes"]] == ["current"]
+    assert result["nodes"][0]["source_updated_at"].startswith("2026-10-05")
+    assert result["temporal_filter"]["field"] == "source_updated_at"
+    assert result["temporal_filter"]["history_complete"] is False
+
+
+@pytest.mark.asyncio
+async def test_agent_global_query_preserves_native_scope_and_layers(workflows, tmp_path, monkeypatch):
+    from core.ports.coordination import register_coordination_providers
+    from pulse_lite.adapters.coordination import build_root_bound_community_write_lock_port
+    from test_grafx_global_discovery_providers import _DatabaseSlot, _runtime, _seed, _vector
+
+    client, catalog, registry, headers = workflows
+    path = "/api/v1/kg/query/global"
+    payload = {"nl_query": "release decision", "top_k": 1, "graph_layer": "working"}
+    assert (await client.post(path, json=payload)).status_code == 401
+    assert (await client.post(path, headers=headers, json={**payload, "board_id": "foreign"})).status_code == 404
+    invalid = await client.post(path, headers=headers, json={**payload, "graph_layer": "invalid"})
+    assert invalid.status_code == 400 and invalid.json()["type"] == "/errors/invalid_param"
+
+    require_community_routed_graph_composition(registry).initialize_board_route("assigned")
+    await registry.graph_schema_manager.ensure_bootstrapped("assigned")
+    monkeypatch.setattr(registry, "embedding_provider", SimpleNamespace(encode=lambda _query: _vector()))
+    for layer in ("canonical", "working"):
+        registry.graph_store.create_node("assigned", "Decision", layer, {
+            "title": f"release {layer}", "source_artifact_ref": f"spec:{layer}", "graph_layer": layer,
+        })
+    slot = _DatabaseSlot(tmp_path / "local-global.grafx")
+    discovery = _runtime(slot)
+    monkeypatch.setattr(registry, "global_discovery_runtime", discovery)
+    register_coordination_providers(write_lock_port=build_root_bound_community_write_lock_port(tmp_path / "discovery-lock"))
+    try:
+        assert discovery.bootstrap().opened
+        _seed(discovery, board_id="assigned", digest_id="digest-canonical", source_id="canonical")
+        _seed(discovery, board_id="foreign", digest_id="foreign-digest", source_id="working")
+        discovery.upsert_decision_digest(
+            digest_id="digest-working", board_id="assigned", original_node_id="working",
+            title="release working", summary="working decision", node_type="Decision",
+            graph_layer="working", embedding=_vector(), created_at="2026-08-28T12:00:00Z",
+        )
+        discovery.link_board_digest(board_id="assigned", digest_id="digest-working")
+        search = Mock(wraps=discovery.search_decision_digests)
+        monkeypatch.setattr(discovery, "search_decision_digests", search)
+        tool = await catalog.get_tool("okto_pulse_kg_query_global")
+        for fields, expected_id in ((payload, "working"), ({"board_id": "assigned"}, "canonical")):
+            response = await client.post(path, headers=headers, json=fields)
+            assert response.status_code == 200, response.text
+            result = response.json()
+            assert result == json.loads(await tool.fn(**fields))
+            assert result["applied_graph_layer"] == fields.get("graph_layer", "canonical")
+            assert [(row["board_id"], row["id"]) for row in result["results"]] == [("assigned", expected_id)]
+        assert search.call_args_list
+        assert all(call.kwargs["board_ids"] == ("assigned",) for call in search.call_args_list)
+    finally:
+        slot.close()
+
+
+@pytest.mark.asyncio
+async def test_agent_cypher_preserves_projection_and_read_only_bounds(workflows, monkeypatch):
+    from core.kg.kg_service import KGService
+
+    client, catalog, registry, headers = workflows
+    path = "/api/v1/kg/boards/assigned/query/cypher"
+    query = (
+        "MATCH (n:Decision) WHERE n.title = $title "
+        "RETURN n.id AS node_id, labels(n) AS node_type, n.embedding AS embedding, n.source_confidence AS confidence"
+    )
+    payload = {"cypher": query, "params": {"title": "cypher evidence"}, "timeout_ms": 21_000, "include_working": True}
+    assert (await client.post(path, json=payload)).status_code == 401
+    assert (await client.post(path.replace("assigned", "foreign"), headers=headers, json=payload)).status_code == 404
+    tool = await catalog.get_tool("okto_pulse_kg_query_cypher")
+    over_cap = {**payload, "max_rows": 1001}
+    bound = await client.post(path, headers=headers, json=over_cap)
+    assert bound.status_code == 422
+    assert bound.json()["detail"] == json.loads(await tool.fn(board_id="assigned", **over_cap))["error"]
+    refused = await client.post(path, headers=headers, json={"cypher": "CREATE (:Decision {id: 'rejected'})"})
+    assert refused.status_code == 400 and refused.json()["type"] == "/errors/unsafe_cypher"
+
+    require_community_routed_graph_composition(registry).initialize_board_route("assigned")
+    await registry.graph_schema_manager.ensure_bootstrapped("assigned")
+    node_id = "eddf4727-021a-4d0f-b915-caba2e4a8b39"
+    registry.graph_store.create_node("assigned", "Decision", node_id, {
+        "title": "cypher evidence", "graph_layer": "working", "source_confidence": 0.927364,
+        "embedding": registry.require_embedding_provider().encode("cypher evidence"),
+    })
+    hit = asyncio.Event()
+    observed = []
+
+    async def record(_service, board, node_type, identity):
+        observed.append((board, node_type, identity))
+        hit.set()
+
+    monkeypatch.setattr(KGService, "increment_hit", record)
+    response = await client.post(path, headers=headers, json=payload)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    await asyncio.wait_for(hit.wait(), timeout=5)
+    assert observed == [("assigned", "Decision", node_id)]
+    native = json.loads(await tool.fn(board_id="assigned", **payload))
+    assert isinstance(result.pop("execution_time_ms"), (int, float))
+    assert isinstance(native.pop("execution_time_ms"), (int, float))
+    assert result == native
+    assert result["row_bounds"] == {"effective_limit": 200, "hard_cap": 1000, "truncated": False}
+    assert result["columns"] == ["node_id", "node_type", "embedding", "confidence"]
+    assert result["sanitization"] == {"stripped_fields": ["columns[2]:embedding"], "stripped_count": 1}
+    row, = result["rows"]
+    assert row[0] == node_id and row[1] in ("Decision", ["Decision"])
+    assert row[2:] == [None, 0.9274]
+    filtered = await client.post(path, headers=headers, json={**payload, "include_working": False, "max_rows": 1})
+    assert filtered.status_code == 200, filtered.text
+    assert filtered.json()["row_bounds"]["effective_limit"] == 1
+    assert filtered.json()["rows"] == []
 
 
 @pytest.mark.asyncio

@@ -27,8 +27,8 @@ The current candidate retains all 736 original frontend source paths. The
 audit matched 685 identical paths, 51 modifications and 5 additions to the
 pinned tag and matrix. The installed REST registry retains all 425 original
 operations, including the internal readiness requeue outside OpenAPI, and
-registers 32 classified additions. The installed comparison records 14
-declaration changes with MODIFY rows and 16 existing component schema deltas.
+registers 39 classified additions. The installed comparison records 17
+declaration changes with MODIFY rows and 17 existing component schema deltas.
 The original Guideline export resolves to the same wire schema.
 The audited Lite MCP endpoint lists 19 public tools and 8 resources. The
 separate native registry audit covers all 290 original tool names from the
@@ -38,7 +38,7 @@ qualification remains open under A92.
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
 [Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
 
-The same wheel preserved all 1,043 SQLite objects from the tag through three
+The storage qualification wheel preserved all 1,043 SQLite objects from the tag through three
 additive copy upgrades to format 411. Starting it with a disposable legacy
 home returned `STORE_INCOMPATIBLE` and kept its file list and database hash.
 The installed and restored Board graph catalogs match the tagged catalog at
@@ -1219,6 +1219,16 @@ generation-scoped skip and reopen, technical debt protection, reflective
 retrieval and pending-item outcome persistence. All 100 Core tests, 36
 Community tests and seven public MCP tests passed. Three A44 mappings remain.
 [Cognitive workflow field parity](inventory/r5-kg-cognitive-field-parity.json).
+
+The next installed build verified the remaining 18 input bindings for native
+Cypher, global digest search and language search. The three assigned-agent REST
+routes preserve the Board policy, native response fields and query limits. The
+language query returned the same working-layer node for the source-update
+window. Global results matched the assigned Board scope. Cypher kept read-only
+execution, embedding sanitization and result hit accounting. Every preexisting
+OpenAPI path and component matched the preceding wheel. All 175 targeted
+tests passed against the installed package.
+[Native query field parity](inventory/r5-kg-native-query-field-parity.json).
 
 JSON-LD export is available to an active agent on an assigned Board. REST and
 native MCP produced byte-identical pages on the same disposable Grafx graph.

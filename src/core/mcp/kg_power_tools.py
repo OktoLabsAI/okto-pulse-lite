@@ -160,6 +160,16 @@ async def _record_cypher_hits(
         )
 
 
+def schedule_cypher_hits(board_id: str, result: dict) -> None:
+    """Observe raw result identities without delaying the response."""
+    try:
+        pairs = _extract_node_ids_from_cypher_result(result)
+        if pairs:
+            asyncio.create_task(_record_cypher_hits(board_id, pairs))
+    except Exception as exc:
+        logger.debug("kg.cypher.hit_extract_failed board=%s err=%s", board_id, exc)
+
+
 def _err(code: str, message: str, **extra: Any) -> str:
     payload: dict = {"error": {"code": code, "message": message}}
     if extra:
@@ -323,17 +333,7 @@ okto-pulse://reference/tool-docs/kg."""
             # so kg_query_cypher achieves parity with kg_query_natural's
             # ranking signal. Fire-and-forget — never block the query
             # response on the counter side effect.
-            try:
-                pairs = _extract_node_ids_from_cypher_result(result)
-                if pairs:
-                    asyncio.create_task(
-                        _record_cypher_hits(board_id, pairs)
-                    )
-            except Exception as exc:
-                logger.debug(
-                    "kg.cypher.hit_extract_failed board=%s err=%s",
-                    board_id, exc,
-                )
+            schedule_cypher_hits(board_id, result)
             # FR1/FR2/FR3: strip embeddings, annotate row bounds, round numeric
             # scores — at the response boundary, AFTER hit-counting (which needs
             # the raw node ids). Ordering of rows is untouched.

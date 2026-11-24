@@ -37,6 +37,8 @@ from lite_baseline_matrix import (
     KG_QUERY_FIELD_TOOLS,
     KG_COGNITIVE_FIELD_EVIDENCE,
     KG_COGNITIVE_FIELD_TOOLS,
+    KG_NATIVE_QUERY_FIELD_EVIDENCE,
+    KG_NATIVE_QUERY_REST,
     STRUCTURED_SPEC_FIELD_EVIDENCE,
     STRUCTURED_SPEC_FIELD_TOOLS,
     PLANNING_FIELD_EVIDENCE,
@@ -4059,6 +4061,37 @@ def kg_cognitive_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def kg_native_query_field_mapping(name: str, before: set[str]) -> dict:
+    operation, _, _, _ = KG_NATIVE_QUERY_REST[name]
+    method, path = operation.split(":", 1)
+    fields = {key: f"body.{key}" for key in sorted(before)}
+    if "{board_id}" in path:
+        fields["board_id"] = "path.board_id"
+    rules = {
+        "kg_query_cypher": [
+            "Use the assigned Board's read-only query. Bind values through params rather than the query text.",
+            "The native default returns a bounded 200-row agent page. Positive windows up to 1000 are accepted.",
+            "The native projection strips embeddings, reports the row bounds and rounds numeric scores.",
+        ],
+        "kg_query_global": [
+            "An empty Board ID searches all assigned Boards. A supplied ID scopes the query to that assigned Board.",
+            "The native requested graph layer, result count and digest ordering apply.",
+        ],
+        "kg_query_natural": [
+            "Use since and until as latest source-update bounds. The native result includes the applied layer and audit.",
+            "The Board deadline, natural-query length limit and serialized response budget continue to apply.",
+        ],
+    }
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path}],
+        "rest_field_mapping": fields,
+        "rest_result_mapping": {"data": "Native query result in the REST response body"},
+        "transport_rules": rules[name],
+        "verification": KG_NATIVE_QUERY_FIELD_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -4201,6 +4234,8 @@ def main() -> None:
             diffs[name].update(kg_query_field_mapping(short_name, before))
         if short_name in KG_COGNITIVE_FIELD_TOOLS:
             diffs[name].update(kg_cognitive_field_mapping(short_name, before))
+        if short_name in KG_NATIVE_QUERY_REST:
+            diffs[name].update(kg_native_query_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

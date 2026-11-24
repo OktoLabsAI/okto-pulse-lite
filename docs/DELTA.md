@@ -731,3 +731,10 @@ invoking the existing verdict service. The Board resolved from the persisted
 Bug remains the default. Passing null evidence invokes the same native
 evaluation as omitting it.
 [Cognitive workflow field parity](../inventory/r5-kg-cognitive-field-parity.json).
+
+The assigned-agent workflow router exposes the three native query contracts
+over REST. Language search applies source-update filters and the Board
+deadline. Global search resolves the credential's assigned Boards and selects
+the requested layer. The Cypher route reuses the original read-only handler's
+query bounds, result projection and hit accounting.
+[Native query field parity](../inventory/r5-kg-native-query-field-parity.json).
