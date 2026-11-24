@@ -2414,27 +2414,43 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "alternatives",
-      "anchor_ref",
-      "anchor_type",
-      "board_id",
-      "confidence",
-      "decision",
-      "evidence_absence_justification",
-      "evidence_refs",
-      "expected_head_revision",
-      "expected_refinement_version",
-      "idempotency_key",
-      "ledger_id",
-      "rationale",
-      "refinement_id",
-      "status",
-      "supersedes_entry_id",
-      "unknown"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/research-decisions"
+      }
+    ],
+    "rest_field_mapping": {
+      "alternatives": "body.entry.alternatives",
+      "anchor_ref": "body.entry.anchor.anchor_ref",
+      "anchor_type": "body.entry.anchor.anchor_type",
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "confidence": "body.entry.confidence",
+      "decision": "body.entry.decision",
+      "evidence_absence_justification": "body.entry.evidence_absence_justification",
+      "evidence_refs": "body.entry.evidence_refs",
+      "expected_head_revision": "body.expected_head_revision",
+      "expected_refinement_version": "body.expected_refinement_version",
+      "idempotency_key": "body.idempotency_key",
+      "ledger_id": "body.ledger_id",
+      "rationale": "body.entry.rationale",
+      "refinement_id": "path.refinement_id",
+      "status": "body.entry.status",
+      "supersedes_entry_id": "body.supersedes_entry_id",
+      "unknown": "body.entry.unknown"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "Send the original Refinement version to preserve its explicit concurrency fence. Replays use the same payload."
+    ],
+    "rest_required_fields": {
+      "body.operation": "Send supersede when supersedes_entry_id is present. Append is the default."
+    }
   },
   "okto_pulse_apply_bug_allocation_repair": {
     "destination": "REST/UI-only",
@@ -3087,16 +3103,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "amendment_id",
-      "automated_regression_refs",
-      "board_id",
-      "bug_id",
-      "regression_scenario_ids",
-      "regression_test_task_ids"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/associate"
+      }
+    ],
+    "rest_field_mapping": {
+      "amendment_id": "path.amendment_id",
+      "automated_regression_refs": "body.automated_regression_refs",
+      "board_id": "path.board_id",
+      "bug_id": "path.bug_id",
+      "regression_scenario_ids": "body.regression_scenario_ids",
+      "regression_test_task_ids": "body.regression_test_task_ids"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": []
   },
   "okto_pulse_classify_architecture_candidates": {
     "destination": "REST/UI-only",
@@ -3654,14 +3681,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "amendment_id",
-      "board_id",
-      "regression_scenario_id",
-      "regression_test_task_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation"
+      }
+    ],
+    "rest_field_mapping": {
+      "amendment_id": "path.amendment_id",
+      "board_id": "path.board_id",
+      "regression_scenario_id": "body.regression_scenario_id",
+      "regression_test_task_id": "body.regression_test_task_id"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "The server resolves the validator from the authenticated principal and verifies the bound regression evidence."
+    ]
   },
   "okto_pulse_convert_stories_to_ideation": {
     "destination": "REST/UI-only",
@@ -3999,19 +4039,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "affected_task_ids",
-      "automated_regression_refs",
-      "board_id",
-      "bug_id",
-      "origin_task_ids",
-      "original_spec_id",
-      "regression_scenario_ids",
-      "regression_test_task_ids",
-      "revision_spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions"
+      }
+    ],
+    "rest_field_mapping": {
+      "affected_task_ids": "body.affected_task_ids",
+      "automated_regression_refs": "body.automated_regression_refs",
+      "board_id": "path.board_id",
+      "bug_id": "path.bug_id",
+      "origin_task_ids": "body.origin_task_ids",
+      "original_spec_id": "body.original_spec_id",
+      "regression_scenario_ids": "body.regression_scenario_ids",
+      "regression_test_task_ids": "body.regression_test_task_ids",
+      "revision_spec_id": "body.revision_spec_id"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "Omit initial_status to create a draft, as in the legacy tool."
+    ]
   },
   "okto_pulse_create_card": {
     "destination": "pulse_card_save",
@@ -6461,17 +6514,33 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "architecture_design_ids",
-      "architecture_propagation_mode",
-      "board_id",
-      "delivery_context",
-      "ideation_id",
-      "knowledge_propagation",
-      "mockup_ids"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/derive-spec"
+      }
+    ],
+    "rest_field_mapping": {
+      "architecture_design_ids": "body.architecture_design_ids",
+      "architecture_propagation_mode": "body.architecture_propagation_mode",
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "delivery_context": "body.delivery_context",
+      "ideation_id": "path.ideation_id",
+      "knowledge_propagation": "body.knowledge_propagation",
+      "mockup_ids": "body.mockup_ids"
+    },
+    "rest_result_mapping": {
+      "success": "HTTP 200",
+      "creation_receipt": "REST response body"
+    },
+    "transport_rules": [
+      "Omit default resource selections and use copy for the legacy propagation default.",
+      "For an explicitly empty list, omit it to reproduce the legacy MCP default selection.",
+      "Replay a submission with the same Knowledge idempotency key and resource selection."
+    ]
   },
   "okto_pulse_derive_spec_from_refinement": {
     "destination": "REST/UI-only",
@@ -6625,16 +6694,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "architecture_design_ids",
-      "architecture_propagation_mode",
-      "board_id",
-      "knowledge_propagation",
-      "mockup_ids",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/derive-spec"
+      }
+    ],
+    "rest_field_mapping": {
+      "architecture_design_ids": "body.architecture_design_ids",
+      "architecture_propagation_mode": "body.architecture_propagation_mode",
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "knowledge_propagation": "body.knowledge_propagation",
+      "mockup_ids": "body.mockup_ids",
+      "refinement_id": "path.refinement_id"
+    },
+    "rest_result_mapping": {
+      "success": "HTTP 200",
+      "creation_receipt": "REST response body"
+    },
+    "transport_rules": [
+      "Omit default resource selections and use copy for the legacy propagation default.",
+      "For an explicitly empty list, omit it to reproduce the legacy MCP default selection.",
+      "Replay a submission with the same Knowledge idempotency key and resource selection."
+    ]
   },
   "okto_pulse_drop_card_knowledge_assignments": {
     "destination": "REST/UI-only",
@@ -7057,13 +7142,24 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "amendment_id",
-      "board_id",
-      "bug_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "amendment_id": "path.amendment_id",
+      "board_id": "path.board_id",
+      "bug_id": "path.bug_id"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": []
   },
   "okto_pulse_get_analytics": {
     "destination": "REST/UI-only",
@@ -12675,12 +12771,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "bug_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "bug_id": "path.bug_id"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": []
   },
   "okto_pulse_list_api_contracts": {
     "destination": "pulse_list",
@@ -14603,16 +14710,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "cursor",
-      "ledger_id",
-      "limit",
-      "refinement_id",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/research-decisions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "cursor": "query.cursor",
+      "ledger_id": "query.ledger_id",
+      "limit": "query.limit",
+      "refinement_id": "path.refinement_id",
+      "status": "query.status"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "Send cursor= to start the native keyset page, followed by next_cursor for subsequent pages.",
+      "Send limit=50 for the legacy default. Omit empty optional filters."
+    ]
   },
   "okto_pulse_list_screen_mockups": {
     "destination": "pulse_list",
@@ -23064,15 +23185,28 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "amendment_id",
-      "board_id",
-      "bug_id",
-      "lineage_state",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-planning-derivation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/lifecycle"
+      }
+    ],
+    "rest_field_mapping": {
+      "amendment_id": "path.amendment_id",
+      "board_id": "path.board_id",
+      "bug_id": "path.bug_id",
+      "lineage_state": "body.lineage_state",
+      "status": "body.status"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "Use the dedicated coverage confirmation route to record bound coverage evidence."
+    ]
   },
   "okto_pulse_unlink_board_design_system": {
     "destination": "pulse_project_save",

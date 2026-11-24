@@ -27,8 +27,8 @@ The current candidate retains all 736 original frontend source paths. The
 audit matched 685 identical paths, 51 modifications and 5 additions to the
 pinned tag and matrix. The installed REST registry retains all 425 original
 operations, including the internal readiness requeue outside OpenAPI, and
-registers 32 classified additions. The installed comparison records 13
-declaration changes with MODIFY rows and 13 existing component schema deltas.
+registers 32 classified additions. The installed comparison records 14
+declaration changes with MODIFY rows and 16 existing component schema deltas.
 The original Guideline export resolves to the same wire schema.
 The audited wheel exposes 19 public MCP tools and retains all 290 original tool
 registrations internally. These checks cover source paths and registered
@@ -1066,6 +1066,16 @@ nested selector and implementation targets use fields on the request body.
 All 171 input fields were verified and 73 focused installed tests passed.
 A44 remains partial with 50 field-level mappings or bindings pending.
 [Code Traceability field evidence](inventory/r5-code-traceability-field-parity.json).
+
+The planning comparison maps ten legacy operations across amendments,
+research decisions and Spec derivation. The research ledger supports native
+cursor pages and an explicit Refinement version fence. Derivation restores
+the native mockup and architecture selectors for both parents. The tests
+check persisted selections, typed rejection, exact replay, stale versions
+and amendment scope. All 65 input fields were verified and 65 focused tests
+passed in the installed wheel. A44 remains partial with 40 field-level
+mappings or bindings pending.
+[Planning and derivation evidence](inventory/r5-planning-derivation-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

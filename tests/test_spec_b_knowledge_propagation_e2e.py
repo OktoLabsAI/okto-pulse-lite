@@ -213,6 +213,7 @@ async def _seed_refinement_sources(
     refinement_id: str,
     roots: tuple[str, ...],
     architecture_designs: tuple[Any, ...] = (),
+    screen_mockups: tuple[dict, ...] = (),
 ) -> None:
     ideation_id = f"{refinement_id}-ideation"
     async with runtime.sessions() as session:
@@ -230,6 +231,7 @@ async def _seed_refinement_sources(
                 board_id=BOARD_ID,
                 title="Spec B source ideation",
                 status=IdeationStatus.DONE,
+                screen_mockups=list(screen_mockups) or None,
                 created_by=ACTOR_ID,
             )
         )
@@ -241,6 +243,7 @@ async def _seed_refinement_sources(
             title="Spec B source refinement",
             delivery_context="greenfield",
             status=RefinementStatus.DONE,
+            screen_mockups=list(screen_mockups) or None,
             created_by=ACTOR_ID,
         )
         session.add(refinement)

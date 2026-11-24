@@ -27,6 +27,8 @@ from lite_baseline_matrix import (
     EXECUTION_FIELD_TOOLS,
     CODE_TRACEABILITY_FIELD_EVIDENCE,
     CODE_TRACEABILITY_TRANSPORT_EVIDENCE,
+    PLANNING_FIELD_EVIDENCE,
+    PLANNING_FIELD_TOOLS,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES,
     KNOWLEDGE_DETAIL_TOOLS,
@@ -3673,6 +3675,65 @@ def code_traceability_field_mapping(name: str, before: set[str], operation: dict
     }
 
 
+def planning_field_mapping(name: str, before: set[str]) -> dict:
+    fields = {"board_id": _REST_RESOURCE_BOARD}
+    rules = []
+    result = {"data": "REST response body"}
+    required = {}
+    if "amendment" in name:
+        fields = {field: f"path.{field}" for field in ("board_id", "bug_id", "amendment_id") if field in before}
+        fields.update({field: f"body.{field}" for field in before - fields.keys()})
+        if name == "create_amendment_revision":
+            rules.append("Omit initial_status to create a draft, as in the legacy tool.")
+        elif name == "confirm_amendment_coverage":
+            rules.append("The server resolves the validator from the authenticated principal and verifies the bound regression evidence.")
+        elif name == "transition_amendment_revision":
+            rules.append("Use the dedicated coverage confirmation route to record bound coverage evidence.")
+    elif name.startswith("derive_spec_from_"):
+        parent = name.removeprefix("derive_spec_from_")
+        fields[f"{parent}_id"] = f"path.{parent}_id"
+        fields.update({field: f"body.{field}" for field in (
+            "mockup_ids", "architecture_design_ids", "architecture_propagation_mode", "knowledge_propagation",
+        )})
+        if parent == "ideation":
+            fields["delivery_context"] = "body.delivery_context"
+        result = {"success": "HTTP 200", "creation_receipt": "REST response body"}
+        rules.extend([
+            "Omit default resource selections and use copy for the legacy propagation default.",
+            "For an explicitly empty list, omit it to reproduce the legacy MCP default selection.",
+            "Replay a submission with the same Knowledge idempotency key and resource selection.",
+        ])
+    elif name == "append_research_decision":
+        fields["refinement_id"] = "path.refinement_id"
+        fields.update({field: f"body.{field}" for field in (
+            "expected_refinement_version", "expected_head_revision", "idempotency_key", "ledger_id", "supersedes_entry_id",
+        )})
+        fields.update({field: f"body.entry.{field}" for field in (
+            "alternatives", "confidence", "decision", "evidence_absence_justification", "evidence_refs",
+            "rationale", "status", "unknown",
+        )})
+        fields.update(anchor_ref="body.entry.anchor.anchor_ref", anchor_type="body.entry.anchor.anchor_type")
+        required["body.operation"] = "Send supersede when supersedes_entry_id is present. Append is the default."
+        rules.append("Send the original Refinement version to preserve its explicit concurrency fence. Replays use the same payload.")
+    else:
+        fields["refinement_id"] = "path.refinement_id"
+        fields.update({field: f"query.{field}" for field in ("cursor", "ledger_id", "limit", "status")})
+        rules.extend([
+            "Send cursor= to start the native keyset page, followed by next_cursor for subsequent pages.",
+            "Send limit=50 for the legacy default. Omit empty optional filters.",
+        ])
+    if before != fields.keys():
+        raise ValueError(f"Incomplete planning field mapping for {name}: {sorted(before ^ fields.keys())}")
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)],
+        "rest_field_mapping": dict(sorted(fields.items())), "rest_result_mapping": result,
+        "transport_rules": rules, "verification": PLANNING_FIELD_EVIDENCE,
+        **({"rest_required_fields": required} if required else {}),
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3801,6 +3862,8 @@ def main() -> None:
             diffs[name].update(execution_field_mapping(short_name, before))
         if name in code_traceability and not code_traceability[name]["formal_receipt_operation"]:
             diffs[name].update(code_traceability_field_mapping(name, before, code_traceability[name]))
+        if short_name in PLANNING_FIELD_TOOLS:
+            diffs[name].update(planning_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

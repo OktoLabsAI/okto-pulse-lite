@@ -72,6 +72,7 @@ class ResearchDecisionWriteRequest(BaseModel):
 
     operation: Literal["append", "supersede"] = "append"
     idempotency_key: str = Field(min_length=1, max_length=255)
+    expected_refinement_version: int | None = Field(default=None, ge=1)
     expected_head_revision: int = Field(default=0, ge=0)
     ledger_id: str | None = None
     supersedes_entry_id: str | None = None

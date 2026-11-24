@@ -2,8 +2,8 @@
   "total_inventory": 30338,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26450,
-    "MODIFY": 3885,
+    "KEEP": 26442,
+    "MODIFY": 3893,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1506,10 +1506,11 @@
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-native-decision-identity-verification.json"
+        "inventory/r5-native-decision-identity-verification.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions/head": {
@@ -2384,9 +2385,10 @@
       ]
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/derive-spec": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/ideations/{ideation_id}/evaluate": {
@@ -2542,9 +2544,10 @@
       ]
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/derive-spec": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/knowledge": {
@@ -2579,10 +2582,11 @@
       ]
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/research-decisions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-research-decision-rest-writer.json"
+        "inventory/r5-research-decision-rest-writer.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/resource-gate/{entity_type}/{entity_id}/not-applicable": {
@@ -4201,7 +4205,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/ideations.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/kg_cognitive_badges.py": {
       "disposition": "MODIFY",
@@ -4306,7 +4312,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/refinements.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/refinements_pagination.py": {
       "disposition": "MODIFY",
@@ -5135,7 +5143,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/ideations_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/import_export.py": {
       "disposition": "MODIFY",
@@ -5259,7 +5269,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/refinements_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/requirement_verification.py": {
       "disposition": "MODIFY",
@@ -6888,7 +6900,9 @@
     },
     "architecture:core:src/okto_pulse/core/models/knowledge_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/models/learning_capture.py": {
       "disposition": "MODIFY",
@@ -6908,7 +6922,9 @@
     },
     "architecture:core:src/okto_pulse/core/models/research_decision_ledger.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/models/schemas.py": {
       "disposition": "MODIFY",
@@ -26977,7 +26993,9 @@
     },
     "files:community:src/okto_pulse/community/api/ideations.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/kg_cognitive_badges.py": {
       "disposition": "MODIFY",
@@ -27082,7 +27100,9 @@
     },
     "files:community:src/okto_pulse/community/api/refinements.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/refinements_pagination.py": {
       "disposition": "MODIFY",
@@ -27960,8 +27980,10 @@
       "evidence": []
     },
     "files:community:tests/test_architecture_adoption_characterization.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:community:tests/test_architecture_association_projection.py": {
       "disposition": "KEEP",
@@ -30298,8 +30320,10 @@
       ]
     },
     "files:community:tests/test_research_decision_ledger_route.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:community:tests/test_resource_gate_metadata_only_adapter.py": {
       "disposition": "KEEP",
@@ -30569,8 +30593,10 @@
       "evidence": []
     },
     "files:community:tests/test_spec_b_knowledge_propagation_e2e.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:community:tests/test_spec_b_scenarios_b4_b6.py": {
       "disposition": "KEEP",
@@ -33598,7 +33624,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/ideations_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/import_export.py": {
       "disposition": "MODIFY",
@@ -33727,7 +33755,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/refinements_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/requirement_verification.py": {
       "disposition": "MODIFY",
@@ -35623,7 +35653,9 @@
     },
     "files:core:src/okto_pulse/core/models/knowledge_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/models/learning_capture.py": {
       "disposition": "MODIFY",
@@ -35645,7 +35677,9 @@
     },
     "files:core:src/okto_pulse/core/models/research_decision_ledger.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/models/schemas.py": {
       "disposition": "MODIFY",
@@ -48820,7 +48854,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-research-decision-rest-writer.json"
+        "inventory/r5-research-decision-rest-writer.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_apply_bug_allocation_repair": {
@@ -48882,7 +48917,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-amendment-revision-transport-parity.json"
+        "inventory/r5-amendment-revision-transport-parity.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_classify_architecture_candidates": {
@@ -48910,7 +48946,8 @@
     "mcp_tools:core:okto_pulse_confirm_amendment_coverage": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_convert_stories_to_ideation": {
@@ -48943,7 +48980,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-amendment-revision-transport-parity.json"
+        "inventory/r5-amendment-revision-transport-parity.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_card": {
@@ -49168,13 +49206,15 @@
     "mcp_tools:core:okto_pulse_derive_spec_from_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_derive_spec_from_refinement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_drop_card_knowledge_assignments": {
@@ -49230,7 +49270,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-amendment-revision-transport-parity.json"
+        "inventory/r5-amendment-revision-transport-parity.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_analytics": {
@@ -49892,7 +49933,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-amendment-revision-transport-parity.json"
+        "inventory/r5-amendment-revision-transport-parity.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_api_contracts": {
@@ -50101,7 +50143,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-native-decision-identity-verification.json"
+        "inventory/r5-native-decision-identity-verification.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_screen_mockups": {
@@ -50514,7 +50557,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-amendment-revision-transport-parity.json"
+        "inventory/r5-amendment-revision-transport-parity.json",
+        "inventory/r5-planning-derivation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_unlink_board_design_system": {
@@ -67003,8 +67047,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_research_decision_ledger_route.py#test_api04_body_omits_client_refinement_version": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json"
+      ]
     },
     "test_baseline:community:tests/test_research_decision_ledger_route.py#test_api04_publishes_resolved_evidence_error_alias": {
       "disposition": "KEEP",

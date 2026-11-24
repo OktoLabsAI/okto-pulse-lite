@@ -151,6 +151,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_research_decision_ledger_route.py": {
+        "test_api04_body_omits_client_refinement_version",
+    },
     "tests/test_r4_imp4_gate_readiness.py": {"test_spec_validation_gate_absent_when_not_approved"},
     "tests/test_spec_evaluation_rest_parity.py": {
         "test_evaluation_rejected_in_draft", "test_mcp_tool_shares_service_write_path",
@@ -882,6 +885,26 @@ EXECUTION_FIELD_TOOLS = {
 }
 CODE_TRACEABILITY_TRANSPORT_EVIDENCE = "inventory/r5-code-traceability-transport-crosswalk.json"
 CODE_TRACEABILITY_FIELD_EVIDENCE = "inventory/r5-code-traceability-field-parity.json"
+PLANNING_FIELD_EVIDENCE = "inventory/r5-planning-derivation-field-parity.json"
+PLANNING_FIELD_TOOLS = {
+    "create_amendment_revision", "list_amendment_revisions", "get_amendment_revision",
+    "associate_amendment_revision_artifacts", "transition_amendment_revision", "confirm_amendment_coverage",
+    "append_research_decision", "list_research_decisions", "derive_spec_from_ideation", "derive_spec_from_refinement",
+}
+PLANNING_COMPAT_REST_DELTAS = {
+    "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions": (
+        "M02/R08/K17/A1-04", "Retain native cursor pagination as an opt-in read of the immutable decision ledger.",
+    ),
+    "api_routes:community:POST:/api/v1/refinements/{refinement_id}/research-decisions": (
+        "M02/R08/K17/A1-04", "Accept the explicit native Refinement version fence on append and supersedence.",
+    ),
+    **{
+        f"api_routes:community:POST:/api/v1/{parent}s/{{{parent}_id}}/derive-spec": (
+            "M02/R08/K09/K17/A1-10", "Expose the native mockup and architecture selection and propagation mode.",
+        )
+        for parent in ("ideation", "refinement")
+    },
+}
 GUIDELINE_COMPAT_REST_DELTAS = {
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": (
         "M02/R08/A1-12", "Allow omission of retirement_id and issue the original deterministic MCP identity.",
@@ -3078,8 +3101,14 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M08/R01/M14/R04/A1-06", "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review."),
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
-    ("community", "src/okto_pulse/community/api/ideations.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions."),
-    ("community", "src/okto_pulse/community/api/refinements.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Refinement transitions."),
+    ("community", "src/okto_pulse/community/api/ideations.py"): (
+        "M02/M08/R08/K09/K17/A1-06/A1-10",
+        "Keep typed Resource Gate conflicts and project native derivation resource-selection errors.",
+    ),
+    ("community", "src/okto_pulse/community/api/refinements.py"): (
+        "M02/M08/R08/K09/K17/A1-04/A1-06/A1-10",
+        "Keep typed Resource Gate conflicts and expose native decision keyset, version fences and typed derivation selection.",
+    ),
     ("community", "src/okto_pulse/community/api/policy_governance.py"): (
         "M02/R08/A1-12/A1-13",
         "Close revision, import and impact preview requests to metric authoring. Adopt inherited thresholds and retain "
@@ -3160,8 +3189,30 @@ FILE_DELTAS = {
         ("core", f"src/okto_pulse/core/application/use_cases/{module}.py"): (
             "M03/M10", "Allow the Lite transport to commit the native move with its request receipt.",
         )
-        for module in ("card_crud", "move_ideation", "refinements_crud", "stories_crud")
+        for module in ("card_crud", "move_ideation", "stories_crud")
     },
+    ("core", "src/okto_pulse/core/application/use_cases/refinements_crud.py"): (
+        "M02/M03/M10/R08/K09/K17/A1-10",
+        "Keep the Lite move transaction and pass native resource selections to the shared derivation writer.",
+    ),
+    ("core", "src/okto_pulse/core/application/use_cases/ideations_crud.py"): (
+        "M02/R08/K09/K17/A1-10", "Pass selected native resources and architecture mode to Spec derivation.",
+    ),
+    ("core", "src/okto_pulse/core/models/knowledge_propagation.py"): (
+        "M02/R08/K09/K17/A1-10", "Describe native mockup and architecture selection on governed Spec derivation requests.",
+    ),
+    ("core", "src/okto_pulse/core/models/research_decision_ledger.py"): (
+        "M02/R08/K17/A1-04", "Describe the native optional REST version fence without changing the omission default.",
+    ),
+    ("community", "tests/test_architecture_adoption_characterization.py"): (
+        "M02/R08/K09/K17/A1-10/A92", "Verify selective derivation from both parents through REST and native replay.",
+    ),
+    ("community", "tests/test_spec_b_knowledge_propagation_e2e.py"): (
+        "M02/R08/K09/K17/A1-10/A92", "Seed selected parent mockups in the existing derivation test fixture.",
+    ),
+    ("community", "tests/test_research_decision_ledger_route.py"): (
+        "M02/R08/K17/A1-04/A92", "Check the new optional version fence and preserve the closed body and omission behavior.",
+    ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_checklist.py"): ("M03/M08", "Allow Checklist execution during the admitted review phase."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M02/M03/M10/M11/K15", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot."),
@@ -3416,6 +3467,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {EXECUTION_FIELD_EVIDENCE}"
         if name in traceability_tools:
             verification += f"; {CODE_TRACEABILITY_FIELD_EVIDENCE}"
+        if name in PLANNING_FIELD_TOOLS:
+            verification += f"; {PLANNING_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3567,7 +3620,11 @@ def bind_api_clients(routes: list[dict]) -> None:
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
-    if delta := GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"]) or EXECUTION_COMPAT_REST_DELTAS.get(entry["id"]):
+    if delta := (
+        GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"])
+        or EXECUTION_COMPAT_REST_DELTAS.get(entry["id"])
+        or PLANNING_COMPAT_REST_DELTAS.get(entry["id"])
+    ):
         entry.update(disposition="MODIFY", authority=delta[0], justification=delta[1])
         return
     if entry["id"] == SCENARIO_EXECUTION_ROUTE_ID:

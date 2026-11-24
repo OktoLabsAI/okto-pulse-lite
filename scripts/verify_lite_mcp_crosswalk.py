@@ -37,17 +37,23 @@ DEPENDENCY_HISTORY_PROPERTIES = {f"/properties/{field}" for field in (
     "source_edition_on_create", "source_edition_on_remove", "source_title_on_create",
     "source_title_on_remove", "target_edition_on_remove", "target_title_on_remove",
 )}
+DERIVATION_RESOURCE_PROPERTIES = {f"/properties/{field}" for field in (
+    "mockup_ids", "architecture_design_ids", "architecture_propagation_mode",
+)}
 REST_SCHEMA_DELTAS = {
     "BoardSettings": ("M03/M08/R02", {
         "/properties/allow_agent_self_answering/default", "/properties/reviewer_separation_mode/default",
     }),
     "CardMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
     "DeliveryReportMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
+    "DeriveIdeationSpecRequest": ("M02/R08/K09/K17/A1-10", DERIVATION_RESOURCE_PROPERTIES),
+    "DeriveSpecKnowledgeRequest": ("M02/R08/K09/K17/A1-10", DERIVATION_RESOURCE_PROPERTIES | {"/description"}),
     "GuidelineRevisionPatchRequest": ("A1-12", {"/properties/metrics"}),
     "LineagePathStep": ("M07", {"/properties/relation/enum"}),
     "PreviewGuidelineImpactRequest": ("A1-12", {"/properties/proposed_metric_threshold_overrides"}),
     "RequestSemanticWaiverRequest": ("M02/R08/A1-12", {"/required"}),
     "RequirementLintAssessmentInput": ("M02/K17", {"/properties/evaluated_rule_count"}),
+    "ResearchDecisionWriteRequest": ("M02/R08/K17/A1-04", {"/properties/expected_refinement_version"}),
     "RetireGuidelineRequest": ("M02/R08/A1-12", {
         "/properties/retirement_id/anyOf", "/properties/retirement_id/maxLength",
         "/properties/retirement_id/minLength", "/properties/retirement_id/type", "/required",

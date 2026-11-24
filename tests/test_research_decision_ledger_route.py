@@ -82,6 +82,7 @@ def _entry() -> ResearchDecisionEntry:
 
 def test_api04_body_omits_client_refinement_version(
     client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     schema = client.get("/openapi.json").json()
     request_ref = schema["paths"][
@@ -91,14 +92,23 @@ def test_api04_body_omits_client_refinement_version(
     request_schema = schema["components"]["schemas"][request_name]
 
     assert request_schema["additionalProperties"] is False
-    assert "expected_refinement_version" not in request_schema["properties"]
+    assert "expected_refinement_version" in request_schema["properties"]
+    assert "expected_refinement_version" not in request_schema["required"]
 
-    smuggled = _open_payload()
-    smuggled["expected_refinement_version"] = 1
-    assert client.post(
-        "/api/v1/refinements/ref-rest/research-decisions",
-        json=smuggled,
-    ).status_code == 422
+    seen = []
+
+    async def capture(_self, command, **kwargs):
+        seen.append(command.expected_refinement_version)
+        raise ResearchDecisionConflictError("research_decision_refinement_not_draft")
+
+    monkeypatch.setattr(WriteResearchDecisionUseCase, "execute", capture)
+    path = "/api/v1/refinements/ref-rest/research-decisions"
+    for payload in (_open_payload(), {**_open_payload(), "expected_refinement_version": 3}):
+        assert client.post(path, json=payload).status_code == 409
+    assert seen == [None, 3]
+
+    assert client.post(path, json={**_open_payload(), "expected_refinement_version": 0}).status_code == 422
+    assert client.post(path, json={**_open_payload(), "board_id": "other-board"}).status_code == 422
 
 
 @pytest.mark.parametrize(

@@ -454,6 +454,9 @@ class DeriveSpecUseCase:
             DeriveSpecKnowledgeV2Command(
                 command.ideation_id, command.data.knowledge_propagation,
                 source_type="ideation", delivery_context=command.data.delivery_context,
+                mockup_ids=command.data.mockup_ids,
+                architecture_design_ids=command.data.architecture_design_ids,
+                architecture_propagation_mode=command.data.architecture_propagation_mode,
             ),
             actor=actor, uow=uow,
         )

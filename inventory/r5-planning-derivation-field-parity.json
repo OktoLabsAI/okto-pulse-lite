@@ -1,0 +1,292 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A50",
+    "A55",
+    "A68",
+    "A72",
+    "A73",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M06",
+    "M07",
+    "R08",
+    "K09",
+    "K17",
+    "A1-04",
+    "A1-10"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "d36d64a86c4d1e03e521bb4f7ee0bcc9c42f418cb0442ed2a22722bd07d728f9",
+    "wheel_sha256": "2f40425ed6487d07c2f7c0071f421d6dd2f6dbd11a1ce511ab351da8243d3f8a",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "a40baf4c8af129152aea60da47bd01cf89b9c521dcd8867179e50e56d5fa1620",
+  "wheel_members_changed": [
+    "core/application/use_cases/ideations_crud.py",
+    "core/application/use_cases/refinements_crud.py",
+    "core/models/knowledge_propagation.py",
+    "core/models/research_decision_ledger.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/ideations.py",
+    "pulse_lite/api/refinements.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified_and_unchanged": 38,
+  "installed_rest_request_fields": {
+    "DeriveSpecKnowledgeRequest": {
+      "mockup_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Mockup Ids"
+      },
+      "architecture_design_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Architecture Design Ids"
+      },
+      "architecture_propagation_mode": {
+        "type": "string",
+        "title": "Architecture Propagation Mode",
+        "default": "copy"
+      }
+    },
+    "DeriveIdeationSpecRequest": {
+      "mockup_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Mockup Ids"
+      },
+      "architecture_design_ids": {
+        "anyOf": [
+          {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Architecture Design Ids"
+      },
+      "architecture_propagation_mode": {
+        "type": "string",
+        "title": "Architecture Propagation Mode",
+        "default": "copy"
+      }
+    },
+    "ResearchDecisionWriteRequest": {
+      "expected_refinement_version": {
+        "anyOf": [
+          {
+            "type": "integer",
+            "minimum": 1.0
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Expected Refinement Version"
+      }
+    }
+  },
+  "installed_research_decision_keyset": {
+    "path": "/api/v1/refinements/{refinement_id}/research-decisions",
+    "cursor": {
+      "name": "cursor",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Send an empty cursor to start a keyset page.",
+        "title": "Cursor"
+      },
+      "description": "Send an empty cursor to start a keyset page."
+    },
+    "limit": {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+        "type": "integer",
+        "maximum": 200,
+        "minimum": 1,
+        "description": "Offset pages accept 25, 50, or 100. Cursor pages accept the native page size range.",
+        "default": 25,
+        "title": "Limit"
+      },
+      "description": "Offset pages accept 25, 50, or 100. Cursor pages accept the native page size range."
+    },
+    "success_schema": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ResearchDecisionListResponse"
+        },
+        {
+          "$ref": "#/components/schemas/ResearchDecisionOffsetListResponse"
+        }
+      ],
+      "title": "Response List Research Decisions Api V1 Refinements  Refinement Id  Research Decisions Get"
+    }
+  },
+  "input_bindings": {
+    "operations": {
+      "okto_pulse_append_research_decision": {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/research-decisions",
+        "fields": 17,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_associate_amendment_revision_artifacts": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/associate",
+        "fields": 6,
+        "schema_source": "AmendmentRevisionAssociateRequest"
+      },
+      "okto_pulse_confirm_amendment_coverage": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation",
+        "fields": 4,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_create_amendment_revision": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions",
+        "fields": 9,
+        "schema_source": "AmendmentRevisionCreateRequest"
+      },
+      "okto_pulse_derive_spec_from_ideation": {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/derive-spec",
+        "fields": 7,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_derive_spec_from_refinement": {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/derive-spec",
+        "fields": 6,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_get_amendment_revision": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}",
+        "fields": 3,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_list_amendment_revisions": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions",
+        "fields": 2,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_list_research_decisions": {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/research-decisions",
+        "fields": 6,
+        "schema_source": "OpenAPI"
+      },
+      "okto_pulse_transition_amendment_revision": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}/lifecycle",
+        "fields": 5,
+        "schema_source": "AmendmentRevisionLifecycleRequest"
+      }
+    },
+    "fields": 65
+  },
+  "pending_field_level_mappings": 40,
+  "verification": {
+    "preceding_wheel_omitted_keyset_and_derivation_selectors": {
+      "expected_failures": 3,
+      "junit_sha256": "3acc0f9313cd1f5cc264ae51c4249d14513d7977b3f6e9c61d21dd2713baffaa"
+    },
+    "source_selective_derivation_and_ledger": {
+      "passed": 3,
+      "failed": 0,
+      "junit_sha256": "59cbddedc4ce7570b49b9730b0438f35a1ddf8a9c8e3b6d9f7a5c5b5b76e8d86",
+      "test_modules": [
+        "tests.test_architecture_adoption_characterization",
+        "tests.test_sqlalchemy_research_decision_ledger"
+      ]
+    },
+    "installed": {
+      "decisions": {
+        "passed": 32,
+        "failed": 0,
+        "junit_sha256": "86f8a08e9e0c25bdb2bbb01da38c496864ea873d2e19454f18c66a9bb7bbb05c",
+        "test_modules": [
+          "tests.test_amendment_revision_rest",
+          "tests.test_native_amendment_coverage_currentness",
+          "tests.test_research_decision_ledger_route",
+          "tests.test_sqlalchemy_research_decision_ledger"
+        ]
+      },
+      "derivation": {
+        "passed": 33,
+        "failed": 0,
+        "junit_sha256": "08e601573b4d2988963d230b14f59fcc5bda8e5a8b16fbafe954883910242038",
+        "test_modules": [
+          "tests.test_architecture_adoption_characterization",
+          "tests.test_knowledge_propagation_rest_routes",
+          "tests.test_spec_b_knowledge_propagation_e2e"
+        ]
+      }
+    },
+    "existing_amendment_coverage_confirmation": "inventory/r5-amendment-coverage-verification.json"
+  },
+  "cases": [
+    "Match native head, version, and idempotency fences on the persisted research decision ledger.",
+    "Match both native cursor pages while preserving the original offset envelope, and reject malformed pagination.",
+    "Persist selected mockups and adopted architecture from both parents, including snapshot copying and reference-only selection.",
+    "Match the native typed rejection of unknown resources and reject changed selection under an existing idempotency key.",
+    "Keep amendment draft creation, scoping, artifact association, terminal replay and coverage epochs."
+  ]
+}

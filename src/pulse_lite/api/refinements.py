@@ -103,14 +103,17 @@ from core.application.use_cases.refinements_crud import (
 from core.application.use_cases.research_decision_ledger import (
     GetResearchDecisionHeadCommand,
     GetResearchDecisionHeadUseCase,
+    ListResearchDecisionsCommand,
     ListResearchDecisionsRestCommand,
     ListResearchDecisionsRestUseCase,
+    ListResearchDecisionsUseCase,
     WriteResearchDecisionCommand,
     WriteResearchDecisionUseCase,
 )
 from core.application.knowledge_propagation_projection import (
     project_derive_spec_response,
 )
+from core.application.artifact_propagation import ArtifactResourceSelectionError
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from core.domain.guideline_semantic_transition import (
     PolicyTransitionRejected,
@@ -143,11 +146,15 @@ from core.models.schemas import (
 )
 from core.models.research_decision_ledger import (
     ResearchDecisionHeadResponse,
+    ResearchDecisionListResponse,
     ResearchDecisionOffsetListResponse,
     ResearchDecisionWriteRequest,
     ResearchDecisionWriteResponse,
+    decode_research_decision_cursor,
 )
 from core.domain.research_decision_ledger import (
+    RESEARCH_DECISION_PAGE_LIMIT_MAX,
+    RESEARCH_DECISION_REST_PAGE_LIMITS,
     ResearchDecisionContractError,
     ResearchDecisionStatus,
 )
@@ -603,9 +610,13 @@ async def derive_spec(
                 )
             )
     actor = RESTAdapterContract.actor(user_id)
+    selection = data if data is not None else DeriveSpecKnowledgeRequest()
     command = DeriveSpecFromRefinementCommand(
         refinement_id,
-        data.knowledge_propagation if data is not None else None,
+        selection.knowledge_propagation,
+        mockup_ids=selection.mockup_ids,
+        architecture_design_ids=selection.architecture_design_ids,
+        architecture_propagation_mode=selection.architecture_propagation_mode,
     )
 
     async def _execute(target_uow: PulseUnitOfWork):
@@ -623,7 +634,7 @@ async def derive_spec(
             operation=_execute,
         )
         return project_derive_spec_response(result.knowledge_mutation)
-    except ArchitectureDesignSelectionError as exc:
+    except (ArtifactResourceSelectionError, ArchitectureDesignSelectionError) as exc:
         await uow.rollback()
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -735,14 +746,21 @@ def _validate_research_decision_pagination_query(
                     "retryable": False,
                 },
             ) from exc
-    if values["offset"] < 0 or values["limit"] not in {25, 50, 100}:
+    keyset = "cursor" in request.query_params
+    if keyset:
+        valid = values["offset"] == 0 and 1 <= values["limit"] <= RESEARCH_DECISION_PAGE_LIMIT_MAX
+        limits = {"maximum_limit": RESEARCH_DECISION_PAGE_LIMIT_MAX}
+    else:
+        valid = values["offset"] >= 0 and values["limit"] in RESEARCH_DECISION_REST_PAGE_LIMITS
+        limits = {"allowed_limits": sorted(RESEARCH_DECISION_REST_PAGE_LIMITS)}
+    if not valid:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail={
                 "error_code": "invalid_pagination",
                 "message": "research_decision_pagination_invalid",
                 "retryable": False,
-                "allowed_limits": [25, 50, 100],
+                **limits,
             },
         )
 
@@ -765,7 +783,7 @@ async def append_or_supersede_research_decision(
             WriteResearchDecisionCommand(
                 board_id=None,
                 refinement_id=refinement_id,
-                expected_refinement_version=None,
+                expected_refinement_version=data.expected_refinement_version,
                 expected_head_revision=data.expected_head_revision,
                 content=data.entry.to_domain(),
                 idempotency_key=data.idempotency_key,
@@ -790,7 +808,7 @@ async def append_or_supersede_research_decision(
 
 @router.get(
     "/refinements/{refinement_id}/research-decisions",
-    response_model=ResearchDecisionOffsetListResponse,
+    response_model=ResearchDecisionListResponse | ResearchDecisionOffsetListResponse,
     dependencies=[
         Depends(_validate_research_decision_pagination_query),
     ],
@@ -800,16 +818,34 @@ async def list_research_decisions(
     offset: int = Query(0, ge=0),
     limit: int = Query(
         25,
-        json_schema_extra={"enum": [25, 50, 100]},
+        ge=1,
+        le=RESEARCH_DECISION_PAGE_LIMIT_MAX,
+        description="Offset pages accept 25, 50, or 100. Cursor pages accept the native page size range.",
     ),
+    cursor: str | None = Query(None, description="Send an empty cursor to start a keyset page."),
     ledger_id: str | None = Query(None),
     status_filter: ResearchDecisionStatus | None = Query(None, alias="status"),
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
-    """List immutable RDL entries in the frozen REST PageEnvelope."""
+    """List immutable decision entries with offset or native keyset pagination."""
 
     try:
+        actor = RESTAdapterContract.actor(user_id)
+        if cursor is not None:
+            result = await ListResearchDecisionsUseCase().execute(
+                ListResearchDecisionsCommand(
+                    board_id=None,
+                    refinement_id=refinement_id,
+                    limit=limit,
+                    cursor=decode_research_decision_cursor(cursor) if cursor.strip() else None,
+                    ledger_id=ledger_id,
+                    status=status_filter,
+                ),
+                actor=actor,
+                uow=uow,
+            )
+            return ResearchDecisionListResponse.from_domain(result.page)
         result = await ListResearchDecisionsRestUseCase().execute(
             ListResearchDecisionsRestCommand(
                 board_id=None,
@@ -819,7 +855,7 @@ async def list_research_decisions(
                 ledger_id=ledger_id,
                 status=status_filter,
             ),
-            actor=RESTAdapterContract.actor(user_id),
+            actor=actor,
             uow=uow,
         )
     except (

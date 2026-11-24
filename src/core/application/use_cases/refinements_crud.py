@@ -543,14 +543,24 @@ class DeleteRefinementUseCase:
 
 
 class DeriveSpecFromRefinementCommand:
-    __slots__ = ("refinement_id", "knowledge_propagation")
+    __slots__ = (
+        "refinement_id", "knowledge_propagation", "mockup_ids",
+        "architecture_design_ids", "architecture_propagation_mode",
+    )
 
     def __init__(
         self,
         refinement_id: str,
         knowledge_propagation: Any = None,
+        *,
+        mockup_ids: list[str] | None = None,
+        architecture_design_ids: list[str] | None = None,
+        architecture_propagation_mode: str = "copy",
     ) -> None:
         self.refinement_id = refinement_id
+        self.mockup_ids = mockup_ids
+        self.architecture_design_ids = architecture_design_ids
+        self.architecture_propagation_mode = architecture_propagation_mode
         from core.models.knowledge_propagation import new_omitted_knowledge_selection
 
         self.knowledge_propagation = (
@@ -588,6 +598,9 @@ class DeriveSpecFromRefinementUseCase:
             DeriveSpecKnowledgeV2Command(
                 command.refinement_id,
                 command.knowledge_propagation,
+                mockup_ids=command.mockup_ids,
+                architecture_design_ids=command.architecture_design_ids,
+                architecture_propagation_mode=command.architecture_propagation_mode,
             ),
             actor=actor,
             uow=uow,

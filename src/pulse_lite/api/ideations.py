@@ -1,7 +1,9 @@
 """Ideation API endpoints."""
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from core.application.artifact_propagation import ArtifactResourceSelectionError
 from core.domain.pending_qa import PendingQuestionsError
+from core.services.architecture import ArchitectureDesignSelectionError
 
 from pulse_lite.api.auth_deps import require_user
 from pulse_lite.api.deps import get_unit_of_work, get_unit_of_work_factory
@@ -508,6 +510,9 @@ async def derive_spec(
             operation=execute,
         )
         return project_derive_spec_response(result.knowledge_mutation)
+    except (ArtifactResourceSelectionError, ArchitectureDesignSelectionError) as error:
+        await uow.rollback()
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=error.to_error_dict()) from error
     except KnowledgePropagationServiceError as error:
         await rollback_and_record_knowledge_error(uow, error)
         return knowledge_propagation_error_response(error)

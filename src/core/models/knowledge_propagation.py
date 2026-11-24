@@ -147,13 +147,16 @@ def new_omitted_knowledge_selection() -> KnowledgePropagationEnvelopeV2:
 
 
 class DeriveSpecKnowledgeRequest(BaseModel):
-    """Governed refinement derivation; unknown historical fields are rejected."""
+    """Governed derivation with optional native architecture and mockup selection."""
 
     model_config = ConfigDict(extra="forbid")
 
     knowledge_propagation: KnowledgePropagationEnvelopeV2 = Field(
         default_factory=new_omitted_knowledge_selection,
     )
+    mockup_ids: list[str] | None = None
+    architecture_design_ids: list[str] | None = None
+    architecture_propagation_mode: str = "copy"
 
 
 class DeriveIdeationSpecRequest(DeriveSpecKnowledgeRequest):

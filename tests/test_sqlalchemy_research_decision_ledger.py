@@ -576,6 +576,14 @@ async def test_research_decision_list_retains_native_entries_in_rest(rig, monkey
         assert second["data"]["has_more"] is False
         assert rest["total_filtered"] == rest["total_overall"] == 3
         assert rest["items"] == first["data"]["items"] + second["data"]["items"]
+        for cursor, expected in (("", first), (first["data"]["next_cursor"], second)):
+            keyed = await client.get(path, params={"cursor": cursor, "limit": 2})
+            assert keyed.status_code == 200, keyed.text
+            assert keyed.json() == expected["data"]
+        invalid = await client.get(path, params={"cursor": "invalid", "limit": 2})
+        assert invalid.status_code == 422 and invalid.json()["detail"]["error_code"] == "validation_failed"
+        conflict = await client.get(path, params={"cursor": first["data"]["next_cursor"], "offset": 1})
+        assert conflict.status_code == 400
 
         ledger_id = rest["items"][1]["ledger_id"]
         filtered = await client.get(path, params={"ledger_id": ledger_id, "status": "open"})
@@ -603,12 +611,24 @@ async def test_research_decision_list_retains_native_entries_in_rest(rig, monkey
         supersede = {
             "operation": "supersede", "idempotency_key": "rest-supersede",
             "ledger_id": thread_id, "supersedes_entry_id": created["entry_id"],
-            "expected_head_revision": 1, "entry": {**content, "status": "investigating"},
+            "expected_head_revision": 1, "expected_refinement_version": 5,
+            "entry": {**content, "status": "investigating"},
         }
+        stale_version = await client.post(path, json={**supersede, "expected_refinement_version": 4})
+        assert stale_version.status_code == 409, stale_version.text
         response = await client.post(path, json=supersede)
         assert response.status_code == 201, response.text
         successor = response.json()
         assert successor["head_revision"] == 2 and successor["refinement_version"] == 6
+        retry = await client.post(path, json=supersede)
+        assert retry.status_code == 201 and retry.json() == {**successor, "replayed": True}
+        native_replay = json.loads(await native_mcp.okto_pulse_append_research_decision.fn(
+            board_id=BOARD_ID, refinement_id=REFINEMENT_ID, expected_refinement_version=5,
+            expected_head_revision=1, ledger_id=thread_id, supersedes_entry_id=created["entry_id"],
+            idempotency_key="rest-supersede", unknown=content["unknown"], status="investigating",
+            **content["anchor"],
+        ))
+        assert native_replay == {"outcome": "success", "data": retry.json()}
         stale = await client.post(path, json={**supersede, "idempotency_key": "rest-stale"})
         assert stale.status_code == 409, stale.text
 

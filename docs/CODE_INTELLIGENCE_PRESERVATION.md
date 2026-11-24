@@ -43,6 +43,11 @@ the original currentness rules. [Pinned fixtures and checksums](../inventory/r5-
 | `okto_pulse_append_research_decision`, `okto_pulse_list_research_decisions` | Native POST and GET `/api/v1/refinements/{refinement_id}/research-decisions`. The generic `okto_pulse_add_decision` maps separately to `pulse_decision_save`. |
 | Code Evidence links to structured decisions | Native POST `/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links` and GET the board's `code-traceability-projection` using the current Spec version. |
 
+REST research decisions accept the native cursor and explicit Refinement
+version fence. REST Spec derivation accepts the native resource selectors
+and preserves the governed Knowledge receipt.
+[Planning and derivation evidence](../inventory/r5-planning-derivation-field-parity.json).
+
 The Code Evidence REST destinations accept `Authorization: Bearer <agent-key>`
 for an active local agent assigned to the board. The selected operations cover
 investigation and evidence submissions, scoped reads and creation of a Spec
