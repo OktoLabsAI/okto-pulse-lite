@@ -1,9 +1,9 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "d0ea8a5c62df962c5065fb23774459c87f056dc0134123e4979413ed6a0f7da5",
+  "installed_openapi_canonical_sha256": "10f82bcfd0babd13189ac276b0c4911454701280195bca4fa7ac6b8bfd0c0694",
   "baseline_route_registrations": 425,
-  "installed_route_registrations": 460,
+  "installed_route_registrations": 461,
   "framework_registrations": {
     "GET:/docs": "swagger_ui_html",
     "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
@@ -15,14 +15,15 @@
     "HEAD:/redoc": "redoc_html"
   },
   "baseline_route_registrations_including_framework": 433,
-  "installed_route_registrations_including_framework": 468,
+  "installed_route_registrations_including_framework": 469,
   "preserved_registrations_outside_openapi": [
     "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
   ],
   "baseline_operations": 424,
-  "installed_operations": 459,
+  "installed_operations": 460,
   "removed_operations": [],
   "added_operations": {
+    "DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}": "M02/M14/R08/K12/K15/K17",
     "GET:/api/v1/boards/{board_id}/activity": "M02/M14/R08/K15/K17",
     "GET:/api/v1/boards/{board_id}/analytics/metrics": "M02/M10/M14/R08/K17",
     "GET:/api/v1/boards/{board_id}/architecture/schema": "M02/R08/K09/K17/A1-10",
@@ -945,7 +946,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "101e38b2ab9bfcade49092adbd0cda32efe0dc07",
-  "wheel_sha256": "4fb10ecf8b24e728f60d366dcdf773edf68f3a6d2b20d66ed46f7bad65325ed5",
+  "wheel_source_commit": "48fc387f6c1c1b9f2a7865b36f1cb07ddc773fa8",
+  "wheel_sha256": "40a031a0aeab76aa8233b067ab50be2ec80f9768408265b6e81c7c56e89531ac",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }

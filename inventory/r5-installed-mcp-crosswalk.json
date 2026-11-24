@@ -643,9 +643,7 @@
       "DELETE /api/v1/boards/{board_id}/specs/{spec_id}/dependencies/{dependency_id}"
     ],
     "okto_pulse_remove_spec_entity": [
-      "PATCH /api/v1/specs/{spec_id}",
-      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
-      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+      "DELETE /api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}"
     ],
     "okto_pulse_replace_card_knowledge_assignments": [
       "PUT /api/v1/cards/{card_id}/knowledge-assignments"
@@ -743,7 +741,8 @@
     "okto_pulse_update_spec_entity": [
       "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}",
       "PATCH /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
-      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
+      "POST /api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview"
     ],
     "okto_pulse_update_test_scenario_status": [
       "PATCH /api/v1/specs/{spec_id}/scenarios/{scenario_id}/status"
@@ -765,7 +764,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "101e38b2ab9bfcade49092adbd0cda32efe0dc07",
-  "wheel_sha256": "4fb10ecf8b24e728f60d366dcdf773edf68f3a6d2b20d66ed46f7bad65325ed5",
+  "wheel_source_commit": "48fc387f6c1c1b9f2a7865b36f1cb07ddc773fa8",
+  "wheel_sha256": "40a031a0aeab76aa8233b067ab50be2ec80f9768408265b6e81c7c56e89531ac",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }
