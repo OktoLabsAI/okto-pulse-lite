@@ -30,6 +30,8 @@ from lite_baseline_matrix import (
     CHECKLIST_TRANSPORT_EVIDENCE,
     DELIVERY_REST_TRANSPORT_TEST,
     DESIGN_SYSTEM_TRANSPORT_TEST,
+    GUIDELINE_FIELD_EVIDENCE,
+    GUIDELINE_FIELD_TOOLS,
     LIFECYCLE_MOVE_KINDS,
     LIFECYCLE_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
@@ -3321,6 +3323,172 @@ def architecture_mockup_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+# Board-scoped routes keep the Board ID in the path. The remaining entries
+# specify the native route's path, query and body fields.
+_GUIDELINE_HTTP_FIELDS = {
+    "create_guideline": ("", "", "title content tags scope"),
+    "list_guidelines": ("", "offset limit tag", ""),
+    "get_board_guidelines": ("board_id", "", ""),
+    "create_guideline_revision": ("board_id guideline_id", "", "idempotency_key patch declared_semantic_version"),
+    "list_guideline_revisions": ("board_id guideline_id", "limit cursor profile", ""),
+    "get_guideline_revision": ("board_id guideline_id revision_id", "", ""),
+    "preview_guideline_impact": (
+        "board_id guideline_id", "",
+        "proposed_priority proposed_enforcement proposed_minimum_confidence idempotency_key to_revision_id",
+    ),
+    "get_guideline_impact": ("board_id guideline_id impact_receipt_id", "", ""),
+    "list_guideline_impact_items": (
+        "board_id guideline_id impact_receipt_id", "limit cursor entity_type item_kind profile", "",
+    ),
+    "adopt_guideline_revision": ("board_id guideline_id", "", "impact_receipt_id impact_digest idempotency_key"),
+    "retire_guideline": ("board_id guideline_id", "", "status reason idempotency_key superseded_by_guideline_id"),
+    "unlink_guideline_from_board": ("board_id guideline_id", "", ""),
+    "list_default_guideline_candidates": ("", "scope template_id", ""),
+    "update_default_guideline_refs": ("template_id", "", "guideline_default_refs"),
+    "record_semantic_guideline_assessment_v2": (
+        "board_id", "", "contract_version subject_type subject_id expected_subject_version binding_id "
+        "expected_binding_revision guideline_revision_id idempotency_key confidence metric_results model_id expected_subject_edition",
+    ),
+    "list_semantic_guideline_assessments": (
+        "board_id", "limit cursor entity_type subject_id guideline_id binding_id outcome currentness profile", "",
+    ),
+    "get_current_semantic_guideline_assessment": ("board_id", "entity_type subject_id binding_id profile", ""),
+    "get_semantic_guideline_assessment": ("board_id receipt_id", "profile", ""),
+    "list_semantic_guideline_findings": (
+        "board_id", "limit cursor receipt_id guideline_id binding_id metric_id entity_type subject_id outcome profile", "",
+    ),
+    "list_semantic_guideline_waivers": (
+        "board_id", "evaluated_at limit cursor finding_id metric_result_id receipt_id guideline_id binding_id "
+        "metric_id entity_type subject_id status profile", "",
+    ),
+    "get_semantic_guideline_waiver": ("board_id waiver_id", "evaluated_at profile", ""),
+    "list_semantic_guideline_waiver_events": ("board_id waiver_id", "", ""),
+    "request_semantic_guideline_waiver": (
+        "board_id", "", "metric_result_id finding_id receipt_id justification evidence_refs idempotency_key expires_at",
+    ),
+    "review_semantic_guideline_waiver": (
+        "board_id waiver_id", "", "decision reason evidence_refs expected_waiver_revision idempotency_key",
+    ),
+    "revalidate_semantic_guideline_waiver": (
+        "board_id waiver_id", "", "expected_waiver_revision evaluated_at idempotency_key",
+    ),
+    "revoke_semantic_guideline_waiver": (
+        "board_id waiver_id", "", "reason evidence_refs expected_waiver_revision idempotency_key",
+    ),
+}
+_GUIDELINE_HTTP_RULES = {
+    "create_guideline": [
+        "Omit body.board_id for the global catalog. For inline scope, send the Board ID and scope=inline. Trim tags and drop empty entries.",
+        "The response contains the persisted native record and immutable initial revision identity.",
+    ],
+    "list_guidelines": [
+        "Pass offset, limit and optional tag. The native response is an array; derive the legacy count from its length.",
+    ],
+    "get_board_guidelines": [
+        "The ordered REST response is the native binding array; derive the legacy count from its length.",
+        "The Lite context page gives priority, selection reason and the immutable content reference for each active binding.",
+    ],
+    "create_guideline_revision": [
+        "Publish partial title, content and tags fields. Omit patch.metrics under A1-13; existing definitions carry forward.",
+        "Keep the idempotency key across retries. The response contains native version classification and the immutable revision.",
+    ],
+    "preview_guideline_impact": [
+        "Existing historical overrides carry forward into the sealed receipt. A1-13 removes new override input.",
+        "The output receipt retains the digest and effective threshold map. Reuse the idempotency key for exact replay.",
+    ],
+    "adopt_guideline_revision": [
+        "Pass the immutable impact receipt ID and digest. Reuse the key for exact replay. REST returns the receipt and applied binding.",
+        "The Lite project adopt action uses the same receipt and takes the current project revision and a stable request ID.",
+    ],
+    "retire_guideline": [
+        "Omit retirement_id to use the native deterministic identity from the Board and idempotency key.",
+        "An explicit retirement_id remains supported. A superseded record requires a valid successor. Historical revision reads remain available.",
+    ],
+    "unlink_guideline_from_board": [
+        "HTTP 204 removes the active link and the catalog identity and revisions remain readable.",
+        "The Lite project unlink action takes the current project revision and a stable request ID.",
+    ],
+    "list_default_guideline_candidates": [
+        "Use scope=global by default. Omit template_id to resolve the active template. The output separates head and pinned revision.",
+    ],
+    "update_default_guideline_refs": [
+        "Send exact immutable global pins. Each requires guideline_id, revision_id, revision_number, semantic_version and revision_digest.",
+        "Priority defaults to zero. Preserve a template ID on draft edits; the active template uses copy-on-write and returns the effective version.",
+    ],
+    "record_semantic_guideline_assessment_v2": [
+        "Keep the v2 metric, pinpoint and evidence shapes. The server derives assessor, receipt identity and currentness.",
+        "Lifecycle subjects require the current expected_subject_edition as well as expected_subject_version and binding revision.",
+    ],
+    "get_semantic_guideline_assessment": [
+        "The historical REST receipt projection uses assessment.validation_edition for the native subject_edition.",
+    ],
+    "list_semantic_guideline_assessments": [
+        "The REST history projection uses items[].validation_edition for the native subject_edition when present.",
+    ],
+    "request_semantic_guideline_waiver": [
+        "Omission and null mean no requested expiry. Pass the exact finding, metric result and receipt IDs and native evidence references.",
+        "REST returns the waiver ID, status and scope digest. Read the waiver and its events for the mutation records.",
+        "The requested exception preserves its native identity on exact retry.",
+    ],
+}
+
+
+def guideline_field_mapping(name: str, before: set[str]) -> dict:
+    path_fields, query_fields, body_fields = _GUIDELINE_HTTP_FIELDS[name]
+    fields = {
+        field: f"{place}.{field}"
+        for place, names in (("path", path_fields), ("query", query_fields), ("body", body_fields))
+        for field in names.split()
+    }
+    if "board_id" not in fields:
+        fields["board_id"] = (
+            "body.board_id for inline scope; REST authenticates the global catalog independently."
+            if name == "create_guideline" else "Legacy Board authentication context; the REST catalog uses the local principal."
+        )
+    if "profile" in fields:
+        fields["profile"] = "query.projection"
+    if name in {"get_guideline_impact", "list_guideline_impact_items"}:
+        fields["impact_receipt_id"] = "path.receipt_id"
+    if "semantic_guideline" in name and "entity_type" in fields:
+        fields["entity_type"] = "query.subject_type"
+    if name == "preview_guideline_impact":
+        fields["proposed_metric_threshold_overrides"] = "A1-13 removes new overrides; native REST inherits the active historical values."
+    if before != fields.keys():
+        raise ValueError(f"Incomplete Guideline mapping for {name}: {sorted(before ^ fields.keys())}")
+
+    lite = {}
+    if name == "get_board_guidelines":
+        lite = {
+            "lite_field_mapping": {"board_id": "board_id"},
+            "lite_selectors": {"target_type": "context"},
+            "lite_result_mapping": {
+                "board_id": "result.board_id", "count": "Count all pages of result.effective_guidelines.",
+                "guidelines": "result.effective_guidelines with immutable revision references; REST returns full records",
+            },
+        }
+    elif name == "unlink_guideline_from_board":
+        lite = {
+            "lite_field_mapping": {"board_id": "board_id", "guideline_id": "patch.guidelines[0].guideline_id"},
+            "lite_selectors": {"patch.guidelines[0].action": "unlink"},
+            "lite_added_required_fields": {
+                "expected_revision": "Current Board revision from pulse_read with profile=project.",
+                "request_id": "Stable identity for exact replay.",
+            },
+        }
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    rules = list(_GUIDELINE_HTTP_RULES.get(name, []))
+    if name in {"list_semantic_guideline_assessments", "list_semantic_guideline_findings", "list_semantic_guideline_waivers"}:
+        rules.append("The REST page returns records, has_more and next_cursor. Keep the applied request limit for the legacy limit field.")
+    if name in {"review_semantic_guideline_waiver", "revoke_semantic_guideline_waiver"}:
+        rules.append("REST returns the current waiver ID, revision, status and replay flag. Read the waiver and its events for the mutation records.")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)],
+        "rest_field_mapping": fields, "transport_rules": rules,
+        "verification": GUIDELINE_FIELD_EVIDENCE, **lite,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3440,6 +3608,8 @@ def main() -> None:
             diffs[name].update(conversation_mapping(short_name, before))
         if short_name in ARCHITECTURE_MOCKUP_FIELD_TOOLS:
             diffs[name].update(architecture_mockup_mapping(short_name, before))
+        if short_name in GUIDELINE_FIELD_TOOLS:
+            diffs[name].update(guideline_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

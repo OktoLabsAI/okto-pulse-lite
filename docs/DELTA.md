@@ -265,6 +265,12 @@ for unsuccessful responses. The original route, schema and validation guards
 apply.
 [Paired Guideline verification](../inventory/r5-guidelines-parity-verification.json).
 
+The retirement REST body accepts an omitted `retirement_id`. The REST and
+native MCP handlers resolve the same deterministic ID from the Board and
+idempotency key through the shared policy use-case module. The waiver
+request body treats omitted `expires_at` like explicit null. Both routes
+still accept explicit values. [Installed Guideline contract evidence](../inventory/r5-guideline-field-parity.json).
+
 ## MCP preparation and progress
 
 Eight versioned guide bodies, their byte budgets and content hashes are in

@@ -251,14 +251,19 @@ head leaves the Board on its pinned revision until adoption succeeds.
 
 | Legacy tools | Contract mapping |
 |---|---|
+| `create_guideline` | `POST /api/v1/guidelines` takes title, content, tags and scope. Use `scope=inline` with the Board ID for a Board-owned Guideline. Global creation uses the authenticated catalogue. |
 | `list_guidelines`, `get_board_guidelines` | The global REST catalog takes `offset`, `limit` and `tag`. Its authentication is local and it returns the records as an array. The Board REST array includes ordered global and inline bindings with full revision content. |
+| `create_guideline_revision` | Post the partial title, content and tags patch, declared semantic version and idempotency key to the Board revision collection. Under A1-13, existing metric definitions carry forward on the new revision. |
 | `list_guideline_revisions`, `get_guideline_revision` | The Board paths bind the Guideline ID and, on detail, the exact revision ID. The list takes the native cursor and limit and uses `projection` for the legacy `profile`. |
 | `preview_guideline_impact`, `get_guideline_impact`, `list_guideline_impact_items` | The preview accepts priority, enforcement, confidence, optional target revision and idempotency key. A1-13 preserves the effective threshold map in the sealed response. REST uses `receipt_id` for `impact_receipt_id` on reads and `projection` for `profile` on the filtered item list. |
-| `adopt_guideline_revision`, `unlink_guideline_from_board`, `retire_guideline` | REST adoption takes the receipt ID, digest and idempotency key. The Lite project `adopt` uses the same receipt and requires the current project revision and a request ID. REST `DELETE` and Lite `unlink` remove the active Board link. REST retirement takes the caller's stable `retirement_id`, where the legacy MCP generated one from its request. The retirement record is terminal and the revision history stays readable. |
+| `adopt_guideline_revision`, `unlink_guideline_from_board`, `retire_guideline` | REST adoption takes the receipt ID, digest and idempotency key. The Lite project `adopt` uses the same receipt and requires the current project revision and a request ID. REST `DELETE` and Lite `unlink` remove the active Board link. REST retirement accepts an explicit `retirement_id` or issues the native ID from the Board and idempotency key. The retirement record is terminal and the revision history stays readable. |
+| `list_default_guideline_candidates`, `update_default_guideline_refs` | Read the default catalogue with optional scope and template ID. Post exact immutable revision pins to the template's `guidelines` route. Updating an active template creates a new version. |
 | `record_semantic_guideline_assessment_v2` | The REST v2 submission keeps the closed subject, binding, revision, confidence and metric draft fields. The Core derives the assessor, currentness and result identity. |
-| `get_current_semantic_guideline_assessment`, `get_semantic_guideline_assessment`, `list_semantic_guideline_assessments`, `list_semantic_guideline_findings` | REST uses `subject_type` for `entity_type` and `projection` for `profile`. The receipt path, the subject and binding selector and the filtered page routes preserve their respective native projections. |
+| `get_current_semantic_guideline_assessment`, `get_semantic_guideline_assessment`, `list_semantic_guideline_assessments`, `list_semantic_guideline_findings` | REST uses `subject_type` for `entity_type` and `projection` for `profile`. The historical assessment projections use `validation_edition` for the MCP `subject_edition`. The current v2 response keeps `subject_edition`. |
+| Semantic Guideline waivers | The Board `policy-waivers` collection accepts the original finding, metric result, receipt and evidence references. Omitted expiry and explicit null follow the same rule. Read and list at the requested `evaluated_at`. Review, revalidation and revocation keep the current waiver revision and idempotency key in the body. |
 
 [Guideline transport comparison](../inventory/r5-guideline-transport-parity.json).
+[Guideline field mappings](../inventory/r5-guideline-field-parity.json).
 
 ## Design System catalog and board pins
 

@@ -2,8 +2,8 @@
   "total_inventory": 30338,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26459,
-    "MODIFY": 3876,
+    "KEEP": 26457,
+    "MODIFY": 3878,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2021,10 +2021,11 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions": {
@@ -2040,9 +2041,10 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": {
@@ -4249,7 +4251,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/policy_governance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/presets.py": {
       "disposition": "MODIFY",
@@ -5210,7 +5214,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/policy_governance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/project_structure.py": {
       "disposition": "MODIFY",
@@ -6770,7 +6776,9 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/policy_governance_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/projection_envelope.py": {
       "disposition": "MODIFY",
@@ -27016,7 +27024,9 @@
     },
     "files:community:src/okto_pulse/community/api/policy_governance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/presets.py": {
       "disposition": "MODIFY",
@@ -33669,7 +33679,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/policy_governance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/project_structure.py": {
       "disposition": "MODIFY",
@@ -35252,7 +35264,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/policy_governance_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/projection_envelope.py": {
       "disposition": "MODIFY",
@@ -48731,7 +48745,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_annotate_mockup": {
@@ -48921,13 +48936,15 @@
     "mcp_tools:core:okto_pulse_create_guideline": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_guideline_revision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_ideation": {
@@ -49226,7 +49243,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_card": {
@@ -49300,7 +49318,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_decision_reviews": {
@@ -49335,14 +49354,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_guideline_revision": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_ideation": {
@@ -49474,13 +49495,15 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_semantic_guideline_waiver": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_spec": {
@@ -49933,7 +49956,8 @@
     "mcp_tools:core:okto_pulse_list_default_guideline_candidates": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_design_systems": {
@@ -49947,21 +49971,24 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_guideline_revisions": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_guidelines": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_implementation_targets": {
@@ -50043,26 +50070,30 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_semantic_guideline_findings": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_semantic_guideline_waiver_events": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_semantic_guideline_waivers": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_snapshots": {
@@ -50179,7 +50210,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_record_ambiguity_assessment": {
@@ -50213,7 +50245,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_refresh_card_knowledge_assignments": {
@@ -50254,7 +50287,8 @@
     "mcp_tools:core:okto_pulse_request_semantic_guideline_waiver": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_requeue_persisted_delivery_readiness": {
@@ -50301,25 +50335,29 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_revalidate_semantic_guideline_waiver": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_review_semantic_guideline_waiver": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_revoke_semantic_guideline_waiver": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_set_code_evidence_disposition": {
@@ -50442,7 +50480,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-transport-parity.json"
+        "inventory/r5-guideline-transport-parity.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_architecture_design": {
@@ -50469,7 +50508,8 @@
     "mcp_tools:core:okto_pulse_update_default_guideline_refs": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-guideline-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_design_system": {

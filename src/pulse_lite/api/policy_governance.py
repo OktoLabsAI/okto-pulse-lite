@@ -67,6 +67,7 @@ from pulse_lite.inbound.physical_identity import (
     validate_community_board_id,
 )
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.application.use_cases.policy_governance import guideline_retirement_id
 from core.domain.guideline_compliance import (
     GuidelineRevisionListItem as CoreGuidelineRevisionListItem,
     PolicyCursorCodec,
@@ -621,7 +622,8 @@ class CreateGuidelineRevisionRequest(_ClosedModel):
 
 
 class RetireGuidelineRequest(_ClosedModel):
-    retirement_id: str = Field(
+    retirement_id: str | None = Field(
+        default=None,
         min_length=1,
         max_length=GUIDELINE_RETIREMENT_ID_MAX_LENGTH,
     )
@@ -805,7 +807,7 @@ class RequestSemanticWaiverRequest(_ClosedModel):
     )
     justification: str = Field(min_length=1)
     evidence_refs: list[SemanticEvidenceRefRequest] = Field(min_length=1)
-    expires_at: datetime | None
+    expires_at: datetime | None = None
     idempotency_key: str = Field(
         min_length=1,
         max_length=POLICY_IDEMPOTENCY_KEY_MAX_LENGTH,
@@ -2207,6 +2209,7 @@ async def retire_guideline(
             "board_id": board_id,
             "guideline_id": guideline_id,
             **data.model_dump(mode="python"),
+            "retirement_id": data.retirement_id or guideline_retirement_id(board_id, data.idempotency_key),
         },
         principal=principal,
         board_id=board_id,

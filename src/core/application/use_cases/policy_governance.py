@@ -80,6 +80,14 @@ from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 Clock = Callable[[], datetime]
 IdFactory = Callable[[str, str], str]
 
+_RETIREMENT_ID_NAMESPACE = uuid.UUID("dd3e22d4-c700-5e18-a5f6-ce7fa2ff27ad")
+
+
+def guideline_retirement_id(board_id: str, idempotency_key: str) -> str:
+    """Preserve the retirement identity issued by the native MCP command."""
+    return str(uuid.uuid5(_RETIREMENT_ID_NAMESPACE, f"guideline-retirement:{board_id}:{idempotency_key}"))
+
+
 _READ_SHARES = None
 _WRITE_SHARES = frozenset({"editor", "admin"})
 

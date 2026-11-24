@@ -862,6 +862,25 @@ ARCHITECTURE_MOCKUP_FIELD_TOOLS = {
     "add_screen_mockup", "update_screen_mockup", "list_screen_mockups", "delete_screen_mockup",
     "annotate_mockup", "copy_mockups_to_card",
 }
+GUIDELINE_FIELD_EVIDENCE = "inventory/r5-guideline-field-parity.json"
+GUIDELINE_FIELD_TOOLS = {
+    "create_guideline", "list_guidelines", "get_board_guidelines", "create_guideline_revision",
+    "list_guideline_revisions", "get_guideline_revision", "preview_guideline_impact", "get_guideline_impact",
+    "list_guideline_impact_items", "adopt_guideline_revision", "retire_guideline", "unlink_guideline_from_board",
+    "list_default_guideline_candidates", "update_default_guideline_refs", "record_semantic_guideline_assessment_v2",
+    "list_semantic_guideline_assessments", "get_current_semantic_guideline_assessment",
+    "get_semantic_guideline_assessment", "list_semantic_guideline_findings", "list_semantic_guideline_waivers",
+    "get_semantic_guideline_waiver", "list_semantic_guideline_waiver_events", "request_semantic_guideline_waiver",
+    "review_semantic_guideline_waiver", "revalidate_semantic_guideline_waiver", "revoke_semantic_guideline_waiver",
+}
+GUIDELINE_COMPAT_REST_DELTAS = {
+    "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": (
+        "M02/R08/A1-12", "Allow omission of retirement_id and issue the original deterministic MCP identity.",
+    ),
+    "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers": (
+        "M02/R08/A1-12", "Treat omitted expires_at as the native nullable default on waiver requests.",
+    ),
+}
 LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
         "thread_records", "M02/R08/K12/K15/K17",
@@ -1343,6 +1362,11 @@ VERIFIED_REST_DESTINATIONS = {
         "global catalog with offset, limit and tag; REST returns the native list",
         GUIDELINE_TRANSPORT_TEST,
     ),
+    "create_guideline": (
+        ("POST:/api/v1/guidelines",),
+        "native global and inline creation with the immutable initial revision",
+        GUIDELINE_FIELD_EVIDENCE,
+    ),
     "get_board_guidelines": (
         (f"GET:{BOARD_GUIDELINES_PATH}",),
         "ordered exact-revision global and inline bindings; the Lite context carries each pinned ID, digest and selection reason",
@@ -1352,6 +1376,11 @@ VERIFIED_REST_DESTINATIONS = {
         (f"GET:{GUIDELINE_POLICY_PATH}/revisions",),
         "immutable revision keyset with summary and detail projections",
         GUIDELINE_TRANSPORT_TEST,
+    ),
+    "create_guideline_revision": (
+        (f"POST:{GUIDELINE_POLICY_PATH}/revisions",),
+        "native semantic revision publishing with replay; metric definitions are read-only under A1-13",
+        GUIDELINE_FIELD_EVIDENCE,
     ),
     "get_guideline_revision": (
         (f"GET:{GUIDELINE_POLICY_PATH}/revisions/{{revision_id}}",),
@@ -1387,6 +1416,16 @@ VERIFIED_REST_DESTINATIONS = {
         (f"DELETE:{GUIDELINE_POLICY_PATH}",),
         "native unlink, with the same active binding removal through Lite project save and continued historical revision reads",
         GUIDELINE_TRANSPORT_TEST,
+    ),
+    "list_default_guideline_candidates": (
+        ("GET:/api/v1/guidelines/default-candidates",),
+        "native defaults eligibility, head and exact pinned revision",
+        GUIDELINE_FIELD_EVIDENCE,
+    ),
+    "update_default_guideline_refs": (
+        ("POST:/api/v1/default-board-configurations/{template_id}/guidelines",),
+        "native exact default pins and active-template copy-on-write",
+        GUIDELINE_FIELD_EVIDENCE,
     ),
     "record_semantic_guideline_assessment_v2": (
         (f"POST:{SEMANTIC_ASSESSMENT_PATH}/v2",),
@@ -3015,9 +3054,20 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/me.py"): ("M14/R04", "Describe the local operator projection while retaining the REST response schema."),
     ("community", "src/okto_pulse/community/api/ideations.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions."),
     ("community", "src/okto_pulse/community/api/refinements.py"): ("M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Refinement transitions."),
-    ("community", "src/okto_pulse/community/api/policy_governance.py"): ("A1-13", "Close revision, import and impact preview requests to metric authoring. Adopt inherited thresholds and retain historical response fields."),
+    ("community", "src/okto_pulse/community/api/policy_governance.py"): (
+        "M02/R08/A1-12/A1-13",
+        "Close revision, import and impact preview requests to metric authoring. Adopt inherited thresholds and retain "
+        "historical response fields. Accept the native omission defaults for retirement identity and waiver expiry.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/guideline_import_export.py"): ("A1-13", "Reject imports containing metric definitions and preserve local metrics on a same-identity text import."),
-    ("core", "src/okto_pulse/core/application/use_cases/policy_governance.py"): ("A1-13", "Allow transports to inherit active legacy thresholds and enforce them during adoption."),
+    ("core", "src/okto_pulse/core/application/use_cases/policy_governance.py"): (
+        "M02/R08/A1-12/A1-13",
+        "Allow transports to inherit active legacy thresholds and enforce them during adoption. "
+        "Share the deterministic native retirement identity with REST.",
+    ),
+    ("core", "src/okto_pulse/core/mcp/policy_governance_tools.py"): (
+        "M01/M02/R08/A1-12", "Use the same deterministic retirement identity helper as REST.",
+    ),
     ("community", "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx"): ("A1-13", "Restrict import to context-only v3 packages and retain export of legacy definitions."),
     ("community", "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx"): ("A1-13", "Verify historical export and rejection of a mixed file selection before any import request."),
     ("community", "frontend/src/services/policy-governance-api.ts"): ("A1-13", "Use the context-only import request type and the full historical export response type."),
@@ -3329,6 +3379,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {CONVERSATION_EVIDENCE}"
         if name in ARCHITECTURE_MOCKUP_FIELD_TOOLS:
             verification += f"; {ARCHITECTURE_MOCKUP_FIELD_EVIDENCE}"
+        if name in GUIDELINE_FIELD_TOOLS and GUIDELINE_FIELD_EVIDENCE not in verification:
+            verification += f"; {GUIDELINE_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3479,6 +3531,9 @@ def bind_api_clients(routes: list[dict]) -> None:
 
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
+        return
+    if delta := GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"]):
+        entry.update(disposition="MODIFY", authority=delta[0], justification=delta[1])
         return
     if entry["id"] == SCENARIO_EXECUTION_ROUTE_ID:
         entry.update(disposition="MODIFY", authority=SCENARIO_REPLAY_DELTA[0], justification=SCENARIO_REPLAY_DELTA[1])

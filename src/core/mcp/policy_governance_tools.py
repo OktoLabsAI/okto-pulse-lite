@@ -162,7 +162,6 @@ PolicyWaiverStatusValue = Literal[
     "expired",
 ]
 PolicyWaiverDecisionValue = Literal["approve", "reject"]
-_SERVER_ID_NAMESPACE = uuid.UUID("dd3e22d4-c700-5e18-a5f6-ce7fa2ff27ad")
 
 
 class _ClosedInput(BaseModel):
@@ -265,15 +264,6 @@ class SemanticMetricAssessmentV2Input(_ClosedInput):
     pinpoints: list[SemanticPinpointV2Input] = Field(
         min_length=1,
         max_length=200,
-    )
-
-
-def _server_id(kind: str, board_id: str, idempotency_key: str) -> str:
-    return str(
-        uuid.uuid5(
-            _SERVER_ID_NAMESPACE,
-            f"{kind}:{board_id}:{idempotency_key}",
-        )
     )
 
 
@@ -788,6 +778,7 @@ def register_policy_governance_tools(
             RetireGuidelineCommand,
             RetireGuidelineUseCase,
         )
+        from core.application.use_cases.policy_governance import guideline_retirement_id
         from core.domain.guideline_policy import (
             GuidelineLifecycleStatus,
         )
@@ -800,11 +791,7 @@ def register_policy_governance_tools(
             command = RetireGuidelineCommand(
                 board_id=board_id,
                 guideline_id=guideline_id,
-                retirement_id=_server_id(
-                    "guideline-retirement",
-                    board_id,
-                    idempotency_key,
-                ),
+                retirement_id=guideline_retirement_id(board_id, idempotency_key),
                 status=GuidelineLifecycleStatus(status),
                 reason=reason,
                 idempotency_key=idempotency_key,

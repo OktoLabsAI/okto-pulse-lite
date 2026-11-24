@@ -1857,15 +1857,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "guideline_id",
-      "idempotency_key",
-      "impact_digest",
-      "impact_receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/adoptions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "impact_receipt_id": "body.impact_receipt_id",
+      "impact_digest": "body.impact_digest",
+      "idempotency_key": "body.idempotency_key"
+    },
+    "transport_rules": [
+      "Pass the immutable impact receipt ID and digest. Reuse the key for exact replay. REST returns the receipt and applied binding.",
+      "The Lite project adopt action uses the same receipt and takes the current project revision and a stable request ID."
+    ]
   },
   "okto_pulse_annotate_mockup": {
     "destination": "REST/UI-only",
@@ -4389,15 +4400,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "content",
-      "scope",
-      "tags",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/guidelines"
+      }
+    ],
+    "rest_field_mapping": {
+      "title": "body.title",
+      "content": "body.content",
+      "tags": "body.tags",
+      "scope": "body.scope",
+      "board_id": "body.board_id for inline scope; REST authenticates the global catalog independently."
+    },
+    "transport_rules": [
+      "Omit body.board_id for the global catalog. For inline scope, send the Board ID and scope=inline. Trim tags and drop empty entries.",
+      "The response contains the persisted native record and immutable initial revision identity."
+    ]
   },
   "okto_pulse_create_guideline_revision": {
     "destination": "REST/UI-only",
@@ -4573,15 +4595,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "declared_semantic_version",
-      "guideline_id",
-      "idempotency_key",
-      "patch"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "idempotency_key": "body.idempotency_key",
+      "patch": "body.patch",
+      "declared_semantic_version": "body.declared_semantic_version"
+    },
+    "transport_rules": [
+      "Publish partial title, content and tags fields. Omit patch.metrics under A1-13; existing definitions carry forward.",
+      "Keep the idempotency key across retries. The response contains native version classification and the immutable revision."
+    ]
   },
   "okto_pulse_create_ideation": {
     "destination": "pulse_discovery_save",
@@ -7216,7 +7249,31 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/guidelines"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id"
+    },
+    "transport_rules": [
+      "The ordered REST response is the native binding array; derive the legacy count from its length.",
+      "The Lite context page gives priority, selection reason and the immutable content reference for each active binding."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id"
+    },
+    "lite_selectors": {
+      "target_type": "context"
+    },
+    "lite_result_mapping": {
+      "board_id": "result.board_id",
+      "count": "Count all pages of result.effective_guidelines.",
+      "guidelines": "result.effective_guidelines with immutable revision references; REST returns full records"
+    }
   },
   "okto_pulse_get_card": {
     "destination": "pulse_read",
@@ -7730,15 +7787,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "binding_id",
-      "board_id",
-      "entity_type",
-      "profile",
-      "subject_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/semantic-guideline-assessments/current"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "entity_type": "query.subject_type",
+      "subject_id": "query.subject_id",
+      "binding_id": "query.binding_id",
+      "profile": "query.projection"
+    },
+    "transport_rules": []
   },
   "okto_pulse_get_decision_reviews": {
     "destination": "REST/UI-only",
@@ -8048,13 +8113,21 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "guideline_id",
-      "impact_receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "impact_receipt_id": "path.receipt_id"
+    },
+    "transport_rules": []
   },
   "okto_pulse_get_guideline_revision": {
     "destination": "REST/UI-only",
@@ -8089,13 +8162,21 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "guideline_id",
-      "revision_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions/{revision_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "revision_id": "path.revision_id"
+    },
+    "transport_rules": []
   },
   "okto_pulse_get_ideation": {
     "destination": "pulse_read",
@@ -9040,13 +9121,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "profile",
-      "receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/semantic-guideline-assessments/{receipt_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "receipt_id": "path.receipt_id",
+      "profile": "query.projection"
+    },
+    "transport_rules": [
+      "The historical REST receipt projection uses assessment.validation_edition for the native subject_edition."
+    ]
   },
   "okto_pulse_get_semantic_guideline_waiver": {
     "destination": "REST/UI-only",
@@ -9089,14 +9180,22 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evaluated_at",
-      "profile",
-      "waiver_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "waiver_id": "path.waiver_id",
+      "evaluated_at": "query.evaluated_at",
+      "profile": "query.projection"
+    },
+    "transport_rules": []
   },
   "okto_pulse_get_spec": {
     "destination": "pulse_read",
@@ -13295,13 +13394,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "scope",
-      "template_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/guidelines/default-candidates"
+      }
+    ],
+    "rest_field_mapping": {
+      "scope": "query.scope",
+      "template_id": "query.template_id",
+      "board_id": "Legacy Board authentication context; the REST catalog uses the local principal."
+    },
+    "transport_rules": [
+      "Use scope=global by default. Omit template_id to resolve the active template. The output separates head and pinned revision."
+    ]
   },
   "okto_pulse_list_design_systems": {
     "destination": "REST/UI-only",
@@ -13446,18 +13555,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "cursor",
-      "entity_type",
-      "guideline_id",
-      "impact_receipt_id",
-      "item_kind",
-      "limit",
-      "profile"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews/{receipt_id}/items"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "impact_receipt_id": "path.receipt_id",
+      "limit": "query.limit",
+      "cursor": "query.cursor",
+      "entity_type": "query.entity_type",
+      "item_kind": "query.item_kind",
+      "profile": "query.projection"
+    },
+    "transport_rules": []
   },
   "okto_pulse_list_guideline_revisions": {
     "destination": "REST/UI-only",
@@ -13513,15 +13630,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "cursor",
-      "guideline_id",
-      "limit",
-      "profile"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/revisions"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "limit": "query.limit",
+      "cursor": "query.cursor",
+      "profile": "query.projection"
+    },
+    "transport_rules": []
   },
   "okto_pulse_list_guidelines": {
     "destination": "REST/UI-only",
@@ -13553,14 +13678,24 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "limit",
-      "offset",
-      "tag"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/guidelines"
+      }
+    ],
+    "rest_field_mapping": {
+      "offset": "query.offset",
+      "limit": "query.limit",
+      "tag": "query.tag",
+      "board_id": "Legacy Board authentication context; the REST catalog uses the local principal."
+    },
+    "transport_rules": [
+      "Pass offset, limit and optional tag. The native response is an array; derive the legacy count from its length."
+    ]
   },
   "okto_pulse_list_implementation_targets": {
     "destination": "REST/UI-only",
@@ -14433,20 +14568,31 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "binding_id",
-      "board_id",
-      "currentness",
-      "cursor",
-      "entity_type",
-      "guideline_id",
-      "limit",
-      "outcome",
-      "profile",
-      "subject_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/semantic-guideline-assessments"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "limit": "query.limit",
+      "cursor": "query.cursor",
+      "entity_type": "query.subject_type",
+      "subject_id": "query.subject_id",
+      "guideline_id": "query.guideline_id",
+      "binding_id": "query.binding_id",
+      "outcome": "query.outcome",
+      "currentness": "query.currentness",
+      "profile": "query.projection"
+    },
+    "transport_rules": [
+      "The REST history projection uses items[].validation_edition for the native subject_edition when present.",
+      "The REST page returns records, has_more and next_cursor. Keep the applied request limit for the legacy limit field."
+    ]
   },
   "okto_pulse_list_semantic_guideline_findings": {
     "destination": "REST/UI-only",
@@ -14596,21 +14742,31 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "binding_id",
-      "board_id",
-      "cursor",
-      "entity_type",
-      "guideline_id",
-      "limit",
-      "metric_id",
-      "outcome",
-      "profile",
-      "receipt_id",
-      "subject_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/semantic-guideline-findings"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "limit": "query.limit",
+      "cursor": "query.cursor",
+      "receipt_id": "query.receipt_id",
+      "guideline_id": "query.guideline_id",
+      "binding_id": "query.binding_id",
+      "metric_id": "query.metric_id",
+      "entity_type": "query.subject_type",
+      "subject_id": "query.subject_id",
+      "outcome": "query.outcome",
+      "profile": "query.projection"
+    },
+    "transport_rules": [
+      "The REST page returns records, has_more and next_cursor. Keep the applied request limit for the legacy limit field."
+    ]
   },
   "okto_pulse_list_semantic_guideline_waiver_events": {
     "destination": "REST/UI-only",
@@ -14639,12 +14795,20 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "waiver_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/events"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "waiver_id": "path.waiver_id"
+    },
+    "transport_rules": []
   },
   "okto_pulse_list_semantic_guideline_waivers": {
     "destination": "REST/UI-only",
@@ -14828,24 +14992,34 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "binding_id",
-      "board_id",
-      "cursor",
-      "entity_type",
-      "evaluated_at",
-      "finding_id",
-      "guideline_id",
-      "limit",
-      "metric_id",
-      "metric_result_id",
-      "profile",
-      "receipt_id",
-      "status",
-      "subject_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/policy-waivers"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "evaluated_at": "query.evaluated_at",
+      "limit": "query.limit",
+      "cursor": "query.cursor",
+      "finding_id": "query.finding_id",
+      "metric_result_id": "query.metric_result_id",
+      "receipt_id": "query.receipt_id",
+      "guideline_id": "query.guideline_id",
+      "binding_id": "query.binding_id",
+      "metric_id": "query.metric_id",
+      "entity_type": "query.subject_type",
+      "subject_id": "query.subject_id",
+      "status": "query.status",
+      "profile": "query.projection"
+    },
+    "transport_rules": [
+      "The REST page returns records, has_more and next_cursor. Keep the applied request limit for the legacy limit field."
+    ]
   },
   "okto_pulse_list_snapshots": {
     "destination": "REST/UI-only",
@@ -16370,18 +16544,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "guideline_id",
-      "idempotency_key",
-      "proposed_enforcement",
-      "proposed_metric_threshold_overrides",
-      "proposed_minimum_confidence",
-      "proposed_priority",
-      "to_revision_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/impact-previews"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "proposed_priority": "body.proposed_priority",
+      "proposed_enforcement": "body.proposed_enforcement",
+      "proposed_minimum_confidence": "body.proposed_minimum_confidence",
+      "idempotency_key": "body.idempotency_key",
+      "to_revision_id": "body.to_revision_id",
+      "proposed_metric_threshold_overrides": "A1-13 removes new overrides; native REST inherits the active historical values."
+    },
+    "transport_rules": [
+      "Existing historical overrides carry forward into the sealed receipt. A1-13 removes new override input.",
+      "The output receipt retains the digest and effective threshold map. Reuse the idempotency key for exact replay."
+    ]
   },
   "okto_pulse_record_ambiguity_assessment": {
     "destination": "REST/UI-only",
@@ -18879,23 +19064,34 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "binding_id",
-      "board_id",
-      "confidence",
-      "contract_version",
-      "expected_binding_revision",
-      "expected_subject_edition",
-      "expected_subject_version",
-      "guideline_revision_id",
-      "idempotency_key",
-      "metric_results",
-      "model_id",
-      "subject_id",
-      "subject_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/semantic-guideline-assessments/v2"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "contract_version": "body.contract_version",
+      "subject_type": "body.subject_type",
+      "subject_id": "body.subject_id",
+      "expected_subject_version": "body.expected_subject_version",
+      "binding_id": "body.binding_id",
+      "expected_binding_revision": "body.expected_binding_revision",
+      "guideline_revision_id": "body.guideline_revision_id",
+      "idempotency_key": "body.idempotency_key",
+      "confidence": "body.confidence",
+      "metric_results": "body.metric_results",
+      "model_id": "body.model_id",
+      "expected_subject_edition": "body.expected_subject_edition"
+    },
+    "transport_rules": [
+      "Keep the v2 metric, pinpoint and evidence shapes. The server derives assessor, receipt identity and currentness.",
+      "Lifecycle subjects require the current expected_subject_edition as well as expected_subject_version and binding revision."
+    ]
   },
   "okto_pulse_refresh_card_knowledge_assignments": {
     "destination": "REST/UI-only",
@@ -19325,18 +19521,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evidence_refs",
-      "expires_at",
-      "finding_id",
-      "idempotency_key",
-      "justification",
-      "metric_result_id",
-      "receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/policy-waivers"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "metric_result_id": "body.metric_result_id",
+      "finding_id": "body.finding_id",
+      "receipt_id": "body.receipt_id",
+      "justification": "body.justification",
+      "evidence_refs": "body.evidence_refs",
+      "idempotency_key": "body.idempotency_key",
+      "expires_at": "body.expires_at"
+    },
+    "transport_rules": [
+      "Omission and null mean no requested expiry. Pass the exact finding, metric result and receipt IDs and native evidence references.",
+      "REST returns the waiver ID, status and scope digest. Read the waiver and its events for the mutation records.",
+      "The requested exception preserves its native identity on exact retry."
+    ]
   },
   "okto_pulse_requeue_persisted_delivery_readiness": {
     "destination": "REST/UI-only",
@@ -19745,16 +19953,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "guideline_id",
-      "idempotency_key",
-      "reason",
-      "status",
-      "superseded_by_guideline_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id",
+      "status": "body.status",
+      "reason": "body.reason",
+      "idempotency_key": "body.idempotency_key",
+      "superseded_by_guideline_id": "body.superseded_by_guideline_id"
+    },
+    "transport_rules": [
+      "Omit retirement_id to use the native deterministic identity from the Board and idempotency key.",
+      "An explicit retirement_id remains supported. A superseded record requires a valid successor. Historical revision reads remain available."
+    ]
   },
   "okto_pulse_revalidate_semantic_guideline_waiver": {
     "destination": "REST/UI-only",
@@ -19800,15 +20019,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evaluated_at",
-      "expected_waiver_revision",
-      "idempotency_key",
-      "waiver_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "waiver_id": "path.waiver_id",
+      "expected_waiver_revision": "body.expected_waiver_revision",
+      "evaluated_at": "body.evaluated_at",
+      "idempotency_key": "body.idempotency_key"
+    },
+    "transport_rules": []
   },
   "okto_pulse_review_semantic_guideline_waiver": {
     "destination": "REST/UI-only",
@@ -19905,17 +20132,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "decision",
-      "evidence_refs",
-      "expected_waiver_revision",
-      "idempotency_key",
-      "reason",
-      "waiver_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/review"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "waiver_id": "path.waiver_id",
+      "decision": "body.decision",
+      "reason": "body.reason",
+      "evidence_refs": "body.evidence_refs",
+      "expected_waiver_revision": "body.expected_waiver_revision",
+      "idempotency_key": "body.idempotency_key"
+    },
+    "transport_rules": [
+      "REST returns the current waiver ID, revision, status and replay flag. Read the waiver and its events for the mutation records."
+    ]
   },
   "okto_pulse_revoke_semantic_guideline_waiver": {
     "destination": "REST/UI-only",
@@ -20004,16 +20241,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evidence_refs",
-      "expected_waiver_revision",
-      "idempotency_key",
-      "reason",
-      "waiver_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "waiver_id": "path.waiver_id",
+      "reason": "body.reason",
+      "evidence_refs": "body.evidence_refs",
+      "expected_waiver_revision": "body.expected_waiver_revision",
+      "idempotency_key": "body.idempotency_key"
+    },
+    "transport_rules": [
+      "REST returns the current waiver ID, revision, status and replay flag. Read the waiver and its events for the mutation records."
+    ]
   },
   "okto_pulse_set_code_evidence_disposition": {
     "destination": "REST/UI-only",
@@ -22495,15 +22742,38 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "guideline_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/guidelines/{guideline_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "guideline_id": "path.guideline_id"
+    },
+    "transport_rules": [
+      "HTTP 204 removes the active link and the catalog identity and revisions remain readable.",
+      "The Lite project unlink action takes the current project revision and a stable request ID."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "guideline_id": "patch.guidelines[0].guideline_id"
+    },
+    "lite_selectors": {
+      "patch.guidelines[0].action": "unlink"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Board revision from pulse_read with profile=project.",
+      "request_id": "Stable identity for exact replay."
+    }
   },
   "okto_pulse_update_architecture_design": {
     "destination": "pulse_resource_save",
@@ -22888,13 +23158,24 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "guideline_default_refs",
-      "template_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-guideline-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/default-board-configurations/{template_id}/guidelines"
+      }
+    ],
+    "rest_field_mapping": {
+      "template_id": "path.template_id",
+      "guideline_default_refs": "body.guideline_default_refs",
+      "board_id": "Legacy Board authentication context; the REST catalog uses the local principal."
+    },
+    "transport_rules": [
+      "Send exact immutable global pins. Each requires guideline_id, revision_id, revision_number, semantic_version and revision_digest.",
+      "Priority defaults to zero. Preserve a template ID on draft edits; the active template uses copy-on-write and returns the effective version."
+    ]
   },
   "okto_pulse_update_design_system": {
     "destination": "REST/UI-only",

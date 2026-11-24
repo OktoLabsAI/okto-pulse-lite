@@ -27,9 +27,10 @@ The current candidate retains all 736 original frontend source paths. The
 audit matched 685 identical paths, 51 modifications and 5 additions to the
 pinned tag and matrix. The installed REST registry retains all 425 original
 operations, including the internal readiness requeue outside OpenAPI, and
-registers 32 classified additions. Six declaration changes use MODIFY rows.
-The seventh, the original guideline export, resolves to the same wire schema.
-The same wheel exposes 19 public MCP tools and retains all 290 original tool
+registers 32 classified additions. That audit recorded six declaration changes
+with MODIFY rows. The original Guideline export resolved to the same wire
+schema. The later Guideline comparison adds two compatible request defaults.
+The audited wheel exposes 19 public MCP tools and retains all 290 original tool
 registrations internally. These checks cover source paths and registered
 contracts. Functional qualification remains open under A92.
 [Frontend source audit](inventory/ui-preservation-source.json) ·
@@ -1027,9 +1028,17 @@ The architecture and mockup comparison covers 16 legacy operations. Lite
 retains empty architecture and screen placeholders, direct mockup filters
 and HTML selection, and native Design System outcomes and rejection details.
 The fixture compares native architecture and screen reads, source writes
-and governed Card copies. A44 remains partial with 104 field-level mappings
+and governed Card copies. This checkpoint left 104 field-level mappings
 or bindings pending.
 [Architecture and mockup field evidence](inventory/r5-architecture-mockup-field-parity.json).
+
+The Guideline comparison covers 26 legacy operations across the catalogue,
+immutable revisions, impact and adoption, default templates, and semantic
+assessments and waivers. REST now accepts both native omission defaults and
+replays the same retirement or waiver through either transport. The installed
+OpenAPI comparison found two request schema changes. A44 remains partial
+with 78 field-level mappings or bindings pending.
+[Guideline field evidence](inventory/r5-guideline-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
