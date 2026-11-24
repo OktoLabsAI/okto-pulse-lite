@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "2da889714bc39de8d43e8a5aca10859085f942de911a982a299b1bbdde3d8303",
+  "matrix_sha256": "8cf46133f0e4000606ae0a952566c4727b603c915a602e613dcf21eac635ed2a",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -43,13 +43,13 @@
     "KEEP": 2181,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 97,
+  "distinct_evidence_paths": 98,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "48fc387f6c1c1b9f2a7865b36f1cb07ddc773fa8",
+  "candidate_commit": "015655838bf5a3a8c29f9d5df0a1f95ca4e1d158",
   "rows_without_evidence_links": 27260,
   "installed_rest": {
-    "source_commit": "48fc387f6c1c1b9f2a7865b36f1cb07ddc773fa8",
-    "wheel_sha256": "40a031a0aeab76aa8233b067ab50be2ec80f9768408265b6e81c7c56e89531ac",
+    "source_commit": "015655838bf5a3a8c29f9d5df0a1f95ca4e1d158",
+    "wheel_sha256": "2ef34169386c79ba2954c7bc79e9a964a6f292f4cccb9c80f2eda3e5938be9c2",
     "application_registrations": 461,
     "framework_registrations": {
       "GET:/docs": "swagger_ui_html",
@@ -64,11 +64,11 @@
     "total_registrations": 469,
     "rest_audit": {
       "path": "inventory/r5-a92-installed-rest-contract.json",
-      "sha256": "487ea4d38daeada4aca9d70c2c21930e8f6dc8b2ce7b970d387574a883ece64c"
+      "sha256": "c7bc704913d247bb71bf1353aa4d14634f9b0bba354dac9844f83af3882f3c44"
     },
     "mcp_audit": {
       "path": "inventory/r5-installed-mcp-crosswalk.json",
-      "sha256": "43f3aac033a37c589019810780cae97177862eaaf801e0b30c3d70be0a819cc6"
+      "sha256": "ec8f9af34ad8ebc97ebd3d65c82aa12c8fc78a39312919361881656bc05a5bb0"
     }
   },
   "rejects_injected_inconsistencies": {
