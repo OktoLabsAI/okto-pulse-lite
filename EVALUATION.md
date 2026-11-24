@@ -27,6 +27,12 @@ They encode the tool names and descriptions plus compact input schema JSON.
 The combined catalog and instructions take 10.0% fewer tokens. Output
 schemas, resource contents and workflow traffic are outside this measurement.
 
+A later comparison of two installed R5 wheels measured the native initialize
+guide at 2,491 tokens, down from 2,744 with the same tokenizer. The guide uses
+11,116 characters against its 11,250-character limit. Public Lite initialize
+instructions used 19 tokens in both wheels.
+[Native initialize measurements](inventory/r5-native-bootstrap-budget-verification.json).
+
 The pinned baseline and installed Lite candidate each passed 18 targeted
 Playwright cases. Twenty-six of 32 viewport capture pairs are
 pixel-identical. The focused Analytics runs passed 111 frontend tests and

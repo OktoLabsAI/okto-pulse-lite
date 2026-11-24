@@ -35710,7 +35710,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/agent_instructions.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-bootstrap-budget-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/bug_cluster_query.py": {
       "disposition": "MODIFY",
@@ -36006,7 +36008,8 @@
     "files:core:src/okto_pulse/core/mcp/resources/ska_resource_manifest.json": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-manifest-regeneration.json"
+        "inventory/r5-native-manifest-regeneration.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/ska_tool_manifest.json": {
@@ -82392,175 +82395,204 @@
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_action_required_and_accepted_are_not_terminal_success": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_direct_card_start_is_conditional_on_real_policy_not_a_universal_step": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_documented_outer_envelope_is_generated_by_real_outcome_contract": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_each_guidance_route_omits_removed_legacy_classification": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_official_copy_matches_identity_not_visual_equality": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_rule_categories_and_failed_result_meaning_are_on_the_action_routes": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_runtime_gate_remediation_does_not_preselect_passed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instruction_contracts.py#test_security_trust_and_cache_are_explicit_without_blanket_resource_ban": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_bootstrap_explains_rejected_rework_handoff": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_card_kb_selection_documents_current_operations": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_cognitive_kg_closeout_distinguishes_operational_health": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_cognitive_kg_closeout_documents_required_mcp_flow": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_cognitive_kg_closeout_final_response_reports_result": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_cognitive_kg_closeout_forbids_deterministic_fabrication": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_cognitive_kg_closeout_section_is_mandatory_for_specs_and_bugs": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_common_errors_cover_resource_gate_and_story_topic_recoveries": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_knowledge_governance_resource_is_linked_and_authoritative": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_knowledge_selection_revision_and_replay_documented": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_pre_flight_marks_attach_steps_as_mandatory": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_pre_flight_mentions_copy_architecture_to_card": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_pre_flight_mentions_copy_mockups_to_card": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_pre_flight_mentions_native_knowledge_selection": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_resource_gate_documents_entity_matrix_and_kb_scope": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_resource_gate_na_playbook_is_reversible_and_auditable": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_resource_gate_resources_never_describe_kb_as_blocking": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_resource_gate_section_documents_mcp_tools_and_warning": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_single_knowledge_selection_contract_is_documented": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_stories_topics_preflight_and_link_semantics_are_documented": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_agent_instructions_auto_copy.py#test_stories_topics_section_documents_full_mcp_tool_index": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_applies_deep_regression_gate": {
@@ -87658,55 +87690,64 @@
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_checked_in_ska_resource_manifest_is_current_and_drift_fails": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-manifest-regeneration.json"
+        "inventory/r5-native-manifest-regeneration.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_keyset_projection_preserves_page_envelope_and_real_boundary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_live_mcp_current_and_receipt_use_the_shared_flat_projectors": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_quality_declared_specific_error_codes_stay_top_level": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_quality_mcp_inventory_remains_seven_tools": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_quality_public_error_codes_are_exact_and_identical_in_mcp": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_receipt_findings_command_derives_scope_with_one_preflight": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_shared_current_and_receipt_projectors_are_flat_closed_envelopes": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_ska_checklist_conflicts_use_the_frozen_public_vocabulary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_cached_mcp_revocation.py#test_cached_catalog_cannot_authorize_revoked_access": {
@@ -92744,43 +92785,50 @@
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_agent_bootstrap_contains_the_clean_context_safety_summary": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_canonical_guidance_separates_as_is_evidence_from_to_be_intent": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_effective_projection_and_frozen_spec_rebase_are_explicit": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_greenfield_absence_is_complete_and_earlier_formats_are_rejected": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_operational_examples_do_not_teach_legacy_accessible_writes": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_removed_classification_is_not_an_operational_instruction": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_evidence_guidance.py#test_workflows_and_tool_docs_carry_the_contextual_contract": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_contextual_code_investigation_outcomes.py#test_access_failure_never_becomes_absence_and_needs_specific_waiver": {
@@ -104819,31 +104867,36 @@
     "test_baseline:core:tests/test_kg_closeout_docs_deterministic_only.py#test_agent_instructions_introduce_no_conflicting_cognitive_list": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_closeout_docs_deterministic_only.py#test_fr7_no_official_closeout_list_recreates_criterion_constraint_as_cognitive": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_closeout_docs_deterministic_only.py#test_ownership_allowlist_table_marks_criterion_constraint_deterministic": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_closeout_docs_deterministic_only.py#test_ts_2996a90e_workflow_kg_closeout_is_deterministic_only": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_closeout_docs_deterministic_only.py#test_ts_9806021d_tool_docs_document_deterministic_references": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_closeout_ownership_regression.py#test_allowed_cognitive_candidates_still_commit": {
@@ -108914,7 +108967,8 @@
     "test_baseline:core:tests/test_kg_health.py#test_agent_instructions_documents_kg_health_subsection": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_handles_edge_cases": {
@@ -117145,7 +117199,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_instructions_require_qna_for_ambiguity_and_artifacts": {
@@ -120183,7 +120238,8 @@
     "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_agent_instructions_do_not_reference_legacy_list_tools": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_consolidated_list_tools_are_registered": {
@@ -121023,91 +121079,106 @@
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_agent_guidance_references_projection_and_keeps_full_context_rule": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_budget_violation_emits_canonical_and_compat_metrics": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_envelope_requires_outcome_and_treats_status_as_optional": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_is_safe_label_value_fails_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_live_registry_snapshot_is_char_based_and_token_free": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_r1_r4_outputs_wrap_in_summary_and_full_without_mutation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_record_projection_accepts_api_contract_shape_with_tool_name_and_outcome": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_record_projection_envelope_records_outcome": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_scanner_fails_with_actionable_over_budget_paths": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_scanner_passes_within_budget_and_reports_aggregate_measurements": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_telemetry_records_safe_projection_labels_only": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_telemetry_rejects_forbidden_label_keys_even_when_value_is_short": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_telemetry_rejects_unknown_label_key_fail_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_telemetry_rejects_unsafe_label_with_body_or_email": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_unified_scanner_char_based_violations_emit_no_token_fields": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_permission_registry.py#test_catalog_rejects_duplicate_registration_instead_of_overwriting": {
@@ -123023,42 +123094,48 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac2_preflight_registered_and_resolves": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac3_agent_instructions_pointer_no_bodies": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac4_quicknav_cites_uri": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac5_guard_is_load_bearing": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_preflight_resource_drift_guard.py#test_ac6_registration_machinery_intact": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_presets.py#test_all_builtin_presets_include_story_topic_sections": {
@@ -123436,25 +123513,29 @@
     "test_baseline:core:tests/test_project_structure_agent_protocol.py#test_authoring_and_review_entry_points_require_explicit_persisted_decision": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_project_structure_agent_protocol.py#test_documented_batches_match_real_mcp_arguments_and_apply_atomically": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_project_structure_agent_protocol.py#test_examples_cover_all_three_delivery_situations": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_project_structure_agent_protocol.py#test_protocol_does_not_misrepresent_empty_data_as_na_or_claim_a_server_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_project_structure_service.py#test_atomic_cas_conflict_restores_memory_and_emits_no_events": {
@@ -130160,46 +130241,54 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_callable_names_and_schema_keys_stable": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_instruction_over_renegotiated_budget_fails": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_no_parallel_tool_description_scanner_exists": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_over_budget_fixture_fails_with_actionable_char_based_shape": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-bootstrap-budget-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_safety_topics_remain_discoverable": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-mcp-source-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_degraded_kg_fallback_gate.py#test_ts_47577f43_no_nonexistent_mcp_tools_named": {
@@ -130261,51 +130350,62 @@
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_all_tool_doc_uris_are_registered_and_resolvable": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_compacted_tool_exposes_one_stable_lazy_doc_uri": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_compacted_tool_preserves_parameter_schema": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_live_tool_description_budget_passes_after_compaction": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-bootstrap-budget-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_no_silent_enum_narrowing": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_registration_contract_uses_compact_doc_expectations": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_safety_guidance_discoverable_after_compaction": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-bootstrap-budget-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_tool_docs_resources_registered_and_nonempty": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_tool_names_stable_after_compaction": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_r3_bug_architecture_warning_ack.py#test_copy_from_parent_blocks_warning_bearing_source": {
@@ -134627,20 +134727,23 @@
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_checked_in_ska_tool_manifest_matches_live_catalog": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-manifest-regeneration.json"
+        "inventory/r5-native-manifest-regeneration.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_ska_tool_manifest_drift_fails_closed": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-native-manifest-regeneration.json"
+        "inventory/r5-native-manifest-regeneration.json",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_ska_tool_manifest_freezes_all_thirteen_live_contracts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-bootstrap-budget-verification.json"
       ]
     },
     "test_baseline:core:tests/test_skb31_semantic_assessment_examples_drift.py#test_policy_compliance_native_resource_is_generated_and_current": {

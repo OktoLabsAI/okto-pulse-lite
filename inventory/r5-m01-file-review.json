@@ -224,7 +224,7 @@
       "authority": "M01",
       "observed": "changed",
       "baseline_blob": "38c67de0547c3a9b1bd3a2b8cd4d56de8f117a1c",
-      "candidate_blob": "fa341feaed084af50c499b1c1e644cdccdc2501c",
+      "candidate_blob": "0d6c4e496f92c7a3945b5a11ac6d78a816937b32",
       "review": "Regenerate the retained native resource digest metadata after reviewed documentation and import-path edits. Keep all 22 URIs, requirements and cross-links.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"

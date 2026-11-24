@@ -3611,6 +3611,9 @@ FILE_DELTAS = {
     ("core", "tests/test_add_business_rule_structured_fr.py"): ("M14/R04", "Exercise structured requirement links with the current local operator permissions."),
     ("core", "src/okto_pulse/core/services/default_board_configuration.py"): ("M01/M08/R02", "Document the advisory default for board creation and versioned templates."),
     ("core", "src/okto_pulse/core/mcp/server.py"): ("M01/M02/M08/M09/M14/R02/R08/K08/K09/K11/K12/K15/K17", "Document advisory attribution and share native copy outcomes, default-board version pages, dependency reads, evaluation deletion, Board overview and lists, Card detail and lists, context, change history, and Spec detail and collection projections across transports. Keep Card context in one read snapshot and scope its dependencies to the Board."),
+    ("core", "src/okto_pulse/core/mcp/agent_instructions.md"): (
+        "M01/M09", "Meet the native bootstrap budget by condensing repeated instructions and retaining the directives and resource cross-links.",
+    ),
     ("core", "src/okto_pulse/core/mcp/resources/reference/errors.md"): ("M08/R02", "Document current attribution integrity errors."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md"): ("M08/R02", "Describe how to handle the remaining domain blockers."),
     ("core", "src/okto_pulse/core/mcp/resources/reference/spec_gates.md"): ("M08/R02", "Document task validation gates and advisory attribution."),

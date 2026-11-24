@@ -598,6 +598,12 @@ operator authority directly. Board ownership, realm boundaries and share
 types still constrain each operation. The REST response keeps the same fields
 and reports a null preset name for the local operator.
 
+Core's native MCP initialization guide condenses repeated fetch and pre-flight
+instructions within the existing character budget. It keeps the five named
+pre-flight sequences, the trust and cache rules, and the 24 resource links.
+The native resource manifest records the updated guide digest.
+[Installed bootstrap evidence](../inventory/r5-native-bootstrap-budget-verification.json).
+
 ## Starter Knowledge Graph
 
 First boot records the starter Board and its pending graph initialization in

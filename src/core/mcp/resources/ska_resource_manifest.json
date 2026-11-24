@@ -4,7 +4,7 @@
     "allowed_template_links": [
       "okto-pulse://workflows/"
     ],
-    "content_sha256": "2d602853b6407d253b16915a235738f3c6ed8651de4384df8936b18e80015f81",
+    "content_sha256": "fd34fe5bfb16839615857178ea779d09bf3da1c4bfffc219542fee1b5b374f9a",
     "cross_links": [
       "okto-pulse://reference/card_types",
       "okto-pulse://reference/code-traceability",
@@ -42,7 +42,7 @@
     ],
     "source": "okto_pulse/core/mcp/agent_instructions.md"
   },
-  "manifest_sha256": "0d39f7c4b667b48b12333230143686b5fbfa58e2da89b441666e3bbcead00db5",
+  "manifest_sha256": "9534c567662c090661c33bec5c2b6d7ba21f974bb22b2e70b96d03b25b162f47",
   "manifest_version": "agent-resources/v2",
   "resource_count": 22,
   "resources": [

@@ -7966,7 +7966,7 @@ files:core:src/okto_pulse/core/kg/workers/cognitive_closeout.py,core,src/okto_pu
 files:core:src/okto_pulse/core/kg/workers/commit_events.py,core,src/okto_pulse/core/kg/workers/commit_events.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/kg/write_barrier.py,core,src/okto_pulse/core/kg/write_barrier.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/__init__.py,core,src/okto_pulse/core/mcp/__init__.py,,MODIFY,M02/M11/M14,Expose request-scoped authentication for Lite board access and Knowledge search.
-files:core:src/okto_pulse/core/mcp/agent_instructions.md,core,src/okto_pulse/core/mcp/agent_instructions.md,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/mcp/agent_instructions.md,core,src/okto_pulse/core/mcp/agent_instructions.md,,MODIFY,M01/M09,Meet the native bootstrap budget by condensing repeated instructions and retaining the directives and resource cross-links.
 files:core:src/okto_pulse/core/mcp/bug_cluster_query.py,core,src/okto_pulse/core/mcp/bug_cluster_query.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/cancellation_projection.py,core,src/okto_pulse/core/mcp/cancellation_projection.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/mcp/catalog.py,core,src/okto_pulse/core/mcp/catalog.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."

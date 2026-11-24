@@ -274,6 +274,13 @@ failures reproduce on the tag and on R5. Both ship the same native guide
 at 12,276 characters against the existing 11,250-character limit.
 [Core source and native compaction evidence](inventory/r5-core-relocated-test-qualification.json).
 
+The later native bootstrap revision passed the existing 11,250-character
+limit with 11,116 characters. Its installed MCP initialization used
+2,491 tokens, down from 2,744. All 24 referenced resource bodies matched
+the preceding wheel when fetched over MCP. The native compaction and
+budget tests passed with the pre-flight, security, projection and integrity
+checks. [Native bootstrap verification](inventory/r5-native-bootstrap-budget-verification.json).
+
 The native scenario tests passed all eight focused creation and edit cases
 with a fixture that grants the corresponding permissions. Five graph
 cases passed through the real queue worker after the fixtures supplied
