@@ -17,15 +17,19 @@ assume):
 from __future__ import annotations
 
 import asyncio
+import json
 import uuid
 from contextlib import contextmanager
+from hashlib import sha256
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
-from fastapi import Request
 
-from kg_registry_testing import configure_real_graph_test_kg_registry
+from kg_registry_testing import (
+    configure_real_graph_and_data_test_kg_registry,
+    configure_real_graph_test_kg_registry,
+)
 from test_kg_cognitive_canonical_invariant import (
     _get_decision_layer_maturity,
     _seed_spec_root_and_decision,
@@ -191,11 +195,13 @@ async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
 ):
     from fastapi import FastAPI
     from httpx import ASGITransport, AsyncClient
-    from core.ports.authentication import Principal
+    from core.kg.session_manager import compute_content_hash
+    from core.mcp import kg_tools
+    from pulse_lite.adapters.mcp_auth import CommunityMcpAuthenticator
     from pulse_lite.api import kg_consolidation
-    from sqlalchemy_test_models import Agent, AgentBoard, Board
+    from sqlalchemy_test_models import Agent, AgentBoard, Board, ConsolidationAudit
 
-    configure_real_graph_test_kg_registry()
+    configure_real_graph_and_data_test_kg_registry(db_factory)
 
     async def healthy(*_args, **_kwargs):
         return "healthy"
@@ -203,12 +209,19 @@ async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
     monkeypatch.setattr("core.kg.primitives._resolve_commit_kg_health_state", healthy)
     other_board = f"{fu1_board}-other"
     owners = ("consolidator", "other-agent")
+
+    def token(agent_id):
+        return f"fixture-consolidation-{agent_id}"
+
+    def headers(agent_id):
+        return {"Authorization": f"Bearer {token(agent_id)}"}
+
     async with db_factory() as db:
         for board_id in (fu1_board, other_board):
             db.add(Board(id=board_id, owner_id="owner", name=board_id, realm_id="local"))
-        for agent_id in owners:
+        for agent_id in (*owners, "unassigned"):
             db.add(Agent(id=agent_id, name=agent_id, api_key=f"marker-{agent_id}",
-                         api_key_hash=f"test-hash-{agent_id}", created_by="owner"))
+                         api_key_hash=sha256(token(agent_id).encode()).hexdigest(), created_by="owner"))
         await db.flush()
         for agent_id in owners:
             for board_id in (fu1_board, other_board):
@@ -221,12 +234,31 @@ async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
     decision_ref = f"{spec_ref}:decision:rest"
     app = FastAPI()
     app.include_router(kg_consolidation.router, prefix="/api/v1")
-    app.state.runtime_composition = SimpleNamespace(uow_factory=SQLAlchemyUnitOfWorkFactory(db_factory))
+    factory = SQLAlchemyUnitOfWorkFactory(db_factory)
+    app.state.runtime_composition = SimpleNamespace(uow_factory=factory)
+    app.state.code_traceability_authenticator = CommunityMcpAuthenticator(
+        session_factory=db_factory, include_permissions=False,
+    )
 
-    def authentic_agent(request: Request) -> Principal:
-        return Principal(request.headers["x-test-agent"], realm_id="local", actor_kind="agent")
+    async def native_agent():
+        return SimpleNamespace(id=owners[0], permissions=None, realm_id="local")
 
-    app.dependency_overrides[kg_consolidation.require_agent_principal] = authentic_agent
+    async def native_board_agent(board_id):
+        if board_id == fu1_board:
+            return SimpleNamespace(agent_id=owners[0], permissions=None, realm_id="local")
+        return None
+
+    native_catalog = _MCPRegistryDouble()
+    kg_tools.register_kg_tools(
+        native_catalog, get_agent=native_agent, get_board_agent=native_board_agent, get_uow=lambda: factory,
+    )
+
+    async def native(operation, **fields):
+        return json.loads(await native_catalog.tools[f"okto_pulse_kg_{operation}"](**fields))
+
+    def without(payload, *keys):
+        return {name: value for name, value in payload.items() if name not in keys}
+
     base = f"/api/v1/kg/boards/{fu1_board}/consolidation/sessions"
     initial = {"artifact_type": "spec", "artifact_id": spec_id, "raw_content": "Consolidation candidate"}
 
@@ -234,43 +266,95 @@ async def test_rest_consolidation_session_persists_and_hides_foreign_sessions(
         assert response.status_code == expected, response.text
         return response.json()
 
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test",
-                           headers={"x-test-agent": owners[0]}) as client:
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        assert (await client.post(base, json=initial)).status_code == 401
+        assert (await client.post(base, headers=headers("unassigned"), json=initial)).status_code == 404
+        client.headers.update(headers(owners[0]))
         begin = result(await client.post(base, json=initial), 201)
         assert begin["status"] == "open" and begin["board_id"] == fu1_board
+        assert begin["content_hash"] == compute_content_hash(initial["raw_content"], spec_id, fu1_board)
+        native_begin = await native("begin_consolidation", board_id=fu1_board, **initial)
+        assert without(begin, "session_id", "expires_at") == without(native_begin, "session_id", "expires_at")
+        native_id = native_begin["session_id"]
         session = f"{base}/{begin['session_id']}"
         node = {"candidate_id": "rest-decision", "node_type": "Decision", "title": "Canonical REST decision",
                 "source_artifact_ref": decision_ref, "maturity_status": "working_immature"}
-        assert result(await client.post(session + "/nodes", json={"candidate": node}))["accepted"]
-        similar = result(await client.get(session + "/nodes/rest-decision/similar"))
-        assert similar["candidate_id"] == "rest-decision" and isinstance(similar["similar"], list)
+        added = result(await client.post(session + "/nodes", json={"candidate": node}))
+        assert added["accepted"] and added["node_count_in_session"] == 1
+        native_node = await native("add_node_candidate", session_id=native_id, candidate=node)
+        assert without(added, "session_id") == without(native_node, "session_id")
+
+        similar_path = session + "/nodes/rest-decision/similar"
+        for window in ({}, {"top_k": 1, "min_similarity": 0.0}):
+            similar = result(await client.get(similar_path, params=window))
+            assert similar == await native(
+                "get_similar_nodes", session_id=begin["session_id"], candidate_id="rest-decision", **window,
+            )
+        assert (await client.get(similar_path, params={"top_k": 51})).status_code == 422
 
         edge = {"candidate_id": "rest-dependent", "edge_type": "depends_on",
                 "from_candidate_id": "rest-decision", "to_candidate_id": f"kg:{existing_node}"}
-        rejected = await client.post(session + "/edges", json={"candidate": {**edge, "rule_id": "client-supplied"}})
+        invalid_value = "fixture-rejected-input"
+        rejected = await client.post(session + "/edges", json={"candidate": {**edge, "rule_id": invalid_value}})
         assert rejected.status_code == 422
+        assert invalid_value not in rejected.text
+        assert rejected.json()["detail"][0]["loc"] == ["body", "candidate", "rule_id"]
         edge_result = result(await client.post(session + "/edges", json={"candidate": edge}))
         assert edge_result["edge_count_in_session"] == 1
+        native_edge = await native("add_edge_candidate", session_id=native_id, candidate=edge)
+        assert without(edge_result, "session_id") == without(native_edge, "session_id")
 
-        for foreign_url, headers in ((session, {"x-test-agent": owners[1]}),
-                                     (session.replace(fu1_board, other_board), {"x-test-agent": owners[0]})):
-            inaccessible = await client.post(foreign_url + "/commit", headers=headers)
+        for foreign_url, credential in ((session, headers(owners[1])),
+                                        (session.replace(fu1_board, other_board), headers(owners[0]))):
+            inaccessible = await client.post(foreign_url + "/commit", headers=credential)
             assert inaccessible.status_code == 404
             assert inaccessible.json() == {"detail": "Consolidation session not found"}
+            hidden = await client.get(foreign_url + "/nodes/rest-decision/similar", headers=credential)
+            assert hidden.status_code == 404 and hidden.json() == inaccessible.json()
+
+        deferred_ref = f"{spec_ref}:decision:deferred"
+        deferred = {**node, "candidate_id": "deferred-decision", "title": "Defer this decision", "source_artifact_ref": deferred_ref}
+        assert result(await client.post(session + "/nodes", json={"candidate": deferred}))["node_count_in_session"] == 2
         reconciliation = result(await client.post(session + "/reconciliation"))
-        assert {hint["candidate_id"] for hint in reconciliation["hints"]} == {"rest-decision"}
-        committed = result(await client.post(session + "/commit", json={"summary_text": "REST commit"}))
+        assert reconciliation == await native("propose_reconciliation", session_id=begin["session_id"])
+        assert {hint["candidate_id"] for hint in reconciliation["hints"]} == {"rest-decision", "deferred-decision"}
+        hint_by_candidate = {hint["candidate_id"]: hint for hint in reconciliation["hints"]}
+        assert hint_by_candidate["deferred-decision"]["operation"] == "ADD"
+        committed = result(await client.post(session + "/commit", json={
+            "summary_text": "REST commit",
+            "agent_overrides": {"deferred-decision": {
+                "candidate_id": "deferred-decision", "operation": "NOOP", "confidence": 0.8, "reason": "Preserve as a draft",
+            }},
+        }))
         assert committed["status"] == "committed" and committed["connectivity"]["passed"]
         assert committed["nodes_added"] == 1 and committed["edges_added"] >= 1
+        assert committed["nodes_noop"] == 1 and committed["processed_candidates"] == 2
 
         unchanged = result(await client.post(base, json=initial), 201)
         assert unchanged["nothing_changed"] and unchanged["previous_session_id"] == begin["session_id"]
-        pending = result(await client.post(base, json={**initial, "raw_content": "Discarded draft"}), 201)
-        aborted = result(await client.post(f"{base}/{pending['session_id']}/abort", json={"reason": "Discard"}))
+        pending = result(await client.post(base, json={
+            **initial, "raw_content": "Discarded draft", "deterministic_candidates": [deferred],
+        }), 201)
+        assert pending["deterministic_candidates_count"] == 1 and not pending["nothing_changed"]
+        pending_path = f"{base}/{pending['session_id']}"
+        pending_hints = result(await client.post(pending_path + "/reconciliation"))
+        assert [hint["candidate_id"] for hint in pending_hints["hints"]] == ["deferred-decision"]
+        aborted = result(await client.post(pending_path + "/abort", json={"reason": "Discard"}))
         assert aborted["status"] == "aborted" and not aborted["compensating_delete_applied"]
+        native_abort = await native("abort_consolidation", session_id=native_id, reason="Discard")
+        assert without(aborted, "session_id") == without(native_abort, "session_id")
+        assert (await client.post(pending_path + "/commit")).status_code == 404
+        result(await client.post(f"{base}/{unchanged['session_id']}/abort"))
+
+    async with db_factory() as db:
+        audit = await db.get(ConsolidationAudit, begin["session_id"])
+        assert (audit.board_id, audit.artifact_id, audit.agent_id) == (fu1_board, spec_id, owners[0])
+        assert audit.summary_text == "REST commit" and audit.content_hash == begin["content_hash"]
+        assert await db.get(ConsolidationAudit, pending["session_id"]) is None
 
     layer, maturity = _get_decision_layer_maturity(fu1_board, decision_ref)
     assert layer == "canonical" and maturity == MATURITY_CANONICAL_ELIGIBLE
+    assert _get_decision_layer_maturity(fu1_board, deferred_ref) == (None, None)
     from kg_schema_testing import open_board_connection
     with open_board_connection(fu1_board) as (_, connection):
         edge = connection.execute(

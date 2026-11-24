@@ -10,6 +10,13 @@ models from the captured 0.4.3 contracts and records the delta in
 pinned `v0.4.3` baseline to its replacement, retained application surface
 or authorized removal.
 
+Knowledge Graph consolidation uses the Board-scoped REST session endpoints
+under `/api/v1/kg/boards/{board_id}/consolidation/sessions`. Pass the Board and
+session IDs in the path after opening a session. Submit node and edge candidates
+as `candidate` in the body. Candidate similarity and reconciliation operate on
+the authenticated agent's session.
+[Consolidation field mappings](inventory/r5-consolidation-field-parity.json).
+
 An active agent can read or update its own profile at
 `/api/v1/me/agent-profile` using its local bearer key. Send PATCH with
 `description`, `objective` or both. Omit a field or pass null to leave its

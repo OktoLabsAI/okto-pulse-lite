@@ -2915,7 +2915,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
@@ -3009,42 +3010,48 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
@@ -40596,7 +40603,8 @@
     "files:core:tests/test_r01a_mcp_consolidation_uow.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-rest-boundary-verification.json"
+        "inventory/r5-retained-rest-boundary-verification.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "files:core:tests/test_r01a_mcp_ideation_uow.py": {
@@ -49755,25 +49763,29 @@
     "mcp_tools:core:okto_pulse_kg_abort_consolidation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_add_edge_candidate": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_add_node_candidate": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_begin_consolidation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_clear_cognitive_skip": {
@@ -49785,7 +49797,8 @@
     "mcp_tools:core:okto_pulse_kg_commit_consolidation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_create_learning_capture": {
@@ -49863,7 +49876,8 @@
     "mcp_tools:core:okto_pulse_kg_get_similar_nodes": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_get_supersedence_chain": {
@@ -49916,7 +49930,8 @@
     "mcp_tools:core:okto_pulse_kg_propose_reconciliation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-consolidation-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_query_cypher": {

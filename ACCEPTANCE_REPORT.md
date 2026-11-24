@@ -30,9 +30,10 @@ operations, including the internal readiness requeue outside OpenAPI, and
 registers 32 classified additions. The installed comparison records 14
 declaration changes with MODIFY rows and 16 existing component schema deltas.
 The original Guideline export resolves to the same wire schema.
-The audited wheel exposes 19 public MCP tools and retains all 290 original tool
-registrations internally. These checks cover source paths and registered
-contracts. Functional qualification remains open under A92.
+The audited Lite MCP endpoint lists 19 public tools and 8 resources. The
+separate native registry audit covers all 290 original tool names from the
+pinned `v0.4.3` catalog and traces their disposition in the crosswalk. Functional
+qualification remains open under A92.
 [Frontend source audit](inventory/ui-preservation-source.json) ·
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
 [Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
@@ -1177,6 +1178,19 @@ Learning materialization writer tests passed in a focused rerun. The full Core
 and Community suite runs and the A92 audit remain in progress.
 [Consolidation evidence](inventory/r5-consolidation-rest-verification.json) and
 [installed OpenAPI diff](inventory/r5-consolidation-openapi-diff.json).
+
+The installed follow-up verified all 19 legacy input bindings across the seven
+consolidation session routes, along with the six additional Board path bindings.
+The real graph and relational test compared native MCP results, persisted the
+commit summary and actor with the canonical graph update, applied an explicit
+candidate override, and checked abort and unchanged replay. HTTP 422 continues
+to report the rejected field and message and omits the submitted value.
+Candidate similarity and reconciliation are classified as REST/UI-only in the
+crosswalk. All 165 installed Core tests and seven public MCP host and knowledge
+tests passed. The installed OpenAPI document and all 38 public tool schemas
+match the preceding package. Sixteen A44 mappings still require field-level
+verification.
+[Consolidation field parity](inventory/r5-consolidation-field-parity.json).
 
 The reflective query and cognitive pending-item update share their native Core
 workflows with MCP. The reflective case used the disposable Grafx graph to

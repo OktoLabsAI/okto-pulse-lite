@@ -10661,12 +10661,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "reason",
-      "session_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort"
+      }
+    ],
+    "rest_field_mapping": {
+      "reason": "body.reason",
+      "session_id": "path.session_id"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must own the session and be assigned to the Board.",
+      "Omit the reason or pass null for the legacy empty default."
+    ],
+    "rest_required_fields": {
+      "path.board_id": "Use the Board returned when the session opened."
+    }
   },
   "okto_pulse_kg_add_edge_candidate": {
     "destination": "REST/UI-only",
@@ -10691,12 +10708,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "candidate",
-      "session_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges"
+      }
+    ],
+    "rest_field_mapping": {
+      "candidate": "body.candidate",
+      "session_id": "path.session_id"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must own the session and be assigned to the Board.",
+      "The native candidate schema and session-level candidate ID uniqueness apply."
+    ],
+    "rest_required_fields": {
+      "path.board_id": "Use the Board returned when the session opened."
+    }
   },
   "okto_pulse_kg_add_node_candidate": {
     "destination": "REST/UI-only",
@@ -10721,12 +10755,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "candidate",
-      "session_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes"
+      }
+    ],
+    "rest_field_mapping": {
+      "candidate": "body.candidate",
+      "session_id": "path.session_id"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must own the session and be assigned to the Board.",
+      "The native candidate schema and session-level candidate ID uniqueness apply."
+    ],
+    "rest_required_fields": {
+      "path.board_id": "Use the Board returned when the session opened."
+    }
   },
   "okto_pulse_kg_begin_consolidation": {
     "destination": "REST/UI-only",
@@ -10773,15 +10824,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "artifact_id",
-      "artifact_type",
-      "board_id",
-      "deterministic_candidates",
-      "raw_content"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions"
+      }
+    ],
+    "rest_field_mapping": {
+      "artifact_id": "body.artifact_id",
+      "artifact_type": "body.artifact_type",
+      "board_id": "path.board_id",
+      "deterministic_candidates": "body.deterministic_candidates",
+      "raw_content": "body.raw_content"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "Omit deterministic_candidates or pass null to start with an empty list.",
+      "The native writer hashes the full content with the Board and artifact IDs and reports an unchanged prior commit."
+    ]
   },
   "okto_pulse_kg_clear_cognitive_skip": {
     "destination": "REST/UI-only",
@@ -10861,13 +10926,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "agent_overrides",
-      "session_id",
-      "summary_text"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit"
+      }
+    ],
+    "rest_field_mapping": {
+      "agent_overrides": "body.agent_overrides",
+      "session_id": "path.session_id",
+      "summary_text": "body.summary_text"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must own the session and be assigned to the Board.",
+      "Omit the empty summary or pass null. Overrides are keyed by candidate ID and use the native hint model."
+    ],
+    "rest_required_fields": {
+      "path.board_id": "Use the Board returned when the session opened."
+    }
   },
   "okto_pulse_kg_create_learning_capture": {
     "destination": "REST/UI-only",
@@ -11519,8 +11601,8 @@
     }
   },
   "okto_pulse_kg_get_similar_nodes": {
-    "destination": "pulse_knowledge_search",
-    "authority": "M02/R08",
+    "destination": "REST/UI-only",
+    "authority": "M02/R08/K17",
     "input_before": {
       "properties": {
         "session_id": {
@@ -11545,23 +11627,34 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_knowledge_search.input.schema.json",
-    "candidate_output_schema": "pulse_knowledge_search.output.schema.json",
+    "candidate_input_schema": null,
+    "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "candidate_id",
-      "min_similarity",
-      "session_id",
-      "top_k"
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [],
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar"
+      }
     ],
-    "new_envelope_names": [
-      "board_id",
-      "cursor",
-      "limit",
-      "query",
-      "scope"
+    "rest_field_mapping": {
+      "candidate_id": "path.candidate_id",
+      "min_similarity": "query.min_similarity",
+      "session_id": "path.session_id",
+      "top_k": "query.top_k"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must own the session and be assigned to the Board.",
+      "top_k defaults to 5 and accepts 1 through 50. min_similarity defaults to 0.3 and accepts 0 through 1."
     ],
-    "verification": "pending field-level mapping and binding"
+    "rest_required_fields": {
+      "path.board_id": "Use the Board returned when the session opened."
+    }
   },
   "okto_pulse_kg_get_supersedence_chain": {
     "destination": "REST/UI-only",
@@ -11932,8 +12025,8 @@
     }
   },
   "okto_pulse_kg_propose_reconciliation": {
-    "destination": "pulse_knowledge_propose",
-    "authority": "M02/R08",
+    "destination": "REST/UI-only",
+    "authority": "M02/R08/K17",
     "input_before": {
       "properties": {
         "session_id": {
@@ -11946,20 +12039,30 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_knowledge_propose.input.schema.json",
-    "candidate_output_schema": "pulse_knowledge_propose.output.schema.json",
+    "candidate_input_schema": null,
+    "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "session_id"
+    "old_envelope_names_requiring_field_mapping": [],
+    "new_envelope_names": [],
+    "verification": "inventory/r5-consolidation-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation"
+      }
     ],
-    "new_envelope_names": [
-      "board_id",
-      "proposal",
-      "request_id",
-      "scope_ref",
-      "source_refs"
+    "rest_field_mapping": {
+      "session_id": "path.session_id"
+    },
+    "rest_result_mapping": {
+      "data": "Native success DTO in the REST response body"
+    },
+    "transport_rules": [
+      "The active local bearer key must own the session and be assigned to the Board."
     ],
-    "verification": "pending field-level mapping and binding"
+    "rest_required_fields": {
+      "path.board_id": "Use the Board returned when the session opened."
+    }
   },
   "okto_pulse_kg_query_cypher": {
     "destination": "REST/UI-only",

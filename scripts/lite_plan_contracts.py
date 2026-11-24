@@ -31,6 +31,8 @@ from lite_baseline_matrix import (
     CODE_TRACEABILITY_TRANSPORT_EVIDENCE,
     COLLABORATION_FIELD_EVIDENCE,
     COLLABORATION_FIELD_TOOLS,
+    CONSOLIDATION_FIELD_EVIDENCE,
+    CONSOLIDATION_REST,
     STRUCTURED_SPEC_FIELD_EVIDENCE,
     STRUCTURED_SPEC_FIELD_TOOLS,
     PLANNING_FIELD_EVIDENCE,
@@ -3939,6 +3941,50 @@ def structured_spec_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def consolidation_field_mapping(name: str, before: set[str]) -> dict:
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    method, path = routes[0].split(":", 1)
+    if name == "kg_begin_consolidation":
+        fields = {
+            "board_id": "path.board_id",
+            **{field: f"body.{field}" for field in (
+                "artifact_type", "artifact_id", "raw_content", "deterministic_candidates",
+            )},
+        }
+        fixed = {}
+        rules = [
+            "Omit deterministic_candidates or pass null to start with an empty list.",
+            "The native writer hashes the full content with the Board and artifact IDs and reports an unchanged prior commit.",
+        ]
+    else:
+        fields = {"session_id": "path.session_id"}
+        fixed = {"path.board_id": "Use the Board returned when the session opened."}
+        rules = ["The active local bearer key must own the session and be assigned to the Board."]
+        if name in {"kg_add_node_candidate", "kg_add_edge_candidate"}:
+            fields["candidate"] = "body.candidate"
+            rules.append("The native candidate schema and session-level candidate ID uniqueness apply.")
+        elif name == "kg_get_similar_nodes":
+            fields.update(candidate_id="path.candidate_id", top_k="query.top_k", min_similarity="query.min_similarity")
+            rules.append("top_k defaults to 5 and accepts 1 through 50. min_similarity defaults to 0.3 and accepts 0 through 1.")
+        elif name == "kg_commit_consolidation":
+            fields.update(summary_text="body.summary_text", agent_overrides="body.agent_overrides")
+            rules.append("Omit the empty summary or pass null. Overrides are keyed by candidate ID and use the native hint model.")
+        elif name == "kg_abort_consolidation":
+            fields["reason"] = "body.reason"
+            rules.append("Omit the reason or pass null for the legacy empty default.")
+    if before != fields.keys():
+        raise ValueError(f"Incomplete consolidation field mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path}],
+        "rest_field_mapping": dict(sorted(fields.items())),
+        "rest_result_mapping": {"data": "Native success DTO in the REST response body"},
+        "transport_rules": rules,
+        "verification": CONSOLIDATION_FIELD_EVIDENCE,
+        **({"rest_required_fields": fixed} if fixed else {}),
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -4075,6 +4121,8 @@ def main() -> None:
             diffs[name].update(collaboration_field_mapping(short_name, before))
         if short_name in STRUCTURED_SPEC_FIELD_TOOLS:
             diffs[name].update(structured_spec_field_mapping(short_name, before))
+        if short_name in CONSOLIDATION_REST:
+            diffs[name].update(consolidation_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

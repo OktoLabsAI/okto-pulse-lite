@@ -7,6 +7,9 @@ from dataclasses import replace
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict
 
 from core.application.use_cases import (
@@ -57,7 +60,29 @@ from pulse_lite.api.deps import _request_unit_of_work, get_unit_of_work_factory,
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 
 
-router = APIRouter(prefix="/kg/boards/{board_id}/consolidation/sessions", tags=["knowledge-graph"])
+class _ConsolidationRoute(APIRoute):
+    def get_route_handler(self):
+        handler = super().get_route_handler()
+
+        async def validate(request: Request):
+            try:
+                return await handler(request)
+            except RequestValidationError as exc:
+                # Candidate bodies can contain substantial artifact content.
+                errors = [
+                    {key: error[key] for key in ("loc", "type", "msg")}
+                    for error in exc.errors()
+                ]
+                return await request_validation_exception_handler(request, RequestValidationError(errors))
+
+        return validate
+
+
+router = APIRouter(
+    prefix="/kg/boards/{board_id}/consolidation/sessions",
+    tags=["knowledge-graph"],
+    route_class=_ConsolidationRoute,
+)
 
 
 class _RequestBody(BaseModel):

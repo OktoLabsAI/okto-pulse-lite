@@ -82,6 +82,23 @@ reuse the accepted receipt and its subject edition after proposed questions
 have been materialized in Q&A.
 [Field mappings and installed evidence](../inventory/r5-structured-spec-assessment-field-parity.json).
 
+## Knowledge Graph consolidation
+
+The seven legacy consolidation operations bind to REST under
+`/api/v1/kg/boards/{board_id}/consolidation/sessions`. Open a session with the
+artifact type, artifact ID, raw content and optional deterministic candidates.
+The next six operations use the Board ID and session ID. Node and edge writes
+take a `candidate` object. The similarity route takes the candidate ID in the
+path, with optional `top_k` and `min_similarity` query parameters. Commit
+accepts `summary_text` and `agent_overrides`. Abort accepts a `reason`.
+
+The assigned agent who opened the session can operate on it. Success responses
+carry the native result models. HTTP 422 reports the rejected field location,
+validation code and message. Candidate similarity and reconciliation are
+available through these session routes. The public Lite knowledge tools keep
+their search and citation-backed proposal contracts.
+[Field mappings and installed evidence](../inventory/r5-consolidation-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.

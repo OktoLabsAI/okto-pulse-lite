@@ -686,8 +686,8 @@ MCP_GROUPS = {
         "evaluate_ideation", "submit_spec_evaluation", "submit_spec_validation", "delete_spec_evaluation",
     ),
     "pulse_retire": ("archive_story", "restore_story", "archive_tree", "restore_tree"),
-    "pulse_knowledge_search": ("kg_query_natural", "kg_query_global", "kg_get_similar_nodes"),
-    "pulse_knowledge_propose": ("kg_propose_reconciliation",),
+    "pulse_knowledge_search": ("kg_query_natural", "kg_query_global"),
+    "pulse_knowledge_propose": (),
 }
 
 # Each removal below is scoped to the command that creates a formal receipt.
@@ -780,6 +780,11 @@ AGENT_ACTIVITY_FIELD_TOOLS = frozenset({
 })
 CONSOLIDATION_AUTHORITY = "M02/M11/M14/R08/K15/K17"
 CONSOLIDATION_BASE = "/api/v1/kg/boards/{board_id}/consolidation/sessions"
+CONSOLIDATION_FIELD_EVIDENCE = "inventory/r5-consolidation-field-parity.json"
+CONSOLIDATION_REST_TEST = (
+    "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::"
+    "test_rest_consolidation_session_persists_and_hides_foreign_sessions"
+)
 CONSOLIDATION_REST = {
     "kg_begin_consolidation": (
         "POST", "", "begin_session", "Open an agent-owned session with the native artifact and content hash.",
@@ -1015,7 +1020,8 @@ LITE_RESOURCE_SAVE_DESCRIPTION = (
 LITE_REST_DESTINATIONS = {
     **{
         f"{method}:{CONSOLIDATION_BASE}{suffix}": (
-            "src/pulse_lite/api/kg_consolidation.py", handler, (CONSOLIDATION_AUTHORITY, explanation),
+            "src/pulse_lite/api/kg_consolidation.py", handler,
+            (CONSOLIDATION_AUTHORITY, explanation + " Return request-validation issues with field locations and safe messages."),
         )
         for method, suffix, handler, explanation in CONSOLIDATION_REST.values()
     },
@@ -1783,7 +1789,7 @@ VERIFIED_REST_DESTINATIONS = {
         tool: (
             (f"{method}:{CONSOLIDATION_BASE}{suffix}",),
             explanation,
-            "upstream/core/tests/test_r01a_mcp_consolidation_uow.py::test_rest_consolidation_session_persists_and_hides_foreign_sessions",
+            CONSOLIDATION_REST_TEST,
         )
         for tool, (method, suffix, _handler, explanation) in CONSOLIDATION_REST.items()
     },
@@ -2671,6 +2677,10 @@ FILE_DELTAS = {
         "M01/M02/M11/R08/K15/K17",
         "Reuse the native guarded commit coordinator and cognitive pending page reader across MCP and REST.",
     ),
+    ("core", "tests/test_r01a_mcp_consolidation_uow.py"): (
+        f"M01/{CONSOLIDATION_AUTHORITY}",
+        "Verify guarded consolidation, native field bindings, active key authentication and safe request errors over the shared transports.",
+    ),
     **{
         ("core", f"tests/{file}"): (
             "M01/M02/M11/R08/K15/K17",
@@ -2678,7 +2688,7 @@ FILE_DELTAS = {
         )
         for file in (
             "test_e2e043_cognitive_transactions.py", "test_e2e043_kg_boundaries.py",
-            "test_kg_mcp_acl_safe_write.py", "test_r01a_mcp_consolidation_uow.py",
+            "test_kg_mcp_acl_safe_write.py",
         )
     },
     ("community", "tests/test_distribution_compatibility.py"): (
@@ -3470,9 +3480,6 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             if destination == "FORMAL_REMOVAL" or not route_ids.issuperset(verified_routes):
                 raise ValueError(f"Invalid verified REST destinations for {old_tool}: {verified_routes}")
             verification = f"CHECKPOINT native REST {mapping}; {test}"
-            if name in {"kg_get_similar_nodes", "kg_propose_reconciliation"}:
-                justification = "Keep the native session operation through REST and the documented Lite Knowledge operation."
-                verification += "; tests/test_lite_mcp_knowledge.py"
             if name in VERIFIED_UI_ONLY_TOOLS:
                 verification = f"PASS native UI and absent from Lite MCP; {verification}"
         elif name in VERIFIED_FORMAL_REMOVALS:
@@ -3562,6 +3569,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {COLLABORATION_FIELD_EVIDENCE}"
         if name in STRUCTURED_SPEC_FIELD_TOOLS:
             verification += f"; {STRUCTURED_SPEC_FIELD_EVIDENCE}"
+        if name in CONSOLIDATION_REST:
+            verification += f"; {CONSOLIDATION_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
