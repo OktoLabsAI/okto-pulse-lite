@@ -84,7 +84,8 @@ the behavioral and cross-surface evidence.
 [Current embedded frontend evidence](inventory/r5-current-embedded-frontend-verification.json).
 
 The CI job now fetches both pinned upstream tags and runs the Git file
-audit in strict mode. It passed on the committed candidate. Three isolated
+audit in strict mode. A clean shallow checkout fetched both tags and passed
+the inventory and file checks on the committed candidate. Three isolated
 mode changes triggered the expected failures for a KEEP file, an M01 file
 and a previously reviewed file. Each run retained its diagnostic report.
 [Strict file audit evidence](inventory/r5-pinned-file-delta.json).
@@ -1063,6 +1064,13 @@ intact. The installed package comparison verified the same published
 schema bytes. Six source tests and nine tests on the wheel installed
 outside the checkout passed.
 [Conversation replay evidence](inventory/r5-message-replay-authority.json).
+
+The current wheel passed 35 MCP and completion cases outside the checkout.
+Three independent processes imported the installed package and exercised
+the native storage fixtures. The retained adapter import-boundary check
+also passed on the current source. A46 and A47 remain partial across all
+entry points.
+[Current installed MCP suite](inventory/r5-current-installed-mcp-suite.json).
 
 The architecture and mockup comparison covers 16 legacy operations. Lite
 retains empty architecture and screen placeholders, direct mockup filters
