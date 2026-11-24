@@ -164,6 +164,8 @@ async def save_card_dependency(arguments: dict, actor: ActorContext, uow: Commun
     }
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
+        for reference in (source, target):
+            await _target(board_id, reference["type"], reference["id"], actor, uow, board=board, include_archived=True)
         return replay
 
     await _target(board_id, source["type"], source["id"], actor, uow, board=board)

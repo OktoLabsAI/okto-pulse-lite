@@ -200,8 +200,12 @@ async def test_task_spec_link_version_permissions_and_single_receipt(validation_
     assert not result.isError, result.content
     assert result.structuredContent["task_link"]["link_changed"] is True
     assert result.structuredContent["revision"] == revision
+    actor.permissions = tuple(flag for flag in denied_operations if flag != "card.entity.read")
+    denied_replay = await mcp.call_tool_mcp("pulse_relation_save", request)
+    actor.permissions = denied_operations
+    assert denied_replay.isError and denied_replay.structuredContent["error"]["code"] == "POLICY_BLOCKED"
     replay = await mcp.call_tool_mcp("pulse_relation_save", request)
-    assert replay.structuredContent == result.structuredContent
+    assert not replay.isError and replay.structuredContent == result.structuredContent
     reused = await mcp.call_tool_mcp("pulse_relation_save", {**request, "target": {"type": "spec", "id": "rest"}})
     assert reused.isError and reused.structuredContent["error"]["code"] == "CONFLICT"
     async with factory() as session:

@@ -142,6 +142,18 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
             story_id = story["entity"]["id"]
             assert story["entity"]["created_by"] == executor.actor_id and story["entity"]["status"] == "draft"
             assert story == await save("story", "story", story_patch)
+            current_actor = ActorContext(
+                executor.actor_id, "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read"],
+            )
+            await expect_error("POLICY_BLOCKED", "pulse_discovery_save", kind="story",
+                               request_id="story", patch=story_patch)
+            current_actor = ActorContext(
+                executor.actor_id, "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read", "story.entity.read"],
+            )
+            assert story == await save("story", "story", story_patch)
+            current_actor = executor
 
             story_url = f"/stories/{story_id}"
             rest_story = await rest.patch(story_url, json={"labels": ["incoming"]})
@@ -177,6 +189,24 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                 "CONFLICT", "pulse_discovery_save", kind="ideation", request_id="idea-label", entity_id=idea_id,
                 expected_revision=idea["revision"], patch={"labels": []},
             ))["reason"] == "request_id_reused"
+            edits = [
+                dict(kind="ideation", entity_id=idea_id, expected_revision=duplicate[0]["revision"],
+                     request_id=f"idea-edit-{index}", patch={"problem_statement": statement})
+                for index, statement in enumerate(("Track missing order state", "Track delayed order state"))
+            ]
+            attempts = await asyncio.gather(*(call("pulse_discovery_save", **edit) for edit in edits))
+            winner, = [index for index, response in enumerate(attempts) if not response.isError]
+            conflict = attempts[1 - winner].structuredContent["error"]
+            assert (
+                conflict["code"], conflict["details"], conflict["retryable"]
+            ) == ("CONFLICT", {"reason": "discovery_revision_changed"}, True)
+            winner_response = attempts[winner].structuredContent
+            stored = await rest.get(f"/ideations/{idea_id}")
+            assert stored.status_code == 200, stored.text
+            assert stored.json()["problem_statement"] == edits[winner]["patch"]["problem_statement"]
+            assert stored.json()["version"] == duplicate[0]["entity"]["version"] + 1
+            assert winner_response == await success("pulse_discovery_save", **edits[winner])
+
             link = dict(source=story_ref, target={"type": "ideation", "id": idea_id},
                         relation_type="feeds_ideation", operation="add", request_id="link",
                         expected_revision=ready["revision"])
@@ -184,6 +214,17 @@ async def test_discovery_authoring_uses_native_records_scope_and_revisions(tmp_p
                                **{**link, "target": {"type": "ideation", "id": "other-idea"}})
             linked = await success("pulse_relation_save", **link)
             assert linked == await success("pulse_relation_save", **link)
+            current_actor = ActorContext(
+                executor.actor_id, "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read", "story.entity.read"],
+            )
+            await expect_error("POLICY_BLOCKED", "pulse_relation_save", **link)
+            current_actor = ActorContext(
+                executor.actor_id, "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read", "story.entity.read", "ideation.entity.read"],
+            )
+            assert linked == await success("pulse_relation_save", **link)
+            current_actor = executor
             rest_linked = await rest.get(story_url)
             assert rest_linked.status_code == 200, rest_linked.text
             assert rest_linked.json()["status"] == "converted"

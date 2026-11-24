@@ -267,6 +267,15 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             assert added.structuredContent["relation"]["id"]
             assert added.structuredContent["graph_impacts"] == [edge["source"], edge["target"]]
             assert (await mcp.call_tool_mcp("pulse_relation_save", edge)).structuredContent == added.structuredContent
+            current_actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=["board.read", "spec.entity.read"])
+            denied_edge = await mcp.call_tool_mcp("pulse_relation_save", edge)
+            assert denied_edge.isError and denied_edge.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            current_actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=reader.permissions)
+            read_replay = await mcp.call_tool_mcp("pulse_relation_save", edge)
+            assert not read_replay.isError and read_replay.structuredContent == added.structuredContent
+            current_actor = owner
             spec_edge = {
                 "board_id": "work", "source": {"type": "spec", "id": "spec"},
                 "target": {"type": "spec", "id": "other"}, "relation_type": "precedes",

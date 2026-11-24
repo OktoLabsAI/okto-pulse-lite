@@ -1232,9 +1232,17 @@ LITE_FILE_DELTAS = {
         "read_entity_context", "M01/M02/M09/K11/K12/K17",
         "Call the shared native entity context projections over the existing Lite read transaction.",
     ),
+    "src/pulse_lite/inbound/lite_mcp_discovery.py": (
+        "save_discovery", "M02/M14/K15/A46/A47",
+        "Check current discovery and parent read access before replaying a saved response.",
+    ),
+    "tests/test_lite_mcp_discovery.py": (
+        "test_discovery_authoring_uses_native_records_scope_and_revisions", "M02/M14/K15/A46/A47",
+        "Verify discovery and Story link replay visibility and the single committed edit at a shared revision.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_relation.py": (
-        "save_relation", "M01/M02/K04/K15",
-        "Use the same public audit actor classification for native dependency writes and Lite receipt lookup.",
+        "save_relation, _link_discovery", "M01/M02/M14/K04/K15/A46",
+        "Preserve native dependency audit identity and check Story and Ideation read access on link replay.",
     ),
     "frontend/tests/e2e/installed-lineage.spec.ts": (
         "expectDialogControlReachable, expectNoOverlap", "K03/K13/A1-11/A13/A62",
@@ -1277,8 +1285,8 @@ LITE_FILE_DELTAS = {
         "Dispatch native archive restoration and check current target visibility before returning a receipt.",
     ),
     "src/pulse_lite/inbound/lite_mcp_cards.py": (
-        "save_card", "M02/M14/K15/A46/A47",
-        "Check current Card, Spec and diagnostic read access before replaying a saved Card response.",
+        "save_card, save_card_dependency", "M02/M14/K15/A46/A47",
+        "Check current Card, Spec and diagnostic read access before returning saved Card and dependency responses.",
     ),
     "src/pulse_lite/inbound/lite_mcp_specs.py": (
         "save_spec", "M02/M14/K15/A46/A47",
@@ -1286,7 +1294,7 @@ LITE_FILE_DELTAS = {
     ),
     "tests/test_lite_mcp_cards.py": (
         "test_card_save_uses_native_cards_dependencies_and_revisions", "M02/M14/K15/A46/A47",
-        "Verify replay visibility and the single committed Card response for edits sharing a revision.",
+        "Verify Card and dependency replay visibility and the single committed Card edit at a shared revision.",
     ),
     "tests/test_lite_mcp_specs.py": (
         "test_spec_save_preserves_native_authoring_and_snapshot_fences", "M02/M14/K15/A46/A47",
@@ -1304,9 +1312,13 @@ LITE_FILE_DELTAS = {
         "_BOARD_OPERATIONS", "M02/M14/R08/K05/K17",
         "Bind the native related-context, Bug learning and amendment read flags to the local Board grant.",
     ),
+    "tests/test_lite_task_link_transport.py": (
+        "test_task_spec_link_version_permissions_and_single_receipt", "M02/M14/R08/K15/A46/A47",
+        "Verify the retained task link permissions, exact replay and single committed receipt.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_task_links.py": (
-        "link_task", "M02/R08/K15/K17",
-        "Bind the nine native Card traceability targets to Lite relation writes and their atomic receipts.",
+        "link_task", "M02/M14/R08/K15/K17/A46",
+        "Bind nine native Card traceability targets and check current Card and impacted Spec read access on replay.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_children.py": (
         "_requirement, _scenario, _decision", "M02/R08/K05/K15/K17/A1-04",

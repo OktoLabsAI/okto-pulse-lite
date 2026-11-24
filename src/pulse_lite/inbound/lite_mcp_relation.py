@@ -40,6 +40,8 @@ async def _link_discovery(arguments: dict, actor: ActorContext, uow: CommunityUn
     }
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
+        await _target(board_id, "story", source["id"], actor, uow, board=board, include_archived=True)
+        await _target(board_id, "ideation", target["id"], actor, uow, board=board, include_archived=True)
         return replay
     story = await _target(board_id, "story", source["id"], actor, uow, board=board)
     await _target(board_id, "ideation", target["id"], actor, uow, board=board)

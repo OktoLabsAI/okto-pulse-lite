@@ -87,11 +87,15 @@ async def save_discovery(arguments: dict, actor: ActorContext, uow: CommunityUni
         "actor": actor, "board_id": board_id, "operation": "pulse_discovery_save",
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
     }
+    identity = arguments.get("entity_id")
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
+        saved = replay["entity"]
+        await _target(board_id, kind, saved["id"], actor, uow, board=board, include_archived=True)
+        if identity is None and kind == "refinement":
+            await _target(board_id, "ideation", saved["ideation_id"], actor, uow, board=board, include_archived=True)
         return replay
 
-    identity = arguments.get("entity_id")
     create_model, update_model, response_model = _DISCOVERY[kind]
     try:
         data = (create_model if identity is None else update_model).model_validate(patch)

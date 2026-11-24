@@ -85,10 +85,14 @@ async def link_task(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
     }
     replay = await uow.lite_progress.recall(**key)
+    spec_id = target["id"] if kind == "spec" else arguments["spec_id"]
     if replay is not None:
+        await _target(board_id, source["type"], source["id"], actor, uow, board=board, include_archived=True)
+        for impact in replay["graph_impacts"]:
+            if impact["type"] == "spec":
+                await _target(board_id, "spec", impact["id"], actor, uow, board=board, include_archived=True)
         return replay
 
-    spec_id = target["id"] if kind == "spec" else arguments["spec_id"]
     spec = (await _target(board_id, "spec", spec_id, actor, uow, board=board, include_archived=True)).entity
     card_target = await _target(board_id, source["type"], source["id"], actor, uow, board=board, include_archived=True)
     if (spec.version, spec.edition) != (arguments["expected_revision"], arguments["expected_edition"]):
