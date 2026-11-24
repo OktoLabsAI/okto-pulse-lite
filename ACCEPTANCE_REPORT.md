@@ -22,6 +22,15 @@ and capture metadata. A02 remains open for the rest of the rendered UI
 bindings and the semantic coverage review of domain and gate candidates.
 [Baseline inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
 
+The UI inventory now binds 24 pinned declarations to 18 baseline captures.
+The new bindings cover the Lineage dialog and its rendered nodes, the Spec
+Mockups view and the Resource Gate disclosure. Both retained desktop pairs
+were checked against the recorded Community and Lite runs. The Lineage
+pair matches pixel for pixel. The mockup pair reproduces the recorded 1,457
+changed pixels. A02 remains partial across the remaining UI and semantic
+gate inventory.
+[Baseline capture bindings](inventory/ui-baseline-captures.json).
+
 The pinned Community registry binds 168 models and 168 SQLite tables
 to source declarations. The domain inventory now includes the 166
 previously omitted declarations and records 2,250 columns, 276 foreign
@@ -1190,6 +1199,16 @@ the native storage fixtures. The retained adapter import-boundary check
 also passed on the current source. A46 and A47 remain partial across all
 entry points.
 [Current installed MCP suite](inventory/r5-current-installed-mcp-suite.json).
+
+On the installed wheel, concurrent identical Knowledge proposals replayed
+one receipt. Concurrent proposals with different bodies and the same request
+ID committed one proposal and one receipt for the winning body. The competing
+call returned a non-retryable `request_id_reused` conflict. A stale source
+revision returned a retryable `knowledge_source_changed` conflict, and an
+invalid final projection rolled back the proposal and its receipt. The eight
+focused cases passed. The installed MCP registration returned 19 tools and
+eight resources.
+[Knowledge proposal concurrency and receipt evidence](inventory/r5-knowledge-proposal-receipt-verification.json).
 
 The previous wheel returned saved evaluation, validation and archive
 results after the test credential lost the corresponding read permission.

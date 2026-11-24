@@ -13,6 +13,14 @@
     "analytics": {
       "report": "inventory/r5-analytics-preservation-verification.json",
       "commit_pointer": "/upstream/community_commit"
+    },
+    "retained_lineage_pair": {
+      "report": "inventory/r5-a1-lineage-verification.json",
+      "commit_pointer": "/baseline/community"
+    },
+    "retained_mockup_pair": {
+      "report": "inventory/r5-a1-design-resources-verification.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -98,6 +106,18 @@
       "source": "dark_theme",
       "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-refinements.png"
     },
+    "ui_components:community:frontend/src/components/resources/ResourceGateDisclosure.tsx#ResourceGateDisclosure:ResourceGateDisclosure:19": {
+      "path": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
+      "source": "retained_mockup_pair",
+      "path_pointer": "/visual/inventory_capture_recheck/baseline/path",
+      "sha256_pointer": "/visual/inventory_capture_recheck/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/specs/MockupsTab.tsx#MockupsTab:MockupsTab:91": {
+      "path": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
+      "source": "retained_mockup_pair",
+      "path_pointer": "/visual/inventory_capture_recheck/baseline/path",
+      "sha256_pointer": "/visual/inventory_capture_recheck/baseline/sha256"
+    },
     "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#SpecCoveragePanel:SpecCoveragePanel:112": {
       "path": "output/playwright/r5-analytics-preservation/baseline/coverage.png",
       "source": "analytics",
@@ -117,6 +137,18 @@
       "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
       "source": "dark_theme",
       "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-stories.png"
+    },
+    "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageGraphModal:LineageGraphModal:902": {
+      "path": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
+      "source": "retained_lineage_pair",
+      "path_pointer": "/visual/inventory_capture_recheck/baseline/path",
+      "sha256_pointer": "/visual/inventory_capture_recheck/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageNode:LineageNode:190": {
+      "path": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
+      "source": "retained_lineage_pair",
+      "path_pointer": "/visual/inventory_capture_recheck/baseline/path",
+      "sha256_pointer": "/visual/inventory_capture_recheck/baseline/sha256"
     }
   }
 }

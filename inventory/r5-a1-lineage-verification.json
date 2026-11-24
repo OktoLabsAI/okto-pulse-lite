@@ -140,7 +140,23 @@
       }
     ],
     "maximum_fraction_changed": 0.0010709876543209876,
-    "known_baseline_issue": "The fullscreen header overlaps at 430 px and clips the rightmost control in both builds."
+    "known_baseline_issue": "The fullscreen header overlaps at 430 px and clips the rightmost control in both builds.",
+    "inventory_capture_recheck": {
+      "scope": "SHA-256 and exact RGBA comparison of the retained desktop captures from this recorded run",
+      "baseline": {
+        "path": "output/playwright/r5-native-lineage-baseline/dependencies-fullscreen-1440.png",
+        "sha256": "63cbcf2bd0db45cb87b3ece782e626f7410ddd29093bbf2ebd9f23eb22ada57b",
+        "width": 1440,
+        "height": 900
+      },
+      "lite": {
+        "path": "output/playwright/r5-native-lineage-lite/dependencies-fullscreen-1440.png",
+        "sha256": "63cbcf2bd0db45cb87b3ece782e626f7410ddd29093bbf2ebd9f23eb22ada57b",
+        "width": 1440,
+        "height": 900
+      },
+      "pixels_changed": 0
+    }
   },
   "guide_regression": {
     "resource": "pulse-lite://guides/project-resources",

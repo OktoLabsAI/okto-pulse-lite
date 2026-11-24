@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import select, update
 
 from core.application.use_cases.base import ActorContext
+from core.domain.delivery_inventory import delivery_digest
 from core.domain.realm import RealmScope
 from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 from core.kg.interfaces.registry import get_kg_registry
@@ -22,7 +23,7 @@ from pulse_lite.adapters.relational_effects import register_community_relational
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_lite_knowledge import CommunityLiteKnowledgeStore
 from pulse_lite.adapters.sqlalchemy_models import (
-    Agent, AgentBoard, ArchitectureDesign, Board, KGCurationProposal, SpecKnowledgeBase,
+    Agent, AgentBoard, ArchitectureDesign, Board, KGCurationProposal, LiteMutationReceiptRow, SpecKnowledgeBase,
 )
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.config import CommunitySettings
@@ -160,6 +161,9 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
             async def propose(arguments, *, error=None):
                 return await call("pulse_knowledge_propose", arguments, error=error)
 
+            def proposal_receipt_key(request_id):
+                return (BOARD_ID, scoped.actor_kind, scoped.actor_id, "pulse_knowledge_propose", request_id)
+
             request = {"board_id": BOARD_ID, "scope": {"type": "spec", "id": "spec"}, "query": "Delivery", "limit": 1}
             first = await search(request)
             hit, = first["hits"]
@@ -228,6 +232,8 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
             async with factory() as session:
                 rows = list((await session.scalars(select(KGCurationProposal))).all())
                 assert len(rows) == 2
+                receipt = await session.get(LiteMutationReceiptRow, proposal_receipt_key(draft["request_id"]))
+                assert receipt.response == created and receipt.request_digest == delivery_digest(draft)
                 historical = next(row for row in rows if row.proposal_id == "maintenance-record")
                 assert historical.plan == {"old": True} and historical.created_by == "original"
                 legacy_grant = (await session.scalars(select(AgentBoard).where(AgentBoard.board_id == "restricted"))).one()
@@ -244,7 +250,24 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
                 **draft, "proposal": {"title": "Narrow source", "body": "Follow the current rule."},
                 "source_refs": [native["hits"][0]["source_ref"]], "request_id": "normal-readable-source",
             }
-            assert (await propose(limited_draft))["status"] == "pending"
+            competing_draft = {**limited_draft, "proposal": {**limited_draft["proposal"], "body": "Use competing guidance."}}
+            drafts = (limited_draft, competing_draft)
+            replies = await asyncio.gather(*(client.call_tool_mcp("pulse_knowledge_propose", item) for item in drafts))
+            winner, = (index for index, reply in enumerate(replies) if not reply.isError)
+            accepted = replies[winner].structuredContent
+            assert accepted["status"] == "pending"
+            rejected = replies[1 - winner].structuredContent["error"]
+            assert (rejected["code"], rejected["retryable"], rejected["details"]["reason"]) == (
+                "CONFLICT", False, "request_id_reused",
+            )
+            assert await propose(drafts[winner]) == accepted
+            async with factory() as session:
+                receipt = await session.get(LiteMutationReceiptRow, proposal_receipt_key(limited_draft["request_id"]))
+                assert receipt.response == accepted and receipt.request_digest == delivery_digest(drafts[winner])
+                persisted = await session.scalar(select(KGCurationProposal).where(
+                    KGCurationProposal.proposal_id == accepted["proposal"]["id"],
+                ))
+                assert persisted.plan["body"] == drafts[winner]["proposal"]["body"]
             await propose({
                 **limited_draft, "request_id": "protected",
                 "source_refs": [{"type": "kg_node", "id": "hidden-code-source"}],
@@ -262,8 +285,12 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
                 ))
             stale = await search({**request, "cursor": first["next_cursor"]}, error="CONFLICT")
             assert stale["reason"] == "knowledge_cursor_stale"
-            stale = await propose({**draft, "request_id": "stale"}, error="CONFLICT")
-            assert stale["reason"] == "knowledge_source_changed"
+            stale = await client.call_tool_mcp("pulse_knowledge_propose", {**draft, "request_id": "stale"})
+            assert stale.isError
+            stale_error = stale.structuredContent["error"]
+            assert (stale_error["code"], stale_error["retryable"], stale_error["details"]["reason"]) == (
+                "CONFLICT", True, "knowledge_source_changed",
+            )
             assert await propose(draft) == created
             await runtime.engine.dispose()
             assert (await call("pulse_read", reading))["result"] == proposal
@@ -284,6 +311,8 @@ async def test_knowledge_search_and_proposals_use_native_sources(tmp_path, monke
                 assert invalid.isError
             async with factory() as session:
                 assert len(list((await session.scalars(select(KGCurationProposal))).all())) == 3
+                for failed_request in ("stale", "rollback"):
+                    assert await session.get(LiteMutationReceiptRow, proposal_receipt_key(failed_request)) is None
             recovered = (await propose(rollback))["proposal"]
             async with factory.begin() as session:
                 await session.execute(update(KGCurationProposal).where(KGCurationProposal.proposal_id == recovered["id"]).values(

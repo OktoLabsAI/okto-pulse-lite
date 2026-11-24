@@ -134,7 +134,23 @@
         ]
       }
     ],
-    "difference_scope": "Generated Design System UUID in the mockup badge."
+    "difference_scope": "Generated Design System UUID in the mockup badge.",
+    "inventory_capture_recheck": {
+      "scope": "SHA-256 and exact RGBA comparison of the retained desktop captures from this recorded run",
+      "baseline": {
+        "path": "output/playwright/r5-native-design-baseline/mockup-desktop.png",
+        "sha256": "0355e30ac8abfa3e21a2338a7db809015f3051806f071716ab46f1746118b235",
+        "width": 1440,
+        "height": 960
+      },
+      "lite": {
+        "path": "output/playwright/r5-native-design-lite/mockup-desktop.png",
+        "sha256": "8d85e6c5fd80e3465c10b35a037033493b66d57c29a0de07f0f6205fc2f2c5c2",
+        "width": 1440,
+        "height": 960
+      },
+      "pixels_changed": 1457
+    }
   },
   "remaining_scope": "Complete A88 with native Refinement and derived read-only Card mockup flows.",
   "followup_evidence": "inventory/r5-a1-mockup-ancestry-verification.json"

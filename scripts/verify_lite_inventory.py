@@ -145,8 +145,11 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         capture = entry["path"]
         relative = Path(capture)
         path = (root / relative).resolve()
+        baseline_folder = any(
+            folder == "baseline" or folder.endswith("-baseline") for folder in relative.parts[2:-1]
+        )
         if (not path.is_relative_to(root) or relative.parts[:2] != ("output", "playwright")
-                or "baseline" not in relative.parts or path.suffix != ".png"):
+                or not baseline_folder or path.suffix != ".png"):
             raise ValueError(f"Invalid baseline screenshot path for {identity}: {capture}")
         require_fields(identity, ui[identity], {"screenshot_baseline": capture})
         source = sources[entry["source"]]
