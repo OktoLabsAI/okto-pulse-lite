@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30335,
+  "total_inventory": 30336,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26459,
-    "MODIFY": 3873,
+    "MODIFY": 3874,
     "REMOVE": 3
   },
   "surfaces": {
@@ -48612,7 +48612,8 @@
     "mcp_tools:core:okto_pulse_add_api_contract": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_architecture_design": {
@@ -48625,7 +48626,8 @@
     "mcp_tools:core:okto_pulse_add_business_rule": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_card_dependency": {
@@ -48650,7 +48652,8 @@
     "mcp_tools:core:okto_pulse_add_decision": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_ideation_knowledge": {
@@ -48663,13 +48666,15 @@
     "mcp_tools:core:okto_pulse_add_integration_requirement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_observability_requirement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_refinement_knowledge": {
@@ -48704,7 +48709,8 @@
     "mcp_tools:core:okto_pulse_add_test_scenario": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_admit_test_verification_report": {
@@ -50486,7 +50492,8 @@
     "mcp_tools:core:okto_pulse_update_spec_api_contract": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_spec_entity": {
@@ -50505,7 +50512,8 @@
     "mcp_tools:core:okto_pulse_update_test_scenario": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_test_scenario_status": {
@@ -128163,6 +128171,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-authoring-retirement-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_spec_children.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     }
   }

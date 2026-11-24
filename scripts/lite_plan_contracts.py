@@ -10,6 +10,8 @@ from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
     AUTHORING_RETIREMENT_EVIDENCE,
     AUTHORING_RETIREMENT_ROUTES,
+    SPEC_CHILD_AUTHORING_EVIDENCE,
+    SPEC_CHILD_AUTHORING_TOOLS,
     BOARD_BLOCKERS_TRANSPORT_TEST,
     BOARD_DIRECTORY_TRANSPORT_TEST,
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
@@ -2481,16 +2483,32 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    saturation = closed({
+        "pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "blocking": array(IDENTIFIER),
+    }, "pct", "blocking")
+    requirement_fields = fields["pulse_requirement_save"]
+    success["pulse_requirement_save"] = closed(
+        {**requirement_fields, "saturation": saturation, "changed_fields": array(IDENTIFIER)},
+        *requirement_fields,
+    )
+    scenario_fields = fields["pulse_scenario_save"]
+    success["pulse_scenario_save"] = closed(
+        {**scenario_fields, "saturation": saturation, "updated_fields": array(IDENTIFIER), "evidence_invalidated": BOOLEAN},
+        *scenario_fields,
+        dependentRequired={"updated_fields": ["evidence_invalidated"], "evidence_invalidated": ["updated_fields"]},
+        **{"not": {"required": ["saturation", "updated_fields"]}},
+    )
+    decision_fields = fields["pulse_decision_save"]
+    success["pulse_decision_save"] = closed({**decision_fields, "decisions_total": REVISION}, *decision_fields)
+
     relation_fields = fields["pulse_relation_save"]
     task_link = closed({
         "card_revision": REVISION,
         "link_changed": BOOLEAN,
         "traceability_only": BOOLEAN,
         "linked_task_ids": array(IDENTIFIER, minItems=1),
-        "saturation": closed({
-            "pct": {"type": "number", "minimum": 0, "maximum": 100},
-            "blocking": array(IDENTIFIER),
-        }, "pct", "blocking"),
+        "saturation": saturation,
         "coverage_note": TEXT,
     }, "card_revision", "link_changed", "traceability_only", "linked_task_ids")
     success["pulse_relation_save"] = closed(
@@ -2894,6 +2912,107 @@ def authoring_retirement_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+_STRUCTURED_REQUIREMENT_CREATES = {
+    "add_business_rule": ("business_rule", "business_rule", "title rule when then linked_requirements notes", {}),
+    "add_api_contract": (
+        "api_contract", "api_contract", "method path description request_body_json response_success_json "
+        "response_errors_json linked_requirements linked_rules notes contract_type",
+        {"request_body_json": "request_body", "response_success_json": "response_success", "response_errors_json": "response_errors"},
+    ),
+    "add_integration_requirement": (
+        "integration", "integration_requirement", "title integration_type description provider consumer "
+        "contract_ref endpoint method data_contract_json linked_requirements linked_api_contracts notes",
+        {"data_contract_json": "data_contract"},
+    ),
+    "add_observability_requirement": (
+        "observability", "observability_requirement", "title signal_type description target metric_name "
+        "threshold severity owner linked_requirements linked_integration_requirements notes", {},
+    ),
+}
+_TYPED_REQUIREMENT_DEFAULTS = {
+    "api_contract": "Omit contract_type for http. Send uppercase HTTP methods.",
+    "integration": "Omit integration_type for api.",
+    "observability": "Omit signal_type for metric.",
+}
+_SCENARIO_AUTHORING_FIELDS = "title given when then scenario_type linked_criteria notes verification_method".split()
+_STRUCTURED_API_CONTRACT_PATH = "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}"
+
+
+def spec_child_authoring_mapping(name: str, before: set[str]) -> dict:
+    fields = {"board_id": "board_id", "spec_id": "spec_id"}
+    required = {
+        "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+        "request_id": "Reuse the same key and body for exact retry.",
+    }
+    selectors = {}
+    result = {"success": "Successful operation envelope"}
+    rules = ["Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so."]
+    retained = {}
+    if name in _STRUCTURED_REQUIREMENT_CREATES:
+        kind, child, patch_fields, aliases = _STRUCTURED_REQUIREMENT_CREATES[name]
+        fields.update({field: f"patch.{aliases.get(field, field)}" for field in patch_fields.split()})
+        selectors["kind"] = kind
+        result.update({child: "requirement", "saturation": "saturation"})
+        rules.append("Resolve legacy requirement tokens to stable Spec-local IDs before submitting typed links.")
+        if kind in _TYPED_REQUIREMENT_DEFAULTS:
+            rules.append(_TYPED_REQUIREMENT_DEFAULTS[kind])
+    elif name == "update_spec_api_contract":
+        selectors["kind"] = "api_contract"
+        fields.update(
+            contract_id="requirement_id, or REST path.entity_id",
+            operation="Ordinary update is selected by requirement_id. Use REST body.operation for other actions.",
+            payload_json="patch for ordinary typed field edits, or REST body.payload for the native structured command",
+            expected_spec_version="expected_revision as an integer, or REST body.expected_spec_version",
+            task_id="REST body.task_id",
+            ack_token="REST body.ack_token",
+        )
+        result.update({"entity_id": "requirement.id", "spec_version": "revision", "changed_fields": "changed_fields",
+                       "native structured outcome": "Retained REST body, including impact and acknowledgement fields."})
+        rules = [
+            "Use retained REST to request the full native structured outcome and to apply native payload fields outside the Lite patch.",
+            "The native REST route resolves Board authority from the Spec and the authenticated principal.",
+            "The native service rejects batch, link_test, unlink_test, link_evidence and unlink_evidence for api_contract.",
+        ]
+        retained = {"retained_rest_operations": [
+            {"method": "POST", "path": _STRUCTURED_API_CONTRACT_PATH.rsplit("/", 1)[0], "operations": ["create"]},
+            {"method": "PATCH", "path": _STRUCTURED_API_CONTRACT_PATH, "operations": ["update"]},
+            {"method": "POST", "path": _STRUCTURED_API_CONTRACT_PATH,
+             "operations": ["revoke", "supersede", "restore", "reorder", "link_task", "unlink_task"]},
+            {"method": "POST", "path": f"{_STRUCTURED_API_CONTRACT_PATH}/impact-preview",
+             "operations": ["revoke", "supersede", "reorder"]},
+        ]}
+    elif name.endswith("test_scenario"):
+        fields.update({field: f"patch.{field}" for field in _SCENARIO_AUTHORING_FIELDS})
+        if name == "add_test_scenario":
+            result.update({"scenario": "scenario", "saturation": "saturation"})
+            rules.append("Omit scenario_type for integration. Criterion aliases resolve to stable IDs in the current Spec.")
+        else:
+            fields.update(scenario_id="scenario_id", clear="patch.clear", expected_spec_version="expected_revision")
+            result.update({"scenario_id": "scenario.id", "updated_fields": "updated_fields",
+                           "evidence_invalidated": "evidence_invalidated"})
+            rules.append(
+                "Omit unchanged fields. Use patch.clear for notes, linked_criteria or verification_method. "
+                "Omit a legacy empty linked_criteria list to preserve existing links."
+            )
+    else:
+        fields["spec_id"] = "scope_ref.id"
+        selectors["scope_ref.type"] = "spec"
+        fields.update({field: f"patch.{field}" for field in (
+            "title", "rationale", "context", "alternatives_considered", "supersedes_decision_id",
+            "linked_requirements", "notes", "verification",
+        )})
+        result.update({"decision": "decision", "decisions_total": "decisions_total"})
+        rules.append("Resolve legacy requirement tokens to stable Spec-local IDs. Set patch.supersedes_decision_id to append a successor.")
+
+    if before != fields.keys():
+        raise ValueError(f"Incomplete Spec child mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [], "lite_field_mapping": fields,
+        "lite_selectors": selectors, "lite_added_required_fields": required, "lite_result_mapping": result,
+        "transport_rules": rules, "verification": SPEC_CHILD_AUTHORING_EVIDENCE, **retained,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3005,6 +3124,8 @@ def main() -> None:
         short_name = name.removeprefix("okto_pulse_")
         if short_name in AUTHORING_RETIREMENT_ROUTES:
             diffs[name].update(authoring_retirement_mapping(short_name, before))
+        if short_name in SPEC_CHILD_AUTHORING_TOOLS:
+            diffs[name].update(spec_child_authoring_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

@@ -1,10 +1,12 @@
 # MCP contract comparison
 
 [The generated comparison](migration/baseline-schema-diffs.json) has one entry
-for every operation in the 0.4.3 MCP transport. It records the registered
-input and output schemas, the change authority, the corresponding Lite contract and
-the old and new envelope field names. An absent baseline output schema is
-recorded as `null`, matching the transport's explicit registration.
+for each of the 290 operations in the pinned `v0.4.3` MCP transport. The
+public Lite listener advertises 19 tools and 8 resources. The comparison
+records the registered input and output schemas, the change authority,
+the corresponding Lite contract and the old and new envelope field names.
+An absent baseline output schema is recorded as `null`, matching the
+transport's explicit registration.
 
 The [crosswalk](../MCP_TOOL_CROSSWALK.csv) identifies the target or preservation
 obligation for each baseline MCP tool. The crosswalk includes source-level
@@ -128,6 +130,30 @@ copy counts. The field is optional for direct creates, updates and saved
 responses from before its introduction. The link diagnostic uses the same
 permission-scoped projection as the retained REST read and edit.
 [Spec integration test](../tests/test_lite_mcp_specs.py).
+
+## Spec child authoring
+
+Four legacy create tools for Business Rules, API Contracts, Integration
+Requirements and Observability Requirements use `pulse_requirement_save`.
+The authored values go in `patch`. The JSON fields for API request bodies,
+success and error responses, and integration data contracts use their
+typed names without the legacy `_json` suffix. The response uses
+`requirement` for the saved child and preserves the native `saturation`.
+
+A basic API Contract edit takes `kind=api_contract`, `requirement_id`
+and a typed patch. It returns the revised contract and the native
+`changed_fields`. Use the retained structured entity REST routes for
+the full command and its native impact, acknowledgement and lifecycle
+results. The field comparison lists the routes and body parameter mappings.
+
+Scenario creates use `pulse_scenario_save` and retain `saturation`.
+Edits take the scenario ID and use `patch.clear` for explicit clears.
+The response preserves the native `updated_fields` and
+`evidence_invalidated` fields. Decision creates use
+`pulse_decision_save` with a Spec `scope_ref` and retain the total,
+including any superseded predecessors. Lite writes take the current
+Spec version and a stable request ID.
+[Spec child transport evidence](../inventory/r5-spec-child-authoring-transport-parity.json).
 
 ## Architecture and screen mockups
 

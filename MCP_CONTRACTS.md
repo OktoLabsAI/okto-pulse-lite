@@ -1,13 +1,14 @@
 # Pulse Lite MCP contracts
 
-The nineteen operation names and their responsibilities are specified in
-[PLAN.md](PLAN.md).
+The public Pulse Lite MCP listener advertises 19 tools and 8 resources.
+The operation names and responsibilities are specified in [PLAN.md](PLAN.md).
 Each operation has a Draft 2020-12 input and output schema under
 [`contracts/migration`](contracts/migration). The generator derives shared
 models from the captured 0.4.3 contracts and records the delta in
 [the schema diff](contracts/schema_diff.md). The
-[crosswalk](MCP_TOOL_CROSSWALK.csv) traces each baseline tool to its
-replacement, retained application surface or authorized removal.
+[crosswalk](MCP_TOOL_CROSSWALK.csv) traces each of the 290 tools in the
+pinned `v0.4.3` baseline to its replacement, retained application surface
+or authorized removal.
 
 The generated baseline differences record field mappings for verified native
 REST destinations, including global default-board templates and the complete
@@ -656,17 +657,26 @@ Use `pulse_requirement_save` with a `spec_id` and a supported kind. The six
 values are `functional`, `technical`, `business_rule`, `api_contract`,
 `integration` and `observability`. Native validation checks typed fields
 and references. Explicit Card links require Cards from the same Spec.
+Structured requirement receipts include native `saturation`. An API
+Contract edit also returns `changed_fields`. The retained Spec child
+REST routes accept the full API Contract command, including lifecycle
+actions, impact acknowledgement and Card links.
 
 Use `pulse_decision_save` with a Spec `scope_ref`. To supersede an active
 decision, create a successor with its ID in `patch.supersedes_decision_id`.
 The writer requires supersession permission, retains the predecessor with
 status `superseded` and returns its ID in `supersedes`.
+`decisions_total` includes superseded decisions.
 
 Criterion patches use the native `linked_task_ids`, `requirement_links` and
 `verification_profile` fields. Each requirement link identifies its type
 and ID in the same Spec. A new scenario can cite existing criterion IDs and
 link to active Cards of that Spec. Scenario body edits use the native
 `clear` list for `notes`, `linked_criteria` or `verification_method`.
+A scenario create returns `saturation`. An edit returns `updated_fields`
+and `evidence_invalidated` from the native writer. These diagnostics are
+optional in the published schemas so clients can still replay earlier receipts.
+[Spec child field mappings](contracts/schema_diff.md#spec-child-authoring).
 
 Retry with the same body and `request_id` to recover the exact response.
 The change, its history and the receipt commit together after successful

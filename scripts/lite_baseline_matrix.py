@@ -841,6 +841,12 @@ AUTHORING_RETIREMENT_ROUTES = {
     "archive_tree": "POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
     "restore_tree": "POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}",
 }
+SPEC_CHILD_AUTHORING_EVIDENCE = "inventory/r5-spec-child-authoring-transport-parity.json"
+SPEC_CHILD_AUTHORING_TOOLS = {
+    "add_business_rule", "add_api_contract", "update_spec_api_contract",
+    "add_integration_requirement", "add_observability_requirement",
+    "add_test_scenario", "update_test_scenario", "add_decision",
+}
 LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/inbound/lite_mcp_retire.py": (
         "retire_work", "M02/M03/R08/K05/K15/K17",
@@ -857,6 +863,10 @@ LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/inbound/lite_mcp_task_links.py": (
         "link_task", "M02/R08/K15/K17",
         "Bind the nine native Card traceability targets to Lite relation writes and their atomic receipts.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_spec_children.py": (
+        "_requirement, _scenario, _decision", "M02/R08/K05/K15/K17/A1-04",
+        "Preserve native saturation, structured changes, scenario evidence invalidation and Decision totals in Lite receipts.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
         "LiteToolError", "M02/K09/K17/A1-08",
@@ -3286,6 +3296,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += "; inventory/r5-mcp-relation-idempotency-verification.json"
         if name in AUTHORING_RETIREMENT_ROUTES:
             verification += f"; {AUTHORING_RETIREMENT_EVIDENCE}"
+        if name in SPEC_CHILD_AUTHORING_TOOLS:
+            verification += f"; {SPEC_CHILD_AUTHORING_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

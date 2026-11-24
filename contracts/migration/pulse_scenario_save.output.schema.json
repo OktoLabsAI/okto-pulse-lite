@@ -20,6 +20,40 @@
             "minLength": 1,
             "maxLength": 255
           }
+        },
+        "saturation": {
+          "type": "object",
+          "properties": {
+            "pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "blocking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "pct",
+            "blocking"
+          ]
+        },
+        "updated_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
+        },
+        "evidence_invalidated": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -27,7 +61,21 @@
         "scenario",
         "revision",
         "linked_cards"
-      ]
+      ],
+      "dependentRequired": {
+        "updated_fields": [
+          "evidence_invalidated"
+        ],
+        "evidence_invalidated": [
+          "updated_fields"
+        ]
+      },
+      "not": {
+        "required": [
+          "saturation",
+          "updated_fields"
+        ]
+      }
     },
     {
       "type": "object",

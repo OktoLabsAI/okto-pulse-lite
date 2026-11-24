@@ -14,13 +14,15 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
 from core.domain.requirement_verification import VerificationQualifiedModel
 from core.models.schemas import Decision, SpecUpdate, TestScenario, scenario_collection_snapshot
+from core.ports.application_persistence import ApplicationRecord
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
-from core.services.analytics_service import resolve_linked_criteria_to_ids
+from core.services.analytics_service import resolve_linked_criteria_to_ids, spec_coverage_summary, spec_saturation_envelope
 from core.domain.spec_content_lock import SpecLockedError
 from core.services.spec_structured_entities import (
     STRUCTURED_SPEC_ENTITY_FIELDS,
     StructuredSpecEntityCommand,
     StructuredSpecEntityErrorCode,
+    StructuredSpecEntityResult,
 )
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -70,7 +72,7 @@ _STRUCTURED_ERRORS = {
 async def _apply_structured(
     actor: ActorContext, uow: CommunityUnitOfWork, spec, *,
     entity_type: str, entity_id: str | None, patch: dict,
-) -> tuple[dict, int]:
+) -> tuple[dict, ApplicationRecord, StructuredSpecEntityResult]:
     spec_service = uow.services.specs
     await spec_service.validate_scope_links(spec, [patch])
     result = await uow.services.structured_specs.apply(StructuredSpecEntityCommand(
@@ -86,41 +88,47 @@ async def _apply_structured(
     saved_spec = await spec_service.get_spec(spec.id)
     collection = getattr(saved_spec, STRUCTURED_SPEC_ENTITY_FIELDS[entity_type])
     item = next(row for row in collection if isinstance(row, dict) and row.get("id") == result.entity_id)
-    return item, result.spec_version
+    return item, saved_spec, result
 
 
 async def _criterion(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
-    item, revision = await _apply_structured(
+    item, _, change = await _apply_structured(
         actor, uow, spec, entity_type="acceptance_criterion",
         entity_id=arguments.get("criterion_id"), patch=arguments["patch"],
     )
     criterion = LiteCriterion.model_validate({key: item[key] for key in LiteCriterion.model_fields if key in item})
     return {
         "criterion": criterion.model_dump(mode="json", exclude_unset=True),
-        "revision": revision,
+        "revision": change.spec_version,
         "ownership": [{"type": "card", "id": card_id} for card_id in criterion.linked_task_ids or ()],
     }
 
 
 async def _requirement(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
     kind = arguments["kind"]
-    item, revision = await _apply_structured(
+    item, saved_spec, change = await _apply_structured(
         actor, uow, spec, entity_type=_REQUIREMENT_TYPES[kind],
         entity_id=arguments.get("requirement_id"), patch=arguments["patch"],
     )
     if kind in {"functional", "technical"}:
         item = LiteTextRequirement.model_validate(item).model_dump(mode="json", exclude_unset=True)
-    return {"requirement": item, "revision": revision}
+    response = {"requirement": item, "revision": change.spec_version}
+    if kind in {"business_rule", "api_contract", "integration", "observability"}:
+        response["saturation"] = spec_saturation_envelope(spec_coverage_summary(saved_spec))
+    if kind == "api_contract" and arguments.get("requirement_id"):
+        response["changed_fields"] = change.changed_fields
+    return response
 
 
 async def _decision(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork, spec) -> dict:
     patch = arguments["patch"]
     supersedes = patch.get("supersedes_decision_id")
     if supersedes is None:
-        item, revision = await _apply_structured(
+        item, saved_spec, change = await _apply_structured(
             actor, uow, spec, entity_type="decision",
             entity_id=arguments.get("decision_id"), patch=patch,
         )
+        revision = change.spec_version
     else:
         previous = next((row for row in spec.decisions or () if row.get("id") == supersedes), None)
         if previous is None:
@@ -152,6 +160,7 @@ async def _decision(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         "decision": decision.model_dump(mode="json"),
         "revision": revision,
         "supersedes": decision.supersedes_decision_id,
+        "decisions_total": len(saved_spec.decisions),
     }
 
 
@@ -167,6 +176,10 @@ async def _scenario(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
             expected_spec_version=spec.version, commit_changes=False,
         )
         scenario = edited["scenario"]
+        diagnostics = {
+            "updated_fields": edited["updated_fields"],
+            "evidence_invalidated": edited["evidence_invalidated"],
+        }
         revision = (await service.get_spec(spec.id)).version
     else:
         await service.validate_scope_links(spec, [patch])
@@ -188,12 +201,16 @@ async def _scenario(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         saved_spec = await service.update_spec(spec.id, actor.actor_id, update)
         revision = saved_spec.version
         scenario = saved_spec.test_scenarios[-1]
+        diagnostics = {"saturation": spec_saturation_envelope(spec_coverage_summary(saved_spec))}
     projected = TestScenario.model_validate(scenario)
     linked_cards = await uow.lite_progress.scenario_card_links(
         board_id=spec.board_id, spec_id=spec.id, scenario_id=projected.id,
         declared_card_ids=frozenset(projected.linked_task_ids or ()),
     )
-    return {"scenario": projected.model_dump(mode="json"), "revision": revision, "linked_cards": linked_cards}
+    return {
+        "scenario": projected.model_dump(mode="json"), "revision": revision,
+        "linked_cards": linked_cards, **diagnostics,
+    }
 
 
 _WRITERS = {

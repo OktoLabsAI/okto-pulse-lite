@@ -1003,9 +1003,17 @@ had 155 field-level mappings or bindings pending at this checkpoint.
 The authoring and retirement comparison records field mappings and
 transport evidence for 13 legacy commands. The restored scope includes
 archived descendants of an active planning root. The public Lite registry
-continues to serve 19 tools and eight resources. A44 remains partial with
+continues to serve 19 tools and eight resources. This checkpoint left
 142 field-level mappings or bindings pending.
 [Authoring and retirement evidence](inventory/r5-authoring-retirement-transport-parity.json).
+
+The Spec child authoring comparison covers eight legacy commands. The
+Lite outputs retain native coverage, structured change and scenario
+evidence diagnostics and include superseded Decisions in the total.
+The installed wheel retains the structured API Contract REST operations
+and serves the same public tool and resource count. A44 remains partial
+with 134 field-level mappings or bindings pending.
+[Spec child transport evidence](inventory/r5-spec-child-authoring-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

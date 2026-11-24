@@ -229,18 +229,7 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "contract_type",
-      "description",
-      "linked_requirements",
-      "linked_rules",
-      "method",
-      "notes",
-      "path",
-      "request_body_json",
-      "response_errors_json",
-      "response_success_json"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "kind",
@@ -248,7 +237,38 @@
       "request_id",
       "requirement_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "method": "patch.method",
+      "path": "patch.path",
+      "description": "patch.description",
+      "request_body_json": "patch.request_body",
+      "response_success_json": "patch.response_success",
+      "response_errors_json": "patch.response_errors",
+      "linked_requirements": "patch.linked_requirements",
+      "linked_rules": "patch.linked_rules",
+      "notes": "patch.notes",
+      "contract_type": "patch.contract_type"
+    },
+    "lite_selectors": {
+      "kind": "api_contract"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "api_contract": "requirement",
+      "saturation": "saturation"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Resolve legacy requirement tokens to stable Spec-local IDs before submitting typed links.",
+      "Omit contract_type for http. Send uppercase HTTP methods."
+    ]
   },
   "okto_pulse_add_architecture_design": {
     "destination": "pulse_resource_save",
@@ -424,14 +444,7 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "linked_requirements",
-      "notes",
-      "rule",
-      "then",
-      "title",
-      "when"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "kind",
@@ -439,7 +452,33 @@
       "request_id",
       "requirement_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "title": "patch.title",
+      "rule": "patch.rule",
+      "when": "patch.when",
+      "then": "patch.then",
+      "linked_requirements": "patch.linked_requirements",
+      "notes": "patch.notes"
+    },
+    "lite_selectors": {
+      "kind": "business_rule"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "business_rule": "requirement",
+      "saturation": "saturation"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Resolve legacy requirement tokens to stable Spec-local IDs before submitting typed links."
+    ]
   },
   "okto_pulse_add_card_dependency": {
     "destination": "pulse_relation_save",
@@ -766,17 +805,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "alternatives_considered",
-      "context",
-      "linked_requirements",
-      "notes",
-      "rationale",
-      "spec_id",
-      "supersedes_decision_id",
-      "title",
-      "verification"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "decision_id",
       "expected_revision",
@@ -784,7 +813,35 @@
       "request_id",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "scope_ref.id",
+      "title": "patch.title",
+      "rationale": "patch.rationale",
+      "context": "patch.context",
+      "alternatives_considered": "patch.alternatives_considered",
+      "supersedes_decision_id": "patch.supersedes_decision_id",
+      "linked_requirements": "patch.linked_requirements",
+      "notes": "patch.notes",
+      "verification": "patch.verification"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "spec"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "decision": "decision",
+      "decisions_total": "decisions_total"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Resolve legacy requirement tokens to stable Spec-local IDs. Set patch.supersedes_decision_id to append a successor."
+    ]
   },
   "okto_pulse_add_ideation_knowledge": {
     "destination": "pulse_resource_save",
@@ -975,20 +1032,7 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "consumer",
-      "contract_ref",
-      "data_contract_json",
-      "description",
-      "endpoint",
-      "integration_type",
-      "linked_api_contracts",
-      "linked_requirements",
-      "method",
-      "notes",
-      "provider",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "kind",
@@ -996,7 +1040,40 @@
       "request_id",
       "requirement_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "title": "patch.title",
+      "integration_type": "patch.integration_type",
+      "description": "patch.description",
+      "provider": "patch.provider",
+      "consumer": "patch.consumer",
+      "contract_ref": "patch.contract_ref",
+      "endpoint": "patch.endpoint",
+      "method": "patch.method",
+      "data_contract_json": "patch.data_contract",
+      "linked_requirements": "patch.linked_requirements",
+      "linked_api_contracts": "patch.linked_api_contracts",
+      "notes": "patch.notes"
+    },
+    "lite_selectors": {
+      "kind": "integration"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "integration_requirement": "requirement",
+      "saturation": "saturation"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Resolve legacy requirement tokens to stable Spec-local IDs before submitting typed links.",
+      "Omit integration_type for api."
+    ]
   },
   "okto_pulse_add_observability_requirement": {
     "destination": "pulse_requirement_save",
@@ -1087,19 +1164,7 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "description",
-      "linked_integration_requirements",
-      "linked_requirements",
-      "metric_name",
-      "notes",
-      "owner",
-      "severity",
-      "signal_type",
-      "target",
-      "threshold",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "kind",
@@ -1107,7 +1172,39 @@
       "request_id",
       "requirement_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "title": "patch.title",
+      "signal_type": "patch.signal_type",
+      "description": "patch.description",
+      "target": "patch.target",
+      "metric_name": "patch.metric_name",
+      "threshold": "patch.threshold",
+      "severity": "patch.severity",
+      "owner": "patch.owner",
+      "linked_requirements": "patch.linked_requirements",
+      "linked_integration_requirements": "patch.linked_integration_requirements",
+      "notes": "patch.notes"
+    },
+    "lite_selectors": {
+      "kind": "observability"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "observability_requirement": "requirement",
+      "saturation": "saturation"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Resolve legacy requirement tokens to stable Spec-local IDs before submitting typed links.",
+      "Omit signal_type for metric."
+    ]
   },
   "okto_pulse_add_refinement_knowledge": {
     "destination": "pulse_resource_save",
@@ -1531,23 +1628,40 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "given",
-      "linked_criteria",
-      "notes",
-      "scenario_type",
-      "then",
-      "title",
-      "verification_method",
-      "when"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "patch",
       "request_id",
       "scenario_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "title": "patch.title",
+      "given": "patch.given",
+      "when": "patch.when",
+      "then": "patch.then",
+      "scenario_type": "patch.scenario_type",
+      "linked_criteria": "patch.linked_criteria",
+      "notes": "patch.notes",
+      "verification_method": "patch.verification_method"
+    },
+    "lite_selectors": {},
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "scenario": "scenario",
+      "saturation": "saturation"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Omit scenario_type for integration. Criterion aliases resolve to stable IDs in the current Spec."
+    ]
   },
   "okto_pulse_admit_test_verification_report": {
     "destination": "REST/UI-only",
@@ -23265,14 +23379,7 @@
       "board_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ack_token",
-      "contract_id",
-      "expected_spec_version",
-      "operation",
-      "payload_json",
-      "task_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "kind",
@@ -23280,7 +23387,73 @@
       "request_id",
       "requirement_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "contract_id": "requirement_id, or REST path.entity_id",
+      "operation": "Ordinary update is selected by requirement_id. Use REST body.operation for other actions.",
+      "payload_json": "patch for ordinary typed field edits, or REST body.payload for the native structured command",
+      "expected_spec_version": "expected_revision as an integer, or REST body.expected_spec_version",
+      "task_id": "REST body.task_id",
+      "ack_token": "REST body.ack_token"
+    },
+    "lite_selectors": {
+      "kind": "api_contract"
+    },
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "entity_id": "requirement.id",
+      "spec_version": "revision",
+      "changed_fields": "changed_fields",
+      "native structured outcome": "Retained REST body, including impact and acknowledgement fields."
+    },
+    "transport_rules": [
+      "Use retained REST to request the full native structured outcome and to apply native payload fields outside the Lite patch.",
+      "The native REST route resolves Board authority from the Spec and the authenticated principal.",
+      "The native service rejects batch, link_test, unlink_test, link_evidence and unlink_evidence for api_contract."
+    ],
+    "retained_rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract",
+        "operations": [
+          "create"
+        ]
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}",
+        "operations": [
+          "update"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}",
+        "operations": [
+          "revoke",
+          "supersede",
+          "restore",
+          "reorder",
+          "link_task",
+          "unlink_task"
+        ]
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/api_contract/{entity_id}/impact-preview",
+        "operations": [
+          "revoke",
+          "supersede",
+          "reorder"
+        ]
+      }
+    ]
   },
   "okto_pulse_update_spec_entity": {
     "destination": "REST/UI-only",
@@ -23649,24 +23822,43 @@
       "scenario_id",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "clear",
-      "expected_spec_version",
-      "given",
-      "linked_criteria",
-      "notes",
-      "scenario_type",
-      "then",
-      "title",
-      "verification_method",
-      "when"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "expected_revision",
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-spec-child-authoring-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "spec_id",
+      "title": "patch.title",
+      "given": "patch.given",
+      "when": "patch.when",
+      "then": "patch.then",
+      "scenario_type": "patch.scenario_type",
+      "linked_criteria": "patch.linked_criteria",
+      "notes": "patch.notes",
+      "verification_method": "patch.verification_method",
+      "scenario_id": "scenario_id",
+      "clear": "patch.clear",
+      "expected_spec_version": "expected_revision"
+    },
+    "lite_selectors": {},
+    "lite_added_required_fields": {
+      "expected_revision": "Current Spec version from pulse_read with the full Spec profile.",
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "scenario_id": "scenario.id",
+      "updated_fields": "updated_fields",
+      "evidence_invalidated": "evidence_invalidated"
+    },
+    "transport_rules": [
+      "Omit legacy empty optional strings. Translate literal backslash-n into JSON newlines when the legacy wrapper did so.",
+      "Omit unchanged fields. Use patch.clear for notes, linked_criteria or verification_method. Omit a legacy empty linked_criteria list to preserve existing links."
+    ]
   },
   "okto_pulse_update_test_scenario_status": {
     "destination": "pulse_report_progress",

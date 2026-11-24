@@ -28,6 +28,37 @@
         "revision": {
           "type": "integer",
           "minimum": 0
+        },
+        "saturation": {
+          "type": "object",
+          "properties": {
+            "pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "blocking": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              }
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "pct",
+            "blocking"
+          ]
+        },
+        "changed_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          }
         }
       },
       "additionalProperties": false,
