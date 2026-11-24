@@ -936,9 +936,6 @@ class ListAllowedTransitionsUseCase:
             if isinstance(raw_type, CardType)
             else CardType(getattr(raw_type, "value", raw_type or "normal"))
         )
-        severity = str(
-            getattr(getattr(card, "severity", None), "value", None) or "minor"
-        )
         facts = CardTransitionFacts(
             card_id=card.id,
             old_status=card.status,
@@ -951,7 +948,7 @@ class ListAllowedTransitionsUseCase:
             bug_test_gate_min_severity=str(
                 board_settings.get("bug_test_gate_min_severity", "minor")
             ),
-            severity=severity,
+            severity=getattr(card, "severity", None) or "minor",
         )
         if not bug_regression_gate_applies(facts):
             return False, None
@@ -1314,9 +1311,7 @@ class ListAllowedTransitionsUseCase:
             bug_test_gate_min_severity=str(
                 board_settings.get("bug_test_gate_min_severity", "minor")
             ),
-            severity=str(
-                getattr(getattr(card, "severity", None), "value", None) or "minor"
-            ),
+            severity=getattr(card, "severity", None) or "minor",
             has_regression_test_evidence=bool(
                 getattr(card, "linked_test_task_ids", None)
             )

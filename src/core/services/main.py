@@ -4415,8 +4415,6 @@ class CardService:
         """
 
         settings = (getattr(board, "settings", None) or {}) if board else {}
-        raw_severity = getattr(card, "severity", None)
-        severity_value = getattr(raw_severity, "value", raw_severity) or "minor"
         facts = CardTransitionFacts(
             card_id=card.id,
             old_status=CardStatus.NOT_STARTED,
@@ -4429,7 +4427,7 @@ class CardService:
             bug_test_gate_min_severity=str(
                 settings.get("bug_test_gate_min_severity", "minor")
             ),
-            severity=str(severity_value),
+            severity=getattr(card, "severity", None) or "minor",
         )
         if not bug_regression_gate_applies(facts):
             return None
@@ -6644,7 +6642,6 @@ class CardService:
         _board_settings = (board.settings or {}) if board else {}
         _bug_gate_enabled = _board_settings.get("require_test_task_for_bug", True)
         _bug_gate_min_sev = _board_settings.get("bug_test_gate_min_severity", "minor")
-        _card_severity = getattr(card, "severity", None) or "minor"
         bug_transition_facts = CardTransitionFacts(
             card_id=card.id,
             old_status=old_status,
@@ -6653,7 +6650,7 @@ class CardService:
             spec_id=card.spec_id,
             require_test_task_for_bug=bool(_bug_gate_enabled),
             bug_test_gate_min_severity=str(_bug_gate_min_sev),
-            severity=str(_card_severity),
+            severity=getattr(card, "severity", None) or "minor",
         )
 
         if bug_regression_gate_applies(bug_transition_facts) and not (
@@ -6694,17 +6691,7 @@ class CardService:
                 else None
             )
             regression_block = bug_regression_evidence_block(
-                CardTransitionFacts(
-                    card_id=card.id,
-                    old_status=old_status,
-                    new_status=data.status,
-                    card_type=getattr(card, "card_type", CardType.NORMAL),
-                    spec_id=card.spec_id,
-                    require_test_task_for_bug=bool(_bug_gate_enabled),
-                    bug_test_gate_min_severity=str(_bug_gate_min_sev),
-                    severity=str(_card_severity),
-                    has_regression_test_evidence=bool(effective_linked_tests),
-                )
+                replace(bug_transition_facts, has_regression_test_evidence=bool(effective_linked_tests))
             )
             if regression_block is not None:
                 eligibility = (
