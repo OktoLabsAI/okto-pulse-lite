@@ -18,6 +18,8 @@ from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
 from core.domain.realm import RealmScope
+from core.ports.authentication import Principal
+from core.ports.permission_policy import registered_permission_flags
 from core.ports.relational_application import register_relational_application_adapter
 from core.services.checklist import ChecklistService
 from pulse_lite.adapters.composition import configure_community_kg_registry
@@ -35,6 +37,7 @@ from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlc
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api import allowed_transitions as transitions_api
+from pulse_lite.api import boards as boards_api
 from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition
@@ -107,11 +110,16 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
 
     for module, prefix in (
         (cards_api, "/cards"), (ideations_api, ""), (refinements_api, ""), (specs_api, ""), (transitions_api, ""),
+        (boards_api, "/boards"),
     ):
         app.include_router(module.router, prefix=prefix)
-        app.dependency_overrides[module.require_user] = lambda: "owner"
         app.dependency_overrides[module.get_unit_of_work] = rest_uow
 
+    app.dependency_overrides[cards_api.require_user] = lambda: "owner"
+    app.dependency_overrides[boards_api.require_principal] = lambda: Principal(
+        subject="owner", realm_id="local", actor_kind="human",
+        claims={"permissions": registered_permission_flags()},
+    )
     app.dependency_overrides[transitions_api.get_realm_id] = lambda: "local"
 
     try:
@@ -197,7 +205,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 Card(id="test", board_id="work", spec_id="spec", title="Test", created_by="owner",
                      card_type=CardType.TEST, status=CardStatus.IN_PROGRESS, test_scenario_ids=["scenario"]),
                 Card(id="unplanned", board_id="advisory", spec_id="advisory-spec", title="Advisory work",
-                     created_by="owner", status=CardStatus.IN_PROGRESS),
+                     created_by="owner", status=CardStatus.IN_PROGRESS, linked_test_task_ids=["missing-test"]),
                 Card(id="planned-task", board_id="work", spec_id="ready-to-start", title="Show result", created_by="owner"),
                 Card(id="planned-test", board_id="work", spec_id="ready-to-start", title="Verify result",
                      created_by="owner", card_type=CardType.TEST, test_scenario_ids=["scenario-plan"]),
@@ -516,8 +524,39 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
             same_state_old_revision = await transition("task", "task", "block", "old-hold", before["transition_revision"])
             assert same_state_old_revision.structuredContent["error"]["details"]["reason"] == "transition_revision_changed"
-            advisory = await guide("task", "unplanned", "advisory")
-            assert any(item["kind"] == "card_without_criteria" and not item["blocking"] for item in advisory["pending"])
+            board_path = "/boards/advisory"
+            for mode in ("blocking", "advisory"):
+                patched = await rest.patch(board_path, json={"settings": {"missing_link_gate": mode}})
+                assert patched.status_code == 200, patched.text
+                saved = await rest.get(board_path, params={"compact": True})
+                assert saved.status_code == 200, saved.text
+                assert saved.json()["settings"]["missing_link_gate"] == mode
+
+                preview = await rest.get(f"{board_path}/allowed-transitions", params={
+                    "entity_type": "card", "entity_id": "unplanned",
+                })
+                assert preview.status_code == 200, preview.text
+                done_edge = next(edge for edge in preview.json()["allowed_transitions"] if edge["to_status"] == "done")
+                next_work = await guide("task", "unplanned", "advisory")
+                assert next_work["policy"]["missing_link_gate"] == mode
+                done_gate = next(gate for gate in next_work["gates"] if gate["id"].startswith("card.done.")
+                                 and gate["id"] != "card.done.scope_progress")
+                if mode == "blocking":
+                    assert done_edge["blocked_reason"].startswith("missing_links_open:")
+                    assert done_gate["evaluation_reason"] == done_edge["blocked_reason"]
+                    assert done_gate["result"] == "fail" and "transition:done" not in next_work["next_actions"]
+                    denied = await rest.post("/cards/unplanned/move", json={"status": "done"})
+                    assert denied.status_code == 409, denied.text
+                    assert denied.json()["detail"]["code"] == "missing_links_open", denied.text
+                    async with factory() as session:
+                        unplanned = await session.get(Card, "unplanned")
+                        assert unplanned.status == CardStatus.IN_PROGRESS
+                        assert unplanned.linked_test_task_ids == ["missing-test"]
+                else:
+                    assert done_edge["blocked_reason"] is None
+                    assert done_gate["result"] in {"pass", "skipped"} and "transition:done" in next_work["next_actions"]
+                    assert any(item["kind"] == "card_without_criteria" and not item["blocking"]
+                               for item in next_work["pending"])
             await move("card", "unplanned")
 
             await report("task", "task", "implementation", criterion_results=[{"criterion_id": "result", "status": "done"}])

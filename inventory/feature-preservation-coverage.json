@@ -8476,7 +8476,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-missing-reference-closeout-verification.json"
       ]
     },
     "board_setting:require_full_context_for_critical_actions": {

@@ -1876,6 +1876,16 @@ in the previews. The configured override allowed the matching Task to
 start. The focused runs passed 116 frontend and 62 backend cases.
 [Board settings readback and two-Board gate evidence](inventory/r5-board-policy-controls-verification.json).
 
+The installed wheel also exercised Missing reference closeout with the same
+Task and dangling test reference under both modes. Each mode was saved and
+read back through the Board REST route. In Blocking mode, the REST preview
+and `pulse_next` reported `missing_links_open`. The move returned HTTP 409
+and left the Task in progress with its reference intact. In Advisory mode,
+the preview and `pulse_next` allowed the Done edge, and the move closed the
+same Task. Two focused tests passed. A16 remains partial across the full set
+of gate decisions.
+[Installed Missing reference closeout evidence](inventory/r5-missing-reference-closeout-verification.json).
+
 Chromium turned off resource-to-Task coverage from the original Board Config.
 The same Spec retained its mockup obligation and the coverage decision became
 allowed. A fresh installed process and browser reopened the same Board with
