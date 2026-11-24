@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,368 classified IDs.
+The inventory and coverage index contain the same 30,374 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -285,13 +285,24 @@ The focused Core suite passed 48 cases in source and 48 in the installed
 wheel, including the existing Amendment coverage confirmation through REST.
 [Native manifest and regression evidence](inventory/r5-native-manifest-regeneration.json).
 
-The installed release F16 check rejected the previous and current wheels.
-Spec receipt replay now applies the same 16 historical read permissions
-without importing a private Core constant. Three Spec authoring cases passed
-in source and three passed in the installed wheel. The full report still
-flags nine import ownership violations, adapter provenance, nonzero
-transitional budgets and outdated README matrices.
+An earlier installed release F16 check rejected two wheels. Spec receipt
+replay retained the same 16 historical read permissions through a public
+contract. Three Spec authoring cases passed in source and three passed in
+the installed wheel. The audit recorded nine import ownership violations,
+adapter provenance findings, nonzero transitional budgets and stale README
+matrices.
 [Installed F16 evidence](inventory/r5-installed-f16-boundary.json).
+
+The subsequent installed release F16 check passed. Core and Lite share
+native entity projections and context reads through public Core modules.
+F16 classified 9,856 ownership rows, reported zero findings, and verified
+the eight transitional budgets at zero. Exact comparisons of the installed
+contracts matched the 290 native catalog entries, the public Lite catalog
+of 19 tools and eight resources, and 463 REST OpenAPI operations. The
+focused suite passed in source and from the installed wheel with 172 Core
+and 26 Lite cases per environment. The wheel smoke test passed startup,
+restart and full restore in disposable storage.
+[Public transport and installed F16 evidence](inventory/r5-f16-public-transport-qualification.json).
 
 The deterministic worker now applies the shared native ID validator while it
 indexes decisions for supersedence. All 11 malformed inputs in the installed

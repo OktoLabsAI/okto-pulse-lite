@@ -10,7 +10,7 @@ from core.application.use_cases.spec_dependencies import (
     AddSpecDependencyUseCase,
     RemoveSpecDependencyCommand,
     RemoveSpecDependencyUseCase,
-    _actor_type as spec_dependency_actor_type,
+    spec_dependency_actor_type,
 )
 from core.domain.delivery_inventory import delivery_digest
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict

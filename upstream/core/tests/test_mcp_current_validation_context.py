@@ -23,7 +23,7 @@ from core.domain.realm import RealmScope
 from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.domain.enums import CardStatus, CardType, SpecStatus
 from core.domain.execution_contract import new_execution_contract
-from core.mcp import server
+from core.mcp import entity_context, server
 
 
 @pytest_asyncio.fixture
@@ -66,7 +66,7 @@ async def test_spec_policy_is_identical_in_every_task_context(current_sessions, 
     monkeypatch.setattr(server, "_get_agent_ctx", AsyncMock(return_value=SimpleNamespace(
         agent_id="owner", agent_name="owner", board_id=board_id, permissions=["*"])))
     monkeypatch.setattr(server, "check_permission", lambda *args: None)
-    monkeypatch.setattr(server, "_mcp_code_traceability_projection", AsyncMock(return_value={}))
+    monkeypatch.setattr(entity_context, "_mcp_code_traceability_projection", AsyncMock(return_value={}))
     tool = await server.mcp.get_tool("okto_pulse_get_task_context")
     result = json.loads(await tool.fn(board_id=board_id, card_id=card_id,
                                      profile=profile, context_scope=scope))

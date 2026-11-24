@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30368,
+  "total_inventory": 30374,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26359,
-    "MODIFY": 4006,
+    "KEEP": 26350,
+    "MODIFY": 4021,
     "REMOVE": 3
   },
   "surfaces": {
@@ -40507,7 +40507,7 @@
       "evidence": []
     },
     "files:core:tests/test_mcp_context_projection.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_mcp_copy_architecture_projection.py": {
@@ -40526,7 +40526,7 @@
       "evidence": []
     },
     "files:core:tests/test_mcp_current_validation_context.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_mcp_dependency_warnings.py": {
@@ -42337,6 +42337,18 @@
         "inventory/r5-kg-cognitive-pending-list.json"
       ]
     },
+    "files:lite:src/core/mcp/entity_context.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
+    },
+    "files:lite:src/core/mcp/entity_projection.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
+    },
     "files:lite:src/pulse_lite/adapters/lite_mcp_host.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -42386,6 +42398,12 @@
         "inventory/r5-knowledge-resources-verification.json"
       ]
     },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_list.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
+    },
     "files:lite:src/pulse_lite/inbound/lite_mcp_messages.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -42393,11 +42411,29 @@
         "inventory/r5-message-replay-authority.json"
       ]
     },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_planning_context.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
+    },
     "files:lite:src/pulse_lite/inbound/lite_mcp_progress.py": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-planning-authority-unavailable.json",
         "inventory/r5-progress-relink-replay.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_read.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_relation.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py": {
@@ -120324,169 +120360,169 @@
     "test_baseline:core:tests/test_mcp_context_projection.py#test_bounded_gate_manifest_v2_hashes_only_the_metadata_inventory": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_context_projection_emits_usage_and_bytes_metrics": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_detail_enriches_refs_without_full_bodies": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_full_gate_scope_is_bounded_manifested_and_full_all_stays_unchanged": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_full_gate_uses_lean_application_queries_and_skips_omitted_bodies": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_full_preserve_decisions_markdown_and_architecture_bodies": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_full_preserve_payload_unchanged": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_gate_scope_requires_full_profile_and_rejects_unknown_scope": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_get_spec_context_default_summary_full_and_unsupported": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_get_task_context_default_summary_and_full_passthrough": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_large_context_profiles_are_distinct_bounded_and_truthfully_truncated": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_last_resort_projection_preserves_card_subject_version": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_optional_gate_manifest_does_not_change_non_gate_profiles": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_other_context_families_share_profiles_metadata_and_error_contract": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_projection_metadata_uses_r5_canonical_names": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_projection_preserves_re_executable_evidence_fields": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_spec_context_dedups_architecture_and_uses_r5_metadata": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_and_detail_remove_primary_artifact_bodies": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_dedups_architecture_bodies_across_sections": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_dedups_resolved_references_keeping_unique_content": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_does_not_reintroduce_architecture_when_excluded": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_gates_decisions_markdown_with_render_follow_up": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_keeps_active_card_linked_scenarios": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_omits_only_semantic_nulls": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_summary_spec_context_dedups_resolved_references": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_task_context_current_rejection_requires_validation_read": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_telemetry_sink_records_context_projection_fail_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_context_projection.py#test_unsupported_profile_returns_supported_list": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_copy_architecture_projection.py#test_copy_architecture_emits_safe_metrics": {
@@ -120592,9 +120628,9 @@
       ]
     },
     "test_baseline:core:tests/test_mcp_current_validation_context.py#test_spec_policy_is_identical_in_every_task_context": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_dependency_warnings.py#test_mcp_server_import_does_not_emit_fastmcp_authlib_deprecation_warning": {
@@ -126576,82 +126612,119 @@
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_all_migrated_refinement_tools_strangled": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_create_refinement_cross_board_is_not_found_and_writes_nothing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_create_refinement_missing_parent_is_not_found_and_writes_nothing": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_create_refinement_requires_delivery_context": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_create_refinement_same_board_succeeds": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_delete_refinement_cascades_derived_specs": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_get_refinement_cross_board_not_found": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_get_update_move_delete_roundtrip": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_knowledge_add_get_roundtrip": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_mcp_refinement_crud_is_transport_free": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_move_to_draft_projects_new_refinement_edition": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_qa_activity_log_is_atomic_in_use_case": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_qa_ask_and_answer": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-collaboration-analytics-field-parity.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-f16-public-transport-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_context_projects_traceability_and_refuses_retired_profile": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_cross_board_matrix_has_no_payload_write_or_log": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_direct_use_cases_compare_actor_and_command_board": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_missing_parent_matrix_is_not_found_and_zero_write": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_qa_rejects_same_board_wrong_parent_without_log": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_same_board_matrix_preserves_all_capabilities": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-f16-public-transport-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_spec_uow.py#test_add_api_contract_explicit_non_http": {
       "disposition": "KEEP",

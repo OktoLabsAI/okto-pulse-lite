@@ -238,7 +238,17 @@ TEST_DELTA_SYMBOLS = {
     },
     "tests/test_r01a_specs_knowledge_qa_eval_uow.py": {"test_answer_self_answer_403_with_reason"},
     "tests/test_r01a_mcp_ideation_uow.py": {"test_qa_ask_and_answer"},
-    "tests/test_r01a_mcp_refinement_uow.py": {"test_qa_ask_and_answer"},
+    "tests/test_r01a_mcp_refinement_uow.py": {
+        "test_qa_ask_and_answer", "test_refinement_context_projects_traceability_and_refuses_retired_profile",
+        "test_move_to_draft_projects_new_refinement_edition",
+    },
+    "tests/test_mcp_context_projection.py": {
+        "test_get_task_context_default_summary_and_full_passthrough",
+        "test_task_context_current_rejection_requires_validation_read",
+        "test_full_gate_uses_lean_application_queries_and_skips_omitted_bodies",
+        "test_get_spec_context_default_summary_full_and_unsupported",
+    },
+    "tests/test_mcp_current_validation_context.py": {"test_spec_policy_is_identical_in_every_task_context"},
     "tests/test_story_refinement_rest_regressions.py": {"test_story_conversion_endpoint_returns_success_after_persisting"},
     "tests/test_scenario_readiness_currentness.py": {
         "test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
@@ -1115,6 +1125,32 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "src/core/mcp/entity_context.py": (
+        "read_native_card_context, read_native_ideation_context, read_native_refinement_context, read_native_spec_context",
+        "M01/M02/M09/K11/K12/K17",
+        "Share the native entity context and gate projections through the Core MCP package without importing its private server.",
+    ),
+    "src/core/mcp/entity_projection.py": (
+        "native_board_page_command, project_native_board_page, project_native_card_detail, project_native_spec_detail",
+        "M01/M02/K11/K12/K17",
+        "Share the existing Board, Card and Spec list and detail projections across transports.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_list.py": (
+        "list_native_cards, list_native_board_entities, list_native_spec_children", "M01/M02/K11/K12/K17",
+        "Use the public Core projections for retained Board, Card and Spec collection reads.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_read.py": (
+        "read_board_overview, read_card_detail, read_spec_detail", "M01/M02/K11/K12/K17",
+        "Use the public Core projections for retained detail reads.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_planning_context.py": (
+        "read_entity_context", "M01/M02/M09/K11/K12/K17",
+        "Call the shared native entity context projections over the existing Lite read transaction.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_relation.py": (
+        "save_relation", "M01/M02/K04/K15",
+        "Use the same public audit actor classification for native dependency writes and Lite receipt lookup.",
+    ),
     "frontend/tests/e2e/installed-lineage.spec.ts": (
         "expectDialogControlReachable, expectNoOverlap", "K03/K13/A1-11/A13/A62",
         "Verify narrow graph controls, unobstructed legends, and keyboard navigation in both dialog layouts.",
@@ -2427,7 +2463,16 @@ FILE_DELTAS = {
         "M03/R02/K12", "Verify same-agent Ideation answers, retained option validation and both audit actors.",
     ),
     ("core", "tests/test_r01a_mcp_refinement_uow.py"): (
-        "M03/R02/K12", "Verify same-agent Refinement answers, retained option validation and both audit actors.",
+        "M01/M03/R02/K12",
+        "Verify same-agent Refinement answers, option validation, both audit actors and the shared context projection.",
+    ),
+    ("core", "tests/test_mcp_context_projection.py"): (
+        "M01/M02/M09/K17",
+        "Exercise the same context contracts after resolving projection fixture dependencies from the shared module.",
+    ),
+    ("core", "tests/test_mcp_current_validation_context.py"): (
+        "M01/M02/M09/K17",
+        "Exercise the unchanged validation policy projection through the shared context module.",
     ),
     ("core", "tests/test_story_refinement_rest_regressions.py"): (
         "M02/R08/K15/K17", "Exercise reversible Topic archive with linked Stories and both Story conversion branches.",
@@ -3430,7 +3475,7 @@ FILE_DELTAS = {
     ("community", "tests/test_af21_core_import_boundary.py"): ("M01/R07", "Exercise both source layouts and retain deterministic private import diagnostics."),
     ("community", "src/okto_pulse/community/adapters/adapter_provenance.py"): (
         "M01/M02/R07/R08/K17",
-        "Audit the relocated adapter and verify the named Core contracts used by retained REST workflows.",
+        "Audit the relocated adapter and match the precise public contracts used by retained REST and Lite workflows.",
     ),
     ("community", "src/okto_pulse/community/adapters/core_import_boundary.py"): ("M01/R07", "Scan the actual adapter package, including in the monorepo."),
     ("community", "src/okto_pulse/community/saas_closure.py"): ("M01/R07", "Resolve the relocated audit checkout and accept its single wheel."),
@@ -3442,7 +3487,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/boundary/adapter_provenance.py"): ("M01/R07", "Audit the relocated adapter sources without scanning unrelated files."),
     ("core", "src/okto_pulse/core/application/boundary/public_contract_manifest.py"): (
         "M01/M02/R07/R08/K17",
-        "Declare the individual native graph contracts used by the retained REST handlers.",
+        "Declare individual native graph, validation, Knowledge and Card contracts used by retained REST and Lite workflows.",
     ),
     ("core", "src/okto_pulse/core/application/errors.py"): (
         "M01/M02/K17", "Expose the existing amendment coverage error through the application error facade.",

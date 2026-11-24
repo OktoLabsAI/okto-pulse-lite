@@ -28,6 +28,7 @@ import pytest
 from core.domain.architecture_adoption import ArchitectureAdoptionScope
 
 from core.infra.database import get_session_factory
+from core.mcp import entity_context
 from core.mcp import server as mcp_server
 from core.mcp.context_projection import (
     CONTEXT_DETAIL_BUDGET_BYTES,
@@ -763,8 +764,9 @@ async def test_get_task_context_default_summary_and_full_passthrough():
             mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
         ),
         patch.object(mcp_server, "check_permission", return_value=None),
+        patch.object(entity_context, "check_permission", return_value=None),
         patch.object(
-            mcp_server,
+            entity_context,
             "_mcp_code_traceability_projection",
             traceability_projection,
         ),
@@ -929,8 +931,9 @@ async def test_task_context_current_rejection_requires_validation_read():
             mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
         ),
         patch.object(mcp_server, "check_permission", side_effect=deny_validation_read),
+        patch.object(entity_context, "check_permission", side_effect=deny_validation_read),
         patch.object(
-            mcp_server,
+            entity_context,
             "_mcp_code_traceability_projection",
             traceability_projection,
         ),
@@ -964,8 +967,9 @@ async def test_task_context_current_rejection_requires_validation_read():
             mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
         ),
         patch.object(mcp_server, "check_permission", return_value=None),
+        patch.object(entity_context, "check_permission", return_value=None),
         patch.object(
-            mcp_server,
+            entity_context,
             "_mcp_code_traceability_projection",
             traceability_projection,
         ),
@@ -1090,8 +1094,9 @@ async def test_full_gate_uses_lean_application_queries_and_skips_omitted_bodies(
             mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
         ),
         patch.object(mcp_server, "check_permission", return_value=None),
+        patch.object(entity_context, "check_permission", return_value=None),
         patch.object(
-            mcp_server,
+            entity_context,
             "_mcp_code_traceability_projection",
             traceability_projection,
         ),
@@ -1121,17 +1126,17 @@ async def test_full_gate_uses_lean_application_queries_and_skips_omitted_bodies(
             forbidden_async,
         ),
         patch.object(
-            mcp_server,
+            entity_context,
             "_mcp_architecture_for_parent",
             forbidden_async,
         ),
         patch.object(
-            mcp_server,
+            entity_context,
             "resolve_task_context_references",
             forbidden_sync,
         ),
         patch.object(
-            mcp_server,
+            entity_context,
             "_serialize_knowledge_base",
             forbidden_sync,
         ),
@@ -1492,8 +1497,9 @@ async def test_get_spec_context_default_summary_full_and_unsupported(monkeypatch
             mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
         ),
         patch.object(mcp_server, "check_permission", return_value=None),
+        patch.object(entity_context, "check_permission", return_value=None),
         patch.object(
-            mcp_server,
+            entity_context,
             "_mcp_code_traceability_projection",
             traceability_projection,
         ),

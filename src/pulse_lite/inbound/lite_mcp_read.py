@@ -25,7 +25,7 @@ from core.application.use_cases.spec_crud import GetSpecCommand, GetSpecUseCase,
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.execution_contract import SpecExecutionContract
 from core.mcp.history_projection import project_history_page
-from core.mcp.server import project_native_board_overview, project_native_card_detail, project_native_spec_detail
+from core.mcp.entity_projection import project_native_board_overview, project_native_card_detail, project_native_spec_detail
 from core.models.lineage_query import LineageRequest, LineageResponse
 from core.models.schemas import (
     BoardResponse, BoardSummary, CardResponse, CardSummary, IdeationResponse, IdeationSummary,

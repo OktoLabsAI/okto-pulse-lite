@@ -38,7 +38,8 @@ from core.services.spec_dependency_observability import (
 )
 
 
-def _actor_type(actor: ActorContext) -> str:
+def spec_dependency_actor_type(actor: ActorContext) -> str:
+    """Resolve the stored actor type used by dependency writes and replay keys."""
     if actor.actor_kind == "agent":
         return "agent"
     if actor.actor_kind == "system":
@@ -197,7 +198,7 @@ class AddSpecDependencyUseCase:
             expected_spec_edition=command.expected_spec_edition,
             idempotency_key=command.idempotency_key.strip(),
             actor_id=actor.actor_id,
-            actor_type=_actor_type(actor),
+            actor_type=spec_dependency_actor_type(actor),
             actor_name=await _actor_name(actor, uow, source.board_id),
             expected_spec_status=source.status,
             authorized_target_snapshot=target,
@@ -257,7 +258,7 @@ class RemoveSpecDependencyUseCase:
             expected_spec_edition=command.expected_spec_edition,
             idempotency_key=command.idempotency_key.strip(),
             actor_id=actor.actor_id,
-            actor_type=_actor_type(actor),
+            actor_type=spec_dependency_actor_type(actor),
             actor_name=await _actor_name(actor, uow, source.board_id),
             expected_spec_status=source.status,
             **pair,

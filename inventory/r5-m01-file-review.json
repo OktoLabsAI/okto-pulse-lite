@@ -136,8 +136,8 @@
       "authority": "M02/R08/K04/K15",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "76b5362d918ef5655a9ddbcff17c7d9ea4dea140",
-      "candidate_blob": "5e3825b89d4ceccfe8858b300e5ee12171902962",
-      "review": "Share prerequisite visibility checks and allow Lite precedence removal by an authorized pair or native dependency ID.",
+      "candidate_blob": "e5f14f08ff8efe5198b34961598177ccec2d6c3e",
+      "review": "Share prerequisite visibility checks and allow Lite precedence removal by an authorized pair or native dependency ID. Publish the same dependency audit actor classification used by native writes and Lite receipt lookup.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -455,8 +455,8 @@
       "authority": "M01/M12/M14/R07",
       "observed": "changed",
       "baseline_blob": "117910274c627265d6ae461d046db4800695fd10",
-      "candidate_blob": "444d0e6632ef5e41a5500d6bb25e6a5c3b07cb90",
-      "review": "Document the local Lite distribution, loopback Docker publishing and separate data home while retaining upstream reference documentation.",
+      "candidate_blob": "b6ca140129c219d08e00db5cf44d3172ee33d80d",
+      "review": "Document the local Lite distribution, loopback Docker publishing and separate data home while retaining upstream reference documentation. Render the F16 matrix from the successful installed monorepo audit.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },

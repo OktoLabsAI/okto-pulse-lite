@@ -6,7 +6,7 @@ from core.application.use_cases.authorization import PermissionRequirement, requ
 from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.board_access import load_accessible_board
 from core.domain.delivery_inventory import delivery_digest
-from core.mcp.server import (
+from core.mcp.entity_context import (
     read_native_card_context, read_native_ideation_context, read_native_refinement_context, read_native_spec_context,
 )
 from core.repositories import PulseUnitOfWork

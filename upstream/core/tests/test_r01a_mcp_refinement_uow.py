@@ -26,6 +26,7 @@ from unittest.mock import AsyncMock, patch
 import pytest
 from sqlalchemy import func, select
 
+from core.mcp import entity_context
 from core.mcp import server as mcp_server
 from sqlalchemy_test_models import (
     ActivityLog,
@@ -195,7 +196,7 @@ async def test_refinement_context_projects_traceability_and_refuses_retired_prof
         return_value={"subject_type": "refinement", "subject_id": _seed}
     )
     with patch.object(
-        mcp_server,
+        entity_context,
         "_mcp_code_traceability_projection",
         projection,
     ):
@@ -522,7 +523,7 @@ async def test_move_to_draft_projects_new_refinement_edition(_seed):
         refinement_id=_seed,
     )
     with patch.object(
-        mcp_server,
+        entity_context,
         "_mcp_code_traceability_projection",
         AsyncMock(return_value={}),
     ):

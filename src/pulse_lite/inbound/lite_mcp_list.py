@@ -29,7 +29,7 @@ from core.application.use_cases.mcp_spec_crud import (
 )
 from core.application.use_cases.operational_rest import GetEffectiveResourcesCommand, GetEffectiveResourcesUseCase
 from core.domain.delivery_inventory import delivery_digest
-from core.mcp.server import (
+from core.mcp.entity_projection import (
     native_board_page_command, project_native_api_contracts, project_native_board_page,
     project_native_business_rules, project_native_card_list, project_native_test_scenarios,
 )
