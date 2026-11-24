@@ -11,8 +11,10 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from repository_checkout_testing import core_source_for
+
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(core_source_for(ROOT).parent))
 
 from core.telemetry.event_contract import (  # noqa: E402
     COVERAGE_WIRED,
@@ -27,7 +29,7 @@ from core.telemetry.event_contract import (  # noqa: E402
 from core.telemetry.schema import TELEMETRY_EVENT_TYPES  # noqa: E402
 from repository_checkout_testing import community_source_for  # noqa: E402
 
-CORE_SRC = ROOT / "src" / "okto_pulse" / "core"
+CORE_SRC = core_source_for(ROOT)
 COMMUNITY_SRC = community_source_for(ROOT)
 
 

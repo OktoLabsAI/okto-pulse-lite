@@ -9,6 +9,8 @@ from pathlib import Path
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.domain import guideline_policy
 from core.domain import guideline_lifecycle
 from core.domain.guideline_policy import (
@@ -36,10 +38,7 @@ from core.domain.guideline_policy import (
 
 NOW = datetime(2026, 7, 29, 12, tzinfo=timezone.utc)
 DOMAIN_PATH = (
-    Path(__file__).parents[1]
-    / "src"
-    / "okto_pulse"
-    / "core"
+    core_source_for(Path(__file__).resolve().parents[1])
     / "domain"
     / "guideline_policy.py"
 )

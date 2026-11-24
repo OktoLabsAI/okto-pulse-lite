@@ -17,6 +17,8 @@ import copy
 import json
 from pathlib import Path
 
+from repository_checkout_testing import core_source_for
+
 from core.mcp import server as mcp_server
 from core.mcp.payload_budget import (
     METRIC_BUDGET_VIOLATION,
@@ -41,10 +43,7 @@ from core.mcp.projection_envelope import (
 
 FIXTURES = Path(__file__).parent / "fixtures" / "mcp_payload_budgets"
 AGENT_INSTRUCTIONS = (
-    Path(__file__).parent.parent
-    / "src"
-    / "okto_pulse"
-    / "core"
+    core_source_for(Path(__file__).resolve().parents[1])
     / "mcp"
     / "agent_instructions.md"
 )

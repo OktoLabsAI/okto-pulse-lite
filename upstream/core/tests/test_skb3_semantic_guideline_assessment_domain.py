@@ -10,6 +10,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.domain.guideline_policy import (
     GUIDELINE_DOMAIN_CONTRACT_VERSION,
     RESERVED_CONFIDENCE_FIELD,
@@ -49,16 +51,10 @@ NOW = datetime(2026, 7, 30, 18, tzinfo=timezone.utc)
 DIGEST_A = "a" * 64
 DIGEST_B = "b" * 64
 DOMAIN_PATHS = (
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "okto_pulse"
-    / "core"
+    core_source_for(Path(__file__).resolve().parents[1])
     / "domain"
     / "guideline_policy.py",
-    Path(__file__).resolve().parents[1]
-    / "src"
-    / "okto_pulse"
-    / "core"
+    core_source_for(Path(__file__).resolve().parents[1])
     / "domain"
     / "guideline_semantic_assessment.py",
 )

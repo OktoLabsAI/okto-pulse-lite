@@ -264,6 +264,16 @@ current cases by selector and record the later native manifest correction.
 The Core suite remains open for release qualification.
 [Exact Core retest results](inventory/r5-core-historical-failure-retest.json).
 
+The relocated Core verification passed all 356 cases across 22 modules.
+The tests use the paired checkout resolver to locate production source and
+retain all 981 assertion expressions. The run passed 28 selectors that
+failed in the previous Core retest. The native compaction suite passed 18
+of 21 cases after aligning its test expectations with the pinned 290-tool
+catalog and two retained lazy document versions. The three remaining
+failures reproduce on the tag and on R5. Both ship the same native guide
+at 12,276 characters against the existing 11,250-character limit.
+[Core source and native compaction evidence](inventory/r5-core-relocated-test-qualification.json).
+
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
 Knowledge Graph pipeline and the Grafx release stress test. The stress run

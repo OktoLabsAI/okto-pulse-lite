@@ -1,0 +1,99 @@
+{
+  "scope": "Retained Core source checks and native documentation compatibility. This run changes tests and evidence only.",
+  "source_parent": "e2c57faf98b9d939769466acb3a7f49d0bacf844",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "marker_expression": "not e2e and not stress",
+  "runtime_source_frontend_and_contract_diff": [],
+  "relocation": {
+    "modules": 22,
+    "classified_test_declarations": 32,
+    "unchanged_assertion_expressions": 981,
+    "junit_sha256": "7e1a9aaed209395242aec75c7a9c9021a330c4f851d5e74e52da6627566ff831",
+    "outcomes": {
+      "passed": 356
+    },
+    "previous_result": "inventory/r5-core-historical-failure-retest.json",
+    "formerly_failing_selectors_now_passed": [
+      "upstream/core/tests/test_f01_repository_domain_ports.py::test_f01_repository_ports_use_pure_domain_entities",
+      "upstream/core/tests/test_f02_fake_saas_uow.py::test_f02_fake_uow_has_no_orm_or_local_first_dependency",
+      "upstream/core/tests/test_f06_rebuild_processor.py::test_f06_processor_has_no_local_runtime_primitives",
+      "upstream/core/tests/test_fcc01b2_amendment_revision_api_port.py::test_amendment_revision_api_service_has_no_direct_relational_imports",
+      "upstream/core/tests/test_ir_or_contract_not_applicable.py::test_ac6_machinery_unchanged",
+      "upstream/core/tests/test_kg_decay_tick_resilience.py::test_ac7_events_types_docstring_no_cron_utc",
+      "upstream/core/tests/test_kg_decay_tick_resilience.py::test_ac7_module_docstring_no_cron_utc",
+      "upstream/core/tests/test_kg_health.py::test_agent_instructions_documents_kg_health_subsection",
+      "upstream/core/tests/test_kg_health.py::test_cypher_templates_order_by_relevance_score_unchanged",
+      "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_agent_instructions_do_not_reference_legacy_list_tools",
+      "upstream/core/tests/test_mcp_gap_core_authorization.py::test_migrated_mcp_handlers_have_no_coarse_adapter_precheck",
+      "upstream/core/tests/test_mcp_payload_budget.py::test_agent_guidance_references_projection_and_keeps_full_context_rule",
+      "upstream/core/tests/test_permission_policy_port_contract.py::test_permission_domain_module_has_only_stdlib_and_canonical_domain_imports",
+      "upstream/core/tests/test_permission_policy_port_contract.py::test_retired_permission_facade_and_constants_are_absent",
+      "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py::test_parity_catches_concrete_runtime_reintroduction",
+      "upstream/core/tests/test_r01c_imp2_relational_lifecycle_decomposition.py::test_parity_catches_missing_startup_api",
+      "upstream/core/tests/test_r3a_schema_honesty.py::test_ac8_scope_guard_no_sweep_strict_mode_intact",
+      "upstream/core/tests/test_r3b_canonical_id.py::test_no_requirement_migration_in_write_surfaces",
+      "upstream/core/tests/test_r5_imp4_human_only_remediation_text.py::test_ideation_tool_doc_skip_section_is_human_only",
+      "upstream/core/tests/test_s02_rest_uow_boundary.py::test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory",
+      "upstream/core/tests/test_s02_rest_uow_boundary.py::test_s02_uow_context_bridge_is_absent",
+      "upstream/core/tests/test_s04_mcp_uow_session_boundary.py::test_mcp_catalog_has_no_direct_database_scope_openers",
+      "upstream/core/tests/test_s04_mcp_uow_session_boundary.py::test_mcp_host_calls_are_absent_from_the_core_catalog",
+      "upstream/core/tests/test_s05_cursor_codec_boundary.py::test_cursor_codec_has_no_framework_or_persistence_imports",
+      "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py::test_domain_vertical_has_no_transport_persistence_or_model_provider_import",
+      "upstream/core/tests/test_skb_guideline_domain_contract.py::test_domain_module_is_stdlib_only_and_active_public_surface_is_v2",
+      "upstream/core/tests/test_skb_guideline_policy_port_contract.py::test_port_is_runtime_checkable_and_framework_free",
+      "upstream/core/tests/test_telemetry_event_contract.py::test_wired_types_have_real_emitter_and_live_aggregate"
+    ]
+  },
+  "native_compaction": {
+    "pinned_tag": {
+      "junit_sha256": "6c14eb41e8d535d5304f4b3a542bca927e010e39ec84d5d518edbc8df0de6a3c",
+      "outcomes": {
+        "failure": 7,
+        "passed": 14
+      }
+    },
+    "r5_before_refresh": {
+      "junit_sha256": "b89aa9f6243d33285d160818e88999c71b5dd458ea3bccf8fd29c49744102b38",
+      "outcomes": {
+        "failure": 6,
+        "passed": 15
+      }
+    },
+    "r5_after_refresh": {
+      "junit_sha256": "562d25cdd893ea7650aba47a0bb65a16f3fb4699c58d4413de246dbc0c126485",
+      "outcomes": {
+        "passed": 18,
+        "failure": 3
+      }
+    },
+    "measured_native_tool_count": 290,
+    "public_lite_tool_count": 19,
+    "unchanged_native_resources": {
+      "agent_instructions.md": {
+        "normalized_sha256": "2d602853b6407d253b16915a235738f3c6ed8651de4384df8936b18e80015f81",
+        "characters": 12276,
+        "guard_limit": 11250
+      },
+      "resources/reference/tool-docs/card.md": {
+        "normalized_sha256": "fbf1deeac983fef4637c225110c0ec026c2a2ff4f09be224b928f4ad566d7f63",
+        "version": "1.1"
+      },
+      "resources/reference/tool-docs/test-scenario.md": {
+        "normalized_sha256": "e66da2197c1213948cc14de88284f52e8d3978425af2925b76b10c345ea2df12",
+        "version": "2.1"
+      }
+    },
+    "stale_expectation_selectors_now_passed": [
+      "upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[card]",
+      "upstream/core/tests/test_r1_tool_compaction.py::test_tool_docs_resources_registered_and_nonempty[test-scenario]",
+      "upstream/core/tests/test_r1_tool_compaction.py::test_tool_names_stable_after_compaction"
+    ],
+    "remaining_inherited_budget_failures": [
+      "upstream/core/tests/test_r1_budget_gate.py::test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes",
+      "upstream/core/tests/test_r1_tool_compaction.py::test_live_tool_description_budget_passes_after_compaction",
+      "upstream/core/tests/test_r1_tool_compaction.py::test_safety_guidance_discoverable_after_compaction"
+    ]
+  },
+  "isolation": "Separate pinned and R5 checkouts, disposable pytest stores. Product databases were not opened."
+}

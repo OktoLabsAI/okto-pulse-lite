@@ -8,6 +8,8 @@ from pathlib import Path
 import pytest
 
 from pulse_lite.api import kg_routes
+from repository_checkout_testing import core_source_for
+
 from core.kg.cursor_codec import (
     InvalidCursorError,
     decode_cursor,
@@ -35,10 +37,7 @@ def test_invalid_cursor_is_a_typed_value_error(cursor: str) -> None:
 
 def test_kg_service_never_imports_api_adapter_for_cursor() -> None:
     kg_root = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "kg"
     )
     violations: list[str] = []
@@ -59,7 +58,7 @@ def test_rest_route_reexports_the_pure_cursor_contract() -> None:
 
 
 def test_cursor_codec_has_no_framework_or_persistence_imports() -> None:
-    codec_path = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core" / "kg" / "cursor_codec.py"
+    codec_path = core_source_for(Path(__file__).resolve().parents[1]) / "kg" / "cursor_codec.py"
     tree = ast.parse(codec_path.read_text(encoding="utf-8"), filename=str(codec_path))
     imported_modules = {
         node.module.split(".")[0]

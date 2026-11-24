@@ -24,6 +24,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.domain.quality_assessment import (
     AssessmentKind,
     AssessmentOrigin,
@@ -271,8 +273,7 @@ async def test_evaluate_bug_docstring_flags_skip_as_human_only():
 
 def test_ideation_tool_doc_skip_section_is_human_only():
     doc_path = (
-        Path(__file__).resolve().parents[1]
-        / "src" / "okto_pulse" / "core" / "mcp" / "resources" / "reference"
+        core_source_for(Path(__file__).resolve().parents[1]) / "mcp" / "resources" / "reference"
         / "tool-docs" / "ideation.md"
     )
     text = doc_path.read_text(encoding="utf-8")

@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from repository_checkout_testing import core_source_for
+
 from core.domain.entities import Board, Ideation, Spec
 from core.domain.realm import RealmScope
 from core.repositories.interfaces.repositories import (
@@ -28,7 +30,7 @@ class _MemoryRepository:
 
 
 def test_f01_repository_ports_use_pure_domain_entities() -> None:
-    root = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+    root = core_source_for(Path(__file__).resolve().parents[1])
     for relative in (
         "domain/entities.py",
         "repositories/interfaces/repositories.py",
@@ -53,7 +55,7 @@ def test_f01_repository_ports_use_pure_domain_entities() -> None:
 
 
 def test_f01_core_production_tree_has_zero_orm_ownership() -> None:
-    root = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+    root = core_source_for(Path(__file__).resolve().parents[1])
     violations: list[str] = []
     retired_modules = (
         "core.models.db",
@@ -115,7 +117,7 @@ def test_f01_domain_entities_keep_aggregate_shapes_without_orm() -> None:
 
 
 def test_f01_repository_contracts_import_without_sqlalchemy_runtime() -> None:
-    source_root = Path(__file__).resolve().parents[1] / "src"
+    source_root = core_source_for(Path(__file__).resolve().parents[1]).parent
     code = (
         "import sys\n"
         "from core.domain.entities import Board, Ideation, Spec\n"

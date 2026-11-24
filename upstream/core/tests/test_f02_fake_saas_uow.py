@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.domain.entities import Board
 from core.domain.realm import RealmScope
 from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
@@ -77,10 +79,7 @@ async def test_f02_fake_uow_rolls_back_each_modeled_failure() -> None:
 
 def test_f02_fake_uow_has_no_orm_or_local_first_dependency() -> None:
     path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "testing"
         / "fake_saas_uow.py"
     )

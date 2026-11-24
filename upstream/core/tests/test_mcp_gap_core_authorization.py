@@ -11,6 +11,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.application.use_cases.base import (
     ActorContext,
     PermissionDeniedError,
@@ -285,10 +287,7 @@ async def test_retired_token_is_denied_before_the_business_boundary(
 
 def test_migrated_mcp_handlers_have_no_coarse_adapter_precheck() -> None:
     source_path = (
-        Path(__file__).parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "mcp"
         / "server.py"
     )

@@ -74,6 +74,8 @@ CONSOLIDATED_LIST_TOOLS = (
 )
 
 
+from repository_checkout_testing import core_source_for
+
 def _get_tool_fn(name: str):
     """Unwrap FastMCP FunctionTool to its underlying async function."""
     import core.mcp.server as _srv
@@ -1211,10 +1213,7 @@ def test_list_tools_resource_documents_derivation_pending_triage():
 def test_agent_instructions_do_not_reference_legacy_list_tools():
     """The agent-facing instructions must only expose consolidated list tools."""
     ai_path = (
-        Path(__file__).resolve().parent.parent
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "mcp"
         / "agent_instructions.md"
     )

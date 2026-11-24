@@ -70,10 +70,9 @@ def test_tool_names_stable_after_compaction():
     names = set(_tools().keys())
     # Required native capabilities remain available.
     assert BASELINE_TOOLS.issubset(names)
-    # Compaction only touched docstrings; every tool keeps the okto_pulse_ prefix.
-    # F3/F4 and clean-break retire Sprint, maintenance and compatibility writers. Pin the
-    # surface; the generated catalog guard checks exact names independently.
-    assert len(names) == 282
+    # The pinned v0.4.3 native catalog contains 290 tools. The generated
+    # catalog guard verifies exact names independently.
+    assert len(names) == 290
     assert all(n.startswith("okto_pulse_") for n in names)
 
 
@@ -205,8 +204,9 @@ def test_tool_docs_resources_registered_and_nonempty(family):
     content = mcp_server._load_resource_file(f"reference/tool-docs/{family}.md")
     assert content.startswith("---")  # frontmatter
     expected_version = {
+        "card": "1.1",
         "spec": "1.3",
-        "test-scenario": "2.0",
+        "test-scenario": "2.1",
     }.get(family, "1.0")
     assert f'version: "{expected_version}"' in content
 

@@ -219,7 +219,64 @@ UI_DELTA_SYMBOLS = {
     },
 }
 
+CORE_RELOCATED_SOURCE_TESTS = {
+    "tests/test_f01_repository_domain_ports.py": {
+        "test_f01_core_production_tree_has_zero_orm_ownership",
+        "test_f01_repository_contracts_import_without_sqlalchemy_runtime",
+        "test_f01_repository_ports_use_pure_domain_entities",
+    },
+    "tests/test_f02_fake_saas_uow.py": {"test_f02_fake_uow_has_no_orm_or_local_first_dependency"},
+    "tests/test_f06_rebuild_processor.py": {"test_f06_processor_has_no_local_runtime_primitives"},
+    "tests/test_fcc01b2_amendment_revision_api_port.py": {"test_amendment_revision_api_service_has_no_direct_relational_imports"},
+    "tests/test_ir_or_contract_not_applicable.py": {"test_ac6_machinery_unchanged"},
+    "tests/test_kg_decay_tick_resilience.py": {
+        "test_ac7_events_types_docstring_no_cron_utc",
+        "test_ac7_module_docstring_no_cron_utc",
+    },
+    "tests/test_kg_health.py": {
+        "test_agent_instructions_documents_kg_health_subsection",
+        "test_cypher_templates_order_by_relevance_score_unchanged",
+    },
+    "tests/test_mcp_consolidated_list_handlers.py": {"test_agent_instructions_do_not_reference_legacy_list_tools"},
+    "tests/test_mcp_gap_core_authorization.py": {"test_migrated_mcp_handlers_have_no_coarse_adapter_precheck"},
+    "tests/test_mcp_payload_budget.py": {"test_agent_guidance_references_projection_and_keeps_full_context_rule"},
+    "tests/test_permission_policy_port_contract.py": {
+        "test_all_core_ports_are_free_of_infra_imports",
+        "test_permission_domain_module_has_only_stdlib_and_canonical_domain_imports",
+        "test_retired_permission_facade_and_constants_are_absent",
+    },
+    "tests/test_r01c_imp2_relational_lifecycle_decomposition.py": {
+        "test_parity_catches_concrete_runtime_reintroduction",
+        "test_parity_catches_missing_startup_api",
+    },
+    "tests/test_r3a_schema_honesty.py": {"test_ac8_scope_guard_no_sweep_strict_mode_intact"},
+    "tests/test_r3b_canonical_id.py": {"test_no_requirement_migration_in_write_surfaces"},
+    "tests/test_r5_imp4_human_only_remediation_text.py": {"test_ideation_tool_doc_skip_section_is_human_only"},
+    "tests/test_s02_rest_uow_boundary.py": {
+        "test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory",
+        "test_s02_uow_context_bridge_is_absent",
+    },
+    "tests/test_s04_mcp_uow_session_boundary.py": {
+        "test_mcp_catalog_has_no_direct_database_scope_openers",
+        "test_mcp_host_calls_are_absent_from_the_core_catalog",
+    },
+    "tests/test_s05_cursor_codec_boundary.py": {
+        "test_cursor_codec_has_no_framework_or_persistence_imports",
+        "test_kg_service_never_imports_api_adapter_for_cursor",
+    },
+    "tests/test_skb3_semantic_guideline_assessment_domain.py": {"test_domain_vertical_has_no_transport_persistence_or_model_provider_import"},
+    "tests/test_skb_guideline_domain_contract.py": {"test_domain_module_is_stdlib_only_and_active_public_surface_is_v2"},
+    "tests/test_skb_guideline_policy_port_contract.py": {"test_port_is_runtime_checkable_and_framework_free"},
+    "tests/test_telemetry_event_contract.py": {"test_wired_types_have_real_emitter_and_live_aggregate"},
+}
+
+
 TEST_DELTA_SYMBOLS = {
+    **CORE_RELOCATED_SOURCE_TESTS,
+    "tests/test_r1_tool_compaction.py": {
+        "test_tool_docs_resources_registered_and_nonempty",
+        "test_tool_names_stable_after_compaction",
+    },
     "tests/test_bug_workflow_remediation.py": {
         "test_builder_formats_path_b_coverage_pending_without_path_a_guidance",
     },
@@ -2443,6 +2500,15 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    **{
+        ("core", path): (
+            "M01/K17", "Resolve the relocated source through the paired checkout helper and retain the original assertions.",
+        )
+        for path in CORE_RELOCATED_SOURCE_TESTS
+    },
+    ("core", "tests/test_r1_tool_compaction.py"): (
+        "M01/K17", "Check the measured v0.4.3 native tool count and the exact retained versions of its lazy tool documents.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/quality_assessment.py"): AMBIGUITY_ASSESSMENT_REPLAY_DELTA,
     ("core", "src/okto_pulse/core/domain/quality_assessment.py"): (
         AMBIGUITY_ASSESSMENT_REPLAY_DELTA[0], "Carry the immutable assessment input digest in a replay lookup result.",

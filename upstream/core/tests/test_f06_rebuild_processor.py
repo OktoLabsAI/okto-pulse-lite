@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.ports.consolidation import (
     build_exact_consolidation_compensation_binding,
 )
@@ -1054,10 +1056,7 @@ def test_f06_salvage_pending_blocks_before_any_destructive_effect() -> None:
 
 def test_f06_processor_has_no_local_runtime_primitives() -> None:
     path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "application"
         / "rebuild_processor.py"
     )

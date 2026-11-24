@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from repository_checkout_testing import core_source_for
+
 from core.services.analytics_service import spec_coverage_summary
 
-CORE = Path(__file__).resolve().parent.parent / "src" / "okto_pulse" / "core"
+CORE = core_source_for(Path(__file__).resolve().parents[1])
 
 
 class _CovSpec:

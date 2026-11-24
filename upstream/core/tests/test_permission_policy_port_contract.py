@@ -7,6 +7,8 @@ from pathlib import Path
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.domain.permissions import (
     DefaultPermissionPolicy,
     InvalidPermissionContext,
@@ -21,7 +23,7 @@ from core.ports.permission_policy import (
 )
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_ROOT = core_source_for(Path(__file__).resolve().parents[1])
 
 
 def _imported_modules(path: Path) -> set[str]:
@@ -111,7 +113,7 @@ def test_default_policy_rejects_an_empty_operation() -> None:
 def test_retired_permission_facade_and_constants_are_absent() -> None:
     import importlib.util
     from core.domain import permissions
-    from okto_pulse import core
+    import core
 
     assert importlib.util.find_spec("core.infra.permissions") is None
     assert not hasattr(permissions, "Permissions")

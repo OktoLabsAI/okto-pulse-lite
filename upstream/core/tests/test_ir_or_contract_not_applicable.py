@@ -20,6 +20,8 @@ from typing import get_args
 import pytest
 from pydantic import ValidationError
 
+from repository_checkout_testing import core_source_for
+
 from core.models.schemas import (
     ApiContract,
     DecisionStatus,
@@ -28,7 +30,7 @@ from core.models.schemas import (
 )
 from core.services.analytics_service import spec_coverage_summary
 
-CORE_DIR = Path(__file__).parent.parent / "src" / "okto_pulse" / "core"
+CORE_DIR = core_source_for(Path(__file__).resolve().parents[1])
 SCHEMAS_PY = CORE_DIR / "models" / "schemas.py"
 ANALYTICS_PY = CORE_DIR / "services" / "analytics_service.py"
 COVERAGE_CALC_PY = CORE_DIR / "services" / "coverage_calculator.py"

@@ -5,7 +5,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from repository_checkout_testing import community_source_for
+from repository_checkout_testing import community_source_for, core_source_for
 
 _REST_FILES = (
     "kg_cognitive_candidate_commands.py",
@@ -39,10 +39,7 @@ def test_s02_migrated_rest_handlers_do_not_import_raw_session_dependencies() -> 
 
 def test_s02_uow_context_bridge_is_absent() -> None:
     path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "application"
         / "use_cases"
         / "base.py"
@@ -57,10 +54,7 @@ def test_s02_uow_context_bridge_is_absent() -> None:
 
 def test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory() -> None:
     path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "application"
         / "kg_events_hub.py"
     )

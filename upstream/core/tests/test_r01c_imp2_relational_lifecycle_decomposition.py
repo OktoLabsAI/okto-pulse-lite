@@ -13,9 +13,11 @@ Behavioral proof that:
 
 from __future__ import annotations
 
-import pathlib
+from pathlib import Path
 
 import pytest
+
+from repository_checkout_testing import core_source_for
 
 from core.infra.relational_lifecycle_decomposition import (
     R01B_PROVIDER_FUNCTIONS,
@@ -27,8 +29,8 @@ from core.infra.relational_lifecycle_decomposition import (
     startup_parity_errors,
 )
 
-_DB = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core" / "ports" / "relational_runtime.py"
-_RR = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core" / "runtime_registry.py"
+_DB = core_source_for(Path(__file__).resolve().parents[1]) / "ports" / "relational_runtime.py"
+_RR = core_source_for(Path(__file__).resolve().parents[1]) / "runtime_registry.py"
 
 
 @pytest.fixture(autouse=True)

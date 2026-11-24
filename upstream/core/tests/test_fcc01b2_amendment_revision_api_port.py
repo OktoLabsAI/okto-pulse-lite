@@ -6,6 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.domain.amendment_eligibility import (
     AmendmentLineageState,
     AmendmentRevisionStatus,
@@ -106,10 +108,7 @@ class FakeAmendmentRevisionApiBackend:
 
 def test_amendment_revision_api_service_has_no_direct_relational_imports():
     source = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
+        core_source_for(Path(__file__).resolve().parents[1])
         / "services"
         / "amendment_revision_api.py"
     ).read_text(encoding="utf-8")

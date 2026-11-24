@@ -22,10 +22,12 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 
+from repository_checkout_testing import core_source_for
+
 from core.mcp import server as mcp_server
 from sqlalchemy_test_models import Board, Spec, SpecStatus
 
-CORE = Path(__file__).resolve().parent.parent / "src" / "okto_pulse" / "core"
+CORE = core_source_for(Path(__file__).resolve().parents[1])
 HELPERS_PY = CORE / "mcp" / "helpers.py"
 SERVER_PY = CORE / "mcp" / "server.py"
 

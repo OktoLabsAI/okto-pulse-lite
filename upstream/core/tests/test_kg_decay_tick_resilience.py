@@ -28,22 +28,23 @@ import pytest
 import pytest_asyncio
 from sqlalchemy import text as sa_text
 
+from repository_checkout_testing import core_source_for
+
 from core.infra.database import get_session_factory
 
 # ---------------------------------------------------------------------------
 # Helpers / shared fixtures
 # ---------------------------------------------------------------------------
 
-_HERE = Path(__file__).parent
-_SRC = _HERE.parent / "src"
+_CORE = core_source_for(Path(__file__).resolve().parents[1])
 
 # Locate the production modules by absolute path so the AST assertion (AC7)
 # reads the same file the Python import loads.
 _KG_DECAY_TICK_PATH = (
-    _SRC / "okto_pulse" / "core" / "events" / "handlers" / "kg_decay_tick.py"
+    _CORE / "events" / "handlers" / "kg_decay_tick.py"
 )
 _EVENTS_TYPES_PATH = (
-    _SRC / "okto_pulse" / "core" / "events" / "types.py"
+    _CORE / "events" / "types.py"
 )
 
 

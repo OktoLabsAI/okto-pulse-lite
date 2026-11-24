@@ -38,7 +38,7 @@ from sqlalchemy_test_models import (
 )
 from core.ports.scheduler import SchedulerJobSnapshot
 import core.services.kg_health_service as kg_health_service
-from repository_checkout_testing import community_repo_for
+from repository_checkout_testing import community_source_for, core_source_for
 from core.services.kg_health_service import (
     BoardNotFoundError,
     DEFAULT_SCORE_BAND_HIGH,
@@ -1286,14 +1286,11 @@ def test_cypher_templates_order_by_relevance_score_unchanged():
     repo_root = Path(__file__).parent.parent
 
     cypher_templates = (
-        repo_root / "src" / "okto_pulse" / "core" / "kg" / "cypher_templates.py"
+        core_source_for(repo_root) / "kg" / "cypher_templates.py"
     ).read_text(encoding="utf-8")
-    community_repo = community_repo_for(repo_root)
+    community_source = community_source_for(repo_root)
     graph_store = (
-        community_repo
-        / "src"
-        / "okto_pulse"
-        / "community"
+        community_source
         / "adapters"
         / "grafx_graph_store.py"
     ).read_text(encoding="utf-8")
@@ -1350,7 +1347,7 @@ def test_agent_instructions_documents_kg_health_subsection():
     """The new subsection covers the 4 required topics (FR7, BR7) and
     primarily directs agents to the MCP tool (not the REST endpoint)."""
     repo_root = Path(__file__).parent.parent
-    mcp_dir = repo_root / "src" / "okto_pulse" / "core" / "mcp"
+    mcp_dir = core_source_for(repo_root) / "mcp"
     instr = (mcp_dir / "agent_instructions.md").read_text(encoding="utf-8")
     # R1.1: the always-loaded index keeps the KG-health subsection + stop-rule +
     # the MCP tool, and points to the mandatory lazy resource for the deep
