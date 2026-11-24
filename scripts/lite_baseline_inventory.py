@@ -123,6 +123,17 @@ def class_fields(node: ast.ClassDef) -> str:
     return json.dumps(fields, ensure_ascii=False)
 
 
+def declared_storage_table(node: ast.ClassDef) -> str:
+    for item in node.body:
+        if not isinstance(item, (ast.Assign, ast.AnnAssign)):
+            continue
+        targets = item.targets if isinstance(item, ast.Assign) else [item.target]
+        if any(isinstance(target, ast.Name) and target.id == "__tablename__" for target in targets):
+            if isinstance(item.value, ast.Constant) and isinstance(item.value.value, str):
+                return item.value.value
+    return ""
+
+
 def python_inventory(inventory: Inventory, repo: str, path: str, source: str) -> None:
     module = ast.parse(source, filename=path)
     parts = PurePosixPath(path).parts
@@ -154,14 +165,14 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             )
         if not is_product:
             continue
-        if isinstance(node, ast.ClassDef) and (
-            layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name)
-        ):
-            inventory.add(
-                "domain", repo, path, name, line=node.lineno,
-                kind="class", bases=json.dumps([expression(base) for base in node.bases]),
-                fields=class_fields(node),
-            )
+        if isinstance(node, ast.ClassDef):
+            table = declared_storage_table(node)
+            if table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
+                inventory.add(
+                    "domain", repo, path, name, line=node.lineno,
+                    kind="class", bases=json.dumps([expression(base) for base in node.bases]),
+                    fields=class_fields(node), storage_table=table,
+                )
         if isinstance(node, FUNCTIONS) and REVIEW_TERMS.search(name):
             inventory.add(
                 "gate_candidates", repo, path, name, line=node.lineno,
@@ -171,6 +182,7 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             inventory.add(
                 "domain", repo, path, name, line=node.lineno, kind="function",
                 bases="", fields=json.dumps({"signature": expression(node.args), "returns": expression(node.returns)}),
+                storage_table="",
             )
     if is_product:
         for node in module.body:
@@ -181,6 +193,7 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
                         inventory.add(
                             "domain", repo, path, f"{target.id}@{node.lineno}", line=node.lineno,
                             kind="assignment", bases="", fields=json.dumps({"expression": expression(node.value)}),
+                            storage_table="",
                         )
 
 

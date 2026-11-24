@@ -1,8 +1,8 @@
 {
-  "total_inventory": 30393,
+  "total_inventory": 30559,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26261,
+    "KEEP": 26427,
     "MODIFY": 4129,
     "REMOVE": 3
   },
@@ -9092,6 +9092,36 @@
       "disposition": "KEEP",
       "evidence": []
     },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ActivityLog": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Agent": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#AgentBoard": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#AgentSeenItem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#AmendmentHotfixRevision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#AmendmentRevisionStatusType": {
       "disposition": "KEEP",
       "evidence": []
@@ -9103,6 +9133,132 @@
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#AmendmentRevisionStatusType.process_result_value": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#AppSetting": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureCandidateDecisionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureClassificationReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureDesign": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureDesignVersion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureDiagramPayload": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureFinding": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureFindingRun": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArchitectureWarningAcknowledgement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ArtifactDeletionTombstone": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Attachment": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Board": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#BoardDesignSystem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#BoardErasureJob": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#BoardErasurePermit": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#BoardGuideline": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#BoardShare": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CanonicalDebt": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Card": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CardDeliveryEvidenceRecordRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CardDependency": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CardStatusType": {
       "disposition": "KEEP",
@@ -9116,13 +9272,357 @@
       "disposition": "KEEP",
       "evidence": []
     },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistBindingHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistBindingRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistExecutionHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistExecutionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistItemResultRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistTemplateVersionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ChecklistValidationBindingSnapshotRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeEvidenceDispositionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeEvidenceRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeEvidenceSpecLinkRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeInvestigationHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeInvestigationReceiptRevocationRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeInvestigationReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeInvestigationRequestRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#CodeTraceabilityWaiverRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Comment": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ConsolidationAudit": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ConsolidationDeadLetter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ConsolidationQueue": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DefaultBoardConfiguration": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DefaultBoardConfigurationAudit": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DeliveryEvidenceRecordRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DesignSystem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DesignSystemGateAudit": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DiscoveryIntent": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DiscoverySavedSearch": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DiscoverySearchHistory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DomainEventHandlerExecution": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#DomainEventRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ExactRebuildConsolidationAckJournal": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ExactRebuildConsolidationCompensation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryDeliveryLedger": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryDeliveryRedriveControl": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryDeliveryWatchdogControl": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryRecoveryAttempt": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryRecoveryDispatch": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryRecoverySlot": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoveryRecoveryTransition": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalDiscoverySourceRevision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GlobalUpdateOutbox": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Guideline": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineBoardBindingRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineImpactAdoptionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineImpactItemRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineImpactReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineImpactUnlinkRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineImportBindingCandidateRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineRetirementImpactRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineRetirementRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineRevisionNoopReplayRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#GuidelineRevisionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#HUMAN_LIFECYCLE_EDITION_SUBJECT_TABLES@105": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Ideation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#IdeationHistory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#IdeationKnowledgeBase": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#IdeationQAItem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#IdeationSnapshot": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#IdeationStatusType": {
       "disposition": "KEEP",
@@ -9136,9 +9636,275 @@
       "disposition": "KEEP",
       "evidence": []
     },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ImplementationTargetEvidenceLinkRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ImplementationTargetExecutionRecordRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ImplementationTargetResolutionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ImplementationTargetRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ImplementationTargetSpecLinkRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCognitiveSource": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCognitiveSourceRevision": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGEquivalenceLedger": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGNodeSubtype": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGTakedownStateEvent": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGTickRun": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KnowledgeAssignmentRecord": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KnowledgeMutationAttemptRecord": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KnowledgeMutationLedgerRecord": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KnowledgePropagationScopeRecord": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KnowledgeSnapshotRecord": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KnowledgeTombstoneRecord": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KuzuNodeRef": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#PermissionIntroductionAudit": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#PermissionPreset": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ProjectStructureMutationReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QAItem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityAssessmentHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityAssessmentLifecycleTransitionRow": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityAssessmentOutboxRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityAssessmentReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityAssessmentSubjectErasurePermitRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityFindingQaLinkRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityFindingRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#QualityProposedQuestionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessDiagnosticRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessGenerationRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessJobRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessOperationAuditRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessScopeRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessSourceDeltaEventRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessSourceDeltaRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessSummaryRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ReadinessUnitRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Refinement": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#RefinementHistory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#RefinementKnowledgeBase": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#RefinementQAItem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#RefinementSnapshot": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#RefinementStatusType": {
       "disposition": "KEEP",
@@ -9152,6 +9918,168 @@
       "disposition": "KEEP",
       "evidence": []
     },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#RequirementLintValidationSnapshotRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionDerivationRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionEntryRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionHistoryRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionIdempotencyRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionOutboxRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResearchDecisionSnapshotRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ResourceNotApplicable": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineAssessmentV2Row": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineBindingConfigurationRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineFindingV2Row": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineMetricResultV2Row": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineRevisionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineSkipRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineValidationScopeRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineWaiverEventRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticGuidelineWaiverRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticSubjectVersionEventRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SemanticSubjectVersionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Spec": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecDependency": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecDependencyBoardLock": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecDependencyOperation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecHistory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecKnowledgeBase": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecQAItem": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecStatusType": {
       "disposition": "KEEP",
       "evidence": []
@@ -9164,6 +10092,24 @@
       "disposition": "KEEP",
       "evidence": []
     },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#SpecValidationOperationReceiptRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Story": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#StoryIdeationLink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#StoryStatusType": {
       "disposition": "KEEP",
       "evidence": []
@@ -9175,6 +10121,60 @@
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#StoryStatusType.process_result_value": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#TargetOverlapAcknowledgementRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#TaskRequirementDecisionOperationRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#TaskRequirementDecisionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#Topic": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#ValidationSourceRevisionRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#VerificationAcceptanceRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#VerificationBasisHeadRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#VerificationReservationRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#VerificationScenarioStateRow": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-relational-domain-verification.json"
+      ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#human_lifecycle_edition_sqlite_trigger_manifest": {
       "disposition": "KEEP",

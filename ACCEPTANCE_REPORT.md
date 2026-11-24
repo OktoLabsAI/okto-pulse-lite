@@ -22,6 +22,16 @@ and capture metadata. A02 remains open for the rest of the rendered UI
 bindings and the semantic coverage review of domain and gate candidates.
 [Baseline inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
 
+The pinned Community registry binds 168 models and 168 SQLite tables
+to source declarations. The domain inventory now includes the 166
+previously omitted declarations and records 2,250 columns, 276 foreign
+keys and 87 ORM relationships. The installed wheel matched those
+definitions and all 1,043 original SQLite objects in memory. Its 15
+additional objects matched the previously qualified storage upgrades.
+The evidence covers relational definitions and leaves the broader
+domain, gate and UI review open under A02.
+[Relational inventory verification](inventory/r5-relational-domain-verification.json).
+
 The [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv) ties the 15
 addendum entries to pinned symbols, consumers and test targets. The first
 pinned run passed 78 Core and 50 Community tests for code traceability,

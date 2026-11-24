@@ -13,6 +13,7 @@ import re
 from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
 from lite_baseline_matrix import BOARD_SETTINGS_RUNTIME_EVIDENCE, build_matrix
+from lite_relational_domain_inventory import verify_relational_domain
 
 
 INVENTORY = Path("inventory")
@@ -232,6 +233,14 @@ def verify(root: Path) -> dict:
         require_fields(identity, source[identity], {
             "repository": edition, "path": path, "symbol": row["symbol"],
         })
+    relational_catalog = document("baseline-relational-domain.json")
+    require_fields("Relational baseline tags", relational_catalog, {
+        f"baseline_{edition}_commit": origin["git_commit"] for edition, origin in origins.items()
+    })
+    relational_domain = verify_relational_domain(
+        snapshots["domain"], files, relational_catalog,
+        document("r5-installed-sqlite-preservation.json"),
+    )
 
     tools = indexed_csv(root, INVENTORY / "mcp_tools.csv")
     routes = indexed_csv(root, INVENTORY / "api_routes.csv")
@@ -383,6 +392,7 @@ def verify(root: Path) -> dict:
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             **ui_captures,
+            **relational_domain,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),

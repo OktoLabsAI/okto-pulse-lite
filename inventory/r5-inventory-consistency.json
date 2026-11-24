@@ -1,12 +1,12 @@
 {
-  "matrix_sha256": "629cb99749a7c2768f044173c8c2a2ec0283e6d42a2b3e8e457b02ce831c5ce1",
+  "matrix_sha256": "4fe6bc8ada74c35c1873dd23703f1be7e2ecaca3f39973430668c93f7fd30c09",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
   },
   "source_inventory_counts": {
     "architecture": 1234,
-    "domain": 2430,
+    "domain": 2596,
     "files": 5338,
     "frontend_test_files": 330,
     "gate_candidates": 1166,
@@ -35,24 +35,30 @@
     "gate_contract_and_setting_rows": 77,
     "ui_baseline_capture_bindings": 20,
     "ui_baseline_capture_files": 16,
+    "relational_models": 168,
+    "relational_tables": 168,
+    "relational_columns": 2250,
+    "relational_foreign_keys": 276,
+    "relational_relationships": 87,
+    "relational_sqlite_objects": 1043,
     "addendum_rows": 15,
     "lite_additions": 94
   },
-  "matrix_rows": 30393,
+  "matrix_rows": 30559,
   "matrix_dispositions": {
-    "KEEP": 26261,
+    "KEEP": 26427,
     "MODIFY": 4129,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 15057,
+    "KEEP": 15225,
     "MODIFY": 1257,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 170,
+  "distinct_evidence_paths": 171,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "rows_without_evidence_links": 14076,
+  "rows_without_evidence_links": 14074,
   "installed_rest": {
     "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
     "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
@@ -93,7 +99,7 @@
     "linked_declarations": 13189
   },
   "change_matrix_replay": {
-    "classifications_verified": 30393,
+    "classifications_verified": 30559,
     "rest_inventory_classifications_verified": 433,
     "original_authority_or_justification_differences": 41,
     "stale_rest_dispositions_corrected": 39,
@@ -184,5 +190,6 @@
     }
   },
   "board_settings_persistence_evidence": 58,
-  "latest_baseline_replay": "inventory/r5-baseline-inventory-replay-verification.json"
+  "latest_baseline_replay": "inventory/r5-baseline-inventory-replay-verification.json",
+  "latest_relational_domain_replay": "inventory/r5-relational-domain-verification.json"
 }

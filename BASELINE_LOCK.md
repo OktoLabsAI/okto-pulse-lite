@@ -40,6 +40,7 @@ frontend sources compiled with Node 24.15.0 after `npm ci`.
 | Upstream MCP tools | 290 | Core registry and materialized Community transport, with equal name sets |
 | Upstream MCP resources | 54 | Materialized Community transport |
 | HTTP method/route pairs | 433 | Community application registrations with OpenAPI cross-check |
+| Relational models and tables | 168 | SQLAlchemy registry and in-memory SQLite schema |
 | Python test declarations | 14,763 | Python source AST, before pytest parametrization and collection |
 | Frontend test files | 330 | Pinned file manifest |
 | Frontend test/group declarations | 2,614 | TypeScript source AST, before runner parametrization and collection |
@@ -66,6 +67,13 @@ declarations to tagged screenshots and their recorded checksums.
 [UI capture catalog](inventory/ui-baseline-captures.json) ·
 [Pinned inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
 
+The relational inventory binds the table name of every registered model
+to its declaration in `domain.csv`. Its catalog records mapped attributes,
+ORM relationships, foreign keys, columns and the materialized SQLite
+definitions. The schema fingerprint matches the earlier disposable database
+probe. [Relational catalog](inventory/baseline-relational-domain.json) ·
+[Installed comparison](inventory/r5-relational-domain-verification.json).
+
 ## Reproduction
 
 Create byte-preserving source archives with
@@ -79,6 +87,7 @@ from the Git archives.
 ```sh
 python -B scripts/lite_baseline_inventory.py --snapshots <snapshots>
 python -B scripts/lite_baseline_contracts.py --snapshots <snapshots>
+python -B scripts/lite_relational_domain_inventory.py --snapshots <snapshots> --output inventory/baseline-relational-domain.json
 node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
 python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
 python -B scripts/verify_lite_inventory.py
