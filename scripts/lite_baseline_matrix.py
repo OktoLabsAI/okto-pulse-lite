@@ -1147,6 +1147,22 @@ LITE_FILE_DELTAS = {
         "retire_work", "M02/M03/M14/R08/K05/K15/K17",
         "Dispatch native archive restoration and check current target visibility before returning a receipt.",
     ),
+    "src/pulse_lite/inbound/lite_mcp_cards.py": (
+        "save_card", "M02/M14/K15/A46/A47",
+        "Check current Card, Spec and diagnostic read access before replaying a saved Card response.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_specs.py": (
+        "save_spec", "M02/M14/K15/A46/A47",
+        "Check current Spec, source and diagnostic access before replaying a saved Spec and validation summary.",
+    ),
+    "tests/test_lite_mcp_cards.py": (
+        "test_card_save_uses_native_cards_dependencies_and_revisions", "M02/M14/K15/A46/A47",
+        "Verify replay visibility and the single committed Card response for edits sharing a revision.",
+    ),
+    "tests/test_lite_mcp_specs.py": (
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences", "M02/M14/K15/A46/A47",
+        "Verify replay visibility and the single committed Spec response for edits sharing a revision.",
+    ),
     "tests/test_lite_mcp_retire.py": (
         "test_retire_uses_native_archives_revisions_and_move_gates", "M02/M14/K15/A46/A47",
         "Verify current target visibility on archive retry and a single winner between archive writes sharing a revision.",

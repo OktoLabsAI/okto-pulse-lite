@@ -1,0 +1,136 @@
+{
+  "scope": "Card and Spec receipt visibility, exact replay, and simultaneous optimistic edits through the public MCP authoring tools.",
+  "authority": [
+    "M02",
+    "M14",
+    "K15",
+    "A46",
+    "A47"
+  ],
+  "candidate_parent": "cd4528897d43550319b8fde7f4d364f573febfd7",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_source_git_blobs": {
+    "src/pulse_lite/inbound/lite_mcp_cards.py": "22e2f8c45f17b71e3babe09467e5ece0112ebcce",
+    "src/pulse_lite/inbound/lite_mcp_specs.py": "68584f145836afa9d6cd3008d78d7b3a82a678d6",
+    "tests/test_lite_mcp_cards.py": "8f25956bd5025cadbfe0a68d04ef4ba853be9c0e",
+    "tests/test_lite_mcp_specs.py": "50d01b02366435b91ae2783772f6d55f9727c161"
+  },
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "5b3413078da4fc0762efd5fe9902ca5264d678f67decd74c904a9c6c881a8917",
+    "wheel_sha256": "be82be8d0c93942518fb15fb417b92fdb5a163c22a9b346e8f65fec5810fae68",
+    "installed_member_count": 1484,
+    "changed_wheel_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/inbound/lite_mcp_cards.py",
+      "pulse_lite/inbound/lite_mcp_specs.py"
+    ],
+    "previous_wheel_sha256": "b5f6ccecebf4ce62db744355ffc6d406f6beb41d5d2c16ac2230427bd852d875"
+  },
+  "previous_wheel_regression": {
+    "passed": 0,
+    "failed": 2,
+    "junit_sha256": "d7bf0272f1bdac26b96a70cd6d31f963d56cb8a28983e677ba6554589e442acf",
+    "cases": [
+      "test_card_save_uses_native_cards_dependencies_and_revisions",
+      "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+    ],
+    "observed": "An exact retry returned the saved authoring response after the same principal lost entity read access."
+  },
+  "source_integration": {
+    "passed": 9,
+    "failed": 0,
+    "junit_sha256": "e8a01dce6c0acb43640f46f3cf1d39ed283313d1f1e4e3cfa5eab521f3a43175",
+    "cases": [
+      "test_card_save_uses_native_cards_dependencies_and_revisions",
+      "test_lite_admission_saturation_uses_the_public_error_contract",
+      "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+      "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+      "test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+      "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+    ]
+  },
+  "installed_integration_outside_checkout": {
+    "passed": 13,
+    "failed": 0,
+    "junit_sha256": "f6fd8832c9ac92f9c9ad161bbf30d861f9f57e752be11945f39d92c4255505c2",
+    "cases": [
+      "test_card_save_uses_native_cards_dependencies_and_revisions",
+      "test_lite_admission_saturation_uses_the_public_error_contract",
+      "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+      "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+      "test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+      "test_public_spec_evaluations_preserve_authorship_and_native_history",
+      "test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "test_retire_uses_native_archives_revisions_and_move_gates",
+      "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+    ]
+  },
+  "distinct_edit_payloads": {
+    "source": {
+      "passed": 2,
+      "failed": 0,
+      "junit_sha256": "7e7cd8f414bbd43c47b1b14aec68c3ffc7ea2be405558f8ea26e76efb84f20ed",
+      "cases": [
+        "test_card_save_uses_native_cards_dependencies_and_revisions",
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ]
+    },
+    "installed_outside_checkout": {
+      "passed": 2,
+      "failed": 0,
+      "junit_sha256": "42978b641862758cc678a1a815eca87434e51d09bda14cdd69adad3a74c020b8",
+      "cases": [
+        "test_card_save_uses_native_cards_dependencies_and_revisions",
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ]
+    },
+    "observed": {
+      "pulse_card_save": "One edit committed. The other returned retryable CONFLICT/card_revision_changed and left no receipt.",
+      "pulse_spec_save": "One edit committed. The other returned retryable CONFLICT/spec_revision_changed and left no receipt."
+    },
+    "winner_persisted_and_replayed": true
+  },
+  "sqlite_backups_of_previous_wheel_fixtures": [
+    {
+      "operation": "pulse_card_save",
+      "request_id": "task",
+      "fixture_source_database_sha256": "06d798a87eda508e1c8e1669fb1b4c42d90ef0814c934edb38defdd5ae965dd1",
+      "stored_response_sha256": "04f207463b645a70f0c8cb87940d20baf9b45ffb51a38cc0a37db621f1360933",
+      "blocked_cases": 2,
+      "exact_replay": true,
+      "stored_response_unchanged": true,
+      "source_fixture_unchanged": true
+    },
+    {
+      "operation": "pulse_spec_save",
+      "request_id": "spec",
+      "fixture_source_database_sha256": "ddcfea5f76f319fe2488537c487eb535d24671c9714c63747a686d60bc54b616",
+      "stored_response_sha256": "7bb28f482eb0f3020090f353c32cc21ef861fa032398c69f77ae6ebc90cd2983",
+      "blocked_cases": 2,
+      "exact_replay": true,
+      "stored_response_unchanged": true,
+      "source_fixture_unchanged": true
+    }
+  ],
+  "installed_public_catalog": {
+    "tools": 19,
+    "resources": 8
+  },
+  "data_scope": "Disposable test SQLite stores and SQLite backups of those stores.",
+  "remaining_acceptances": {
+    "A46": "PARTIAL",
+    "A47": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

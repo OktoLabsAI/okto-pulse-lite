@@ -115,6 +115,19 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             }
             first, second = await asyncio.gather(*(save("task", task_patch) for _ in range(2)))
             assert first == second
+            current_actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=["board.read", "spec.entity.read"])
+            await save("task", task_patch, error="POLICY_BLOCKED")
+            current_actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=reader.permissions)
+            await save("task", task_patch, error="POLICY_BLOCKED")
+            current_actor = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=[*reader.permissions, "card.entity.context_read", "card.tests.read", "spec.tests.read",
+                             "card.validation.read", "guidelines.assessments.read"],
+            )
+            assert await save("task", task_patch) == first
+            current_actor = owner
             task = first["card"]["id"]
             assert (await save("task", {"title": "Different"}, error="CONFLICT"))["reason"] == "request_id_reused"
             assert first["card"]["status"] == "not_started"
@@ -212,14 +225,34 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
 
             added_back = await save("restore", {"depends_on": [task]}, kind="test", card_id=test,
                                     expected_revision=(await guide(test, "test"))["revision"])
-            edited = await save("test-edit", {"title": "Edited test"}, kind="test", card_id=test,
-                                expected_revision=added_back["revision"])
-            assert edited["card"]["title"] == "Edited test"
+            edits = [
+                {"board_id": "work", "spec_id": "spec", "card_type": "test", "card_id": test,
+                 "expected_revision": added_back["revision"], "request_id": request_id,
+                 "patch": {"title": title}}
+                for request_id, title in (("test-edit", "Edited test"), ("other-test-edit", "Updated test"))
+            ]
+            results = await asyncio.gather(*(mcp.call_tool_mcp("pulse_card_save", edit) for edit in edits))
+            winner, = (i for i, result in enumerate(results) if not result.isError)
+            edited = results[winner].structuredContent
+            conflict = results[1 - winner].structuredContent["error"]
+            assert conflict["code"] == "CONFLICT" and conflict["retryable"]
+            assert conflict["details"]["reason"] == "card_revision_changed"
+            async with factory() as session:
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_card_save", edits[1 - winner]["request_id"],
+                )) is None
+            again = await mcp.call_tool_mcp("pulse_card_save", edits[winner])
+            assert not again.isError and again.structuredContent == edited
+            assert edited["card"]["title"] == edits[winner]["patch"]["title"]
+            persisted = await rest.get(f"/cards/{test}")
+            assert persisted.json()["title"] == edited["card"]["title"]
             assert [card["id"] for card in (await rest.get(f"/cards/{test}/dependencies")).json()] == [task]
             cleared = await save("clear", {"depends_on": []}, kind="test", card_id=test,
                                  expected_revision=edited["revision"])
             assert cleared["revision"] > edited["revision"]
             assert (await rest.get(f"/cards/{test}/dependencies")).json() == []
+            historical = await mcp.call_tool_mcp("pulse_card_save", edits[winner])
+            assert not historical.isError and historical.structuredContent == edited
 
             edge = {
                 "board_id": "work", "source": {"type": "task", "id": task}, "target": {"type": "test", "id": test},

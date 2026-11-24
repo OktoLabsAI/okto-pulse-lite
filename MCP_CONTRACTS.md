@@ -208,6 +208,8 @@ On creation, `knowledge_propagation` returns the native selection state,
 operation ID, Knowledge revision and assignments. The top-level revision
 identifies the Card. Existing creation receipts replay their original shape,
 so the new property is optional in the response schema.
+Exact retries require current read access to the Card, its original and
+current Spec, and the protected diagnostics included in the saved response.
 [Card authoring contract](inventory/r5-card-authoring-field-parity.json).
 
 On edit, supply `card_id` and the current `revision` from `pulse_next`
@@ -735,6 +737,9 @@ Use `request_id` for exact replay and the current Spec version as
 `expected_revision` for partial edits. The response includes the saved
 Spec and the native validation summary from the same transaction. The
 permission-scoped link diagnostic is available in `spec.missing_link_context`.
+Exact retries require current read access to the Spec, its recorded sources
+and any protected information in the saved response. An authorized retry
+returns the saved revision after later edits.
 
 Replacing scenarios or mockups requires the corresponding
 `expected_scenario_snapshot` or `expected_mockup_snapshot` from the same

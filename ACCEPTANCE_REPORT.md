@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,363 classified IDs.
+The inventory and coverage index contain the same 30,367 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -1096,6 +1096,15 @@ only the winner committed a result and a receipt. Five source cases and
 ten installed cases passed. An evaluation and an archive receipt from the
 previous wheel replayed exactly in separate disposable database copies.
 [Lifecycle receipt and concurrency evidence](inventory/r5-lifecycle-receipt-authority.json).
+
+The Card and Spec writers verify current access before returning a saved
+response, including access to protected diagnostics and recorded sources.
+The previous wheel returned both responses after the same author lost entity
+read access. In the current wheel, both same-revision races committed one
+of two different edits. The losing requests returned typed revision
+conflicts and left no receipt. The installed wheel also recovered both
+prior responses exactly from disposable SQLite backups.
+[Authoring receipt and concurrency evidence](inventory/r5-authoring-receipt-authority.json).
 
 The architecture and mockup comparison covers 16 legacy operations. Lite
 retains empty architecture and screen placeholders, direct mockup filters

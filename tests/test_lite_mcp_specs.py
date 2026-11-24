@@ -131,6 +131,14 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
                 success("pulse_spec_save", request_id="spec", patch=create_patch) for _ in range(2)
             ))
             assert created == duplicate
+            current_actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=["board.read"])
+            await error("POLICY_BLOCKED", "pulse_spec_save", request_id="spec", patch=create_patch)
+            current_actor = ActorContext("owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=editor.permissions)
+            await error("POLICY_BLOCKED", "pulse_spec_save", request_id="spec", patch=create_patch)
+            current_actor = owner
+            assert await success("pulse_spec_save", request_id="spec", patch=create_patch) == created
             assert "resource_propagation" not in created
             spec_id = created["spec"]["id"]
             assert created["spec"]["status"] == "draft"
@@ -146,7 +154,21 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
             args = dict(spec_id=spec_id, request_id="edit", expected_revision=created["revision"], patch={"description": None})
             assert (await error("CONFLICT", "pulse_spec_save", **args))["reason"] == "spec_revision_changed"
             args["expected_revision"] = rest_edit.json()["version"]
-            updated = await success("pulse_spec_save", **args)
+            attempts = [args, {**args, "request_id": "other-edit", "patch": {"description": None, "context": "Review"}}]
+            results = await asyncio.gather(*(tool("pulse_spec_save", **attempt) for attempt in attempts))
+            winner, = (i for i, result in enumerate(results) if not result.isError)
+            updated = results[winner].structuredContent
+            conflict = results[1 - winner].structuredContent["error"]
+            assert conflict["code"] == "CONFLICT" and conflict["retryable"]
+            assert conflict["details"]["reason"] == "spec_revision_changed"
+            async with factory() as session:
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_spec_save", attempts[1 - winner]["request_id"],
+                )) is None
+            args = attempts[winner]
+            assert await success("pulse_spec_save", **args) == updated
+            persisted = await rest.get(url)
+            assert persisted.json()["context"] == updated["spec"]["context"] == args["patch"].get("context")
             assert "resource_propagation" not in updated
             assert updated["spec"]["description"] is None and updated["spec"]["labels"] == ["visible"]
             assert updated["spec"]["acceptance_criteria"] == created["spec"]["acceptance_criteria"]
@@ -178,14 +200,17 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
                 patch={"test_scenarios": [replacement], "expected_scenario_snapshot": updated["spec"]["scenario_snapshot"]},
             )
             assert revised["spec"]["test_scenarios"][0]["notes"] == replacement["notes"]
+            assert await success("pulse_spec_save", **args) == updated
             current_actor = editor
-            restricted = await success(
-                "pulse_spec_save", spec_id=spec_id, request_id="editor-write", expected_revision=revised["revision"],
-                patch={"description": "Display the current result"},
-            )
+            limited_args = dict(spec_id=spec_id, request_id="editor-write", expected_revision=revised["revision"],
+                                patch={"description": "Display the current result"})
+            restricted = await success("pulse_spec_save", **limited_args)
             diagnostic = restricted["spec"]["missing_link_context"]
             assert diagnostic["status"] == "not_authorized"
             assert diagnostic["finding_count"] is None and diagnostic["findings"] == []
+            current_actor = ActorContext("editor", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                                         permissions=["board.read", "spec.entity.read"])
+            assert await success("pulse_spec_save", **limited_args) == restricted
             current_actor = owner
 
             idea = await success("pulse_discovery_save", kind="ideation", request_id="idea",

@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30363,
+  "total_inventory": 30367,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26361,
-    "MODIFY": 3999,
+    "MODIFY": 4003,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42266,6 +42266,10 @@
         "inventory/r5-traceability-report-transport-parity.json"
       ]
     },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_cards.py": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -42310,6 +42314,10 @@
         "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_specs.py": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -42336,6 +42344,10 @@
         "inventory/r5-lifecycle-receipt-authority.json"
       ]
     },
+    "files:lite:tests/test_lite_mcp_cards.py": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "files:lite:tests/test_lite_mcp_messages.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -42359,6 +42371,10 @@
       "evidence": [
         "inventory/r5-lifecycle-receipt-authority.json"
       ]
+    },
+    "files:lite:tests/test_lite_mcp_specs.py": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
       "disposition": "MODIFY",

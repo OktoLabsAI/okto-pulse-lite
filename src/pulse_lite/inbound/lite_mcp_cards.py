@@ -9,13 +9,15 @@ from core.application.use_cases.card_crud import (
     AddCardDependencyCommand, AddCardDependencyUseCase,
     RemoveCardDependencyCommand, RemoveCardDependencyUseCase,
 )
+from core.application.use_cases.card_reference_context import CARD_REFERENCE_CONTEXT_PERMISSIONS
 from core.application.use_cases.knowledge_propagation import KnowledgeCreationRaceError
 from core.application.use_cases.mcp_card_crud import (
     McpCreateCardCommand, McpCreateCardUseCase, McpUpdateCardCommand, McpUpdateCardUseCase,
 )
+from core.application.use_cases.missing_link_context import MISSING_LINK_CONTEXT_PERMISSIONS
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.spec_content_lock import SpecLockedError
-from core.models.schemas import CardCreate, CardUpdate
+from core.models.schemas import CardCreate, CardUpdate, redact_card_validation_projection
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.application.errors import CardOperationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
@@ -67,6 +69,23 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     }
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
+        saved_card = replay["card"]
+        target = await _target(board_id, kind, saved_card["id"], actor, uow, board=board, include_archived=True)
+        if target.spec is None or target.spec.id != spec_id:
+            await _target(board_id, "spec", spec_id, actor, uow, board=board, include_archived=True)
+        permissions = set()
+        if (saved_card.get("missing_link_context") or {}).get("status") == "available":
+            permissions.update(MISSING_LINK_CONTEXT_PERMISSIONS["card"])
+        if (saved_card.get("scenario_reference_context") or {}).get("status") == "available":
+            permissions.update(CARD_REFERENCE_CONTEXT_PERMISSIONS)
+        if redact_card_validation_projection(saved_card) != saved_card:
+            permissions.add("card.validation.read")
+        if any(
+            item["kind"] == "transition_blocked" and ": Policy Compliance blocks this transition." in item["reason"]
+            for item in replay["blockers"]
+        ):
+            permissions.add("guidelines.assessments.read")
+        await require_all(actor, *(PermissionRequirement(flag) for flag in sorted(permissions)), uow=uow, board_id=board_id)
         return replay
 
     await _target(board_id, "spec", spec_id, actor, uow, board=board)

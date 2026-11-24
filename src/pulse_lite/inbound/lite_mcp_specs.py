@@ -7,6 +7,7 @@ from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.mcp_spec_crud import (
     McpCreateSpecCommand, McpCreateSpecUseCase, McpUpdateSpecCommand, McpUpdateSpecUseCase,
 )
+from core.application.use_cases.missing_link_context import MISSING_LINK_CONTEXT_PERMISSIONS
 from core.application.use_cases.spec_crud import spec_update_permission_requirements
 from core.domain.code_traceability import CodeTraceabilityContractError
 from core.domain.delivery_inventory import COLLECTIONS, delivery_digest
@@ -17,9 +18,11 @@ from core.models.schemas import SpecCreate, SpecUpdate
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.effective_resource_propagation import ResourceLineageResolutionError, ResourcePropagationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
+from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
 from core.application.errors import SpecLineagePreflightError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from pulse_lite.adapters.sqlalchemy_validation_cycle import _SPEC_SECTION_PERMISSIONS
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _target
 from pulse_lite.inbound.lite_mcp_read import read_entity
@@ -33,6 +36,22 @@ _COVERAGE_FIELDS = {
 _FIELD_PERMISSIONS = {"labels": "label", "assignee_id": "assign"}
 _STALE_NATIVE_REASONS = {"spec_version_conflict", "scenario_snapshot_conflict", "mockup_snapshot_conflict"}
 _CARD_LINK_COLLECTIONS = {field for _, field in COLLECTIONS} | {"test_scenarios"}
+_VALIDATION_RECEIPT_READS = {
+    "spec.evaluations.read", "spec.architecture.read", "spec.entity.read", "guidelines.waiver.read",
+    *(permission for _, permission in _SPEC_SECTION_PERMISSIONS),
+    *(permission for flags in _COVERAGE_READ_PERMISSIONS.values() for permission in flags),
+}
+_VALIDATION_NEXT_ACTIONS = {
+    "submit_spec_validation": "spec.validation.submit",
+    "submit_spec_evaluation": "spec.evaluations.submit",
+    "record_requirement_lint": "spec.quality.assess",
+    "complete_curated_checklist": "spec.checklist.execute",
+    "complete_policy_compliance": "guidelines.assessments.record",
+    "review_planning_content": "spec.entity.edit_fields",
+    "review_architecture": "spec.entity.edit_fields",
+    "review_resource_task_coverage": "spec.entity.edit_fields",
+}
+_VALIDATION_RECEIPT_ACCESS = "_validation_summary_read_permissions"
 
 
 def _update_permissions(spec, data: SpecUpdate) -> set[str]:
@@ -84,7 +103,36 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     }
     replay = await uow.lite_progress.recall(**key)
     if replay is not None:
-        return replay
+        response = dict(replay)
+        saved_spec = response["spec"]
+        target = await _target(board_id, "spec", saved_spec["id"], actor, uow, board=board, include_archived=True)
+        if (saved_spec.get("missing_link_context") or {}).get("status") == "available":
+            await require_all(actor, *(PermissionRequirement(flag) for flag in MISSING_LINK_CONTEXT_PERMISSIONS["spec"]),
+                              uow=uow, board_id=board_id)
+        summary = response["validation_summary"]
+        if summary["planning_state"] == "unavailable":
+            fallback = set()
+        else:
+            # Earlier receipts did not record which native components were
+            # visible. Use the full read scope for their historical summary.
+            fallback = _VALIDATION_RECEIPT_READS
+        permissions = set(response.pop(_VALIDATION_RECEIPT_ACCESS, fallback))
+        next_action_permission = _VALIDATION_NEXT_ACTIONS.get(summary["next_action"])
+        if next_action_permission is not None:
+            permissions.add(next_action_permission)
+        await require_all(actor, *(_requirement(flag, target.status) for flag in sorted(permissions)),
+                          uow=uow, board_id=board_id)
+
+        patch = arguments["patch"]
+        sources = {(kind, patch[field]) for kind, field in (
+            ("ideation", "ideation_id"), ("refinement", "refinement_id"),
+        ) if patch.get(field)}
+        for item in response.get("resource_propagation", {}).get("by_type", {}).values():
+            if item.get("source_entity_id"):
+                sources.add((item["source_entity_type"], item["source_entity_id"]))
+        for kind, source_id in sorted(sources):
+            await _target(board_id, kind, source_id, actor, uow, board=board, include_archived=True)
+        return response
 
     identity = arguments.get("spec_id")
     patch = dict(arguments["patch"])
@@ -157,9 +205,13 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         board_id=board_id, target_type="spec", target_id=identity, actor=actor, uow=uow, profile="full",
     )
     spec = projection["result"]
+    validation_reads = set()
 
     def can(permission: str) -> bool:
-        return decide_authorization(actor, _requirement(permission, spec["status"])).allowed
+        allowed = decide_authorization(actor, _requirement(permission, spec["status"])).allowed
+        if allowed and permission in _VALIDATION_RECEIPT_READS:
+            validation_reads.add(permission)
+        return allowed
 
     response = {
         "spec": spec,
@@ -168,5 +220,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     }
     if resource_propagation is not None:
         response["resource_propagation"] = resource_propagation
-    uow.lite_progress.remember(**key, response=response)
+    if response["validation_summary"]["planning_state"] == "unavailable":
+        validation_reads.clear()
+    uow.lite_progress.remember(**key, response={**response, _VALIDATION_RECEIPT_ACCESS: sorted(validation_reads)})
     return response
