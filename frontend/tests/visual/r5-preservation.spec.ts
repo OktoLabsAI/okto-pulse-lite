@@ -212,6 +212,7 @@ for (const [variant, viewport] of Object.entries(viewports)) {
       await page.getByRole('button', { name: 'Agents', exact: true }).press('Enter');
       const agents = page.locator('[data-tour-id="agents.modal.entry"]');
       await expect(agents.getByRole('heading', { name: 'Agents' })).toBeVisible();
+      await expect(agents.getByText('Local Agent', { exact: true })).toBeVisible();
       const create = agents.getByRole('button', { name: 'New Agent' });
       await expect(create).toBeEnabled();
       await create.press('Enter');
@@ -224,7 +225,7 @@ for (const [variant, viewport] of Object.entries(viewports)) {
       await agents.getByRole('button', { name: 'Board Access' }).press('Enter');
       await expect(agents.getByText('Board ID:', { exact: true })).toBeVisible();
       await expect(agents.getByRole('button', { name: 'Grant Access' })).toBeVisible();
-      await expect(agents.getByText('Loading...', { exact: true })).toHaveCount(0);
+      await expect(agents.getByText('Local Agent', { exact: true })).toBeVisible();
       await capture(page, `${variant}-agents-board-access`, [agents.locator('code').first()]);
     });
 
@@ -314,6 +315,9 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           return;
         } else if (entry === 'Analytics') {
           await expect(page.getByText('Conversion Funnel', { exact: true })).toBeVisible();
+        } else if (entry === 'Guidelines') {
+          await expect(page.getByRole('heading', { name: /Guidelines/i }).first()).toBeVisible();
+          await expect(page.getByText('No global guidelines yet', { exact: true })).toBeVisible();
         } else if (graphResponse) {
           const response = await graphResponse;
           expect(response.status()).toBe(200);

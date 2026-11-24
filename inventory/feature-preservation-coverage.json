@@ -42457,7 +42457,8 @@
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-board-tab-navigation-verification.json",
         "inventory/r5-global-default-responsive-verification.json",
-        "inventory/r5-dark-theme-pair-verification.json"
+        "inventory/r5-dark-theme-pair-verification.json",
+        "inventory/r5-settled-guidelines-agents-verification.json"
       ]
     },
     "files:lite:scripts/lite_baseline_matrix.py": {

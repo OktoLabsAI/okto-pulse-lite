@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "d2663a222a5abbdb9e8b44a3cbc2b1949ca6fc326397ca1f4b38cb0577b0e5eb",
+  "matrix_sha256": "9e13aa0f257ff0bd046469a84455988745d6ad34bfcd8540eb8212fceaba61db",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -43,7 +43,7 @@
     "MODIFY": 1248,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 167,
+  "distinct_evidence_paths": 168,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "rows_without_evidence_links": 14082,

@@ -2104,6 +2104,15 @@ detail and canvas states outside the suite remain
 part of the broader visual acceptance.
 [Dark theme comparison](inventory/r5-dark-theme-pair-verification.json).
 
+The comparison was repeated after the empty global Guidelines catalog and
+the seeded Local Agent records loaded. All 16 Chromium cases passed across
+the two installed editions, both themes and both viewport sizes. The four
+Guidelines screenshot pairs match pixel for pixel. The loaded Agents
+captures show the enrolled agent and its board assignment in both
+editions. The comparison records the R04 preset and override differences.
+At 390 px the Guidelines search field is clipped in both editions.
+[Settled Guidelines and Agents comparison](inventory/r5-settled-guidelines-agents-verification.json).
+
 The previous package clipped the Analytics date range and export at 320
 and 390 px in both themes. The updated toolbar wraps the original controls
 and names both date inputs. Chromium verified the overview at 320, 390,

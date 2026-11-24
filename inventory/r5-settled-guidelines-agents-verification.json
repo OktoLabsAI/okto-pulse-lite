@@ -1,0 +1,392 @@
+{
+  "scope": "Settled empty Guidelines catalog and seeded Agents setup and board access in installed Community v0.4.3 and Lite.",
+  "authority": [
+    "K01",
+    "M14",
+    "R04",
+    "A59",
+    "A60",
+    "A61",
+    "A68",
+    "A92"
+  ],
+  "pinned": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "core_wheel_sha256": "9de20b79281f4cf8d900197499dd6d586d414e1207c141617e4fd831dec2c718",
+    "community_installed": {
+      "distribution": "okto-pulse",
+      "version": "0.4.3",
+      "installation": "D:\\tmp\\r5-browser-current-pair\\tag-venv\\Lib\\site-packages",
+      "wheel_sha256": "10711d553dadc103564314514961110513bcb1989032a316d7fbfbbf7598f363",
+      "members_verified": 79,
+      "frontend_sha256": "a67d8d8572791a97ed1fb4b5fa8f14009e0dfffb76b166d24412363579d60df9",
+      "index_html_sha256": "91036b9a8eb90ea4d25a84909dd9026cad790ede647ecf618f8b87fbe99d2123",
+      "archive_origin_sha256": "0347832014591e2fc2db1365013170d32303e0040d3b4b7b7fb953897baa4b8f"
+    }
+  },
+  "candidate": {
+    "wheel_source_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
+    "wheel_sha256": "4e3bed3c4f0c2f65c6742f56b7aac05b8061f9472c17e6e565ab677337d28ea1",
+    "runtime_worktree_head": "9c8e54c5aa487538b36e35e45bb7b91ded1222d1",
+    "visual_fixture_git_blob": "e20266a3d1dca3b275efcff534e3d5590694fff1"
+  },
+  "browser": {
+    "playwright": "1.59.1",
+    "chromium": "147.0.7727.15",
+    "revision": "1217"
+  },
+  "fixtures": "Separate disposable copies of the earlier installed init fixtures. Each has My Board, one assigned Local Agent and an empty global guidelines catalog. The browser cases only read these records.",
+  "capture_checks": [
+    "Wait for the exact empty global catalog message.",
+    "Wait for the enrolled Local Agent in My Agents before opening the existing Create Agent form.",
+    "Wait for the assigned Local Agent in the Board Access list after switching tabs.",
+    "Mask the generated Board ID in the Board Access screenshots."
+  ],
+  "browser_runs": [
+    {
+      "edition": "baseline",
+      "theme": "dark",
+      "passed": [
+        "desktop \u203a Agents preserves key setup and board access",
+        "desktop \u203a header opens Guidelines",
+        "mobile \u203a Agents preserves key setup and board access",
+        "mobile \u203a header opens Guidelines"
+      ],
+      "junit_sha256": "38641be07f2daac3b5b34b4103bf629799fd62751d2987b86adb318dd4f5a80a",
+      "log_sha256": "e6fbb298b35295b9886c9085307d30b30e6432785c3976770f89ff4b9ff8f288"
+    },
+    {
+      "edition": "lite",
+      "theme": "dark",
+      "passed": [
+        "desktop \u203a Agents preserves key setup and board access",
+        "desktop \u203a header opens Guidelines",
+        "mobile \u203a Agents preserves key setup and board access",
+        "mobile \u203a header opens Guidelines"
+      ],
+      "junit_sha256": "edabbf1c0f0b65af2402dda49c69b7b8830ce9a33bb497f4327926d85453c6ea",
+      "log_sha256": "bf49b01ac95b7bc9cc9b118cb5541a7156e1e4c7f57a1bda0613cd7e4b57a0ff"
+    },
+    {
+      "edition": "baseline",
+      "theme": "light",
+      "passed": [
+        "desktop \u203a Agents preserves key setup and board access",
+        "desktop \u203a header opens Guidelines",
+        "mobile \u203a Agents preserves key setup and board access",
+        "mobile \u203a header opens Guidelines"
+      ],
+      "junit_sha256": "ee066393f10bb7a9c804557b867d04b6d7083af85e66ccd6ab5be8c27c920556",
+      "log_sha256": "8009a88437eccab4ffbcb3cd931f739c6a9612e59ebabad11f105234e251280d"
+    },
+    {
+      "edition": "lite",
+      "theme": "light",
+      "passed": [
+        "desktop \u203a Agents preserves key setup and board access",
+        "desktop \u203a header opens Guidelines",
+        "mobile \u203a Agents preserves key setup and board access",
+        "mobile \u203a header opens Guidelines"
+      ],
+      "junit_sha256": "a75d9e450f64895c49a6d448c1a3874a66784f8c2b0ec86606ffbaa60b126d9d",
+      "log_sha256": "9c16aca440c9fdc3e3e385274cc89f4a400c93353b01a19ad681789c50df5460"
+    }
+  ],
+  "image_pairs": [
+    {
+      "theme": "dark",
+      "capture": "desktop-agents-board-access.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "changed_pixels": 2978,
+      "pixel_count": 1440000,
+      "difference_bounds": [
+        309,
+        306,
+        573,
+        359
+      ],
+      "images": {
+        "baseline": "8cc6ed253b90b7511bf4b96e9897d122d364f8f756f0091edbd0ef7029ed6dd3",
+        "lite": "8b4acd2663528870a623424ae92bba9d7804a15d734852b7e5f30e86eb4134c4"
+      },
+      "previous_changed_pixels": 37161,
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-agents-board-access.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/dark/desktop-agents-board-access.png"
+      },
+      "review": "Both views show the seeded assignment and Revoke. Community also shows the arrow for its permission override editor. The test masks the generated Board ID in both views."
+    },
+    {
+      "theme": "dark",
+      "capture": "desktop-agents-key-setup.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "changed_pixels": 117382,
+      "pixel_count": 1440000,
+      "difference_bounds": [
+        297,
+        445,
+        1143,
+        710
+      ],
+      "images": {
+        "baseline": "254a1185501309f60bb211e3021d91d45f31c8c7e8671cf6cae751947118cec4",
+        "lite": "f9af71024e903fa52cec178b063ee0d9012cf553dc9ca639274adce8876a1097"
+      },
+      "previous_changed_pixels": 66551,
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-agents-key-setup.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/dark/desktop-agents-key-setup.png"
+      },
+      "review": "Both forms load the Local Agent row before capture. The Community preset selector shifts the original fields below it. The footer contains the per-server MCP port."
+    },
+    {
+      "theme": "dark",
+      "capture": "desktop-guidelines.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "changed_pixels": 0,
+      "pixel_count": 1440000,
+      "difference_bounds": null,
+      "images": {
+        "baseline": "9110d2aae6205701655df04b141300da530da1632b622a78e9952114e33479cf",
+        "lite": "9110d2aae6205701655df04b141300da530da1632b622a78e9952114e33479cf"
+      },
+      "previous_changed_pixels": 1820,
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-guidelines.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/dark/desktop-guidelines.png"
+      },
+      "review": "The global catalog's loaded empty state matches pixel for pixel."
+    },
+    {
+      "theme": "dark",
+      "capture": "mobile-agents-board-access.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 2875,
+      "pixel_count": 329160,
+      "difference_bounds": [
+        37,
+        314,
+        287,
+        367
+      ],
+      "images": {
+        "baseline": "2275a9e2753f6c9b332cc7cbad6f06ad2ba2faa546886da31b07276d9ea54904",
+        "lite": "bcbeca9679011c0149d37e3d2c5c23d428efcd5859b91429410140ade154ad3d"
+      },
+      "previous_changed_pixels": 32021,
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/dark/mobile-agents-board-access.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/dark/mobile-agents-board-access.png"
+      },
+      "review": "Both views show the seeded assignment and Revoke. Community also shows the arrow for its permission override editor. The test masks the generated Board ID in both views."
+    },
+    {
+      "theme": "dark",
+      "capture": "mobile-agents-key-setup.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 55421,
+      "pixel_count": 329160,
+      "difference_bounds": [
+        25,
+        437,
+        365,
+        702
+      ],
+      "images": {
+        "baseline": "3760243c6d197d039b1ae99a445ebdf0812aa8f5006111888a2a74058f6f642f",
+        "lite": "c91d04453dadfa482c8710d7d618d5a16bf80d4f6f3fbcba86e3585160bd7f64"
+      },
+      "previous_changed_pixels": 55421,
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/dark/mobile-agents-key-setup.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/dark/mobile-agents-key-setup.png"
+      },
+      "review": "Both forms load the Local Agent row before capture. The Community preset selector shifts the original fields below it. The footer contains the per-server MCP port."
+    },
+    {
+      "theme": "dark",
+      "capture": "mobile-guidelines.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 0,
+      "pixel_count": 329160,
+      "difference_bounds": null,
+      "images": {
+        "baseline": "8633b25f5c1aebe31479e5802e166cc273a36cbf4e83baca4c848f65c46dee1f",
+        "lite": "8633b25f5c1aebe31479e5802e166cc273a36cbf4e83baca4c848f65c46dee1f"
+      },
+      "previous_changed_pixels": 0,
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/dark/mobile-guidelines.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/dark/mobile-guidelines.png"
+      },
+      "review": "The global catalog's loaded empty state matches pixel for pixel."
+    },
+    {
+      "theme": "light",
+      "capture": "desktop-agents-board-access.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "changed_pixels": 33653,
+      "pixel_count": 1440000,
+      "difference_bounds": [
+        297,
+        63,
+        1440,
+        359
+      ],
+      "images": {
+        "baseline": "49da2fd03db772342e8312e8d8e99a5c28de20d88766728fa578e5c551e49af0",
+        "lite": "fbdfaa3598c21d4fcc9c693fd9f438a5e9ee111d96692de410b73055a3f998c2"
+      },
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/light/desktop-agents-board-access.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/light/desktop-agents-board-access.png"
+      },
+      "review": "Both views show the seeded assignment and Revoke. Community also shows the arrow for its permission override editor. The test masks the generated Board ID in both views. A transient graph update notification is visible on the Lite capture."
+    },
+    {
+      "theme": "light",
+      "capture": "desktop-agents-key-setup.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "changed_pixels": 109263,
+      "pixel_count": 1440000,
+      "difference_bounds": [
+        297,
+        445,
+        1143,
+        710
+      ],
+      "images": {
+        "baseline": "404a476479f0a9de173de420e274e7b67ad9644bc07969d5c118bb0b1fce7c56",
+        "lite": "d2517b5559b6804d3f2c09636ff1150f0e84bd9b2716ea1da6ed77dde7c3a537"
+      },
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/light/desktop-agents-key-setup.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/light/desktop-agents-key-setup.png"
+      },
+      "review": "Both forms load the Local Agent row before capture. The Community preset selector shifts the original fields below it. The footer contains the per-server MCP port."
+    },
+    {
+      "theme": "light",
+      "capture": "desktop-guidelines.png",
+      "viewport": [
+        1440,
+        1000
+      ],
+      "changed_pixels": 0,
+      "pixel_count": 1440000,
+      "difference_bounds": null,
+      "images": {
+        "baseline": "31e6ce4f9526312eebbabe88d362ecf5b81b80c1f369ce23bc6c341be3931baf",
+        "lite": "31e6ce4f9526312eebbabe88d362ecf5b81b80c1f369ce23bc6c341be3931baf"
+      },
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/light/desktop-guidelines.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/light/desktop-guidelines.png"
+      },
+      "review": "The global catalog's loaded empty state matches pixel for pixel."
+    },
+    {
+      "theme": "light",
+      "capture": "mobile-agents-board-access.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 2875,
+      "pixel_count": 329160,
+      "difference_bounds": [
+        37,
+        314,
+        287,
+        367
+      ],
+      "images": {
+        "baseline": "59e8b2b097f6c9094d36db7ea9d5b9fdf1cbc27e4df569be90faa340c277a0ee",
+        "lite": "7a8979e6af156d480508eee4b4525613e35c2d1d5b084a17c8bade9a36784aa2"
+      },
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/light/mobile-agents-board-access.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/light/mobile-agents-board-access.png"
+      },
+      "review": "Both views show the seeded assignment and Revoke. Community also shows the arrow for its permission override editor. The test masks the generated Board ID in both views."
+    },
+    {
+      "theme": "light",
+      "capture": "mobile-agents-key-setup.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 52363,
+      "pixel_count": 329160,
+      "difference_bounds": [
+        25,
+        437,
+        365,
+        702
+      ],
+      "images": {
+        "baseline": "2614f515f5fc6b3f3522ae664e5e94816895cf5f43505ae27b2f41f9d8a90437",
+        "lite": "3e2032fe0a14a47eabb7bff3bcd08fe486097ebe35c58944e5f2824c0e8b83c0"
+      },
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/light/mobile-agents-key-setup.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/light/mobile-agents-key-setup.png"
+      },
+      "review": "Both forms load the Local Agent row before capture. The Community preset selector shifts the original fields below it. The footer contains the per-server MCP port."
+    },
+    {
+      "theme": "light",
+      "capture": "mobile-guidelines.png",
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 0,
+      "pixel_count": 329160,
+      "difference_bounds": null,
+      "images": {
+        "baseline": "3a9e6bfe52b1b1446000872b87056dd627f7dc680f28a1424447879950d34bb6",
+        "lite": "3a9e6bfe52b1b1446000872b87056dd627f7dc680f28a1424447879950d34bb6"
+      },
+      "paths": {
+        "baseline": "output/playwright/r5-settled-guidelines-agents/baseline/light/mobile-guidelines.png",
+        "lite": "output/playwright/r5-settled-guidelines-agents/lite/light/mobile-guidelines.png"
+      },
+      "review": "The global catalog's loaded empty state matches pixel for pixel."
+    }
+  ],
+  "remaining_visual_finding": {
+    "viewport": [
+      390,
+      844
+    ],
+    "capture": "mobile-guidelines.png",
+    "observation": "The Guidelines search input is clipped at the right edge in both installed editions."
+  }
+}
