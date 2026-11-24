@@ -42,7 +42,7 @@
     ],
     "source": "okto_pulse/core/mcp/agent_instructions.md"
   },
-  "manifest_sha256": "3e6851cc8e2273865dbea79d1a75f65c11e9f22e6f69584f6847ff2505edbc0d",
+  "manifest_sha256": "0d39f7c4b667b48b12333230143686b5fbfa58e2da89b441666e3bbcead00db5",
   "manifest_version": "agent-resources/v2",
   "resource_count": 22,
   "resources": [
@@ -93,7 +93,7 @@
       "uri": "okto-pulse://reference/destructive_ops"
     },
     {
-      "content_sha256": "dcd61bc148adb64309e141099aa5b490d14edc58f5caa9bbff8a44f4522f191b",
+      "content_sha256": "e0ab1e82e79d1c808772d3a21aad4bbb1d2006be54ef3326b52418ba3a1b938a",
       "cross_links": [
         "okto-pulse://reference/card_types",
         "okto-pulse://reference/code-traceability",
@@ -132,7 +132,7 @@
       "uri": "okto-pulse://reference/list_tools"
     },
     {
-      "content_sha256": "0adf268c3b99de914097ffb0cd4735caa4796fde99245ddad326989b451c7096",
+      "content_sha256": "ead4acb1b052c3125130de505eff1186eafb0386eb7484b706cdddc9af584e5f",
       "cross_links": [
         "okto-pulse://reference/errors",
         "okto-pulse://reference/projection-profiles",
@@ -155,7 +155,7 @@
       "uri": "okto-pulse://reference/policy-compliance"
     },
     {
-      "content_sha256": "a77f63e230e31e53b36bc8884c323196da0523a9391dc0d801a212e096681944",
+      "content_sha256": "58b6ccf87743b9a4c9bb9a025828c471d7aff61fa09091a80c392f5a096b93f2",
       "cross_links": [
         "okto-pulse://reference/code-traceability",
         "okto-pulse://reference/policy-compliance",
@@ -171,7 +171,7 @@
       "uri": "okto-pulse://reference/projection-profiles"
     },
     {
-      "content_sha256": "011e465186964ef74907efb77ead12ef795e8664f27f9b7e982f464ecd8e4d3b",
+      "content_sha256": "c93d572ad00e40cb499060565fd27682b4e1165d11034cc5800a4b96a7e243e2",
       "cross_links": [
         "okto-pulse://reference/errors",
         "okto-pulse://reference/policy-compliance",
@@ -203,7 +203,7 @@
       "uri": "okto-pulse://reference/quality-assessments"
     },
     {
-      "content_sha256": "3767772029ddd86254e7ecab3b140b8166acb7771ea9a162b4ba441345d64a7e",
+      "content_sha256": "4b481dd1e676d75f869432cc02c16a64fe6d3d8f794ddd4083f7daccfb9886ed",
       "cross_links": [
         "okto-pulse://reference/code-traceability",
         "okto-pulse://reference/project-structure",
@@ -226,7 +226,7 @@
       "uri": "okto-pulse://reference/spec_gates"
     },
     {
-      "content_sha256": "ce56a1e1f4a6be31af375abc96d2b425391a1a169dca2a99f674edfcc4632535",
+      "content_sha256": "7a07e39e0727f19b8c868555743d11dfaacee7aed366600233df6eb6905718c0",
       "cross_links": [
         "okto-pulse://reference/code-traceability"
       ],
@@ -266,7 +266,7 @@
       "uri": "okto-pulse://reference/tool-docs/guideline"
     },
     {
-      "content_sha256": "489cbfea40c2a98da55a0e4f3ae15f04250e27f46a2de79f48685d3dae2e3798",
+      "content_sha256": "44fc75d4d9fc1ac3659a20f3a73578a5750bb513c9eef12da56b38cab039950a",
       "cross_links": [
         "okto-pulse://reference/quality-assessments"
       ],
@@ -349,7 +349,7 @@
       "uri": "okto-pulse://reference/tool-docs/test-scenario"
     },
     {
-      "content_sha256": "d0863fd68bb975c6ff8cae3af2b8995e4b03dce0b4e32df45d249ce627409c98",
+      "content_sha256": "b807f4265250564e912ae8ec4f77a75c2f397b167e70ea59e04a83a58ad29247",
       "cross_links": [
         "okto-pulse://reference/list_tools",
         "okto-pulse://reference/policy-compliance",
@@ -415,7 +415,7 @@
       "uri": "okto-pulse://reference/transitions"
     },
     {
-      "content_sha256": "4a5d963eb6169c5de68da38d68819e2c25e61ef9cd16084bd84d4e032181f704",
+      "content_sha256": "86fcc36bdaded5f8e20c5e03983e781c5f0821ab3446c3365e3e2b6d5a767656",
       "cross_links": [
         "okto-pulse://reference/card_types",
         "okto-pulse://reference/code-traceability",
@@ -474,7 +474,7 @@
       "uri": "okto-pulse://workflows/kg"
     },
     {
-      "content_sha256": "5089fc956d3d05d8391b58498349ee30ff4eaa7ee151bd375410a1fa7bb69ddb",
+      "content_sha256": "ee62b1368669aa9cc79b355e63c78cc51b9a6e7a72a6e9fdbb54e11d71f2de83",
       "cross_links": [
         "okto-pulse://reference/card_types",
         "okto-pulse://reference/code-traceability",
@@ -496,7 +496,7 @@
       "uri": "okto-pulse://workflows/preflight"
     },
     {
-      "content_sha256": "ec48e9eb2cec660c3247324999620f83ab71da12c1e9a8103cc85f5f7cbaed24",
+      "content_sha256": "f3062862ede203e9a6aebb1eecae071e3acd7d2dc65d0076a4925af122cb6b2f",
       "cross_links": [
         "okto-pulse://reference/code-traceability",
         "okto-pulse://reference/knowledge-governance",

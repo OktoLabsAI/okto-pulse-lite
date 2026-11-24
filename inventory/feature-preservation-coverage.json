@@ -2,8 +2,8 @@
   "total_inventory": 30368,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26361,
-    "MODIFY": 4004,
+    "KEEP": 26359,
+    "MODIFY": 4006,
     "REMOVE": 3
   },
   "surfaces": {
@@ -36004,11 +36004,15 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/ska_resource_manifest.json": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-manifest-regeneration.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/ska_tool_manifest.json": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-manifest-regeneration.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/README.md": {
       "disposition": "MODIFY",
@@ -38134,7 +38138,7 @@
       "evidence": []
     },
     "files:core:tests/test_bug_workflow_remediation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:core:tests/test_business_rule_inherited_coverage.py": {
@@ -87154,8 +87158,10 @@
       ]
     },
     "test_baseline:core:tests/test_bug_workflow_remediation.py#test_builder_formats_path_b_coverage_pending_without_path_a_guidance": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-manifest-regeneration.json"
+      ]
     },
     "test_baseline:core:tests/test_bug_workflow_remediation.py#test_builder_formats_path_b_for_unrelated_scenario": {
       "disposition": "KEEP",
@@ -87558,7 +87564,9 @@
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_checked_in_ska_resource_manifest_is_current_and_drift_fails": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-manifest-regeneration.json"
+      ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_keyset_projection_preserves_page_envelope_and_real_boundary": {
       "disposition": "KEEP",
@@ -134278,12 +134286,15 @@
     },
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_checked_in_ska_tool_manifest_matches_live_catalog": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-manifest-regeneration.json"
+      ]
     },
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_ska_tool_manifest_drift_fails_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-manifest-regeneration.json"
       ]
     },
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_ska_tool_manifest_freezes_all_thirteen_live_contracts": {

@@ -122,7 +122,8 @@ def test_builder_formats_path_b_coverage_pending_without_path_a_guidance():
     )
     assert payload["next_action"] == BugWorkflowNextAction.CONFIRM_VALIDATOR_COVERAGE.value
     assert payload["actions"][0]["action_id"] == "confirm_validator_coverage"
-    assert "okto_pulse_confirm_amendment_coverage" in payload["detail"]
+    assert "bound Test Card and scenario" in payload["detail"]
+    assert "Amendment tab and confirm coverage" in payload["detail"]
     assert "Path A" not in payload["detail"]
     assert payload["facts"]["coverage_state"] == "coverage_pending"
     assert payload["facts"]["amendment_revision_id"] == "amd-1"

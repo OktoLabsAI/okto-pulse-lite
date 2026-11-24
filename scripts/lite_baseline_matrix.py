@@ -220,6 +220,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_bug_workflow_remediation.py": {
+        "test_builder_formats_path_b_coverage_pending_without_path_a_guidance",
+    },
     "tests/test_cognitive_action_center_rest_s3_3.py": {
         "test_rest_clear_reopen", "test_rest_mcp_skip_parity", "test_rest_skip_400_revisit_required",
     },
@@ -3089,6 +3092,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/bug_workflow_remediation.py"): AMENDMENT_COVERAGE_DELTA,
     ("core", "src/okto_pulse/core/services/card_errors.py"): AMENDMENT_COVERAGE_DELTA,
     ("core", "tests/test_bug_regression_locked_spec.py"): AMENDMENT_COVERAGE_DELTA,
+    ("core", "tests/test_bug_workflow_remediation.py"): AMENDMENT_COVERAGE_DELTA,
     ("core", "tests/test_bug_flow_doc_reconciliation.py"): (
         "M01/M02/M07/R07/R08/K17",
         "Resolve native resources from the installed Core root and verify the closed REST confirmation contract.",
@@ -3418,8 +3422,8 @@ FILE_DELTAS = {
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
     ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
-    ("community", ".github/workflows/ci.yml"): ("M01/R07/A04/A92", "Validate the census and matrix, audit the candidate against both pinned Git trees, and exercise the merged sources and installed Lite wheel."),
-    ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Gate the Lite wheel and image on the same tag, including installed F16, the Lite MCP contract and cold startup."),
+    ("community", ".github/workflows/ci.yml"): ("M01/R07/A04/A92", "Audit the census and both pinned Git trees, then exercise source, installed native manifests and the Lite wheel."),
+    ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Qualify the installed native manifests, F16, the Lite MCP contract and cold startup before publishing."),
     ("community", "tests/test_release_artifact_gate.py"): ("M01/R07", "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow."),
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): ("M01/R07", "Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification."),
     ("community", "tests/test_a1_cold_start_registry_injection.py"): ("M01/R07", "Check runtime registry injection in the relocated startup module and preserve the paired probe guard."),

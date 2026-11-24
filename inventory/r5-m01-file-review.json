@@ -219,6 +219,28 @@
       "candidate_mode": "100644"
     },
     {
+      "id": "files:core:src/okto_pulse/core/mcp/resources/ska_resource_manifest.json",
+      "candidate_path": "src/core/mcp/resources/ska_resource_manifest.json",
+      "authority": "M01",
+      "observed": "changed",
+      "baseline_blob": "38c67de0547c3a9b1bd3a2b8cd4d56de8f117a1c",
+      "candidate_blob": "fa341feaed084af50c499b1c1e644cdccdc2501c",
+      "review": "Regenerate the retained native resource digest metadata after reviewed documentation and import-path edits. Keep all 22 URIs, requirements and cross-links.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/mcp/resources/ska_tool_manifest.json",
+      "candidate_path": "src/core/mcp/resources/ska_tool_manifest.json",
+      "authority": "M01",
+      "observed": "changed",
+      "baseline_blob": "6ec736340aaa48ce811bcb0d02679e15ce329fc6",
+      "candidate_blob": "5b5ed8e5b459d50d55855b794fc06c22e943c3dd",
+      "review": "Regenerate implementation digests for the 13 relocated native handlers. Keep the registered identities, schemas, documentation links and permission policies.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:src/okto_pulse/core/models/lineage_query.py",
       "candidate_path": "src/core/models/lineage_query.py",
       "authority": "M07/K03/K04/A1-11",

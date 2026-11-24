@@ -1,12 +1,12 @@
 {
   "canonicalization": "json-utf8-lf-sort-keys-v1",
-  "manifest_sha256": "96c838e5f34d58cfcd00f6ac244d40d95ee242844136d73a40884bba4e07ce75",
+  "manifest_sha256": "bbe0127a8b74362b6e797a8ddaa321d47a9e80950d6ca26a313139f0c8c7549f",
   "manifest_version": "SK-A-tools/v1",
   "tool_count": 13,
   "tools": [
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/refinement",
-      "implementation_sha256": "fcf4521b4faf298918664bdebcc891497247bfde437f76f3aba61c27f955301b",
+      "implementation_sha256": "8c2ab706a93cc29ee191da032b995b2cc48a9daff151906ca7b340a76d496e83",
       "name": "okto_pulse_append_research_decision",
       "permission_policy": [
         "refinement.research_decisions.append"
@@ -15,7 +15,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/spec",
-      "implementation_sha256": "54f7be97504e1c825550543b1cc8f2d0850966f9fc41debea1eb628595b9d435",
+      "implementation_sha256": "bf66c4cd66b2484386ea4b619395ded03dd273cae90a8a40cf06ec35dfaa553e",
       "name": "okto_pulse_get_checklist_binding",
       "permission_policy": [
         "spec.checklist.read"
@@ -24,7 +24,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/spec",
-      "implementation_sha256": "4c49146ad4e4bce4f2676f60de3792f4661b90801f5d8ae491fc1fb9e6cbbf88",
+      "implementation_sha256": "43ae3bddf3f88bd1341671833df8466277940d524c3391a68550ba795c061bc1",
       "name": "okto_pulse_get_checklist_receipt",
       "permission_policy": [
         "spec.checklist.read"
@@ -33,7 +33,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "53cbae1382ae2654d7cc3255e797a8d4f5b49467557737077bca50b0d5cb8e1a",
+      "implementation_sha256": "3806580ab4697aec2c82ba3cc83cf50ea2a11d7855bc927225bc5eefaacf421e",
       "name": "okto_pulse_get_current_quality_assessment",
       "permission_policy": [
         "{subject_type}.quality.read"
@@ -42,7 +42,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "a172ca44c469d5f65ae9bdedd5ed7db519cfca6316301dc463b060f9a936e696",
+      "implementation_sha256": "6cda41834c7d2df890de890b14355de4c6ceb627ff0f08bd70dab143fdda4514",
       "name": "okto_pulse_get_quality_assessment_receipt",
       "permission_policy": [
         "resolved receipt subject *.quality.read via preflight"
@@ -51,7 +51,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "86e3555182cd238444eb2829ba0496da25f49f794f4c34658fc967af870a52ae",
+      "implementation_sha256": "e8581536ef60b061e4de3acf5e27e92230c6f64f893c300aee8ee7da917835f2",
       "name": "okto_pulse_get_requirement_lint_preflight",
       "permission_policy": [
         "spec.quality.read"
@@ -60,7 +60,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "309104485d989e4fe17d04bb4f93aa26c938a639260b774556abe1315dd99c58",
+      "implementation_sha256": "778c35a74a8372a062bee80b8cb652ac18ec5cf88e4ace015c51e93256f00375",
       "name": "okto_pulse_list_quality_assessments",
       "permission_policy": [
         "{subject_type}.quality.read"
@@ -69,7 +69,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "2c76f3ba005608517598a4812bc5d18a266c25218c62ad674cd2e719ebd6427a",
+      "implementation_sha256": "246e3a18190ff670ee66e4b41af52f48c8926cc6c3a53ea865f7ad97c5736dba",
       "name": "okto_pulse_list_quality_findings",
       "permission_policy": [
         "{subject_type}.quality.read"
@@ -78,7 +78,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/refinement",
-      "implementation_sha256": "856ac47ce0741e1c1b532da75282ab2e9bc7dd73707d88c1da2c030a03471106",
+      "implementation_sha256": "7aa7869e7c095eb3a030876bbda0ccaf3101e002b3ea1f5b33d699d345277714",
       "name": "okto_pulse_list_research_decisions",
       "permission_policy": [
         "refinement.research_decisions.read"
@@ -87,7 +87,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "806d40d2a573cd1ad452f7a8e2f30b4396bcc038404f7f6738b7f816ef2bceb3",
+      "implementation_sha256": "ea82c71f3e1410375fead5414bdde05748006a183753f42774ea4dd7ee993a9a",
       "name": "okto_pulse_record_ambiguity_assessment",
       "permission_policy": [
         "{subject_type}.quality.assess"
@@ -96,7 +96,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/quality",
-      "implementation_sha256": "58ba15a8bb1d6f0ab6fc81c38c7a6c78488164f9ee1141c292ac193e529dc4c1",
+      "implementation_sha256": "47fddfdffd7d1c7775ea55b9aac36a4902d28c3692725ace51261946af6035fb",
       "name": "okto_pulse_record_requirement_lint",
       "permission_policy": [
         "spec.quality.assess"
@@ -105,7 +105,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/spec",
-      "implementation_sha256": "3e023ab7b237a1ce99e36a5dfcac39421b22002e23a57013cc5aa422e0607e76",
+      "implementation_sha256": "1707c3bb5a0f11e0b54179257f7112a2e5178e1f8c37b887173c2b4e1db25030",
       "name": "okto_pulse_start_checklist_execution",
       "permission_policy": [
         "spec.checklist.execute"
@@ -114,7 +114,7 @@
     },
     {
       "documentation_uri": "okto-pulse://reference/tool-docs/spec",
-      "implementation_sha256": "2b4e94533fbafd4bbbc7353bc740ef70497d000e30cf90b4b9e4ce3455266b06",
+      "implementation_sha256": "b42055151747f87c49e4081e42c7b5beb6c7e1b449e01fa7224bb4c809fc1392",
       "name": "okto_pulse_submit_checklist_execution",
       "permission_policy": [
         "spec.checklist.execute"

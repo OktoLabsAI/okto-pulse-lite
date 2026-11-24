@@ -261,6 +261,15 @@ actor attribution in the Evidence V2 fixtures. At that comparison, five
 inherited decision identity cases returned `KeyError` for missing native IDs.
 [Core and marked-test evidence](inventory/r5-core-and-opt-in-qualification.json).
 
+Both retained native manifest verifiers passed on the pinned Core and
+detected stale digests in the previous Lite wheel. The regenerated
+manifests preserve all 22 resource entries and 13 tool entries, including
+their references and tool schemas. Only the digests changed. Both verifiers
+now run against the installed wheel in CI and release qualification.
+The focused Core suite passed 48 cases in source and 48 in the installed
+wheel, including the existing Amendment coverage confirmation through REST.
+[Native manifest and regression evidence](inventory/r5-native-manifest-regeneration.json).
+
 The deterministic worker now applies the shared native ID validator while it
 indexes decisions for supersedence. All 11 malformed inputs in the installed
 comparison returned `spec_child_identity_required`. Four valid projections
