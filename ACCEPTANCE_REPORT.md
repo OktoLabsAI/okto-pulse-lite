@@ -48,7 +48,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,354 classified IDs.
+The inventory and coverage index contain the same 30,355 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -1032,6 +1032,19 @@ response carries the revision returned by the subsequent discussion read.
 The installed REST contract matches the preceding wheel. This checkpoint
 left 120 field-level mappings or bindings pending.
 [Conversation transport evidence](inventory/r5-conversation-transport-parity.json).
+
+The previous installed wheel returned a stored question after the original
+caller lost thread read access. The corrected handler checks current parent
+and thread visibility before returning a receipt. A caller with read access
+can recover their earlier response, and a fresh edit still requires write
+access. Two edits sharing one expected thread revision produced one saved
+edit and one retryable `thread_revision_changed` conflict. Only the saved
+edit created a receipt. The candidate returned the original response from
+a copy of the previous wheel's disposable store and left its receipt rows
+intact. The installed package comparison verified the same published
+schema bytes. Six source tests and nine tests on the wheel installed
+outside the checkout passed.
+[Conversation replay evidence](inventory/r5-message-replay-authority.json).
 
 The architecture and mockup comparison covers 16 legacy operations. Lite
 retains empty architecture and screen placeholders, direct mockup filters

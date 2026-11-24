@@ -48,6 +48,13 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
                          permissions=permissions)
     reader = ActorContext("reader", "mcp", actor_kind="agent", board_id="work", realm_id="local",
                           permissions=["board.read", "card.entity.read", "card.comments.read"])
+    owner_without_thread_read = ActorContext(
+        "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+        permissions=["board.read", "card.entity.read"],
+    )
+    owner_discussion_reader = ActorContext(
+        "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=reader.permissions,
+    )
     current_actor = owner
 
     async def resolve_actor(board_id):
@@ -123,6 +130,11 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
             request = dict(scope_ref=task, message_type="question", request_id="mcp-question", body="Which revision?")
             question = await success("pulse_message_post", **request)
             assert question == await success("pulse_message_post", **request)
+            reused = await error("CONFLICT", "pulse_message_post", **{**request, "body": "Different contents"})
+            assert reused["reason"] == "request_id_reused"
+            current_actor = owner_without_thread_read
+            await error("POLICY_BLOCKED", "pulse_message_post", **request)
+            current_actor = owner
             native = await rest.post("/qa/card/task", json={"question": "Where is the input?"})
             assert native.status_code == 201, native.text
             await error("CONFLICT", "pulse_message_post", scope_ref=task, message_type="answer",
@@ -227,12 +239,33 @@ async def test_native_message_threads_across_rest_and_lite_mcp(tmp_path, monkeyp
             edit = dict(scope_ref=bug, message_type="comment_edit", comment_id=comment_id,
                         request_id="edit-comment", body="Confirmed the regression",
                         expected_revision=refreshed["revision"])
-            edited = await success("pulse_message_post", **edit)
+            competing = {**edit, "request_id": "competing-edit", "body": "Confirmed another regression"}
+            race = await asyncio.gather(*(tool("pulse_message_post", **attempt) for attempt in (edit, competing)))
+            assert sum(not attempt.isError for attempt in race) == 1
+            winner = next(index for index, attempt in enumerate(race) if not attempt.isError)
+            edited = race[winner].structuredContent
+            rejected = race[1 - winner].structuredContent["error"]
+            assert (rejected["code"], rejected["details"], rejected["retryable"]) == (
+                "CONFLICT", {"reason": "thread_revision_changed"}, True,
+            )
+            edit, refused = ((edit, competing), (competing, edit))[winner]
             assert edited["message"]["id"] == comment_id
             assert edited["message"]["content"] == edit["body"]
             assert edited["message"]["author_id"] == owner.actor_id
             assert (await read(bug, "discussion"))["revision"] == edited["thread_revision"]
             assert edited == await success("pulse_message_post", **edit)
+            current_actor = owner_without_thread_read
+            await error("POLICY_BLOCKED", "pulse_message_post", **edit)
+            current_actor = owner_discussion_reader
+            assert edited == await success("pulse_message_post", **edit)
+            await error("POLICY_BLOCKED", "pulse_message_post", **{
+                **edit, "request_id": "read-only-edit", "expected_revision": edited["thread_revision"],
+            })
+            current_actor = owner
+            async with factory() as session:
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_message_post", refused["request_id"],
+                )) is None
 
             remove = dict(scope_ref=bug, message_type="comment_delete", comment_id=comment_id,
                           request_id="delete-comment", expected_revision=edited["thread_revision"])

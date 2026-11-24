@@ -697,7 +697,9 @@ your own Card comment, use `comment_edit` or `comment_delete` as
 `message_type`, with `comment_id` and the current `expected_revision`.
 An edit takes `body` and returns the saved record. A deletion returns
 `deleted_comment_id`. Both return the new `thread_revision`. Retry an
-identical mutation with its original `request_id` for exact replay.
+identical mutation with its original `request_id` for exact replay. Replay
+requires current read access to the parent and its question or discussion
+thread. The original caller can recover a receipt with read-only access.
 [Conversation field mappings](contracts/schema_diff.md#questions-and-discussion).
 
 ## Architecture and mockup resources

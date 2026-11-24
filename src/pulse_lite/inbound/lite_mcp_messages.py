@@ -53,6 +53,14 @@ async def _parent_state(
     return kind, state
 
 
+async def _require_thread_read(
+    uow: CommunityUnitOfWork, actor: ActorContext, board_id: str, kind: str, state: str | None, *, discussion: bool,
+) -> None:
+    permission = "card.comments.read" if discussion else f"{kind}.qa.read"
+    await require_all(actor, PermissionRequirement(permission, entity=kind, state=state),
+                      uow=uow, board_id=board_id)
+
+
 async def _thread_snapshot(
     uow: CommunityUnitOfWork, board_id: str, kind: str, identity: str, *,
     discussion: bool, offset: int = 0, limit: int = 0, focus: str | None = None,
@@ -85,9 +93,7 @@ async def read_thread(
     scope = {"type": target_type, "id": target_id}
     kind, state = await _parent_state(uow, actor, board_id, scope, write=False)
     discussion = profile == "discussion"
-    permission = "card.comments.read" if discussion else f"{kind}.qa.read"
-    await require_all(actor, PermissionRequirement(permission, entity=kind, state=state),
-                      uow=uow, board_id=board_id)
+    await _require_thread_read(uow, actor, board_id, kind, state, discussion=discussion)
 
     asked_by = (qa_filter or {}).get("asked_by")
     status = (qa_filter or {}).get("status")
@@ -128,9 +134,8 @@ async def read_choice_comment(
     if comment is None or comment.comment_type == "text":
         raise EntityNotFoundError("choice_comment", target_id)
     scope = {"type": "card", "id": comment.card_id}
-    _, state = await _parent_state(uow, actor, board_id, scope, write=False)
-    await require_all(actor, PermissionRequirement("card.comments.read", entity="card", state=state),
-                      uow=uow, board_id=board_id)
+    kind, state = await _parent_state(uow, actor, board_id, scope, write=False)
+    await _require_thread_read(uow, actor, board_id, kind, state, discussion=True)
     revision, _, _, message = await _thread_snapshot(
         uow, board_id, "card", comment.card_id, discussion=True, focus=target_id,
     )
@@ -193,18 +198,20 @@ async def post_message(arguments: dict, actor: ActorContext, uow: CommunityUnitO
         "request_id": arguments["request_id"], "request_digest": delivery_digest(arguments),
     }
     replay = await uow.lite_progress.recall(**key)
+    kind, state = await _parent_state(uow, actor, board_id, scope, write=replay is None)
+    message_type = arguments["message_type"]
+    discussion = kind == "card" and (
+        message_type in {"comment", "choice", "comment_edit", "comment_delete"}
+        or arguments.get("reply_kind") == "choice_comment"
+    )
     if replay is not None:
+        await _require_thread_read(uow, actor, board_id, kind, state, discussion=discussion)
         return replay
 
-    kind, state = await _parent_state(uow, actor, board_id, scope, write=True)
-    message_type = arguments["message_type"]
     if message_type in {"comment_edit", "comment_delete"}:
         response = await _mutate_comment(arguments, actor, uow, state=state)
         uow.lite_progress.remember(**key, response=response)
         return response
-    discussion = kind == "card" and (
-        message_type in {"comment", "choice"} or arguments.get("reply_kind") == "choice_comment"
-    )
     if discussion:
         operation = {"comment": "create", "choice": "create_choice", "answer": "respond_choice"}[message_type]
         permission = f"card.comments.{operation}"
@@ -269,8 +276,7 @@ async def _mutate_comment(
     board_id = arguments["board_id"]
     card_id = arguments["scope_ref"]["id"]
     comment_id = arguments["comment_id"]
-    await require_all(actor, PermissionRequirement("card.comments.read", entity="card", state=state),
-                      uow=uow, board_id=board_id)
+    await _require_thread_read(uow, actor, board_id, "card", state, discussion=True)
     revision, _, _, comment = await _thread_snapshot(uow, board_id, "card", card_id, discussion=True, focus=comment_id)
     if comment is None or comment["author_id"] != actor.actor_id:
         raise EntityNotFoundError("comment", comment_id)

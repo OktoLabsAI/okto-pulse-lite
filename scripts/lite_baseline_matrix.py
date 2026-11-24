@@ -1116,8 +1116,12 @@ LITE_MCP_FILE_DELTAS = {
         "Read stored timestamps for conversation revisions and recover the original Spec binding of a committed progress receipt.",
     ),
     "src/pulse_lite/inbound/lite_mcp_messages.py": (
-        "read_thread, read_choice_comment", "M02/R08/K12/K15/K17",
-        "Bind paged native Q&A filters and the scoped choice-comment lookup to Lite reads.",
+        "read_thread, read_choice_comment, post_message", "M02/M14/R08/K12/K15/K17",
+        "Bind native Q&A filters and choice comments to Lite reads and apply thread access checks to receipt replay.",
+    ),
+    "tests/test_lite_mcp_messages.py": (
+        "test_native_message_threads_across_rest_and_lite_mcp", "M02/M14/K15/A46/A47",
+        "Verify exact conversation replay with current read access and reject a competing edit at the same thread revision.",
     ),
     "src/pulse_lite/inbound/lite_mcp_retire.py": (
         "retire_work", "M02/M03/R08/K05/K15/K17",

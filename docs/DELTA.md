@@ -483,6 +483,10 @@ questions and Card discussions with a revision bound to their contents.
 Card comment edits and poll responses now write an explicit timestamp
 with subsecond precision. The thread revision can detect repeated
 responses with identical option IDs, including writes from REST.
+Message receipt replay now applies the same parent and thread visibility
+checks as a direct read. The receipt key, request digest and stored reply
+retain their existing formats. Read-only callers can retrieve receipts
+for their own earlier writes while they can still read the thread.
 
 `pulse_spec_save` aggregates direct Spec creation and edits over the
 existing commands. The writer pins completed Refinement provenance,

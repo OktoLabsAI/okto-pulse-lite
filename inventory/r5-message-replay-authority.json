@@ -1,0 +1,90 @@
+{
+  "scope": "Public Lite message receipt replay and Card discussion revision checks on disposable stores.",
+  "authority": [
+    "M02",
+    "M14",
+    "K12",
+    "K15",
+    "A46",
+    "A47"
+  ],
+  "previous_wheel_commit": "819ea0b0726d23bdfb9afa8028d031387446bc83",
+  "previous_wheel_sha256": "ad1fee3b3ea3ba32fe4dd9220228b0fad1540dff26bbd12acca91e4295d53e71",
+  "candidate_git_blobs": {
+    "src/pulse_lite/inbound/lite_mcp_messages.py": "f1e8f493d2603f102ac4d4ba0a9b104e5736c653",
+    "tests/test_lite_mcp_messages.py": "bfb79e54b5dab79ad571618bd9f252f6792130f2"
+  },
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "de0f5088c28c104719fa94f79500a8d84a0467549445338438e33fefa415ae92",
+    "wheel_sha256": "37dd4a52bc6d9a4317871d545053f2dfabc4716c9a906491c37be1b0cc75c468",
+    "installed_member_count": 1484,
+    "changed_package_members": [
+      "pulse_lite/inbound/lite_mcp_messages.py"
+    ]
+  },
+  "previous_installed_control": {
+    "passed": 0,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "2e3eb22b35717f9977daa2fa882c56d0d7bdb7bb009a8d3d4b34d04c705b75e6",
+    "cases": [
+      "test_native_message_threads_across_rest_and_lite_mcp"
+    ],
+    "observed": "A caller with current Board and parent read access and no Q&A grant received the stored question and its thread revision."
+  },
+  "previous_receipt_copy": {
+    "previous_fixture_opened_read_only": true,
+    "previous_fixture_file_sha256": "1d4b71e5ca4d064f7653ae861c401d36f3dd0778abd4556f831ec09147bdf278",
+    "copied_earlier_receipt_count": 1,
+    "replay_denied_without_current_thread_read": true,
+    "read_only_replay_equals_stored_response": true,
+    "fresh_message_denied_with_read_grant_only": true,
+    "receipt_rows_unchanged": true,
+    "original_fixture_file_unchanged": true
+  },
+  "candidate_source": {
+    "passed": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "1c3f25218bbb4f5868ba12a93502540e1cc476e658401132e66c53a3f9a643bf",
+    "cases": [
+      "test_native_message_threads_across_rest_and_lite_mcp",
+      "test_lite_admission_saturation_uses_the_public_error_contract",
+      "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "test_lite_resource_list_uses_the_workspace_resolver_and_revision"
+    ]
+  },
+  "candidate_installed": {
+    "passed": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_sha256": "4672fd4a8a280b8294a36f8688946a135322f73830db3f88b20d619c3fcde316",
+    "cases": [
+      "test_native_message_threads_across_rest_and_lite_mcp",
+      "test_lite_admission_saturation_uses_the_public_error_contract",
+      "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+      "test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "test_lite_resource_saves_use_native_storage_and_revisions",
+      "test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
+    ]
+  },
+  "verified": [
+    "Exact retries return the stored result when the original caller can read the parent and the relevant thread.",
+    "Exact retries are denied for Q&A and discussion when the original caller retains Board and parent read access and loses access to the thread.",
+    "Read-only discussion access permits recovery of an existing receipt. Fresh edits remain subject to write access.",
+    "Different contents with the same request ID return CONFLICT with request_id_reused.",
+    "Two distinct edits sharing one expected thread revision produce one committed response and one retryable thread_revision_changed conflict. The losing request has no receipt.",
+    "Replaying the winning edit after deletion returns its stored response, and the thread still omits the deleted comment."
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30354,
+  "total_inventory": 30355,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26361,
-    "MODIFY": 3990,
+    "MODIFY": 3991,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42129,7 +42129,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_messages.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-conversation-transport-parity.json"
+        "inventory/r5-conversation-transport-parity.json",
+        "inventory/r5-message-replay-authority.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_progress.py": {
@@ -42179,6 +42180,12 @@
       "evidence": [
         "tests/test_lite_completion.py",
         "inventory/r5-native-spec-validation-replay.json"
+      ]
+    },
+    "files:lite:tests/test_lite_mcp_messages.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-message-replay-authority.json"
       ]
     },
     "files:lite:tests/test_lite_mcp_progress.py": {
