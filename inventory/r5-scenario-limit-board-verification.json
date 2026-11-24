@@ -1,0 +1,192 @@
+{
+  "authority": [
+    "K06",
+    "K17",
+    "A16",
+    "A17",
+    "A68",
+    "A83",
+    "A92"
+  ],
+  "runtime_source_commit": "5151b187a0dd4a396e9176e578e2fff33bb48892",
+  "workspace_validation_head": "0b5b14c43cab8235f4637f9696fc6e4457a6a7cc",
+  "wheel_sha256": "af7dab7719887adc50f0507d3a65878769c642d70928dfd7aa3dbc0ec83d56b1",
+  "fixture": {
+    "isolated_home": true,
+    "original_stores_used": false,
+    "creation": "Original Board, Spec and Card REST operations."
+  },
+  "baseline_contract": {
+    "unchanged_board_setting_schema": {
+      "type": "integer",
+      "title": "Max Scenarios Per Card",
+      "default": 3
+    },
+    "unchanged_board_selector_sha256": "9ed729edf794bcbd05172bd7a28a977ffa937a8b12b5260cd316dd7f71128bd4"
+  },
+  "browser": {
+    "driver": "Playwright CLI with fresh Chromium sessions across restart",
+    "processes": {
+      "edit": {
+        "pid": 38668,
+        "exit_code": 0,
+        "forced": false
+      },
+      "reopened": {
+        "pid": 32264,
+        "exit_code": 0,
+        "forced": false
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-scenario-limit-board/scenario-limit-lowered.png",
+        "sha256": "907bc9ed35c9a3ab7cbbaf826a75f2bc3c89d175b27f87e3811ccb9e7ba5edd0"
+      },
+      {
+        "path": "output/playwright/r5-scenario-limit-board/scenario-limit-reopened.png",
+        "sha256": "35b8e003f4496539d0e741fb0e894e494d448eebf4459a9488b4e9b6eabcaa69"
+      },
+      {
+        "path": "output/playwright/r5-scenario-limit-board/scenario-limit-restored.png",
+        "sha256": "18cfa1b02f2e4f893875216c8430d3cfa044a5d9cede6ae52fe981225c90fe83"
+      }
+    ]
+  },
+  "edited_board": {
+    "board": "da4e066f-0c52-4e2b-8204-d3c7eddeec0c",
+    "spec": "d773a88b-6a3c-465f-acdf-f5e0e06a1aba",
+    "ids": [
+      "ts_editable_read",
+      "ts_editable_write"
+    ]
+  },
+  "control_board": {
+    "board": "0e33bc63-8386-48a4-bfec-446daf18003a",
+    "spec": "a9e1ed43-a717-4ad6-b87c-bfd51319adaf",
+    "ids": [
+      "ts_control_read",
+      "ts_control_write"
+    ]
+  },
+  "observed": {
+    "reduced_limit": {
+      "policy": 1,
+      "control_policy": 3,
+      "preserved": {
+        "id": "9ca0e9ae-3d94-5403-af85-2fdaef5bbd92",
+        "title": "Existing Test renamed at lower limit",
+        "subject_version": 2,
+        "test_scenario_ids": [
+          "ts_editable_read",
+          "ts_editable_write"
+        ],
+        "status": "not_started"
+      },
+      "rejected_create": {
+        "code": "max_scenarios_per_card_exceeded",
+        "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+        "remediation": "Create separate test cards and keep each one within the board limit.",
+        "facts": {
+          "provided_count": 2,
+          "max_scenarios_per_card": 1
+        }
+      },
+      "rejected_edit": {
+        "code": "max_scenarios_per_card_exceeded",
+        "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+        "remediation": "Create separate test cards and keep each one within the board limit.",
+        "facts": {
+          "provided_count": 2,
+          "max_scenarios_per_card": 1
+        }
+      },
+      "created_at_limit": [
+        "ts_editable_read"
+      ],
+      "created_on_control_board": [
+        "ts_control_read",
+        "ts_control_write"
+      ]
+    },
+    "reopened_card": {
+      "id": "9ca0e9ae-3d94-5403-af85-2fdaef5bbd92",
+      "title": "Existing Test renamed at lower limit",
+      "subject_version": 2,
+      "test_scenario_ids": [
+        "ts_editable_read",
+        "ts_editable_write"
+      ],
+      "status": "not_started"
+    },
+    "restored_limit": {
+      "edited": {
+        "id": "4de8c20b-8473-56f7-b72e-8f64adf7d0a6",
+        "title": "Existing one-scenario Test",
+        "subject_version": 2,
+        "test_scenario_ids": [
+          "ts_editable_read",
+          "ts_editable_write"
+        ],
+        "status": "not_started"
+      },
+      "limit": 3
+    },
+    "direct_scenario_link": {
+      "rejected": {
+        "status_code": 409,
+        "reciprocal_link": false,
+        "card_id": "6fa0ae66-62fa-5790-880d-886d7d169cb0",
+        "card_scenarios": [
+          "ts_editable_read"
+        ],
+        "response": {
+          "detail": {
+            "code": "max_scenarios_per_card_exceeded",
+            "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+            "remediation": "Create separate test cards and keep each one within the board limit.",
+            "facts": {
+              "provided_count": 2,
+              "max_scenarios_per_card": 1
+            }
+          }
+        }
+      },
+      "accepted": {
+        "response": {
+          "success": true,
+          "spec_id": "d773a88b-6a3c-465f-acdf-f5e0e06a1aba",
+          "scenario_id": "ts_editable_write",
+          "card_id": "6fa0ae66-62fa-5790-880d-886d7d169cb0"
+        },
+        "card_scenarios": [
+          "ts_editable_read",
+          "ts_editable_write"
+        ],
+        "status_code": 200,
+        "card_id": "6fa0ae66-62fa-5790-880d-886d7d169cb0",
+        "reciprocal_link": true
+      }
+    }
+  },
+  "verification": {
+    "installed_core": {
+      "passed": 9,
+      "junit_sha256": "dc3f9656257b222ec63eab64a2f8a0d0d91719c1a8ca1ba7254d755257adb02d"
+    },
+    "installed_community": {
+      "passed": 62,
+      "junit_sha256": "5bef7d046e2eaa19d6ab35c31e09abec3da9b22ebfc6f04334f0a87f61a0632c"
+    },
+    "installed_public_mcp": {
+      "passed": 1,
+      "junit_sha256": "025629b67b807f82bbeb74ad53b68d479f6c08bb828406bef61ace3743f269d1"
+    },
+    "frontend": {
+      "passed": 134,
+      "junit_sha256": "e1186890f5c2fa4131e86809db326e5289796086b41eca1ee149033eb7bcc7cb"
+    },
+    "mcp_regression": "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+  },
+  "scope": "Board limit settings with existing links, new Test Card creation and changes, reciprocal link writes and restart persistence. A16 remains partial and A92 remains pending."
+}

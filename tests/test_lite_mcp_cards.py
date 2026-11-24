@@ -65,12 +65,13 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             session.add_all([
                 Board(id="work", name="Work", owner_id="owner", realm_id="local", settings={
                     "require_full_context_for_critical_actions": False, "skip_task_requirement_link_gate_global": True,
+                    "max_scenarios_per_card": 1,
                 }),
                 Board(id="foreign", name="Foreign", owner_id="elsewhere", realm_id="local"),
             ])
             await session.flush()
             working = _draft_spec(
-                owner, "spec", test_scenarios=[scenario],
+                owner, "spec", test_scenarios=[scenario, {**scenario, "id": "additional", "title": "Read saved status"}],
                 functional_requirements=[{"id": "fr_status", "text": "Persist status", "status": "active"}],
                 business_rules=[{
                     "id": "rule_status", "title": "Restore status", "rule": "Restore the last status",
@@ -136,6 +137,25 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             test = tested["card"]["id"]
             assert tested["card"]["test_scenario_ids"] == ["scenario"]
             assert tested["blockers"] == [item for item in (await guide(test, "test"))["pending"] if item["blocking"]]
+            before_limit_edit = (await rest.get(f"/cards/{test}")).json()
+            over_limit = {"test_scenario_ids": ["scenario", "additional"]}
+            rejected_create = await save(
+                "above-board-limit", {"title": "Over-limit Test", **over_limit}, kind="test", error="POLICY_BLOCKED",
+            )
+            rejected_edit = await save(
+                "edit-above-board-limit", over_limit, kind="test", card_id=test,
+                expected_revision=tested["revision"], error="POLICY_BLOCKED",
+            )
+            assert rejected_create["reason"] == rejected_edit["reason"] == "max_scenarios_per_card_exceeded"
+            assert (await rest.get(f"/cards/{test}")).json() == before_limit_edit
+            async with factory() as session:
+                stored = await session.get(Spec, "spec")
+                assert not stored.test_scenarios[1].get("linked_task_ids")
+                assert await session.scalar(select(Card.id).where(Card.title == "Over-limit Test")) is None
+                for request_id in ("above-board-limit", "edit-above-board-limit"):
+                    assert await session.get(LiteMutationReceiptRow, (
+                        "work", "agent", "owner", "pulse_card_save", request_id,
+                    )) is None
             bug = await save("bug", {
                 "title": "Fix it", "origin_task_id": task, "severity": "major",
                 "expected_behavior": "Status persists", "observed_behavior": "Status reset",

@@ -1738,6 +1738,25 @@ cases retained their configured capture requirement with the cognitive
 override enabled. A16 remains partial and A92 remains pending.
 [Board cognitive closeout verification](inventory/r5-cognitive-closeout-board-verification.json).
 
+The installed Board Config lowered the Test Card scenario limit from three
+to one and retained the selection across restart. An existing two-scenario
+Card kept its links, accepted a title edit and reopened with the same state.
+A new one-scenario Card was accepted. New Cards and scenario edits above the
+limit returned HTTP 409 on the edited Board. The control Board accepted two
+scenarios at its saved limit of three. Restoring three on the edited Board
+allowed the previously rejected edit.
+
+The direct scenario-link operation also returned HTTP 409 at the lower
+limit. Restoring the limit let it persist the Card reference and the Spec
+backlink. Public `pulse_card_save` rejected both above-limit operations and
+preserved the Card, the Spec links and the mutation receipt ledger. The
+selector and typed setting matched the pinned baseline. The focused runs
+passed 206 tests across Core, Community, public MCP and frontend suites.
+Both browser sessions logged the known HTTP 422 for the unconfigured
+checklist binding.
+A16 remains partial and A92 remains pending.
+[Board scenario limit verification](inventory/r5-scenario-limit-board-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

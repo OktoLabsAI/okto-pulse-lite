@@ -1753,7 +1753,8 @@
     "api_routes:community:PATCH:/api/v1/cards/{card_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-limit-board-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/comments/{comment_id}": {
@@ -1916,7 +1917,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-limit-board-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions": {
@@ -2698,7 +2700,8 @@
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-scenario-limit-board-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/unlink-task/{card_id}": {
@@ -8283,7 +8286,9 @@
     },
     "board_setting:max_scenarios_per_card": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-limit-board-verification.json"
+      ]
     },
     "board_setting:max_spec_ambiguity": {
       "disposition": "KEEP",
@@ -83530,7 +83535,9 @@
     },
     "test_baseline:core:tests/test_e2e_regression_hardening.py#test_card_service_enforces_max_scenarios_on_create_and_update": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-scenario-limit-board-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_e2e_regression_hardening.py#test_spec_validation_accepts_architecture_na_and_policy_off": {
       "disposition": "KEEP",
