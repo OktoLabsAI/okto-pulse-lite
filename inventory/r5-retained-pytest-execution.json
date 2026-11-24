@@ -1,13 +1,13 @@
 {
   "candidate_for_test_source_comparison": "d45a0e66d741e6d71f5fdf8c5084474af0321d57",
   "results_file": "r5-retained-pytest-results.csv",
-  "results_sha256": "6a0e794f5c6157bd5bdf0fc50d5b7ffcdf27c4b0e6032953fd6efc13f51a60a6",
+  "results_sha256": "1f2ddf8047d0f75d764597c2564596f8789359f46d1679216522ce33a5c55dd0",
   "editions": {
     "core": {
       "pinned_declarations": 10196,
       "declarations_with_results": 10177,
       "declarations_with_only_passed_records": 9894,
-      "linkable_declarations": 9168
+      "linkable_declarations": 9154
     },
     "community": {
       "pinned_declarations": 4567,
@@ -830,7 +830,7 @@
       }
     }
   },
-  "scope": "Historical execution under each recorded revision, wheel and marker selection. Links cover declarations whose observed records all passed and whose Git test file matches the candidate. Application and release qualification require their own evidence. The candidate blob overrides record the newer files exercised in the public transport and relocated Core test qualifications.",
+  "scope": "Historical execution under each recorded revision, wheel and marker selection. Links cover declarations whose observed records all passed and whose Git test file matches the candidate. Application and release qualification require their own evidence. The candidate blob overrides record the newer files exercised in the public transport, relocated Core and scenario test qualifications.",
   "candidate_test_source_blob_overrides": {
     "upstream/core/tests/test_mcp_context_projection.py": "e697bf69979a52040507e0d42049ddcdafbb656c",
     "upstream/core/tests/test_mcp_current_validation_context.py": "303fb6ce496168851b1e8c91f478a80487a8290d",
@@ -857,6 +857,8 @@
     "upstream/core/tests/test_skb_guideline_domain_contract.py": "e2346bb2922620d3f9ecc8eda90aaa4e58ca485e",
     "upstream/core/tests/test_skb_guideline_policy_port_contract.py": "688692d69d372d85d65d9a5c055b60935ca57ae1",
     "upstream/core/tests/test_telemetry_event_contract.py": "716e29056198f105bdab02de9fd22c37c7984e49",
-    "upstream/core/tests/test_r1_tool_compaction.py": "e9cefaf542e8db630fee563afa7ac4c5bd06a4d4"
+    "upstream/core/tests/test_r1_tool_compaction.py": "e9cefaf542e8db630fee563afa7ac4c5bd06a4d4",
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py": "7a95cd3bcaebeb926c583b97509f0ab379647de8",
+    "upstream/core/tests/test_scenario_type_fail_closed.py": "89c3466fc660ec3d92d9600c2a58a176a928a2f9"
   }
 }

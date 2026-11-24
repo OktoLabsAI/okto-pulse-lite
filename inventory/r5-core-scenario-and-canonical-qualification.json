@@ -1,0 +1,66 @@
+{
+  "scope": "Native MCP scenario input validation and real KG worker visibility after fixture repair.",
+  "r5_source_parent": "1ee970d27e541d6d46225ab5d4a00bbab625581c",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "matching_dependency_versions": {
+    "fastmcp": "2.14.7",
+    "pydantic": "2.13.3",
+    "pytest": "9.1.1"
+  },
+  "source_test_blobs": {
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py": "7a95cd3bcaebeb926c583b97509f0ab379647de8",
+    "upstream/core/tests/test_scenario_type_fail_closed.py": "89c3466fc660ec3d92d9600c2a58a176a928a2f9"
+  },
+  "unchanged_assertion_expressions": {
+    "upstream/core/tests/test_kg_spec_draft_canonical_leak.py": 6,
+    "upstream/core/tests/test_scenario_type_fail_closed.py": 54
+  },
+  "pinned_tag_before_fixture_changes": {
+    "junit_sha256": "0dce473789d1bc18d9ca025d0c27d2da4e606adb7bab95d69474c5b2c8952790",
+    "outcomes": {
+      "passed": 15,
+      "failure": 10
+    }
+  },
+  "r5_before_fixture_changes": {
+    "junit_sha256": "a529b1e726f68d7822a3538fef4b7193693447144031dbcb39ae41d1a0d2c324",
+    "outcomes": {
+      "failure": 14,
+      "passed": 11
+    }
+  },
+  "r5_updated_creation_and_kg_cases": {
+    "junit_sha256": "653fe9aa8db5f332cd17106aee42701fb1b4e660c78a1befbfff97a4d1272ccb",
+    "outcomes": {
+      "passed": 9
+    }
+  },
+  "r5_unchanged_edit_cases_with_updated_fixture": {
+    "junit_sha256": "41621163223091d5240e90505c77fb2f05a6e87d8e433347787626d5950854ac",
+    "outcomes": {
+      "passed": 4
+    }
+  },
+  "kg_fixture": "Stable child IDs, a complete empty architecture source, and empty decision history. The queue worker, graph persistence and graph queries run normally.",
+  "r5_only_creation_failures_now_passing": [
+    "tests/test_scenario_type_fail_closed.py::test_add_invalid_scenario_type_fails_closed_no_mutation",
+    "tests/test_scenario_type_fail_closed.py::test_add_omitted_scenario_type_defaults_integration",
+    "tests/test_scenario_type_fail_closed.py::test_add_refuses_invalid_existing_type_without_mutation",
+    "tests/test_scenario_type_fail_closed.py::test_add_valid_scenario_type_persists_exactly"
+  ],
+  "shared_kg_failures_now_passing": [
+    "tests/test_kg_spec_draft_canonical_leak.py::test_done_spec_materializes_canonical_positive_control",
+    "tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[approved]",
+    "tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[draft]",
+    "tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[review]",
+    "tests/test_kg_spec_draft_canonical_leak.py::test_non_final_spec_never_materializes_canonical[validated]"
+  ],
+  "remaining_failures_reproduced_on_both_unmodified_checkouts": [
+    "tests/test_scenario_type_fail_closed.py::test_real_fastmcp_transport_rejects_invalid_value_and_type_alias",
+    "tests/test_scenario_type_fail_closed.py::test_update_spec_changing_legacy_to_invalid_rejected",
+    "tests/test_scenario_type_fail_closed.py::test_update_spec_changing_legacy_to_valid_ok",
+    "tests/test_scenario_type_fail_closed.py::test_update_spec_omitted_type_refuses_unknown_stored_value",
+    "tests/test_scenario_type_fail_closed.py::test_update_spec_refuses_unchanged_invalid_type"
+  ],
+  "isolation": "Separate disposable pytest storage in the pinned and R5 runs."
+}

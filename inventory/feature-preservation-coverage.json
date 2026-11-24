@@ -2,8 +2,8 @@
   "total_inventory": 30374,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26293,
-    "MODIFY": 4078,
+    "KEEP": 26282,
+    "MODIFY": 4089,
     "REMOVE": 3
   },
   "surfaces": {
@@ -40244,8 +40244,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_spec_draft_canonical_leak.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
+      ]
     },
     "files:core:tests/test_kg_spec_source_manifest_v2.py": {
       "disposition": "KEEP",
@@ -41691,8 +41693,10 @@
       "evidence": []
     },
     "files:core:tests/test_scenario_type_fail_closed.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
+      ]
     },
     "files:core:tests/test_scenario_type_reporting.py": {
       "disposition": "KEEP",
@@ -116204,12 +116208,16 @@
       ]
     },
     "test_baseline:core:tests/test_kg_spec_draft_canonical_leak.py#test_done_spec_materializes_canonical_positive_control": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_spec_draft_canonical_leak.py#test_non_final_spec_never_materializes_canonical": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_spec_source_manifest_v2.py#test_current_projection_change_is_manifest_drift": {
       "disposition": "KEEP",
@@ -134004,59 +134012,51 @@
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_invalid_scenario_type_fails_closed_no_mutation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_omitted_scenario_type_defaults_integration": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_refuses_invalid_existing_type_without_mutation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_valid_scenario_type_persists_exactly": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_create_spec_invalid_scenario_type_rejected": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_create_spec_valid_scenario_type_ok": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_mcp_authoring_and_list_filter_publish_closed_enum": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_read_and_write_schemas_publish_the_same_closed_taxonomy": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_real_fastmcp_transport_rejects_invalid_value_and_type_alias": {
@@ -134064,17 +134064,15 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_body_refuses_invalid_existing_type": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_invalid_scenario_type_fails_closed": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_changing_legacy_to_invalid_rejected": {
@@ -134088,15 +134086,13 @@
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_new_invalid_scenario_rejected": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_preserves_existing_and_defaults_new": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_refuses_unknown_stored_value": {
@@ -134108,17 +134104,15 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_valid_scenario_type_persists": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-core-scenario-and-canonical-qualification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_write_schema_rejects_legacy_type_alias_field": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-scenario-type-baseline-control.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_reporting.py#test_list_exact_filter_enumerates_current_type": {

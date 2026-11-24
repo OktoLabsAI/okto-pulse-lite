@@ -274,6 +274,16 @@ failures reproduce on the tag and on R5. Both ship the same native guide
 at 12,276 characters against the existing 11,250-character limit.
 [Core source and native compaction evidence](inventory/r5-core-relocated-test-qualification.json).
 
+The native scenario tests passed all eight focused creation and edit cases
+with a fixture that grants the corresponding permissions. Five graph
+cases passed through the real queue worker after the fixtures supplied
+stable Spec child IDs and an empty architecture source and decision
+history. A persisted `done` Spec populated the Canonical layer and all
+four nonfinal states populated only the Working layer. The pinned tag
+and the earlier R5 checkout both reproduced five separate failures in
+legacy scenario repair and FastMCP validation error locations.
+[Scenario and Canonical layer evidence](inventory/r5-core-scenario-and-canonical-qualification.json).
+
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
 Knowledge Graph pipeline and the Grafx release stress test. The stress run

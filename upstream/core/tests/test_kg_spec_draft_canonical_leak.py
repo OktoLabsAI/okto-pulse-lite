@@ -16,20 +16,42 @@ Sem source-inspection: o veredito vem do grafo persistido em disco.
 from __future__ import annotations
 
 import uuid
+from unittest.mock import AsyncMock
 
 import pytest
 from sqlalchemy import select
 
+from core.application.processors import architecture_association_projection
+from core.domain.architecture_candidates import ArchitectureCandidatePopulation
 from core.kg.blocking_io import run_blocking_graph_io
 from core.kg.cypher_templates import layer_filter_clause
 from kg_schema_testing import bootstrap_board_graph, open_board_connection
 from core.application.processors.consolidation import _process_queue_entry
+from core.ports.structured_spec import get_structured_spec_store
 from sqlalchemy_test_models import Board, ConsolidationQueue, Spec
 
 
 # Estados não-finais: por CANONICAL_STATUS_BY_ARTIFACT_TYPE["spec"] == {"done"},
 # qualquer um destes é working-only e não deve aparecer em canonical.
 NON_FINAL_STATES = ["draft", "review", "approved", "validated"]
+
+
+@pytest.fixture(autouse=True)
+def _no_architecture_decisions(monkeypatch):
+    """Supply an empty adopted source and history for Specs without architecture."""
+    monkeypatch.setattr(
+        architecture_association_projection,
+        "load_spec_architecture_candidates",
+        AsyncMock(return_value=ArchitectureCandidatePopulation(
+            candidates=(), issues=(), source_complete=True,
+        )),
+    )
+    monkeypatch.setattr(
+        get_structured_spec_store(),
+        "list_architecture_decisions",
+        AsyncMock(return_value=()),
+        raising=False,
+    )
 
 
 def _spec_payload(spec_id: str, board_id: str, status: str) -> dict:
@@ -42,17 +64,17 @@ def _spec_payload(spec_id: str, board_id: str, status: str) -> dict:
         description="Spec de regressão para não-vazamento canonical por maturidade.",
         context="## Decisions\n- Use PostgreSQL\n",
         functional_requirements=[
-            {"title": "FR-1", "text": "Particiona canonical só em done."},
-            {"title": "FR-2", "text": "Working não vaza para canonical."},
+            {"id": "fr_00000001", "title": "FR-1", "text": "Particiona canonical só em done."},
+            {"id": "fr_00000002", "title": "FR-2", "text": "Working não vaza para canonical."},
         ],
         technical_requirements=[
-            {"title": "TR-1", "text": "graph_layer respeita a maturidade da spec."}
+            {"id": "tr_00000001", "title": "TR-1", "text": "graph_layer respeita a maturidade da spec."}
         ],
         acceptance_criteria=[
-            {"title": "AC-1", "text": "canonical-only por source = 0 antes de done."}
+            {"id": "ac_00000001", "title": "AC-1", "text": "canonical-only por source = 0 antes de done."}
         ],
         business_rules=[
-            {"title": "BR-1", "rule": "done é o único estado canonical da spec."}
+            {"id": "br_00000001", "title": "BR-1", "rule": "done é o único estado canonical da spec."}
         ],
         status=status,
         created_by="owner-regression",

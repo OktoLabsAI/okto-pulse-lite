@@ -273,9 +273,22 @@ CORE_RELOCATED_SOURCE_TESTS = {
 
 TEST_DELTA_SYMBOLS = {
     **CORE_RELOCATED_SOURCE_TESTS,
+    "tests/test_kg_spec_draft_canonical_leak.py": {
+        "test_done_spec_materializes_canonical_positive_control",
+        "test_non_final_spec_never_materializes_canonical",
+    },
     "tests/test_r1_tool_compaction.py": {
         "test_tool_docs_resources_registered_and_nonempty",
         "test_tool_names_stable_after_compaction",
+    },
+    "tests/test_scenario_type_fail_closed.py": {
+        "test_add_invalid_scenario_type_fails_closed_no_mutation",
+        "test_add_omitted_scenario_type_defaults_integration",
+        "test_add_refuses_invalid_existing_type_without_mutation",
+        "test_add_valid_scenario_type_persists_exactly",
+        "test_update_body_refuses_invalid_existing_type",
+        "test_update_invalid_scenario_type_fails_closed",
+        "test_update_valid_scenario_type_persists",
     },
     "tests/test_bug_workflow_remediation.py": {
         "test_builder_formats_path_b_coverage_pending_without_path_a_guidance",
@@ -2506,8 +2519,14 @@ FILE_DELTAS = {
         )
         for path in CORE_RELOCATED_SOURCE_TESTS
     },
+    ("core", "tests/test_kg_spec_draft_canonical_leak.py"): (
+        "M01/K17", "Seed stable child IDs and an empty architecture source and history for the retained KG visibility checks.",
+    ),
     ("core", "tests/test_r1_tool_compaction.py"): (
         "M01/K17", "Check the measured v0.4.3 native tool count and the exact retained versions of its lazy tool documents.",
+    ),
+    ("core", "tests/test_scenario_type_fail_closed.py"): (
+        "M01/K17", "Run retained native scenario tests with the create and edit permissions their fixtures exercise.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/quality_assessment.py"): AMBIGUITY_ASSESSMENT_REPLAY_DELTA,
     ("core", "src/okto_pulse/core/domain/quality_assessment.py"): (
