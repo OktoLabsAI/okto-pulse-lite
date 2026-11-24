@@ -1,0 +1,285 @@
+{
+  "authority": [
+    "K06",
+    "A1-06",
+    "A16",
+    "A17",
+    "A68",
+    "A81",
+    "A83",
+    "A92"
+  ],
+  "runtime_source_commit": "c4676310fcde5cabb888f488df69045aece53dc2",
+  "workspace_validation_head": "c9fe98c9dcf7af922126a1ff0f5cf13e6281ccb1",
+  "wheel_sha256": "5abc7e10ade3377b6f7af3636c1dba25e47c33645ec843cbc9be7b4b8dc4583f",
+  "isolated_home": true,
+  "original_stores_used": false,
+  "baseline_contract": {
+    "unchanged_board_setting_schemas": [
+      "skip_test_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_trs_coverage_global",
+      "skip_code_evidence_coverage_global",
+      "skip_contract_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global"
+    ],
+    "unchanged_coverage_controls_sha256": "a5e611e8f030f8584f41e65fc7ea9884054cbac7681e681ea13e2b914648dbdd"
+  },
+  "browser": {
+    "driver": "Playwright CLI with fresh Chromium sessions for both installed launches",
+    "edited_board": "cb31e044-2294-481e-b42e-e0f974972c06",
+    "control_board": "90d289ec-22ac-4519-845c-5cdade5457b4",
+    "processes": {
+      "edit": {
+        "pid": 12552,
+        "exit_code": 0,
+        "forced": false
+      },
+      "reopened": {
+        "pid": 38044,
+        "exit_code": 0,
+        "forced": false
+      }
+    },
+    "persisted_observations": {
+      "initial": {
+        "edited": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_test_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_rules_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_trs_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_code_evidence_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_contract_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_ir_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": false
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "skip_or_coverage_global": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": true
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "restart-readback": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": true,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": true
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      },
+      "restored-rules": {
+        "edited": {
+          "skip_test_coverage_global": true,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": true,
+          "skip_code_evidence_coverage_global": true,
+          "skip_contract_coverage_global": true,
+          "skip_ir_coverage_global": true,
+          "skip_or_coverage_global": true
+        },
+        "control": {
+          "skip_test_coverage_global": false,
+          "skip_rules_coverage_global": false,
+          "skip_trs_coverage_global": false,
+          "skip_code_evidence_coverage_global": false,
+          "skip_contract_coverage_global": false,
+          "skip_ir_coverage_global": false,
+          "skip_or_coverage_global": false
+        }
+      }
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-board-coverage-overrides/coverage-overrides-enabled.png",
+        "sha256": "68b673c8b900cf0db81ea9064f78b2a9025635682c4afc36cc4c8d77ca97fa63"
+      },
+      {
+        "path": "output/playwright/r5-board-coverage-overrides/coverage-overrides-rules-restored.png",
+        "sha256": "31e8114194cc84d105df0ba609d5cf88f214b6b8fce4b86bf6a1df0ad68b87b5"
+      }
+    ],
+    "unconfigured_checklist_lookup_statuses": [
+      422,
+      422
+    ]
+  },
+  "verification": {
+    "installed_community": {
+      "passed": 29,
+      "failures": [],
+      "junit_sha256": "ea233c9de869a3980006f7641d835c4ccb1597de001fd8bd124cea73ec9fef12"
+    },
+    "installed_core": {
+      "passed": 130,
+      "failures": [
+        "test_prevalidation_status_never_becomes_validated_from_green_components[review]"
+      ],
+      "junit_sha256": "5b47828274ccf2b150529ce86692af77e1252ce759e6a3f27d8d9871bc8b22c8"
+    },
+    "core_baseline_difference": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "expected": "Review can reach ready_to_conclude under R5, while receiving no completion verdict or ungranted action.",
+      "prior_run": "inventory/r5-core-and-opt-in-qualification.json"
+    },
+    "direct_and_validation_gate_test": "tests/test_board_coverage_override_parity.py",
+    "code_evidence_gate_test": "upstream/core/tests/test_code_traceability_gate.py",
+    "code_evidence_persistence_test": "tests/test_code_evidence_board_skip_persistence.py"
+  },
+  "scope": "The seven original Coverage Overrides controls, apart from the previously qualified direct Task requirement-link option. Aggregate A16 remains partial."
+}

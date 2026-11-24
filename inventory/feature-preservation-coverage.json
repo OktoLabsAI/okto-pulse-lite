@@ -8364,7 +8364,9 @@
     },
     "board_setting:skip_code_evidence_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "board_setting:skip_cognitive_consolidation": {
       "disposition": "KEEP",
@@ -8372,7 +8374,9 @@
     },
     "board_setting:skip_contract_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "board_setting:skip_decisions_coverage_global": {
       "disposition": "KEEP",
@@ -8380,15 +8384,21 @@
     },
     "board_setting:skip_ir_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "board_setting:skip_or_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "board_setting:skip_rules_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "board_setting:skip_task_requirement_link_gate_global": {
       "disposition": "KEEP",
@@ -8398,7 +8408,9 @@
     },
     "board_setting:skip_test_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "board_setting:skip_test_evidence_global": {
       "disposition": "MODIFY",
@@ -8406,7 +8418,9 @@
     },
     "board_setting:skip_trs_coverage_global": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
     },
     "domain:community:src/okto_pulse/community/acceptance.py#acceptance_status": {
       "disposition": "KEEP",
@@ -48630,7 +48644,8 @@
     "gate_contract:spec_validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-validation-thresholds-verification.json"
+        "inventory/r5-spec-validation-thresholds-verification.json",
+        "inventory/r5-board-coverage-override-verification.json"
       ]
     },
     "gate_contract:state_transition": {

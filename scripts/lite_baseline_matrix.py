@@ -56,6 +56,7 @@ TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.
 DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
 BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verification.json"
 RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verification.json"
+BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -80,6 +81,14 @@ GATE_TEST_EVIDENCE = {
             "auto_derive_spec_resource_types",
         )
     },
+    **{
+        f"board_setting:{field}": BOARD_COVERAGE_OVERRIDE_EVIDENCE
+        for field in (
+            "skip_test_coverage_global", "skip_rules_coverage_global", "skip_trs_coverage_global",
+            "skip_code_evidence_coverage_global", "skip_contract_coverage_global",
+            "skip_ir_coverage_global", "skip_or_coverage_global",
+        )
+    },
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}"
@@ -101,7 +110,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:max_refinement_ambiguity": AMBIGUITY_GATE_VERIFICATION,
     "gate_contract:spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
-        f"{SPEC_THRESHOLD_EVIDENCE}"
+        f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}"
     ),
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
     "gate_contract:resource_gate": (

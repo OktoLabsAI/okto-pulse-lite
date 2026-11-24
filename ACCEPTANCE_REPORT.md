@@ -1663,6 +1663,28 @@ the unconfigured checklist state, which returned its usual HTTP 422.
 Aggregate A16 remains partial across the other policies.
 [Board resource coverage verification](inventory/r5-resource-coverage-board-verification.json).
 
+The installed Board Config saved each of its seven coverage overrides
+independently. The second process reopened the Board with all seven choices
+saved. Restoring business rule coverage preserved the other six overrides.
+REST readback confirmed the expected values on the edited Board and the
+control Board at every recorded step. The controls and their typed schemas
+matched the pinned baseline.
+
+The installed Community run passed 29 tests. The new cases drove the same
+Spec through successive blockers for scenario, business, technical,
+contract, integration and observability coverage. The allowed-transitions
+preview and the direct move returned the same diagnostics. The quality
+validation path also tested uncovered acceptance criteria and retained the
+requirement to submit a validation after the coverage checks cleared. A
+rejected operation left the Spec and its history intact, and restoring the
+last gate made it block again. The installed Core run passed 130 tests,
+including Code Evidence Matrix coverage and projection-integrity checks.
+One original test still expects Review to be ineligible for `ready_to_conclude`
+under the earlier approval lifecycle. The R5 lifecycle authorizes validation
+from Review while preserving the current-edition and action checks.
+A16 remains partial and A92 remains pending.
+[Board coverage override verification](inventory/r5-board-coverage-override-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist
