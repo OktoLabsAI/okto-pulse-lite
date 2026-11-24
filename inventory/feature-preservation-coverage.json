@@ -22474,7 +22474,9 @@
     },
     "files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-frontend-suite.json"
+      ]
     },
     "files:community:frontend/src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx": {
       "disposition": "KEEP",
@@ -43360,7 +43362,9 @@
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-frontend-suite.json"
+      ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx": {
       "disposition": "KEEP",
@@ -145792,7 +145796,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-frontend-suite.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx#<module>::1": {
       "disposition": "KEEP",

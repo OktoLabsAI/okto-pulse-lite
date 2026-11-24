@@ -115,5 +115,48 @@
         "sha256": "ad20c87384d3ee9e01e7f82f2c115893719db54ad28f45bf1ac6d29d9441d5c3"
       }
     }
+  },
+  "board_tabs_full_run_and_kanban_reconciliation": {
+    "full_run": {
+      "files": 307,
+      "outcomes": {
+        "passed": 3111,
+        "failure": 1
+      },
+      "junit_sha256": "e3dbe8f61aa09f0030fdc3b70c690744c26eb6318405ef64fc93287d0f5646f5",
+      "frontend_source_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
+      "frontend_tree": "de463e5fed4457f629a5344a5e274d44a8b56260",
+      "workers": 2,
+      "test_timeout_ms": 15000,
+      "log_sha256": "c38a325a19a787b451cb79ff24d1b8ba904a0dc33ba98d1ca7113c2c87e150eb"
+    },
+    "failed_case": {
+      "path": "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx",
+      "name": "suspends background delivery reads while a task modal is open and resumes after closing",
+      "cause": "The assertion expected four arguments. The hook already receives a fifth boolean for modal suspension and keeps the authorization argument true."
+    },
+    "focused_before": {
+      "files": 1,
+      "outcomes": {
+        "passed": 12,
+        "failure": 1
+      },
+      "junit_sha256": "8b2d055c90442434339be1d506ac953b69a3ca91a9cf3f52aafc07a7a1c0c479"
+    },
+    "focused_after": {
+      "files": 1,
+      "outcomes": {
+        "passed": 13
+      },
+      "junit_sha256": "9c0483c784b81785e440ce5031c3810b213d94189e2b362c7cc03a97f883c23d",
+      "commit": "03e8bae788ba6dde144fcb1369187af2abdd7cc6",
+      "expected_suspension_sequence": [
+        false,
+        true,
+        false
+      ],
+      "read_authority_in_all_three_states": true
+    },
+    "runtime_behavior_reference": "inventory/r5-delivery-accessibility-verification.json"
   }
 }

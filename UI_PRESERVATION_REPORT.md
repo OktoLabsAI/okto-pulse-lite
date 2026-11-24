@@ -307,7 +307,7 @@ attached the source mockup to an existing Task and satisfied the gate.
 
 The source verifier compared the pinned Community tag with the committed R5
 tree and its change matrix. All 736 original paths under `frontend/src` are
-present. It found 680 identical files, 56 modifications and 5 classified
+present. It found 679 identical files, 57 modifications and 5 classified
 additions. The per-path evidence includes the governing matrix row. Paired
 visual and behavioral checks remain the evidence for functionality under A61.
 [Frontend source audit](inventory/ui-preservation-source.json).

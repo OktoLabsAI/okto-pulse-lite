@@ -1,11 +1,11 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "765d4be0e95aa1e61c651d9bfde2952a31803361",
-  "change_matrix_blob": "f7a5ad9f66fc61c00f9689febb0a28bfd0dec00f",
+  "candidate_commit": "03e8bae788ba6dde144fcb1369187af2abdd7cc6",
+  "change_matrix_blob": "52bd3501620950cd81c691f7c873e98c4b99a487",
   "original_paths": 736,
-  "unchanged_paths": 680,
-  "modified_paths": 56,
+  "unchanged_paths": 679,
+  "modified_paths": 57,
   "added_paths": 5,
   "removed_paths": 0,
   "changes": [
@@ -218,6 +218,12 @@
       "path": "frontend/src/components/kanban/__tests__/CardModal.test.tsx",
       "authority": "M05/M08/R05",
       "matrix_id": "files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx",
+      "authority": "K01/A62/A68",
+      "matrix_id": "files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx"
     },
     {
       "change": "M",

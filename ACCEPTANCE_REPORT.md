@@ -2034,6 +2034,14 @@ gate. Reopening the panel read back the saved value. The action-strip
 captures match the pinned baseline at 768 and 1440 px.
 [Global Default responsive verification](inventory/r5-global-default-responsive-verification.json).
 
+The complete frontend run for the Board tabs revision passed 3,111 of
+3,112 tests across 307 files. The Kanban test reproduced its sole failure
+in a focused run. Its assertion expected the older hook signature. The
+updated test checks that read authorization stays active and modal
+suspension moves through false, true and false. All 13 cases in the
+Kanban file passed after the correction.
+[Frontend run and Kanban reconciliation](inventory/r5-current-frontend-suite.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist
