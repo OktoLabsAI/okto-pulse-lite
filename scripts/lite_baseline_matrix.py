@@ -172,6 +172,8 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/knowledge/EmptyState.tsx": {"<module>", "EmptyState"},
+    "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {"<module>", "KnowledgeGraphPage"},
     "frontend/src/components/shared/AccessibleTabs.tsx": {
         "<module>", "AccessibleTabItem", "AccessibleTabList", "AccessibleTabListProps",
         "PRIMARY_IDLE", "PRIMARY_SELECTED", "SECONDARY_IDLE", "SECONDARY_SELECTED",
@@ -2917,16 +2919,16 @@ FILE_DELTAS = {
         "K01/A62", "Exercise persisted readiness, native evidence navigation and accessibility through the current Kanban and Coverage flows.",
     ),
     ("community", "frontend/tests/e2e/graph-empty-states.spec.ts"): (
-        "K01/K09/K14/K17",
-        "Open the Board graph from its menu and verify the native empty response, filtered-empty state and retry of the graph request.",
+        "K01/K09/K14/K17/A59/A60/A62",
+        "Verify the native empty response, filtered-empty state, retry, mobile guidance and keyboard access to the graph controls.",
     ),
     ("community", "frontend/tests/e2e/graph-filters.spec.ts"): (
         "K01/K09/K14/K17",
         "Verify independent edge switches and live minimum relevance filtering on the retained Board graph.",
     ),
     ("community", "frontend/tests/e2e/graph-layout.spec.ts"): (
-        "K01/K09/K14/K17",
-        "Exercise ForceAtlas2 positions and rerun the retained Sigma layout with the normal canvas control.",
+        "K01/K09/K14/K17/A59/A60",
+        "Exercise ForceAtlas2 positions, rerun the retained layout and open in-viewport node details on a narrow Sigma canvas.",
     ),
     ("community", "frontend/tests/e2e/graph-pagination.spec.ts"): (
         "K01/K09/K14/K17",
@@ -3745,6 +3747,12 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/guidelines/GuidelinesPanel.tsx"): (
         "A1-13/K01/A60/A62",
         "Omit metric authoring and pass stored thresholds to the read-only dialog. Keep the existing Guidelines controls reachable on narrow screens.",
+    ),
+    ("community", "frontend/src/components/knowledge/EmptyState.tsx"): (
+        "K01/K09/A60/A62", "Keep the original empty graph guidance and action reachable on narrow screens.",
+    ),
+    ("community", "frontend/src/components/knowledge/KnowledgeGraphPage.tsx"): (
+        "K01/K09/A60/A62", "Stack the existing graph and controls on narrow screens and transfer keyboard focus when the controls toggle.",
     ),
     ("community", "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"): ("A1-13", "Verify read-only legacy thresholds, preview requests and the preserved adoption workflow."),
     ("community", "frontend/src/components/guidelines/guidelineEditorShared.ts"): ("A1-13", "Remove entity choices that were specific to editing custom metric definitions."),
