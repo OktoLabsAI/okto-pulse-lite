@@ -127269,7 +127269,8 @@
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_self_answer_403_with_reason": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-topic-discussion-transport-parity.json"
+        "inventory/r5-topic-discussion-transport-parity.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_success_when_asker_differs": {
@@ -130485,7 +130486,8 @@
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_spec_validation_gate_absent_when_not_approved": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-card-context-transport-parity.json"
+        "inventory/r5-card-context-transport-parity.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_spec_validation_gate_absent_when_not_required": {
@@ -130883,13 +130885,15 @@
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac11_all_active_handlers_reject_same_principal": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_qa_service_flag_off_same_principal_accepted": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted": {
@@ -130901,25 +130905,29 @@
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_ideation_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_refinement_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_spec_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_board_settings_refuses_retired_role_separation": {
@@ -130929,19 +130937,22 @@
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_fr8_error_message_contains_remediation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_mcp_card_qa_answer_returns_typed_self_answering_denial": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_rest_card_qa_answer_returns_typed_self_answering_denial": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_evaluate_bug_evaluate_and_create_learning_not_refused": {
@@ -136468,7 +136479,8 @@
     "test_baseline:core:tests/test_spec_coverage_cancelled_filter.py#test_execution_readiness_uses_only_effective_test_cards": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-gate-test-authority-verification.json"
+        "inventory/r5-gate-test-authority-verification.json",
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "test_baseline:core:tests/test_spec_coverage_degraded_graph.py#test_caller_deadline_clips_all_phases_and_never_resets": {

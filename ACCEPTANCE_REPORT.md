@@ -249,6 +249,13 @@ failure and error cases across 141 modules. The later 66-case gate run
 passed all six modules responsible for 32 of those failures.
 [Core qualification evidence](inventory/r5-core-and-opt-in-qualification.json).
 
+Fifteen selectors in the frozen failure set no longer collect on R5. The
+replacement ledger pairs each with its verified current test, covering
+same-author Q&A and audit, the Spec validation gate in Review, and active
+Card filtering for scenario coverage. All 78 cases in the four affected
+modules passed in source and in the isolated installed wheel.
+[Retained test replacements](inventory/r5-retained-test-replacements.json).
+
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
 Knowledge Graph pipeline and the Grafx release stress test. The stress run

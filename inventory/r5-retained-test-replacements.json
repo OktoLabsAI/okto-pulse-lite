@@ -259,5 +259,116 @@
       ]
     }
   },
-  "scope": "Pinned declarations superseded by existing cases for authorized deployment, storage, validation, metric and amendment API changes."
+  "scope": "Pinned declarations superseded by existing cases for authorized deployment, storage, validation, metric and amendment API changes.",
+  "historical_core_failure_selector_replacements": {
+    "scope": "Pair each uncollected selector from the frozen 311-case Core failure selection with a verified R5 test.",
+    "frozen_source_commit": "8971081dac55d9c30d34c71782f6e20204df74eb",
+    "frozen_junit_sha256": "e5d0b9838091478ab98df973b6fb38c0ed3c4ae2dd8b7274354d5283019cb851",
+    "test_source_commit": "b7fa8c39b3fe1f354c87fee561f996ebaf40c2fc",
+    "installed_wheel_sha256": "075391ee7f3d3608e9040fc2f76134c21770c4c317c035def91b2101eb6a34ab",
+    "source_suite": {
+      "passed": 78,
+      "junit_sha256": "741f9300d5cf6dc39614c4a0c7817a5503a1adb1b4e63950379132be925fec2e",
+      "cases_by_module": {
+        "TestACFRCoverageUnaffected.py": 2,
+        "TestBRDrop.py": 1,
+        "TestBackwardCompat.py": 2,
+        "TestContractDrop.py": 1,
+        "TestCoverageRowForSpecExtension.py": 3,
+        "TestDecisionDropAndUncoveredIds.py": 1,
+        "TestIRORDrop.py": 2,
+        "TestRevokedSupersededRegression.py": 1,
+        "TestStatusRestore.py": 1,
+        "TestTRDrop.py": 1,
+        "TestTSDrop.py": 6,
+        "test_r01a_specs_knowledge_qa_eval_uow.py": 20,
+        "test_r4_imp4_gate_readiness.py": 18,
+        "test_r5_impl3_qa_role_separation.py": 14,
+        "test_spec_coverage_cancelled_filter.py": 5
+      }
+    },
+    "installed_suite": {
+      "passed": 78,
+      "junit_sha256": "eb2dc4dca53c039fb335460a1eb9adb5b278c45339c4329a272636f6a6b4e7f7",
+      "cases_by_module": {
+        "TestACFRCoverageUnaffected.py": 2,
+        "TestBRDrop.py": 1,
+        "TestBackwardCompat.py": 2,
+        "TestContractDrop.py": 1,
+        "TestCoverageRowForSpecExtension.py": 3,
+        "TestDecisionDropAndUncoveredIds.py": 1,
+        "TestIRORDrop.py": 2,
+        "TestRevokedSupersededRegression.py": 1,
+        "TestStatusRestore.py": 1,
+        "TestTRDrop.py": 1,
+        "TestTSDrop.py": 6,
+        "test_r01a_specs_knowledge_qa_eval_uow.py": 20,
+        "test_r4_imp4_gate_readiness.py": 18,
+        "test_r5_impl3_qa_role_separation.py": 14,
+        "test_spec_coverage_cancelled_filter.py": 5
+      }
+    },
+    "mapping": {
+      "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_403_with_reason": {
+        "replacement": "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py::test_answer_self_answer_200_retains_attribution",
+        "reason": "M03/R02 permit the same-author answer while preserving the author and audit."
+      },
+      "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_absent_when_not_approved": {
+        "replacement": "upstream/core/tests/test_r4_imp4_gate_readiness.py::test_spec_validation_gate_applies_in_review_and_approved",
+        "reason": "M04/M08 preserve the deterministic gate and allow it during Review."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac8_qa_service_flag_off_same_principal_accepted": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_preserves_legacy_setting_and_records_same_actor",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_card_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_spec_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_ideation_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ideation_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac9_refinement_qa_service_flag_on_same_principal_rejected": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_refinement_qa_accepts_same_actor_with_legacy_false_flag",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_ac11_all_active_handlers_reject_same_principal": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_all_active_qa_services_record_same_actor_on_one_board",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_fr8_error_message_contains_remediation": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_hides_questions_on_an_inaccessible_board",
+        "reason": "R02 removed the mandatory identity-denial message. The replacement checks that Board isolation still applies."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_returns_typed_self_answering_denial": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_rest_card_qa_answer_records_same_actor_and_audit",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_returns_typed_self_answering_denial": {
+        "replacement": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_mcp_card_qa_answer_records_same_actor_and_audit",
+        "reason": "The original Q&A flow still records both actors under the R02 same-author rule."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[in_progress-False-test-True]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-test-True]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[cancelled-False-test-False]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[cancelled-False-test-False]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[done-True-test-False]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[done-True-test-False]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      },
+      "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_effective_test_cards[in_progress-False-normal-False]": {
+        "replacement": "upstream/core/tests/test_spec_coverage_cancelled_filter.py::test_execution_readiness_uses_only_active_linked_cards[in_progress-False-normal-True]",
+        "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
+      }
+    }
+  }
 }
