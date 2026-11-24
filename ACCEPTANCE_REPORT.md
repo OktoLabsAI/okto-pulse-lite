@@ -1649,6 +1649,20 @@ in the previews. The configured override allowed the matching Task to
 start. The focused runs passed 116 frontend and 62 backend cases.
 [Board settings readback and two-Board gate evidence](inventory/r5-board-policy-controls-verification.json).
 
+Chromium turned off resource-to-Task coverage from the original Board Config.
+The same Spec retained its mockup obligation and the coverage decision became
+allowed. A fresh installed process and browser reopened the same Board with
+the disabled control and decision. Turning the gate back on blocked the same
+uncovered mockup. Enabling auto-derivation then covered it through the existing
+Task and satisfied the enabled gate. The control Board stayed blocked.
+The resource-type selection saved KB and Mockup, then returned to Mockup
+when the focused KB button received Space. The 70 installed backend and 121
+frontend tests passed, including 16 REST and MCP resource-promotion cases.
+Board activation returned HTTP 200 on both launches. The test Boards used
+the unconfigured checklist state, which returned its usual HTTP 422.
+Aggregate A16 remains partial across the other policies.
+[Board resource coverage verification](inventory/r5-resource-coverage-board-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

@@ -284,6 +284,16 @@ Board graph activation both matched across launches.
 [Checklist capture](output/playwright/r5-checklist-gate/checklist-policy.png).
 [Installed verification](inventory/r5-checklist-gate-board-settings-verification.json).
 
+Board Config retained the original resource coverage and auto-derivation
+controls. The disabled coverage switch and selected Mockup type persisted in
+a fresh Chromium session after restarting the installed package. Re-enabling
+the gate exposed the same uncovered resource. Enabling auto-derivation
+attached the source mockup to an existing Task and satisfied the gate.
+[Disabled coverage](output/playwright/r5-resource-coverage-gate/resource-coverage-disabled.png) ·
+[Reopened Board](output/playwright/r5-resource-coverage-gate/resource-coverage-reopened.png) ·
+[Enabled automation](output/playwright/r5-resource-coverage-gate/resource-coverage-automation.png) ·
+[Installed evidence](inventory/r5-resource-coverage-board-verification.json).
+
 The source verifier compared the pinned Community tag with the committed R5
 tree and its change matrix. All 736 original paths under `frontend/src` are
 present. It found 685 identical files, 51 modifications and 5 classified

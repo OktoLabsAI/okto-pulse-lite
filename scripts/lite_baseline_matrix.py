@@ -55,6 +55,7 @@ SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
 DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
 BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verification.json"
+RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -71,6 +72,14 @@ GATE_TEST_EVIDENCE = {
     "board_setting:bug_learning_closeout": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
+    **{
+        f"board_setting:{field}": RESOURCE_COVERAGE_BOARD_EVIDENCE
+        for field in (
+            "require_spec_resource_task_coverage",
+            "auto_derive_spec_resources_enabled",
+            "auto_derive_spec_resource_types",
+        )
+    },
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}"
@@ -95,7 +104,9 @@ GATE_TEST_EVIDENCE = {
         f"{SPEC_THRESHOLD_EVIDENCE}"
     ),
     "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
-    "gate_contract:resource_gate": f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}",
+    "gate_contract:resource_gate": (
+        f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}; {RESOURCE_COVERAGE_BOARD_EVIDENCE}"
+    ),
 }
 UI_DELTA_SYMBOLS = {
     "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel"},

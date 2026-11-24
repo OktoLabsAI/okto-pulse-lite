@@ -8174,11 +8174,15 @@
     },
     "board_setting:auto_derive_spec_resource_types": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-coverage-board-verification.json"
+      ]
     },
     "board_setting:auto_derive_spec_resources_enabled": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-coverage-board-verification.json"
+      ]
     },
     "board_setting:bug_learning_closeout": {
       "disposition": "KEEP",
@@ -8334,7 +8338,9 @@
     },
     "board_setting:require_spec_resource_task_coverage": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-coverage-board-verification.json"
+      ]
     },
     "board_setting:require_spec_validation": {
       "disposition": "KEEP",
@@ -48605,7 +48611,9 @@
     },
     "gate_contract:resource_gate": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-coverage-board-verification.json"
+      ]
     },
     "gate_contract:spec_checklist": {
       "disposition": "KEEP",
