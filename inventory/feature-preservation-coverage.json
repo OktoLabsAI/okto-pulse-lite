@@ -875,14 +875,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary": {
@@ -895,7 +897,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-summary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/dependencies": {
@@ -1962,7 +1965,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence": {
@@ -25450,7 +25454,9 @@
     },
     "files:community:frontend/tests/canvas/delivery-evidence.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-canvas-verification.json"
+      ]
     },
     "files:community:frontend/tests/canvas/evidence-matrix.spec.ts": {
       "disposition": "KEEP",
@@ -30151,7 +30157,8 @@
     "files:community:tests/test_native_verification_context.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "files:community:tests/test_offset_int64_rest_boundaries.py": {
@@ -44195,7 +44202,9 @@
     },
     "frontend_test_files:community:frontend/tests/canvas/delivery-evidence.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-delivery-canvas-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/canvas/evidence-matrix.spec.ts": {
       "disposition": "KEEP",
@@ -49993,7 +50002,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_delivery_readiness_summary": {
@@ -50080,7 +50090,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_publish_health": {
@@ -71367,7 +71378,8 @@
     "test_baseline:community:tests/test_native_verification_context.py#test_inherited_br_promoted_ir_and_partial_work_remain_distinct": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-native-delivery-canvas-verification.json"
       ]
     },
     "test_baseline:community:tests/test_offset_int64_rest_boundaries.py#test_rest_lists_accept_the_maximum_valid_offset": {

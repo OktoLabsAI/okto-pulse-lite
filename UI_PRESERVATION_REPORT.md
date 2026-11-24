@@ -336,6 +336,15 @@ are byte-identical between the tag and the corrected source.
 [Spec criterion](output/playwright/r5-delivery-accessibility/readiness-native-criterion.png) ·
 [Verification details](inventory/r5-delivery-accessibility-verification.json).
 
+Chromium also ran the native Spec rollup and Card history against a persisted
+projection from the installed backend. The rollup showed 42% and 3 of 7
+applicable obligations. After the native Card REST request, the browser
+displayed the new association in Delivery record history and the Spec gate
+remained blocked.
+[Spec rollup capture](output/playwright/r5-native-delivery-canvas/native-delivery.png)
+· [Card history capture](output/playwright/r5-native-delivery-canvas/native-card-association.png)
+· [Verification details](inventory/r5-native-delivery-canvas-verification.json).
+
 Chromium exercised the rebuilt Header with the keyboard in the installed
 wheel. Desktop focus entered and stayed within Board until Escape restored
 the menu button. Mobile focus returned to the menu after closing About.

@@ -30,10 +30,11 @@ operations, including the internal readiness requeue outside OpenAPI, and
 registers 39 classified additions. The installed comparison records 17
 declaration changes with MODIFY rows and 17 existing component schema deltas.
 The original Guideline export resolves to the same wire schema.
-The audited Lite MCP endpoint lists 19 public tools and 8 resources. The
-A44 crosswalk passes for all 290 original tool names from the pinned
-`v0.4.3` catalog. Of those, 181 have verified REST destinations, 107 map
-to public tools and two were authorized for removal. All input binding
+The installed Pulse Lite public MCP endpoint lists exactly 19 tools and
+8 resources. That is the MCP catalog available to Lite clients. The A44
+preservation crosswalk covers 290 tools from the pinned `v0.4.3` catalog.
+Of those baseline tools, 181 have verified REST destinations, 107 map to the
+19 public tools and two were authorized for removal. All input binding
 follow-ups are recorded. Functional qualification remains open under A92.
 [Frontend source audit](inventory/ui-preservation-source.json) ·
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
@@ -2183,11 +2184,22 @@ reads paused while the Card modal was open, with independent metrics for
 the Task, Spec and Test Card.
 
 The scenario passed against the built wheel and the source. All 98 focused
-frontend unit cases passed. The inventory now links evidence for 314 of
-330 pinned frontend test files. The imported historical-view cases and
-the separate native Delivery canvas integration remain open. A62 remains
-partial and A92 remains pending.
+frontend unit cases passed. A62 remains partial.
 [Delivery accessibility and release evidence](inventory/r5-delivery-accessibility-verification.json).
+
+The native Delivery canvas passed two Chromium scenarios against the installed
+Lite wheel's HTTP backend and the Community frontend served by Vite. REST
+and native MCP returned the same persisted readiness projection before and
+after the Card association. The native Card route appended one signed proof
+record and returned the same record on replay. The Card history showed the
+association. The projection advanced from revision 26 to 27. At both
+revisions, 3 of 7 applicable obligations were verified and the Spec gate
+was blocked. All 37
+supporting transport, readiness and verification tests passed in the installed
+backend environment. The inventory links evidence to 315 of 330 pinned
+frontend test files. Qualification remains open for the fully packaged
+Delivery browser suite, the imported historical-view cases and A92.
+[Native Delivery canvas verification](inventory/r5-native-delivery-canvas-verification.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not
