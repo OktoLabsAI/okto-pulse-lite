@@ -1,25 +1,25 @@
 {
-  "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
-  "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
-  "scope": "Tagged disposable fixtures and separate installed wheel homes. Full recovery wrote into two new disposable homes.",
+  "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+  "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+  "scope": "Pinned disposable fixture, installed-wheel restarts, explicit copy upgrades and offline full recovery into new disposable homes.",
   "sqlite": {
     "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-    "scope": "SQLite schema and verified copy upgrades using disposable test artifacts.",
+    "scope": "Exact SQLite schema verification and public CLI copy upgrades on disposable data.",
     "databases": {
       "baseline": {
         "version": 408,
         "schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
-        "database_sha256": "339c75c2ae6bb2757f873b118648c81242ffdc049355781269093013486c2b66"
+        "database_sha256": "c1a11d2db87ff5876facf75573f8520e584f597f8f75fae0c48d7fdfc4540e33"
       },
       "installed": {
         "version": 411,
         "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
-        "database_sha256": "764f64ce0b7e64912876f8aec46e63dc2baa9ad62c764068a62e3cc2e679ae20"
+        "database_sha256": "d91b099d65d0175629507c964c9e562d6dd07b0d0a2cd37d939df95c5cc6dc09"
       },
       "restored": {
         "version": 411,
         "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
-        "database_sha256": "3b00bced1ef30cb49be66b6dae9fbd7c0b7010274c8cd62a6980480d6f04050f"
+        "database_sha256": "05840aafd7b58617b2263c3b1c22fca01eb27ef8cb7de7d1ef2aff17472d88b5"
       }
     },
     "baseline_objects_preserved": 1043,
@@ -28,7 +28,7 @@
     "baseline_startup_refusal": {
       "exit_code": 2,
       "reason": "STORE_INCOMPATIBLE",
-      "database_sha256_before_and_after": "339c75c2ae6bb2757f873b118648c81242ffdc049355781269093013486c2b66",
+      "database_sha256_before_and_after": "c1a11d2db87ff5876facf75573f8520e584f597f8f75fae0c48d7fdfc4540e33",
       "home_paths_before_and_after": [
         "data",
         "data/pulse.db"
@@ -48,7 +48,7 @@
         "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
         "unchanged_schema_objects": 1043,
         "preserved_tables": 168,
-        "preserved_tables_sha256": "95c7d93bace51332b6b6d7980135bf52381c7d6c11874637f3798825a76bdc91",
+        "preserved_tables_sha256": "2098d110c3fa393f3906573144e2484c95bbe980afd048cd09d9cc6d566cadc0",
         "source_database_unchanged": true,
         "added_objects": [
           {
@@ -104,7 +104,7 @@
         "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
         "unchanged_schema_objects": 1051,
         "preserved_tables": 170,
-        "preserved_tables_sha256": "c03f4a748e16cafea091ab11a69c8085786786b848e7f42c37f6ace98f856039",
+        "preserved_tables_sha256": "eaaecf44238ecc523d6d94ee09acd51836dcc30003fc13b690f9a0a6e6179097",
         "source_database_unchanged": true,
         "added_objects": [
           {
@@ -151,7 +151,7 @@
         "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
         "unchanged_schema_objects": 1057,
         "preserved_tables": 171,
-        "preserved_tables_sha256": "8dfbb1fb8704e78721939309e8f8491eb61c896d2a39ed065d83bfbd0f577650",
+        "preserved_tables_sha256": "000b0b254e8941fa4a42e373814fd89b4e9b9bcf78f199340edf003256e72c89",
         "source_database_unchanged": true,
         "added_objects": [
           {
@@ -162,13 +162,14 @@
         ]
       }
     ],
-    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
-    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203"
+    "overwrite_refusal_exit": 2,
+    "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+    "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36"
   },
   "grafx_auto_init": {
     "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
-    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+    "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+    "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
     "grafx_version": "0.0.8",
     "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
     "homes": {
@@ -196,7 +197,7 @@
       },
       "installed": {
         "board": {
-          "catalogs_checked": 1,
+          "catalogs_checked": 2,
           "copies_checkpointed": 0,
           "tables": 97,
           "node_tables": 12,
@@ -230,7 +231,7 @@
       },
       "restored": {
         "board": {
-          "catalogs_checked": 1,
+          "catalogs_checked": 2,
           "copies_checkpointed": 0,
           "tables": 97,
           "node_tables": 12,
@@ -244,8 +245,8 @@
   },
   "grafx_explicit_init": {
     "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-    "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
-    "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+    "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+    "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
     "grafx_version": "0.0.8",
     "scope": "Physical tables, embedding spaces and recovery contracts opened read-only on copies.",
     "homes": {
@@ -339,5 +340,81 @@
       }
     }
   },
-  "grafx_scope": "The serve-created fixture had a materialized Board graph. The explicit-init fixture had Board and Global Discovery graphs. Both were backed up and restored to new homes."
+  "grafx_scope": "Physical and logical catalog definitions measured read-only on disposable copies of the tagged, installed and restored graph stores.",
+  "installed_wheel_smoke": {
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "71dab33f-0819-5152-b7ca-9b752409eaf5",
+        "e184818e-b6f9-460c-9bb9-47c9dac04b4a"
+      ],
+      "html_sha256": "bd4c2d03af3ad3ac0d44434eca0bccfaa8f1c4565e8c18cb9b4bece429aa78f4",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "71dab33f-0819-5152-b7ca-9b752409eaf5",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "8a6d00ae42bb32643b0ff686ba4014b1c660c52bd850874f280e39926452efe6",
+      "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+      "installed_member_count": 1486
+    }
+  },
+  "explicit_recovery": {
+    "backup_manifest_sha256": "e7986f104d33cb073a4e4129973dad377063097f232908de4dd149313beed1cf",
+    "source_files_verified_in_snapshot_and_restored_home": 937,
+    "existing_home_refused_exit": 2,
+    "original_sqlite_sha256_before_and_after": "d51c631838090faf3f890d2d4e35b76c2e28992667fdc10be650eb1de8fadf26",
+    "includes_board_catalog": true,
+    "includes_global_discovery_catalog": true,
+    "includes_upload": true
+  },
+  "installed_focused_tests": {
+    "initial_passed": 119,
+    "total_qualified": 121,
+    "junit_sha256": "9c2f7fa53ceaadb8ca643e91b3db63bc8a871d0952a210f4817b128230dc95be",
+    "test_source_sha256_lf": {
+      "tests/test_cli_storage_guidance.py": "d1c9d8b5afe197ab8ac6b562de7af617e4c8c7f5e068135ce21c35ab00fde672",
+      "tests/test_serve_lock.py": "7b67ba32a3b9913e3353832d28307cfdff29c08502e81d1fbf961dc96ff1f69e",
+      "tests/test_storage_recovery_snapshot.py": "093ef96c6af7bd0da78167fb7e2e94ce0f05f2438f094bdd1c8ac4b89b8c5824",
+      "tests/test_storage_upgrade_v043.py": "fa499712890432fce71ec7f13eaa3e5c7403e347cf077d09a7f03fc93415668d",
+      "tests/test_verification_storage_upgrade.py": "436355d4630b0a6eb15e3ee744c3c7139c3229719f3a0e41c1b1d6c0113a9a70",
+      "tests/test_amendment_storage_upgrade.py": "f6897c10310dc67766d2e291fc9e0ff33033a2b5042e1113825617ebd0769d01",
+      "tests/test_current_grafx_recovery_contract.py": "38be4be3231f33964d07e8a4d192e5b34102b536ca1f30fa0d79405f2efa6f1d"
+    },
+    "serial_retest": {
+      "initial_cases": {
+        "tests.test_cli_storage_guidance::test_incompatible_storage_guidance[False-init]": "failure",
+        "tests.test_cli_storage_guidance::test_incompatible_storage_guidance[False-serve]": "failure"
+      },
+      "initial_subprocess_timeouts": [
+        "tests.test_cli_storage_guidance::test_incompatible_storage_guidance[False-init]",
+        "tests.test_cli_storage_guidance::test_incompatible_storage_guidance[False-serve]"
+      ],
+      "passed_on_serial_retest": [
+        "tests.test_cli_storage_guidance::test_incompatible_storage_guidance[False-init]",
+        "tests.test_cli_storage_guidance::test_incompatible_storage_guidance[False-serve]"
+      ],
+      "junit_sha256": "d5651affbe1a52440c50c29a44a213c550843fcc7f14226770cc1de2740ffa8e"
+    }
+  },
+  "provenance_bridge": {
+    "wheel_members_vs_product_commit": 1482,
+    "eol_only_differences": 1003,
+    "other_differences": 0,
+    "installed_members_checked_byte_for_byte": 1486
+  }
 }

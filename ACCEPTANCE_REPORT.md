@@ -81,13 +81,21 @@ follow-ups are recorded. Functional qualification remains open under A92.
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
 [Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
 
-The storage qualification wheel preserved all 1,043 SQLite objects from the tag through three
-additive copy upgrades to format 411. Starting it with a disposable legacy
-home returned `STORE_INCOMPATIBLE` and kept its file list and database hash.
-The installed and restored Board graph catalogs match the tagged catalog at
-97 tables and 11 embedding spaces. The explicit-init fixture additionally
-verified 11 Global Discovery tables and four embedding spaces after a full
-backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
+The current installed CLI preserved all 1,043 tagged SQLite schema objects
+through three copy upgrades from format 408 to 411. It refused direct startup
+on the disposable legacy home with `STORE_INCOMPATIBLE`, kept its file list
+and database hash, and refused an upgrade over an existing output.
+
+The auto-initialized runtime passed restart and ran again after restoring a
+1,681-file snapshot, preserving the Board identities and authenticated access
+to REST and MCP. Explicit initialization qualified a second full backup with
+937 verified files, including the Board and Global Discovery catalogs and
+an upload. The recovered catalogs match the tag's 97 tables and 11 embedding
+spaces per Board and 11 tables and four spaces for Global Discovery. The CLI
+refused to restore over an existing directory. The focused
+installed suite qualified 121 tests, including two that passed in a serial
+retest after a subprocess timeout during the initial run.
+[Installed storage checks](inventory/r5-a92-installed-storage.json).
 
 The inventory and coverage index contain the same 30,393 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
