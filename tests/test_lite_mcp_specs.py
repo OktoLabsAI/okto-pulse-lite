@@ -304,7 +304,9 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
             rollback = dict(request_id="rollback", patch={"title": "Atomic write", "delivery_context": "greenfield"})
             with monkeypatch.context() as patch:
                 patch.setattr(CommunityUnitOfWork, "spec_validation_summary", invalid_summary)
-                assert (await tool("pulse_spec_save", **rollback)).isError
+                assert await error("VALIDATION_ERROR", "pulse_spec_save", **rollback) == {
+                    "reason": "response_contract_mismatch",
+                }
             async with factory() as session:
                 assert await session.scalar(select(Spec.id).where(Spec.title == "Atomic write")) is None
                 assert await session.get(LiteMutationReceiptRow, (

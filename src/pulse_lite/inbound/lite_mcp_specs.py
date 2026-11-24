@@ -214,14 +214,15 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
             validation_reads.add(permission)
         return allowed
 
+    validation_summary = await uow.spec_validation_summary(board_id=board_id, spec_id=identity, can=can)
+    if isinstance(validation_summary, dict) and validation_summary.get("planning_state") == "unavailable":
+        validation_reads.clear()
     response = {
         "spec": spec,
         "revision": projection["revision"],
-        "validation_summary": await uow.spec_validation_summary(board_id=board_id, spec_id=identity, can=can),
+        "validation_summary": validation_summary,
     }
     if resource_propagation is not None:
         response["resource_propagation"] = resource_propagation
-    if response["validation_summary"]["planning_state"] == "unavailable":
-        validation_reads.clear()
     uow.lite_progress.remember(**key, response={**response, _VALIDATION_RECEIPT_ACCESS: sorted(validation_reads)})
     return response
