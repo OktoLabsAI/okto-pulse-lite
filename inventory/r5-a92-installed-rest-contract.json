@@ -717,10 +717,97 @@
       ]
     }
   },
+  "verified_code_traceability_input_bindings": {
+    "okto_pulse_acknowledge_implementation_overlap": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements",
+      "input_fields": 8
+    },
+    "okto_pulse_clear_code_traceability_not_applicable": {
+      "method": "DELETE",
+      "path": "/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}",
+      "input_fields": 2
+    },
+    "okto_pulse_create_implementation_target": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets",
+      "input_fields": 16
+    },
+    "okto_pulse_get_code_evidence": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+      "input_fields": 3
+    },
+    "okto_pulse_get_code_investigation_receipt": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+      "input_fields": 2
+    },
+    "okto_pulse_get_implementation_overlaps": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps",
+      "input_fields": 3
+    },
+    "okto_pulse_link_code_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links",
+      "input_fields": 8
+    },
+    "okto_pulse_list_code_evidence": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/code-evidence",
+      "input_fields": 8
+    },
+    "okto_pulse_list_implementation_targets": {
+      "method": "GET",
+      "path": "/api/v1/boards/{board_id}/implementation-targets",
+      "input_fields": 7
+    },
+    "okto_pulse_mark_code_traceability_not_applicable": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-traceability-waivers",
+      "input_fields": 6
+    },
+    "okto_pulse_set_code_evidence_disposition": {
+      "method": "PUT",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition",
+      "input_fields": 6
+    },
+    "okto_pulse_start_code_investigation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-investigations",
+      "input_fields": 6
+    },
+    "okto_pulse_submit_code_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-evidence",
+      "input_fields": 26
+    },
+    "okto_pulse_submit_implementation_target_resolution": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+      "input_fields": 20
+    },
+    "okto_pulse_supersede_code_evidence": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+      "input_fields": 28
+    },
+    "okto_pulse_unlink_code_evidence": {
+      "method": "DELETE",
+      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}",
+      "input_fields": 4
+    },
+    "okto_pulse_update_implementation_target": {
+      "method": "PATCH",
+      "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}",
+      "input_fields": 18
+    }
+  },
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "4ab3f1fc52b0ad94cf7bf7149a1ddc65e0ef0ff6",
-  "wheel_sha256": "2b72d7837bfc34f90013c15d5b4628b0c6ede04550316c2304395d31fbcec685",
+  "wheel_source_commit": "31dc1dee2fc32b22957de24bb8bba25ed5964788",
+  "wheel_sha256": "a40baf4c8af129152aea60da47bd01cf89b9c521dcd8867179e50e56d5fa1620",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }
