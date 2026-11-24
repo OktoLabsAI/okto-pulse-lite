@@ -40,11 +40,13 @@ function Metric({ label, metric, current, unavailable }: {
     : metric?.status === 'not_applicable' ? 'Not applicable' : percent === null ? 'Unknown' : `${percent}%`;
   return <div className="space-y-2 rounded-lg border border-gray-200 p-4 dark:border-gray-700">
     <dt className="text-gray-600 dark:text-gray-300">{label}</dt>
-    <dd className="text-xl font-semibold">{text}</dd>
-    {percent !== null && <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100}
-      aria-valuenow={percent} className="h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
-      <div className="h-full rounded-full bg-sky-500" style={{ width: `${percent}%` }} />
-    </div>}
+    <dd className="space-y-2">
+      <span className="block text-xl font-semibold">{text}</span>
+      {percent !== null && <div role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100}
+        aria-valuenow={percent} className="h-1.5 overflow-hidden rounded-full bg-gray-100 dark:bg-gray-800">
+        <div className="h-full rounded-full bg-sky-500" style={{ width: `${percent}%` }} />
+      </div>}
+    </dd>
   </div>;
 }
 
@@ -63,7 +65,8 @@ export function TaskDeliveryMatrix({ value, cardId, spec, current, unavailable, 
       <Metric label="Verification" metric={summary?.verification} current={current} unavailable={unavailable} />
     </dl>
     {units.length > 0 ? <>
-      <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+      <div role="region" aria-label="Requirement delivery matrix" tabIndex={0}
+        className="overflow-x-auto rounded-lg border border-gray-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 dark:border-gray-700">
         <table aria-label="Implementation and verification by requirement" className="w-full text-left text-sm">
           <thead className="bg-gray-50 text-gray-600 dark:bg-gray-800/60 dark:text-gray-300"><tr>
             <th scope="col" className="px-4 py-3">Requirement / Objective</th>

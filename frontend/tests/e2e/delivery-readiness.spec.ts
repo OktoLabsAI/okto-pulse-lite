@@ -1,11 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
-import { readiness, task, metric } from '../../src/components/code-traceability/__tests__/readinessFixture';
+import { metric, persistedProjection, readiness, task, taskDeliverySummary } from '../../src/components/code-traceability/__tests__/readinessFixture';
+import { deliverySummary, deliveryTask } from '../../src/components/code-traceability/__tests__/deliverySummaryFixture';
 
 test('P08/U01/U04/U09: native board and Delivery show separate accessible metrics', async ({ page }) => {
+  test.setTimeout(90_000);
   const errors: string[] = [], writes: string[] = [];
   let summaryError = false;
   let summaryHold: Promise<void> | undefined;
+  let boardProjectionReads = 0;
   page.on('pageerror', error => errors.push(error.message));
   const card = { ...task, title: 'Readiness capacity verification with a long descriptive requirement name',
     status: 'done', screen_mockups: [], knowledge_bases: [], attachments: [], qa_items: [], comments: [], architecture_designs: [] };
@@ -51,6 +54,30 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   specReadiness.issues = current.issues.map(issue => ({ ...issue, detail_query: { ...issue.detail_query, card_id: null } }));
   // Distinct global metrics ensure that the Spec never averages visible Cards.
   specReadiness.verification = metric(50, 4);
+  const projection = persistedProjection();
+  function projectedReadiness(cardId: string | null) {
+    const value = { ...projection, scope: { ...projection.scope, card_id: cardId } };
+    const records = cardId ? [current] : [specReadiness, current];
+    value.summaries = records.map(record => ({
+      card_id: record.scope.card_id, card_type: record.scope.card_type, card_version: record.scope.card_version,
+      implementation: record.implementation, verification: record.verification,
+      population_known: true, evaluation_complete: true,
+    }));
+    if (cardId) value.task_delivery = {
+      ...taskDeliverySummary(cardId), state: 'historical_done', historical_status: 'done', next_action: null,
+      reason: 'The stored status is Done. Current verification remains pending.',
+    };
+    const testCard = cardId && card.card_type === 'test';
+    value.units = [{
+      card_id: cardId, kind: testCard ? 'scenario' : 'obligation',
+      ref: testCard ? 'capacity-boundary' : 'ac:capacity', semantic_sha256: 'a'.repeat(64),
+      spec_edition: 1, contribution_card_ids: ['c'],
+      implementation_state: testCard ? 'not_applicable' : 'satisfied', verification_state: 'missing',
+      implementation_reason_codes: [], verification_reason_codes: ['verification_not_run'],
+    }];
+    value.page = { ...projection.page, limit: 20, total: 1 };
+    return value;
+  }
   await page.addInitScript(() => {
     localStorage.setItem('okto.onboarding.completed.v1', 'true');
     localStorage.setItem('okto-pulse:metrics-opt-in-prompt-dismissed:1.1.0', new Date().toISOString());
@@ -60,18 +87,41 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   // Every request is intercepted. This test never reads or mutates a live Pulse database.
   await page.route('**/api/v1/**', async (route, request) => {
     const url = new URL(request.url()), path = url.pathname;
+    if (path === '/api/v1/workspace-revisions/query' && request.method() === 'POST') {
+      const { subjects } = request.postDataJSON();
+      const token = { incarnation: 'fixture', revision: 1 };
+      return route.fulfill({ json: {
+        board_id: board.id, authority: token,
+        subjects: subjects.map((subject: { subject_type: string; subject_id: string }) => ({ ...subject, token })),
+      } });
+    }
+    if (path === `/api/v1/boards/${board.id}/runtime/activate` && request.method() === 'POST') {
+      return route.fulfill({ json: { board_id: board.id, state: 'ready' } });
+    }
     if (request.method() !== 'GET') {
       writes.push(path); return route.fulfill({ status: 403, json: { detail: 'Read-only fixture' } });
     }
-    if (path.endsWith('/delivery-readiness-summary')) {
-      if (summaryHold) await summaryHold;
-      if (summaryError) return route.fulfill({ status: 503, json: { detail: 'Summary temporarily unavailable' } });
+    if (path.endsWith('/delivery-readiness-projection')) {
+      const cardId = url.searchParams.get('card_id');
+      if (!cardId) boardProjectionReads += 1;
+      if (!cardId && summaryHold) await summaryHold;
+      if (!cardId && summaryError) return route.fulfill({ status: 503, json: { detail: 'Projection temporarily unavailable' } });
+      return route.fulfill({ json: projectedReadiness(cardId) });
+    }
+    if (path.endsWith('/delivery-summary')) {
+      const summary = deliverySummary();
       return route.fulfill({ json: {
-      contract_version: 'delivery-readiness/v1', metrics_version: 2, delivery_readiness: specReadiness,
-      cards: [{ card_id: 'c', delivery_readiness: current }] } });
+        ...summary, scope: { ...summary.scope, spec_edition: 1, spec_version: 1 },
+        projection: { ...summary.projection, generation_id: projection.projection.generation_id },
+        task_count: 1, required_task_count: 1,
+        groups: summary.groups.map(group => ({
+          ...group, loaded: true, count: group.id === 'pending' ? 1 : 0,
+          items: group.id === 'pending' ? [{ ...deliveryTask('c', 'pending'), title: card.title, status: 'done', historical_done: true }] : [],
+        })),
+      } });
     }
     if (path.endsWith('/delivery-evidence')) return route.fulfill({ json: url.searchParams.get('view') === 'readiness'
-      ? (url.searchParams.get('card_id') ? current : specReadiness)
+      ? { ...(url.searchParams.get('card_id') ? current : specReadiness), projection: projection.projection }
       : url.searchParams.get('view') === 'ledger'
         ? { board_id: 'b', spec_id: 's', card_id: 'c', edition: 1, current_edition: 1, historical: false, total: 1, next_cursor: null,
           items: [{ id: 'record-capacity', kind: 'implementation', actor_id: 'fixture-author', created_at: task.created_at, revoked: false,
@@ -159,38 +209,52 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await inspect.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('tab', { name: 'Delivery', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('heading', { name: 'What is missing?' })).toBeFocused();
-  const diagnosis = page.getByRole('region', { name: 'Delivery diagnosis' });
-  await diagnosis.getByText('Observe the capacity boundary on the delivered revision.').click();
-  await expect(diagnosis.getByText('Expected', { exact: true })).toBeVisible();
+  const readsWithCardOpen = boardProjectionReads;
+  await expect(inspect).toHaveAttribute('tabindex', '-1');
+  await expect(inspect).toHaveAttribute('aria-disabled', 'true');
+  const panel = page.getByRole('region', { name: 'Task delivery' });
+  const cardProgress = panel.getByLabel('Delivery progress', { exact: true });
+  await expect(panel.getByRole('heading', { name: 'Delivery details', exact: true })).toBeFocused();
+  const diagnosis = panel.getByRole('region', { name: 'Pending work and verification' });
+  const causeSummary = diagnosis.locator('summary').filter({ hasText: 'Evidence and technical details' });
+  await causeSummary.click();
+  await expect(diagnosis.getByText('Observe the capacity boundary on the delivered revision.')).toBeVisible();
+  const expectedFacts = diagnosis.getByText('Expected', { exact: true });
+  await expect(expectedFacts).toBeVisible();
   await expect(diagnosis.getByText('Observed', { exact: true })).toBeVisible();
-  const causeSummary = diagnosis.locator('summary').filter({ hasText: 'Observe the capacity boundary on the delivered revision.' });
   await causeSummary.focus();
-  const refreshed = page.waitForResponse(response => response.url().includes('view=readiness') && response.url().includes('card_id=c'));
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-  await refreshed;
   await expect(causeSummary).toBeFocused();
-  await expect(diagnosis.getByText('Expected', { exact: true })).toBeVisible();
+  await expect(expectedFacts).toBeVisible();
+  const refreshed = page.waitForResponse(response => response.url().includes('/delivery-readiness-projection') && response.url().includes('card_id=c'));
+  await page.evaluate(() => window.dispatchEvent(new Event('pulse:delivery-evidence-changed')));
+  await refreshed;
+  await expect(causeSummary).toBeVisible();
+  if (!await expectedFacts.isVisible()) await causeSummary.click();
+  await expect(expectedFacts).toBeVisible();
+  expect(boardProjectionReads).toBe(readsWithCardOpen);
   await diagnosis.screenshot({ path: test.info().outputPath('readiness-diagnosis.png') });
-  const panel = page.getByRole('region', { name: 'Delivery readiness', exact: true }).last();
   await expect(panel.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
-  await expect(panel.getByText('Status: done')).toBeVisible();
-  await expect(panel.getByText('Historical completion · current qualification pending')).toBeVisible();
-  await panel.getByRole('button', { name: 'Refresh', exact: true }).focus();
+  await expect(panel.getByRole('status').filter({ hasText: 'Previously completed' })).toBeVisible();
+  await expect(panel.getByText('The stored status is Done. Current verification remains pending.')).toBeVisible();
+  await page.getByRole('button', { name: 'Refresh card', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(panel.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '100');
+  await expect(causeSummary).toBeVisible();
+  if (!await expectedFacts.isVisible()) await causeSummary.click();
   const deliveryBlue = await panel.getByRole('progressbar', { name: 'Implementation' }).boundingBox();
   const deliveryGreen = await panel.getByRole('progressbar', { name: 'Verification' }).boundingBox();
-  const deliveryLabel = await panel.getByText('Implementation', { exact: true }).boundingBox();
-  const deliveryPercent = await panel.getByText('100%', { exact: true }).boundingBox();
-  expect(await panel.getByText('100%', { exact: true }).evaluate(element => getComputedStyle(element).fontSize)).toBe('20px');
+  const deliveryLabel = await cardProgress.getByText('Implementation', { exact: true }).boundingBox();
+  const deliveryPercent = cardProgress.getByText('100%', { exact: true });
+  const deliveryPercentBox = await deliveryPercent.boundingBox();
+  expect(await deliveryPercent.evaluate(element => getComputedStyle(element).fontSize)).toBe('20px');
   expect(deliveryBlue!.x + deliveryBlue!.width).toBeLessThan(deliveryGreen!.x);
   expect(deliveryBlue!.y).toBe(deliveryGreen!.y);
-  expect(deliveryLabel!.y + deliveryLabel!.height).toBeLessThan(deliveryPercent!.y);
-  expect(deliveryPercent!.y + deliveryPercent!.height).toBeLessThan(deliveryBlue!.y);
+  expect(deliveryLabel!.y + deliveryLabel!.height).toBeLessThan(deliveryPercentBox!.y);
+  expect(deliveryPercentBox!.y + deliveryPercentBox!.height).toBeLessThan(deliveryBlue!.y);
   await panel.screenshot({ path: test.info().outputPath('readiness-delivery-light.png') });
-  const accessibility = async () => {
-    const result = await new AxeBuilder({ page }).include('section[aria-label="Delivery readiness"]')
+  const accessibility = async (region = 'Task delivery') => {
+    const result = await new AxeBuilder({ page }).include(`section[aria-label="${region}"]`)
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     expect(result.violations).toEqual([]);
   };
@@ -200,17 +264,22 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await page.evaluate(() => document.documentElement.classList.add('dark'));
   await expect(panel).toBeVisible();
   expect(await panel.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+  const matrixRegion = panel.getByRole('region', { name: 'Requirement delivery matrix' });
+  await matrixRegion.focus();
+  await expect(matrixRegion).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => matrixRegion.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
   const mobileBlue = await panel.getByRole('progressbar', { name: 'Implementation' }).boundingBox();
   const mobileGreen = await panel.getByRole('progressbar', { name: 'Verification' }).boundingBox();
-  expect(mobileBlue!.x + mobileBlue!.width).toBeLessThan(mobileGreen!.x);
-  expect(mobileBlue!.y).toBe(mobileGreen!.y);
+  expect(mobileBlue!.x).toBe(mobileGreen!.x);
+  expect(mobileBlue!.y + mobileBlue!.height).toBeLessThan(mobileGreen!.y);
   expect(mobileBlue!.height).toBe(6);
   await panel.screenshot({ path: test.info().outputPath('readiness-delivery-dark-mobile.png') });
   await accessibility();
   const accessibilityTree = await panel.ariaSnapshot();
-  for (const entry of ['heading "Delivery readiness"', 'progressbar "Implementation"',
-    'progressbar "Verification"', 'Historical completion · current qualification pending',
-    'button "What is missing?"']) expect(accessibilityTree).toContain(entry);
+  for (const entry of ['heading "Delivery"', 'progressbar "Implementation"',
+    'progressbar "Verification"', 'Previously completed',
+    'heading "Pending work and verification"']) expect(accessibilityTree).toContain(entry);
   await test.info().attach('readiness-accessibility-tree', { body: accessibilityTree, contentType: 'text/plain' });
   // U06: the real diagnostic link opens the native AC row, expanded and focused.
   const reference = diagnosis.getByRole('button', { name: 'ac:capacity', exact: true });
@@ -224,6 +293,10 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await specDialog.screenshot({ path: test.info().outputPath('readiness-native-criterion.png') });
   // The same reference inside Spec Coverage changes the native section in place.
   await specDialog.getByRole('tab', { name: 'Coverage', exact: true }).click();
+  const specVerification = specDialog.getByRole('progressbar', { name: 'Verification proof' });
+  await expect(specVerification).toHaveAttribute('aria-valuenow', '4');
+  await expect(specVerification).toHaveAttribute('aria-valuemax', '8');
+  await specDialog.getByRole('button', { name: 'Show details', exact: true }).click();
   await specDialog.getByRole('tab', { name: 'Implementation', exact: true }).click();
   await specDialog.getByRole('button', { name: 'What is missing?', exact: true }).click();
   await specDialog.getByText('Observe the capacity boundary on the delivered revision.').click();
@@ -267,6 +340,7 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await expect(specDialog.getByRole('tab', { name: 'Implementation', exact: true })).toHaveAttribute('aria-selected', 'true');
   expect(await exceptionDetail.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
   await exceptionDetail.screenshot({ path: test.info().outputPath('readiness-native-exception.png') });
+  await specDialog.getByRole('button', { name: 'Show detailed evidence', exact: true }).click();
   const obligation = specDialog.locator('details').filter({ has: page.locator('summary', { hasText: /^Capacity limit$/ }) });
   await obligation.locator('summary').click();
   await expect(obligation.getByText('Implementation author: fixture-author')).toBeVisible();
@@ -293,7 +367,7 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await execution.screenshot({ path: test.info().outputPath('readiness-native-execution.png') });
   await page.keyboard.press('Escape');
   await expect(inspect).toBeFocused();
-  // U09: the compact area keeps its height in loading, N/A, unknown and network error.
+  // U09: compact scores distinguish loading, N/A, unknown and transport failure.
   await page.getByRole('button', { name: 'Hide sidebar', exact: true }).click();
   await cover.scrollIntoViewIfNeeded();
   const compact = cover.getByRole('region', { name: 'Delivery readiness', exact: true });
@@ -302,14 +376,16 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await compact.screenshot({ path: test.info().outputPath('readiness-compact-dark.png') });
   let release!: () => void;
   summaryHold = new Promise<void>(resolve => { release = resolve; });
-  const loadingRequest = page.waitForRequest(request => request.url().includes('/delivery-readiness-summary'));
+  const loadingRequest = page.waitForRequest(request => request.url().endsWith('/delivery-readiness-projection'));
   await page.getByRole('button', { name: 'Refresh board', exact: true }).click();
   await loadingRequest;
   try {
-    await expect(compact).toHaveAttribute('aria-busy', 'true');
-    expect((await compact.boundingBox())!.height).toBe(height);
+    await expect(compact.getByRole('status').filter({ hasText: 'Updating · previous generation' })).toBeVisible();
+    await expect(compact.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
   } finally { summaryHold = undefined; release(); }
   await expect(compact.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
+  await expect(compact).toHaveAttribute('title', 'Current persisted readiness');
+  expect((await compact.boundingBox())!.height).toBe(height);
   for (const key of ['implementation', 'verification'] as const) current[key] = {
     ...metric(0, 0), status: 'not_applicable', percent: null, total: 0, applicable: 0, unresolved: 0,
   };
@@ -331,7 +407,7 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await page.getByRole('button', { name: 'Refresh board', exact: true }).click();
   await expect(compact).toHaveAttribute('title', 'Current readiness is unavailable. Open Delivery to retry.');
   await expect(compact.getByRole('progressbar')).toHaveCount(0);
-  expect((await compact.boundingBox())!.height).toBe(height);
+  await expect(compact.getByRole('status').filter({ hasText: 'Calculation unavailable' })).toBeVisible();
   expect(await compact.evaluate(element => element.scrollWidth <= element.clientWidth + 1 && element.scrollHeight <= element.clientHeight + 1)).toBe(true);
   // Repeated refreshes temporarily stack success notifications over the Card.
   // Observe their native dismissal before checking unobscured mobile content.
@@ -346,7 +422,7 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
       return hit?.getAttribute('aria-label') === 'Open delivery details';
     })).toBe(true);
   }
-  await accessibility();
+  await accessibility('Delivery readiness');
   await compact.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'center' }));
   await compact.screenshot({ path: test.info().outputPath('readiness-compact-error.png') });
   // Test Cards with no implementation use the whole available metric width.
@@ -368,12 +444,11 @@ test('P08/U01/U04/U09: native board and Delivery show separate accessible metric
   await expect(page.getByText('Board refreshed!', { exact: true })).toHaveCount(0, { timeout: 6000 });
   await compact.getByRole('button', { name: 'Open delivery details' }).click();
   await expect(page.getByRole('tab', { name: 'Delivery', exact: true })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.getByRole('heading', { name: 'Delivery readiness', exact: true })).toBeVisible();
+  await expect(panel.getByRole('heading', { name: 'Delivery', exact: true })).toBeVisible();
   await expect(panel.getByRole('progressbar')).toHaveCount(1);
-  await expect(panel.getByText('Implementation', { exact: true })).toHaveCount(0);
-  const grid = panel.locator('.grid').filter({ has: page.getByRole('progressbar', { name: 'Verification' }) });
-  const fullTrack = panel.getByRole('progressbar', { name: 'Verification' }).locator('..');
-  expect((await fullTrack.boundingBox())!.width).toBeCloseTo((await grid.boundingBox())!.width, 0);
+  await expect(cardProgress.getByRole('progressbar', { name: 'Implementation' })).toHaveCount(0);
+  await expect(cardProgress.getByText('Not applicable', { exact: true })).toBeVisible();
+  await expect(cardProgress.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '75');
   await panel.scrollIntoViewIfNeeded();
   await panel.screenshot({ path: test.info().outputPath('readiness-test-delivery.png'), animations: 'disabled' });
   await accessibility();

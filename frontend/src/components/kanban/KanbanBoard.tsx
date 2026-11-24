@@ -536,7 +536,8 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
   );
   const deliveryCards = useMemo(() => CARD_STATUSES.flatMap(status => renderedColumns[status] || []), [renderedColumns]);
   const deliveryReadiness = useBoardDeliveryReadiness(boardId, deliveryCards,
-    !isCardModalOpen && !stackOwnsCard && !accessLost && !authorizing && permissions.has('code_traceability.evidence.read'), `${refreshKey}:${liveRevision}`);
+    !accessLost && !authorizing && permissions.has('code_traceability.evidence.read'), `${refreshKey}:${liveRevision}`,
+    isCardModalOpen || stackOwnsCard);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {

@@ -8,7 +8,9 @@ import type { DeliveryReadinessState } from './DeliveryReadinessView';
 import { isRetriableReadinessError, ReadinessContractError } from './readinessTransport';
 
 /** One indexed generation read per visible Spec; delayed projections are polled. */
-export function useBoardDeliveryReadiness(boardId: string, cards: CardSummary[], enabled: boolean, refreshKey: string): Record<string, DeliveryReadinessState> {
+export function useBoardDeliveryReadiness(
+  boardId: string, cards: CardSummary[], enabled: boolean, refreshKey: string, paused = false,
+): Record<string, DeliveryReadinessState> {
   const api = useDashboardApi();
   const mode = readinessReadMode();
   const [revision, setRevision] = useState(0);
@@ -28,7 +30,7 @@ export function useBoardDeliveryReadiness(boardId: string, cards: CardSummary[],
     return old ? result.values[card.id] : undefined;
   };
   useEffect(() => {
-    if (!enabled) { setResult(undefined); return; }
+    if (!enabled || paused) { setResult(undefined); return; }
     const controller = new AbortController();
     const values: Record<string, DeliveryReadinessState> = Object.fromEntries(cards.map(card => [card.id,
       !card.spec_id ? { error: 'No Spec scope is available for this card.' }
@@ -117,7 +119,10 @@ export function useBoardDeliveryReadiness(boardId: string, cards: CardSummary[],
       }
     }, 500);
     return () => { controller.abort(); window.clearInterval(interval); };
-  }, [api, boardId, cards, enabled, refreshKey, revision, mode]);
+  }, [api, boardId, cards, enabled, refreshKey, revision, mode, paused]);
   if (!enabled) return {};
+  // Keep the modal opener mounted without retaining previous metrics or reading
+  // the Board projection while the modal owns the assessment.
+  if (paused) return Object.fromEntries(cards.map(card => [card.id, { loading: true, inspectPaused: true }]));
   return Object.fromEntries(cards.map(card => [card.id, retained(card) ?? { loading: true }]));
 }

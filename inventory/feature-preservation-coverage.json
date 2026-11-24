@@ -2,8 +2,8 @@
   "total_inventory": 30347,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26405,
-    "MODIFY": 3939,
+    "KEEP": 26389,
+    "MODIFY": 3955,
     "REMOVE": 3
   },
   "surfaces": {
@@ -21369,10 +21369,8 @@
       ]
     },
     "files:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/code-traceability/DeliverySelectionEditor.tsx": {
       "disposition": "KEEP",
@@ -21435,10 +21433,8 @@
       ]
     },
     "files:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/code-traceability/TaskRequirementControl.tsx": {
       "disposition": "KEEP",
@@ -21742,10 +21738,8 @@
       ]
     },
     "files:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts": {
       "disposition": "KEEP",
@@ -22216,11 +22210,8 @@
       ]
     },
     "files:community:frontend/src/components/kanban/KanbanBoard.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-help-about-stage-parity.json",
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/kanban/KanbanCard.tsx": {
       "disposition": "KEEP",
@@ -25462,7 +25453,7 @@
       "evidence": []
     },
     "files:community:frontend/tests/e2e/delivery-readiness.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
@@ -44209,7 +44200,7 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/delivery-readiness.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
@@ -142187,15 +142178,15 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#DeliveryReadinessState:DeliveryReadinessState:4": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#DeliveryReadinessView:DeliveryReadinessView:48": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#Metric::17": {
@@ -142383,11 +142374,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#Metric::34": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseNextStep::7": {
@@ -142399,7 +142390,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#TaskDeliveryMatrix:TaskDeliveryMatrix:51": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskRequirementControl.tsx#<module>::1": {
@@ -142923,11 +142914,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts#useBoardDeliveryReadiness:useBoardDeliveryReadiness:11": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts#<module>::1": {
@@ -144479,10 +144470,8 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": {
       "disposition": "KEEP",
@@ -144497,10 +144486,8 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": {
       "disposition": "KEEP",

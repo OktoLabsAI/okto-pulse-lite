@@ -132,6 +132,16 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {
+        "<module>", "DeliveryReadinessState", "DeliveryReadinessView",
+    },
+    "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx": {
+        "<module>", "Metric", "TaskDeliveryMatrix",
+    },
+    "frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts": {
+        "<module>", "useBoardDeliveryReadiness",
+    },
+    "frontend/src/components/kanban/KanbanBoard.tsx": {"<module>", "KanbanBoard"},
     "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel"},
     "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {"<module>"},
@@ -2593,6 +2603,21 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/tests/e2e/onboarding.spec.ts"): (
         "K01/A62", "Assert the accessible welcome heading, live announcement and all four onboarding slides before dismissal.",
+    ),
+    ("community", "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx"): (
+        "K01/A62", "Group each delivery metric in its definition and make the overflowing requirement matrix keyboard-scrollable.",
+    ),
+    ("community", "frontend/src/components/code-traceability/DeliveryReadinessView.tsx"): (
+        "K01/A62", "Keep the Kanban Delivery opener mounted and outside the tab order while its modal is open.",
+    ),
+    ("community", "frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts"): (
+        "K01/A62", "Pause the Board projection while the Card modal is open without dropping its authorized focus return target.",
+    ),
+    ("community", "frontend/src/components/kanban/KanbanBoard.tsx"): (
+        "K01/A62", "Keep open-state focus management separate from authorization for Board delivery readiness reads.",
+    ),
+    ("community", "frontend/tests/e2e/delivery-readiness.spec.ts"): (
+        "K01/A62", "Exercise persisted readiness, native evidence navigation and accessibility through the current Kanban and Coverage flows.",
     ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",

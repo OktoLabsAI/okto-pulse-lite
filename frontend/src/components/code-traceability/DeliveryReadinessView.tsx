@@ -3,6 +3,7 @@ import { isDeliveryReadiness, type DeliveryReadiness, type DeliveryState, type P
 
 export interface DeliveryReadinessState {
   loading?: boolean; value?: DeliveryReadiness | null; error?: string;
+  inspectPaused?: boolean;
   persisted?: { summary?: PersistedReadinessSummary; freshness: 'current' | 'updating' | 'pending_initial' | 'unavailable';
     generationId: string | null; errorCode: string | null };
 }
@@ -45,7 +46,7 @@ function Metric({ label, value, loading, compact }: { label: string; value?: Rea
   </div>;
 }
 
-export function DeliveryReadinessView({ value, persisted, loading, error, compact = false, onInspect, onRefresh }: DeliveryReadinessState & {
+export function DeliveryReadinessView({ value, persisted, loading, error, inspectPaused, compact = false, onInspect, onRefresh }: DeliveryReadinessState & {
   compact?: boolean; onInspect?: () => void; onRefresh?: () => void;
 }) {
   const current = !loading && !error && isDeliveryReadiness(value) ? value : undefined;
@@ -76,7 +77,8 @@ export function DeliveryReadinessView({ value, persisted, loading, error, compac
     {persisted?.freshness === 'pending_initial' && <span role="status" className="text-[10px] text-gray-500">Waiting for calculation</span>}
     {persisted?.freshness === 'unavailable' && <span role="status" className="text-[10px] text-amber-700 dark:text-amber-300">Calculation unavailable{persisted.errorCode ? ` · ${persisted.errorCode}` : ''}</span>}
     {onInspect && <button type="button" aria-label="Open delivery details" title="Open delivery details"
-      onClick={event => { event.stopPropagation(); onInspect(); }}
+      aria-disabled={inspectPaused || undefined} tabIndex={inspectPaused ? -1 : undefined}
+      onClick={event => { event.stopPropagation(); if (!inspectPaused) onInspect(); }}
       className="absolute inset-0 rounded-md hover:bg-gray-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500" />}
   </section>;
   return <section aria-label="Delivery readiness" aria-busy={loading || undefined}
