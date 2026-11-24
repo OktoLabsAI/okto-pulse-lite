@@ -66,18 +66,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "disposition",
-      "justification",
-      "resolution_a_id",
-      "resolution_b_id",
-      "target_a_id",
-      "target_b_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "card_id": "path.card_id",
+      "disposition": "body.disposition",
+      "justification": "body.justification",
+      "resolution_a_id": "body.resolution_a_id",
+      "resolution_b_id": "body.resolution_b_id",
+      "target_a_id": "body.target_a_id",
+      "target_b_id": "body.target_b_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_activate_default_board_config_version": {
     "destination": "REST/UI-only",
@@ -3542,12 +3556,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "waiver_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "waiver_id": "path.waiver_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_clear_resource_not_applicable": {
     "destination": "REST/UI-only",
@@ -4984,26 +5012,40 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "baseline_evidence_id",
-      "board_id",
-      "card_id",
-      "evidence_links",
-      "expected_spec_version",
-      "intent",
-      "language",
-      "qualified_symbol",
-      "relative_path_hint",
-      "required",
-      "role",
-      "selector_kind",
-      "source_ref",
-      "spec_links",
-      "symbol_kind",
-      "symbol_signature"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets"
+      }
+    ],
+    "rest_field_mapping": {
+      "baseline_evidence_id": "body.baseline_evidence_id",
+      "board_id": "path.board_id",
+      "card_id": "path.card_id",
+      "evidence_links": "body.evidence_links",
+      "expected_spec_version": "body.expected_spec_version",
+      "intent": "body.intent",
+      "language": "body.language",
+      "qualified_symbol": "body.qualified_symbol",
+      "relative_path_hint": "body.relative_path_hint",
+      "required": "body.required",
+      "role": "body.role",
+      "selector_kind": "body.selector_kind",
+      "source_ref": "body.source_ref",
+      "spec_links": "body.spec_links",
+      "symbol_kind": "body.symbol_kind",
+      "symbol_signature": "body.symbol_signature"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_create_refinement": {
     "destination": "pulse_discovery_save",
@@ -7700,13 +7742,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evidence_id",
-      "profile"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "evidence_id": "path.evidence_id",
+      "profile": "query.profile"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_get_code_investigation_receipt": {
     "destination": "REST/UI-only",
@@ -7735,12 +7791,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "receipt_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "receipt_id": "path.receipt_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_get_current_quality_assessment": {
     "destination": "REST/UI-only",
@@ -8557,13 +8627,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "include_informational"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "card_id": "path.card_id",
+      "include_informational": "query.include_informational"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_get_my_profile": {
     "destination": "REST/UI-only",
@@ -12340,18 +12424,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "evidence_id",
-      "expected_spec_version",
-      "rationale",
-      "relation_type",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "entity_id": "body.entity_id",
+      "entity_type": "body.entity_type",
+      "evidence_id": "body.evidence_id",
+      "expected_spec_version": "body.expected_spec_version",
+      "rationale": "body.rationale",
+      "relation_type": "body.relation_type",
+      "spec_id": "path.spec_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_link_story_to_ideation": {
     "destination": "pulse_relation_save",
@@ -13328,18 +13426,33 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "attestation_state",
-      "board_id",
-      "cursor",
-      "limit",
-      "parent_id",
-      "parent_type",
-      "profile",
-      "status"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-evidence"
+      }
+    ],
+    "rest_field_mapping": {
+      "attestation_state": "query.attestation_state",
+      "board_id": "path.board_id",
+      "cursor": "query.cursor",
+      "limit": "query.limit",
+      "parent_id": "query.parent_id",
+      "parent_type": "query.parent_type",
+      "profile": "query.profile",
+      "status": "query.status"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks.",
+      "Start the REST list without a cursor and use its returned next_cursor with the same Board and filters."
+    ]
   },
   "okto_pulse_list_comments": {
     "destination": "pulse_read",
@@ -13900,17 +14013,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "cursor",
-      "lifecycle_status",
-      "limit",
-      "role",
-      "source_ref"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/implementation-targets"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "card_id": "query.card_id",
+      "cursor": "query.cursor",
+      "lifecycle_status": "query.lifecycle_status",
+      "limit": "query.limit",
+      "role": "query.role",
+      "source_ref": "query.source_ref"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks.",
+      "Start the REST list without a cursor and use its returned next_cursor with the same Board and filters."
+    ]
   },
   "okto_pulse_list_integration_requirements": {
     "destination": "pulse_list",
@@ -15670,16 +15798,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "justification",
-      "reason_code",
-      "scope"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-traceability-waivers"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "entity_id": "body.entity_id",
+      "entity_type": "body.entity_type",
+      "justification": "body.justification",
+      "reason_code": "body.reason_code",
+      "scope": "body.scope"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_mark_resource_not_applicable": {
     "destination": "REST/UI-only",
@@ -20489,16 +20631,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "disposition",
-      "evidence_id",
-      "expected_spec_version",
-      "justification",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PUT",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "disposition": "body.disposition",
+      "evidence_id": "path.evidence_id",
+      "expected_spec_version": "body.expected_spec_version",
+      "justification": "body.justification",
+      "spec_id": "path.spec_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_set_default_design_system": {
     "destination": "REST/UI-only",
@@ -20724,16 +20880,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "expected_subject_version",
-      "idempotency_key",
-      "source_ref",
-      "subject_id",
-      "subject_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-investigations"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "expected_subject_version": "body.expected_subject_version",
+      "idempotency_key": "body.idempotency_key",
+      "source_ref": "body.source_ref",
+      "subject_id": "body.subject_id",
+      "subject_type": "body.subject_type"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_submit_checklist_execution": {
     "destination": "REST/UI-only",
@@ -21117,36 +21287,51 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "baseline_provenance",
-      "board_id",
-      "claim",
-      "contract_version",
-      "declared_file_blob_sha256",
-      "declared_source_content_sha256",
-      "evidence_type",
-      "excerpt",
-      "excerpt_sha256",
-      "idempotency_key",
-      "interpretation_limit",
-      "investigation_receipt_id",
-      "language",
-      "line_end",
-      "line_start",
-      "parent_id",
-      "parent_type",
-      "qualified_symbol",
-      "relative_path",
-      "relevance_summary",
-      "scope_relation",
-      "selector_kind",
-      "source_origin",
-      "source_role",
-      "symbol_kind",
-      "symbol_signature"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-evidence"
+      }
+    ],
+    "rest_field_mapping": {
+      "baseline_provenance": "body.baseline_provenance",
+      "board_id": "path.board_id",
+      "claim": "body.claim",
+      "contract_version": "body.contract_version",
+      "declared_file_blob_sha256": "body.declared_file_blob_sha256",
+      "declared_source_content_sha256": "body.declared_source_content_sha256",
+      "evidence_type": "body.evidence_type",
+      "excerpt": "body.excerpt",
+      "excerpt_sha256": "body.excerpt_sha256",
+      "idempotency_key": "body.idempotency_key",
+      "interpretation_limit": "body.interpretation_limit",
+      "investigation_receipt_id": "body.investigation_receipt_id",
+      "language": "body.selector.language",
+      "line_end": "body.selector.line_end",
+      "line_start": "body.selector.line_start",
+      "parent_id": "body.parent_id",
+      "parent_type": "body.parent_type",
+      "qualified_symbol": "body.selector.qualified_symbol",
+      "relative_path": "body.selector.relative_path",
+      "relevance_summary": "body.relevance_summary",
+      "scope_relation": "body.scope_relation",
+      "selector_kind": "body.selector.kind",
+      "source_origin": "body.source_origin",
+      "source_role": "body.source_role",
+      "symbol_kind": "body.selector.symbol_kind",
+      "symbol_signature": "body.selector.symbol_signature"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks.",
+      "Put the selector fields inside the selector object. The other evidence fields remain alongside it."
+    ]
   },
   "okto_pulse_submit_code_investigation_receipt": {
     "destination": "FORMAL_REMOVAL",
@@ -21803,30 +21988,44 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "agent_observed_at",
-      "board_id",
-      "candidates",
-      "card_id",
-      "confidence",
-      "declared_file_blob_sha256",
-      "idempotency_key",
-      "investigation_receipt_id",
-      "reason_code",
-      "resolved_language",
-      "resolved_line_end",
-      "resolved_line_start",
-      "resolved_qualified_symbol",
-      "resolved_relative_path",
-      "resolved_symbol_kind",
-      "resolved_symbol_signature",
-      "state",
-      "symbol_fingerprint",
-      "target_id",
-      "tooling"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts"
+      }
+    ],
+    "rest_field_mapping": {
+      "agent_observed_at": "body.agent_observed_at",
+      "board_id": "path.board_id",
+      "candidates": "body.candidates",
+      "card_id": "path.card_id",
+      "confidence": "body.confidence",
+      "declared_file_blob_sha256": "body.declared_file_blob_sha256",
+      "idempotency_key": "body.idempotency_key",
+      "investigation_receipt_id": "body.investigation_receipt_id",
+      "reason_code": "body.reason_code",
+      "resolved_language": "body.resolved_language",
+      "resolved_line_end": "body.resolved_line_end",
+      "resolved_line_start": "body.resolved_line_start",
+      "resolved_qualified_symbol": "body.resolved_qualified_symbol",
+      "resolved_relative_path": "body.resolved_relative_path",
+      "resolved_symbol_kind": "body.resolved_symbol_kind",
+      "resolved_symbol_signature": "body.resolved_symbol_signature",
+      "state": "body.state",
+      "symbol_fingerprint": "body.symbol_fingerprint",
+      "target_id": "path.target_id",
+      "tooling": "body.tooling"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_submit_spec_evaluation": {
     "destination": "pulse_transition",
@@ -22783,38 +22982,53 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "baseline_provenance",
-      "board_id",
-      "claim",
-      "contract_version",
-      "declared_file_blob_sha256",
-      "declared_source_content_sha256",
-      "evidence_type",
-      "excerpt",
-      "excerpt_sha256",
-      "idempotency_key",
-      "interpretation_limit",
-      "investigation_receipt_id",
-      "language",
-      "line_end",
-      "line_start",
-      "parent_id",
-      "parent_type",
-      "qualified_symbol",
-      "relative_path",
-      "relevance_summary",
-      "scope_relation",
-      "selector_kind",
-      "source_origin",
-      "source_role",
-      "supersedes_evidence_id",
-      "supersession_reason",
-      "symbol_kind",
-      "symbol_signature"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede"
+      }
+    ],
+    "rest_field_mapping": {
+      "baseline_provenance": "body.baseline_provenance",
+      "board_id": "path.board_id",
+      "claim": "body.claim",
+      "contract_version": "body.contract_version",
+      "declared_file_blob_sha256": "body.declared_file_blob_sha256",
+      "declared_source_content_sha256": "body.declared_source_content_sha256",
+      "evidence_type": "body.evidence_type",
+      "excerpt": "body.excerpt",
+      "excerpt_sha256": "body.excerpt_sha256",
+      "idempotency_key": "body.idempotency_key",
+      "interpretation_limit": "body.interpretation_limit",
+      "investigation_receipt_id": "body.investigation_receipt_id",
+      "language": "body.selector.language",
+      "line_end": "body.selector.line_end",
+      "line_start": "body.selector.line_start",
+      "parent_id": "body.parent_id",
+      "parent_type": "body.parent_type",
+      "qualified_symbol": "body.selector.qualified_symbol",
+      "relative_path": "body.selector.relative_path",
+      "relevance_summary": "body.relevance_summary",
+      "scope_relation": "body.scope_relation",
+      "selector_kind": "body.selector.kind",
+      "source_origin": "body.source_origin",
+      "source_role": "body.source_role",
+      "supersedes_evidence_id": "path.evidence_id",
+      "supersession_reason": "body.supersession_reason",
+      "symbol_kind": "body.selector.symbol_kind",
+      "symbol_signature": "body.selector.symbol_signature"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks.",
+      "Put the selector fields inside the selector object. The other evidence fields remain alongside it."
+    ]
   },
   "okto_pulse_transition_amendment_revision": {
     "destination": "REST/UI-only",
@@ -22931,14 +23145,28 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "expected_spec_version",
-      "link_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "expected_spec_version": "query.expected_spec_version",
+      "link_id": "path.link_id",
+      "spec_id": "path.spec_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_unlink_guideline_from_board": {
     "destination": "pulse_project_save",
@@ -23880,28 +24108,42 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "baseline_evidence_id",
-      "board_id",
-      "card_id",
-      "change_reason",
-      "evidence_links",
-      "expected_revision",
-      "intent",
-      "language",
-      "lifecycle_status",
-      "qualified_symbol",
-      "relative_path_hint",
-      "required",
-      "role",
-      "selector_kind",
-      "spec_links",
-      "symbol_kind",
-      "symbol_signature",
-      "target_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-code-traceability-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "baseline_evidence_id": "body.baseline_evidence_id",
+      "board_id": "path.board_id",
+      "card_id": "path.card_id",
+      "change_reason": "body.change_reason",
+      "evidence_links": "body.evidence_links",
+      "expected_revision": "body.expected_revision",
+      "intent": "body.intent",
+      "language": "body.language",
+      "lifecycle_status": "body.lifecycle_status",
+      "qualified_symbol": "body.qualified_symbol",
+      "relative_path_hint": "body.relative_path_hint",
+      "required": "body.required",
+      "role": "body.role",
+      "selector_kind": "body.selector_kind",
+      "spec_links": "body.spec_links",
+      "symbol_kind": "body.symbol_kind",
+      "symbol_signature": "body.symbol_signature",
+      "target_id": "path.target_id"
+    },
+    "rest_result_mapping": {
+      "outcome": "HTTP status",
+      "data": "Successful REST response body"
+    },
+    "transport_rules": [
+      "Supply Board and resource identities in the path and use the route's existing principal and revision checks."
+    ]
   },
   "okto_pulse_update_my_profile": {
     "destination": "REST/UI-only",

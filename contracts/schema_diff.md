@@ -30,10 +30,13 @@ the legacy rows still missing a REST or UI route candidate.
 Seventeen legacy operations use their existing Board-scoped REST endpoints.
 The two formal receipt operations retain their native REST contracts. The
 comparison records all 19 closed input field lists, path identifiers,
-server-owned fields and shared Core use cases. REST nests the implementation
-target selector, uses `lifecycle_status` for the evidence filter and takes
-the superseded evidence ID from the path.
-[Code Traceability input and dispatch comparison](../inventory/r5-code-traceability-transport-crosswalk.json).
+server-owned fields and shared Core use cases. The evidence list uses the
+`status` query parameter. Evidence submission and supersession nest the
+selector under `selector`, and supersession takes the prior evidence ID
+from the path. Implementation target writes keep their selector fields on
+the request body. Continue a REST list with its own `next_cursor` and the
+same Board and filters.
+[Code Traceability field and dispatch comparison](../inventory/r5-code-traceability-field-parity.json).
 
 ## Checklist execution and receipts
 

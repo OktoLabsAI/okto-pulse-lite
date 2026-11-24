@@ -311,7 +311,16 @@
       ],
       "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[submit-evidence]",
       "formal_receipt_operation": false,
-      "native_input_mapping": {}
+      "native_input_mapping": {
+        "selector_kind": "body.selector.kind",
+        "relative_path": "body.selector.relative_path",
+        "language": "body.selector.language",
+        "symbol_kind": "body.selector.symbol_kind",
+        "qualified_symbol": "body.selector.qualified_symbol",
+        "symbol_signature": "body.selector.symbol_signature",
+        "line_start": "body.selector.line_start",
+        "line_end": "body.selector.line_end"
+      }
     },
     "okto_pulse_get_code_evidence": {
       "rest": {
@@ -393,7 +402,7 @@
       "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[list-evidence]",
       "formal_receipt_operation": false,
       "native_input_mapping": {
-        "status": "REST query lifecycle_status"
+        "status": "query.status"
       }
     },
     "okto_pulse_supersede_code_evidence": {
@@ -503,7 +512,15 @@
       "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[supersede-evidence]",
       "formal_receipt_operation": false,
       "native_input_mapping": {
-        "supersedes_evidence_id": "REST path evidence_id"
+        "supersedes_evidence_id": "path.evidence_id",
+        "selector_kind": "body.selector.kind",
+        "relative_path": "body.selector.relative_path",
+        "language": "body.selector.language",
+        "symbol_kind": "body.selector.symbol_kind",
+        "qualified_symbol": "body.selector.qualified_symbol",
+        "symbol_signature": "body.selector.symbol_signature",
+        "line_start": "body.selector.line_start",
+        "line_end": "body.selector.line_end"
       }
     },
     "okto_pulse_link_code_evidence": {
@@ -732,9 +749,7 @@
       ],
       "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[create-target]",
       "formal_receipt_operation": false,
-      "native_input_mapping": {
-        "selector": "JSON object. Fields of the legacy flattened selector live here."
-      }
+      "native_input_mapping": {}
     },
     "okto_pulse_update_implementation_target": {
       "rest": {
@@ -812,9 +827,7 @@
       ],
       "test": "tests/test_code_traceability_transport_parity.py::test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity[update-target]",
       "formal_receipt_operation": false,
-      "native_input_mapping": {
-        "selector": "Optional JSON object. Fields of the legacy flattened selector live here."
-      }
+      "native_input_mapping": {}
     },
     "okto_pulse_list_implementation_targets": {
       "rest": {

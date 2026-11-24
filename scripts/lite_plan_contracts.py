@@ -25,6 +25,8 @@ from lite_baseline_matrix import (
     CARD_AUTHORING_TOOLS,
     EXECUTION_FIELD_EVIDENCE,
     EXECUTION_FIELD_TOOLS,
+    CODE_TRACEABILITY_FIELD_EVIDENCE,
+    CODE_TRACEABILITY_TRANSPORT_EVIDENCE,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES,
     KNOWLEDGE_DETAIL_TOOLS,
@@ -3644,6 +3646,33 @@ def execution_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def code_traceability_field_mapping(name: str, before: set[str], operation: dict) -> dict:
+    route = operation["rest"]
+    if before != set(operation["native_inputs"]):
+        raise ValueError(f"Code Traceability inventory differs from the frozen fields for {name}")
+    fields = {key: f"path.{key}" for key in operation["path_owned"] if key in before}
+    fields.update({key: f"body.{key}" for key in operation["body_fields"] if key in before})
+    fields.update(operation["native_input_mapping"])
+    if route["method"] in {"GET", "DELETE"}:
+        fields.update({key: f"query.{key}" for key in before - fields.keys()})
+    if before != fields.keys():
+        raise ValueError(f"Incomplete Code Traceability mapping for {name}: {sorted(before ^ fields.keys())}")
+
+    rules = ["Supply Board and resource identities in the path and use the route's existing principal and revision checks."]
+    if "cursor" in before:
+        rules.append("Start the REST list without a cursor and use its returned next_cursor with the same Board and filters.")
+    if "body.selector.kind" in fields.values():
+        rules.append("Put the selector fields inside the selector object. The other evidence fields remain alongside it.")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{key: route[key] for key in ("method", "path")}],
+        "rest_field_mapping": dict(sorted(fields.items())),
+        "rest_result_mapping": {"outcome": "HTTP status", "data": "Successful REST response body"},
+        "transport_rules": rules,
+        "verification": CODE_TRACEABILITY_FIELD_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3680,6 +3709,7 @@ def main() -> None:
         key: value for key, value in resource_schema.items() if key not in {"$schema", "$id"}
     }
     tools = read_json(INVENTORY / "baseline-mcp-schemas.json")
+    code_traceability = read_json(ROOT / CODE_TRACEABILITY_TRANSPORT_EVIDENCE)["operations"]
     inputs = input_for(models, tools)
     outputs = output_for()
     if inputs.keys() != MCP_GROUPS.keys() or inputs.keys() != outputs.keys():
@@ -3769,6 +3799,8 @@ def main() -> None:
             diffs[name].update(card_authoring_mapping(short_name, before))
         if short_name in EXECUTION_FIELD_TOOLS:
             diffs[name].update(execution_field_mapping(short_name, before))
+        if name in code_traceability and not code_traceability[name]["formal_receipt_operation"]:
+            diffs[name].update(code_traceability_field_mapping(name, before, code_traceability[name]))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

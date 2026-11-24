@@ -51,6 +51,12 @@ Agent submissions still enforce the original subject, revision and source
 checks. An invalid key returns 401 and a board outside the agent's assignment
 returns 404. The ten affected OpenAPI operation definitions match the tag.
 
+The field crosswalk covers the 17 retained investigation, evidence and
+implementation-target operations. Evidence writes and supersession put
+selector fields under `selector`. Implementation-target writes take those
+fields on the request body, and the evidence list filters by `status`.
+[Code Traceability field evidence](../inventory/r5-code-traceability-field-parity.json).
+
 The first baseline run used isolated stores. The 78 Core cases cover the
 code traceability contracts, Project Structure model and research decisions.
 The 50 Community cases cover Code Evidence REST and storage, Project

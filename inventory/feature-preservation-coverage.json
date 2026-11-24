@@ -115,7 +115,8 @@
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/design-system": {
@@ -141,7 +142,8 @@
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition": {
@@ -579,7 +581,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/cards/{card_id}/project-structure": {
@@ -603,13 +606,15 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence/{evidence_id}": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts": {
@@ -621,7 +626,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-traceability-projection": {
@@ -706,7 +712,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/implementation-targets": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/implementation-targets/{target_id}": {
@@ -1709,7 +1716,8 @@
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/settings/resource-gate": {
@@ -1912,13 +1920,15 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/execution-receipts": {
@@ -1930,7 +1940,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence": {
@@ -1943,7 +1954,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/revoke": {
@@ -1955,7 +1967,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}/revoke": {
@@ -1967,7 +1980,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts": {
@@ -1979,7 +1993,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-traceability-waivers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/design-system": {
@@ -2145,7 +2160,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": {
@@ -2756,7 +2772,8 @@
     "api_routes:community:PUT:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "api_routes:community:PUT:/api/v1/cards/{card_id}/knowledge-assignments": {
@@ -48629,7 +48646,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_activate_default_board_config_version": {
@@ -48878,7 +48896,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_clear_resource_not_applicable": {
@@ -48973,7 +48992,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_refinement": {
@@ -49314,14 +49334,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_code_investigation_receipt": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_current_quality_assessment": {
@@ -49422,7 +49444,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_my_profile": {
@@ -49840,7 +49863,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_story_to_ideation": {
@@ -49954,7 +49978,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_comments": {
@@ -50013,7 +50038,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_integration_requirements": {
@@ -50167,7 +50193,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_mark_resource_not_applicable": {
@@ -50386,7 +50413,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_set_default_design_system": {
@@ -50413,7 +50441,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_checklist_execution": {
@@ -50426,7 +50455,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_code_investigation_receipt": {
@@ -50447,7 +50477,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_spec_evaluation": {
@@ -50475,7 +50506,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_transition_amendment_revision": {
@@ -50496,7 +50528,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_unlink_guideline_from_board": {
@@ -50554,7 +50587,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-code-traceability-transport-crosswalk.json"
+        "inventory/r5-code-traceability-transport-crosswalk.json",
+        "inventory/r5-code-traceability-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_my_profile": {

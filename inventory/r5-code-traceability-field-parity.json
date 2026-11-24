@@ -1,0 +1,163 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A68",
+    "A69",
+    "A71",
+    "A73",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "R08",
+    "K17",
+    "A1-01",
+    "A1-02",
+    "A1-04"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "29939b71106930c1cb0884f4319083f81e0fca83078399873738ff29ce9dc05d",
+    "wheel_sha256": "a40baf4c8af129152aea60da47bd01cf89b9c521dcd8867179e50e56d5fa1620",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "2b72d7837bfc34f90013c15d5b4628b0c6ede04550316c2304395d31fbcec685",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified_and_unchanged": 38,
+  "installed_openapi_matches_preceding_document": true,
+  "input_bindings": {
+    "pinned_and_installed_openapi_bindings_identical": true,
+    "operations": {
+      "okto_pulse_acknowledge_implementation_overlap": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements",
+        "input_fields": 8
+      },
+      "okto_pulse_clear_code_traceability_not_applicable": {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}",
+        "input_fields": 2
+      },
+      "okto_pulse_create_implementation_target": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets",
+        "input_fields": 16
+      },
+      "okto_pulse_get_code_evidence": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}",
+        "input_fields": 3
+      },
+      "okto_pulse_get_code_investigation_receipt": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}",
+        "input_fields": 2
+      },
+      "okto_pulse_get_implementation_overlaps": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps",
+        "input_fields": 3
+      },
+      "okto_pulse_link_code_evidence": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links",
+        "input_fields": 8
+      },
+      "okto_pulse_list_code_evidence": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/code-evidence",
+        "input_fields": 8
+      },
+      "okto_pulse_list_implementation_targets": {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/implementation-targets",
+        "input_fields": 7
+      },
+      "okto_pulse_mark_code_traceability_not_applicable": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-traceability-waivers",
+        "input_fields": 6
+      },
+      "okto_pulse_set_code_evidence_disposition": {
+        "method": "PUT",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition",
+        "input_fields": 6
+      },
+      "okto_pulse_start_code_investigation": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-investigations",
+        "input_fields": 6
+      },
+      "okto_pulse_submit_code_evidence": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-evidence",
+        "input_fields": 26
+      },
+      "okto_pulse_submit_implementation_target_resolution": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+        "input_fields": 20
+      },
+      "okto_pulse_supersede_code_evidence": {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/code-evidence/{evidence_id}/supersede",
+        "input_fields": 28
+      },
+      "okto_pulse_unlink_code_evidence": {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}",
+        "input_fields": 4
+      },
+      "okto_pulse_update_implementation_target": {
+        "method": "PATCH",
+        "path": "/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}",
+        "input_fields": 18
+      }
+    },
+    "mapped_fields": 171,
+    "negative_controls": {
+      "wrong_evidence_status_alias": "Code Traceability bindings differ for okto_pulse_list_code_evidence: ['query.lifecycle_status', 'query.status']",
+      "flattened_evidence_selector": "Code Traceability bindings differ for okto_pulse_submit_code_evidence: ['body.selector.kind', 'body.selector_kind']",
+      "nested_implementation_target_selector": "Code Traceability bindings differ for okto_pulse_update_implementation_target: ['body.selector.kind', 'body.selector_kind']",
+      "missing_pinned_spec_version": "Code Traceability mapping omitted published MCP fields for okto_pulse_unlink_code_evidence",
+      "swapped_valid_paths": "Code Traceability bindings differ for okto_pulse_get_code_evidence: ['board_id', 'evidence_id']"
+    }
+  },
+  "pending_field_level_mappings": 50,
+  "verification": {
+    "closed_input_and_dispatch_baseline": "inventory/r5-code-traceability-transport-crosswalk.json",
+    "installed": {
+      "transport": {
+        "passed": 43,
+        "failed": 0,
+        "junit_sha256": "cb6bb35b0e0ec82fdfe6712d74cb8230b532b42b11e39adda0db2b9a4623965b",
+        "test_modules": [
+          "tests.test_code_traceability_rest",
+          "tests.test_code_traceability_transport_parity"
+        ]
+      },
+      "persistence": {
+        "passed": 30,
+        "failed": 0,
+        "junit_sha256": "7af7c814a64bb1edf73e3f6b74a92a9534c97f7f30d69adadc993ebaf5bf5ab1",
+        "test_modules": [
+          "tests.test_code_traceability_event_effects",
+          "tests.test_code_traceability_persistence",
+          "tests.test_contextual_code_evidence_projection",
+          "tests.test_native_code_evidence_ownership"
+        ]
+      }
+    }
+  },
+  "limits": "The binding audit covers every published input on the 17 retained REST operations. The tests exercise shared dispatch and selected native outputs, errors, authorization, revision checks and persistence. REST pagination continues with the token returned by the same Board and filter query. The installed persistence suite emitted timeout-marker warnings because pytest-timeout was absent."
+}

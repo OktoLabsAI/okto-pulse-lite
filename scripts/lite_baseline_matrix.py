@@ -880,6 +880,8 @@ EXECUTION_FIELD_TOOLS = {
     "submit_spec_validation", "get_task_conclusions", "delete_test_scenario", "resolve_bug_regression_scenarios",
     "get_current_quality_assessment", "list_quality_assessments", "list_quality_findings",
 }
+CODE_TRACEABILITY_TRANSPORT_EVIDENCE = "inventory/r5-code-traceability-transport-crosswalk.json"
+CODE_TRACEABILITY_FIELD_EVIDENCE = "inventory/r5-code-traceability-field-parity.json"
 GUIDELINE_COMPAT_REST_DELTAS = {
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": (
         "M02/R08/A1-12", "Allow omission of retirement_id and issue the original deterministic MCP identity.",
@@ -3273,13 +3275,16 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
         for symbol in symbols:
             routes_by_use_case[symbol].append(route_id)
     verified_rest = dict(VERIFIED_REST_DESTINATIONS)
-    traceability_evidence = INVENTORY / "r5-code-traceability-transport-crosswalk.json"
+    traceability_evidence = ROOT / CODE_TRACEABILITY_TRANSPORT_EVIDENCE
+    traceability_tools = set()
     if traceability_evidence.is_file():
         for tool, item in read_json(traceability_evidence)["operations"].items():
             if item["formal_receipt_operation"]:
                 continue
             route = item["rest"]
-            verified_rest[tool.removeprefix("okto_pulse_")] = (
+            name = tool.removeprefix("okto_pulse_")
+            traceability_tools.add(name)
+            verified_rest[name] = (
                 (f"{route['method']}:{route['path']}",),
                 "closed input, field ownership and shared Core dispatch",
                 f"{item['test']}; inventory/{traceability_evidence.name}",
@@ -3409,6 +3414,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {CARD_AUTHORING_EVIDENCE}"
         if name in EXECUTION_FIELD_TOOLS:
             verification += f"; {EXECUTION_FIELD_EVIDENCE}"
+        if name in traceability_tools:
+            verification += f"; {CODE_TRACEABILITY_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

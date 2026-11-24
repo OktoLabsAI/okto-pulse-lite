@@ -1058,6 +1058,15 @@ The 56 source cases and 66 installed cases passed. A44 remains partial with
 67 field-level mappings or bindings pending.
 [Execution and quality field evidence](inventory/r5-execution-and-quality-field-parity.json).
 
+The Code Traceability field audit covers 17 Board-scoped REST operations
+for investigations, evidence, implementation targets, overlaps and waivers.
+It checks every published input against both the pinned and installed REST
+declarations. The REST evidence filter is `status`. Evidence writes use a
+nested selector and implementation targets use fields on the request body.
+All 171 input fields were verified and 73 focused installed tests passed.
+A44 remains partial with 50 field-level mappings or bindings pending.
+[Code Traceability field evidence](inventory/r5-code-traceability-field-parity.json).
+
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
 `offset` or `limit`. Five page requests returned identical native MCP and REST

@@ -189,6 +189,52 @@ def schema_field_changes(before: dict, after: dict, pointers: list[str]) -> list
     return fields
 
 
+def check_code_traceability_field_bindings(root: Path, installed: dict) -> dict:
+    inventory = root / "inventory"
+    captured = read_json(inventory / "r5-code-traceability-transport-crosswalk.json")["operations"]
+    pinned = read_json(inventory / "baseline-mcp-schemas.json")
+    diffs = read_json(root / "contracts/migration/baseline-schema-diffs.json")
+    aliases = {"selector_kind": "body.selector.kind", "supersedes_evidence_id": "path.evidence_id"}
+    verified = {}
+    for name, entry in sorted(captured.items()):
+        if entry["formal_receipt_operation"]:
+            continue
+        route = entry["rest"]
+        operation = installed["paths"][route["path"]][route["method"].lower()]
+        mapping = diffs[name]["rest_field_mapping"]
+        if mapping.keys() != pinned[name]["published_input_schema"]["properties"].keys():
+            raise ValueError(f"Code Traceability mapping omitted published MCP fields for {name}")
+        if diffs[name]["rest_operations"] != [{key: route[key] for key in ("method", "path")}]:
+            raise ValueError(f"Code Traceability mapping changed the retained route for {name}")
+
+        declared = {
+            f"{parameter['in']}.{parameter['name']}"
+            for parameter in operation.get("parameters", ())
+            if parameter["in"] in {"path", "query"}
+        }
+        if request_body := operation.get("requestBody"):
+            body = request_body["content"]["application/json"]["schema"]
+            body = pointer_value(installed, body["$ref"][1:]) if "$ref" in body else body
+            for field, schema in body["properties"].items():
+                if field == "selector":
+                    selector = pointer_value(installed, schema["$ref"][1:]) if "$ref" in schema else schema
+                    declared.update(f"body.selector.{child}" for child in selector["properties"])
+                else:
+                    declared.add(f"body.{field}")
+
+        mapped = set(mapping.values())
+        if mapped != declared or len(mapped) != len(mapping):
+            raise ValueError(f"Code Traceability bindings differ for {name}: {sorted(declared ^ mapped)}")
+        fields_with_wrong_names = sorted(
+            key for key, address in mapping.items()
+            if address.rsplit(".", 1)[-1] != key and aliases.get(key) != address
+        )
+        if fields_with_wrong_names:
+            raise ValueError(f"Code Traceability bindings differ for {name}: {fields_with_wrong_names}")
+        verified[name] = {"method": route["method"], "path": route["path"], "input_fields": len(mapped)}
+    return verified
+
+
 def check_rest_contract(
     root: Path, installed: dict, registered_routes: set[str], framework_routes: dict[str, str],
 ) -> dict:
@@ -284,6 +330,7 @@ def check_rest_contract(
         "added_schemas": sorted(candidate_schemas.keys() - original_schemas.keys()),
         "removed_schema_names": GUIDELINE_SCHEMA_REPLACEMENTS,
         "changed_schemas": schema_changes,
+        "verified_code_traceability_input_bindings": check_code_traceability_field_bindings(root, installed),
         "security_schemes_identical": True,
     }
 
