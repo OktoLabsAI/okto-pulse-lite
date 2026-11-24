@@ -4821,8 +4821,8 @@ files:community:frontend/benchmarks/force-layout.md,community,frontend/benchmark
 files:community:frontend/docs/kg-dashboard-a11y.md,community,frontend/docs/kg-dashboard-a11y.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/eslint-warning-baseline.json,community,frontend/eslint-warning-baseline.json,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/eslint.config.js,community,frontend/eslint.config.js,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/explore.spec.ts,community,frontend/explore.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/explore.spec.ts,community,frontend/explore.spec.ts,,MODIFY,K01/K02/K14/K16,"Assert the selected Board, default Stories pane and all five stage entries in the shipped application."
+files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,MODIFY,K01/K09/K14/K17,"Verify the native Knowledge Graph entry and its four views, then return to the Board with Escape."
 files:community:frontend/index.html,community,frontend/index.html,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/nginx.conf,community,frontend/nginx.conf,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/package-lock.json,community,frontend/package-lock.json,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -5572,7 +5572,7 @@ files:community:frontend/src/types/task-delivery.ts,community,frontend/src/types
 files:community:frontend/src/types/task-requirement.ts,community,frontend/src/types/task-requirement.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/vite-env.d.ts,community,frontend/src/vite-env.d.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tailwind.config.cjs,community,frontend/tailwind.config.cjs,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/test_kg.spec.ts,community,frontend/test_kg.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/test_kg.spec.ts,community,frontend/test_kg.spec.ts,,MODIFY,K01/K09/K14/K17,"Verify the native English Knowledge Graph help, section alignment, and event-driven Spec and Card projection. Record the missing legacy route family separately."
 files:community:frontend/tests/canvas/architecture-margins.spec.ts,community,frontend/tests/canvas/architecture-margins.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/canvas/cognitive-center.spec.ts,community,frontend/tests/canvas/cognitive-center.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/canvas/delivery-evidence.spec.ts,community,frontend/tests/canvas/delivery-evidence.spec.ts,,MODIFY,K01/K15/K17/A1-04/A1-05,"Exercise the persisted projection and detailed rollup, record the signed association through the native Card route and read it back in the Card history panel."
@@ -9546,13 +9546,14 @@ files:core:tests/test_workspace_revisions_contract.py,core,tests/test_workspace_
 files:core:tests/testing_kg_registry.py,core,tests/testing_kg_registry.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:uv.lock,core,uv.lock,,MODIFY,M01/R07,Consolidate the Core resolution into the root lock for the single distribution.
 files:core:verification/e2e043_acceptance.py,core,verification/e2e043_acceptance.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:lite:frontend/playwright.root-smoke.config.ts,lite,frontend/playwright.root-smoke.config.ts,,MODIFY,M01/K14,Run the three retained root browser suites against an explicit disposable local runtime.
 files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx,lite,frontend/src/components/architecture/ArchitectureMermaidPreview.tsx,,MODIFY,A1-10,Preview authored Mermaid source in the original architecture editor.
 files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx,lite,frontend/src/components/code-traceability/ScopeProgressPanel.tsx,,MODIFY,M05/M07/A1-05,Show separate recorded implementation and validation in native detail views.
 files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx,lite,frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx,,MODIFY,M13,Exercise the Lite Quickstart while keeping the native Help entry points.
 files:lite:frontend/src/services/__tests__/api.guidelineUnlink.test.ts,lite,frontend/src/services/__tests__/api.guidelineUnlink.test.ts,,MODIFY,K07,Verify the original guideline unlink route and HTTP 204 response.
 files:lite:frontend/src/types/scope-progress.ts,lite,frontend/src/types/scope-progress.ts,,MODIFY,M05/M07/A1-05,Type the scoped progress projection displayed in the existing views.
 files:lite:frontend/tests/e2e/installed-kanban-preservation.spec.ts,lite,frontend/tests/e2e/installed-kanban-preservation.spec.ts,,MODIFY,K11/K14/K15/K16/K17,Exercise native Kanban and Stories plus Spec and Card Activity across archive and restore on the exact tags and installed Lite wheel.
-files:lite:frontend/tests/fixtures/installed-kg-graph.ts,lite,frontend/tests/fixtures/installed-kg-graph.ts,,MODIFY,K01/K09/K14/K17,Open the shipped Board graph on an explicit disposable runtime and supply reproducible graph response fixtures.
+files:lite:frontend/tests/fixtures/installed-kg-graph.ts,lite,frontend/tests/fixtures/installed-kg-graph.ts,,MODIFY,K01/K09/K14/K17,Select the requested Board and open its shipped graph on an explicit disposable runtime.
 files:lite:frontend/tests/fixtures/sigma-canvas.ts,lite,frontend/tests/fixtures/sigma-canvas.ts,,MODIFY,K01/K09/K14/K17,Read native Sigma positions for real pointer input and share the repeatable graph data with the visual suite.
 files:lite:frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png,lite,frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png,,MODIFY,K01/K09/A59,Reference capture of the pinned Community Sigma canvas in dark mode.
 files:lite:frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png,lite,frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png,,MODIFY,K01/K09/A59,Reference capture of the pinned Community Sigma canvas in light mode.
@@ -9570,8 +9571,8 @@ files:lite:src/pulse_lite/inbound/lite_mcp_spec_children.py,lite,src/pulse_lite/
 files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py,lite,src/pulse_lite/inbound/lite_mcp_task_links.py,link_task,MODIFY,M02/R08/K15/K17,Bind the nine native Card traceability targets to Lite relation writes and their atomic receipts.
 files:lite:src/pulse_lite/inbound/lite_mcp_traceability.py,lite,src/pulse_lite/inbound/lite_mcp_traceability.py,read_traceability,MODIFY,M02/R08/K05/K15/K17/A1-11,Expose the native SDLC report and four bounded traceability queries under the same Lite read operation.
 files:lite:src/pulse_lite/inbound/lite_mcp_transition.py,lite,src/pulse_lite/inbound/lite_mcp_transition.py,"save_transition, _submit_validation",MODIFY,M02/R08/K15/K17,Recover native Spec Validation receipts across lifecycle transitions and classify reused validation keys.
-frontend_test_files:community:frontend/explore.spec.ts,community,frontend/explore.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-frontend_test_files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+frontend_test_files:community:frontend/explore.spec.ts,community,frontend/explore.spec.ts,,MODIFY,K01/K02/K14/K16,"Assert the selected Board, default Stories pane and all five stage entries in the shipped application."
+frontend_test_files:community:frontend/explore2.spec.ts,community,frontend/explore2.spec.ts,,MODIFY,K01/K09/K14/K17,"Verify the native Knowledge Graph entry and its four views, then return to the Board with Escape."
 frontend_test_files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,community,frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/src/components/analytics/BugClustersView.test.tsx,community,frontend/src/components/analytics/BugClustersView.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx,community,frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9873,7 +9874,7 @@ frontend_test_files:community:frontend/src/services/research-decisions-api.test.
 frontend_test_files:community:frontend/src/store/__tests__/dashboard.addBoard.test.ts,community,frontend/src/store/__tests__/dashboard.addBoard.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/src/store/__tests__/dashboard.pagination.test.ts,community,frontend/src/store/__tests__/dashboard.pagination.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/src/types/__tests__/resourceGateTypes.designsystem.test.ts,community,frontend/src/types/__tests__/resourceGateTypes.designsystem.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-frontend_test_files:community:frontend/test_kg.spec.ts,community,frontend/test_kg.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+frontend_test_files:community:frontend/test_kg.spec.ts,community,frontend/test_kg.spec.ts,,MODIFY,K01/K09/K14/K17,"Verify the native English Knowledge Graph help, section alignment, and event-driven Spec and Card projection. Record the missing legacy route family separately."
 frontend_test_files:community:frontend/tests/canvas/architecture-margins.spec.ts,community,frontend/tests/canvas/architecture-margins.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/canvas/cognitive-center.spec.ts,community,frontend/tests/canvas/cognitive-center.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/canvas/delivery-evidence.spec.ts,community,frontend/tests/canvas/delivery-evidence.spec.ts,,MODIFY,K01/K15/K17/A1-04/A1-05,"Exercise the persisted projection and detailed rollup, record the signed association through the native Card route and read it back in the Card history panel."

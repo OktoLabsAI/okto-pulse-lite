@@ -1,32 +1,19 @@
-import { test, expect } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { disposableGraphBoard, openKnowledgeGraph } from './tests/fixtures/installed-kg-graph';
 
-test('Explore KG page', async ({ page }) => {
-  await page.goto('http://127.0.0.1:8999');
-  await page.waitForLoadState('networkidle');
-
-  // Look for text containing "Knowledge"
-  const knowledgeElements = await page.getByText(/knowledge/i).all();
-  console.log('Knowledge elements found:', knowledgeElements.length);
-  for (const elem of knowledgeElements) {
-    const text = await elem.textContent();
-    console.log(' -', text?.slice(0, 100));
+test('the Board menu opens the native Knowledge Graph and can return to Stories', async ({ page }, info) => {
+  const graph = await openKnowledgeGraph(page, disposableGraphBoard());
+  const controls = graph.getByRole('navigation', { name: 'Knowledge graph controls' });
+  // The first Graph view waits for the Board's Grafx reader to be prepared.
+  await expect(controls).toBeVisible({ timeout: 50_000 });
+  for (const view of ['Graph', 'Global Discovery', 'Audit Log', 'Privacy']) {
+    await expect(controls.getByRole('button', { name: view, exact: true })).toBeVisible();
   }
+  await expect(graph.getByRole('heading', { name: 'Knowledge Graph is empty' })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('empty-graph.png'), animations: 'disabled' });
 
-  // Try to navigate to a board first, then look for KG
-  const boardButtons = await page.getByRole('button', { name: /my board/i }).all();
-  if (boardButtons.length > 0) {
-    console.log('Clicking My Board button');
-    await boardButtons[0].click();
-    await page.waitForLoadState('networkidle');
-
-    // Now look for KG
-    await page.screenshot({ path: 'board-page.png' });
-
-    const kgButtons = await page.getByText(/kg|knowledge/i).all();
-    console.log('KG elements on board page:', kgButtons.length);
-    for (const elem of kgButtons) {
-      const text = await elem.textContent();
-      console.log(' -', text?.slice(0, 100));
-    }
-  }
+  await page.keyboard.press('Escape');
+  await expect(graph).toBeHidden();
+  await expect(page.getByRole('group', { name: 'Board views' })
+    .getByRole('button', { name: 'Stories', exact: true })).toBeVisible();
 });

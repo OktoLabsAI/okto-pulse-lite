@@ -27,13 +27,17 @@ ADDENDUM_GATE_AUTHORITIES = {
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
 LITE_FRONTEND_ADDITIONS = {
+    "frontend/playwright.root-smoke.config.ts": (
+        "M01/K14",
+        "Run the three retained root browser suites against an explicit disposable local runtime.",
+    ),
     "frontend/tests/e2e/installed-kanban-preservation.spec.ts": (
         "K11/K14/K15/K16/K17",
         "Exercise native Kanban and Stories plus Spec and Card Activity across archive and restore on the exact tags and installed Lite wheel.",
     ),
     "frontend/tests/fixtures/installed-kg-graph.ts": (
         "K01/K09/K14/K17",
-        "Open the shipped Board graph on an explicit disposable runtime and supply reproducible graph response fixtures.",
+        "Select the requested Board and open its shipped graph on an explicit disposable runtime.",
     ),
     "frontend/tests/fixtures/sigma-canvas.ts": (
         "K01/K09/K14/K17",
@@ -2642,6 +2646,18 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/kanban/KanbanBoard.tsx"): (
         "K01/A62", "Keep open-state focus management separate from authorization for Board delivery readiness reads.",
+    ),
+    ("community", "frontend/explore.spec.ts"): (
+        "K01/K02/K14/K16",
+        "Assert the selected Board, default Stories pane and all five stage entries in the shipped application.",
+    ),
+    ("community", "frontend/explore2.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Verify the native Knowledge Graph entry and its four views, then return to the Board with Escape.",
+    ),
+    ("community", "frontend/test_kg.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Verify the native English Knowledge Graph help, section alignment, and event-driven Spec and Card projection. Record the missing legacy route family separately.",
     ),
     ("community", "frontend/tests/e2e/delivery-readiness.spec.ts"): (
         "K01/A62", "Exercise persisted readiness, native evidence navigation and accessibility through the current Kanban and Coverage flows.",

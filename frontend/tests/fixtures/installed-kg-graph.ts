@@ -9,7 +9,7 @@ export function disposableGraphBoard() {
   return board!;
 }
 
-export async function openKnowledgeGraph(page: Page, board: string) {
+export async function openFixtureBoard(page: Page, board: string) {
   const response = await page.request.get(`/api/v1/boards/${board}`);
   expect(response.ok()).toBe(true);
   const selected = await response.json();
@@ -23,7 +23,13 @@ export async function openKnowledgeGraph(page: Page, board: string) {
     }));
   });
   await page.goto('/?accept_terms=1');
+  await expect(page.getByRole('group', { name: 'Board views' })).toBeVisible();
   await page.getByRole('button', { name: selected.name, exact: true }).click();
+  await expect(page.getByRole('banner').getByText(`/ ${selected.name}`, { exact: true })).toBeVisible();
+}
+
+export async function openKnowledgeGraph(page: Page, board: string) {
+  await openFixtureBoard(page, board);
   const header = page.getByRole('banner');
   await header.getByRole('button').filter({ has: page.locator('svg.lucide-menu') }).click();
   await header.getByRole('button', { name: 'Knowledge Graph', exact: true }).click();

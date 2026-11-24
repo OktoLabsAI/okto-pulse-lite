@@ -1,118 +1,114 @@
-import { test, expect } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+import { expect, test, type APIResponse, type Page } from '@playwright/test';
+import { disposableGraphBoard, openKnowledgeGraph } from './tests/fixtures/installed-kg-graph';
+import type { KGEdge, KGNode } from './src/types/knowledge-graph';
 
-const BOARD_ID = '5a4dc9a3-ae4d-486e-a3fa-e0c95fee9b50';
-const BASE = 'http://127.0.0.1:8999';
-
-async function navigateToKG(page) {
-  await page.goto(BASE);
-  await page.waitForLoadState('networkidle');
-
-  const myBoardButton = page.getByRole('button', { name: /my board/i });
-  if (await myBoardButton.isVisible()) {
-    await myBoardButton.click();
-    await page.waitForLoadState('networkidle');
-  }
-
-  const menuButtons = await page.locator('.btn.btn-secondary').all();
-  if (menuButtons.length >= 2) {
-    await menuButtons[1].click();
-    await page.waitForTimeout(500);
-  }
-
-  const kgButton = page.getByText('Knowledge Graph', { exact: true });
-  await expect(kgButton).toBeVisible({ timeout: 5000 });
-  await kgButton.click();
-  await page.waitForTimeout(2000);
+async function openGraphHelp(page: Page) {
+  const graph = await openKnowledgeGraph(page, disposableGraphBoard());
+  await graph.getByRole('button', { name: 'Learn How It Works' }).click();
+  const help = graph.getByTestId('kg-help-modal');
+  await expect(help.getByRole('heading', { name: 'Knowledge Graph Help' })).toBeVisible();
+  return help;
 }
 
-test.describe('Knowledge Graph', () => {
-  test('should display KG help modal in English', async ({ page }) => {
-    await navigateToKG(page);
+test('empty Board opens the English Knowledge Graph help', async ({ page }) => {
+  const help = await openGraphHelp(page);
+  const overview = help.getByTestId('kg-help-content-overview');
+  for (const name of ['What is the Knowledge Graph?', 'Why bother?', 'Who is this for?']) {
+    await expect(overview.getByRole('heading', { name, exact: true })).toBeVisible();
+  }
+  await help.getByRole('button', { name: 'Close help' }).click();
+  await expect(help).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Learn How It Works' })).toBeVisible();
+});
 
-    // "Learn How It Works" may be in EmptyState OR we need to check the modal directly
-    const learnButton = page.getByRole('button', { name: /learn how it works/i });
-    const isEmptyState = await learnButton.isVisible().catch(() => false);
+test('Knowledge Graph help section headers share the same left edge', async ({ page }, info) => {
+  const help = await openGraphHelp(page);
+  const sections = [
+    ['overview', 'Overview'],
+    ['node-types', 'Node Types'],
+    ['connection-types', 'Connection Types'],
+    ['consolidation-process', 'Consolidation Process'],
+    ['how-to-explore', 'How to Explore'],
+  ];
+  const leftEdges: number[] = [];
+  for (const [id, name] of sections) {
+    await help.getByTestId(`kg-help-nav-${id}`).click();
+    await expect(help.getByTestId(`kg-help-content-${id}`)).toBeVisible();
+    const heading = help.getByRole('heading', { name, exact: true, level: 3 });
+    await expect(heading).toBeVisible();
+    leftEdges.push(await heading.evaluate(element => element.getBoundingClientRect().left));
+  }
+  expect(Math.max(...leftEdges) - Math.min(...leftEdges)).toBeLessThanOrEqual(1);
+  await help.screenshot({ path: info.outputPath('graph-help.png'), animations: 'disabled' });
+});
 
-    if (!isEmptyState) {
-      // KG has data — skip this test (modal is only accessible from EmptyState)
-      test.skip();
-      return;
-    }
+test('v0.4.3 historical-consolidation route assumptions are absent', async ({ page }) => {
+  const board = disposableGraphBoard();
+  const response = await page.request.get('/openapi.json');
+  expect(response.status()).toBe(200);
+  const schema = await response.json();
+  const oldRoutes = Object.keys(schema.paths).filter(path => path.includes('/historical-consolidation/'));
+  expect(oldRoutes).toEqual([]);
+  await expect((await page.request.get(`/api/v1/kg/boards/${board}/historical-consolidation/progress`))
+    .status()).toBe(404);
 
-    await learnButton.click();
-    await page.waitForSelector('[class*="fixed inset-0"]', { state: 'visible' });
+  const graph = await openKnowledgeGraph(page, board);
+  await expect(graph.getByRole('status').getByRole('button', { name: 'Learn How It Works' })).toBeVisible();
+  await expect(graph.getByRole('progressbar')).toHaveCount(0);
+});
 
-    await expect(page.getByText('What is Knowledge Graph?')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'How It Works' })).toBeVisible();
-    await expect(page.getByText('Graph Entities')).toBeVisible();
-    await expect(page.getByText('AI Agent Integration')).toBeVisible();
-    await expect(page.getByText('Getting Started')).toBeVisible();
+async function readJson(response: APIResponse, status: number) {
+  expect(response.status(), response.url()).toBe(status);
+  return response.json();
+}
 
-    await expect(page.getByText('O que é Knowledge Graph?')).not.toBeVisible();
-    await expect(page.getByText('Como Funciona')).not.toBeVisible();
+test('native consolidation projects a Card and its parent Spec into the Board graph', async ({ page }, info) => {
+  test.setTimeout(260_000);
+  disposableGraphBoard();
 
-    await page.keyboard.press('Escape');
+  const { id: board } = await readJson(await page.request.post('/api/v1/boards', {
+    data: { name: `Projection fixture ${randomUUID()}` },
+    timeout: 90_000,
+  }), 201);
+  const boardPath = `/api/v1/boards/${board}`;
+  expect((await page.request.post(`${boardPath}/runtime/activate`, { timeout: 60_000 })).status()).toBe(200);
+  const specTitle = 'Projection fixture Spec';
+  const cardTitle = 'Projection fixture Card';
+  const spec = await readJson(await page.request.post(`${boardPath}/specs`, {
+    data: { title: specTitle, delivery_context: 'greenfield' },
+  }), 201);
+  const { card } = await readJson(await page.request.post(`${boardPath}/cards`, {
+    data: { title: cardTitle, spec_id: spec.id, card_type: 'normal' },
+  }), 201);
+
+  const graphPath = `/api/v1/kg/boards/${board}/graph?graph_layer=all&limit=50`;
+  await expect(async () => {
+    const payload: { nodes: KGNode[]; edges: KGEdge[]; metadata: { edge_read_status: string } } =
+      await readJson(await page.request.get(graphPath), 200);
+    expect(payload.metadata.edge_read_status).toBe('ok');
+    const specNode = payload.nodes.find(node => node.source_artifact_ref === `spec:${spec.id}`);
+    const cardNode = payload.nodes.find(node => node.source_artifact_ref === `card:${card.id}`);
+    expect(specNode).toMatchObject({ title: specTitle, node_type: 'Entity', graph_layer: 'working' });
+    expect(cardNode).toMatchObject({ title: cardTitle, node_type: 'Entity', graph_layer: 'working' });
+    expect(payload.edges).toContainEqual(expect.objectContaining({
+      source: cardNode?.id, target: specNode?.id, edge_type: 'belongs_to',
+    }));
+  }).toPass({ timeout: 120_000, intervals: [1000, 2500, 5000] });
+
+  // Exercise the production accessible renderer with the same native graph data.
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (contextId: string, ...options: unknown[]) {
+      return /webgl/i.test(contextId) ? null : Reflect.apply(getContext, this, [contextId, ...options]);
+    } as typeof getContext;
   });
-
-  test('should have properly aligned section headers', async ({ page }) => {
-    await navigateToKG(page);
-
-    const learnButton = page.getByRole('button', { name: /learn how it works/i });
-    const isEmptyState = await learnButton.isVisible().catch(() => false);
-
-    if (!isEmptyState) {
-      test.skip();
-      return;
-    }
-
-    await learnButton.click();
-    await page.waitForSelector('[class*="fixed inset-0"]', { state: 'visible' });
-
-    for (const section of ['What is Knowledge Graph?', 'Graph Entities', 'AI Agent Integration']) {
-      await expect(page.getByText(section)).toBeVisible();
-    }
-
-    const stepDivs = page.locator('.flex.items-start.gap-3 > div.text-left');
-    const stepCount = await stepDivs.count();
-    expect(stepCount).toBe(3);
-
-    await page.screenshot({ path: 'kg-modal-english.png' });
-    await page.keyboard.press('Escape');
-  });
-
-  test('should have consolidated graph nodes from historical specs', async ({ page }) => {
-    // Verify that the graph API has nodes (from historical consolidation worker)
-    const resp = await page.request.get(`${BASE}/api/v1/kg/boards/${BOARD_ID}/stats`);
-    const stats = await resp.json();
-
-    // The worker should have processed the 3 done specs
-    const totalNodes = Object.values(stats.node_counts_by_type as Record<string, number>)
-      .reduce((a: number, b: number) => a + b, 0);
-    expect(totalNodes).toBeGreaterThanOrEqual(3);
-
-    // Navigate to KG page and verify it shows the graph (not empty state)
-    await navigateToKG(page);
-
-    // The graph view should render (no empty state)
-    // EmptyState has role="status" — verify it's absent
-    await expect(page.locator('[role="status"]')).not.toBeVisible({ timeout: 5000 });
-
-    // Take screenshot
-    await page.screenshot({ path: 'kg-graph-with-nodes.png' });
-  });
-
-  test('should show progress bar when historical consolidation is running', async ({ page }) => {
-    // Cancel existing and re-queue to see progress bar
-    await page.request.post(`${BASE}/api/v1/kg/boards/${BOARD_ID}/historical-consolidation/cancel`);
-    await page.request.post(`${BASE}/api/v1/kg/boards/${BOARD_ID}/historical-consolidation/start`);
-
-    // Check progress endpoint
-    const resp = await page.request.get(`${BASE}/api/v1/kg/boards/${BOARD_ID}/historical-consolidation/progress`);
-    const progress = await resp.json();
-    expect(progress.enabled).toBe(true);
-    expect(progress.total).toBeGreaterThanOrEqual(3);
-
-    // Take screenshot of final state
-    await page.screenshot({ path: 'kg-historical-progress.png' });
-  });
+  const graph = await openKnowledgeGraph(page, board);
+  const all = graph.getByRole('group', { name: 'Graph type filter' }).getByRole('button', { name: 'All', exact: true });
+  await all.click();
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  const nodes = graph.getByTestId('kg-webgl-fallback');
+  await expect(nodes.getByRole('button', { name: `${specTitle} Entity`, exact: true })).toBeVisible();
+  await expect(nodes.getByRole('button', { name: `${cardTitle} Entity`, exact: true })).toBeVisible();
+  await page.screenshot({ path: info.outputPath('projected-graph.png'), animations: 'disabled' });
 });

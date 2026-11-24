@@ -339,6 +339,16 @@ dark references generated from the pinned Community build.
 · [Tooltip](output/playwright/r5-sigma-interactions/lite/sigma-tooltip.png)
 · [Paired verification](inventory/r5-sigma-interactions-and-snapshots.json).
 
+Chromium verified Board selection, the five stage controls, Knowledge Graph
+navigation and all five English Help section headings in both editions.
+The native worker projected a Spec and its linked Card from separately
+created REST fixtures. Selecting All in the shipped graph displayed both
+entities in its accessible list with WebGL disabled in the browser.
+[Board capture](output/playwright/r5-root-frontend/lite/home-board.png) ·
+[Help capture](output/playwright/r5-root-frontend/lite/graph-help.png) ·
+[Projected graph](output/playwright/r5-root-frontend/lite/projected-graph.png) ·
+[Paired verification](inventory/r5-root-frontend-verification.json).
+
 The paired Chromium scenario exercised archive and restore from the Specs
 list, including Show archived. Activity preserved the previous and current
 values for the Spec description and the Card title. The Spec's older markup

@@ -1,0 +1,22 @@
+<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="22.435296">
+<testsuite name="graph-empty-states.spec.ts" timestamp="2026-11-24T09:54:01.377Z" hostname="chromium" tests="3" failures="0" skipped="0" time="8.055" errors="0">
+<testcase name="filtered-empty state shows when every node is filtered out (AC-19)" classname="graph-empty-states.spec.ts" time="3.299">
+</testcase>
+<testcase name="empty-yet state renders when the board has no nodes (AC-19)" classname="graph-empty-states.spec.ts" time="2.875">
+</testcase>
+<testcase name="error state exposes Retry and re-runs the fetch (AC-20)" classname="graph-empty-states.spec.ts" time="1.881">
+</testcase>
+</testsuite>
+<testsuite name="graph-filters.spec.ts" timestamp="2026-11-24T09:54:01.377Z" hostname="chromium" tests="2" failures="0" skipped="0" time="4.613" errors="0">
+<testcase name="edge chip toggle hides only the targeted edge type (AC-5)" classname="graph-filters.spec.ts" time="2.518">
+</testcase>
+<testcase name="minimum relevance filters nodes in real time (AC-6)" classname="graph-filters.spec.ts" time="2.095">
+</testcase>
+</testsuite>
+<testsuite name="graph-pagination.spec.ts" timestamp="2026-11-24T09:54:01.377Z" hostname="chromium" tests="2" failures="0" skipped="0" time="4.084" errors="0">
+<testcase name="changing node-limit dropdown refetches and updates node count (AC-9)" classname="graph-pagination.spec.ts" time="1.945">
+</testcase>
+<testcase name="Load More appends a page once and hides when the cursor is exhausted (AC-17)" classname="graph-pagination.spec.ts" time="2.139">
+</testcase>
+</testsuite>
+</testsuites>

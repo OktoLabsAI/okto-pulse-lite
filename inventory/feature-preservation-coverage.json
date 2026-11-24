@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30352,
+  "total_inventory": 30353,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26367,
-    "MODIFY": 3982,
+    "KEEP": 26361,
+    "MODIFY": 3989,
     "REMOVE": 3
   },
   "surfaces": {
@@ -20651,12 +20651,16 @@
       "evidence": []
     },
     "files:community:frontend/explore.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
     },
     "files:community:frontend/explore2.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
     },
     "files:community:frontend/index.html": {
       "disposition": "KEEP",
@@ -25451,8 +25455,10 @@
       "evidence": []
     },
     "files:community:frontend/test_kg.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
     },
     "files:community:frontend/tests/canvas/architecture-margins.spec.ts": {
       "disposition": "KEEP",
@@ -41959,6 +41965,12 @@
       "disposition": "KEEP",
       "evidence": []
     },
+    "files:lite:frontend/playwright.root-smoke.config.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
+    },
     "files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": {
       "disposition": "MODIFY",
       "evidence": [
@@ -42003,7 +42015,8 @@
     "files:lite:frontend/tests/fixtures/installed-kg-graph.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-browser-and-registry-verification.json"
+        "inventory/r5-graph-browser-and-registry-verification.json",
+        "inventory/r5-root-frontend-verification.json"
       ]
     },
     "files:lite:frontend/tests/fixtures/sigma-canvas.ts": {
@@ -42135,12 +42148,16 @@
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/explore2.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx": {
       "disposition": "KEEP",
@@ -44255,8 +44272,10 @@
       ]
     },
     "frontend_test_files:community:frontend/test_kg.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-root-frontend-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/canvas/architecture-margins.spec.ts": {
       "disposition": "KEEP",

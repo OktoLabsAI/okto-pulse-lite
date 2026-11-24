@@ -2248,9 +2248,19 @@ the graph within the two-second assertion. Apply returned the sync
 indicator to Live. The light and dark WebGL captures each passed against
 new references captured on the pinned Community build. The comparison
 used the original 1% limit and a fixed number of real layout iterations.
-The inventory links functional evidence to 325 of 330 pinned frontend test
-files and baseline diagnosis to two more. A92 remains open.
 [Sigma interactions and visual evidence](inventory/r5-sigma-interactions-and-snapshots.json).
+
+The three root frontend test files passed six Chromium cases in both editions.
+The cases cover the five Board stages, graph menu and Escape navigation,
+English Help and alignment, and a persisted Spec and Card projected by the
+native consolidation worker. The graph REST response preserved both source
+references and the Card-to-Spec `belongs_to` edge. The browser displayed the
+same entities in the native accessible node list. The old historical
+consolidation start, cancel and progress routes are recorded as
+`NOT_IN_BASELINE` using the pinned source, OpenAPI and a progress request.
+The inventory links functional evidence to 328 of 330 pinned frontend test
+files and a baseline diagnosis to the other two. A92 remains open.
+[Paired root frontend evidence](inventory/r5-root-frontend-verification.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not
