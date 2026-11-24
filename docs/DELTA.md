@@ -527,6 +527,12 @@ both Lite mutation tools and the new read profile for archived work.
 `GET /specs/{id}/validation-cycle` and the Lite writer use the same
 validation summary calculation.
 
+`pulse_transition` delegates Spec Validation receipt lookup and admission
+to the native writer after checking the current outer revision. The
+writer can recover a recorded conclusion from Validated. A fresh
+submission still needs an eligible lifecycle state. A validation key
+reused with different contents returns a non-retryable conflict.
+
 The Lite create path inherits effective Knowledge from the Refinement or
 its eligible ancestor as native versioned snapshots. The Spec writer
 preserves the existing Resource Gate and native

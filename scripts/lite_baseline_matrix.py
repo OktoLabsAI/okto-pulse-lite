@@ -1072,6 +1072,10 @@ LITE_MCP_FILE_DELTAS = {
         "_requirement, _scenario, _decision", "M02/R08/K05/K15/K17/A1-04",
         "Preserve native saturation, structured changes, scenario evidence invalidation and Decision totals in Lite receipts.",
     ),
+    "src/pulse_lite/inbound/lite_mcp_transition.py": (
+        "save_transition, _submit_validation", "M02/R08/K15/K17",
+        "Recover native Spec Validation receipts across lifecycle transitions and classify reused validation keys.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
         "LiteToolError", "M02/K09/K17/A1-08",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",

@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30345,
+  "total_inventory": 30346,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26424,
-    "MODIFY": 3918,
+    "MODIFY": 3919,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42035,6 +42035,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-traceability-report-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_transition.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "tests/test_lite_completion.py"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {

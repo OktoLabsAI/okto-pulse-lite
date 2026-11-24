@@ -316,7 +316,16 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             stale_validation["expected_head_revision"] = low_confidence["expected_head_revision"]
             stale = await transition("spec", "ready-to-start", "validate", "stale-quality", current_revision,
                                      spec_validation=stale_validation)
-            assert stale.structuredContent["error"]["details"]["reason"] == "spec_validation_source_changed"
+            assert stale.isError
+            stale_error = stale.structuredContent["error"]
+            assert stale_error["code"] == "CONFLICT" and stale_error["retryable"] is True
+            assert stale_error["details"]["reason"] == "spec_validation_source_changed"
+
+            current_revision, reused_key = await spec_validation_payload("low-quality")
+            reused = await transition("spec", "ready-to-start", "validate", "native-key-reused", current_revision,
+                                      spec_validation=reused_key)
+            assert reused.isError
+            reused_error = reused.structuredContent["error"]
 
             current_revision, current_validation = await spec_validation_payload(
                 "current-quality", decomposition=decomposition_payload(),
@@ -326,13 +335,36 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert not validated.isError, validated.content
             assert validated.structuredContent["state"] == "validated"
             assert validated.structuredContent["spec_validation"]["planning_result"] == "ready"
+            recovered = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
+                                         validated.structuredContent["revision"], spec_validation=current_validation)
+            assert {
+                "validation_key_conflict": (reused_error["code"], reused_error["retryable"], reused_error["details"]["reason"]),
+                "receipt_recovery": (recovered.isError, recovered.structuredContent.get("state")),
+            } == {
+                "validation_key_conflict": ("CONFLICT", False, "spec_validation_request_changed"),
+                "receipt_recovery": (False, "validated"),
+            }
+            assert recovered.structuredContent == validated.structuredContent
+            revision, new_validation = await spec_validation_payload("validated-new-native")
+            blocked_new = await transition("spec", "ready-to-start", "validate", "validated-new-request",
+                                           revision, spec_validation=new_validation)
+            assert blocked_new.isError
+            assert blocked_new.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            assert blocked_new.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_not_ready"
             planned = await transition("spec", "ready-to-start", "start", "start-from-review")
             assert not planned.isError, planned.content
             assert planned.structuredContent["state"] == "in_progress"
             assert planned.structuredContent["revision"] == (await guide("spec", "ready-to-start"))["transition_revision"]
+            replay = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
+                                      validated.structuredContent["revision"], spec_validation=current_validation)
+            assert not replay.isError and replay.structuredContent == recovered.structuredContent
             async with factory.begin() as session:
                 spec = await session.get(Spec, "ready-to-start")
                 assert [(v["head_revision"], v["reviewer_id"]) for v in spec.validations] == [(1, "owner"), (2, "owner")]
+                for request_id in ("native-key-reused", "validated-new-request"):
+                    assert await session.get(LiteMutationReceiptRow, (
+                        "work", "agent", "owner", "pulse_transition", request_id,
+                    )) is None
                 first, second = spec.validations
                 assert first["pinpoints"][0]["excerpt"] == pinpoint["excerpt"]
                 assert first["pinpoints"][0]["anchor_snapshot"]["text"] == pinpoint["excerpt"]

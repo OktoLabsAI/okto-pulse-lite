@@ -110,14 +110,14 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     if await transition_revision(target, uow) != expected:
         raise LiteMutationConflict("transition_revision_changed")
 
-    destination = _destination(target, arguments["action"])
     validation = None
     if "spec_validation" in arguments:
+        # The native writer checks its receipt before applying the gates for a new submission.
         validation = await _submit_validation(target, arguments["spec_validation"], actor, uow)
         entity = await _load_target_entity(uow, "spec", target.entity.id)
         updated = replace(target, entity=entity, spec=entity)
     else:
-        fields = {"status": destination, **arguments.get("report", {})}
+        fields = {"status": _destination(target, arguments["action"]), **arguments.get("report", {})}
         if "reason" in arguments:
             fields["cancellation_reason"] = arguments["reason"]
         updated = await _apply_move(target, fields, actor, uow)
@@ -181,7 +181,10 @@ async def _submit_validation(target: _Target, data: dict, actor: ActorContext, u
     except (SpecValidationEditionConflict, SpecValidationVersionConflict, SpecPlanningManifestConflict) as exc:
         raise LiteMutationConflict("spec_validation_source_changed") from exc
     except SpecValidationIdempotencyConflict as exc:
-        raise LiteMutationConflict("spec_validation_request_changed") from exc
+        raise LiteToolError(
+            "CONFLICT", "spec_validation_request_changed",
+            "Use a new validation idempotency key for different contents.",
+        ) from exc
     except ValueError as exc:
         if isinstance(exc, SpecValidationGateNotReady) and exc.details.get("reason") in {
             "head_revision_conflict", "lifecycle_fence_conflict",

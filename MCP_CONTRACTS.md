@@ -407,6 +407,14 @@ receipt. The response gives the new state, the next transition revision
 and any visible gates. Repeat an identical request with the same
 `request_id` to recover its response, including after a later move.
 
+If you have the original native Spec Validation submission but its Lite
+`request_id` is unavailable, read the current `transition_revision` first.
+Send a new outer `request_id` with that revision and the original
+`spec_validation` object, including its original fences and
+`idempotency_key`. For a changed submission, use a new validation key.
+Reusing the validation key with changed contents returns a non-retryable
+`CONFLICT`.
+
 Use the native REST `/move` route to pass a destination status explicitly,
 reposition a Card, or send a partial execution report. The route uses the
 current lifecycle registry. To record Ideation scope scores and their
