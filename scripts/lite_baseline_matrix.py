@@ -86,6 +86,7 @@ BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.jso
 BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verification.json"
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
+IMPACT_EVIDENCE_BOARD_EVIDENCE = "inventory/r5-impact-evidence-board-verification.json"
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 GATE_TEST_EVIDENCE = {
@@ -106,6 +107,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
     "board_setting:max_scenarios_per_card": SCENARIO_LIMIT_BOARD_EVIDENCE,
+    "board_setting:impact_evidence_mode": IMPACT_EVIDENCE_BOARD_EVIDENCE,
     "board_setting:lint_languages": LINT_LANGUAGE_BOARD_EVIDENCE,
     "board_setting:skip_cognitive_consolidation": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
     "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,

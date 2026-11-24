@@ -1992,6 +1992,18 @@ passed 65 Core cases and 31 delivery, decision review and public MCP cases.
 A16 remains partial across the full set of effective gate decisions.
 [Board Settings runtime evidence](inventory/r5-board-settings-runtime-verification.json).
 
+Chromium saved Require for the execution report impact policy and reopened
+the same selection after a fresh server start. A report without impact
+returned HTTP 409 with `impact_evidence_required` and preserved the Card.
+The Board in Off accepted the same report. On the Require Board, an
+invalid repository value returned HTTP 422 and a valid impact section
+allowed the same Card to enter Validation. The stored evidence retained
+the authored file entry. Advisory allowed the report and recorded one
+`impact_evidence_missing` activity event. Off allowed it without that event.
+The mode controls and typed setting matched the pinned baseline.
+The focused source suites passed 59 Core and 37 Community cases.
+[Impact evidence policy verification](inventory/r5-impact-evidence-board-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

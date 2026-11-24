@@ -8371,7 +8371,8 @@
     "board_setting:impact_evidence_mode": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-impact-evidence-board-verification.json"
       ]
     },
     "board_setting:kg_query_timeout_ms": {
