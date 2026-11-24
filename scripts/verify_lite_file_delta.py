@@ -161,6 +161,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--check", action="store_true", help="Fail on unreviewed KEEP or namespace changes and stale file reviews.",
+    )
     args = parser.parse_args()
     result = verify(args.candidate)
     if args.output:
@@ -172,6 +175,12 @@ def main() -> None:
         "verified_file_reviews": len(result["verified_file_review_ids"]),
         "stale_file_reviews": len(result["stale_file_review_ids"]),
     }))
+    if args.check and any(result[key] for key in (
+        "keep_files_requiring_review",
+        "m01_files_requiring_review_beyond_namespace_rewrite",
+        "stale_file_review_ids",
+    )):
+        raise SystemExit("The pinned file audit found unreviewed changes or stale evidence.")
 
 
 if __name__ == "__main__":

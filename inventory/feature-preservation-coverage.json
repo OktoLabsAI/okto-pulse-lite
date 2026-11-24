@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30355,
+  "total_inventory": 30358,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26361,
-    "MODIFY": 3991,
+    "MODIFY": 3994,
     "REMOVE": 3
   },
   "surfaces": {
@@ -18259,7 +18259,9 @@
     },
     "files:community:.github/workflows/ci.yml": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-pinned-file-delta.json"
+      ]
     },
     "files:community:.github/workflows/claude-code-review.yml": {
       "disposition": "KEEP",
@@ -42118,6 +42120,24 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-about-scroll-verification.json"
+      ]
+    },
+    "files:lite:scripts/lite_baseline_matrix.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-inventory-consistency.json"
+      ]
+    },
+    "files:lite:scripts/verify_lite_file_delta.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-pinned-file-delta.json"
+      ]
+    },
+    "files:lite:scripts/verify_lite_inventory.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-inventory-consistency.json"
       ]
     },
     "files:lite:src/core/kg/cognitive_pending_list.py": {

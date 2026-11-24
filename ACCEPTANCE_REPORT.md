@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,355 classified IDs.
+The inventory and coverage index contain the same 30,358 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -82,6 +82,12 @@ the behavioral and cross-surface evidence.
 [Pinned file delta audit](inventory/r5-pinned-file-delta.json).
 [File review and targeted verification](inventory/r5-m01-file-review.json).
 [Current embedded frontend evidence](inventory/r5-current-embedded-frontend-verification.json).
+
+The CI job now fetches both pinned upstream tags and runs the Git file
+audit in strict mode. It passed on the committed candidate. Three isolated
+mode changes triggered the expected failures for a KEEP file, an M01 file
+and a previously reviewed file. Each run retained its diagnostic report.
+[Strict file audit evidence](inventory/r5-pinned-file-delta.json).
 
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses

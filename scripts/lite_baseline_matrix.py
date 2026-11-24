@@ -1110,7 +1110,19 @@ GUIDELINE_COMPAT_REST_DELTAS = {
         "M02/R08/A1-12", "Treat omitted expires_at as the native nullable default on waiver requests.",
     ),
 }
-LITE_MCP_FILE_DELTAS = {
+LITE_FILE_DELTAS = {
+    "scripts/lite_baseline_matrix.py": (
+        "build_matrix, write_matrix", "M01/A03/A04/A68/A92",
+        "Generate authoritative classifications and preserve declared addendum evidence when rebuilding the coverage index.",
+    ),
+    "scripts/verify_lite_file_delta.py": (
+        "verify, main", "M01/A04/A92",
+        "Audit pinned Git modes and blobs and fail CI on unreviewed KEEP and namespace changes or stale file reviews.",
+    ),
+    "scripts/verify_lite_inventory.py": (
+        "verify", "M01/A03/A04/A68/A92",
+        "Verify matrix and inventory consistency, including pinned addendum paths and required evidence links.",
+    ),
     "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
         "thread_records, recall_progress", "M02/M05/R08/K12/K15/K17",
         "Read stored timestamps for conversation revisions and recover the original Spec binding of a committed progress receipt.",
@@ -3364,7 +3376,7 @@ FILE_DELTAS = {
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
     ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
-    ("community", ".github/workflows/ci.yml"): ("M01/R07", "Validate the census and matrix, exercise merged sources and run F16 from the installed Lite wheel."),
+    ("community", ".github/workflows/ci.yml"): ("M01/R07/A04/A92", "Validate the census and matrix, audit the candidate against both pinned Git trees, and exercise the merged sources and installed Lite wheel."),
     ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Gate the Lite wheel and image on the same tag, including installed F16, the Lite MCP contract and cold startup."),
     ("community", "tests/test_release_artifact_gate.py"): ("M01/R07", "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow."),
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): ("M01/R07", "Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification."),
@@ -4192,7 +4204,7 @@ def build_matrix(
         "authority": KG_COGNITIVE_PENDING_LIST_DELTA[0],
         "justification": KG_COGNITIVE_PENDING_LIST_DELTA[1],
     })
-    for path, (symbol, authority, justification) in LITE_MCP_FILE_DELTAS.items():
+    for path, (symbol, authority, justification) in LITE_FILE_DELTAS.items():
         matrix.append({
             "id": f"files:lite:{path}", "repository": "lite", "path": path, "symbol": symbol,
             "disposition": "MODIFY", "authority": authority, "justification": justification,

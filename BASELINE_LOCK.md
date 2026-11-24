@@ -70,13 +70,15 @@ python -B scripts/lite_baseline_contracts.py --snapshots <snapshots>
 node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
 python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
 python -B scripts/verify_lite_inventory.py
-python -B scripts/verify_lite_file_delta.py --candidate HEAD
+python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
 ```
 
 The matrix generator derives the REST dispositions from the reviewed rules
 and writes them to the route inventory. The CI verifier replays the
 classifications from the checked-in inventories and compares each row's
 disposition, authority and justification.
+CI fetches the pinned tags and checks the candidate Git tree for KEEP changes,
+unreviewed namespace changes and stale file reviews.
 
 The source census replay uses Python 3.13.1 and the UI census uses TypeScript
 5.6.3 from the frontend lock. The Python AST printer varies the formatting of

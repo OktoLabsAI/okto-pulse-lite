@@ -609,5 +609,45 @@
       }
     ],
     "scope": "Compare test sources after the recorded namespace rewrite. This review classified edits and found no removed test declarations in these 34 files."
+  },
+  "ci_check": {
+    "baseline_candidate": "03d55fccb35292bad173547784d4b4a12e08b784",
+    "sources": {
+      ".github/workflows/ci.yml": "a6e230de67ddccad6cca175ecc9e18959559b051",
+      "scripts/verify_lite_file_delta.py": "2df0c86f20e5a976efb0a9fa7a8875020449ef67"
+    },
+    "committed_candidate_exit_code": 0,
+    "pinned_files": 5338,
+    "verified_file_reviews": 84,
+    "negative_controls": {
+      "keep_mode_changed": {
+        "baseline_candidate": "03d55fccb35292bad173547784d4b4a12e08b784",
+        "isolated_commit": "67eec373f8888ba1be37b6c375e988abd7942f86",
+        "file_id": "files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx",
+        "only_git_mode_changed": true,
+        "check_exit_code": 1,
+        "report_field": "keep_files_requiring_review",
+        "report_sha256": "8fc56378c74cea02cbd40a19716e9ec176e75bc8e4eb17a8d06ec712589a6bee"
+      },
+      "namespace_review_missing": {
+        "baseline_candidate": "03d55fccb35292bad173547784d4b4a12e08b784",
+        "isolated_commit": "19d8bf5a01335f4d722085ae3aefe595c9fa51f3",
+        "file_id": "files:core:src/okto_pulse/core/__init__.py",
+        "only_git_mode_changed": true,
+        "check_exit_code": 1,
+        "report_field": "m01_files_requiring_review_beyond_namespace_rewrite",
+        "report_sha256": "b29eb8d9af52c2a44881c7b03944dfeea7afa329f561e3978ca2e12689669409"
+      },
+      "stale_review": {
+        "baseline_candidate": "03d55fccb35292bad173547784d4b4a12e08b784",
+        "isolated_commit": "3796582695eb6e98102020c781e5ddce5b662942",
+        "file_id": "files:core:src/okto_pulse/core/application/use_cases/admin_catalog.py",
+        "only_git_mode_changed": true,
+        "check_exit_code": 1,
+        "report_field": "stale_file_review_ids",
+        "report_sha256": "faaec386151b8268ce1f28756c0ea5242b32dc1a3128c31c2ef0ef6804e9ca13"
+      }
+    },
+    "scope": "Strict CLI behavior on one real candidate and three isolated Git-mode changes created through a separate index. Each negative control preserved its report."
   }
 }
