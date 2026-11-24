@@ -342,6 +342,59 @@
             }
           },
           {
+            "required": [
+              "filter"
+            ],
+            "properties": {
+              "entity_type": {
+                "const": "resource"
+              },
+              "limit": {
+                "default": 50
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "parent_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "parent_type": {
+                    "type": "string",
+                    "enum": [
+                      "story",
+                      "ideation",
+                      "refinement",
+                      "spec",
+                      "card"
+                    ]
+                  },
+                  "resource_type": {
+                    "const": "mockup"
+                  },
+                  "screen_type": {
+                    "type": "string"
+                  },
+                  "include_content": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "parent_id",
+                  "parent_type",
+                  "resource_type"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "cursor"
+              ]
+            }
+          },
+          {
             "required": [],
             "properties": {
               "entity_type": {
@@ -650,8 +703,25 @@
                   "required": [
                     "mime_type"
                   ]
+                },
+                {
+                  "required": [
+                    "screen_type"
+                  ]
+                },
+                {
+                  "required": [
+                    "include_content"
+                  ]
                 }
               ]
+            },
+            "properties": {
+              "parent_type": {
+                "not": {
+                  "const": "story"
+                }
+              }
             }
           }
         },
@@ -779,6 +849,7 @@
         "parent_type": {
           "type": "string",
           "enum": [
+            "story",
             "ideation",
             "refinement",
             "spec",
@@ -795,6 +866,12 @@
         },
         "mime_type": {
           "type": "string"
+        },
+        "screen_type": {
+          "type": "string"
+        },
+        "include_content": {
+          "type": "boolean"
         },
         "include_inactive": {
           "type": "boolean"

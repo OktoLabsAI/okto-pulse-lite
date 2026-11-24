@@ -41719,7 +41719,8 @@
         "inventory/r5-spec-detail-transport-parity.json",
         "inventory/r5-task-link-transport-parity.json",
         "inventory/r5-traceability-report-transport-parity.json",
-        "inventory/r5-conversation-transport-parity.json"
+        "inventory/r5-conversation-transport-parity.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -41735,7 +41736,8 @@
         "inventory/r5-resource-replay-verification.json",
         "inventory/r5-architecture-resource-transport.json",
         "inventory/r5-knowledge-detail-transport-parity.json",
-        "inventory/r5-knowledge-list-and-assignments-transport-parity.json"
+        "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
@@ -48621,7 +48623,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_business_rule": {
@@ -48691,7 +48694,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_spec_dependency": {
@@ -48733,7 +48737,8 @@
     "mcp_tools:core:okto_pulse_annotate_mockup": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_answer_ideation_question": {
@@ -48876,7 +48881,8 @@
     "mcp_tools:core:okto_pulse_copy_mockups_to_card": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_copy_qa_to_card": {
@@ -48977,7 +48983,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_attachment": {
@@ -49060,7 +49067,8 @@
     "mcp_tools:core:okto_pulse_delete_screen_mockup": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_spec": {
@@ -49127,7 +49135,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_evaluate_ideation": {
@@ -49181,13 +49190,15 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_architecture_design_schema": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_board": {
@@ -49551,7 +49562,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_abort_consolidation": {
@@ -49843,14 +49855,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_architecture_propagation_report": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_attachments": {
@@ -50021,7 +50035,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_semantic_guideline_assessments": {
@@ -50434,7 +50449,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_card": {
@@ -50494,7 +50510,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_spec": {
@@ -50556,7 +50573,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-architecture-resource-transport.json"
+        "inventory/r5-architecture-resource-transport.json",
+        "inventory/r5-architecture-mockup-field-parity.json"
       ]
     },
     "resource_candidates:community:docs/DIAGRAM_CANVAS_AND_LINEAGE_UI.md": {

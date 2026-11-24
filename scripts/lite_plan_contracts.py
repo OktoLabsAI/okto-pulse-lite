@@ -9,6 +9,8 @@ from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_VALUES
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
+    ARCHITECTURE_MOCKUP_FIELD_EVIDENCE,
+    ARCHITECTURE_MOCKUP_FIELD_TOOLS,
     AUTHORING_RETIREMENT_EVIDENCE,
     AUTHORING_RETIREMENT_ROUTES,
     SPEC_CHILD_AUTHORING_EVIDENCE,
@@ -949,8 +951,8 @@ def resource_save_input(models: dict) -> dict:
     families = {
         "knowledge": (knowledge, ("title",), nonblank | {"maxLength": 262144}),
         "diagram": (architecture, ("title", "global_description"),
-                    array(ref("ArchitectureDiagramSource"), minItems=1, maxItems=25)),
-        "mockup": (mockup, ("title",), nonblank | {"maxLength": 262144}),
+                    array(ref("ArchitectureDiagramSource"), maxItems=25)),
+        "mockup": (mockup, ("title",), {"type": "string", "maxLength": 262144}),
         "attachment": ({"filename": nonblank, "mime_type": mime}, ("filename", "mime_type"),
                        TEXT | {"maxLength": 4 * ((MAX_ATTACHMENT_BYTES + 2) // 3)}),
     }
@@ -1438,6 +1440,19 @@ def input_for(models: dict, tools: dict) -> dict:
                             },
                             "not": {"required": ["cursor", "offset"]},
                         },
+                        {
+                            "required": ["filter"],
+                            "properties": {
+                                "entity_type": constant("resource"), "limit": {"default": 50},
+                                "filter": closed({
+                                    "parent_id": IDENTIFIER,
+                                    "parent_type": choices(*RESOURCE_PARENT_TYPES["mockup"], "card"),
+                                    "resource_type": constant("mockup"),
+                                    "screen_type": {"type": "string"}, "include_content": BOOLEAN,
+                                }, "parent_id", "parent_type", "resource_type"),
+                            },
+                            "not": {"required": ["cursor"]},
+                        },
                         *board_list_variants,
                     ],
                 },
@@ -1448,9 +1463,9 @@ def input_for(models: dict, tools: dict) -> dict:
                         "filter": {"not": {"anyOf": [
                             {"required": [field]} for field in (
                                 "include_inactive", "scenario_type", "linked", "priority", "labels", "derivation_pending",
-                                "converted", "mime_type",
+                                "converted", "mime_type", "screen_type", "include_content",
                             )
-                        ]}},
+                        ]}, "properties": {"parent_type": {"not": constant("story")}}},
                     },
                     "not": {"required": ["offset"]},
                 },
@@ -1941,9 +1956,10 @@ def lite_models() -> dict:
             "parent_id": IDENTIFIER, "assignee_id": IDENTIFIER,
             "include_archived": BOOLEAN | {"default": False},
             "kind": choices("functional", "technical", "business_rule", "api_contract", "integration", "observability"),
-            "parent_type": choices("ideation", "refinement", "spec", "card"),
+            "parent_type": choices("story", "ideation", "refinement", "spec", "card"),
             "resource_type": choices("knowledge_base", "architecture", "mockup"),
             "mime_type": {"type": "string"},
+            "screen_type": {"type": "string"}, "include_content": BOOLEAN,
             "include_inactive": BOOLEAN, "scenario_type": choices(*VALID_SCENARIO_TYPES),
             "linked": {"anyOf": [choices("linked", "unlinked"), BOOLEAN]},
             "priority": choices(*(item.value for item in CardPriority)),
@@ -2513,6 +2529,21 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    resource_fields = fields["pulse_resource_save"]
+    design_system_gate = closed({
+        "mode": choices("off", "advisory", "blocking"),
+        "outcome": choices("not_applicable", "pass", "warning"),
+        "reason": IDENTIFIER,
+        "expected_design_system_id": nullable(IDENTIFIER),
+        "expected_design_system_version": nullable(REVISION),
+    }, "outcome")
+    success["pulse_resource_save"] = closed(
+        {**resource_fields, "design_system_gate": design_system_gate}, *resource_fields,
+        allOf=[{
+            "if": {"required": ["design_system_gate"]},
+            "then": {"properties": {"resource": {"properties": {"type": constant("mockup")}}}},
+        }],
+    )
     saturation = closed({
         "pct": {"type": "number", "minimum": 0, "maximum": 100},
         "blocking": array(IDENTIFIER),
@@ -2615,6 +2646,20 @@ def output_for() -> dict:
                 "entity_type": choices(*RESOURCE_PARENT_TYPES["knowledge"], "card"), "entity_id": IDENTIFIER,
             }, "entity_type", "entity_id"),
         }, *list_fields, "knowledge_page"),
+        closed({
+            **list_fields,
+            "items": array({"allOf": [ref("ScreenMockup"), {
+                "properties": {
+                    "has_html_content": BOOLEAN, "html_content_bytes": REVISION, "html_content_sha256": SHA256,
+                },
+                "required": ["has_html_content", "html_content_bytes", "html_content_sha256"],
+            }]}, maxItems=200),
+            "total_hint": REVISION, "next_cursor": constant(None),
+            "mockup_page": closed({
+                "entity_type": choices(*RESOURCE_PARENT_TYPES["mockup"], "card"), "entity_id": IDENTIFIER,
+                "offset": REVISION | {"maximum": PAGE_OFFSET_MAX}, "limit": LIMIT | {"maximum": 200},
+            }, "entity_type", "entity_id", "offset", "limit"),
+        }, *list_fields, "mockup_page"),
         *native_board_pages,
     ]}
     transition = fields["pulse_transition"]
@@ -3141,6 +3186,141 @@ def conversation_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+_ARCHITECTURE_AUTHOR_FIELDS = ("title", "global_description", "entities", "interfaces", "diagrams",
+                               "architecture_warning_acknowledgement")
+_MOCKUP_AUTHOR_FIELDS = ("title", "description", "screen_type", "html_content", "design_system_ref",
+                         "design_system_version", "design_system_evidence")
+_REST_RESOURCE_BOARD = "Authenticated Board scope resolved from the path resource."
+
+
+def architecture_mockup_mapping(name: str, before: set[str]) -> dict:
+    rest_fields = {"board_id": _REST_RESOURCE_BOARD}
+    lite = {}
+    rules = []
+    if name in {"add_architecture_design", "update_architecture_design", "add_screen_mockup", "update_screen_mockup"}:
+        architecture = name.endswith("_architecture_design")
+        edit = name.startswith("update_")
+        patch_fields = _ARCHITECTURE_AUTHOR_FIELDS if architecture else _MOCKUP_AUTHOR_FIELDS
+        content_field = "diagrams" if architecture else "html_content"
+        id_field = "design_id" if architecture else "screen_id"
+        lite_fields = dict(board_id="board_id", **{
+            field: "content" if field == content_field else f"patch.{field}" for field in patch_fields
+        })
+        rest_fields.update({field: f"body.{field}" for field in patch_fields})
+        required = {"request_id": "Stable identity for exact replay."}
+        if architecture and edit:
+            lite_fields.update(change_summary="patch.change_summary", expected_version="expected_revision from the scoped resource read")
+            rest_fields.update(change_summary="body.change_summary", expected_version="body.expected_version")
+            required["scope_ref"] = "The design parent from the retained REST design read."
+        else:
+            prefix = "parent" if architecture else "entity"
+            lite_fields.update({f"{prefix}_type": "scope_ref.type", f"{prefix}_id": "scope_ref.id"})
+            rest_fields[f"{prefix}_type"] = "Select the parent collection in the path."
+            rest_fields[f"{prefix}_id"] = "Parent ID in the path."
+        if edit:
+            lite_fields[id_field] = "resource_id"
+            rest_fields[id_field] = f"path.{id_field}"
+            required["expected_revision"] = "Current revision from the scoped resource read."
+        data_key = "architecture_design" if architecture else "screen"
+        result = {"success": "Successful operation envelope",
+                  data_key: "Lite returns resource and preview metadata. Read the native record for authored fields."}
+        if architecture:
+            rules.append("Send an empty diagram array for a design without diagrams; omit content to keep existing diagrams on edit.")
+        else:
+            result["design_system_gate"] = "design_system_gate on saves, including advisory warnings."
+            rules += [
+                "Legacy entity_type defaults to spec. Use empty HTML to create a placeholder and omit legacy empty edit fields.",
+                "For a full native screen use the direct mockup page with include_content. Version-only changes use the native ref rules.",
+            ]
+        lite = {
+            "lite_field_mapping": lite_fields, "lite_added_required_fields": required,
+            "lite_selectors": {"resource_type": "diagram" if architecture else "mockup"},
+            "lite_result_mapping": result,
+        }
+    elif name == "list_screen_mockups":
+        rest_fields = {}
+        lite = {
+            "lite_field_mapping": {
+                "board_id": "board_id", "entity_type": "filter.parent_type", "entity_id": "filter.parent_id",
+                "screen_type": "filter.screen_type", "offset": "offset", "limit": "limit", "include_content": "filter.include_content",
+            },
+            "lite_selectors": {"entity_type": "resource", "projection": "native", "filter.resource_type": "mockup"},
+            "lite_result_mapping": {
+                "screens": "items", "total": "total_hint", "entity_type": "mockup_page.entity_type",
+                "entity_id": "mockup_page.entity_id", "offset": "mockup_page.offset", "limit": "mockup_page.limit",
+            },
+        }
+        rules += [
+            "Select spec explicitly for the legacy default. Offset defaults to 0 and limit to 50. Clamp a legacy limit above 200 to 200.",
+            "include_content defaults to false. The native response retains HTML availability, byte count and SHA-256.",
+        ]
+    elif name == "get_architecture_design":
+        rest_fields.update(design_id="path.design_id", include_payloads="query.include_payloads, defaults to false")
+        rules.append("Read the full native design by ID through REST. The scoped Lite read provides revision and preview metadata.")
+    elif name == "list_architecture_designs":
+        rest_fields.update(parent_type="Select the parent collection in the path.", parent_id="Parent ID in the path.",
+                           include_payloads="For true, hydrate each listed design with query.include_payloads=true on its detail route.")
+        rules.append("Read direct summaries from the native parent collection. Lite also provides the effective resource catalogue.")
+    elif name == "validate_architecture_design_payload":
+        rest_fields.update({field: f"body.{field}" for field in _ARCHITECTURE_AUTHOR_FIELDS})
+        rest_fields.update(
+            design_id="body.design_id for the update critique; write uses path.design_id",
+            parent_type="Select the parent collection in the create write path.",
+            parent_id="Parent ID in the create write path.",
+            architecture_warning_acknowledgement="Write body only, when required by the critique.",
+            commit="Validate first. For valid input, use the gated create or update route when commit is requested.",
+            include_design="The write returns the full native design. Keep it when include_design was requested.",
+        )
+        rules.append("The validation response contains the critique. The write returns the committed ID and version; warning counts are derived from the critique.")
+    elif name == "get_architecture_design_schema":
+        rest_fields["board_id"] = "path.board_id; response keeps success and schema."
+    elif name == "list_architecture_propagation_report":
+        rest_fields = {field: f"query.{field}" for field in ("board_id", "limit", "offset", "include_clean", "parent_type_filter")}
+        rules.append("The native report is the REST response body. The legacy MCP success wrapper is implicit in HTTP 200.")
+    elif name == "import_excalidraw_architecture_diagram":
+        rest_fields["design_id"] = "path.design_id"
+        rest_fields.update({field: f"body.{field}" for field in (
+            "title", "diagram_type", "description", "order_index", "replace_diagram_id", "change_summary", "expected_version",
+        )})
+        rest_fields["payload_json"] = "body.payload"
+        rules.append("Omit optional empty legacy IDs and descriptions. The body is the updated native design.")
+    elif name == "dump_architecture_diagram":
+        rest_fields.update(design_id="path.design_id", diagram_id="path.diagram_id")
+        rules.append("REST returns the typed payload, format, byte count and hash. The legacy dump string was the adapter serialization of that payload.")
+    elif name == "delete_architecture_design":
+        rest_fields.update(design_id="path.design_id", expected_version="query.expected_version")
+        rules.append("HTTP 204 records success. A mismatched version returns the native conflict.")
+    elif name == "delete_screen_mockup":
+        rest_fields.update(entity_type="Select the source entity path (legacy default is spec).", entity_id="Source ID in the path.",
+                           screen_id="Remove this ID from body.screen_mockups, retaining the other stored screens.")
+        rules.append(
+            "Read the source collection first. Spec updates also require expected_spec_version and expected_mockup_snapshot. "
+            "Card snapshots remain read-only."
+        )
+    elif name == "annotate_mockup":
+        rest_fields = {field: f"path.{field}" for field in ("board_id", "entity_type", "entity_id", "screen_id")}
+        rest_fields["text"] = "body.text"
+        rules.append("The response retains the native annotation. Choose spec for the legacy default entity type.")
+    elif name == "copy_mockups_to_card":
+        rest_fields = {field: f"path.{field}" for field in ("board_id", "spec_id", "card_id")}
+        rest_fields["screen_ids"] = "body.screen_ids; omit for native effective selection"
+        rules.append("The response retains native counts and fallback reasons. Repeating a copy preserves the governed Card snapshots.")
+
+    if before != (lite.get("lite_field_mapping") or rest_fields).keys() or rest_fields and before != rest_fields.keys():
+        raise ValueError(f"Incomplete Architecture or mockup mapping for {name}")
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    retained = {
+        "rest_operations": [
+            {"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)
+        ],
+        "rest_field_mapping": rest_fields,
+    } if rest_fields else {}
+    return {
+        "old_envelope_names_requiring_field_mapping": [], "transport_rules": rules,
+        "verification": ARCHITECTURE_MOCKUP_FIELD_EVIDENCE, **lite, **retained,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3258,6 +3438,8 @@ def main() -> None:
             diffs[name].update(spec_child_authoring_mapping(short_name, before))
         if short_name in CONVERSATION_TOOLS:
             diffs[name].update(conversation_mapping(short_name, before))
+        if short_name in ARCHITECTURE_MOCKUP_FIELD_TOOLS:
+            diffs[name].update(architecture_mockup_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

@@ -634,6 +634,23 @@ An edit takes `body` and returns the saved record. A deletion returns
 identical mutation with its original `request_id` for exact replay.
 [Conversation field mappings](contracts/schema_diff.md#questions-and-discussion).
 
+## Architecture and mockup resources
+
+Use `pulse_resource_save` with `resource_type=diagram` or
+`resource_type=mockup` and the source entity in `scope_ref`. A design can
+start with `content: []` and a screen can start with `content: ""`. Mockup
+saves report the native `design_system_gate`, including advisory warnings.
+For a blocking outcome, the typed error includes the required Design System
+details.
+
+To read a parent's stored screens, use `pulse_list` with
+`entity_type=resource`, `projection=native` and
+`filter.resource_type=mockup`. Provide `filter.parent_type` and
+`filter.parent_id`. Use `filter.screen_type` to filter and
+`filter.include_content=true` to include HTML. Pass `offset` and `limit`
+for the next page. The response reports the applied window in `mockup_page`.
+[Architecture and mockup field mappings](contracts/schema_diff.md#architecture-and-screen-mockups).
+
 ## Spec authoring
 
 Use `pulse_spec_save` to create a Draft with an explicit delivery context

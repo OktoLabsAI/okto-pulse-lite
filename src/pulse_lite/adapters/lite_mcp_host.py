@@ -64,7 +64,7 @@ from pulse_lite.inbound.lite_mcp_read import (
     read_entity, read_guide, read_history, read_lineage, read_spec_detail,
 )
 from pulse_lite.inbound.lite_mcp_relation import UnsupportedRelation, save_relation
-from pulse_lite.inbound.lite_mcp_resources import read_knowledge_detail, read_resource, save_resource
+from pulse_lite.inbound.lite_mcp_resources import list_native_mockups, read_knowledge_detail, read_resource, save_resource
 from pulse_lite.inbound.lite_mcp_retire import read_lifecycle, retire_work
 from pulse_lite.inbound.lite_mcp_spec_children import save_criterion, save_decision, save_requirement, save_scenario
 from pulse_lite.inbound.lite_mcp_spec_evaluations import read_spec_evaluations
@@ -185,6 +185,8 @@ async def _list(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         if entity_type == "card":
             return await list_native_cards(arguments, actor, uow)
         if entity_type == "resource":
+            if arguments["filter"].get("resource_type") == "mockup":
+                return await list_native_mockups(arguments, actor, uow)
             return await list_native_knowledge(arguments, actor, uow)
         if entity_type in {"requirement", "scenario"}:
             return await list_native_spec_children(arguments, actor, uow)

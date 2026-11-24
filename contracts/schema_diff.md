@@ -163,8 +163,11 @@ In `pulse_resource_save`, the parent type and ID move to `scope_ref`. The legacy
 change summary, warning acknowledgement and Design System fields use `patch`.
 The Lite writer requires `request_id` and uses the resource revision from the
 previous read as `expected_revision` on edits. The success envelope returns
-resource metadata, a revision and a preview reference. Use the retained REST
-routes for the full design and screen records.
+resource metadata, a revision and a preview reference. Use `content: []`
+for an architecture design without diagrams and `content: ""` for a mockup
+placeholder. Mockup saves include the native Design System gate outcome.
+Use retained REST for the full architecture design and the native mockup
+page for full screen records.
 
 | Legacy tool suffix | Retained input and output |
 |---|---|
@@ -172,17 +175,22 @@ routes for the full design and screen records.
 | `update_architecture_design` | `PATCH /api/v1/architecture/{design_id}` keeps the partial design fields, `expected_version`, warning acknowledgement and native conflict response. |
 | `delete_architecture_design` | `DELETE` at the same path takes `expected_version` in the query and returns HTTP 204 after deletion. |
 | `get_architecture_design` | `GET` at the same path retains `include_payloads` and the full design, including copy ancestry. The Lite native resource read returns the scoped revision and preview metadata for source designs and governed Card copies. |
+| `get_architecture_design_schema` | `GET /api/v1/boards/{board_id}/architecture/schema` returns the original contract, examples and semantic node registry for the selected Board. |
 | `list_architecture_designs` | Parent REST collections return direct design summaries. Read a design with `include_payloads=true` for its diagram payloads. `pulse_list` with `entity_type=resource` and `filter.resource_type=architecture` returns effective items with provenance and a cursor. |
 | `list_architecture_propagation_report` | `GET /api/v1/architecture/propagation-report` keeps the Board, limit, offset, `include_clean` and parent type query. The report carries source eligibility, finding keys and remediation. |
 | `dump_architecture_diagram` | `GET /api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload` returns the typed payload, format, size and content hash. The legacy MCP envelope also returned the adapter's text serialization of the payload. |
 | `import_excalidraw_architecture_diagram` | `POST` to the design's `diagrams/import-excalidraw` path uses `payload` for `payload_json`. Title, type, ordering, replacement ID, summary and expected version retain their roles. REST returns the updated design. |
 | `validate_architecture_design_payload` | `POST /api/v1/architecture/validate` takes the assembled candidate, including the design ID when available, and returns validity, issues, warnings and fixes. For the former `commit=true` flow, submit accepted changes through the gated create or patch operation and use its design response. |
 | `add_screen_mockup` and `update_screen_mockup` | `POST /api/v1/{entity_type}/{entity_id}/screen-mockups` and `PATCH` at the corresponding screen ID keep the HTML, screen type and Design System fields. Updates still evaluate the native gate when a relevant field changes. |
-| `list_screen_mockups` | Lite uses `filter.resource_type=mockup` on effective resource pages for Ideation, Refinement, Spec or Card. The original direct screens are available in parent detail, including Story. Apply `screen_type` to the direct screen records when reproducing the legacy filter. |
+| `list_screen_mockups` | Use `pulse_list` with `entity_type=resource`, `projection=native` and `filter.resource_type=mockup`. The parent can be a Story, Ideation, Refinement, Spec or Card. Move `screen_type` and `include_content` under `filter`. Offset and limit remain at the root. `items` carry the native screen projections and `mockup_page` carries the applied page window. |
+| `annotate_mockup` | Post `text` to `/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations`. The response contains the saved annotation. |
+| `copy_mockups_to_card` | Post optional `screen_ids` to `/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups`. The native result reports copied counts and fallback reasons. |
+| `delete_screen_mockup` | Read the source Story, Ideation, Refinement or Spec and patch its `screen_mockups` collection with the selected ID removed. For a Spec, send the read version and the mockup snapshot fence. |
 
 Cards carry governed copies of architecture and mockups. The Lite native read
 exposes their resource references. Refresh copies through the existing REST
 operations. Source authoring and content access continue through the routes above.
+[Field-level transport evidence](../inventory/r5-architecture-mockup-field-parity.json).
 [Architecture and mockup transport evidence](../inventory/r5-architecture-resource-transport.json).
 
 ## Knowledge detail

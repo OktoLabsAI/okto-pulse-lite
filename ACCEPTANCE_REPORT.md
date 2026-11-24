@@ -1019,9 +1019,17 @@ The conversation comparison covers 14 legacy operations. It verifies
 Card comments and polls, planning Q&A and its native answer-state
 filters, and direct poll response lookup by comment ID. A saved poll
 response carries the revision returned by the subsequent discussion read.
-The installed REST contract matches the preceding wheel. A44 remains
-partial with 120 field-level mappings or bindings pending.
+The installed REST contract matches the preceding wheel. This checkpoint
+left 120 field-level mappings or bindings pending.
 [Conversation transport evidence](inventory/r5-conversation-transport-parity.json).
+
+The architecture and mockup comparison covers 16 legacy operations. Lite
+retains empty architecture and screen placeholders, direct mockup filters
+and HTML selection, and native Design System outcomes and rejection details.
+The fixture compares native architecture and screen reads, source writes
+and governed Card copies. A44 remains partial with 104 field-level mappings
+or bindings pending.
+[Architecture and mockup field evidence](inventory/r5-architecture-mockup-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

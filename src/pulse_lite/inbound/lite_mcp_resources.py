@@ -27,6 +27,7 @@ from core.application.use_cases.mcp_mockups_copy_lists import (
     McpAddScreenMockupUseCase,
     McpGetCardKnowledgeCommand,
     McpGetCardKnowledgeUseCase,
+    McpListScreenMockupsUseCase,
     McpScreenMockupCommand,
     McpUpdateScreenMockupUseCase,
 )
@@ -203,7 +204,9 @@ async def _save_diagram(
     return result.response.id
 
 
-async def _save_mockup(target: _Target, resource_id: str | None, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> str:
+async def _save_mockup(
+    target: _Target, resource_id: str | None, fields: dict, actor: ActorContext, uow: CommunityUnitOfWork,
+) -> tuple[str, dict]:
     if "content" in fields:
         fields["html_content"] = fields.pop("content")
     create = resource_id is None
@@ -211,8 +214,12 @@ async def _save_mockup(target: _Target, resource_id: str | None, fields: dict, a
     command = McpScreenMockupCommand(target.board.id, target.entity.id, target.native_kind, screen_id=resource_id or "", **fields)
     result = (await use_case.execute(command, actor=actor, uow=uow, commit_changes=False)).payload
     if "screen" not in result:
-        raise LiteToolError("POLICY_BLOCKED", result.get("code", "mockup_rejected"), "The native design system gate rejected the mockup.")
-    return result["screen"]["id"]
+        raise LiteToolError(
+            "POLICY_BLOCKED", result.get("code", "mockup_rejected"),
+            result.get("message", "The native design system gate rejected the mockup."),
+            details=result.get("details"),
+        )
+    return result["screen"]["id"], result["design_system_gate"]
 
 
 def _resource_error(error: ValueError) -> LiteToolError:
@@ -274,6 +281,22 @@ async def read_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     item = await _load_resource(target, kind, arguments["target_id"], actor, uow)
     result = item.response(board_id=board_id, scope_ref=scope_ref, kind=kind)
     return {"result": result, "revision": item.revision, "provenance": [scope_ref]}
+
+
+async def list_native_mockups(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWork) -> dict:
+    await uow.begin_consistent_read()
+    board_id, filters = arguments["board_id"], arguments["filter"]
+    await _accessible_board(board_id, actor, uow)
+    command = McpScreenMockupCommand(
+        board_id, filters["parent_id"], filters["parent_type"], screen_type=filters.get("screen_type", ""),
+        offset=arguments.get("offset", 0), limit=arguments.get("limit", 50),
+        include_content=filters.get("include_content", False),
+    )
+    result = (await McpListScreenMockupsUseCase().execute(command, actor=actor, uow=uow)).payload
+    return {
+        "items": result["screens"], "total_hint": result["total"], "next_cursor": None,
+        "mockup_page": {field: result[field] for field in ("entity_type", "entity_id", "offset", "limit")},
+    }
 
 
 @asynccontextmanager
@@ -373,13 +396,14 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     elif "content" in arguments:
         fields["content"] = arguments["content"]
 
+    design_system_gate = None
     try:
         if kind == "knowledge":
             identity = await _save_knowledge(target, resource_id, fields, actor, uow)
         elif kind == "diagram":
             identity = await _save_diagram(target, current, fields, actor, uow)
         elif kind == "mockup":
-            identity = await _save_mockup(target, resource_id, fields, actor, uow)
+            identity, design_system_gate = await _save_mockup(target, resource_id, fields, actor, uow)
         else:
             identity = await _save_attachment(target, fields, actor, uow)
         await uow.prepare_mutation_result()
@@ -395,5 +419,7 @@ async def save_resource(arguments: dict, actor: ActorContext, uow: CommunityUnit
     target = await _resource_target(board_id, scope_ref, kind, actor, uow, board=board)
     item = await _load_resource(target, kind, identity, actor, uow)
     result = item.response(board_id=board_id, scope_ref=scope_ref, kind=kind)
+    if design_system_gate is not None:
+        result["design_system_gate"] = design_system_gate
     uow.lite_progress.remember(**receipt, response=result)
     return result

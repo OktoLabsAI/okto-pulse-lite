@@ -163,6 +163,59 @@
             "mime_type",
             "hash"
           ]
+        },
+        "design_system_gate": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "off",
+                "advisory",
+                "blocking"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "not_applicable",
+                "pass",
+                "warning"
+              ]
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "expected_design_system_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expected_design_system_version": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "outcome"
+          ]
         }
       },
       "additionalProperties": false,
@@ -170,6 +223,26 @@
         "resource",
         "revision",
         "preview"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "design_system_gate"
+            ]
+          },
+          "then": {
+            "properties": {
+              "resource": {
+                "properties": {
+                  "type": {
+                    "const": "mockup"
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     {

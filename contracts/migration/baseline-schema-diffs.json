@@ -363,16 +363,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "architecture_warning_acknowledgement",
-      "diagrams",
-      "entities",
-      "global_description",
-      "interfaces",
-      "parent_id",
-      "parent_type",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content",
       "content_ref",
@@ -383,7 +374,56 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Send an empty diagram array for a design without diagrams; omit content to keep existing diagrams on edit."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "global_description": "patch.global_description",
+      "entities": "patch.entities",
+      "interfaces": "patch.interfaces",
+      "diagrams": "content",
+      "architecture_warning_acknowledgement": "patch.architecture_warning_acknowledgement",
+      "parent_type": "scope_ref.type",
+      "parent_id": "scope_ref.id"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay."
+    },
+    "lite_selectors": {
+      "resource_type": "diagram"
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "architecture_design": "Lite returns resource and preview metadata. Read the native record for authored fields."
+    },
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/architecture"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/architecture"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/architecture"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "title": "body.title",
+      "global_description": "body.global_description",
+      "entities": "body.entities",
+      "interfaces": "body.interfaces",
+      "diagrams": "body.diagrams",
+      "architecture_warning_acknowledgement": "body.architecture_warning_acknowledgement",
+      "parent_type": "Select the parent collection in the path.",
+      "parent_id": "Parent ID in the path."
+    }
   },
   "okto_pulse_add_business_rule": {
     "destination": "pulse_requirement_save",
@@ -1395,17 +1435,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "description",
-      "design_system_evidence",
-      "design_system_ref",
-      "design_system_version",
-      "entity_id",
-      "entity_type",
-      "html_content",
-      "screen_type",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content",
       "content_ref",
@@ -1416,7 +1446,52 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Legacy entity_type defaults to spec. Use empty HTML to create a placeholder and omit legacy empty edit fields.",
+      "For a full native screen use the direct mockup page with include_content. Version-only changes use the native ref rules."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "screen_type": "patch.screen_type",
+      "html_content": "content",
+      "design_system_ref": "patch.design_system_ref",
+      "design_system_version": "patch.design_system_version",
+      "design_system_evidence": "patch.design_system_evidence",
+      "entity_type": "scope_ref.type",
+      "entity_id": "scope_ref.id"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay."
+    },
+    "lite_selectors": {
+      "resource_type": "mockup"
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "screen": "Lite returns resource and preview metadata. Read the native record for authored fields.",
+      "design_system_gate": "design_system_gate on saves, including advisory warnings."
+    },
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/{entity_type}/{entity_id}/screen-mockups"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "title": "body.title",
+      "description": "body.description",
+      "screen_type": "body.screen_type",
+      "html_content": "body.html_content",
+      "design_system_ref": "body.design_system_ref",
+      "design_system_version": "body.design_system_version",
+      "design_system_evidence": "body.design_system_evidence",
+      "entity_type": "Select the parent collection in the path.",
+      "entity_id": "Parent ID in the path."
+    }
   },
   "okto_pulse_add_spec_dependency": {
     "destination": "pulse_relation_save",
@@ -1833,15 +1908,25 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "screen_id",
-      "text"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "The response retains the native annotation. Choose spec for the legacy default entity type."
+    ],
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "entity_type": "path.entity_type",
+      "entity_id": "path.entity_id",
+      "screen_id": "path.screen_id",
+      "text": "body.text"
+    }
   },
   "okto_pulse_answer_ideation_question": {
     "destination": "pulse_message_post",
@@ -3703,14 +3788,24 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "screen_ids",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "The response retains native counts and fallback reasons. Repeating a copy preserves the governed Card snapshots."
+    ],
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "spec_id": "path.spec_id",
+      "card_id": "path.card_id",
+      "screen_ids": "body.screen_ids; omit for native effective selection"
+    }
   },
   "okto_pulse_copy_qa_to_card": {
     "destination": "REST/UI-only",
@@ -5385,13 +5480,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "design_id",
-      "expected_version"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "HTTP 204 records success. A mismatched version returns the native conflict."
+    ],
+    "rest_operations": [
+      {
+        "method": "DELETE",
+        "path": "/api/v1/architecture/{design_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "design_id": "path.design_id",
+      "expected_version": "query.expected_version"
+    }
   },
   "okto_pulse_delete_attachment": {
     "destination": "REST/UI-only",
@@ -5817,14 +5922,36 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "screen_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Read the source collection first. Spec updates also require expected_spec_version and expected_mockup_snapshot. Card snapshots remain read-only."
+    ],
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/stories/{story_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/ideations/{ideation_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/refinements/{refinement_id}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/specs/{spec_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "entity_type": "Select the source entity path (legacy default is spec).",
+      "entity_id": "Source ID in the path.",
+      "screen_id": "Remove this ID from body.screen_mockups, retaining the other stored screens."
+    }
   },
   "okto_pulse_delete_spec": {
     "destination": "REST/UI-only",
@@ -6476,13 +6603,23 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "design_id",
-      "diagram_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "REST returns the typed payload, format, byte count and hash. The legacy dump string was the adapter serialization of that payload."
+    ],
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "design_id": "path.design_id",
+      "diagram_id": "path.diagram_id"
+    }
   },
   "okto_pulse_evaluate_ideation": {
     "destination": "pulse_transition",
@@ -6862,10 +6999,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "design_id",
-      "include_payloads"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -6881,7 +7015,21 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Read the full native design by ID through REST. The scoped Lite read provides revision and preview metadata."
+    ],
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/architecture/{design_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "design_id": "path.design_id",
+      "include_payloads": "query.include_payloads, defaults to false"
+    }
   },
   "okto_pulse_get_architecture_design_schema": {
     "destination": "REST/UI-only",
@@ -6901,11 +7049,19 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [],
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/architecture/schema"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id; response keeps success and schema."
+    }
   },
   "okto_pulse_get_board": {
     "destination": "pulse_read",
@@ -9972,20 +10128,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "change_summary",
-      "description",
-      "design_id",
-      "diagram_type",
-      "expected_version",
-      "order_index",
-      "payload_json",
-      "replace_diagram_id",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Omit optional empty legacy IDs and descriptions. The body is the updated native design."
+    ],
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/architecture/{design_id}/diagrams/import-excalidraw"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "design_id": "path.design_id",
+      "title": "body.title",
+      "diagram_type": "body.diagram_type",
+      "description": "body.description",
+      "order_index": "body.order_index",
+      "replace_diagram_id": "body.replace_diagram_id",
+      "change_summary": "body.change_summary",
+      "expected_version": "body.expected_version",
+      "payload_json": "body.payload"
+    }
   },
   "okto_pulse_kg_abort_consolidation": {
     "destination": "REST/UI-only",
@@ -12437,11 +12603,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "include_payloads",
-      "parent_id",
-      "parent_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "entity_type",
@@ -12450,7 +12612,38 @@
       "offset",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Read direct summaries from the native parent collection. Lite also provides the effective resource catalogue."
+    ],
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/ideations/{ideation_id}/architecture"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/architecture"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/specs/{spec_id}/architecture"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cards/{card_id}/architecture"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/architecture/{design_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "parent_type": "Select the parent collection in the path.",
+      "parent_id": "Parent ID in the path.",
+      "include_payloads": "For true, hydrate each listed design with query.include_payloads=true on its detail route."
+    }
   },
   "okto_pulse_list_architecture_propagation_report": {
     "destination": "REST/UI-only",
@@ -12486,15 +12679,25 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "include_clean",
-      "limit",
-      "offset",
-      "parent_type_filter"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "The native report is the REST response body. The legacy MCP success wrapper is implicit in HTTP 200."
+    ],
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/architecture/propagation-report"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "query.board_id",
+      "limit": "query.limit",
+      "offset": "query.offset",
+      "include_clean": "query.include_clean",
+      "parent_type_filter": "query.parent_type_filter"
+    }
   },
   "okto_pulse_list_attachments": {
     "destination": "pulse_read",
@@ -14059,17 +14262,39 @@
       "limit",
       "offset"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "entity_id",
-      "include_content",
-      "screen_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "cursor",
       "filter",
       "projection"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Select spec explicitly for the legacy default. Offset defaults to 0 and limit to 50. Clamp a legacy limit above 200 to 200.",
+      "include_content defaults to false. The native response retains HTML availability, byte count and SHA-256."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "filter.parent_type",
+      "entity_id": "filter.parent_id",
+      "screen_type": "filter.screen_type",
+      "offset": "offset",
+      "limit": "limit",
+      "include_content": "filter.include_content"
+    },
+    "lite_selectors": {
+      "entity_type": "resource",
+      "projection": "native",
+      "filter.resource_type": "mockup"
+    },
+    "lite_result_mapping": {
+      "screens": "items",
+      "total": "total_hint",
+      "entity_type": "mockup_page.entity_type",
+      "entity_id": "mockup_page.entity_id",
+      "offset": "mockup_page.offset",
+      "limit": "mockup_page.limit"
+    }
   },
   "okto_pulse_list_semantic_guideline_assessments": {
     "destination": "REST/UI-only",
@@ -22385,17 +22610,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "architecture_warning_acknowledgement",
-      "change_summary",
-      "design_id",
-      "diagrams",
-      "entities",
-      "expected_version",
-      "global_description",
-      "interfaces",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content",
       "content_ref",
@@ -22406,7 +22621,52 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Send an empty diagram array for a design without diagrams; omit content to keep existing diagrams on edit."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "global_description": "patch.global_description",
+      "entities": "patch.entities",
+      "interfaces": "patch.interfaces",
+      "diagrams": "content",
+      "architecture_warning_acknowledgement": "patch.architecture_warning_acknowledgement",
+      "change_summary": "patch.change_summary",
+      "expected_version": "expected_revision from the scoped resource read",
+      "design_id": "resource_id"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay.",
+      "scope_ref": "The design parent from the retained REST design read.",
+      "expected_revision": "Current revision from the scoped resource read."
+    },
+    "lite_selectors": {
+      "resource_type": "diagram"
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "architecture_design": "Lite returns resource and preview metadata. Read the native record for authored fields."
+    },
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/architecture/{design_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "title": "body.title",
+      "global_description": "body.global_description",
+      "entities": "body.entities",
+      "interfaces": "body.interfaces",
+      "diagrams": "body.diagrams",
+      "architecture_warning_acknowledgement": "body.architecture_warning_acknowledgement",
+      "change_summary": "body.change_summary",
+      "expected_version": "body.expected_version",
+      "design_id": "path.design_id"
+    }
   },
   "okto_pulse_update_card": {
     "destination": "pulse_card_save",
@@ -23378,18 +23638,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "description",
-      "design_system_evidence",
-      "design_system_ref",
-      "design_system_version",
-      "entity_id",
-      "entity_type",
-      "html_content",
-      "screen_id",
-      "screen_type",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "content",
       "content_ref",
@@ -23400,7 +23649,55 @@
       "resource_type",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "Legacy entity_type defaults to spec. Use empty HTML to create a placeholder and omit legacy empty edit fields.",
+      "For a full native screen use the direct mockup page with include_content. Version-only changes use the native ref rules."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "screen_type": "patch.screen_type",
+      "html_content": "content",
+      "design_system_ref": "patch.design_system_ref",
+      "design_system_version": "patch.design_system_version",
+      "design_system_evidence": "patch.design_system_evidence",
+      "entity_type": "scope_ref.type",
+      "entity_id": "scope_ref.id",
+      "screen_id": "resource_id"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay.",
+      "expected_revision": "Current revision from the scoped resource read."
+    },
+    "lite_selectors": {
+      "resource_type": "mockup"
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "screen": "Lite returns resource and preview metadata. Read the native record for authored fields.",
+      "design_system_gate": "design_system_gate on saves, including advisory warnings."
+    },
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/{entity_type}/{entity_id}/screen-mockups/{screen_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "title": "body.title",
+      "description": "body.description",
+      "screen_type": "body.screen_type",
+      "html_content": "body.html_content",
+      "design_system_ref": "body.design_system_ref",
+      "design_system_version": "body.design_system_version",
+      "design_system_evidence": "body.design_system_evidence",
+      "entity_type": "Select the parent collection in the path.",
+      "entity_id": "Parent ID in the path.",
+      "screen_id": "path.screen_id"
+    }
   },
   "okto_pulse_update_spec": {
     "destination": "pulse_spec_save",
@@ -24399,21 +24696,47 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "architecture_warning_acknowledgement",
-      "board_id",
-      "commit",
-      "design_id",
-      "diagrams",
-      "entities",
-      "global_description",
-      "include_design",
-      "interfaces",
-      "parent_id",
-      "parent_type",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-architecture-mockup-field-parity.json",
+    "transport_rules": [
+      "The validation response contains the critique. The write returns the committed ID and version; warning counts are derived from the critique."
+    ],
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/architecture/validate"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/architecture/{design_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/architecture"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/architecture"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/architecture"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "title": "body.title",
+      "global_description": "body.global_description",
+      "entities": "body.entities",
+      "interfaces": "body.interfaces",
+      "diagrams": "body.diagrams",
+      "architecture_warning_acknowledgement": "Write body only, when required by the critique.",
+      "design_id": "body.design_id for the update critique; write uses path.design_id",
+      "parent_type": "Select the parent collection in the create write path.",
+      "parent_id": "Parent ID in the create write path.",
+      "commit": "Validate first. For valid input, use the gated create or update route when commit is requested.",
+      "include_design": "The write returns the full native design. Keep it when include_design was requested."
+    }
   }
 }

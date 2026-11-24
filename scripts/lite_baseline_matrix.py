@@ -853,6 +853,15 @@ CONVERSATION_TOOLS = {
     "answer_question", "answer_ideation_question", "answer_refinement_question", "answer_spec_question",
     "add_comment", "add_choice_comment", "respond_to_choice", "get_choice_responses", "list_comments", "list_qa",
 }
+ARCHITECTURE_MOCKUP_FIELD_EVIDENCE = "inventory/r5-architecture-mockup-field-parity.json"
+ARCHITECTURE_MOCKUP_FIELD_TOOLS = {
+    "add_architecture_design", "update_architecture_design", "delete_architecture_design",
+    "get_architecture_design", "list_architecture_designs", "get_architecture_design_schema",
+    "validate_architecture_design_payload", "list_architecture_propagation_report",
+    "import_excalidraw_architecture_diagram", "dump_architecture_diagram",
+    "add_screen_mockup", "update_screen_mockup", "list_screen_mockups", "delete_screen_mockup",
+    "annotate_mockup", "copy_mockups_to_card",
+}
 LITE_MCP_FILE_DELTAS = {
     "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
         "thread_records", "M02/R08/K12/K15/K17",
@@ -899,12 +908,14 @@ LITE_MCP_FILE_DELTAS = {
         "Expose the authenticated credential's Board directory through pulse_list. "
         "Advertise author-owned comment and Spec evaluation mutations and native Card traceability links. "
         "Dispatch the native consolidated SDLC report and four specialist traceability queries. "
-        "Dispatch scoped Q&A filters and choice-comment lookup under pulse_read.",
+        "Dispatch scoped Q&A filters and choice-comment lookup under pulse_read. "
+        "Dispatch the native direct screen mockup page under pulse_list.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
 LITE_RESOURCE_SAVE_AUTHORITY = "M02/K09/K15/K17/A1-08/A1-09/A1-10"
 LITE_RESOURCE_SAVE_DESCRIPTION = (
+    "Preserve native Design System outcomes and direct filtered mockup pages. "
     "Preserve native Knowledge governance errors and replay committed resource writes after checking scope access. "
     "Read governed architecture and mockup snapshots on Cards through the scoped native resource profile. "
     "Read native Knowledge bodies and governance for Ideations, Refinements, Specs and Cards. "
@@ -1857,8 +1868,9 @@ VERIFIED_REST_DESTINATIONS = {
         "upstream/core/tests/test_r01a_spec_crud_uow.py::test_scenario_collection_remove_preserves_native_card_cascade",
     ),
     "delete_screen_mockup": (
-        ("PATCH:/api/v1/specs/{spec_id}",),
-        "Spec UI removes the selected screen through the versioned screen_mockups collection",
+        ("PATCH:/api/v1/stories/{story_id}",)
+        + tuple(f"PATCH:/api/v1/{kind}s/{{{kind}_id}}" for kind in ("ideation", "refinement", "spec")),
+        "Source entity UI removes the selected screen through its existing screen_mockups collection",
         "inventory/r5-a1-design-resources-verification.json",
     ),
     "get_analytics": (
@@ -3315,6 +3327,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {SPEC_CHILD_AUTHORING_EVIDENCE}"
         if name in CONVERSATION_TOOLS:
             verification += f"; {CONVERSATION_EVIDENCE}"
+        if name in ARCHITECTURE_MOCKUP_FIELD_TOOLS:
+            verification += f"; {ARCHITECTURE_MOCKUP_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3609,7 +3623,8 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         })
     matrix.append({
         "id": f"files:lite:{LITE_RESOURCE_SAVE_FILE}", "repository": "lite", "path": LITE_RESOURCE_SAVE_FILE,
-        "symbol": "_resource_error, save_resource, read_resource, read_knowledge_detail", "disposition": "MODIFY",
+        "symbol": "_resource_error, save_resource, read_resource, read_knowledge_detail, list_native_mockups",
+        "disposition": "MODIFY",
         "authority": LITE_RESOURCE_SAVE_AUTHORITY,
         "justification": LITE_RESOURCE_SAVE_DESCRIPTION,
     })

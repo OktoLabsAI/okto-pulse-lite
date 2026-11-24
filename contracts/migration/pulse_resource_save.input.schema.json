@@ -606,7 +606,6 @@
           "items": {
             "$ref": "#/$defs/ArchitectureDiagramSource"
           },
-          "minItems": 1,
           "maxItems": 25
         },
         "patch": {
@@ -1024,7 +1023,6 @@
           "items": {
             "$ref": "#/$defs/ArchitectureDiagramSource"
           },
-          "minItems": 1,
           "maxItems": 25
         },
         "patch": {
@@ -1330,8 +1328,6 @@
         },
         "content": {
           "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
           "maxLength": 262144
         },
         "patch": {
@@ -1668,8 +1664,6 @@
         },
         "content": {
           "type": "string",
-          "minLength": 1,
-          "pattern": "\\S",
           "maxLength": 262144
         },
         "patch": {
@@ -2455,8 +2449,8 @@
               "adapter_payload": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 50000,
                 "pattern": "\\S",
+                "maxLength": 50000,
                 "description": "Editable Mermaid source."
               }
             }

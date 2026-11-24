@@ -220,7 +220,8 @@ async def test_lite_resource_saves_use_native_storage_and_revisions(tmp_path, mo
                 scope_ref=spec, resource_type="mockup", request_id="mockup",
                 content="<script>discard</script><main><h1>Summary</h1></main>", patch={"title": "Summary screen"},
             )
-            assert (await read(mockup))["result"] == mockup
+            assert mockup["design_system_gate"] == {"mode": "off", "outcome": "not_applicable"}
+            assert (await read(mockup))["result"] == {key: value for key, value in mockup.items() if key != "design_system_gate"}
             edited_mockup = await call(
                 scope_ref=spec, resource_type="mockup", request_id="mockup-edit",
                 resource_id=mockup["resource"]["id"], expected_revision=mockup["revision"],
