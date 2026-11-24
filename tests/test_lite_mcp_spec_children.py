@@ -145,6 +145,12 @@ async def test_mcp_authors_spec_children_with_revision_and_atomic_replay(tmp_pat
             assert edited.structuredContent["scenario"]["notes"] == ""
             assert edited.structuredContent["scenario"]["given"] == "A record"
             assert edited.structuredContent["scenario"]["then"] == "The current value appears"
+            reused = await save("scenario", **{**scenario_edit, "patch": {"then": "A different result"}})
+            assert reused.isError
+            error = reused.structuredContent["error"]
+            assert (error["code"], error["details"]["reason"], error["retryable"]) == (
+                "CONFLICT", "request_id_reused", False,
+            )
             stale = await save("scenario", **{**scenario_edit, "request_id": "stale"})
             assert stale.isError and stale.structuredContent["error"]["code"] == "CONFLICT"
 
@@ -255,6 +261,40 @@ async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp
                     "board_id": "board", "spec_id": "spec", "kind": kind, **arguments,
                 })
 
+            async def compete(tool, original, competing_patch, **scope):
+                contender = {**original, "request_id": f"{original['request_id']}-competing", "patch": competing_patch}
+
+                async def invoke(arguments):
+                    return await client.call_tool_mcp(tool, {"board_id": "board", **scope, **arguments})
+
+                results = await asyncio.gather(invoke(original), invoke(contender))
+                attempts = list(zip((original, contender), results, strict=True))
+                (winner, committed), = [pair for pair in attempts if not pair[1].isError]
+                (loser, conflict), = [pair for pair in attempts if pair[1].isError]
+                error = conflict.structuredContent["error"]
+                assert (error["code"], error["details"]["reason"], error["retryable"]) == (
+                    "CONFLICT", "spec_revision_changed", True,
+                )
+                assert committed.structuredContent["revision"] == original["expected_revision"] + 1
+                changed_payload = await invoke({**loser, "request_id": winner["request_id"]})
+                assert changed_payload.isError
+                error = changed_payload.structuredContent["error"]
+                assert (error["code"], error["details"]["reason"], error["retryable"]) == (
+                    "CONFLICT", "request_id_reused", False,
+                )
+                replay = await invoke(winner)
+                assert not replay.isError, replay.content
+                assert replay.structuredContent == committed.structuredContent
+                async with factory() as session:
+                    spec = await session.get(Spec, "spec")
+                    assert spec.version == committed.structuredContent["revision"]
+                    for arguments, has_receipt in ((winner, True), (loser, False)):
+                        receipt = await session.get(LiteMutationReceiptRow, (
+                            "board", "agent", "author", tool, arguments["request_id"],
+                        ))
+                        assert (receipt is not None) is has_receipt
+                return winner, committed
+
             no_revision = await require("functional", request_id="no-revision", patch={"text": "Example"})
             assert no_revision.isError
             invalid_api = await require("api_contract", request_id="bad-http", expected_revision=1,
@@ -300,10 +340,10 @@ async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp
                 revision += 1
                 edit = {"requirement_id": item["id"], "request_id": f"edit-{kind}",
                         "expected_revision": revision, "patch": {"notes": "Reviewed"}}
-                changed = await require(kind, **edit)
-                assert not changed.isError, (kind, changed.content)
-                assert changed.structuredContent["requirement"] == {**item, "notes": "Reviewed"}
-                assert (await require(kind, **edit)).structuredContent == changed.structuredContent
+                edit, changed = await compete(
+                    "pulse_requirement_save", edit, {"notes": "Reviewed with changes"}, spec_id="spec", kind=kind,
+                )
+                assert changed.structuredContent["requirement"] == {**item, **edit["patch"]}
                 if kind == "functional":
                     functional_edit, functional_reply = edit, changed.structuredContent
                 authored[kind] = changed.structuredContent["requirement"]
@@ -359,11 +399,13 @@ async def test_mcp_saves_typed_requirements_and_preserves_the_decision_chain(tmp
                     "board", "agent", "author", "pulse_decision_save", "supersede",
                 )) is None
 
-            superseded = await decide(**successor)
-            assert not superseded.isError, superseded.content
+            successor, superseded = await compete(
+                "pulse_decision_save", successor, {**successor["patch"], "rationale": "Reduce setup dependencies"},
+                scope_ref={"type": "spec", "id": "spec"},
+            )
             assert superseded.structuredContent["supersedes"] == first["id"]
             assert superseded.structuredContent["decision"]["linked_task_ids"] == ["card"]
-            assert (await decide(**successor)).structuredContent == superseded.structuredContent
+            assert superseded.structuredContent["decision"]["rationale"] == successor["patch"]["rationale"]
             new_revision = superseded.structuredContent["revision"]
             assert new_revision == revision + 1
             fork = await decide(**{**successor, "expected_revision": new_revision, "request_id": "fork"})

@@ -294,6 +294,19 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             spec_edge["request_id"] = "spec-edge"
             spec_added = await mcp.call_tool_mcp("pulse_relation_save", spec_edge)
             assert not spec_added.isError, spec_added.content
+            for stale_input, reason in (
+                ({**edge, "operation": "remove"}, "card_revision_changed"),
+                ({**spec_edge, "operation": "remove", "reason": "Try the old revision"},
+                 "spec_dependency_version_conflict"),
+            ):
+                stale = await mcp.call_tool_mcp("pulse_relation_save", {
+                    **stale_input, "request_id": f"stale-{reason}",
+                })
+                assert stale.isError, stale.structuredContent
+                error = stale.structuredContent["error"]
+                assert (error["code"], error["details"]["reason"], error["retryable"]) == (
+                    "CONFLICT", reason, True,
+                )
             reused = await mcp.call_tool_mcp("pulse_relation_save", {
                 **edge, "request_id": spec_edge["request_id"],
                 "operation": "remove", "expected_revision": added.structuredContent["revision"],
