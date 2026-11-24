@@ -2209,10 +2209,27 @@ Test Card history showed the proof after reload. The persisted projection
 advanced from revision 27 to 28, with four verification gaps and a blocked
 Spec gate. Four earlier records and the source fixture hash were preserved.
 The SQLite-only fixture lacked a provisioned Board graph. Five package
-artifact controls also passed. The inventory links evidence to 316 of 330
-pinned frontend test files. The imported historical-view cases and A92
-remain open.
+artifact controls also passed.
 [Installed native Delivery browser verification](inventory/r5-installed-native-delivery-browser-verification.json).
+
+The paired Chromium run against the exact Community and Core tags and the
+installed Lite wheel archived and restored a Spec and its linked Card in
+one operation each. The Spec advanced from revision 2 to 3 on archive and
+4 on restore. The native history endpoints returned the original entries
+while both entities were archived. Activity displayed the retained field
+changes after restore. Both SQLite copies retained the original revision
+and authorship after shutdown. All 32 supporting storage and retired
+graph event tests passed.
+
+The dedicated imported Archives and Historical context views are
+`NOT_IN_BASELINE`. The checked executable sources, served OpenAPI
+descriptions and SQLite schemas agree with the three earlier browser
+failures. Four requests covering both expected route families returned
+404 in each edition. The imported test files and documentation remain
+in the inventory. Of 330 pinned frontend test files, 316 have functional
+evidence and two have evidence for this baseline diagnosis. A92 remains
+open for the remaining preservation tests.
+[Native Activity and historical fixture evidence](inventory/r5-native-activity-preservation.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not

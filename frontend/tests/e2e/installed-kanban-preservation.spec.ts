@@ -266,3 +266,123 @@ test('installed Stories create, search, edit, archive and restore through the na
   await writeFile(info.outputPath('story-evidence.json'), JSON.stringify({ story: story.id, topic: topic.id, description: restored.description,
     actor: restored.actor, goal: restored.goal, benefit: restored.benefit, archiveStatus: 200, archivedAfterRestore: restored.archived }, null, 2));
 });
+
+test('native Activity retains Spec and Card changes through tree archive and restore', async ({ page }, info) => {
+  test.skip(process.env.PULSE_NATIVE_ACTIVITY_PROOF !== '1', 'Requires the disposable history runtime');
+  test.setTimeout(90_000);
+  const boards: { name: string; id: string }[] = await json(await page.request.get('/api/v1/boards'));
+  const board = boards.find(({ name }) => name === 'My Board')!.id;
+  const boardPath = `/api/v1/boards/${board}`;
+  const specTitle = `Keep native revision history ${suffix}`;
+  const oldDescription = '<strong>Original requirement</strong>';
+  const newDescription = 'Confirm that restoring preserves the original revision.';
+  const oldCardTitle = `Read the archived revision ${suffix}`;
+  const newCardTitle = `Read the restored revision ${suffix}`;
+  const created = await json(await page.request.post(boardPath + '/specs', {
+    data: { title: specTitle, description: oldDescription, delivery_context: 'greenfield' },
+  }), 201);
+  const specPath = `/api/v1/specs/${created.id}`;
+  const { card } = await json(await page.request.post(boardPath + '/cards', {
+    data: { title: oldCardTitle, spec_id: created.id, card_type: 'normal' },
+  }), 201);
+  const cardPath = `/api/v1/cards/${card.id}`;
+  const edited = await json(await page.request.patch(specPath, { data: { description: newDescription } }));
+  expect(edited.version).toBeGreaterThan(created.version);
+  await json(await page.request.patch(cardPath, { data: { title: newCardTitle } }));
+
+  async function readActivity() {
+    const [specHistory, cardHistory] = await Promise.all([
+      page.request.get(specPath + '/history').then(response => json(response)),
+      page.request.get(cardPath + '/activity').then(response => json(response)),
+    ]);
+    return { specHistory, cardHistory };
+  }
+
+  const before = await readActivity();
+  const specChange = { field: 'description', old: oldDescription, new: newDescription };
+  const cardChange = { field: 'title', old: oldCardTitle, new: newCardTitle };
+  const specEntry = before.specHistory.find((entry: { action: string }) => entry.action === 'updated');
+  const cardEntry = before.cardHistory.find((entry: { action: string }) => entry.action === 'card_updated');
+  expect(specEntry).toMatchObject({
+    actor_id: 'local-user', actor_type: 'user', version: edited.version,
+    changes: expect.arrayContaining([specChange]),
+  });
+  expect(cardEntry).toMatchObject({
+    actor_id: 'local-user', actor_type: 'user', details: { changes: expect.arrayContaining([cardChange]) },
+  });
+
+  await openBoard(page);
+  await expect(page.getByRole('button', { name: 'Archives', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Specs', exact: true }).click();
+  const heading = page.getByRole('heading', { name: specTitle, exact: true, level: 3 });
+  const row = page.locator('div.group').filter({ has: heading });
+  const archivePath = `${boardPath}/archive/spec/${created.id}`;
+  const archived = page.waitForResponse(response => response.request().method() === 'POST'
+    && new URL(response.url()).pathname === archivePath);
+  await row.getByTitle('Archive tree', { exact: true }).click();
+  expect(await json(await archived)).toMatchObject({ success: true, archived_count: { specs: 1, cards: 1 } });
+  await expect(heading).toHaveCount(0);
+  const archivedSpec = await json(await page.request.get(specPath));
+  expect(archivedSpec).toMatchObject({ archived: true, version: edited.version + 1, description: newDescription });
+  expect(await json(await page.request.get(cardPath))).toMatchObject({ archived: true, spec_id: created.id });
+  const during = await readActivity();
+  expect(during.specHistory).toContainEqual(specEntry);
+  expect(during.cardHistory).toContainEqual(cardEntry);
+
+  await page.getByRole('button', { name: 'Show archived', exact: true }).click();
+  await expect(heading).toBeVisible();
+  const restorePath = `${boardPath}/restore/spec/${created.id}`;
+  const restored = page.waitForResponse(response => response.request().method() === 'POST'
+    && new URL(response.url()).pathname === restorePath);
+  await row.getByTitle('Restore tree', { exact: true }).click();
+  expect(await json(await restored)).toMatchObject({ success: true, restored_count: { specs: 1, cards: 1 } });
+  await page.getByRole('button', { name: 'Hide archived', exact: true }).click();
+  await expect(heading).toBeVisible();
+  const restoredSpec = await json(await page.request.get(specPath));
+  expect(restoredSpec).toMatchObject({ archived: false, version: archivedSpec.version + 1, description: newDescription });
+  expect(await json(await page.request.get(cardPath))).toMatchObject({
+    archived: false, spec_id: created.id, title: newCardTitle, status: card.status,
+  });
+
+  await page.reload();
+  await page.getByRole('button', { name: 'Specs', exact: true }).click();
+  await heading.click();
+  const specModal = page.getByRole('dialog', { name: specTitle, exact: true });
+  await expect(specModal.getByRole('tab', { name: 'Historical context', exact: true })).toHaveCount(0);
+  await specModal.getByRole('tab', { name: 'Activity', exact: true }).click();
+  const specActivity = specModal.getByRole('tabpanel', { name: 'Activity', exact: true });
+  const specUpdate = specActivity.getByRole('button', { name: /^Updated\b/ });
+  await specUpdate.click();
+  await expect(specUpdate).toHaveAttribute('aria-expanded', 'true');
+  await expect(specActivity.getByRole('region', { name: 'description before value' })).toContainText(oldDescription);
+  await expect(specActivity.getByRole('region', { name: 'description before value' }).locator('strong')).toHaveCount(0);
+  await expect(specActivity.getByRole('region', { name: 'description after value' })).toContainText(newDescription);
+  await specActivity.screenshot({ path: info.outputPath('native-spec-activity.png') });
+  await specModal.getByRole('button', { name: 'Close spec' }).click();
+
+  await page.getByRole('button', { name: 'Tasks', exact: true }).click();
+  const cardModal = await openCard(page, newCardTitle);
+  await expect(cardModal.getByRole('tab', { name: 'Historical context', exact: true })).toHaveCount(0);
+  await cardModal.getByRole('tab', { name: 'Activity', exact: true }).click();
+  const cardActivity = cardModal.getByTestId('activity-log-list');
+  const cardUpdate = cardActivity.getByRole('button', { name: /^Updated\b/ });
+  await cardUpdate.click();
+  await expect(cardUpdate).toHaveAttribute('aria-expanded', 'true');
+  await expect(cardActivity.getByRole('region', { name: 'title before value' })).toContainText(oldCardTitle);
+  await expect(cardActivity.getByRole('region', { name: 'title after value' })).toContainText(newCardTitle);
+  await cardActivity.screenshot({ path: info.outputPath('native-card-activity.png') });
+
+  const after = await readActivity();
+  expect(after.specHistory).toContainEqual(specEntry);
+  expect(after.cardHistory).toContainEqual(cardEntry);
+  const unsupported = ['/historical-archives', '/historical-archives/sprint/sprint-1/content',
+    `/historical-context/spec/${created.id}`, `/historical-context/card/${card.id}`];
+  const unsupportedStatus = await Promise.all(unsupported.map(path => page.request.get(boardPath + path).then(response => response.status())));
+  expect(unsupportedStatus).toEqual([404, 404, 404, 404]);
+  await writeFile(info.outputPath('native-activity-preservation.json'), JSON.stringify({
+    spec: { change: specChange, revision: specEntry.version, actor: specEntry.actor_id, actorType: specEntry.actor_type },
+    card: { change: cardChange, status: card.status, actor: cardEntry.actor_id, actorType: cardEntry.actor_type },
+    archive: { specs: 1, cards: 1, revision: archivedSpec.version },
+    restore: { specs: 1, cards: 1, revision: restoredSpec.version }, unsupportedStatus,
+  }, null, 2));
+});

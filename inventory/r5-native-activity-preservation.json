@@ -1,0 +1,226 @@
+{
+  "scope": "Native Spec history, Card Activity and tree archive/restore via real local APIs and the shipped frontend. Each edition used a fresh disposable SQLite home.",
+  "baseline": {
+    "core_v0.4.3": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_v0.4.3": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "test": {
+    "path": "frontend/tests/e2e/installed-kanban-preservation.spec.ts",
+    "blob": "e858c71afa09d646a143d7dcebe61cac38bb8e25"
+  },
+  "historical_import_ui_and_api": {
+    "disposition": "NOT_IN_BASELINE",
+    "tested_missing_ui": [
+      "Board Archives button",
+      "Spec Historical context tab",
+      "Card Historical context tab"
+    ],
+    "tested_paths_relative_to_board": [
+      "/historical-archives",
+      "/historical-archives/sprint/sprint-1/content",
+      "/historical-context/spec/{spec_id}",
+      "/historical-context/card/{card_id}"
+    ],
+    "source_lookup": {
+      "tagged_core": 0,
+      "tagged_community": 0,
+      "lite": 0
+    },
+    "pinned_test_blobs_retained": {
+      "frontend/tests/e2e/historical-archives.spec.ts": "d38d72c7e5f0eef7c8563f7a16bc08015c3db43e",
+      "frontend/tests/e2e/historical-context.spec.ts": "7d8336177ea16cb8ff6cf77958cdf4e9c08eaaec"
+    },
+    "prior_result": "inventory/r5-paired-playwright-results.json",
+    "documentation": "docs/historical-archive-read.md",
+    "note": "The pinned documentation and imported browser tests describe those controls. Their expected handlers, views and tables are absent from the checked executable baseline. The historical fixture failures remain recorded as failures."
+  },
+  "runtime_audit": {
+    "tag": {
+      "served_entrypoint": "/assets/index-gtAlzE4A.js",
+      "served_entrypoint_sha256": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128",
+      "openapi_sha256": "58cef834467a4f5fe41481b74bbdfad97580d3090937990bb5ad1c5f08779837",
+      "paths": 344,
+      "verified_native_paths": [
+        "/api/v1/specs/{spec_id}/history",
+        "/api/v1/cards/{card_id}/activity",
+        "/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
+        "/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}"
+      ],
+      "imported_archive_or_context_paths": 0,
+      "imported_archive_or_context_tables": [],
+      "native_activity_tables": [
+        "activity_logs",
+        "spec_history"
+      ]
+    },
+    "lite": {
+      "served_entrypoint": "/assets/index-CvK6Ykch.js",
+      "served_entrypoint_sha256": "2687bc0c08a744a0373eda411a9ea1126b98e748744e13172919e09d66a4d36a",
+      "openapi_sha256": "59aa4d08d01d2c1ea65292f2777742bdb14e62139338bc36e319bdba8380e9b1",
+      "paths": 382,
+      "verified_native_paths": [
+        "/api/v1/specs/{spec_id}/history",
+        "/api/v1/cards/{card_id}/activity",
+        "/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}",
+        "/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}"
+      ],
+      "imported_archive_or_context_paths": 0,
+      "imported_archive_or_context_tables": [],
+      "native_activity_tables": [
+        "activity_logs",
+        "spec_history"
+      ]
+    },
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "0c198485f0fea868c9eb123f0fd5b0932f271a420f579dbc398e0996298fbe13",
+      "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+      "installed_member_count": 1484
+    }
+  },
+  "paired_browser": {
+    "tag": {
+      "chromium": {
+        "passed": 1,
+        "junit_sha256": "ce122b3b37890b8970fcd02ebe9b1749d73c6608a9d28e023b89a46fdd2d7e26"
+      },
+      "observations": {
+        "spec": {
+          "change": {
+            "field": "description",
+            "old": "<strong>Original requirement</strong>",
+            "new": "Confirm that restoring preserves the original revision."
+          },
+          "revision": 2,
+          "actor": "local-user",
+          "actorType": "user"
+        },
+        "card": {
+          "change": {
+            "field": "title",
+            "old": "Read the archived revision history-4",
+            "new": "Read the restored revision history-4"
+          },
+          "status": "not_started",
+          "actor": "local-user",
+          "actorType": "user"
+        },
+        "archive": {
+          "specs": 1,
+          "cards": 1,
+          "revision": 3
+        },
+        "restore": {
+          "specs": 1,
+          "cards": 1,
+          "revision": 4
+        },
+        "unsupportedStatus": [
+          404,
+          404,
+          404,
+          404
+        ]
+      },
+      "read_only_sqlite_after_shutdown": {
+        "restored_link": true,
+        "spec_revision": 4,
+        "spec_archived": false,
+        "card_archived": false,
+        "card_status": "not_started",
+        "original_spec_history_and_card_activity_preserved": true
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-native-activity/tag/native-spec-activity.png",
+          "sha256": "7e67f2b9c37ea8c03294f264980ba7a5e84451ee28d9c15c11640db7fc0890ab",
+          "width": 720,
+          "height": 291
+        },
+        {
+          "path": "output/playwright/r5-native-activity/tag/native-card-activity.png",
+          "sha256": "e25a1de3804636ca3a58e6eb3e7140225884657d5cd65d7dd96669de4087d9d4",
+          "width": 846,
+          "height": 225
+        }
+      ]
+    },
+    "lite": {
+      "chromium": {
+        "passed": 1,
+        "junit_sha256": "9d62b0da780df559351595c376f9b6ecb9c965be596c35294d4b20db9d5568fd"
+      },
+      "observations": {
+        "spec": {
+          "change": {
+            "field": "description",
+            "old": "<strong>Original requirement</strong>",
+            "new": "Confirm that restoring preserves the original revision."
+          },
+          "revision": 2,
+          "actor": "local-user",
+          "actorType": "user"
+        },
+        "card": {
+          "change": {
+            "field": "title",
+            "old": "Read the archived revision history-4",
+            "new": "Read the restored revision history-4"
+          },
+          "status": "not_started",
+          "actor": "local-user",
+          "actorType": "user"
+        },
+        "archive": {
+          "specs": 1,
+          "cards": 1,
+          "revision": 3
+        },
+        "restore": {
+          "specs": 1,
+          "cards": 1,
+          "revision": 4
+        },
+        "unsupportedStatus": [
+          404,
+          404,
+          404,
+          404
+        ]
+      },
+      "read_only_sqlite_after_shutdown": {
+        "restored_link": true,
+        "spec_revision": 4,
+        "spec_archived": false,
+        "card_archived": false,
+        "card_status": "not_started",
+        "original_spec_history_and_card_activity_preserved": true
+      },
+      "screenshots": [
+        {
+          "path": "output/playwright/r5-native-activity/lite/native-spec-activity.png",
+          "sha256": "7e67f2b9c37ea8c03294f264980ba7a5e84451ee28d9c15c11640db7fc0890ab",
+          "width": 720,
+          "height": 291
+        },
+        {
+          "path": "output/playwright/r5-native-activity/lite/native-card-activity.png",
+          "sha256": "1c7e9e22a24143ef630fd2edf4957c42a27aecf8edfc724510e3347824d0c47c",
+          "width": 846,
+          "height": 225
+        }
+      ]
+    }
+  },
+  "supporting_installed_backend": {
+    "passed": 32,
+    "junit_sha256": "03305b10daa62d09c3165b1cdd701fc8ad739a7fb03ce25ba403d9382a5d6232",
+    "files": [
+      "tests/test_recovery_storage_references.py",
+      "upstream/core/tests/test_sprint_kg_pipeline_retirement.py"
+    ]
+  }
+}

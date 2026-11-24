@@ -27,6 +27,10 @@ ADDENDUM_GATE_AUTHORITIES = {
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
 LITE_FRONTEND_ADDITIONS = {
+    "frontend/tests/e2e/installed-kanban-preservation.spec.ts": (
+        "K11/K14/K15/K16/K17",
+        "Exercise native Kanban and Stories plus Spec and Card Activity across archive and restore on the exact tags and installed Lite wheel.",
+    ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
         "K01/A59/A60/A62", "Compare the native desktop and mobile flows and verify About keyboard scrolling in a short viewport.",
     ),

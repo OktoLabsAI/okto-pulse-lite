@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30347,
+  "total_inventory": 30348,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26383,
-    "MODIFY": 3961,
+    "MODIFY": 3962,
     "REMOVE": 3
   },
   "surfaces": {
@@ -973,7 +973,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-card-dependency-read-rest.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-activity-preservation.json"
       ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/architecture": {
@@ -1598,7 +1599,8 @@
     "api_routes:community:GET:/api/v1/specs/{spec_id}/history": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-activity-preservation.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/knowledge": {
@@ -1899,7 +1901,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-activity-preservation.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions": {
@@ -2111,7 +2114,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-native-activity-preservation.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate": {
@@ -20589,7 +20593,9 @@
     },
     "files:community:docs/historical-archive-read.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-activity-preservation.json"
+      ]
     },
     "files:community:docs/kg-health.md": {
       "disposition": "KEEP",
@@ -25501,11 +25507,15 @@
     },
     "files:community:frontend/tests/e2e/historical-archives.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-activity-preservation.json"
+      ]
     },
     "files:community:frontend/tests/e2e/historical-context.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-activity-preservation.json"
+      ]
     },
     "files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
       "disposition": "MODIFY",
@@ -41961,6 +41971,12 @@
         "inventory/ui-preservation-source.json"
       ]
     },
+    "files:lite:frontend/tests/e2e/installed-kanban-preservation.spec.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-activity-preservation.json"
+      ]
+    },
     "files:lite:frontend/tests/visual/r5-preservation.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
@@ -44257,11 +44273,15 @@
     },
     "frontend_test_files:community:frontend/tests/e2e/historical-archives.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-activity-preservation.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/historical-context.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-activity-preservation.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
       "disposition": "MODIFY",
@@ -137865,7 +137885,8 @@
     "test_baseline:core:tests/test_sprint_kg_pipeline_retirement.py#test_historical_archive_event_cannot_restore_or_mutate_sprint_graph": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-native-activity-preservation.json"
       ]
     },
     "test_baseline:core:tests/test_sprint_kg_pipeline_retirement.py#test_legacy_queue_work_cannot_access_graph_or_acknowledge_success": {

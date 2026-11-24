@@ -317,11 +317,17 @@ drag, read-only zoom and fullscreen, Cognitive Center navigation and help,
 evidence associations and directional lineage rendering. The KG Health
 case checked responsive navigation and accessibility in both editions.
 The revised onboarding assertions also passed in both editions, including
-the welcome announcement and four dismissal paths. Imported archive and
-historical context navigation failed at the same controls on the pinned
-tag and R5. The baseline Spec and Card tests explicitly expect the imported
-Historical context tab to be absent.
+the welcome announcement and four dismissal paths.
 [Browser results](inventory/r5-paired-playwright-results.json).
+
+The paired Chromium scenario exercised archive and restore from the Specs
+list, including Show archived. Activity preserved the previous and current
+values for the Spec description and the Card title. The Spec's older markup
+displayed as text. The dedicated imported Archives and Historical context
+controls are classified as `NOT_IN_BASELINE`.
+[Spec Activity](output/playwright/r5-native-activity/lite/native-spec-activity.png)
+· [Card Activity](output/playwright/r5-native-activity/lite/native-card-activity.png)
+· [Paired verification](inventory/r5-native-activity-preservation.json).
 
 The Delivery flow preserves separate Implementation and Verification values
 across the Kanban cover, Task details, Spec Coverage and the Test Card. At
