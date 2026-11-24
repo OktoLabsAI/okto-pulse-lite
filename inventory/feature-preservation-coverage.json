@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30377,
+  "total_inventory": 30387,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26264,
-    "MODIFY": 4110,
+    "KEEP": 26273,
+    "MODIFY": 4111,
     "REMOVE": 3
   },
   "surfaces": {
@@ -49700,6 +49700,67 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-dependency-rest.json"
+      ]
+    },
+    "gate_contract:spec_planning_acceptance_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_business_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_code_evidence": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_contract_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_decision_verification": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-spec-planning-structural-gate-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_integration_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_observability_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_task_requirement_links": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-spec-planning-structural-gate-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_technical_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_test_card_coverage": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-spec-planning-structural-gate-verification.json"
       ]
     },
     "gate_contract:spec_qualitative_evaluation": {

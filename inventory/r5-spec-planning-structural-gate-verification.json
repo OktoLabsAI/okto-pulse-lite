@@ -1,0 +1,146 @@
+{
+  "scope": "The ten planning checks declared by the pinned Core registry. This covers their inventory, the retained local predicates and tested behavior of the installed wheel.",
+  "authority": [
+    "M05",
+    "M07",
+    "A1-06",
+    "A1-07",
+    "A02",
+    "A03",
+    "A04",
+    "A16"
+  ],
+  "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "installed_runtime_source": "e535b08cb0b426b1f2283952bafbfedad4073689",
+  "wheel_sha256": "b4b99dcdb5f475b6115f775dadce83399752510536f0622a52024766f08896ee",
+  "gate_inventory": {
+    "prior_gate_and_setting_rows": 67,
+    "current_gate_and_setting_rows": 77,
+    "typed_board_settings": 58,
+    "added_registry_entries": [
+      "gate_contract:spec_planning_acceptance_coverage",
+      "gate_contract:spec_planning_test_card_coverage",
+      "gate_contract:spec_planning_business_coverage",
+      "gate_contract:spec_planning_technical_coverage",
+      "gate_contract:spec_planning_contract_coverage",
+      "gate_contract:spec_planning_integration_coverage",
+      "gate_contract:spec_planning_observability_coverage",
+      "gate_contract:spec_planning_task_requirement_links",
+      "gate_contract:spec_planning_decision_verification",
+      "gate_contract:spec_planning_code_evidence"
+    ],
+    "installed_registry_matches_pinned_registry": true,
+    "installed_service_methods_matching_after_namespace_relocation": [
+      "check_ac_scenario_coverage",
+      "check_rules_coverage",
+      "check_trs_coverage",
+      "check_contract_coverage",
+      "check_ir_coverage",
+      "check_or_coverage",
+      "check_task_requirement_links_for_spec",
+      "check_decisions_coverage",
+      "check_code_evidence_coverage"
+    ],
+    "classified_method_delta": {
+      "test_card_coverage": "The scenario gate accepts active same-board Task, Test and Bug links under the shared-scenario policy. The existing coverage override still applies."
+    }
+  },
+  "runtime_observations": {
+    "decision_verification": "An active Decision with an incomplete verification plan is blocked with both legacy coverage flags enabled. A valid inspection plan satisfies planning admission. An empty Decision collection is valid.",
+    "task_requirement_links": "Active normal Tasks require direct links. Cancelled or archived Tasks and Tasks with an explicit override are excluded by the retained predicate.",
+    "board_overrides": "Installed REST persisted independent coverage controls, changed their specific readiness results, restored blockers when the override was cleared, and enforced the results on allowed transitions and writes.",
+    "scenario_coverage": "The installed predicate accepted active Task, Test and Bug links. Cancelled and archived links failed. A current Task scenario reference supplied coverage."
+  },
+  "installed_test_suites": {
+    "retained_decision_planning_and_writer": {
+      "junit_sha256": "36fee1650ddd54a6bd6db71c50968bd7aa4b9e753cb8e17747cafbe9668814b3",
+      "passed": 16,
+      "selection": null,
+      "cases": [
+        "upstream.core.tests.test_decision_verification::test_closed_contract_rejects_bypass_and_ambiguous_paths[value0]",
+        "upstream.core.tests.test_decision_verification::test_closed_contract_rejects_bypass_and_ambiguous_paths[value1]",
+        "upstream.core.tests.test_decision_verification::test_closed_contract_rejects_bypass_and_ambiguous_paths[value2]",
+        "upstream.core.tests.test_decision_verification::test_closed_contract_rejects_bypass_and_ambiguous_paths[value3]",
+        "upstream.core.tests.test_decision_verification::test_closed_contract_rejects_bypass_and_ambiguous_paths[value4]",
+        "upstream.core.tests.test_decision_verification::test_closed_contract_rejects_bypass_and_ambiguous_paths[value5]",
+        "upstream.core.tests.test_decision_verification::test_scope_is_inspected_without_inventing_task_or_implementation",
+        "upstream.core.tests.test_decision_verification::test_cross_scope_or_unresolved_reference_is_not_a_plan[verification0]",
+        "upstream.core.tests.test_decision_verification::test_cross_scope_or_unresolved_reference_is_not_a_plan[verification1]",
+        "upstream.core.tests.test_decision_verification::test_cross_scope_or_unresolved_reference_is_not_a_plan[verification2]",
+        "upstream.core.tests.test_decision_verification::test_inactive_and_duplicate_targets_are_not_current_proof_routes",
+        "upstream.core.tests.test_decision_verification::test_planning_gate_does_not_require_result_or_ceremonial_task",
+        "upstream.core.tests.test_decision_verification::test_obligation_proof_is_reused_without_additional_test_or_implementation",
+        "upstream.core.tests.test_decision_verification::test_structured_decision_writer_resolves_and_preserves_plan[fr:fr_existing-True]",
+        "upstream.core.tests.test_decision_verification::test_structured_decision_writer_resolves_and_preserves_plan[fr:foreign-False]",
+        "upstream.core.tests.test_task_requirement_link_gate::test_spec_planning_does_not_require_an_artificial_decision"
+      ]
+    },
+    "retained_spec_task_requirement_links": {
+      "junit_sha256": "d9cec957120ae4dcaac32097b44c81d3fa2127e32b62f0c9755210ed89743ba9",
+      "passed": 2,
+      "selection": null,
+      "cases": [
+        "upstream.core.tests.test_task_requirement_link_gate::test_spec_gate_lists_normal_cards_without_requirement_links",
+        "upstream.core.tests.test_task_requirement_link_gate::test_spec_gate_ignores_cancelled_archived_and_card_skip"
+      ]
+    },
+    "board_coverage_override_rest": {
+      "junit_sha256": "f8c8e4c10291f38fa2a0cc97fda11d9f569c6d05c30350d01daf7de3085c7d30",
+      "passed": 3,
+      "selection": null,
+      "cases": [
+        "tests.test_board_coverage_override_parity::test_board_coverage_overrides_preserve_other_blockers_and_can_be_reenabled[direct-move]",
+        "tests.test_board_coverage_override_parity::test_board_coverage_overrides_preserve_other_blockers_and_can_be_reenabled[validation-submit]",
+        "tests.test_board_coverage_override_parity::test_board_evidence_override_audits_a_status_without_publishing_verified_evidence"
+      ]
+    },
+    "r5_scenario_link_coverage": {
+      "junit_sha256": "df604fd1b153e429a2225abf183c2972379cc5e0e9150247e1a0f782460ca163",
+      "passed": 6,
+      "selection": null,
+      "cases": [
+        "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[normal]",
+        "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[test]",
+        "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_accepts_scenarios_linked_to_active_cards[bug]",
+        "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_still_rejects_inactive_links[cancelled-False]",
+        "tests.test_lite_scenario_card_coverage::test_spec_planning_coverage_still_rejects_inactive_links[done-True]",
+        "tests.test_lite_scenario_card_coverage::test_active_task_scenario_reference_counts_without_a_test_card"
+      ]
+    },
+    "native_decision_review": {
+      "junit_sha256": "14503bff02cf75b9c1306ea5e28b92c5ee57538be04e090c63d93731d52a67e2",
+      "passed": 14,
+      "selection": "tests.test_decision_reviews",
+      "cases": [
+        "tests.test_decision_reviews::test_native_scope_review_satisfies_without_cards_and_replays",
+        "tests.test_decision_reviews::test_native_review_agrees_with_coverage_and_does_not_add_implementation_credit",
+        "tests.test_decision_reviews::test_conflicting_result_is_not_hidden_until_explicit_reconciliation",
+        "tests.test_decision_reviews::test_forgery_and_stale_fences_rejected_before_insert[source-source_unresolved]",
+        "tests.test_decision_reviews::test_forgery_and_stale_fences_rejected_before_insert[scope-scope_conflict]",
+        "tests.test_decision_reviews::test_forgery_and_stale_fences_rejected_before_insert[version-version_conflict]",
+        "tests.test_decision_reviews::test_forgery_and_stale_fences_rejected_before_insert[revision-revision_conflict]",
+        "tests.test_decision_reviews::test_decision_author_can_record_an_attributed_observation",
+        "tests.test_decision_reviews::test_material_change_and_human_revocation_block_without_erasing_history",
+        "tests.test_decision_reviews::test_comment_or_technical_version_preserves_base_but_new_edition_does_not",
+        "tests.test_decision_reviews::test_narrow_inspection_survives_unrelated_edit_but_not_its_observed_requirement",
+        "tests.test_decision_reviews::test_atomic_batch_and_changed_idempotency_payload",
+        "tests.test_decision_reviews::test_competing_edit_before_fence_cannot_admit_old_scope",
+        "tests.test_decision_reviews::test_native_obligations_and_inspection_are_and_without_extra_card[native_schema]"
+      ]
+    }
+  },
+  "harness": {
+    "origins": {
+      "installed-core": {
+        "core": "D:\\tmp\\r5-public-gate-remediation\\venv\\Lib\\site-packages\\core\\__init__.py",
+        "pulse_lite": "D:\\tmp\\r5-public-gate-remediation\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+      },
+      "installed-tests": {
+        "core": "D:\\tmp\\r5-public-gate-remediation\\venv\\Lib\\site-packages\\core\\__init__.py",
+        "pulse_lite": "D:\\tmp\\r5-public-gate-remediation\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+      }
+    },
+    "initial_staging": "Two retained Core cases needed the original db_factory. The retry used the archived fixture suite and pointed its origin assertion at the installed wheel. Test bodies were unmodified.",
+    "data": "Isolated SQLite fixtures. No original database was used."
+  }
+}

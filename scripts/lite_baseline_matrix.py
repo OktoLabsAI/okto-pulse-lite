@@ -76,6 +76,7 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
 )
 SPEC_VALIDATION_REPLAY_EVIDENCE = "inventory/r5-native-spec-validation-replay.json"
 NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.json"
+SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
@@ -4088,6 +4089,82 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
     return rows
 
 
+def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> list[dict]:
+    readiness_path = "src/okto_pulse/core/services/spec_planning_readiness.py"
+    service_path = "src/okto_pulse/core/services/main.py"
+    readiness = ast.parse((core_snapshot / readiness_path).read_bytes())
+    declaration = next(
+        node.value for node in readiness.body
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "PLANNING_COVERAGE_CHECKS"
+            for target in node.targets
+        )
+    )
+    service = ast.parse((core_snapshot / service_path).read_bytes())
+    card_service = next(
+        node for node in service.body if isinstance(node, ast.ClassDef) and node.name == "CardService"
+    )
+    methods = {node.name: node for node in card_service.body if isinstance(node, ast.AsyncFunctionDef)}
+    settings_by_field = {setting["setting"]: setting for setting in board_settings}
+    purposes = {
+        "acceptance_coverage": "Require scenario coverage for acceptance criteria.",
+        "test_card_coverage": "Require an active linked Test Card for each scenario.",
+        "business_coverage": "Require FR-to-BR coverage and direct or qualified inherited BR ownership.",
+        "technical_coverage": "Require Task coverage for structured technical requirements.",
+        "contract_coverage": "Require Task coverage for API contracts.",
+        "integration_coverage": "Require Task coverage for active integration requirements.",
+        "observability_coverage": "Require Task coverage for active observability requirements.",
+        "task_requirement_links": "Require a direct FR, TR, BR, IR or OR link for active normal Tasks.",
+        "decision_verification": "Require a complete verification plan for each active Decision.",
+        "code_evidence": "Require applicable Code Evidence Matrix coverage and current projection integrity.",
+    }
+    evidence = {
+        "task_requirement_links": SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE,
+        "decision_verification": SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE,
+    }
+    rows = []
+    for entry in declaration.elts:
+        key, method, skip, field = ast.literal_eval(entry)
+        board_override = f"{skip}_global" if skip else None
+        entity_override = {"entity": "Spec", "field": skip} if skip else None
+        if key == "task_requirement_links":
+            board_override = "skip_task_requirement_link_gate_global"
+            entity_override = {"entity": "Task", "field": "skip_task_requirement_link_gate"}
+        setting = settings_by_field[board_override] if board_override else None
+        service_ref = f"core:{service_path}:{methods[method].lineno}"
+        rows.append({
+            "id": f"gate_contract:spec_planning_{key}",
+            "setting": key,
+            "schema": f"core:{readiness_path}:{entry.lineno}",
+            "baseline_contract": json.dumps({
+                "entity": "Spec",
+                "stage": "technical validation" if key == "acceptance_coverage" else "planning and execution admission",
+                "purpose": purposes[key],
+                "content_field": field,
+                "board_override": board_override,
+                "board_override_default": json.loads(setting["baseline_contract"]).get("default") if setting else None,
+                "entity_override": entity_override,
+                "preview": "Spec planning readiness",
+                "lite_action": "pulse_transition validate" if key == "acceptance_coverage" else "pulse_transition validate or start",
+            }, ensure_ascii=False, sort_keys=True),
+            "ui_references": setting["ui_references"] if setting else "[]",
+            "service_reference_candidates": json.dumps([service_ref]),
+            "test_reference_candidates": "[]",
+            "disposition": "KEEP",
+            "authority": "DEFAULT KEEP/A1-06",
+            "resulting_rule": purposes[key],
+            "test_evidence": evidence.get(key, BOARD_COVERAGE_OVERRIDE_EVIDENCE),
+        })
+    scenario_gate = next(row for row in rows if row['setting'] == 'test_card_coverage')
+    scenario_gate.update(
+        disposition='MODIFY',
+        authority='M05/M07/A1-06/A1-07',
+        resulting_rule='Require each scenario to link to an active same-board Task, Test or Bug.',
+        test_evidence=f'{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE}',
+    )
+    return rows
+
+
 def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     ui_path = "frontend/src/components/board/BoardSettingsForm.tsx"
     ui_files = [
@@ -4178,6 +4255,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 ),
                 "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
             })
+    board_rows = [row for row in rows if row["id"].startswith("board_setting:")]
+    rows.extend(spec_planning_gate_rows(snapshots / "okto-pulse-core", board_rows))
     for row in rows:
         if row["id"] == "gate_contract:spec_validation":
             row.update(disposition="MODIFY", authority="M03/M04/M08/R01",
