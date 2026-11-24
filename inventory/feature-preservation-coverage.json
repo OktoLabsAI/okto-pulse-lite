@@ -1663,7 +1663,8 @@
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-spec-planning-authority-unavailable.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit": {
@@ -2742,7 +2743,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-native-spec-validation-replay.json"
+        "inventory/r5-native-spec-validation-replay.json",
+        "inventory/r5-spec-planning-authority-unavailable.json"
       ]
     },
     "api_routes:community:POST:/api/v1/stories/{story_id}/ideations": {
@@ -41976,7 +41978,8 @@
         "inventory/r5-task-link-transport-parity.json",
         "inventory/r5-traceability-report-transport-parity.json",
         "inventory/r5-conversation-transport-parity.json",
-        "inventory/r5-architecture-mockup-field-parity.json"
+        "inventory/r5-architecture-mockup-field-parity.json",
+        "inventory/r5-spec-planning-authority-unavailable.json"
       ]
     },
     "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_progress.py": {
@@ -42005,7 +42008,9 @@
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_progress.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-planning-authority-unavailable.json"
+      ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py": {
       "disposition": "MODIFY",
@@ -50182,7 +50187,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-validation-transport-parity.json"
+        "inventory/r5-validation-transport-parity.json",
+        "inventory/r5-spec-planning-authority-unavailable.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_task_conclusions": {
@@ -51124,7 +51130,8 @@
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-execution-and-quality-field-parity.json",
-        "inventory/r5-native-spec-validation-replay.json"
+        "inventory/r5-native-spec-validation-replay.json",
+        "inventory/r5-spec-planning-authority-unavailable.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_task_validation": {

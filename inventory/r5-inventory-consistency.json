@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "fb0cfbf82905c9b0094950d8a83142c1d2d20b1de4f5c4d90f603660b6f4494a",
+  "matrix_sha256": "da2ebd8805838ac4fad7a9cc85784b2f92f37ad6f7ae0ec091f53a9b3a90eb44",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,26 +30,26 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 67,
     "addendum_rows": 15,
-    "lite_additions": 57
+    "lite_additions": 58
   },
-  "matrix_rows": 30346,
+  "matrix_rows": 30347,
   "matrix_dispositions": {
     "KEEP": 26407,
-    "MODIFY": 3936,
+    "MODIFY": 3937,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 1048,
+    "MODIFY": 1049,
     "KEEP": 14958,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 114,
+  "distinct_evidence_paths": 115,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
+  "candidate_commit": "f2aa93c8853c981f780930c36ea386cc18b232f9",
   "rows_without_evidence_links": 14337,
   "installed_rest": {
-    "source_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
-    "wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
+    "source_commit": "f2aa93c8853c981f780930c36ea386cc18b232f9",
+    "wheel_sha256": "60d12993bcd7a70448bd2ef7598886fdcb7df2b70e40ff5c327265fea1256641",
     "application_registrations": 464,
     "framework_registrations": {
       "GET:/docs": "swagger_ui_html",
@@ -64,11 +64,11 @@
     "total_registrations": 472,
     "rest_audit": {
       "path": "inventory/r5-a92-installed-rest-contract.json",
-      "sha256": "346284cf0df0f5af7d6f40441c4a1ba3b98b917387274aadb1a3f61689530dca"
+      "sha256": "025171f02636d404835d40a2061971f4e722f2a8d98ac1e71bac283110dac681"
     },
     "mcp_audit": {
       "path": "inventory/r5-installed-mcp-crosswalk.json",
-      "sha256": "e468ef38e1c4778af18756c24be676e917277966f706b1ea93dfd841e95e8db7"
+      "sha256": "8869354572ccca3749cd016113ce93b535f7f49a273369d9ac166fa43c16cf24"
     }
   },
   "rejects_injected_inconsistencies": {

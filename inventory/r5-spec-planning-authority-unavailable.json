@@ -1,0 +1,148 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "K15",
+    "K17",
+    "A46",
+    "A47",
+    "A68",
+    "A92"
+  ],
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "f2aa93c8853c981f780930c36ea386cc18b232f9",
+  "wheel_sha256": "60d12993bcd7a70448bd2ef7598886fdcb7df2b70e40ff5c327265fea1256641",
+  "previous_runtime_source_commit": "96262d1f5bfbfea629f9fff87201dcfe5336c018",
+  "previous_wheel_sha256": "c1e0bcf9e54dad6483d08cfafe80e1f029b226a4b921f04a51e28791bdfeed1c",
+  "wheel_members_changed": [
+    "pulse_lite/adapters/lite_mcp_host.py",
+    "pulse_lite/inbound/lite_mcp_progress.py"
+  ],
+  "fixture": {
+    "database": "Disposable SQLite",
+    "original_stores_used": false,
+    "tested_missing_revision_scopes": [
+      "spec",
+      "board"
+    ],
+    "transport": "Public FastMCP Client, existing REST routes and native MCP handlers"
+  },
+  "previous_candidate": {
+    "pulse_transition": "Generic protocol error with no structuredContent.",
+    "regression": {
+      "passed": 0,
+      "failed": 2,
+      "junit_sha256": "7b8e57f4cfdff96f6e2f74b5ff2f1393a6784c44333630e8e790a47214744f3d",
+      "by_module": {
+        "test_lite_validation_transport": 2
+      }
+    }
+  },
+  "current_candidate": {
+    "lite": {
+      "tools": [
+        "pulse_next",
+        "pulse_transition"
+      ],
+      "error": {
+        "code": "CONFLICT",
+        "message": "Planning revision authority is unavailable.",
+        "details": {
+          "reason": "spec_planning_manifest_unavailable"
+        },
+        "retryable": false
+      }
+    },
+    "rest": {
+      "routes": [
+        "GET /api/v1/specs/{subject_id}/validation-cycle",
+        "POST /api/v1/specs/{spec_id}/validation"
+      ],
+      "status_code": 503,
+      "error_code": "spec_planning_manifest_unavailable",
+      "retryable": false
+    },
+    "native_mcp": {
+      "tools": [
+        "okto_pulse_get_spec_validation_cycle",
+        "okto_pulse_submit_spec_validation"
+      ],
+      "category": "unavailable",
+      "error_code": "spec_planning_manifest_unavailable",
+      "retryable": false
+    },
+    "preserved": [
+      "Spec status",
+      "Spec version",
+      "Spec edition",
+      "Current validation pointer",
+      "All three historical records"
+    ],
+    "lite_receipts_written": 0,
+    "native_receipts_written": 0,
+    "regression": {
+      "passed": 2,
+      "failed": 0,
+      "junit_sha256": "1e33b64d345459be6837176f1b05909d4698aa82c79010314f3f9c25a4be625d",
+      "by_module": {
+        "test_lite_validation_transport": 2
+      }
+    },
+    "focused_suite": {
+      "passed": 64,
+      "failed": 0,
+      "junit_sha256": "1150910d2d2613a244ea9707301805e8b2f3fbb8c924ef15cf1431b58c62f599",
+      "by_module": {
+        "test_lite_validation_transport": 5,
+        "test_lite_completion": 1,
+        "test_spec_planning_manifest": 11,
+        "test_validation_cycle_routes_authorization": 16,
+        "test_spec_planning_lint_parity": 26,
+        "test_lite_mcp_host": 5
+      }
+    }
+  },
+  "installed_wheel_smoke": {
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "927ea6ed-aeac-4776-86d2-e04dc0059d55",
+        "e51c2ba7-8669-5da2-9c8e-eb25f22aec24"
+      ],
+      "html_sha256": "a7bb139b807647467f25b21f23cc34188ae87cad31898aba691350973012e1fe",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "e51c2ba7-8669-5da2-9c8e-eb25f22aec24",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "f4924e743dc2e85415b612857a95b24b29f7d66220810fbcaa0f40fb41422960",
+      "wheel_sha256": "60d12993bcd7a70448bd2ef7598886fdcb7df2b70e40ff5c327265fea1256641",
+      "installed_member_count": 1484
+    }
+  },
+  "registry_audit": {
+    "pinned_native_tool_count": 290,
+    "public_tool_count": 19,
+    "rest_application_registrations": 464,
+    "unchanged_contracts_since_previous_wheel": true,
+    "rest": "inventory/r5-a92-installed-rest-contract.json",
+    "mcp": "inventory/r5-installed-mcp-crosswalk.json"
+  }
+}

@@ -1078,6 +1078,19 @@ through startup, restart and full restore. The installed catalog and
 A46 and A47 remain partial. A92 remains pending.
 [Spec Validation replay evidence](inventory/r5-native-spec-validation-replay.json).
 
+The installed Lite tools `pulse_next` and `pulse_transition` now return
+the same non-retryable `spec_planning_manifest_unavailable` conflict
+when SQLite lacks the revision record for the Spec or its Board. Both
+cases preserved the three existing assessments, their Current pointer
+and the Spec state without creating a receipt. The native REST read and
+submission kept their HTTP 503 responses and the native MCP operations
+kept their structured unavailable response. All 64 focused tests passed.
+The external wheel smoke passed startup, restart and full restore, with
+19 public tools and eight resources. The installed contract comparison
+matched the preceding wheel's MCP schemas and 464 REST registrations.
+A46 and A47 remain partial. A92 remains pending.
+[Spec planning revision evidence](inventory/r5-spec-planning-authority-unavailable.json).
+
 The Code Traceability field audit covers 17 Board-scoped REST operations
 for investigations, evidence, implementation targets, overlaps and waivers.
 It checks every published input against both the pinned and installed REST
