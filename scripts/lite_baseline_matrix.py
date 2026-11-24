@@ -52,7 +52,7 @@ LITE_FRONTEND_ADDITIONS = {
         "Reference capture of the pinned Community Sigma canvas in light mode.",
     ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
-        "K01/A59/A60/A62", "Compare desktop and mobile flows, verify About scrolling, exercise keyboard tab navigation and measure Global Default action fit.",
+        "K01/A59/A60/A62", "Compare desktop and mobile flows in light and dark themes, verify About scrolling, exercise keyboard tab navigation and measure Global Default action fit.",
     ),
     "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": (
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",

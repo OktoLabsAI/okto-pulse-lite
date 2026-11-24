@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const screenshots = process.env.PULSE_R5_SCREENSHOTS;
 const expectLiteHelp = process.env.PULSE_R5_EXPECT_LITE_HELP === '1';
+const colorScheme = process.env.PULSE_R5_DARK_CAPTURES === '1' ? 'dark' : 'light';
 const stages = ['Stories', 'Ideations', 'Refinements', 'Specs', 'Tasks'];
 const helpTopics = [
   'Guided Tours', 'Quickstart', 'Agents & MCP', 'Ideations', 'Refinements', 'Code Traceability',
@@ -32,7 +33,7 @@ async function settleEmptyBoard(page: Page) {
   if (await notice.isVisible()) await notice.click({ timeout: 3_000 });
 }
 
-async function openBoard(page: Page) {
+async function openBoard(page: Page, theme: 'dark' | 'light' = colorScheme) {
   await page.addInitScript(() => {
     localStorage.setItem('okto.onboarding.completed.v1', 'true');
     localStorage.setItem('okto-pulse:metrics-opt-in-prompt-dismissed:1.1.0', '2026-11-18T00:00:00.000Z');
@@ -45,6 +46,9 @@ async function openBoard(page: Page) {
   const dismiss = page.getByRole('button', { name: 'Not now', exact: true });
   if (await dismiss.isVisible()) await dismiss.click();
   await settleEmptyBoard(page);
+  const document = page.locator('html');
+  if (theme === 'dark') await expect(document).toHaveClass(/\bdark\b/);
+  else await expect(document).not.toHaveClass(/\bdark\b/);
   return page.getByRole('group', { name: 'Board views' });
 }
 
@@ -159,7 +163,7 @@ async function verifyHelpTopics(page: Page, variant: string) {
 
 for (const [variant, viewport] of Object.entries(viewports)) {
   test.describe(variant, () => {
-    test.use({ viewport, colorScheme: 'light' });
+    test.use({ viewport, colorScheme });
 
     test('stage order and navigation', async ({ page }) => {
       const navigation = await openBoard(page);
@@ -184,7 +188,8 @@ for (const [variant, viewport] of Object.entries(viewports)) {
     });
 
     test('keyboard theme toggle persists across reload', async ({ page }) => {
-      await openBoard(page);
+      await page.emulateMedia({ colorScheme: 'light' });
+      await openBoard(page, 'light');
       await openMenu(page);
       await page.getByRole('button', { name: 'Dark Mode', exact: true }).press('Enter');
       await expect(page.locator('html')).toHaveClass(/\bdark\b/);
