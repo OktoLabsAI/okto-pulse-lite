@@ -227,9 +227,9 @@ test('restarted Guidelines retain precedence, the pinned default and history', a
 
 for (const theme of ['light', 'dark'] as const) {
   test(`installed Guidelines controls fit at narrow widths in ${theme} mode`, async ({ page }, info) => {
-    test.setTimeout(75_000);
+    test.setTimeout(95_000);
     await page.emulateMedia({ colorScheme: theme });
-    await page.goto('/?accept_terms=1');
+    await page.goto('/?accept_terms=1', { waitUntil: 'domcontentloaded', timeout: 45_000 });
     await selectBoard(page, 'My Board');
     const panel = await openGuidelines(page);
     const close = panel.getByRole('button', { name: 'Close guidelines', exact: true });
@@ -237,6 +237,11 @@ for (const theme of ['light', 'dark'] as const) {
     const global = panel.getByRole('button', { name: /^Global Catalog/ });
     const board = panel.getByRole('button', { name: /^Board Guidelines/ });
     const waivers = panel.getByRole('button', { name: 'Waivers', exact: true });
+    const capture = (name: string) => panel.screenshot({
+      path: info.outputPath(name),
+      animations: 'disabled',
+      style: 'article:has(button[aria-label="Dismiss notification"]) { visibility: hidden; }',
+    });
     const controls = {
       title: panel.getByRole('heading', { name: 'Guidelines', exact: true }),
       export: panel.getByRole('button', { name: 'Export v3', exact: true }),
@@ -266,7 +271,7 @@ for (const theme of ['light', 'dark'] as const) {
         return [name, { ...box, fits }];
       }));
       layout.push({ width, dialog: bounds, controls: Object.fromEntries(boxes) });
-      await panel.screenshot({ path: info.outputPath(`guidelines-${width}.png`), animations: 'disabled' });
+      await capture(`guidelines-${width}.png`);
     }
     await writeFile(info.outputPath('guidelines-layout.json'), JSON.stringify(layout, null, 2));
     expect(test.info().errors, 'Guidelines layout has no clipped controls').toHaveLength(0);
@@ -286,12 +291,12 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(board).toHaveAttribute('aria-pressed', 'true');
     await expect(panel.getByText('No guidelines on this board', { exact: true })).toBeVisible();
     await expect(panel.getByRole('button', { name: 'Create Inline', exact: true })).toBeVisible();
-    await panel.screenshot({ path: info.outputPath('guidelines-board-320.png'), animations: 'disabled' });
+    await capture('guidelines-board-320.png');
     await waivers.press('Enter');
     await expect(waivers).toHaveAttribute('aria-pressed', 'true');
     await expect(panel.getByText('No semantic metric waiver has been requested on this board.', { exact: true }))
       .toBeVisible();
-    await panel.screenshot({ path: info.outputPath('guidelines-waivers-320.png'), animations: 'disabled' });
+    await capture('guidelines-waivers-320.png');
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
   });

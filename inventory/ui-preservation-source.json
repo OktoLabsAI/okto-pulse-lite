@@ -1,8 +1,8 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
-  "change_matrix_blob": "1f5acb94f9d69723b62e3f0d06b1004fb7fa5358",
+  "candidate_commit": "7ade8811c9cb738248d46f6043db61cae9da4215",
+  "change_matrix_blob": "a6c0fba5434ac1b6ccffd67d6f1f8b376d640f8e",
   "original_paths": 736,
   "unchanged_paths": 677,
   "modified_paths": 59,
@@ -144,7 +144,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/guidelines/GuidelinesPanel.tsx",
-      "authority": "A1-13",
+      "authority": "A1-13/K01/A60/A62",
       "matrix_id": "files:community:frontend/src/components/guidelines/GuidelinesPanel.tsx"
     },
     {

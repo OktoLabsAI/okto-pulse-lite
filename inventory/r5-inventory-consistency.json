@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "9e13aa0f257ff0bd046469a84455988745d6ad34bfcd8540eb8212fceaba61db",
+  "matrix_sha256": "e377d66e13b9277290495e46c65230f0983ea24342e258d77601117bb2fa8c13",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,23 +30,23 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 77,
     "addendum_rows": 15,
-    "lite_additions": 93
+    "lite_additions": 94
   },
-  "matrix_rows": 30392,
+  "matrix_rows": 30393,
   "matrix_dispositions": {
     "KEEP": 26267,
-    "MODIFY": 4122,
+    "MODIFY": 4123,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
     "KEEP": 15059,
-    "MODIFY": 1248,
+    "MODIFY": 1251,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 168,
+  "distinct_evidence_paths": 169,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "rows_without_evidence_links": 14082,
+  "rows_without_evidence_links": 14080,
   "installed_rest": {
     "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
     "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
@@ -87,7 +87,7 @@
     "linked_declarations": 13189
   },
   "change_matrix_replay": {
-    "classifications_verified": 30392,
+    "classifications_verified": 30393,
     "rest_inventory_classifications_verified": 433,
     "original_authority_or_justification_differences": 41,
     "stale_rest_dispositions_corrected": 39,
@@ -154,8 +154,8 @@
     "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
   },
   "current_file_review_replay": {
-    "candidate_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
-    "change_matrix_git_blob": "1f5acb94f9d69723b62e3f0d06b1004fb7fa5358",
+    "candidate_commit": "7ade8811c9cb738248d46f6043db61cae9da4215",
+    "change_matrix_git_blob": "a6c0fba5434ac1b6ccffd67d6f1f8b376d640f8e",
     "pinned_git_files": 5338,
     "keep_files_requiring_review": 0,
     "m01_files_requiring_review_beyond_namespace_rewrite": 0,

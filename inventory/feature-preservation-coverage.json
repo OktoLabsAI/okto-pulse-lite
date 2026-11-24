@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30392,
+  "total_inventory": 30393,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26267,
-    "MODIFY": 4122,
+    "MODIFY": 4123,
     "REMOVE": 3
   },
   "surfaces": {
@@ -22104,7 +22104,8 @@
     "files:community:frontend/src/components/guidelines/GuidelinesPanel.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-guidelines-layout-verification.json"
       ]
     },
     "files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
@@ -42411,6 +42412,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-analytics-date-layout-verification.json"
+      ]
+    },
+    "files:lite:frontend/tests/e2e/installed-guidelines-parity.spec.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-guidelines-layout-verification.json"
       ]
     },
     "files:lite:frontend/tests/e2e/installed-kanban-preservation.spec.ts": {
@@ -144940,7 +144947,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guidelines-layout-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GLOBAL_PAGE_SIZE::65": {
       "disposition": "KEEP",
@@ -144948,7 +144957,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guidelines-layout-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanelProps::59": {
       "disposition": "KEEP",

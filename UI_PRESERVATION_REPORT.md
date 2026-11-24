@@ -478,6 +478,14 @@ editions. The comparison records the R04 preset and override differences.
 At 390 px the Guidelines search field is clipped in both editions.
 [Settled Guidelines and Agents comparison](inventory/r5-settled-guidelines-agents-verification.json).
 
+At 320 and 390 px the Guidelines navigation and content now share a
+vertical scroll area. The heading and original actions wrap inside the
+modal. The installed Chromium cases verified the search field, all three
+views and keyboard access in both themes. The dialog captures at 768 and
+1440 px match the previous package pixel for pixel. The 87 focused
+Guidelines and Waivers tests passed.
+[Responsive Guidelines verification](inventory/r5-guidelines-layout-verification.json).
+
 The previous package clipped the Analytics date range and export at 320
 and 390 px in both themes. The updated toolbar wraps the original controls
 and names both date inputs. Chromium verified the overview at 320, 390,
