@@ -2185,6 +2185,13 @@ files. The evidence binds that run to the precise source and embedded
 frontend trees.
 [Guidelines frontend suite](inventory/r5-current-frontend-suite.json).
 
+The full frontend suite for the mobile Knowledge Graph revision ran 3,112
+cases in 307 files. The run passed 3,110 cases and recorded two 15-second
+timeouts in `ArchitectureTab`. A one-worker rerun on the same frontend tree
+passed all 31 cases in that file, including both timeouts. Every case from the
+full run has a passing result across the two runs.
+[Mobile Knowledge Graph frontend suite and serial retest](inventory/r5-current-frontend-suite.json).
+
 On the installed wheel, simultaneous Board title and policy edits used the
 same revision and distinct request IDs. One edit produced a new revision and
 one stored receipt. The competing edit returned a retryable

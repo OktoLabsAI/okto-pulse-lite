@@ -257,5 +257,42 @@
       "path": "D:/tmp/r5-guidelines-layout/frontend-full.log",
       "sha256": "ef172adf0e87a921a5a07daa54f488aacd38fa186e94aad4a8d3eeb6e79e206e"
     }
+  },
+  "mobile_knowledge_graph_full_run_and_serial_retest": {
+    "frontend_source_commit": "0d68368f27a6ed8c2a2fa4ae8c7e40d3eaac4771",
+    "frontend_tree": "faeafe2c2cae10eed6d95b3f703b007cab5eb9a9",
+    "embedded_frontend_tree": "9ef53caf34512f64e5d71619821f78da3b10454b",
+    "full_run": {
+      "suites": 307,
+      "cases": 3112,
+      "passed": 3110,
+      "timeouts": 2,
+      "timeout_ms": 15000,
+      "exit_code": 1,
+      "junit": {
+        "path": "D:/tmp/r5-mobile-knowledge-controls/frontend-full.xml",
+        "sha256": "b852770509242f4c629950b92cf3a61cbfa80949b3617925847b1e3d44d8c494"
+      },
+      "log": {
+        "path": "D:/tmp/r5-mobile-knowledge-controls/frontend-full.log",
+        "sha256": "0c1bac907701e37c7bc0e57ccc8d2ba53870fa7625a7c38cd7b5d9c44db89f01"
+      }
+    },
+    "serial_retest": {
+      "suite": "src/components/architecture/__tests__/ArchitectureTab.test.tsx",
+      "passed": 31,
+      "exit_code": 0,
+      "workers": 1,
+      "file_parallelism": false,
+      "timeout_cases": [
+        {"case": "ArchitectureTab > keeps the authored draft after an external version and requires review before saving", "passed_in_seconds": 6.6429726},
+        {"case": "ArchitectureTab > recovers only the read after a confirmed save whose detail request fails", "passed_in_seconds": 6.459034}
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-mobile-knowledge-controls/frontend-architecture-serial.xml",
+        "sha256": "a4d6812b937b2040df2fb380b93edfb5677f107b2c535b94ca3514d5b839ef1a"
+      }
+    },
+    "distinct_cases_with_a_passing_result_across_both_runs": 3112
   }
 }
