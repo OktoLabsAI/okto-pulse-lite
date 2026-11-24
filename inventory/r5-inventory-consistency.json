@@ -39,14 +39,14 @@
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 1104,
-    "KEEP": 14966,
+    "KEEP": 14973,
+    "MODIFY": 1106,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 126,
+  "distinct_evidence_paths": 138,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "rows_without_evidence_links": 14282,
+  "rows_without_evidence_links": 14273,
   "installed_rest": {
     "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
     "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
@@ -163,5 +163,18 @@
     "stale_file_review_ids": [],
     "embedded_frontend_evidence": "inventory/r5-current-embedded-frontend-verification.json",
     "packaged_excalidraw_fullscreen_same_png": "1ed81d70f54d619acf9894f0f463f0c32f7d4bb58b3143311b2128ba2cdffa0f"
+  },
+  "addendum_evidence": {
+    "linked_rows": 15,
+    "distinct_reports": 26,
+    "regenerated_addendum_rows_from_crosswalk": 15,
+    "unchanged_unrelated_coverage_rows": 30340,
+    "rejected_injected_inconsistencies": {
+      "missing_normative_row": "R5-A1 addendum: missing ['A1-15'], extra []",
+      "missing_coverage_link": "Missing addendum coverage links for A1-10: ['inventory/r5-a1-mermaid-verification.json']",
+      "duplicate_declared_link": "Invalid addendum evidence references for A1-10",
+      "invalid_baseline_path": "Addendum row A1-15 does not refer to an inventoried baseline file",
+      "dangling_report_path": "Missing preservation evidence: inventory/absent-addendum-evidence-path.json"
+    }
   }
 }

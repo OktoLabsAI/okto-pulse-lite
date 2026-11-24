@@ -9,75 +9,120 @@
   "surfaces": {
     "A1-01": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-code-evidence-verification.json",
+        "inventory/r5-current-installed-code-intelligence.json"
+      ]
     },
     "A1-02": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-brownfield-decision-verification.json",
+        "inventory/r5-current-installed-code-intelligence.json"
+      ]
     },
     "A1-03": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-brownfield-decision-verification.json",
+        "inventory/r5-current-installed-code-intelligence.json"
+      ]
     },
     "A1-04": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-brownfield-decision-verification.json",
+        "inventory/r5-native-decision-identity-verification.json",
+        "inventory/r5-current-installed-code-intelligence.json"
+      ]
     },
     "A1-05": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lite-declared-scenario-authority.json"
+        "inventory/r5-lite-declared-scenario-authority.json",
+        "inventory/r5-scope-progress-verification.json",
+        "inventory/r5-board-scope-progress-verification.json",
+        "inventory/r5-installed-native-delivery-browser-verification.json"
       ]
     },
     "A1-06": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-checklist-gate-board-settings-verification.json"
+      ]
     },
     "A1-07": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lite-declared-scenario-authority.json"
+        "inventory/r5-lite-declared-scenario-authority.json",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-native-scenario-scope-progress-verification.json"
       ]
     },
     "A1-08": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json",
+        "inventory/r5-a1-resource-gate-verification.json"
+      ]
     },
     "A1-09": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-design-system-gate-settings-verification.json"
+        "inventory/r5-design-system-gate-settings-verification.json",
+        "inventory/r5-a1-design-resources-verification.json",
+        "inventory/r5-a1-mockup-ancestry-verification.json"
       ]
     },
     "A1-10": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-mermaid-verification.json",
+        "inventory/r5-mermaid-schema-diff.json"
+      ]
     },
     "A1-11": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-traceability-report-transport-parity.json"
+        "inventory/r5-traceability-report-transport-parity.json",
+        "inventory/r5-a1-lineage-verification.json"
       ]
     },
     "A1-12": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guidelines-parity-verification.json",
+        "inventory/r5-guideline-field-parity.json"
+      ]
     },
     "A1-13": {
       "disposition": "REMOVE",
       "evidence": [
-        "inventory/r5-removal-release-verification.json"
+        "inventory/r5-removal-release-verification.json",
+        "inventory/r5-a1-guideline-revision-verification.json",
+        "inventory/r5-a1-guideline-import-verification.json",
+        "inventory/r5-a1-guideline-overrides-verification.json"
       ]
     },
     "A1-14": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-task-link-transport-parity.json"
+        "inventory/r5-task-link-transport-parity.json",
+        "inventory/r5-a1-design-resources-verification.json",
+        "inventory/r5-design-system-transport-parity.json"
       ]
     },
     "A1-15": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-board-settings-preservation.json",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-knowledge-resources-verification.json",
+        "inventory/r5-a1-design-resources-verification.json",
+        "inventory/r5-guidelines-parity-verification.json",
+        "inventory/r5-installed-native-delivery-browser-verification.json"
+      ]
     },
     "api_routes:community:DELETE:/api/v1/agents/{agent_id}": {
       "disposition": "KEEP",

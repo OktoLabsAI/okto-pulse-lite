@@ -125,6 +125,10 @@ def verify(root: Path) -> dict:
     ui = indexed_csv(root, INVENTORY / "ui_components.csv")
     gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
     addendum = indexed_csv(root, INVENTORY / "r5-addendum-crosswalk.csv")
+    same_ids("R5-A1 addendum", (f"A1-{number:02d}" for number in range(1, 16)), addendum)
+    for identity, row in addendum.items():
+        if f"files:{row['repository']}:{row['path']}" not in files:
+            raise ValueError(f"Addendum row {identity} does not refer to an inventoried baseline file")
     crosswalk = indexed_csv(root, Path("MCP_TOOL_CROSSWALK.csv"))
     same_ids("MCP crosswalk", tools, crosswalk)
     schemas = document("baseline-mcp-schemas.json")
@@ -221,6 +225,14 @@ def verify(root: Path) -> dict:
         raise ValueError("Preservation coverage disposition counts disagree with the matrix")
     if coverage["total_inventory"] != len(matrix):
         raise ValueError("Preservation coverage total disagrees with the matrix")
+    addendum_reports: set[str] = set()
+    for identity, row in addendum.items():
+        reports = row["evidence"].split("; ")
+        if any(not name.strip() for name in reports) or len(reports) != len(set(reports)):
+            raise ValueError(f"Invalid addendum evidence references for {identity}")
+        if missing := set(reports) - set(entries[identity]["evidence"]):
+            raise ValueError(f"Missing addendum coverage links for {identity}: {sorted(missing)}")
+        addendum_reports.update(reports)
     for name in evidence_paths:
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
@@ -248,6 +260,7 @@ def verify(root: Path) -> dict:
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),
         "distinct_evidence_paths": len(evidence_paths),
+        "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }

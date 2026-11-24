@@ -23,6 +23,12 @@ UI, REST, MCP and storage deltas with the matrix and completes the associated
 test runs.
 [Code intelligence baseline and test scope](docs/CODE_INTELLIGENCE_PRESERVATION.md).
 
+All 15 R5-A1 matrix entries link directly to 26 reports covering their
+recorded checks. CI verifies the pinned file references and rejects missing
+addendum entries, missing links and missing reports. Regenerating the
+coverage index restores the declared links from the crosswalk.
+[R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv).
+
 The current candidate retains all 736 original frontend source paths. The
 audit matched 685 identical paths, 51 modifications and 5 additions to the
 pinned tag and matrix. The installed REST registry retains all 425 original
@@ -283,6 +289,12 @@ decision source. Chromium verified Code Evidence references in the tree
 and the decision screens. The architecture classification review suite
 passed 20 cases on each checkout.
 [Brownfield verification](inventory/r5-brownfield-decision-verification.json).
+
+The current wheel passed the three relocated Core fixture files again
+outside the checkout, covering 32 metric and source-context cases. Eight
+additional installed tests passed for the Refinement-to-Spec-and-Card
+source context, Project Structure persistence and research decision history.
+[Current installed code intelligence results](inventory/r5-current-installed-code-intelligence.json).
 
 A76–A80 passed. A rejected mixed report left the guide unchanged, an
 identical request replayed its committed result, and a changed payload

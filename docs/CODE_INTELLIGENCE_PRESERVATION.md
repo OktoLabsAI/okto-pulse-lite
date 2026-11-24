@@ -103,6 +103,13 @@ decision ID. The separate architecture classification review suite passed
 20 cases on the tag and 20 on the Lite checkout.
 [Brownfield and decision evidence](../inventory/r5-brownfield-decision-verification.json).
 
+The current wheel reproduced the 32 original Core cases outside the
+checkout. Each of the three fixture files matched the pinned bytes after
+the Core import relocation. Eight further installed tests covered native
+source-context projection, Project Structure persistence and revision
+checks, and immutable research decision replay and supersession.
+[Current installed code intelligence results](../inventory/r5-current-installed-code-intelligence.json).
+
 | Runtime | Project structure | Research history | Spec decision |
 | --- | --- | --- | --- |
 | 0.4.3 | [Structure with references](../output/playwright/r5-brownfield/baseline/brownfield-project-structure.png) | [Immutable revisions](../output/playwright/r5-brownfield/baseline/research-decision-history.png) | [Predecessor and rationale](../output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png) |

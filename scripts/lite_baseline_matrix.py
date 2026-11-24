@@ -4227,11 +4227,17 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
 
     coverage_path = INVENTORY / "feature-preservation-coverage.json"
     recorded = read_json(coverage_path)["surfaces"] if coverage_path.is_file() else {}
+    addendum_evidence = {
+        row["id"]: row["evidence"].split("; ")
+        for row in read_csv(INVENTORY / "r5-addendum-crosswalk.csv")
+    }
     coverage = {}
     for row in order:
         identity, disposition = row["id"], row["disposition"]
         previous = recorded.get(identity, {})
         evidence = previous.get("evidence", []) if previous.get("disposition") == disposition else []
+        if identity in addendum_evidence:
+            evidence = list(dict.fromkeys([*evidence, *addendum_evidence[identity]]))
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {
         "total_inventory": len(order),
