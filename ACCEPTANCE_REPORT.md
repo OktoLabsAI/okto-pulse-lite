@@ -1912,8 +1912,17 @@ blocking references required criterion links, advisory policy kept the scope
 gate visible as skipped, and requiring Task Validation enabled only the
 scenario requirement. The three output schemas accept earlier receipt
 shapes and reject incomplete or mismatched metadata. Eight installed cases
-passed. A16 remains partial across additional policy sources and the UI.
+passed.
 [Public gate metadata verification](inventory/r5-public-gate-metadata-verification.json).
+
+The existing scope progress route now publishes the same gate as `pulse_next`.
+The recorded progress panel shows the enabled state, result, reason and
+effective requirements, including the skipped state for advisory policies.
+Eight tests on the rebuilt wheel checked the REST and MCP behavior. The 124
+frontend tests include blocked, passed and skipped presentation. The installed
+MCP exposes 19 tools and eight resources. A16 remains partial across the other
+gate sources and their UI presentation.
+[Scope progress gate verification](inventory/r5-visible-scope-progress-gate-verification.json).
 
 Chromium turned off resource-to-Task coverage from the original Board Config.
 The same Spec retained its mockup obligation and the coverage decision became
