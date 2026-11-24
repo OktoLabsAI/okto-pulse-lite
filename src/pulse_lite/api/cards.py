@@ -199,7 +199,9 @@ async def get_bug_regression_scenario_candidates(
     card_id: str,
     board_id: str = Query(...),
     affected_task_ids: list[str] | None = Query(None),
-    candidate_scenario_ids: list[str] | None = Query(None),
+    candidate_scenario_ids: list[str] | None = Query(
+        None, description="Repeat for selected IDs, omit for discovery, or send an empty value to select none.",
+    ),
     user_id: str = Depends(require_user),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
 ):
@@ -210,8 +212,11 @@ async def get_bug_regression_scenario_candidates(
             GetBugRegressionScenarioCandidatesCommand(
                 card_id,
                 board_id,
-                affected_task_ids=affected_task_ids,
-                candidate_scenario_ids=candidate_scenario_ids,
+                affected_task_ids=[value.strip() for value in (affected_task_ids or []) if value.strip()],
+                candidate_scenario_ids=(
+                    None if candidate_scenario_ids is None
+                    else [value.strip() for value in candidate_scenario_ids if value.strip()]
+                ),
             ),
             actor=RESTAdapterContract.actor(user_id),
             uow=uow,

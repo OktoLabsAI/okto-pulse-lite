@@ -8,7 +8,7 @@ from httpx import ASGITransport, AsyncClient
 import pytest
 
 from core.application.use_cases.base import ActorContext
-from core.domain.enums import CardStatus
+from core.domain.enums import BugSeverity, CardStatus, CardType
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.realm import RealmScope
 from core.mcp import server as native_mcp
@@ -106,6 +106,94 @@ async def validation_transports(tmp_path, monkeypatch):
             yield mcp, rest, current, factory, version
     finally:
         await runtime.engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_card_conclusions_and_regression_scenario_selection_across_transports(validation_transports):
+    _, rest, actor, factory, _ = validation_transports
+    linked = {
+        "id": "ts_existing", "title": "Keep the delivery status", "given": "A saved item",
+        "when": "It opens", "then": "The status is shown", "linked_task_ids": ["regression-origin"],
+    }
+    kept = {**linked, "id": "ts_keep", "title": "Keep the item", "linked_task_ids": []}
+    async with factory.begin() as session:
+        session.info["realm_scope"] = RealmScope.local()
+        session.add(_draft_spec(actor, "regression-spec", test_scenarios=[linked, kept]))
+        await session.flush()
+        session.add(Card(
+            id="regression-origin", board_id="work", spec_id="regression-spec", title="Display status",
+            test_scenario_ids=["ts_existing"], created_by=actor.actor_id,
+        ))
+        session.add(Card(
+            id="regression-affected", board_id="work", spec_id="regression-spec", title="Retain the item",
+            test_scenario_ids=["ts_keep"], created_by=actor.actor_id,
+        ))
+        await session.flush()
+        session.add(Card(
+            id="regression-bug", board_id="work", spec_id="regression-spec", title="Restore the saved state",
+            origin_task_id="regression-origin", card_type=CardType.BUG, severity=BugSeverity.MAJOR,
+            status=CardStatus.DONE, created_by=actor.actor_id, expected_behavior="Saved status remains visible",
+            observed_behavior="Status was hidden", steps_to_reproduce="Reopen the item", action_plan="Restore the label",
+            conclusions=[{
+                "text": "Restored the status label", "author_id": actor.actor_id, "created_at": "2026-10-01T12:00:00Z",
+                "completeness": 100, "completeness_justification": "Label visible again",
+                "drift": 0, "drift_justification": "Kept the same state", "source": "move_to_done",
+                "impact_evidence": {"invalid_legacy_block": True},
+            }],
+        ))
+
+    bug_path = "/api/v1/cards/regression-bug"
+    stored = await rest.get(bug_path)
+    assert stored.status_code == 200, stored.text
+    old_conclusions = json.loads(await native_mcp.okto_pulse_get_task_conclusions.fn(
+        board_id="work", card_id="regression-bug",
+    ))
+    assert old_conclusions["conclusions"][0]["impact_evidence"] is None
+    assert {field: stored.json()[field] for field in old_conclusions} == old_conclusions
+    preview_path = bug_path + "/regression-scenario-candidates"
+    for selected, params in (
+        (None, {}),
+        (["ts_existing", "ts_keep"], {"candidate_scenario_ids": ["ts_existing", "ts_keep"]}),
+        ([], {"candidate_scenario_ids": ""}),
+    ):
+        preview = await rest.get(preview_path, params={"board_id": "work", **params})
+        assert preview.status_code == 200, preview.text
+        legacy = json.loads(await native_mcp.okto_pulse_resolve_bug_regression_scenarios.fn(
+            board_id="work", bug_id="regression-bug", candidate_scenario_ids=selected,
+        ))
+        assert preview.json() == legacy
+        if selected is None:
+            assert [item["scenario_id"] for item in legacy["eligible_scenarios"]] == ["ts_existing"]
+        if selected == []:
+            assert legacy["eligible_scenarios"] == legacy["rejected_scenarios"] == []
+    affected = await rest.get(preview_path, params={
+        "board_id": "work", "affected_task_ids": " regression-affected ", "candidate_scenario_ids": ["ts_keep"],
+    })
+    native_affected = json.loads(await native_mcp.okto_pulse_resolve_bug_regression_scenarios.fn(
+        board_id="work", bug_id="regression-bug", affected_task_ids=["regression-affected"],
+        candidate_scenario_ids=["ts_keep"],
+    ))
+    assert affected.status_code == 200 and affected.json() == native_affected
+    assert [item["scenario_id"] for item in native_affected["eligible_scenarios"]] == ["ts_keep"]
+
+    spec_path = "/api/v1/specs/regression-spec"
+    current = await rest.get(spec_path)
+    assert current.status_code == 200, current.text
+    scope = current.json()
+    remove_scenario = {
+        "test_scenarios": [scenario for scenario in scope["test_scenarios"] if scenario["id"] != "ts_existing"],
+        "expected_spec_version": scope["version"], "expected_scenario_snapshot": scope["scenario_snapshot"],
+    }
+    stale = await rest.patch(spec_path, json={**remove_scenario, "expected_scenario_snapshot": "0" * 64})
+    assert stale.status_code == 409
+    assert stale.json()["detail"] == "scenario_snapshot_conflict"
+    unchanged = await rest.get("/api/v1/cards/regression-origin")
+    assert unchanged.json()["test_scenario_ids"] == ["ts_existing"]
+    saved = await rest.patch(spec_path, json=remove_scenario)
+    assert saved.status_code == 200, saved.text
+    assert [scenario["id"] for scenario in saved.json()["test_scenarios"]] == ["ts_keep"]
+    origin = await rest.get("/api/v1/cards/regression-origin")
+    assert origin.json()["test_scenario_ids"] == []
 
 
 @pytest.mark.asyncio

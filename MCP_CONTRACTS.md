@@ -10,6 +10,13 @@ models from the captured 0.4.3 contracts and records the delta in
 pinned `v0.4.3` baseline to its replacement, retained application surface
 or authorized removal.
 
+To submit a Spec validation, use `pulse_transition` with action `validate`.
+Place the native submission under `spec_validation`. Take the transition
+revision, planning manifest and submission fence from one `pulse_next`
+validation-cycle read. The native conclusion appears under
+`spec_validation` in the response.
+[Execution and quality field mappings](inventory/r5-execution-and-quality-field-parity.json).
+
 The generated baseline differences record field mappings for verified native
 REST destinations, including global default-board templates and the complete
 Resource Gate summary and N/A lifecycle. Those Resource Gate routes retain

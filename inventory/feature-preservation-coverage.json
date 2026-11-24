@@ -2,8 +2,8 @@
   "total_inventory": 30338,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26457,
-    "MODIFY": 3878,
+    "KEEP": 26450,
+    "MODIFY": 3885,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1008,9 +1008,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/regression-scenario-candidates": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/cards/{card_id}/seen": {
@@ -1171,9 +1172,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/quality-assessments": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/quality-assessments/current": {
@@ -1183,9 +1185,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/quality-findings": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/refinements": {
@@ -1476,9 +1479,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/quality-assessments": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/quality-assessments/current": {
@@ -1488,9 +1492,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/quality-findings": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/refinements/{refinement_id}/research-decisions": {
@@ -1596,9 +1601,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments/current": {
@@ -1614,9 +1620,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-findings": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/requirement-lint/preflight": {
@@ -4113,7 +4120,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/cards.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-execution-and-quality-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/cards_pagination.py": {
       "disposition": "MODIFY",
@@ -4270,7 +4279,8 @@
     "architecture:community:src/okto_pulse/community/api/quality_assessments.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-quality-and-publish-health-transport-parity.json"
+        "inventory/r5-quality-and-publish-health-transport-parity.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/quality_summary_projection.py": {
@@ -26886,7 +26896,9 @@
     },
     "files:community:src/okto_pulse/community/api/cards.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-execution-and-quality-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/cards_pagination.py": {
       "disposition": "MODIFY",
@@ -27043,7 +27055,8 @@
     "files:community:src/okto_pulse/community/api/quality_assessments.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-quality-and-publish-health-transport-parity.json"
+        "inventory/r5-quality-and-publish-health-transport-parity.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/quality_summary_projection.py": {
@@ -49121,7 +49134,8 @@
     "mcp_tools:core:okto_pulse_delete_test_scenario": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_delete_topic": {
@@ -49313,7 +49327,8 @@
     "mcp_tools:core:okto_pulse_get_current_quality_assessment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_current_semantic_guideline_assessment": {
@@ -49553,7 +49568,8 @@
     "mcp_tools:core:okto_pulse_get_task_conclusions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_task_context": {
@@ -50044,13 +50060,15 @@
     "mcp_tools:core:okto_pulse_list_quality_assessments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_quality_findings": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_research_decisions": {
@@ -50304,7 +50322,8 @@
     "mcp_tools:core:okto_pulse_resolve_bug_regression_scenarios": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_respond_to_choice": {
@@ -50441,7 +50460,8 @@
     "mcp_tools:core:okto_pulse_submit_spec_validation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-execution-and-quality-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_submit_task_validation": {

@@ -23,6 +23,8 @@ from lite_baseline_matrix import (
     CONVERSATION_TOOLS,
     CARD_AUTHORING_EVIDENCE,
     CARD_AUTHORING_TOOLS,
+    EXECUTION_FIELD_EVIDENCE,
+    EXECUTION_FIELD_TOOLS,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES,
     KNOWLEDGE_DETAIL_TOOLS,
@@ -3564,6 +3566,84 @@ def card_authoring_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+_SPEC_VALIDATION_INPUT_FIELDS = (
+    "idempotency_key", "expected_validation_edition", "expected_spec_version", "expected_head_revision",
+    "expected_planning_manifest", "confidence", "confidence_justification", "clarity", "clarity_justification",
+    "assertiveness", "assertiveness_justification", "decidability", "decidability_justification",
+    "ambiguity", "ambiguity_justification", "recommendation", "pinpoints", "decomposition",
+)
+
+
+def execution_field_mapping(name: str, before: set[str]) -> dict:
+    fields = {"board_id": _REST_RESOURCE_BOARD}
+    rules = []
+    lite = {}
+    result = {}
+    if name == "submit_spec_validation":
+        fields.update(spec_id="path.spec_id", **{field: f"body.{field}" for field in _SPEC_VALIDATION_INPUT_FIELDS})
+        routes = ("POST:/api/v1/specs/{spec_id}/validation",)
+        lite = {
+            "lite_field_mapping": {
+                "board_id": "board_id", "spec_id": "entity_ref.id",
+                **{field: f"spec_validation.{field}" for field in _SPEC_VALIDATION_INPUT_FIELDS},
+            },
+            "lite_selectors": {"entity_ref.type": "spec", "action": "validate"},
+            "lite_added_required_fields": {
+                "request_id": "Stable Lite mutation identity. Reuse the native idempotency_key as the request_id.",
+                "expected_revision": "transition_revision from the same pulse_next validation-cycle read.",
+            },
+            "lite_result_mapping": {"native_conclusion": "spec_validation", "spec_status": "state"},
+        }
+        rules.append("Read the manifest and three native fence values from pulse_next with validation_cycle={} and keep them together.")
+        result = {"native_conclusion": "REST body"}
+    else:
+        routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+        if name == "get_task_conclusions":
+            fields["card_id"] = "path.card_id"
+            result = {"conclusions": "body.conclusions", "bug_context": "body severity and expected, observed, reproduction and action-plan fields"}
+            rules.append("An empty conclusions array represents the legacy no-conclusions note.")
+        elif name == "delete_test_scenario":
+            fields.update(spec_id="path.spec_id", scenario_id="remove the record with this id from body.test_scenarios")
+            result = {"success": "HTTP 200", "updated_scope": "body.test_scenarios and linked Cards after the atomic cascade"}
+            rules.append("Fetch the current Spec and send its version and scenario_snapshot as expected_spec_version and expected_scenario_snapshot.")
+        elif name == "resolve_bug_regression_scenarios":
+            fields.update({
+                "board_id": "query.board_id", "bug_id": "path.card_id",
+                "affected_task_ids": "repeated query.affected_task_ids",
+                "candidate_scenario_ids": "repeated query.candidate_scenario_ids",
+            })
+            result = {"preview": "REST body"}
+            rules.append("Omit candidate_scenario_ids for discovery. Send one empty value to classify an explicit empty selection.")
+        else:
+            fields.update({
+                "subject_type": "select the Ideation, Refinement or Spec route",
+                "subject_id": "path.ideation_id, path.refinement_id or path.spec_id",
+                "assessment_kind": "query.assessment_kind",
+            })
+            result = {"data": "REST body"}
+            if name != "get_current_quality_assessment":
+                fields.update({field: f"query.{field}" for field in ("limit", "offset", "cursor")})
+                rules.extend([
+                    "Use a subject route with cursor= for the first native-shaped page and send the returned next_cursor on continuations.",
+                    "Send limit=50 for the legacy default. Use offset=0 with a nonempty cursor.",
+                    "Omit empty optional filters.",
+                ])
+                if name == "list_quality_assessments":
+                    fields["state"] = "query.state"
+                    rules.append("Current is supported. The baseline rejects stale and superseded. REST also reads previous editions.")
+                else:
+                    fields.update({field: f"query.{field}" for field in ("receipt_id", "category_code", "severity")})
+                    rules.append("Use the subject route for cursor and assessment-kind filters, including when receipt_id is present.")
+    if before != fields.keys():
+        raise ValueError(f"Incomplete execution or quality mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)],
+        "rest_field_mapping": fields, "rest_result_mapping": result,
+        "transport_rules": rules, "verification": EXECUTION_FIELD_EVIDENCE, **lite,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3687,6 +3767,8 @@ def main() -> None:
             diffs[name].update(guideline_field_mapping(short_name, before))
         if short_name in CARD_AUTHORING_TOOLS:
             diffs[name].update(card_authoring_mapping(short_name, before))
+        if short_name in EXECUTION_FIELD_TOOLS:
+            diffs[name].update(execution_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

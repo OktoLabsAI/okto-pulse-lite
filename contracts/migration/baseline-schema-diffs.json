@@ -6209,13 +6209,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "scenario_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/specs/{spec_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "spec_id": "path.spec_id",
+      "scenario_id": "remove the record with this id from body.test_scenarios"
+    },
+    "rest_result_mapping": {
+      "success": "HTTP 200",
+      "updated_scope": "body.test_scenarios and linked Cards after the atomic cascade"
+    },
+    "transport_rules": [
+      "Fetch the current Spec and send its version and scenario_snapshot as expected_spec_version and expected_scenario_snapshot."
+    ]
   },
   "okto_pulse_delete_topic": {
     "destination": "REST/UI-only",
@@ -7768,14 +7782,33 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "assessment_kind",
-      "board_id",
-      "subject_id",
-      "subject_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/ideations/{ideation_id}/quality-assessments/current"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/quality-assessments/current"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/specs/{spec_id}/quality-assessments/current"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "subject_type": "select the Ideation, Refinement or Spec route",
+      "subject_id": "path.ideation_id, path.refinement_id or path.spec_id",
+      "assessment_kind": "query.assessment_kind"
+    },
+    "rest_result_mapping": {
+      "data": "REST body"
+    },
+    "transport_rules": []
   },
   "okto_pulse_get_current_semantic_guideline_assessment": {
     "destination": "REST/UI-only",
@@ -9632,12 +9665,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/cards/{card_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "card_id": "path.card_id"
+    },
+    "rest_result_mapping": {
+      "conclusions": "body.conclusions",
+      "bug_context": "body severity and expected, observed, reproduction and action-plan fields"
+    },
+    "transport_rules": [
+      "An empty conclusions array represents the legacy no-conclusions note."
+    ]
   },
   "okto_pulse_get_task_context": {
     "destination": "pulse_read",
@@ -14230,18 +14277,42 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "assessment_kind",
-      "board_id",
-      "cursor",
-      "limit",
-      "offset",
-      "state",
-      "subject_id",
-      "subject_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/ideations/{ideation_id}/quality-assessments"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/quality-assessments"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/specs/{spec_id}/quality-assessments"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "subject_type": "select the Ideation, Refinement or Spec route",
+      "subject_id": "path.ideation_id, path.refinement_id or path.spec_id",
+      "assessment_kind": "query.assessment_kind",
+      "limit": "query.limit",
+      "offset": "query.offset",
+      "cursor": "query.cursor",
+      "state": "query.state"
+    },
+    "rest_result_mapping": {
+      "data": "REST body"
+    },
+    "transport_rules": [
+      "Use a subject route with cursor= for the first native-shaped page and send the returned next_cursor on continuations.",
+      "Send limit=50 for the legacy default. Use offset=0 with a nonempty cursor.",
+      "Omit empty optional filters.",
+      "Current is supported. The baseline rejects stale and superseded. REST also reads previous editions."
+    ]
   },
   "okto_pulse_list_quality_findings": {
     "destination": "REST/UI-only",
@@ -14316,20 +14387,48 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "assessment_kind",
-      "board_id",
-      "category_code",
-      "cursor",
-      "limit",
-      "offset",
-      "receipt_id",
-      "severity",
-      "subject_id",
-      "subject_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/ideations/{ideation_id}/quality-findings"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/quality-findings"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/specs/{spec_id}/quality-findings"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/quality-assessment-receipts/{receipt_id}/findings"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "subject_type": "select the Ideation, Refinement or Spec route",
+      "subject_id": "path.ideation_id, path.refinement_id or path.spec_id",
+      "assessment_kind": "query.assessment_kind",
+      "limit": "query.limit",
+      "offset": "query.offset",
+      "cursor": "query.cursor",
+      "receipt_id": "query.receipt_id",
+      "category_code": "query.category_code",
+      "severity": "query.severity"
+    },
+    "rest_result_mapping": {
+      "data": "REST body"
+    },
+    "transport_rules": [
+      "Use a subject route with cursor= for the first native-shaped page and send the returned next_cursor on continuations.",
+      "Send limit=50 for the legacy default. Use offset=0 with a nonempty cursor.",
+      "Omit empty optional filters.",
+      "Use the subject route for cursor and assessment-kind filters, including when receipt_id is present."
+    ]
   },
   "okto_pulse_list_research_decisions": {
     "destination": "REST/UI-only",
@@ -19723,14 +19822,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "affected_task_ids",
-      "board_id",
-      "bug_id",
-      "candidate_scenario_ids"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/cards/{card_id}/regression-scenario-candidates"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "query.board_id",
+      "bug_id": "path.card_id",
+      "affected_task_ids": "repeated query.affected_task_ids",
+      "candidate_scenario_ids": "repeated query.candidate_scenario_ids"
+    },
+    "rest_result_mapping": {
+      "preview": "REST body"
+    },
+    "transport_rules": [
+      "Omit candidate_scenario_ids for discovery. Send one empty value to classify an explicit empty selection."
+    ]
   },
   "okto_pulse_respond_to_choice": {
     "destination": "pulse_message_post",
@@ -22156,27 +22268,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ambiguity",
-      "ambiguity_justification",
-      "assertiveness",
-      "assertiveness_justification",
-      "clarity",
-      "clarity_justification",
-      "confidence",
-      "confidence_justification",
-      "decidability",
-      "decidability_justification",
-      "decomposition",
-      "expected_head_revision",
-      "expected_planning_manifest",
-      "expected_spec_version",
-      "expected_validation_edition",
-      "idempotency_key",
-      "pinpoints",
-      "recommendation",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "action",
       "entity_ref",
@@ -22188,7 +22280,75 @@
       "request_id",
       "spec_validation"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-execution-and-quality-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/validation"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Authenticated Board scope resolved from the path resource.",
+      "spec_id": "path.spec_id",
+      "idempotency_key": "body.idempotency_key",
+      "expected_validation_edition": "body.expected_validation_edition",
+      "expected_spec_version": "body.expected_spec_version",
+      "expected_head_revision": "body.expected_head_revision",
+      "expected_planning_manifest": "body.expected_planning_manifest",
+      "confidence": "body.confidence",
+      "confidence_justification": "body.confidence_justification",
+      "clarity": "body.clarity",
+      "clarity_justification": "body.clarity_justification",
+      "assertiveness": "body.assertiveness",
+      "assertiveness_justification": "body.assertiveness_justification",
+      "decidability": "body.decidability",
+      "decidability_justification": "body.decidability_justification",
+      "ambiguity": "body.ambiguity",
+      "ambiguity_justification": "body.ambiguity_justification",
+      "recommendation": "body.recommendation",
+      "pinpoints": "body.pinpoints",
+      "decomposition": "body.decomposition"
+    },
+    "rest_result_mapping": {
+      "native_conclusion": "REST body"
+    },
+    "transport_rules": [
+      "Read the manifest and three native fence values from pulse_next with validation_cycle={} and keep them together."
+    ],
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "entity_ref.id",
+      "idempotency_key": "spec_validation.idempotency_key",
+      "expected_validation_edition": "spec_validation.expected_validation_edition",
+      "expected_spec_version": "spec_validation.expected_spec_version",
+      "expected_head_revision": "spec_validation.expected_head_revision",
+      "expected_planning_manifest": "spec_validation.expected_planning_manifest",
+      "confidence": "spec_validation.confidence",
+      "confidence_justification": "spec_validation.confidence_justification",
+      "clarity": "spec_validation.clarity",
+      "clarity_justification": "spec_validation.clarity_justification",
+      "assertiveness": "spec_validation.assertiveness",
+      "assertiveness_justification": "spec_validation.assertiveness_justification",
+      "decidability": "spec_validation.decidability",
+      "decidability_justification": "spec_validation.decidability_justification",
+      "ambiguity": "spec_validation.ambiguity",
+      "ambiguity_justification": "spec_validation.ambiguity_justification",
+      "recommendation": "spec_validation.recommendation",
+      "pinpoints": "spec_validation.pinpoints",
+      "decomposition": "spec_validation.decomposition"
+    },
+    "lite_selectors": {
+      "entity_ref.type": "spec",
+      "action": "validate"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable Lite mutation identity. Reuse the native idempotency_key as the request_id.",
+      "expected_revision": "transition_revision from the same pulse_next validation-cycle read."
+    },
+    "lite_result_mapping": {
+      "native_conclusion": "spec_validation",
+      "spec_status": "state"
+    }
   },
   "okto_pulse_submit_task_validation": {
     "destination": "REST/UI-only",

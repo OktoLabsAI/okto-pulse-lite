@@ -562,9 +562,17 @@ and the native criteria, coverage and summary fields appear under
 
 ## Installed REST registry and schema diff
 
+The subject quality assessment and finding routes accept the native MCP
+cursor. Send `cursor=` to start, then use `next_cursor` for continuation.
+The cursor page includes ordering and `has_more`. The default REST page
+retains its offset envelope. Regression preview uses the repeated
+`candidate_scenario_ids` query parameter. Omission discovers candidates
+and an explicit empty value selects none.
+[Execution and quality transport evidence](../inventory/r5-execution-and-quality-field-parity.json).
+
 The wheel retains the 424 OpenAPI operations and the internal readiness
 requeue registered by the tag. The registry adds 32 operations classified in
 the change matrix. The whole-surface diff lists changed declarations and
-records the before and after values for the nine modified component schemas.
+records the before and after values for the 13 modified baseline component schemas.
 It also resolves the guideline export references and compares their wire
 shape. [Installed REST diff](../inventory/r5-a92-installed-rest-contract.json).

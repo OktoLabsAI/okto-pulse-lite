@@ -46,6 +46,13 @@ REST_SCHEMA_DELTAS = {
     "GuidelineRevisionPatchRequest": ("A1-12", {"/properties/metrics"}),
     "LineagePathStep": ("M07", {"/properties/relation/enum"}),
     "PreviewGuidelineImpactRequest": ("A1-12", {"/properties/proposed_metric_threshold_overrides"}),
+    "RequestSemanticWaiverRequest": ("M02/R08/A1-12", {"/required"}),
+    "RequirementLintAssessmentInput": ("M02/K17", {"/properties/evaluated_rule_count"}),
+    "RetireGuidelineRequest": ("M02/R08/A1-12", {
+        "/properties/retirement_id/anyOf", "/properties/retirement_id/maxLength",
+        "/properties/retirement_id/minLength", "/properties/retirement_id/type", "/required",
+    }),
+    "ScenarioEvidenceExecutionRequest": ("M02/R08/K15/K17", {"/description", "/properties/replay"}),
     "SpecDependencyListItemResponse": ("M02/M03/M08/R08/K15/K17", DEPENDENCY_HISTORY_PROPERTIES),
     "SpecDependencyRecordResponse": ("M02/M03/M08/R08/K15/K17", DEPENDENCY_HISTORY_PROPERTIES),
     "SpecValidationConclusionResponse": ("M03/M04/M08/R01/A1-06", {"/properties/spec_status/enum"}),

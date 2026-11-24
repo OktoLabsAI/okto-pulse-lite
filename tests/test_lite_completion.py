@@ -293,7 +293,15 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     **scores,
                 }
 
-            revision, low_confidence = await spec_validation_payload("low-quality", confidence=50)
+            pinpoint = {
+                "metrics": ["confidence"], "kind": "problem", "severity": "medium",
+                "anchor_type": "field", "anchor_ref": "title", "excerpt": "ready-to-start",
+                "detail": "The title leaves the expected behavior implicit.",
+                "recommendation": "Name the expected visible result.",
+            }
+            revision, low_confidence = await spec_validation_payload(
+                "low-quality", confidence=50, recommendation="reject", pinpoints=[pinpoint],
+            )
             assert low_confidence["expected_head_revision"] == 0
             rejected = await transition("spec", "ready-to-start", "validate", "low-quality",
                                         revision, spec_validation=low_confidence)
@@ -325,6 +333,13 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             async with factory.begin() as session:
                 spec = await session.get(Spec, "ready-to-start")
                 assert [(v["head_revision"], v["reviewer_id"]) for v in spec.validations] == [(1, "owner"), (2, "owner")]
+                first, second = spec.validations
+                assert first["pinpoints"][0]["excerpt"] == pinpoint["excerpt"]
+                assert first["pinpoints"][0]["anchor_snapshot"]["text"] == pinpoint["excerpt"]
+                for field in ("confidence", "clarity", "assertiveness", "decidability", "ambiguity", "recommendation"):
+                    assert second[field] == current_validation[field]
+                    if field != "recommendation":
+                        assert second[f"{field}_justification"] == current_validation[f"{field}_justification"]
                 board = await session.get(Board, "work")
                 board.settings = {**board.settings, "require_spec_validation": False}
 

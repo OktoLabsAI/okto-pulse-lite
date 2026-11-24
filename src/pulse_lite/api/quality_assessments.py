@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any, Literal
+from typing import Any, Generic, Literal, TypeVar
 
 from fastapi import (
     APIRouter,
@@ -52,14 +52,17 @@ from core.domain.quality_assessment import (
     FindingLifecycle,
     FindingSeverity,
     MAX_PROPOSED_QUESTIONS_PER_ASSESSMENT_V1,
+    QUALITY_PAGE_LIMIT_MAX,
     QualityAssessmentContractError,
 )
 from core.domain.realm import RealmScope
 from core.models.quality_assessment import (
     QualityFindingInput,
     QualityProposedQuestionInput,
+    decode_quality_cursor,
     project_current_quality_assessment,
     project_quality_finding,
+    project_quality_keyset_page,
     project_quality_receipt_currentness,
     project_quality_receipt_view,
 )
@@ -276,6 +279,15 @@ class QualityFindingResponse(BaseModel):
     rule_code: str | None
 
 
+_QualityItem = TypeVar("_QualityItem")
+
+
+class QualityKeysetPage(PageEnvelope[_QualityItem], Generic[_QualityItem]):
+    next_cursor: str | None
+    has_more: bool
+    ordering: Literal["created_at_desc_id_desc"]
+
+
 def _preflight_reader() -> CommunitySqlAlchemyQualityAssessmentPreflightReader:
     return CommunitySqlAlchemyQualityAssessmentPreflightReader(
         get_session_factory()
@@ -356,19 +368,24 @@ def _quality_http_error(exc: Exception) -> HTTPException:
     raise exc
 
 
-def _validate_rest_page(offset: int, limit: int) -> None:
-    if offset < 0 or limit not in _REST_PAGE_LIMITS:
-        raise _quality_http_error(
-            QualityAssessmentValidationError(
-                "invalid_pagination",
-                "offset must be non-negative and limit must be 25, 50, or 100",
-                details={"allowed_limits": sorted(_REST_PAGE_LIMITS)},
-                category=QualityAssessmentErrorCategory.INVALID_ARGUMENT,
-            )
+def _pagination_error(message: str, *, keyset: bool) -> HTTPException:
+    details = {"maximum_limit": QUALITY_PAGE_LIMIT_MAX} if keyset else {"allowed_limits": sorted(_REST_PAGE_LIMITS)}
+    return _quality_http_error(
+        QualityAssessmentValidationError(
+            "invalid_pagination", message, details=details,
+            category=QualityAssessmentErrorCategory.INVALID_ARGUMENT,
         )
+    )
 
 
-def _validate_rest_page_query(request: Request) -> None:
+def _validate_rest_page(offset: int, limit: int, *, keyset: bool = False) -> None:
+    valid_limit = 1 <= limit <= QUALITY_PAGE_LIMIT_MAX if keyset else limit in _REST_PAGE_LIMITS
+    if offset < 0 or not valid_limit:
+        allowed = f"1 through {QUALITY_PAGE_LIMIT_MAX}" if keyset else "25, 50, or 100"
+        raise _pagination_error(f"offset must be non-negative and limit must be {allowed}", keyset=keyset)
+
+
+def _validate_page_query(request: Request, *, keyset: bool) -> None:
     """Reject malformed pagination before FastAPI emits an untyped 422."""
 
     values = {"offset": 0, "limit": 25}
@@ -379,17 +396,16 @@ def _validate_rest_page_query(request: Request) -> None:
         try:
             values[field] = int(raw)
         except (TypeError, ValueError) as exc:
-            raise _quality_http_error(
-                QualityAssessmentValidationError(
-                    "invalid_pagination",
-                    f"quality_assessment_page_{field}_invalid",
-                    details={
-                        "allowed_limits": sorted(_REST_PAGE_LIMITS),
-                    },
-                    category=QualityAssessmentErrorCategory.INVALID_ARGUMENT,
-                )
-            ) from exc
-    _validate_rest_page(values["offset"], values["limit"])
+            raise _pagination_error(f"quality_assessment_page_{field}_invalid", keyset=keyset) from exc
+    _validate_rest_page(values["offset"], values["limit"], keyset=keyset)
+
+
+def _validate_rest_page_query(request: Request) -> None:
+    _validate_page_query(request, keyset=False)
+
+
+def _validate_subject_page_query(request: Request) -> None:
+    _validate_page_query(request, keyset="cursor" in request.query_params)
 
 
 def _validate_question_budget(
@@ -708,10 +724,10 @@ async def _list_assessments(
     subject_id: str,
     offset: int,
     limit: int,
+    cursor: str | None,
     assessment_kind: AssessmentKind | None,
     state_filter: AssessmentReceiptState | None,
-) -> PageEnvelope[QualityAssessmentListItemResponse]:
-    _validate_rest_page(offset, limit)
+) -> QualityKeysetPage[QualityAssessmentListItemResponse] | PageEnvelope[QualityAssessmentListItemResponse]:
     board_id = await _subject_board_id(
         reader=reader,
         subject_type=subject_type,
@@ -730,11 +746,19 @@ async def _list_assessments(
                 limit=limit,
                 assessment_kind=assessment_kind,
                 state=state_filter,
+                cursor=decode_quality_cursor(cursor) if cursor else None,
             ),
             actor=actor,
         )
     except Exception as exc:
         raise _quality_http_error(exc) from exc
+    if cursor is not None:
+        return QualityKeysetPage[QualityAssessmentListItemResponse].model_validate(
+            project_quality_keyset_page(
+                page, projector=project_quality_receipt_view,
+                created_at=lambda item: item.receipt.created_at, item_id=lambda item: item.receipt.id,
+            )
+        )
     return PageEnvelope[QualityAssessmentListItemResponse](
         items=[project_quality_receipt_view(item) for item in page.items],
         total_filtered=page.total_filtered,
@@ -753,12 +777,12 @@ async def _list_findings(
     subject_id: str,
     offset: int,
     limit: int,
+    cursor: str | None,
     receipt_id: str | None,
     assessment_kind: AssessmentKind | None,
     category_code: str | None,
     severity: FindingSeverity | None,
-) -> PageEnvelope[QualityFindingResponse]:
-    _validate_rest_page(offset, limit)
+) -> QualityKeysetPage[QualityFindingResponse] | PageEnvelope[QualityFindingResponse]:
     board_id = await _subject_board_id(
         reader=reader,
         subject_type=subject_type,
@@ -779,11 +803,19 @@ async def _list_findings(
                 assessment_kind=assessment_kind,
                 category_code=category_code,
                 severity=severity,
+                cursor=decode_quality_cursor(cursor) if cursor else None,
             ),
             actor=actor,
         )
     except Exception as exc:
         raise _quality_http_error(exc) from exc
+    if cursor is not None:
+        return QualityKeysetPage[QualityFindingResponse].model_validate(
+            project_quality_keyset_page(
+                page, projector=project_quality_finding,
+                created_at=lambda item: item.created_at, item_id=lambda item: item.id,
+            )
+        )
     return PageEnvelope[QualityFindingResponse](
         items=[project_quality_finding(item) for item in page.items],
         total_filtered=page.total_filtered,
@@ -813,13 +845,14 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
         subject_id: str = Path(..., alias=subject_id_name),
         offset: int = Query(0, ge=0),
         limit: int = Query(25),
+        cursor: str | None = Query(None, description="Send an empty cursor for the first keyset page."),
         assessment_kind: AssessmentKind | None = Query(None),
         state_filter: AssessmentReceiptState | None = Query(None, alias="state"),
         user_id: str = Depends(require_user),
         reader: CommunitySqlAlchemyQualityAssessmentPreflightReader = Depends(
             _preflight_reader
         ),
-    ) -> PageEnvelope[QualityAssessmentListItemResponse]:
+    ) -> QualityKeysetPage[QualityAssessmentListItemResponse] | PageEnvelope[QualityAssessmentListItemResponse]:
         return await _list_assessments(
             request=request,
             reader=reader,
@@ -828,6 +861,7 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
             subject_id=subject_id,
             offset=offset,
             limit=limit,
+            cursor=cursor,
             assessment_kind=assessment_kind,
             state_filter=state_filter,
         )
@@ -837,6 +871,7 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
         subject_id: str = Path(..., alias=subject_id_name),
         offset: int = Query(0, ge=0),
         limit: int = Query(25),
+        cursor: str | None = Query(None, description="Send an empty cursor for the first keyset page."),
         receipt_id: str | None = Query(None),
         assessment_kind: AssessmentKind | None = Query(None),
         category_code: str | None = Query(None),
@@ -845,7 +880,7 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
         reader: CommunitySqlAlchemyQualityAssessmentPreflightReader = Depends(
             _preflight_reader
         ),
-    ) -> PageEnvelope[QualityFindingResponse]:
+    ) -> QualityKeysetPage[QualityFindingResponse] | PageEnvelope[QualityFindingResponse]:
         return await _list_findings(
             request=request,
             reader=reader,
@@ -854,6 +889,7 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
             subject_id=subject_id,
             offset=offset,
             limit=limit,
+            cursor=cursor,
             receipt_id=receipt_id,
             assessment_kind=assessment_kind,
             category_code=category_code,
@@ -898,9 +934,8 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
         f"/{plural}/{{{subject_id_name}}}/quality-assessments",
         list_assessments,
         methods=["GET"],
-        response_model=PageEnvelope[QualityAssessmentListItemResponse],
         dependencies=[
-            Depends(_validate_rest_page_query),
+            Depends(_validate_subject_page_query),
             Depends(validate_optional_kind),
         ],
     )
@@ -908,9 +943,8 @@ def _subject_routes(subject_type: AssessmentSubjectType) -> APIRouter:
         f"/{plural}/{{{subject_id_name}}}/quality-findings",
         list_findings,
         methods=["GET"],
-        response_model=PageEnvelope[QualityFindingResponse],
         dependencies=[
-            Depends(_validate_rest_page_query),
+            Depends(_validate_subject_page_query),
             Depends(validate_optional_kind),
         ],
     )

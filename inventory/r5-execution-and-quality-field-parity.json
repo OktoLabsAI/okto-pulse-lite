@@ -1,0 +1,384 @@
+{
+  "acceptance": [
+    "A43",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A50",
+    "A51",
+    "A54",
+    "A68",
+    "A80",
+    "A81",
+    "A82",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "R08",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "c1aac469b9a1dd35ba9ac4d939a384df25a8d8771b7096e5f90665af471409d4",
+    "wheel_sha256": "2b72d7837bfc34f90013c15d5b4628b0c6ede04550316c2304395d31fbcec685",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "dc8eb6fb52cd6cc47793e61d85e064be5f60bb9ca3f5b9c75109ebd1e3a4f981",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/cards.py",
+    "pulse_lite/api/quality_assessments.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "packaged_tool_schemas_verified_and_unchanged": 38,
+  "installed_rest_operation_deltas": {
+    "/api/v1/ideations/{ideation_id}/quality-assessments": {
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Send an empty cursor for the first keyset page.",
+          "title": "Cursor"
+        },
+        "description": "Send an empty cursor for the first keyset page."
+      },
+      "success_response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/QualityKeysetPage_QualityAssessmentListItemResponse_"
+          },
+          {
+            "$ref": "#/components/schemas/PageEnvelope_QualityAssessmentListItemResponse_"
+          }
+        ],
+        "title": "Response List Ideation Quality Assessments Api V1 Ideations  Ideation Id  Quality Assessments Get"
+      }
+    },
+    "/api/v1/ideations/{ideation_id}/quality-findings": {
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Send an empty cursor for the first keyset page.",
+          "title": "Cursor"
+        },
+        "description": "Send an empty cursor for the first keyset page."
+      },
+      "success_response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/QualityKeysetPage_QualityFindingResponse_"
+          },
+          {
+            "$ref": "#/components/schemas/PageEnvelope_QualityFindingResponse_"
+          }
+        ],
+        "title": "Response List Ideation Quality Findings Api V1 Ideations  Ideation Id  Quality Findings Get"
+      }
+    },
+    "/api/v1/refinements/{refinement_id}/quality-assessments": {
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Send an empty cursor for the first keyset page.",
+          "title": "Cursor"
+        },
+        "description": "Send an empty cursor for the first keyset page."
+      },
+      "success_response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/QualityKeysetPage_QualityAssessmentListItemResponse_"
+          },
+          {
+            "$ref": "#/components/schemas/PageEnvelope_QualityAssessmentListItemResponse_"
+          }
+        ],
+        "title": "Response List Refinement Quality Assessments Api V1 Refinements  Refinement Id  Quality Assessments Get"
+      }
+    },
+    "/api/v1/refinements/{refinement_id}/quality-findings": {
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Send an empty cursor for the first keyset page.",
+          "title": "Cursor"
+        },
+        "description": "Send an empty cursor for the first keyset page."
+      },
+      "success_response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/QualityKeysetPage_QualityFindingResponse_"
+          },
+          {
+            "$ref": "#/components/schemas/PageEnvelope_QualityFindingResponse_"
+          }
+        ],
+        "title": "Response List Refinement Quality Findings Api V1 Refinements  Refinement Id  Quality Findings Get"
+      }
+    },
+    "/api/v1/specs/{spec_id}/quality-assessments": {
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Send an empty cursor for the first keyset page.",
+          "title": "Cursor"
+        },
+        "description": "Send an empty cursor for the first keyset page."
+      },
+      "success_response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/QualityKeysetPage_QualityAssessmentListItemResponse_"
+          },
+          {
+            "$ref": "#/components/schemas/PageEnvelope_QualityAssessmentListItemResponse_"
+          }
+        ],
+        "title": "Response List Spec Quality Assessments Api V1 Specs  Spec Id  Quality Assessments Get"
+      }
+    },
+    "/api/v1/specs/{spec_id}/quality-findings": {
+      "cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Send an empty cursor for the first keyset page.",
+          "title": "Cursor"
+        },
+        "description": "Send an empty cursor for the first keyset page."
+      },
+      "success_response": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/QualityKeysetPage_QualityFindingResponse_"
+          },
+          {
+            "$ref": "#/components/schemas/PageEnvelope_QualityFindingResponse_"
+          }
+        ],
+        "title": "Response List Spec Quality Findings Api V1 Specs  Spec Id  Quality Findings Get"
+      }
+    },
+    "/api/v1/cards/{card_id}/regression-scenario-candidates": {
+      "candidate_scenario_ids": {
+        "name": "candidate_scenario_ids",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Repeat for selected IDs, omit for discovery, or send an empty value to select none.",
+          "title": "Candidate Scenario Ids"
+        },
+        "description": "Repeat for selected IDs, omit for discovery, or send an empty value to select none."
+      }
+    }
+  },
+  "installed_rest_added_components": [
+    "QualityKeysetPage_QualityAssessmentListItemResponse_",
+    "QualityKeysetPage_QualityFindingResponse_"
+  ],
+  "installed_mcp_catalog": {
+    "public_tools": 19,
+    "public_resources": 8,
+    "pinned_legacy_tools": 290,
+    "legacy_rest_rows_without_route_candidates": 0,
+    "package_tool_input_and_output_schemas_match_list_tools": true
+  },
+  "mapped_operations": {
+    "okto_pulse_delete_test_scenario": [
+      "board_id",
+      "scenario_id",
+      "spec_id"
+    ],
+    "okto_pulse_get_current_quality_assessment": [
+      "assessment_kind",
+      "board_id",
+      "subject_id",
+      "subject_type"
+    ],
+    "okto_pulse_get_task_conclusions": [
+      "board_id",
+      "card_id"
+    ],
+    "okto_pulse_list_quality_assessments": [
+      "assessment_kind",
+      "board_id",
+      "cursor",
+      "limit",
+      "offset",
+      "state",
+      "subject_id",
+      "subject_type"
+    ],
+    "okto_pulse_list_quality_findings": [
+      "assessment_kind",
+      "board_id",
+      "category_code",
+      "cursor",
+      "limit",
+      "offset",
+      "receipt_id",
+      "severity",
+      "subject_id",
+      "subject_type"
+    ],
+    "okto_pulse_resolve_bug_regression_scenarios": [
+      "affected_task_ids",
+      "board_id",
+      "bug_id",
+      "candidate_scenario_ids"
+    ],
+    "okto_pulse_submit_spec_validation": [
+      "ambiguity",
+      "ambiguity_justification",
+      "assertiveness",
+      "assertiveness_justification",
+      "board_id",
+      "clarity",
+      "clarity_justification",
+      "confidence",
+      "confidence_justification",
+      "decidability",
+      "decidability_justification",
+      "decomposition",
+      "expected_head_revision",
+      "expected_planning_manifest",
+      "expected_spec_version",
+      "expected_validation_edition",
+      "idempotency_key",
+      "pinpoints",
+      "recommendation",
+      "spec_id"
+    ]
+  },
+  "pending_field_level_mappings": 67,
+  "verification": {
+    "preceding_wheel_keyset_and_explicit_empty_selection": {
+      "expected_failures": 2,
+      "junit_sha256": "8a558a37c1b00715476b13063e64cd7aa5400b185a339ee67dd7a4bcf74e9964"
+    },
+    "source_transport_and_rest": {
+      "passed": 56,
+      "failed": 0,
+      "junit_sha256": "c571fa5d54dc969b8f7b2b70cd5a6b3cd595fd75ffdeeebaeafb9790ad0154ca",
+      "test_modules": [
+        "tests.test_lite_completion",
+        "tests.test_lite_quality_assessment_transport",
+        "tests.test_lite_validation_transport",
+        "tests.test_quality_assessment_routes_contract"
+      ]
+    },
+    "installed": {
+      "quality": {
+        "passed": 55,
+        "failed": 0,
+        "junit_sha256": "a1bb8524451960fa5d274f2441f4cfc0f2b8c76373e79f410b96d24947008bb4",
+        "test_modules": [
+          "tests.test_lite_quality_assessment_transport",
+          "tests.test_lite_validation_transport",
+          "tests.test_quality_assessment_routes_contract"
+        ]
+      },
+      "progress": {
+        "passed": 11,
+        "failed": 0,
+        "junit_sha256": "b87b872b234a84568d2e90d76609d3f88987ccc42dba8d772a9e2afa8731e687",
+        "test_modules": [
+          "tests.test_lite_bug_regression",
+          "tests.test_lite_completion",
+          "tests.test_lite_mcp_cards",
+          "tests.test_lite_mcp_host"
+        ]
+      }
+    }
+  },
+  "cases": [
+    "Compare current quality data and filtered assessment and finding pages directly with the native MCP handlers.",
+    "Traverse native keyset cursors on SQLite with the legacy ordering and page size. Reject malformed cursors and conflicting offsets.",
+    "Preserve the original cursor-free REST projection and page limits for existing UI calls.",
+    "Compare saved Card conclusions and benign Bug regression previews, including omitted, selected and explicitly empty candidates.",
+    "Verify stale scenario snapshot rejection, native Card unlink and a successful scenario collection replacement.",
+    "Verify Spec fields, immutable pinpoint evidence, transition fence and replay, and structural validation gates."
+  ]
+}

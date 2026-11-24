@@ -27,9 +27,9 @@ The current candidate retains all 736 original frontend source paths. The
 audit matched 685 identical paths, 51 modifications and 5 additions to the
 pinned tag and matrix. The installed REST registry retains all 425 original
 operations, including the internal readiness requeue outside OpenAPI, and
-registers 32 classified additions. That audit recorded six declaration changes
-with MODIFY rows. The original Guideline export resolved to the same wire
-schema. The later Guideline comparison adds two compatible request defaults.
+registers 32 classified additions. The installed comparison records 13
+declaration changes with MODIFY rows and 13 existing component schema deltas.
+The original Guideline export resolves to the same wire schema.
 The audited wheel exposes 19 public MCP tools and retains all 290 original tool
 registrations internally. These checks cover source paths and registered
 contracts. Functional qualification remains open under A92.
@@ -1048,6 +1048,15 @@ saved Card fields through REST, Spec backlinks, prerequisite direction,
 rollback and removal in disposable SQLite workspaces. A44 remains partial
 with 74 field-level mappings or bindings pending.
 [Card authoring evidence](inventory/r5-card-authoring-field-parity.json).
+
+The execution and quality comparison maps seven more legacy calls. It
+verifies Spec validation scores, pinpoints and replay, stored Card
+conclusions, and fenced scenario removal with its Card cascade. The native
+quality cursor is available on the six existing subject list routes. The
+regression preview distinguishes discovery from an explicit empty selection.
+The 56 source cases and 66 installed cases passed. A44 remains partial with
+67 field-level mappings or bindings pending.
+[Execution and quality field evidence](inventory/r5-execution-and-quality-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

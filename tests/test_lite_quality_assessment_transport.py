@@ -57,8 +57,8 @@ async def test_requirement_lint_keeps_native_scale_receipt_and_replay(validation
         "idempotency_key": "lint-with-count",
     }
     assessment = {
-        "score": 1,
-        "summary": "One advisory finding from a selected rule set.",
+        "score": 2,
+        "summary": "Two advisory findings from a selected rule set.",
         "findings": [{
             "finding_key": "delivery-status-clarity", "category_code": "functional_scope_behavior",
             "severity": "high", "confidence": 0.95, "deterministic": False,
@@ -67,6 +67,10 @@ async def test_requirement_lint_keeps_native_scale_receipt_and_replay(validation
         }],
         "evaluated_rule_count": explicit_count,
     }
+    assessment["findings"].append({
+        **assessment["findings"][0], "finding_key": "delivery-status-timing",
+        "title": "Describe when status is refreshed",
+    })
     payload = {"assessment_kind": "requirement_lint", **wire, "assessment": assessment}
     write_path = subject + "/requirement-lint"
     response = await rest.post(write_path, json=payload)
@@ -94,10 +98,12 @@ async def test_requirement_lint_keeps_native_scale_receipt_and_replay(validation
     assert current["currentness"] == "current"
     assert current["receipt"]["scale"]["maximum"] == explicit_count
     assert current["receipt"]["created_by"] == actor.actor_id
-    assert current["receipt"]["score"] == 1
+    assert current["receipt"]["score"] == 2
     findings = await rest.get(read_path + "/findings")
     assert findings.status_code == 200, findings.text
-    assert [item["finding_key"] for item in findings.json()["items"]] == ["delivery-status-clarity"]
+    assert {item["finding_key"] for item in findings.json()["items"]} == {
+        "delivery-status-clarity", "delivery-status-timing",
+    }
 
     for invalid_count in (False, 0, 1.5, "7"):
         rejected = await rest.post(write_path, json={
@@ -127,6 +133,62 @@ async def test_requirement_lint_keeps_native_scale_receipt_and_replay(validation
     same_edition = await receipt(read_path, receipt_id)
     assert same_edition["currentness"] == "current"
     assert same_edition["receipt"]["scale"]["maximum"] == explicit_count
+
+    subjects = {"board_id": "work", "subject_type": "spec", "subject_id": "lint-spec"}
+    kind = {"assessment_kind": "requirement_lint"}
+    current_read = await rest.get(subject + "/quality-assessments/current", params=kind)
+    assert current_read.status_code == 200, current_read.text
+    native_current = json.loads(await native_mcp.okto_pulse_get_current_quality_assessment.fn(**subjects, **kind))
+    assert native_current == {"outcome": "success", "data": current_read.json()}
+
+    async def equivalent_page(path, tool, *, filters, **page):
+        response = await rest.get(path, params={**filters, **page})
+        assert response.status_code == 200, response.text
+        legacy = json.loads(await tool.fn(**subjects, **filters, **page))
+        assert legacy == {"outcome": "success", "data": response.json()}
+        return response.json()
+
+    assessments_path = subject + "/quality-assessments"
+    assessment_filters = kind
+    offset_page = await rest.get(assessments_path, params=assessment_filters)
+    assert offset_page.status_code == 200, offset_page.text
+    assert set(offset_page.json()) == {"items", "total_filtered", "total_overall", "offset", "limit"}
+    assessments_tool = native_mcp.okto_pulse_list_quality_assessments
+    first_page = await equivalent_page(assessments_path, assessments_tool, filters=assessment_filters, cursor="", limit=1)
+    assert first_page["has_more"] and first_page["next_cursor"]
+    last_page = await equivalent_page(
+        assessments_path, assessments_tool, filters=assessment_filters, cursor=first_page["next_cursor"], limit=1,
+    )
+    assert not last_page["has_more"] and last_page["next_cursor"] is None
+    assert last_page["offset"] == 1
+    assert first_page["items"] + last_page["items"] == offset_page.json()["items"]
+    current_page = await equivalent_page(
+        assessments_path, assessments_tool, filters={**kind, "state": "current"}, cursor="", limit=1,
+    )
+    assert current_page["total_filtered"] == 1 and current_page["items"][0]["receipt"]["id"] == new_id
+    for params, reason in (
+        ({"cursor": "invalid"}, "quality_cursor_invalid"),
+        ({"cursor": first_page["next_cursor"], "offset": 1}, "quality_cursor_offset_conflict"),
+    ):
+        refused = await rest.get(assessments_path, params=params)
+        assert refused.status_code == 400, refused.text
+        assert refused.json()["detail"]["details"]["reason_code"] == reason
+
+    finding_filters = {
+        **kind, "receipt_id": receipt_id, "severity": "high", "category_code": "functional_scope_behavior",
+    }
+    findings_path = subject + "/quality-findings"
+    findings_tool = native_mcp.okto_pulse_list_quality_findings
+    first_finding = await equivalent_page(findings_path, findings_tool, filters=finding_filters, cursor="", limit=1)
+    assert first_finding["has_more"] and first_finding["next_cursor"]
+    second_finding = await equivalent_page(
+        findings_path, findings_tool, filters=finding_filters, cursor=first_finding["next_cursor"], limit=1,
+    )
+    assert not second_finding["has_more"] and second_finding["next_cursor"] is None
+    assert {page["items"][0]["finding_key"] for page in (first_finding, second_finding)} == {
+        "delivery-status-clarity", "delivery-status-timing",
+    }
+    assert (await rest.get(findings_path, params={"cursor": "", "limit": 201})).status_code == 400
     async with factory() as session:
         session.info["realm_scope"] = RealmScope.local()
         records = (await session.scalars(select(QualityAssessmentReceiptRow).where(

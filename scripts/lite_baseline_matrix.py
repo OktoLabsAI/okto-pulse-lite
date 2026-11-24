@@ -875,6 +875,11 @@ GUIDELINE_FIELD_TOOLS = {
 }
 CARD_AUTHORING_EVIDENCE = "inventory/r5-card-authoring-field-parity.json"
 CARD_AUTHORING_TOOLS = {"create_card", "update_card", "add_card_dependency", "remove_card_dependency"}
+EXECUTION_FIELD_EVIDENCE = "inventory/r5-execution-and-quality-field-parity.json"
+EXECUTION_FIELD_TOOLS = {
+    "submit_spec_validation", "get_task_conclusions", "delete_test_scenario", "resolve_bug_regression_scenarios",
+    "get_current_quality_assessment", "list_quality_assessments", "list_quality_findings",
+}
 GUIDELINE_COMPAT_REST_DELTAS = {
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": (
         "M02/R08/A1-12", "Allow omission of retirement_id and issue the original deterministic MCP identity.",
@@ -1136,6 +1141,20 @@ QUALITY_REST_ROUTES = {
 }
 REQUIREMENT_LINT_WRITE_ROUTE_IDS = {
     f"api_routes:community:{route}" for route in QUALITY_REST_ROUTES["record_requirement_lint"]
+}
+QUALITY_KEYSET_ROUTE_IDS = {
+    f"api_routes:community:GET:/api/v1/{kind}s/{{{kind}_id}}/{collection}"
+    for kind in ("ideation", "refinement", "spec")
+    for collection in ("quality-assessments", "quality-findings")
+}
+BUG_REGRESSION_PREVIEW_ROUTE_ID = "api_routes:community:GET:/api/v1/cards/{card_id}/regression-scenario-candidates"
+EXECUTION_COMPAT_REST_DELTAS = {
+    **dict.fromkeys(QUALITY_KEYSET_ROUTE_IDS, (
+        "M02/R08/K17", "Keep the native MCP keyset cursor and full page projection as an opt-in REST read.",
+    )),
+    BUG_REGRESSION_PREVIEW_ROUTE_ID: (
+        "M02/M07/R08/K17", "Keep explicit empty regression selection distinct from automatic discovery.",
+    ),
 }
 QUALITY_REST_DETAILS = {
     "get_requirement_lint_preflight": "edition-pinned Requirement Lint preflight and its alias",
@@ -2080,8 +2099,11 @@ FILE_DELTAS = {
         "M02/R08/K15/K17", "Exercise inline REST replay with the native authority and separate reservation transaction.",
     ),
     ("community", "src/okto_pulse/community/api/quality_assessments.py"): (
-        "M02/K17",
-        "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
+        "M02/R08/K17",
+        "Accept the evaluated rule count on Requirement Lint writes and the native cursor on optional subject quality pages.",
+    ),
+    ("community", "src/okto_pulse/community/api/cards.py"): (
+        "M02/M07/R08/K17", "Apply native regression candidate selection semantics in the retained Card route.",
     ),
     ("core", "tests/test_r4_imp4_gate_readiness.py"): (
         "M03/M08", "Assert the authorized Spec Validation gate admission from Review and Approved.",
@@ -3385,6 +3407,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {GUIDELINE_FIELD_EVIDENCE}"
         if name in CARD_AUTHORING_TOOLS:
             verification += f"; {CARD_AUTHORING_EVIDENCE}"
+        if name in EXECUTION_FIELD_TOOLS:
+            verification += f"; {EXECUTION_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3536,7 +3560,7 @@ def bind_api_clients(routes: list[dict]) -> None:
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
-    if delta := GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"]):
+    if delta := GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"]) or EXECUTION_COMPAT_REST_DELTAS.get(entry["id"]):
         entry.update(disposition="MODIFY", authority=delta[0], justification=delta[1])
         return
     if entry["id"] == SCENARIO_EXECUTION_ROUTE_ID:
