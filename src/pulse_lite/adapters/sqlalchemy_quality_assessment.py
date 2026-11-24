@@ -1006,6 +1006,7 @@ class CommunitySqlAlchemyQualityAssessmentPreflightReader:
                 outbox_id=row.outbox_id,
                 qa_id_map=qa_id_map,
                 replayed=True,
+                replay_input_digest=row.input_digest,
             )
 
     async def resolve_assessment_preflight(

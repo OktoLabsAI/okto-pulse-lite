@@ -31,6 +31,8 @@ from lite_baseline_matrix import (
     CODE_TRACEABILITY_TRANSPORT_EVIDENCE,
     COLLABORATION_FIELD_EVIDENCE,
     COLLABORATION_FIELD_TOOLS,
+    STRUCTURED_SPEC_FIELD_EVIDENCE,
+    STRUCTURED_SPEC_FIELD_TOOLS,
     PLANNING_FIELD_EVIDENCE,
     PLANNING_FIELD_TOOLS,
     CARD_CONTEXT_TRANSPORT_TEST,
@@ -3872,6 +3874,71 @@ def collaboration_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def structured_spec_field_mapping(name: str, before: set[str]) -> dict:
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    fixed = {}
+    result = {"data": "REST response body"}
+    if name == "record_ambiguity_assessment":
+        fields = {
+            "board_id": "The server resolves the immutable Board from the parent; confirm board_id using its detail route.",
+            "subject_type": "Select the ideations or refinements route.",
+            "subject_id": "path.ideation_id or path.refinement_id",
+            **{field: f"body.{field}" for field in (
+                "idempotency_key", "expected_subject_version", "expected_subject_edition", "expected_head_revision",
+            )},
+            **{field: f"body.assessment.{field}" for field in ("score", "summary", "findings", "proposed_questions")},
+        }
+        fixed["body.assessment_kind"] = "ambiguity"
+        result["outcome"] = "HTTP 201, including exact accepted replay"
+        rules = [
+            "Omit null arrays to use empty findings or proposed_questions.",
+            "Submit the original version, edition and head revision. Exact retries return the original receipt ID.",
+            "Proposed questions are recorded in the receipt and materialized in native Q&A with its existing deduplication. Exact replay preserves the original question identities.",
+        ]
+    elif name == "remove_spec_entity":
+        fields = {field: f"path.{field}" for field in ("board_id", "spec_id", "target_type", "entity_id")}
+        result = {
+            "hard_removal": "Business Rule or API Contract response with success, removed, remaining and saturation.",
+            "decision": "Revocation response with success, revoked and the retained Decision record.",
+        }
+        rules = [
+            "Authenticate as an active agent assigned to the Board.",
+            "The server removes only the requested ID in its write transaction. Decision revocation keeps the record.",
+            "The native Spec Draft and linked-reference checks apply. Missing IDs return HTTP 404.",
+        ]
+    else:
+        fields = {
+            "board_id": "The server resolves the immutable Board from the Spec; confirm board_id using GET /api/v1/specs/{spec_id}.",
+            "spec_id": "path.spec_id",
+            "entity_type": "path.entity_type",
+            "operation": "Use collection POST for create, member PATCH for update, or body.operation on member POST.",
+            "entity_id": "path.entity_id when the operation targets a child; use __collection__ for the collection itself.",
+            "payload_json": "body.payload",
+            **{field: f"body.{field}" for field in (
+                "expected_spec_version", "expected_structure_revision", "task_id", "task_role",
+                "test_id", "test_role", "evidence_id", "idempotency_key", "ack_token",
+            )},
+        }
+        rules = [
+            "Send a JSON object for payload and send numeric revision strings as integers. Omit empty optional IDs, roles and tokens.",
+            "Project structure batch and reorder use __collection__ when no node ID is supplied. The native replay binds the missing node ID.",
+            "Supply the Spec and Project structure revisions plus the idempotency key for tree writes.",
+            "For impacted semantic operations, use impact-preview or the HTTP 409 result to obtain the version-bound ack_token.",
+            "API Contracts use their separately mapped contract operation.",
+        ]
+    if before != fields.keys():
+        raise ValueError(f"Incomplete structured Spec field mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)],
+        "rest_field_mapping": dict(sorted(fields.items())),
+        "rest_result_mapping": result,
+        "transport_rules": rules,
+        "verification": STRUCTURED_SPEC_FIELD_EVIDENCE,
+        **({"rest_required_fields": fixed} if fixed else {}),
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -4006,6 +4073,8 @@ def main() -> None:
             diffs[name].update(agent_activity_field_mapping(short_name, before))
         if short_name in COLLABORATION_FIELD_TOOLS:
             diffs[name].update(collaboration_field_mapping(short_name, before))
+        if short_name in STRUCTURED_SPEC_FIELD_TOOLS:
+            diffs[name].update(structured_spec_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

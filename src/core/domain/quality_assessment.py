@@ -1967,6 +1967,7 @@ class AssessmentCommitResult:
     qa_id_map: tuple[tuple[str, str], ...]
     subject_edition: int
     replayed: bool = False
+    replay_input_digest: str | None = None
 
     def __post_init__(self) -> None:
         _enum_instance(
@@ -2060,6 +2061,11 @@ class AssessmentCommitResult:
         if not isinstance(self.replayed, bool):
             raise QualityAssessmentContractError(
                 "assessment_replayed_flag_invalid"
+            )
+        if self.replay_input_digest is not None:
+            object.__setattr__(
+                self, "replay_input_digest",
+                _sha256(self.replay_input_digest, "assessment_input_digest_invalid"),
             )
 
     @property

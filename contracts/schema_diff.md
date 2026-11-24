@@ -60,6 +60,28 @@ assigned agents. The migration records each request and response field
 for the seven existing operations and the Board Analytics read.
 [Field mappings and installed evidence](../inventory/r5-collaboration-analytics-field-parity.json).
 
+## Structured Spec operations and ambiguity
+
+The Project structure tree writer binds collection-level batch and reorder
+to the native receipt identity. In REST, send `__collection__` as the path ID
+for a collection operation with no node ID. Supply the Spec version,
+structure revision and idempotency key. Exact retries through REST or native
+MCP return the committed result. A changed submission under the same key
+returns HTTP 409.
+
+An assigned agent can call
+`DELETE /api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}`
+with `business_rule`, `api_contract` or `decision`. The first two return the
+removed ID, remaining count and saturation. Decision revocation returns the
+retained record. The native Draft and linked-reference checks apply.
+
+For ambiguity writes, send `assessment_kind=ambiguity` and put the score,
+summary, findings and proposed questions in the `assessment` object.
+The server resolves the Board from the Ideation or Refinement. Exact retries
+reuse the accepted receipt and its subject edition after proposed questions
+have been materialized in Q&A.
+[Field mappings and installed evidence](../inventory/r5-structured-spec-assessment-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.

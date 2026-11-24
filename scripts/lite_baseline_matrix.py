@@ -744,6 +744,28 @@ AGENT_SELF_PROFILE_UPDATE_REST = "PATCH:/api/v1/me/agent-profile"
 BOARD_ACTIVITY_REST = "GET:/api/v1/boards/{board_id}/activity"
 BOARD_METRICS_REST = "GET:/api/v1/boards/{board_id}/analytics/metrics"
 BOARD_METRICS_AUTHORITY = "M02/M10/M14/R08/K17"
+SPEC_CHILD_REMOVE_REST = "DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}"
+SPEC_CHILD_REMOVE_AUTHORITY = "M02/M14/R08/K12/K15/K17"
+PROJECT_STRUCTURE_COLLECTION_DELTA = (
+    "M02/R08/K12/K15/K17",
+    "Bind the REST collection path to the native Project structure operation and replay receipt.",
+)
+PROJECT_STRUCTURE_COLLECTION_REST_DELTAS = {
+    f"api_routes:community:{method}:/api/v1/specs/{{spec_id}}/structured-entities/{{entity_type}}/{{entity_id}}":
+        PROJECT_STRUCTURE_COLLECTION_DELTA
+    for method in ("PATCH", "POST")
+}
+AMBIGUITY_ASSESSMENT_REPLAY_DELTA = (
+    "M02/R08/K15/K17",
+    "Compare exact ambiguity retries with the original receipt input after materializing questions.",
+)
+AMBIGUITY_ASSESSMENT_REST_DELTAS = {
+    f"api_routes:community:POST:/api/v1/{kind}s/{{{kind}_id}}/quality-assessments":
+        AMBIGUITY_ASSESSMENT_REPLAY_DELTA
+    for kind in ("ideation", "refinement")
+}
+STRUCTURED_SPEC_FIELD_EVIDENCE = "inventory/r5-structured-spec-assessment-field-parity.json"
+STRUCTURED_SPEC_FIELD_TOOLS = frozenset({"record_ambiguity_assessment", "remove_spec_entity", "update_spec_entity"})
 COLLABORATION_FIELD_EVIDENCE = "inventory/r5-collaboration-analytics-field-parity.json"
 COLLABORATION_FIELD_TOOLS = frozenset({
     "archive_topic", "restore_topic", "convert_stories_to_ideation", "copy_qa_to_card",
@@ -1096,6 +1118,10 @@ LITE_REST_DESTINATIONS = {
     BOARD_METRICS_REST: (
         "src/pulse_lite/api/analytics.py", "board_metrics",
         (BOARD_METRICS_AUTHORITY, "Preserve native analytics variants and date filters for an agent assigned to the Board."),
+    ),
+    SPEC_CHILD_REMOVE_REST: (
+        "src/pulse_lite/api/specs.py", "remove_spec_child",
+        (SPEC_CHILD_REMOVE_AUTHORITY, "Remove one native Spec child in the assigned Board's transaction and preserve revoked Decisions."),
     ),
 }
 
@@ -1782,11 +1808,9 @@ VERIFIED_REST_DESTINATIONS = {
         "upstream/core/tests/test_architecture_mcp.py::test_rest_reads_native_architecture_schema_with_board_scope",
     ),
     "remove_spec_entity": (
-        ("PATCH:/api/v1/specs/{spec_id}",
-         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview",
-         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"),
-        "hard removal of Business Rules and API Contracts by collection; Decision revocation preserves its record and uses impact acknowledgement",
-        "upstream/core/tests/test_r01a_spec_crud_uow.py::test_spec_collection_patch_preserves_legacy_hard_removal; upstream/core/tests/test_spec_structured_entities.py::test_rest_decision_revocation_preserves_legacy_record",
+        (SPEC_CHILD_REMOVE_REST,),
+        "per-ID hard removal of Business Rules and API Contracts and record-preserving Decision revocation",
+        "tests/test_structured_spec_transport.py::test_agent_removes_one_spec_child_in_a_scoped_transaction",
     ),
     "annotate_mockup": (
         (ANNOTATE_MOCKUP_REST,),
@@ -1999,9 +2023,10 @@ VERIFIED_REST_DESTINATIONS = {
     "update_spec_entity": (
         ("POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}",
          "PATCH:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
-         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"),
-        "structured create, versioned criterion edit and decision impact acknowledgement",
-        "upstream/core/tests/test_spec_structured_entities.py::test_rest_create_structured_spec_entity_uses_service, test_rest_criterion_verification_uses_existing_versioned_writer, test_rest_structured_endpoints_return_typed_error_contracts",
+         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}",
+         "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview"),
+        "structured child operations, impact acknowledgement and exact Project structure replay across transports",
+        "tests/test_structured_spec_transport.py::test_project_structure_collection_replays_across_transports; upstream/core/tests/test_spec_structured_entities.py",
     ),
     "archive_topic": (
         ("PATCH:/api/v1/topics/{topic_id}",), "archived=true",
@@ -2026,8 +2051,8 @@ VERIFIED_REST_DESTINATIONS = {
     "record_ambiguity_assessment": (
         ("POST:/api/v1/ideations/{ideation_id}/quality-assessments",
          "POST:/api/v1/refinements/{refinement_id}/quality-assessments"),
-        "closed assessment payload and separate replay response",
-        "tests/test_quality_assessment_routes_contract.py::test_api01_success_and_replay_are_separate",
+        "closed assessment payload and exact replay of the accepted receipt across REST and native MCP",
+        "tests/test_structured_spec_transport.py::test_ambiguity_assessment_replays_and_materializes_questions_once",
     ),
     "get_current_quality_assessment": (
         ("GET:/api/v1/ideations/{ideation_id}/quality-assessments/current",
@@ -2148,6 +2173,10 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/application/use_cases/quality_assessment.py"): AMBIGUITY_ASSESSMENT_REPLAY_DELTA,
+    ("core", "src/okto_pulse/core/domain/quality_assessment.py"): (
+        AMBIGUITY_ASSESSMENT_REPLAY_DELTA[0], "Carry the immutable assessment input digest in a replay lookup result.",
+    ),
     ("community", "src/okto_pulse/community/api/analytics.py"): (
         BOARD_METRICS_AUTHORITY, "Add the original Board metric projections through a Board-scoped agent REST endpoint.",
     ),
@@ -3151,7 +3180,10 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/relational_application.py"): ("M14/R04", "Resolve the local operator without inherited agent policy and retain preset records."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04/R08/K17", "Resolve authenticated local ownership and match agent mentions literally."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): ("M08/R01/M14/R04/A1-06", "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): (
+        f"M08/R01/M14/R04/A1-06/{AMBIGUITY_ASSESSMENT_REPLAY_DELTA[0]}",
+        "Use local operator authority for assessment evidence while checking board membership. Accept Spec requirement lint during Review. Return the original receipt input digest to the replay validator.",
+    ),
     ("community", "src/okto_pulse/community/api/me.py"): (
         AGENT_SELF_PROFILE_AUTHORITY + "/K15",
         "Preserve the operator capability response. Add agent-key routes for native mentions and global self-profile.",
@@ -3528,6 +3560,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {AGENT_ACTIVITY_FIELD_EVIDENCE}"
         if name in COLLABORATION_FIELD_TOOLS:
             verification += f"; {COLLABORATION_FIELD_EVIDENCE}"
+        if name in STRUCTURED_SPEC_FIELD_TOOLS:
+            verification += f"; {STRUCTURED_SPEC_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3683,6 +3717,8 @@ def apply_source_delta(entry: dict) -> None:
         GUIDELINE_COMPAT_REST_DELTAS.get(entry["id"])
         or EXECUTION_COMPAT_REST_DELTAS.get(entry["id"])
         or PLANNING_COMPAT_REST_DELTAS.get(entry["id"])
+        or PROJECT_STRUCTURE_COLLECTION_REST_DELTAS.get(entry["id"])
+        or AMBIGUITY_ASSESSMENT_REST_DELTAS.get(entry["id"])
     ):
         entry.update(disposition="MODIFY", authority=delta[0], justification=delta[1])
         return
@@ -3703,6 +3739,7 @@ def apply_source_delta(entry: dict) -> None:
         or (entry["id"].startswith("test_baseline:") and entry["symbol"] in TEST_DELTA_SYMBOLS.get(path, ()))
         or (path in REFINEMENT_AMBIGUITY_DOCS and entry["id"].startswith("resource_candidates:"))
         or entry["id"] in {
+            "domain:core:src/okto_pulse/core/domain/quality_assessment.py#AssessmentCommitResult",
             "domain:core:src/okto_pulse/core/domain/verification_currentness.py#AuthenticatedVerificationResult",
             "gate_candidates:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py#RuntimeWorkerBoundaryGate.run",
             "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate",
@@ -3739,7 +3776,11 @@ def apply_source_delta(entry: dict) -> None:
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
-            entry["justification"] += " " + SCENARIO_REPLAY_DELTA[1]
+            entry["authority"] += "/M14/K12/K15"
+            entry["justification"] += (
+                f" {SCENARIO_REPLAY_DELTA[1]} "
+                "Bind Project structure collection operations to their native receipts and expose per-ID removal for an assigned agent."
+            )
     elif moved and entry["id"].startswith(("files:", "architecture:")):
         entry.update(
             disposition="MODIFY", authority="M01",

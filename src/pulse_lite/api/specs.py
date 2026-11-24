@@ -12,8 +12,8 @@ from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from pulse_lite.api.auth_deps import require_user
-from pulse_lite.api.deps import get_unit_of_work, get_unit_of_work_factory
+from pulse_lite.api.auth_deps import require_agent_principal, require_user
+from pulse_lite.api.deps import get_agent_board_unit_of_work, get_unit_of_work, get_unit_of_work_factory
 from pulse_lite.api.knowledge_governance import (
     KnowledgeGovernanceInvalidMetadata,
     knowledge_governance_error_response,
@@ -56,6 +56,9 @@ from core.ports.application_persistence import (
     ApplicationFilter,
     PageRequest,
 )
+from core.ports.authentication import Principal
+from core.application.use_cases.mcp_spec_crud import McpRemoveSpecEntityCommand, McpRemoveSpecEntityUseCase
+from core.services.analytics_service import spec_saturation_envelope
 from core.application.use_cases.architecture_candidates import (
     GetArchitectureCandidatesCommand,
     GetArchitectureCandidatesUseCase,
@@ -1056,6 +1059,15 @@ async def _run_structured_spec_entity_command(
     permission resolution, ``StructuredSpecEntityService.apply``, commit/rollback)
     lives in the use case; this adapter only maps the result to HTTP â€” a missing
     spec to 404 and a service failure to the legacy ``error_code`` status."""
+    # The path marker addresses the whole tree. The native receipt binds a
+    # missing node ID for collection operations across REST and MCP.
+    if (
+        not preview_only
+        and entity_type == "project_structure_node"
+        and operation in {"batch", "reorder"}
+        and entity_id == "__collection__"
+    ):
+        entity_id = None
     try:
         result = await RunStructuredSpecEntityUseCase().execute(
             RunStructuredSpecEntityCommand(
@@ -1790,6 +1802,56 @@ async def preview_structured_spec_entity_impact(
         ack_token=data.ack_token,
         preview_only=True,
     )
+
+
+@router.delete(
+    "/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}",
+    responses={
+        401: {"description": "An active local agent bearer key is required."},
+        404: {"description": "Board, Spec or structured entity not found."},
+        409: {"description": "The Spec content is locked or requires a Draft edition."},
+    },
+)
+async def remove_spec_child(
+    board_id: str,
+    spec_id: str,
+    target_type: Literal["business_rule", "api_contract", "decision"],
+    entity_id: str,
+    principal: Principal = Depends(require_agent_principal),
+    uow: PulseUnitOfWork = Depends(get_agent_board_unit_of_work),
+) -> dict[str, Any]:
+    """Remove one rule or contract, or revoke a Decision while keeping its record."""
+    actor = RESTAdapterContract.actor_from_principal(principal, board_id=board_id)
+    try:
+        result = await McpRemoveSpecEntityUseCase().execute(
+            McpRemoveSpecEntityCommand(spec_id, target_type, entity_id), actor=actor, uow=uow,
+        )
+    except EntityNotFoundError as exc:
+        raise HTTPException(404, detail={
+            "error_code": StructuredSpecEntityErrorCode.SPEC_NOT_FOUND,
+            "error_message": "Spec not found.",
+        }) from exc
+    except SubjectEditRequiresDraftError as exc:
+        raise RESTAdapterContract.http_error(exc) from exc
+    except SpecLockedError as exc:
+        raise HTTPException(409, detail={
+            "error_code": StructuredSpecEntityErrorCode.SPEC_LOCKED, "error_message": str(exc),
+        }) from exc
+    except ValueError as exc:
+        raise HTTPException(422, detail={
+            "error_code": StructuredSpecEntityErrorCode.VALIDATION_FAILED, "error_message": str(exc),
+        }) from exc
+    if result.not_found:
+        raise HTTPException(404, detail={
+            "error_code": StructuredSpecEntityErrorCode.ENTITY_NOT_FOUND,
+            "error_message": "Structured entity not found.",
+        })
+    if target_type == "decision":
+        return {"success": True, "revoked": entity_id, "decision": result.revoked_decision}
+    return {
+        "success": True, "removed": result.removed, "remaining": result.remaining,
+        "saturation": spec_saturation_envelope(result.coverage),
+    }
 
 
 @router.post("/specs/{spec_id}/move", response_model=SpecResponse)

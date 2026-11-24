@@ -1,0 +1,229 @@
+{
+  "acceptance": [
+    "A08",
+    "A44",
+    "A45",
+    "A46",
+    "A47",
+    "A50",
+    "A68",
+    "A72",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M14",
+    "R08",
+    "K12",
+    "K15",
+    "K17"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "3894192a20460abb19d3c03e836ccb21c4581cbb76073ee0e3b98c096c27c195",
+    "wheel_sha256": "40a031a0aeab76aa8233b067ab50be2ec80f9768408265b6e81c7c56e89531ac",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "4fb10ecf8b24e728f60d366dcdf773edf68f3a6d2b20d66ed46f7bad65325ed5",
+  "wheel_members_changed": [
+    "core/application/use_cases/quality_assessment.py",
+    "core/domain/quality_assessment.py",
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/adapters/sqlalchemy_quality_assessment.py",
+    "pulse_lite/api/specs.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_record_ambiguity_assessment": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/ideations/{ideation_id}/quality-assessments"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/refinements/{refinement_id}/quality-assessments"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "The server resolves the immutable Board from the parent; confirm board_id using its detail route.",
+        "expected_head_revision": "body.expected_head_revision",
+        "expected_subject_edition": "body.expected_subject_edition",
+        "expected_subject_version": "body.expected_subject_version",
+        "findings": "body.assessment.findings",
+        "idempotency_key": "body.idempotency_key",
+        "proposed_questions": "body.assessment.proposed_questions",
+        "score": "body.assessment.score",
+        "subject_id": "path.ideation_id or path.refinement_id",
+        "subject_type": "Select the ideations or refinements route.",
+        "summary": "body.assessment.summary"
+      },
+      "result_mapping": {
+        "data": "REST response body",
+        "outcome": "HTTP 201, including exact accepted replay"
+      },
+      "transport_rules": [
+        "Omit null arrays to use empty findings or proposed_questions.",
+        "Submit the original version, edition and head revision. Exact retries return the original receipt ID.",
+        "Proposed questions are recorded in the receipt and materialized in native Q&A with its existing deduplication. Exact replay preserves the original question identities."
+      ],
+      "fixed_body_fields": {
+        "body.assessment_kind": "ambiguity"
+      }
+    },
+    "okto_pulse_remove_spec_entity": {
+      "operations": [
+        {
+          "method": "DELETE",
+          "path": "/api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "entity_id": "path.entity_id",
+        "spec_id": "path.spec_id",
+        "target_type": "path.target_type"
+      },
+      "result_mapping": {
+        "hard_removal": "Business Rule or API Contract response with success, removed, remaining and saturation.",
+        "decision": "Revocation response with success, revoked and the retained Decision record."
+      },
+      "transport_rules": [
+        "Authenticate as an active agent assigned to the Board.",
+        "The server removes only the requested ID in its write transaction. Decision revocation keeps the record.",
+        "The native Spec Draft and linked-reference checks apply. Missing IDs return HTTP 404."
+      ]
+    },
+    "okto_pulse_update_spec_entity": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+        },
+        {
+          "method": "POST",
+          "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview"
+        }
+      ],
+      "input_bindings": {
+        "ack_token": "body.ack_token",
+        "board_id": "The server resolves the immutable Board from the Spec; confirm board_id using GET /api/v1/specs/{spec_id}.",
+        "entity_id": "path.entity_id when the operation targets a child; use __collection__ for the collection itself.",
+        "entity_type": "path.entity_type",
+        "evidence_id": "body.evidence_id",
+        "expected_spec_version": "body.expected_spec_version",
+        "expected_structure_revision": "body.expected_structure_revision",
+        "idempotency_key": "body.idempotency_key",
+        "operation": "Use collection POST for create, member PATCH for update, or body.operation on member POST.",
+        "payload_json": "body.payload",
+        "spec_id": "path.spec_id",
+        "task_id": "body.task_id",
+        "task_role": "body.task_role",
+        "test_id": "body.test_id",
+        "test_role": "body.test_role"
+      },
+      "result_mapping": {
+        "data": "REST response body"
+      },
+      "transport_rules": [
+        "Send a JSON object for payload and send numeric revision strings as integers. Omit empty optional IDs, roles and tokens.",
+        "Project structure batch and reorder use __collection__ when no node ID is supplied. The native replay binds the missing node ID.",
+        "Supply the Spec and Project structure revisions plus the idempotency key for tree writes.",
+        "For impacted semantic operations, use impact-preview or the HTTP 409 result to obtain the version-bound ack_token.",
+        "API Contracts use their separately mapped contract operation."
+      ]
+    }
+  },
+  "input_bindings_verified": 30,
+  "pending_full_crosswalk": {
+    "before": 26,
+    "after": 23
+  },
+  "preceding_wheel_regression": {
+    "failed_cases": [
+      "test_agent_removes_one_spec_child_in_a_scoped_transaction",
+      "test_ambiguity_assessment_replays_and_materializes_questions_once[ideation]",
+      "test_ambiguity_assessment_replays_and_materializes_questions_once[refinement]",
+      "test_project_structure_collection_replays_across_transports"
+    ],
+    "junit_sha256": "2d31982689e98f66b03f8c10dfbe37155cf712dcfe5980a59b51141dec1f99ce",
+    "assigned_agent_delete": 404,
+    "collection_batch_replay": 409,
+    "ideation_and_refinement_ambiguity_replay": "assessment_idempotency_conflict"
+  },
+  "source_tests": {
+    "regressions": {
+      "passed": 4,
+      "junit_sha256": "c768979034a4d9d0c9c3c7d31b9f826cf79bbabc5be8777f40b794d323a60214"
+    },
+    "retained_quality_service": {
+      "passed": 68,
+      "junit_sha256": "16d5c90b1a2e475ca12f8b2ac2ca95af3b03f567726498b7192d16fcc8073c57"
+    },
+    "retained_spec_structure_and_assessment_lifecycle": {
+      "passed": 179,
+      "junit_sha256": "525c6dfb7be622234475c24ada7fd3b6631adda48c6fd339311052c35154e6b2"
+    }
+  },
+  "installed_tests": {
+    "structured_spec_and_community_quality": {
+      "passed": 94,
+      "junit_sha256": "4f03f34aa30533ff3adeabf8709791a58fa44f30a01f6eb68c73a3b2a4ba9485"
+    },
+    "retained_native_core_contracts": {
+      "passed": 247,
+      "junit_sha256": "be12be2231c726989d476e94eb1e7fef9a47f2d9a7bb007f3bdb53895466adbc"
+    },
+    "public_mcp_host": {
+      "passed": 5,
+      "junit_sha256": "48934784ce32bfff23138e3d09ad4adc209fc6575dadf6bbda088d41db7416eb"
+    },
+    "core_fixture_origin_guard": "Retained conftest with its origin assertion pointed to the candidate wheel site-packages.",
+    "scratch_sqlite": true
+  },
+  "structured_operation_behavior": {
+    "project_structure_native_batch_to_rest_replay": true,
+    "project_structure_rest_reorder_to_native_replay": true,
+    "changed_payload_same_request_key_status": 409,
+    "per_id_hard_removal_and_concurrent_distinct_rule_changes": true,
+    "decision_record_retained_with_revoked_status": true,
+    "missing_or_unassigned_board_or_spec_status": 404,
+    "draft_content_gate_conflict_status": 409
+  },
+  "ambiguity_behavior": {
+    "subjects": [
+      "ideation",
+      "refinement"
+    ],
+    "baseline_receipt_fingerprint_algorithm_retained": true,
+    "exact_replay_uses_original_bound_anchor_and_receipt": true,
+    "changed_score_or_finding_same_key_status": 409,
+    "stale_subject_version_and_stale_head_status": 409,
+    "one_receipt_proposal_and_materialized_question_per_submission": true
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "d13f20fb67046d70a9aceac2274a6771c062ff41cbecd86131d2f9dfc84298ff",
+    "after_sha256": "5325ca0926ddc1de67d15a3832caf91c9a3b343c8716c6c4068a5bcbe5e4966f",
+    "added_operations": [
+      "DELETE /api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}"
+    ],
+    "all_preexisting_paths_components_and_security_unchanged": true,
+    "before_paths": 375,
+    "before_component_schemas": 811
+  }
+}

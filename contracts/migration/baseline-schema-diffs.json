@@ -17431,21 +17431,44 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "expected_head_revision",
-      "expected_subject_edition",
-      "expected_subject_version",
-      "findings",
-      "idempotency_key",
-      "proposed_questions",
-      "score",
-      "subject_id",
-      "subject_type",
-      "summary"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-structured-spec-assessment-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/ideations/{ideation_id}/quality-assessments"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/refinements/{refinement_id}/quality-assessments"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "The server resolves the immutable Board from the parent; confirm board_id using its detail route.",
+      "expected_head_revision": "body.expected_head_revision",
+      "expected_subject_edition": "body.expected_subject_edition",
+      "expected_subject_version": "body.expected_subject_version",
+      "findings": "body.assessment.findings",
+      "idempotency_key": "body.idempotency_key",
+      "proposed_questions": "body.assessment.proposed_questions",
+      "score": "body.assessment.score",
+      "subject_id": "path.ideation_id or path.refinement_id",
+      "subject_type": "Select the ideations or refinements route.",
+      "summary": "body.assessment.summary"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body",
+      "outcome": "HTTP 201, including exact accepted replay"
+    },
+    "transport_rules": [
+      "Omit null arrays to use empty findings or proposed_questions.",
+      "Submit the original version, edition and head revision. Exact retries return the original receipt ID.",
+      "Proposed questions are recorded in the receipt and materialized in native Q&A with its existing deduplication. Exact replay preserves the original question identities."
+    ],
+    "rest_required_fields": {
+      "body.assessment_kind": "ambiguity"
+    }
   },
   "okto_pulse_record_decision_reviews": {
     "destination": "REST/UI-only",
@@ -19919,14 +19942,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "spec_id",
-      "target_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-structured-spec-assessment-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "DELETE",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/structured-entities/{target_type}/{entity_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "entity_id": "path.entity_id",
+      "spec_id": "path.spec_id",
+      "target_type": "path.target_type"
+    },
+    "rest_result_mapping": {
+      "hard_removal": "Business Rule or API Contract response with success, removed, remaining and saturation.",
+      "decision": "Revocation response with success, revoked and the retained Decision record."
+    },
+    "transport_rules": [
+      "Authenticate as an active agent assigned to the Board.",
+      "The server removes only the requested ID in its write transaction. Decision revocation keeps the record.",
+      "The native Spec Draft and linked-reference checks apply. Missing IDs return HTTP 404."
+    ]
   },
   "okto_pulse_replace_card_knowledge_assignments": {
     "destination": "REST/UI-only",
@@ -25252,25 +25291,54 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "ack_token",
-      "board_id",
-      "entity_id",
-      "entity_type",
-      "evidence_id",
-      "expected_spec_version",
-      "expected_structure_revision",
-      "idempotency_key",
-      "operation",
-      "payload_json",
-      "spec_id",
-      "task_id",
-      "task_role",
-      "test_id",
-      "test_role"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-structured-spec-assessment-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}/impact-preview"
+      }
+    ],
+    "rest_field_mapping": {
+      "ack_token": "body.ack_token",
+      "board_id": "The server resolves the immutable Board from the Spec; confirm board_id using GET /api/v1/specs/{spec_id}.",
+      "entity_id": "path.entity_id when the operation targets a child; use __collection__ for the collection itself.",
+      "entity_type": "path.entity_type",
+      "evidence_id": "body.evidence_id",
+      "expected_spec_version": "body.expected_spec_version",
+      "expected_structure_revision": "body.expected_structure_revision",
+      "idempotency_key": "body.idempotency_key",
+      "operation": "Use collection POST for create, member PATCH for update, or body.operation on member POST.",
+      "payload_json": "body.payload",
+      "spec_id": "path.spec_id",
+      "task_id": "body.task_id",
+      "task_role": "body.task_role",
+      "test_id": "body.test_id",
+      "test_role": "body.test_role"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "Send a JSON object for payload and send numeric revision strings as integers. Omit empty optional IDs, roles and tokens.",
+      "Project structure batch and reorder use __collection__ when no node ID is supplied. The native replay binds the missing node ID.",
+      "Supply the Spec and Project structure revisions plus the idempotency key for tree writes.",
+      "For impacted semantic operations, use impact-preview or the HTTP 409 result to obtain the version-bound ack_token.",
+      "API Contracts use their separately mapped contract operation."
+    ]
   },
   "okto_pulse_update_story": {
     "destination": "pulse_discovery_save",

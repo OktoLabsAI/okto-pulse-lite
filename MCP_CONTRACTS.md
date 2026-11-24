@@ -24,6 +24,14 @@ projections. Topic archive and restore, Story conversion, answered Q&A
 copy, snapshot history and Board membership use their existing REST routes.
 [Collaboration and Analytics mappings](inventory/r5-collaboration-analytics-field-parity.json).
 
+Use the Ideation and Refinement quality assessment routes to submit ambiguity
+findings and proposed questions. To replay a Project structure batch or
+reorder through the structured entity REST route, use `__collection__` as
+the path ID and send the original version, revision, payload and
+idempotency key. An agent assigned to the Board can also remove a single
+Business Rule or API Contract, or revoke a Decision by ID.
+[Structured Spec mappings](inventory/r5-structured-spec-assessment-field-parity.json).
+
 To submit a Spec validation, use `pulse_transition` with action `validate`.
 Place the native submission under `spec_validation`. Take the transition
 revision, planning manifest and submission fence from one `pulse_next`

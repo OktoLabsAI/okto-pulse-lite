@@ -45,12 +45,12 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,341 unique
+The inventory and coverage index contain the same 30,342 unique
 classified IDs. CI now checks those identities, dispositions, authority
 references and evidence links. The 433 tagged REST registrations comprise
 425 application registrations and eight FastAPI documentation registrations.
-The installed audit matched all eight framework handlers and reported 468
-registrations in total, including 460 from the application.
+The installed audit matched all eight framework handlers and reported 469
+registrations in total, including 461 from the application.
 [Inventory consistency evidence](inventory/r5-inventory-consistency.json).
 
 The file audit compares all 5,338 pinned blobs to their candidate locations.
@@ -1098,6 +1098,17 @@ option rejection under M03/R02. The installed wheel passed 182 cases, including
 the public MCP host and its eight guide resources. A44 remains partial with
 26 operations awaiting field-level mapping or binding.
 [Collaboration and Analytics evidence](inventory/r5-collaboration-analytics-field-parity.json).
+
+Three additional mappings cover structured Spec edits, per-ID removal and
+ambiguity assessments. The Project structure test replays a native batch
+through REST and a REST reorder through native MCP with the same receipts.
+The Board-scoped removal test covers concurrent changes to separate Business
+Rules, hard API Contract removal, retained Decision revocation and the Draft
+content gate. Ambiguity assessment tests verify that repeated submissions
+reuse the original receipt and materialize each question once. All 346
+focused tests passed on the installed wheel, including the public MCP host.
+A44 remains partial with 23 operations awaiting field-level mapping or binding.
+[Structured Spec and assessment evidence](inventory/r5-structured-spec-assessment-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

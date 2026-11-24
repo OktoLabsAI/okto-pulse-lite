@@ -7,7 +7,7 @@ asking the edition to open a writable UoW.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from core.application.use_cases.base import ActorContext
 from core.domain.quality_assessment import (
@@ -264,6 +264,18 @@ class RecordAmbiguityAssessmentUseCase:
             realm_scope=realm_scope,
         )
         if replay is not None:
+            # Materialized ambiguity questions can change the current input
+            # digest. Bind the submitted findings to the original receipt's
+            # input before the service compares the full request fingerprint.
+            if isinstance(replay, AssessmentCommitResult) and replay.replay_input_digest is not None:
+                submission = replace(submission, findings=tuple(
+                    replace(finding, anchor=replace(
+                        finding.anchor,
+                        subject_version=replay.subject_version,
+                        input_digest=replay.replay_input_digest,
+                    ))
+                    for finding in submission.findings
+                ))
             return SubmitQualityAssessmentResult.from_commit(
                 self._service.resolve_replay(
                     submission,
