@@ -2865,6 +2865,9 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/kanban/KanbanBoard.tsx"): (
         "K01/A62", "Keep open-state focus management separate from authorization for Board delivery readiness reads.",
     ),
+    ("community", "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx"): (
+        "K01/A62/A68", "Verify the Board delivery readiness hook keeps authorization and modal suspension separate across open and close.",
+    ),
     ("community", "frontend/explore.spec.ts"): (
         "K01/K02/K14/K16",
         "Assert the selected Board, default Stories pane and all five stage entries in the shipped application.",

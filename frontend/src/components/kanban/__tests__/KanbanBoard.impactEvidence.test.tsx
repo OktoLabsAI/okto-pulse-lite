@@ -213,13 +213,13 @@ describe('KanbanBoard DnD execution report — impact evidence (TS-16)', () => {
 
   it('suspends background delivery reads while a task modal is open and resumes after closing', async () => {
     const { rerender } = render(<KanbanBoard boardId="board-1" refreshKey={0} />);
-    await waitFor(() => expect(mocks.readiness).toHaveBeenLastCalledWith('board-1', expect.any(Array), true, expect.any(String)));
+    await waitFor(() => expect(mocks.readiness).toHaveBeenLastCalledWith('board-1', expect.any(Array), true, expect.any(String), false));
     mocks.dashboardState.isCardModalOpen = true;
     rerender(<KanbanBoard boardId="board-1" refreshKey={1} />);
-    expect(mocks.readiness).toHaveBeenLastCalledWith('board-1', expect.any(Array), false, expect.any(String));
+    expect(mocks.readiness).toHaveBeenLastCalledWith('board-1', expect.any(Array), true, expect.any(String), true);
     mocks.dashboardState.isCardModalOpen = false;
     rerender(<KanbanBoard boardId="board-1" refreshKey={2} />);
-    expect(mocks.readiness).toHaveBeenLastCalledWith('board-1', expect.any(Array), true, expect.any(String));
+    expect(mocks.readiness).toHaveBeenLastCalledWith('board-1', expect.any(Array), true, expect.any(String), false);
   });
 
   it.each([
