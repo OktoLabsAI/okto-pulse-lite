@@ -7,7 +7,7 @@ The baseline is the two pinned upstream 0.4.3 tags in
 | Surface | Upstream | R5 evidence |
 |---|---|---|
 | Frontend | Community source and packaged assets | Baseline build and preservation captures in [UI_PRESERVATION_REPORT.md](../UI_PRESERVATION_REPORT.md). |
-| MCP | 290 tools and 54 resources registered | Tool dispositions and proposed contracts in [MCP_TOOL_CROSSWALK.csv](../MCP_TOOL_CROSSWALK.csv) and [schema_diff.md](../contracts/schema_diff.md). |
+| MCP | The pinned v0.4.3 catalog contains 290 tools and 54 resources. | The public Lite endpoint lists 19 tools and eight resources. See [MCP_CONTRACTS.md](../MCP_CONTRACTS.md) and the [baseline crosswalk](../MCP_TOOL_CROSSWALK.csv). |
 | REST | Registered routes, request/response schemas and frontend references | [api_routes.csv](../inventory/api_routes.csv) and [baseline-openapi.json](../inventory/baseline-openapi.json). |
 | Board policy | Typed settings and gate decision contracts | [GATE_MATRIX.csv](../GATE_MATRIX.csv) and source references. |
 
@@ -186,9 +186,10 @@ through schema 411. The previous-binary scenario checks the Community 0.4.2
 wheel alongside the Core 0.4.2 wheel it declares as a dependency.
 [Tests and source comparison](../inventory/r5-readiness-scenario-verification.json).
 
-Native MCP source checks resolve the relocated Core package. The generated
-tool catalogue points to `core.mcp.tools_catalog_generator` and retains its
-290 entries. [Native MCP source verification](../inventory/r5-native-mcp-source-verification.json).
+Native MCP source checks resolve the relocated Core package. Its generated
+catalog uses `core.mcp.tools_catalog_generator` and retains 290 entries for
+the native source checks. Lite serves its own public MCP catalog.
+[Native MCP source verification](../inventory/r5-native-mcp-source-verification.json).
 
 The REST version history for default board configuration accepts optional
 `offset` and `limit` query parameters and returns the native page envelope
