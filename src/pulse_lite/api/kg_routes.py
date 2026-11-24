@@ -342,6 +342,7 @@ def _handle_kg_error(e: KGToolError) -> JSONResponse:
         "not_found": 404,
         "permission_denied": 403,
         "invalid_param": 400,
+        "invalid_node_type": 400,
         "kuzu_error": 500,
         "graph_error": 500,
         "schema_drift": 409,
@@ -1120,8 +1121,8 @@ def _count_edges_by_type(
 @router.get("/boards/{board_id}/similar")
 async def find_similar(
     board_id: str,
-    topic: str = "",
-    top_k: int = Query(10, ge=1, le=50),
+    topic: str | None = None,
+    top_k: int = Query(10, ge=1),
     min_similarity: float = 0.3,
     actor: ActorContext = Depends(require_kg_board_actor),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
@@ -1134,7 +1135,7 @@ async def find_similar(
         board_id=board_id,
         require_board_read=True,
     )
-    if not topic:
+    if topic is None:
         return _problem(400, "Bad Request", "topic query parameter is required")
     svc = get_kg_service()
     try:
@@ -1154,14 +1155,18 @@ async def find_similar(
         return _graph_problem(exc)
 
 
-@router.get("/boards/{board_id}/supersedence/{decision_id}")
+@router.get(
+    "/boards/{board_id}/supersedence/{decision_id}",
+    responses={400: {"description": "The node type is outside the native graph schema."}},
+)
 async def get_supersedence(
     board_id: str,
     decision_id: str,
     actor: ActorContext = Depends(require_kg_board_actor),
     uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    node_type: str = "Decision",
 ):
-    """Get supersedence chain for a decision node."""
+    """Get the supersedence chain for a graph node, defaulting to Decisions."""
     await _require_kg_operation(
         actor,
         operation="kg.query.supersedence_chain",
@@ -1172,7 +1177,7 @@ async def get_supersedence(
     svc = get_kg_service()
     try:
         return await run_blocking_graph_io(
-            lambda: svc.get_supersedence_chain(board_id, decision_id),
+            lambda: svc.get_supersedence_chain(board_id, decision_id, node_type=node_type),
             task_name=f"community.kg.supersedence.read:{board_id}",
         )
     except KGToolError as e:

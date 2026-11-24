@@ -11286,12 +11286,25 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "constraint_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "constraint_id": "path.constraint_id"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply."
+    ]
   },
   "okto_pulse_kg_export_jsonld": {
     "destination": "REST/UI-only",
@@ -11397,14 +11410,29 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "min_similarity",
-      "top_k",
-      "topic"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/similar"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "min_similarity": "query.min_similarity",
+      "top_k": "query.top_k",
+      "topic": "query.topic"
+    },
+    "rest_result_mapping": {
+      "decisions": "results",
+      "count": "total"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply.",
+      "Pass topic explicitly, even when empty. top_k defaults to 10 and accepts any positive integer."
+    ]
   },
   "okto_pulse_kg_get_decision_history": {
     "destination": "REST/UI-only",
@@ -11444,16 +11472,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "max_rows",
-      "min_confidence",
-      "min_similarity",
-      "topic",
-      "use_semantic"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/decisions/history"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "max_rows": "query.max_rows",
+      "min_confidence": "query.min_confidence",
+      "min_similarity": "query.min_similarity",
+      "topic": "query.topic",
+      "use_semantic": "query.use_semantic"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply.",
+      "use_semantic defaults to true. Pinned Grafx preserves the native title-match fallback when semantic topic search is unavailable."
+    ]
   },
   "okto_pulse_kg_get_learning_capture_context": {
     "destination": "REST/UI-only",
@@ -11529,14 +11571,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "area",
-      "board_id",
-      "max_rows",
-      "min_confidence"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/bug-learnings"
+      }
+    ],
+    "rest_field_mapping": {
+      "area": "query.area",
+      "board_id": "path.board_id",
+      "max_rows": "query.max_rows",
+      "min_confidence": "query.min_confidence"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply."
+    ]
   },
   "okto_pulse_kg_get_related_context": {
     "destination": "REST/UI-only",
@@ -11682,13 +11737,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "decision_id",
-      "node_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "decision_id": "path.decision_id",
+      "node_type": "query.node_type"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply.",
+      "node_type defaults to Decision. Unknown types return HTTP 400 with invalid_node_type before graph access."
+    ]
   },
   "okto_pulse_kg_health": {
     "destination": "REST/UI-only",
@@ -11780,13 +11849,26 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "decision_id",
-      "max_rows"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "decision_id": "path.decision_id",
+      "max_rows": "query.max_rows"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply."
+    ]
   },
   "okto_pulse_kg_list_cognitive_pending_items": {
     "destination": "REST/UI-only",
@@ -12444,13 +12526,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "delete_event_id",
-      "delivery_key"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/kg/boards/{board_id}/audit/takedown"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "delete_event_id": "query.delete_event_id",
+      "delivery_key": "query.delivery_key"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply.",
+      "Pass exactly one nonblank selector. Missing timelines return HTTP 404 and invalid selectors return HTTP 422."
+    ]
   },
   "okto_pulse_kg_update_cognitive_pending_item": {
     "destination": "REST/UI-only",
@@ -12614,14 +12710,28 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "answer_text",
-      "board_id",
-      "pre_extracted_entities_json",
-      "retrieved_rows_json"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-knowledge-query-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/grounding"
+      }
+    ],
+    "rest_field_mapping": {
+      "answer_text": "body.answer_text",
+      "board_id": "path.board_id",
+      "pre_extracted_entities_json": "body.pre_extracted_entities",
+      "retrieved_rows_json": "body.retrieved_rows"
+    },
+    "rest_result_mapping": {
+      "data": "Native result in the REST response body"
+    },
+    "transport_rules": [
+      "Board access and the existing operation-level read policy apply.",
+      "Decode rows into a JSON array of objects. For explicit entities, pass truthy entries as strings; omit the array for native inference."
+    ]
   },
   "okto_pulse_link_board_design_system": {
     "destination": "pulse_project_save",

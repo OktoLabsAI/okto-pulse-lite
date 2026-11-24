@@ -1,0 +1,254 @@
+{
+  "acceptance": [
+    "A44",
+    "A45",
+    "A46",
+    "A68",
+    "A74",
+    "A92"
+  ],
+  "authority": [
+    "M02",
+    "M11",
+    "R08",
+    "K17",
+    "A1-04"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "6ef8fc07c2e68472011ce65cbea9ebb5f44838f1373dd96d099ced84fa7736e9",
+    "wheel_sha256": "2bf0067345b592cc3f07b1add1a03d80333b273245c20c8e4b36d33df21cd7c8",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "2ef34169386c79ba2954c7bc79e9a964a6f292f4cccb9c80f2eda3e5938be9c2",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/api/kg_routes.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json"
+  ],
+  "public_mcp_contract_schemas_unchanged": 38,
+  "operation_mappings": {
+    "okto_pulse_kg_explain_constraint": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "constraint_id": "path.constraint_id"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply."
+      ]
+    },
+    "okto_pulse_kg_find_similar_decisions": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/similar"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "min_similarity": "query.min_similarity",
+        "top_k": "query.top_k",
+        "topic": "query.topic"
+      },
+      "result_mapping": {
+        "decisions": "results",
+        "count": "total"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply.",
+        "Pass topic explicitly, even when empty. top_k defaults to 10 and accepts any positive integer."
+      ]
+    },
+    "okto_pulse_kg_get_decision_history": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/decisions/history"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "max_rows": "query.max_rows",
+        "min_confidence": "query.min_confidence",
+        "min_similarity": "query.min_similarity",
+        "topic": "query.topic",
+        "use_semantic": "query.use_semantic"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply.",
+        "use_semantic defaults to true. Pinned Grafx preserves the native title-match fallback when semantic topic search is unavailable."
+      ]
+    },
+    "okto_pulse_kg_get_learning_from_bugs": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/bug-learnings"
+        }
+      ],
+      "input_bindings": {
+        "area": "query.area",
+        "board_id": "path.board_id",
+        "max_rows": "query.max_rows",
+        "min_confidence": "query.min_confidence"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply."
+      ]
+    },
+    "okto_pulse_kg_get_supersedence_chain": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "decision_id": "path.decision_id",
+        "node_type": "query.node_type"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply.",
+        "node_type defaults to Decision. Unknown types return HTTP 400 with invalid_node_type before graph access."
+      ]
+    },
+    "okto_pulse_kg_list_alternatives": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "decision_id": "path.decision_id",
+        "max_rows": "query.max_rows"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply."
+      ]
+    },
+    "okto_pulse_kg_takedown_status": {
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit/takedown"
+        }
+      ],
+      "input_bindings": {
+        "board_id": "path.board_id",
+        "delete_event_id": "query.delete_event_id",
+        "delivery_key": "query.delivery_key"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply.",
+        "Pass exactly one nonblank selector. Missing timelines return HTTP 404 and invalid selectors return HTTP 422."
+      ]
+    },
+    "okto_pulse_kg_verify_grounding": {
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/grounding"
+        }
+      ],
+      "input_bindings": {
+        "answer_text": "body.answer_text",
+        "board_id": "path.board_id",
+        "pre_extracted_entities_json": "body.pre_extracted_entities",
+        "retrieved_rows_json": "body.retrieved_rows"
+      },
+      "result_mapping": {
+        "data": "Native result in the REST response body"
+      },
+      "transport_rules": [
+        "Board access and the existing operation-level read policy apply.",
+        "Decode rows into a JSON array of objects. For explicit entities, pass truthy entries as strings; omit the array for native inference."
+      ]
+    }
+  },
+  "input_bindings_verified": 29,
+  "pending_full_crosswalk": {
+    "before": 16,
+    "after": 8
+  },
+  "preceding_wheel_regression": {
+    "failed_cases": [
+      "test_rest_similar_decisions_keep_canonical_ranking[-2]",
+      "test_rest_similar_decisions_keep_canonical_ranking[API design-51]",
+      "test_rest_supersedence_preserves_native_learning_type"
+    ],
+    "junit_sha256": "9a21f252197757874d6eebe2f46cd8e628efb71410821a403b2c6b53edd6c30e",
+    "learning_request_returned_decision_chain": true,
+    "requested_positive_window_of_51_http_status": 422,
+    "explicit_empty_topic_http_status": 400
+  },
+  "installed_tests": {
+    "community_graph_queries_audit_and_access": {
+      "passed": 117,
+      "junit_sha256": "f467f74b6b773233b08d6cacaec7547380b5e2246cae3af87ec9f7407b2926b3"
+    },
+    "native_core_query_and_supersedence": {
+      "passed": 70,
+      "junit_sha256": "6d92f4c799b55eb4b5ebaba20410c6003f527548ea4a374b8d7dc5d1051e5327"
+    },
+    "public_mcp_host_and_knowledge": {
+      "passed": 7,
+      "junit_sha256": "e9235fa623e1180faedc6bbfd76712c6f1cf2c69c131060587a493f99eb50755"
+    },
+    "core_fixture_origin_guard": "Retained conftest with its origin assertion pointed to the candidate wheel site-packages.",
+    "databases": "Disposable SQLite and Grafx stores."
+  },
+  "tested_behavior": {
+    "default_decision_and_explicit_learning_chains_equal_native_json": true,
+    "same_node_id_resolved_in_its_requested_native_type": true,
+    "invalid_node_type_http_400_before_graph_access": true,
+    "empty_explicit_topic_and_positive_top_k_51_use_native_canonical_ranking": true,
+    "similarity_passes_exact_native_ranking_candidate_window": true,
+    "missing_topic_still_http_400": true,
+    "decision_history_constraint_alternatives_and_bug_learnings_match_native_json": true,
+    "both_takedown_selectors_and_grounding_modes_match_native_payloads": true
+  },
+  "preceding_openapi_comparison": {
+    "before_sha256": "5325ca0926ddc1de67d15a3832caf91c9a3b343c8716c6c4068a5bcbe5e4966f",
+    "after_sha256": "827a6f7a2f75545f70a3416efc5878d61a4ca6f9465e973ede0244ffe0d86937",
+    "changed_operations": [
+      "GET:/api/v1/kg/boards/{board_id}/similar",
+      "GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
+    ],
+    "all_other_paths_components_and_security_unchanged": true,
+    "paths": 376,
+    "component_schemas": 811
+  }
+}

@@ -7,7 +7,7 @@ from contextlib import contextmanager
 from statistics import median
 from time import perf_counter
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 
@@ -268,8 +268,30 @@ def graph_rest_client(composed_graph, monkeypatch):
         yield client, store, events, admitted
 
 
+@pytest.fixture
+def native_kg_query(monkeypatch):
+    from fastmcp import Client, FastMCP
+    from core.kg import kg_service
+    from core.mcp import kg_query_tools
+
+    agent = SimpleNamespace(id="test-user", permissions=["*"])
+    monkeypatch.setattr(kg_query_tools, "_get_user_boards", AsyncMock(return_value=(agent, [BOARD_ID])))
+    monkeypatch.setattr(kg_query_tools, "get_kg_service", kg_service.KGService)
+    host = FastMCP("Native Knowledge query reference")
+    kg_query_tools.register_kg_query_tools(
+        host, get_agent=None, get_uow=None, get_board_agent=AsyncMock(return_value=agent),
+    )
+
+    async def call(tool, **params):
+        async with Client(host) as mcp:
+            result = await mcp.call_tool(f"okto_pulse_kg_{tool}", {"board_id": BOARD_ID, **params})
+            return json.loads(result.content[0].text)
+
+    return call
+
+
 def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
-    graph_rest_client,
+    graph_rest_client, native_kg_query,
 ):
     """Transport + service + adapter; ACL denial is covered by its separate suite."""
     client, _store, events, admitted = graph_rest_client
@@ -285,31 +307,70 @@ def test_rest_supersedence_uses_real_core_routed_store_and_native_engine(
     assert all(
         row["created_at"].startswith("2026-08-28T00:00:00") for row in payload["chain"]
     )
+    assert payload == asyncio.run(native_kg_query("get_supersedence_chain", decision_id="composed:right"))
     assert events and events == ["enter", "exit"] * (len(events) // 2)
     admitted.assert_awaited_once()
     assert admitted.call_args.kwargs["operation"] == "kg.query.supersedence_chain"
 
 
-def test_rest_similar_decisions_keep_canonical_ranking(graph_rest_client, monkeypatch):
-    from core.kg.interfaces import registry
-
-    client, store, events, admitted = graph_rest_client
-    embedding = [1.0, *([0.0] * (DIMENSION - 1))]
-    provider = SimpleNamespace(encode=lambda _topic: embedding)
-    monkeypatch.setattr(
-        registry, "get_kg_registry",
-        lambda: SimpleNamespace(require_embedding_provider=lambda: provider),
+def test_rest_supersedence_preserves_native_learning_type(
+    graph_rest_client, native_kg_query,
+):
+    client, store, events, _admitted = graph_rest_client
+    # The root ID exists in both graph tables. Both paths have different histories.
+    root, predecessor = "composed:right", "composed:learning-v1"
+    for node_id in (root, predecessor):
+        attrs = _attrs(node_id, f"spec:{node_id}", "learning-supersedence")
+        store.create_node(BOARD_ID, "Learning", node_id, attrs)
+    store.create_edge(
+        BOARD_ID, "supersedes", root, predecessor, _edge_attrs("learning-supersedence", "revised"),
+        from_type="Learning", to_type="Learning",
     )
+    url = f"/api/v1/kg/boards/{BOARD_ID}/supersedence/{root}"
+    response = client.get(url, params={"node_type": "Learning"})
+    assert response.status_code == 200, response.text
+    assert response.json() == asyncio.run(native_kg_query(
+        "get_supersedence_chain", decision_id=root, node_type="Learning",
+    ))
+    assert [row["id"] for row in response.json()["chain"]] == [predecessor]
+    assert response.json()["depth"] == 1 and response.json()["current_active"] == root
+
+    before = list(events)
+    response = client.get(url, params={"node_type": "InvalidNodeType"})
+    assert response.status_code == 400
+    assert response.json()["type"] == "/errors/invalid_node_type"
+    assert events == before
+
+
+@pytest.fixture(scope="module")
+def similar_query_vector(composed_graph):
+    store, _db = composed_graph
+    embedding = [1.0, *([0.0] * (DIMENSION - 1))]
     for layer in ("canonical", "working"):
         ref = f"spec:similar-{layer}"
         attrs = _attrs(f"{layer} decision", ref, "similar-rest", embedding=embedding)
         attrs["graph_layer"] = layer
         store.create_node(BOARD_ID, "Decision", f"similar:{layer}", attrs)
+    return embedding
 
-    response = client.get(
-        f"/api/v1/kg/boards/{BOARD_ID}/similar",
-        params={"topic": "API design", "top_k": 2, "min_similarity": 0.9},
+
+@pytest.mark.parametrize(("topic", "top_k"), [("API design", 2), ("API design", 51), ("", 2)])
+def test_rest_similar_decisions_keep_canonical_ranking(
+    graph_rest_client, native_kg_query, similar_query_vector, monkeypatch, topic, top_k,
+):
+    from core.kg.interfaces import registry
+
+    client, store, events, admitted = graph_rest_client
+    provider = SimpleNamespace(encode=lambda _topic: similar_query_vector)
+    monkeypatch.setattr(
+        registry, "get_kg_registry",
+        lambda: SimpleNamespace(require_embedding_provider=lambda: provider),
     )
+    vector_search = Mock(wraps=store.vector_search)
+    monkeypatch.setattr(store, "vector_search", vector_search)
+    url = f"/api/v1/kg/boards/{BOARD_ID}/similar"
+    lookup = {"topic": topic, "top_k": top_k, "min_similarity": 0.9}
+    response = client.get(url, params=lookup)
     assert response.status_code == 200, response.text
     payload = response.json()
     assert payload["total"] == 1
@@ -319,9 +380,13 @@ def test_rest_similar_decisions_keep_canonical_ranking(graph_rest_client, monkey
     assert decision["source_artifact_ref"] == "spec:similar-canonical"
     assert decision["similarity"] == pytest.approx(1.0)
     assert decision["combined_score"] == pytest.approx(0.75)
+    expected = asyncio.run(native_kg_query("find_similar_decisions", **lookup))
+    assert payload == {"results": expected["decisions"], "total": expected["count"]}
+    assert [call.args[3] for call in vector_search.call_args_list] == [2 * top_k, 2 * top_k]
     assert events and events == ["enter", "exit"] * (len(events) // 2)
     admitted.assert_awaited_once()
     assert admitted.call_args.kwargs["operation"] == "kg.query.similar_decisions"
+    assert client.get(url).status_code == 400
 
 
 @pytest.fixture(scope="module")
@@ -375,19 +440,8 @@ def knowledge_query_client(retained_knowledge, graph_rest_client, monkeypatch):
     return graph_rest_client
 
 
-def test_rest_preserves_native_knowledge_query_payloads(knowledge_query_client, monkeypatch):
-    from fastmcp import Client, FastMCP
-    from core.kg import kg_service
-    from core.mcp import kg_query_tools
-
+def test_rest_preserves_native_knowledge_query_payloads(knowledge_query_client, native_kg_query):
     client, _store, events, admitted = knowledge_query_client
-    agent = SimpleNamespace(id="test-user", permissions=["*"])
-    monkeypatch.setattr(kg_query_tools, "_get_user_boards", AsyncMock(return_value=(agent, [BOARD_ID])))
-    monkeypatch.setattr(kg_query_tools, "get_kg_service", kg_service.KGService)
-    host = FastMCP("Native Knowledge query reference")
-    kg_query_tools.register_kg_query_tools(
-        host, get_agent=None, get_uow=None, get_board_agent=AsyncMock(return_value=agent),
-    )
     cases = (
         ("decisions/history", {"topic": "Retention", "use_semantic": False}, {},
          "get_decision_history", "kg.query.decision_history"),
@@ -400,13 +454,10 @@ def test_rest_preserves_native_knowledge_query_payloads(knowledge_query_client, 
     )
 
     async def native_payloads():
-        async with Client(host) as mcp:
-            return [
-                json.loads((await mcp.call_tool(
-                    f"okto_pulse_kg_{name}", {"board_id": BOARD_ID, **params, **path_args},
-                )).content[0].text)
-                for _route, params, path_args, name, _operation in cases
-            ]
+        return [
+            await native_kg_query(name, **params, **path_args)
+            for _route, params, path_args, name, _operation in cases
+        ]
 
     responses = {}
     for (route, params, _path_args, _name, operation), expected in zip(

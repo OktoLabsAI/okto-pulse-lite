@@ -2,8 +2,8 @@
   "total_inventory": 30342,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26431,
-    "MODIFY": 3908,
+    "KEEP": 26428,
+    "MODIFY": 3911,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1304,9 +1304,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/similar": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/stats": {
@@ -1317,9 +1318,10 @@
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-effectiveness/inventory": {
@@ -2887,13 +2889,15 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items": {
@@ -2922,19 +2926,22 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/export/jsonld": {
@@ -3057,7 +3064,8 @@
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/query/reflective": {
@@ -4287,7 +4295,8 @@
     "architecture:community:src/okto_pulse/community/api/kg_routes.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-contradictions-schema-preservation.json"
+        "inventory/r5-kg-contradictions-schema-preservation.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/knowledge_governance.py": {
@@ -27096,7 +27105,8 @@
     "files:community:src/okto_pulse/community/api/kg_routes.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-contradictions-schema-preservation.json"
+        "inventory/r5-kg-contradictions-schema-preservation.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/knowledge_governance.py": {
@@ -29040,7 +29050,8 @@
     "files:community:tests/test_grafx_composed_store_reads.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-contradictions-schema-preservation.json"
+        "inventory/r5-kg-contradictions-schema-preservation.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "files:community:tests/test_grafx_cypher_executor.py": {
@@ -49824,7 +49835,8 @@
     "mcp_tools:core:okto_pulse_kg_explain_constraint": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_export_jsonld": {
@@ -49844,13 +49856,15 @@
     "mcp_tools:core:okto_pulse_kg_find_similar_decisions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_get_decision_history": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_get_learning_capture_context": {
@@ -49863,7 +49877,8 @@
     "mcp_tools:core:okto_pulse_kg_get_learning_from_bugs": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_get_related_context": {
@@ -49883,7 +49898,8 @@
     "mcp_tools:core:okto_pulse_kg_get_supersedence_chain": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_health": {
@@ -49903,7 +49919,8 @@
     "mcp_tools:core:okto_pulse_kg_list_alternatives": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_list_cognitive_pending_items": {
@@ -49974,7 +49991,8 @@
     "mcp_tools:core:okto_pulse_kg_takedown_status": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_update_cognitive_pending_item": {
@@ -49986,7 +50004,8 @@
     "mcp_tools:core:okto_pulse_kg_verify_grounding": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-knowledge-query-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_board_design_system": {
@@ -59921,8 +59940,10 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_grafx_composed_store_reads.py#test_rest_supersedence_uses_real_core_routed_store_and_native_engine": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-knowledge-query-field-parity.json"
+      ]
     },
     "test_baseline:community:tests/test_grafx_composed_store_reads.py#test_supersedence_exact_bfs_order_depth_dedup_and_active_filter": {
       "disposition": "KEEP",

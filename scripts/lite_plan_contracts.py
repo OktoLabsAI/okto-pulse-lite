@@ -33,6 +33,8 @@ from lite_baseline_matrix import (
     COLLABORATION_FIELD_TOOLS,
     CONSOLIDATION_FIELD_EVIDENCE,
     CONSOLIDATION_REST,
+    KG_QUERY_FIELD_EVIDENCE,
+    KG_QUERY_FIELD_TOOLS,
     STRUCTURED_SPEC_FIELD_EVIDENCE,
     STRUCTURED_SPEC_FIELD_TOOLS,
     PLANNING_FIELD_EVIDENCE,
@@ -3985,6 +3987,37 @@ def consolidation_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def kg_query_field_mapping(name: str, before: set[str]) -> dict:
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    method, path = routes[0].split(":", 1)
+    rules = ["Board access and the existing operation-level read policy apply."]
+    aliases = {}
+    result = {"data": "Native result in the REST response body"}
+    if name == "kg_find_similar_decisions":
+        result = {"decisions": "results", "count": "total"}
+        rules.append("Pass topic explicitly, even when empty. top_k defaults to 10 and accepts any positive integer.")
+    elif name == "kg_get_supersedence_chain":
+        rules.append("node_type defaults to Decision. Unknown types return HTTP 400 with invalid_node_type before graph access.")
+    elif name == "kg_get_decision_history":
+        rules.append("use_semantic defaults to true. Pinned Grafx preserves the native title-match fallback when semantic topic search is unavailable.")
+    elif name == "kg_takedown_status":
+        rules.append("Pass exactly one nonblank selector. Missing timelines return HTTP 404 and invalid selectors return HTTP 422.")
+    elif name == "kg_verify_grounding":
+        aliases = {"retrieved_rows_json": "retrieved_rows", "pre_extracted_entities_json": "pre_extracted_entities"}
+        rules.append("Decode rows into a JSON array of objects. For explicit entities, pass truthy entries as strings; omit the array for native inference.")
+    binding = "body" if method == "POST" else "query"
+    fields = {field: f"{binding}.{aliases.get(field, field)}" for field in sorted(before)}
+    fields.update({field: f"path.{field}" for field in before if f"{{{field}}}" in path})
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path}],
+        "rest_field_mapping": fields,
+        "rest_result_mapping": result,
+        "transport_rules": rules,
+        "verification": KG_QUERY_FIELD_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -4123,6 +4156,8 @@ def main() -> None:
             diffs[name].update(structured_spec_field_mapping(short_name, before))
         if short_name in CONSOLIDATION_REST:
             diffs[name].update(consolidation_field_mapping(short_name, before))
+        if short_name in KG_QUERY_FIELD_TOOLS:
+            diffs[name].update(kg_query_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

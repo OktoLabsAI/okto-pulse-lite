@@ -1347,6 +1347,17 @@ all 355 existing paths and 751 component schemas.
 [Knowledge Graph audit and grounding evidence](inventory/r5-knowledge-audit-grounding-verification.json) and
 [installed OpenAPI diff](inventory/r5-knowledge-audit-grounding-openapi-diff.json).
 
+The installed follow-up bound 29 input fields across eight Knowledge Graph
+operations. The same Grafx root ID resolved to different histories for
+`Decision` and `Learning`, each matching native MCP. Similarity preserved
+canonical ranking with `top_k=51` and with an explicit empty topic. Leaving
+the topic out still returns HTTP 400. The four knowledge reads, two takedown
+selectors and grounding modes matched the native responses.
+All 117 Community tests, 70 Core tests and seven public MCP tests passed.
+The installed OpenAPI changes affect only similarity and supersedence.
+Eight A44 mappings still require field-level verification.
+[Knowledge Graph query field parity](inventory/r5-knowledge-query-field-parity.json).
+
 The Board-scoped architecture schema route returns the same authoring
 contract as native MCP, including Mermaid, Excalidraw and the semantic
 registry. All 55 architecture tests passed, including equal JSON and 404

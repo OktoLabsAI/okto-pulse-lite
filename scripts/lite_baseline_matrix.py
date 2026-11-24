@@ -151,6 +151,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_grafx_composed_store_reads.py": {
+        "test_rest_supersedence_uses_real_core_routed_store_and_native_engine",
+    },
     "tests/test_research_decision_ledger_route.py": {
         "test_api04_body_omits_client_refinement_version",
     },
@@ -727,8 +730,26 @@ KG_DECISION_HISTORY_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/history"
 KG_CONSTRAINT_CONTEXT_REST = "GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context"
 KG_ALTERNATIVES_REST = "GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives"
 KG_BUG_LEARNINGS_REST = "GET:/api/v1/kg/boards/{board_id}/bug-learnings"
+KG_SIMILAR_DECISIONS_REST = "GET:/api/v1/kg/boards/{board_id}/similar"
+KG_SUPERSEDENCE_REST = "GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}"
 KG_TAKEDOWN_REST = "GET:/api/v1/kg/boards/{board_id}/audit/takedown"
 KG_GROUNDING_REST = "POST:/api/v1/kg/boards/{board_id}/grounding"
+KG_QUERY_FIELD_EVIDENCE = "inventory/r5-knowledge-query-field-parity.json"
+KG_QUERY_FIELD_TOOLS = frozenset({
+    "kg_explain_constraint", "kg_find_similar_decisions", "kg_get_decision_history",
+    "kg_get_learning_from_bugs", "kg_get_supersedence_chain", "kg_list_alternatives",
+    "kg_takedown_status", "kg_verify_grounding",
+})
+KG_QUERY_COMPAT_REST_DELTAS = {
+    f"api_routes:community:{KG_SIMILAR_DECISIONS_REST}": (
+        "M02/M11/R08/K17",
+        "Preserve the original UI response and bind the native positive ranking window and explicitly supplied topic.",
+    ),
+    f"api_routes:community:{KG_SUPERSEDENCE_REST}": (
+        "M02/M11/R08/K17/A1-04",
+        "Keep the Decision default and pass the requested graph node type through the native allowlist and traversal.",
+    ),
+}
 KG_JSONLD_EXPORT_REST = "GET:/api/v1/kg/boards/{board_id}/export/jsonld"
 KG_RELATED_CONTEXT_REST = "GET:/api/v1/kg/boards/{board_id}/related-context"
 KG_REFLECTIVE_REST = "POST:/api/v1/kg/boards/{board_id}/query/reflective"
@@ -1884,8 +1905,8 @@ VERIFIED_REST_DESTINATIONS = {
         "tests/test_grafx_composed_store_reads.py::test_rest_kg_schema_matches_public_native_global_and_board",
     ),
     "kg_find_similar_decisions": (
-        ("GET:/api/v1/kg/boards/{board_id}/similar",),
-        "canonical Decision ranking with topic, top_k and minimum similarity in the REST list envelope",
+        (KG_SIMILAR_DECISIONS_REST,),
+        "canonical Decision ranking with native topic, positive top_k and minimum similarity in the original REST list envelope",
         "tests/test_grafx_composed_store_reads.py::test_rest_similar_decisions_keep_canonical_ranking",
     ),
     "kg_get_decision_history": (
@@ -1930,9 +1951,9 @@ VERIFIED_REST_DESTINATIONS = {
         "tests/test_card9_takedown_telemetry.py::test_rest_grounding_matches_native_explicit_and_inferred_entities",
     ),
     "kg_get_supersedence_chain": (
-        ("GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}",),
-        "Decision-node chain, depth and current active identifier; other legacy node types remain pending",
-        "tests/test_grafx_composed_store_reads.py::test_rest_supersedence_uses_real_core_routed_store_and_native_engine",
+        (KG_SUPERSEDENCE_REST,),
+        "native graph node type, Decision default, bounded chain, depth and current active identifier",
+        "tests/test_grafx_composed_store_reads.py::test_rest_supersedence_preserves_native_learning_type",
     ),
     "kg_query_cypher": (
         ("POST:/api/v1/kg/boards/{board_id}/cypher",),
@@ -2727,10 +2748,12 @@ FILE_DELTAS = {
         "Compare native and REST audit timelines and entity verdicts on a disposable Board.",
     ),
     ("community", "src/okto_pulse/community/api/kg_routes.py"): (
-        "M01/M02/M11/R08/K17", "Accept native max_rows on the retained contradictions route and preserve the existing UI input and response.",
+        "M01/M02/M11/R08/K17/A1-04",
+        "Bind native contradiction limits, Decision ranking inputs and per-type supersedence while preserving the existing UI responses.",
     ),
     ("community", "tests/test_grafx_composed_store_reads.py"): (
-        "M02/M11/R08/K17", "Compare native and REST contradiction pairs, warm row limits and public schema introspection.",
+        "M02/M11/R08/K17/A1-04",
+        "Compare native and REST graph reads, including typed supersedence, Decision ranking, contradictions, filters and schema introspection.",
     ),
     ("core", "src/okto_pulse/core/kg/kg_service.py"): (
         "M01/M02/M11/R08/K17",
@@ -3571,6 +3594,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {STRUCTURED_SPEC_FIELD_EVIDENCE}"
         if name in CONSOLIDATION_REST:
             verification += f"; {CONSOLIDATION_FIELD_EVIDENCE}"
+        if name in KG_QUERY_FIELD_TOOLS:
+            verification += f"; {KG_QUERY_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3728,6 +3753,7 @@ def apply_source_delta(entry: dict) -> None:
         or PLANNING_COMPAT_REST_DELTAS.get(entry["id"])
         or PROJECT_STRUCTURE_COLLECTION_REST_DELTAS.get(entry["id"])
         or AMBIGUITY_ASSESSMENT_REST_DELTAS.get(entry["id"])
+        or KG_QUERY_COMPAT_REST_DELTAS.get(entry["id"])
     ):
         entry.update(disposition="MODIFY", authority=delta[0], justification=delta[1])
         return

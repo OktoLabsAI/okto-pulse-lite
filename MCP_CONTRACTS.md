@@ -17,6 +17,12 @@ as `candidate` in the body. Candidate similarity and reconciliation operate on
 the authenticated agent's session.
 [Consolidation field mappings](inventory/r5-consolidation-field-parity.json).
 
+Board-scoped REST routes also retain native Knowledge Graph ranking,
+supersedence, decision history, constraints, alternatives, Bug Learnings,
+takedown timelines and grounding. Use `node_type` on the supersedence route
+to request a specific native node type.
+[Knowledge Graph query mappings](inventory/r5-knowledge-query-field-parity.json).
+
 An active agent can read or update its own profile at
 `/api/v1/me/agent-profile` using its local bearer key. Send PATCH with
 `description`, `objective` or both. Omit a field or pass null to leave its

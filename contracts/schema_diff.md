@@ -99,6 +99,20 @@ available through these session routes. The public Lite knowledge tools keep
 their search and citation-backed proposal contracts.
 [Field mappings and installed evidence](../inventory/r5-consolidation-field-parity.json).
 
+## Knowledge Graph queries and audit reads
+
+The decision history, alternatives, constraint explanation and Bug Learning
+routes accept the native filters and return their original result fields.
+Similarity returns the ranked decisions as `results` and their count as
+`total`. Send `topic` explicitly. The ranking window defaults to 10 and
+accepts positive integers. Supersedence defaults to `Decision` and accepts
+`node_type` for the graph's other native types.
+
+Pass exactly one nonblank selector to the takedown timeline. For grounding,
+send the retrieved rows and any explicit entities as JSON arrays. Omit the
+entities to use the native inference rule.
+[Field mappings and installed evidence](../inventory/r5-knowledge-query-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.
