@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "341c0e85faf76862f6a6fb1f9092c3827d40854a4133c39875fb46212ed502fb",
+  "matrix_sha256": "6882f0077497ee988d51fa0f14787de0d4fa64ead2d241e8f5fe3e748dbc3211",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -43,7 +43,7 @@
     "MODIFY": 1245,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 165,
+  "distinct_evidence_paths": 166,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "rows_without_evidence_links": 14082,
@@ -154,8 +154,8 @@
     "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
   },
   "current_file_review_replay": {
-    "candidate_commit": "cee4ef0c012f0680d8677df0a2afdfa564fb13fa",
-    "change_matrix_git_blob": "9368947327f9d66d93524de672e514b94b0af49c",
+    "candidate_commit": "84dc0c994f44a5769376cd598eca53c7d92c3fb6",
+    "change_matrix_git_blob": "2772e9afdc18d48b0f514a2ae7cf5be77a3dd2ad",
     "pinned_git_files": 5338,
     "keep_files_requiring_review": 0,
     "m01_files_requiring_review_beyond_namespace_rewrite": 0,

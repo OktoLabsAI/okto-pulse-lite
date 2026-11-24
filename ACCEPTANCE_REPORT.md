@@ -2090,6 +2090,20 @@ read behavior. The write coverage report links each writer to its
 published revision requirements and selected passing cases.
 [Installed write contract coverage](inventory/r5-mcp-write-contract-coverage.json).
 
+Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
+1000 and 390 × 844. The suite covers the five primary stage views, the
+header and its retained dialogs, and the keyboard theme switch across
+reload. The two Knowledge Graph views returned the loaded empty state on
+each server. 19 of 42 screenshot pairs match pixel for pixel.
+The report records the differences and the four Lite accessibility
+captures. The Lite visual run used a disposable home prepared with init.
+Its first cold launch reached the 240-second readiness timeout. In both
+mobile Analytics captures, the end-date input extends beyond the visible
+right edge. Three captures have different loading states. Populated
+detail and canvas states outside the suite remain
+part of the broader visual acceptance.
+[Dark theme comparison](inventory/r5-dark-theme-pair-verification.json).
+
 On the installed wheel, simultaneous Board title and policy edits used the
 same revision and distinct request IDs. One edit produced a new revision and
 one stored receipt. The competing edit returned a retryable

@@ -454,3 +454,17 @@ reopening the panel returned the persisted validation setting.
 [Tagged 320 px capture](output/playwright/r5-global-default-responsive/baseline/template-actions-320.png)
 · [Lite 320 px draft](output/playwright/r5-global-default-responsive/lite/template-actions-320-dirty.png)
 · [Responsive verification](inventory/r5-global-default-responsive-verification.json).
+
+Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
+1000 and 390 × 844. The suite covers the five primary stage views, the
+header and its retained dialogs, and the keyboard theme switch across
+reload. The two Knowledge Graph views returned the loaded empty state on
+each server. 19 of 42 screenshot pairs match pixel for pixel.
+The report records the differences and the four Lite accessibility
+captures. The Lite visual run used a disposable home prepared with init.
+Its first cold launch reached the 240-second readiness timeout. In both
+mobile Analytics captures, the end-date input extends beyond the visible
+right edge. Three captures have different loading states. Populated
+detail and canvas states outside the suite remain
+part of the broader visual acceptance.
+[Dark theme comparison](inventory/r5-dark-theme-pair-verification.json).

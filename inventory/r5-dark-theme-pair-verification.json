@@ -1,0 +1,971 @@
+{
+  "scope": "Dark mode in the five primary stage views and retained application menus and dialogs on fresh independent installed servers. The test asserts the resolved document theme. Its theme-persistence case switches from light to dark through the normal UI and verifies reload.",
+  "authority": [
+    "K01",
+    "A59",
+    "A60",
+    "A61",
+    "A62",
+    "A68",
+    "A92"
+  ],
+  "pinned": {
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "core_wheel_sha256": "9de20b79281f4cf8d900197499dd6d586d414e1207c141617e4fd831dec2c718",
+    "community_installed": {
+      "distribution": "okto-pulse",
+      "version": "0.4.3",
+      "installation": "D:\\tmp\\r5-browser-current-pair\\tag-venv\\Lib\\site-packages",
+      "wheel_sha256": "10711d553dadc103564314514961110513bcb1989032a316d7fbfbbf7598f363",
+      "members_verified": 79,
+      "frontend_sha256": "a67d8d8572791a97ed1fb4b5fa8f14009e0dfffb76b166d24412363579d60df9",
+      "index_html_sha256": "91036b9a8eb90ea4d25a84909dd9026cad790ede647ecf618f8b87fbe99d2123",
+      "archive_origin_sha256": "0347832014591e2fc2db1365013170d32303e0040d3b4b7b7fb953897baa4b8f"
+    }
+  },
+  "candidate": {
+    "test_commit": "84dc0c994f44a5769376cd598eca53c7d92c3fb6",
+    "product_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+    "installed": {
+      "distribution": "okto-pulse-lite",
+      "version": "0.4.3",
+      "installation": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages",
+      "wheel_sha256": "43474820bf05b1481e9fde49944cf75d03f63d2058abdea1408ba518f0240d0a",
+      "members_verified": 80,
+      "frontend_sha256": "e95809e2638f9d7e0d2fe3b0a511d0656a05ef031b76fa0f4bc0eb27fef4037a",
+      "index_html_sha256": "a176f1eb861522e69c391372e68796dd6c4aafe63330d2ee1a9a7f98f8313dcc",
+      "archive_origin_sha256": "a0cff47f7751182a94857ca532e02c2ad2f4ceaf52ecb514cf9d5152883b71ed"
+    }
+  },
+  "viewports": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "lite_about_short": [
+      390,
+      320
+    ]
+  },
+  "browser": {
+    "playwright": "1.59.1",
+    "chromium": "147.0.7727.15",
+    "revision": "1217",
+    "tagged": {
+      "passed_by_viewport": {
+        "desktop": 10,
+        "mobile": 10
+      },
+      "cases": [
+        "desktop › Agents preserves key setup and board access",
+        "desktop › header opens About",
+        "desktop › header opens Analytics",
+        "desktop › header opens Board",
+        "desktop › header opens Design System",
+        "desktop › header opens Guidelines",
+        "desktop › header opens Help",
+        "desktop › header opens Knowledge Graph",
+        "desktop › keyboard theme toggle persists across reload",
+        "desktop › stage order and navigation",
+        "mobile › Agents preserves key setup and board access",
+        "mobile › header opens About",
+        "mobile › header opens Analytics",
+        "mobile › header opens Board",
+        "mobile › header opens Design System",
+        "mobile › header opens Guidelines",
+        "mobile › header opens Help",
+        "mobile › header opens Knowledge Graph",
+        "mobile › keyboard theme toggle persists across reload",
+        "mobile › stage order and navigation"
+      ],
+      "junit_sha256": "1dd555b65f600d884f53e4af798672c2198989874bb3f990c66c995fa76eebd4",
+      "log_sha256": "a6c2d555e58fc7b2e6fce37359c7131fb6fb4d7b4733e67cbcf9d3e6e8f4340d",
+      "empty_graph_reads": {
+        "desktop": {
+          "status": 200,
+          "elapsed_ms": 16588,
+          "nodes": 0,
+          "edges": 0
+        },
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 244,
+          "nodes": 0,
+          "edges": 0
+        }
+      }
+    },
+    "lite": {
+      "passed_by_viewport": {
+        "desktop": 10,
+        "mobile": 10
+      },
+      "cases": [
+        "desktop › Agents preserves key setup and board access",
+        "desktop › header opens About",
+        "desktop › header opens Analytics",
+        "desktop › header opens Board",
+        "desktop › header opens Design System",
+        "desktop › header opens Guidelines",
+        "desktop › header opens Help",
+        "desktop › header opens Knowledge Graph",
+        "desktop › keyboard theme toggle persists across reload",
+        "desktop › stage order and navigation",
+        "mobile › Agents preserves key setup and board access",
+        "mobile › header opens About",
+        "mobile › header opens Analytics",
+        "mobile › header opens Board",
+        "mobile › header opens Design System",
+        "mobile › header opens Guidelines",
+        "mobile › header opens Help",
+        "mobile › header opens Knowledge Graph",
+        "mobile › keyboard theme toggle persists across reload",
+        "mobile › stage order and navigation"
+      ],
+      "junit_sha256": "a4e56468977972e3285b811b96c27a9ec9a338aad7fdf9c4da75ebdd4154f8f2",
+      "log_sha256": "8d266803093f5875e60c6f620960fce8b5900a3f72819c58c361ab413672faea",
+      "empty_graph_reads": {
+        "desktop": {
+          "status": 200,
+          "elapsed_ms": 8798,
+          "nodes": 0,
+          "edges": 0
+        },
+        "mobile": {
+          "status": 200,
+          "elapsed_ms": 40,
+          "nodes": 0,
+          "edges": 0
+        }
+      }
+    }
+  },
+  "comparison": {
+    "pairs": 42,
+    "pixel_identical_pairs": 19,
+    "rows": [
+      {
+        "image": "desktop-about.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 112896,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0784,
+        "difference_bounds": [
+          447,
+          16,
+          986,
+          1000
+        ],
+        "review": "The edition label and scrollable licensing layout differ. The test verifies the retained product, attribution and legal headings.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-about.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-about.png"
+      },
+      {
+        "image": "desktop-agents-board-access.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 37161,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.02580625,
+        "difference_bounds": [
+          297,
+          59,
+          1440,
+          359
+        ],
+        "review": "The tagged screenshot includes the graph-update notification over the Board Access panel. The generated Board IDs are masked in both captures.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-agents-board-access.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-agents-board-access.png"
+      },
+      {
+        "image": "desktop-agents-key-setup.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 66551,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.04621597222222222,
+        "difference_bounds": [
+          297,
+          188,
+          1143,
+          730
+        ],
+        "review": "The Lite form omits the approved Permission Preset control. The tagged capture also shows the agent list loading and the footer contains different disposable server ports.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-agents-key-setup.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-agents-key-setup.png"
+      },
+      {
+        "image": "desktop-analytics.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 40116,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.027858333333333332,
+        "difference_bounds": [
+          1042,
+          59,
+          1440,
+          161
+        ],
+        "review": "The Lite capture includes the transient graph-update notification above Analytics. Both captures show the loaded Conversion Funnel.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-analytics.png"
+      },
+      {
+        "image": "desktop-board-settings.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-board-settings.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-board-settings.png"
+      },
+      {
+        "image": "desktop-board-tabs.png",
+        "viewport": [
+          208,
+          38
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 7904,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-board-tabs.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-board-tabs.png"
+      },
+      {
+        "image": "desktop-dark-board.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2212,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0015361111111111111,
+        "difference_bounds": [
+          1358,
+          8,
+          1424,
+          42
+        ],
+        "review": "The changed region is the two Header controls at the upper right. The Board view, sidebar and stage controls match outside that region.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-dark-board.png"
+      },
+      {
+        "image": "desktop-dark-header-menu.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 60414,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.04195416666666667,
+        "difference_bounds": [
+          1042,
+          59,
+          1440,
+          591
+        ],
+        "review": "The Lite menu omits Presets under the approved access simplification. The tagged capture also includes a graph-update notification.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-header-menu.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-dark-header-menu.png"
+      },
+      {
+        "image": "desktop-design-system.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-design-system.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-design-system.png"
+      },
+      {
+        "image": "desktop-guidelines.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 1820,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0012638888888888888,
+        "difference_bounds": [
+          765,
+          228,
+          916,
+          300
+        ],
+        "review": "The tagged panel was still loading and the Lite panel showed the loaded empty catalog. This pair shows the entry point and different fetch states.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-guidelines.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-guidelines.png"
+      },
+      {
+        "image": "desktop-header-menu.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 20295,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.01409375,
+        "difference_bounds": [
+          1184,
+          336,
+          1440,
+          591
+        ],
+        "review": "The approved Presets removal changes the menu height and the positions of the subsequent entries.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-header-menu.png"
+      },
+      {
+        "image": "desktop-help-bug.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 15710,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.010909722222222222,
+        "difference_bounds": [
+          267,
+          118,
+          1174,
+          924
+        ],
+        "review": "The rendered Bug workflow and edition wording differ under the approved correction and scenario policy changes.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help-bug.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-help-bug.png"
+      },
+      {
+        "image": "desktop-help-governance.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 2178,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0015125,
+        "difference_bounds": [
+          225,
+          118,
+          811,
+          763
+        ],
+        "review": "The rendered Spec validation heading reflects Review admission in Lite. The Help navigation includes the edition label.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help-governance.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-help-governance.png"
+      },
+      {
+        "image": "desktop-help.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 146656,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.10184444444444445,
+        "difference_bounds": [
+          267,
+          118,
+          1206,
+          924
+        ],
+        "review": "Quickstart shows the Lite installation command, public MCP and local credential instructions in the retained Help layout.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-help.png"
+      },
+      {
+        "image": "desktop-ideations.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-ideations.png"
+      },
+      {
+        "image": "desktop-knowledge-graph.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 10589,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.007353472222222222,
+        "difference_bounds": [
+          16,
+          574,
+          240,
+          766
+        ],
+        "review": "Both graph responses were HTTP 200 with empty nodes and edges. The desktop sidebar capture differs in the visible node types and zero count badges.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-knowledge-graph.png"
+      },
+      {
+        "image": "desktop-refinements.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-refinements.png"
+      },
+      {
+        "image": "desktop-reviewer-policy.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 197164,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.13691944444444445,
+        "difference_bounds": [
+          297,
+          51,
+          1440,
+          878
+        ],
+        "review": "The retained Board panel shows the approved reviewer policy changes. The desktop screenshots also capture different positions in the scrollable policy panel.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-reviewer-policy.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-reviewer-policy.png"
+      },
+      {
+        "image": "desktop-specs.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-specs.png"
+      },
+      {
+        "image": "desktop-stories.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-stories.png"
+      },
+      {
+        "image": "desktop-tasks.png",
+        "viewport": [
+          1440,
+          1000
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1440000,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/desktop-tasks.png"
+      },
+      {
+        "image": "mobile-about.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 72806,
+        "pixels_total": 329160,
+        "fraction_changed": 0.22118726455219345,
+        "difference_bounds": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "review": "The Lite edition label, scrollable license panel and focused Close control change the mobile capture. The same original legal headings remain available.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-about.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-about.png"
+      },
+      {
+        "image": "mobile-agents-board-access.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 32021,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09728095758901446,
+        "difference_bounds": [
+          25,
+          187,
+          367,
+          382
+        ],
+        "review": "The tagged panel was still loading and Lite rendered the Local Agent row. The fixture masks the generated Board ID.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-agents-board-access.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-agents-board-access.png"
+      },
+      {
+        "image": "mobile-agents-key-setup.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 55421,
+        "pixels_total": 329160,
+        "fraction_changed": 0.1683710049823794,
+        "difference_bounds": [
+          25,
+          437,
+          365,
+          702
+        ],
+        "review": "The Lite form omits Permission Preset under the approved access simplification and retains its credential creation controls.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-agents-key-setup.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-agents-key-setup.png"
+      },
+      {
+        "image": "mobile-analytics.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-analytics.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-analytics.png"
+      },
+      {
+        "image": "mobile-board-settings.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 389,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0011817960870093571,
+        "difference_bounds": [
+          317,
+          71,
+          351,
+          105
+        ],
+        "review": "The difference is limited to the Close control where keyboard focus enters the Lite Board dialog.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-board-settings.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-board-settings.png"
+      },
+      {
+        "image": "mobile-board-tabs.png",
+        "viewport": [
+          208,
+          39
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 8112,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-board-tabs.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-board-tabs.png"
+      },
+      {
+        "image": "mobile-dark-board.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-dark-board.png"
+      },
+      {
+        "image": "mobile-dark-header-menu.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 20318,
+        "pixels_total": 329160,
+        "fraction_changed": 0.06172681978369182,
+        "difference_bounds": [
+          134,
+          339,
+          390,
+          594
+        ],
+        "review": "The approved Presets removal changes the menu height after switching to dark mode and reloading.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-header-menu.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-dark-header-menu.png"
+      },
+      {
+        "image": "mobile-design-system.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-design-system.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-design-system.png"
+      },
+      {
+        "image": "mobile-guidelines.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-guidelines.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-guidelines.png"
+      },
+      {
+        "image": "mobile-header-menu.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 20318,
+        "pixels_total": 329160,
+        "fraction_changed": 0.06172681978369182,
+        "difference_bounds": [
+          134,
+          339,
+          390,
+          594
+        ],
+        "review": "The approved Presets removal changes the dark mobile menu height and subsequent entry positions.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-header-menu.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-header-menu.png"
+      },
+      {
+        "image": "mobile-help-bug.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help-bug.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-help-bug.png"
+      },
+      {
+        "image": "mobile-help-governance.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 30511,
+        "pixels_total": 329160,
+        "fraction_changed": 0.09269352290679304,
+        "difference_bounds": [
+          36,
+          371,
+          354,
+          779
+        ],
+        "review": "The rendered validation instructions include Review in Lite and wrap within the original mobile Help topic view.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help-governance.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-help-governance.png"
+      },
+      {
+        "image": "mobile-help.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 60138,
+        "pixels_total": 329160,
+        "fraction_changed": 0.18270142180094787,
+        "difference_bounds": [
+          36,
+          236,
+          354,
+          779
+        ],
+        "review": "Quickstart uses the Lite startup and public MCP instructions in the retained mobile selector view.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-help.png"
+      },
+      {
+        "image": "mobile-ideations.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-ideations.png"
+      },
+      {
+        "image": "mobile-knowledge-graph.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 396,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0012030623405030988,
+        "difference_bounds": [
+          342,
+          25,
+          376,
+          59
+        ],
+        "review": "Both loaded empty graph views match outside the Close control. The Lite screenshot shows the focused control.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-knowledge-graph.png"
+      },
+      {
+        "image": "mobile-refinements.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-refinements.png"
+      },
+      {
+        "image": "mobile-reviewer-policy.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 72901,
+        "pixels_total": 329160,
+        "fraction_changed": 0.22147587799246568,
+        "difference_bounds": [
+          41,
+          71,
+          351,
+          730
+        ],
+        "review": "The screenshots show the approved reviewer policy change and the surrounding content at different scroll positions.",
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-reviewer-policy.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-reviewer-policy.png"
+      },
+      {
+        "image": "mobile-specs.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-specs.png"
+      },
+      {
+        "image": "mobile-stories.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-stories.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-stories.png"
+      },
+      {
+        "image": "mobile-tasks.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0,
+        "difference_bounds": null,
+        "baseline_path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
+        "lite_path": "output/playwright/r5-dark-theme-pair/lite/mobile-tasks.png"
+      }
+    ],
+    "lite_only_accessibility_captures": [
+      "desktop-global-default-keyboard.png",
+      "mobile-global-default-keyboard.png",
+      "short-mobile-about-license-end.png",
+      "short-mobile-about-license-start.png"
+    ],
+    "capture_mask": "The existing Agent Board Access tests mask the generated Board ID. Image measurement compares the resulting screenshot pixels."
+  },
+  "image_sha256": {
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-about.png": "80b4d772e4a5a7d9c8bc8c864f3e880dea0f46aac6f945aa8f7087aee8154dd6",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-agents-board-access.png": "11c0c296375c6ddfcb9e269d9ad94b72fc880479c4f15bafe04260457022a76b",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-agents-key-setup.png": "39fc2dc24f15fca3a59bafbe1ff0dcc39da0f1fd35a90672f63ea30d92e83aa9",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png": "57aec8df937959fd1d02a4b4fa0e4056c760528b8b6898ec18285470614cb60f",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-board-settings.png": "113d27119fa4dc2398a7bab90062b99474922076eeb3c39716e03c7e4eedd1c6",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-board-tabs.png": "ee43414b998b34d43c7dabf8304e5f70be7242ef8d32c99760f2fa97a6e94822",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-board.png": "315211a8c4b76d2600683e9401ea3e17aa30048617643dda230e8a77f18b00c3",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-dark-header-menu.png": "ece1a7493b1daa96b0546a782787bf04858e89d02ef7305ce9c65f73cb0d101a",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-design-system.png": "36d82c5e4d56879a297996242e762f624d45d2469e90025cf009a4d997aa87c9",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-guidelines.png": "d38eec30f6b1f9868e7ad276f64cfdb1fcc7bcb3b9ee16c32d5dca9481510b16",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png": "2c5875953fe1c23d6e57398684b96dc62ce19a4a6760bebefc27f6c370218bc4",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-help-bug.png": "3e4c2572f2245607ab1692cbda44441f5859a2d983ec9802aadcb5a9b1d7a7f9",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-help-governance.png": "5e1cd8434d388c53ba90a18c3ef537b850928f04abbf05620ca4aca979a4ec9e",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-help.png": "33f503573479c3a42ab861590e4d8e5eec9eed217b561b456ee32915a75b9523",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png": "58cf2c163854b4115d9e660e77d34460d87bfcdce546b2faddbe30a9c3446ccd",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png": "b29ff61cfd2a4bec008b22e594c984eeec972825d9a4af26fd9bf223b0c151fc",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png": "1ff9488a792696e88460df7dbe673f89f548c1fd7d1d6d88637bdb657f2fa0f5",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-reviewer-policy.png": "fb9e465475ed0ccc4e7ddb1563c0c22ab3f9b72120d78c9f88e2954476b2b712",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png": "69c1994830cae3070c2c8665046414b716f73c35d3f46716213e76085422f2b6",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png": "ef30d4b3e146308c3525fd06810faee98edc2e4d145a15f6d8ec535836035ac2",
+    "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png": "1e8fe90e5f53b7a6e44e901948a43586cecd2d89c79a1725beec1f90f73e5e80",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-about.png": "c8804bda0a16320f84eb5a85e6db860a413bf05c2535730417f8c0461dbf6635",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-agents-board-access.png": "5d662435dc444cdf89f0a956236236420b3355a930d2a86bc4051ea1851c2fcb",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-agents-key-setup.png": "8ac585910fc1881040ac88f3606c3ec22f8272c5d26909e568f3ef50d30894f7",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-analytics.png": "ebebd076922d553542afda76931690644e5cd2866459bef09eca056999dc52fe",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-board-settings.png": "954ffc5135413e0cd3219a0db7c6a87ccafd10480f7afc6c7f10858fd60001c6",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-board-tabs.png": "f39e94ca2a4f43e9b4b6b539e653dac6c9aa07239231553e5643ef56ebcaa2b4",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-board.png": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-dark-header-menu.png": "7728bf051f08528e5806a71fe15f39752e326146712956979e30845098a75f89",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-design-system.png": "bd88aa1bdbb62fd5c86685289c73b041fa1dc74a2374c864fc25ed295bc09339",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-guidelines.png": "8633b25f5c1aebe31479e5802e166cc273a36cbf4e83baca4c848f65c46dee1f",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-header-menu.png": "7728bf051f08528e5806a71fe15f39752e326146712956979e30845098a75f89",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-help-bug.png": "ff2ccb242425ca53d118bea5a5cb79b2bd6a7006a7674043521c2c0e76d42efd",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-help-governance.png": "2c669b2fe60caada75b8b91be052565cc8223fbf9d2b9f987d300ee9a27a800a",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-help.png": "a4a01c39a4c15ceb7ca3f386dae2709db93071c68d18f79b84038782ddf2198a",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-ideations.png": "aed4a4b8a9f2c91aca1ac16c74b251178533745f0683e8b3132ea6536c5dbfbe",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-knowledge-graph.png": "25beb8a4427edf29eeee662fd8de1aa939fac52c2545513e25f1d72efdd7dd30",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-refinements.png": "e3dfdd786d9aa25a0a489708c29a86c96a34d99584c17d4eaea766d320ca71d1",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-reviewer-policy.png": "bfc4cf479e8bec87c511ba2078089fb8d7fe2a79efec00b369c17a0fa488535d",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-specs.png": "d15b13ba7e322f39ec68dfc5e679a0cf5970bd1940063fb898ebe125c102c60a",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-stories.png": "c950aac143b30f4e21aef73ee858c2b8c257e0eca69e6d897b4fc4dcda3ac72c",
+    "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png": "8d859f749e8a5bc557b1c5704619f36bf8e9dec2d13c8238d79319ad5f75b0b2",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-about.png": "d0cb14346db90680008e8a87ec2933f60d414cee65c5e8d51cefb2845d5253a3",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-agents-board-access.png": "8b4acd2663528870a623424ae92bba9d7804a15d734852b7e5f30e86eb4134c4",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-agents-key-setup.png": "45a7090f0d505cba92d9c02711f7be5f09b1fcc267dc658fb00dd1697ea645ac",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-analytics.png": "f3d7b4000bfa28aedc2cb97aab23bd805ecee615a1da5ed0acac9f3be64f6091",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-board-settings.png": "113d27119fa4dc2398a7bab90062b99474922076eeb3c39716e03c7e4eedd1c6",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-board-tabs.png": "ee43414b998b34d43c7dabf8304e5f70be7242ef8d32c99760f2fa97a6e94822",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-dark-board.png": "ef30d4b3e146308c3525fd06810faee98edc2e4d145a15f6d8ec535836035ac2",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-dark-header-menu.png": "13c4056a785e041ec53d2b52bb02db678b97b0ee75887d0f7c1c1a4d7f318fc4",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-design-system.png": "36d82c5e4d56879a297996242e762f624d45d2469e90025cf009a4d997aa87c9",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-global-default-keyboard.png": "b7529f8655614d6901efc8bbd3cebf5bc4150cafbb1ac64ac6da08974d30b9a7",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-guidelines.png": "9110d2aae6205701655df04b141300da530da1632b622a78e9952114e33479cf",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-header-menu.png": "13c4056a785e041ec53d2b52bb02db678b97b0ee75887d0f7c1c1a4d7f318fc4",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-help-bug.png": "a55215116e7dbbbb7f5856a53855cf4ae7a5dcae4e921877e0617205cae92cdc",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-help-governance.png": "c2a7a431f3d89f147ce0363dba37e34be9401eff152cc28d2d82e2633c35771d",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-help.png": "8039f623a090c71a7762ae35a5ae4c7bf35db321c4c99f0471ef95d5ec0a72bc",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-ideations.png": "58cf2c163854b4115d9e660e77d34460d87bfcdce546b2faddbe30a9c3446ccd",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-knowledge-graph.png": "eeef9dffa9bf95083849fe74324dc563368cecac0808a09501c2186efb6a2c74",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-refinements.png": "1ff9488a792696e88460df7dbe673f89f548c1fd7d1d6d88637bdb657f2fa0f5",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-reviewer-policy.png": "719e03918953c9abf57d77a71ec143d2a861ee17abb12ec97eb31fdbc31f2b2c",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-specs.png": "69c1994830cae3070c2c8665046414b716f73c35d3f46716213e76085422f2b6",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-stories.png": "ef30d4b3e146308c3525fd06810faee98edc2e4d145a15f6d8ec535836035ac2",
+    "output/playwright/r5-dark-theme-pair/lite/desktop-tasks.png": "1e8fe90e5f53b7a6e44e901948a43586cecd2d89c79a1725beec1f90f73e5e80",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-about.png": "624f52d0e74199c88d7b1976a0356ea63cbc611760928d8c63e1d24b032218ee",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-agents-board-access.png": "bcbeca9679011c0149d37e3d2c5c23d428efcd5859b91429410140ade154ad3d",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-agents-key-setup.png": "3b30539759b339621df48ede5309e48223038bce4f6b8e6a90bb48c1ba93f694",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-analytics.png": "ebebd076922d553542afda76931690644e5cd2866459bef09eca056999dc52fe",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-board-settings.png": "5f27d69a3c4e761b230ebb3967ca19b3e68c34aba07b0cb4427b32ed8d925aea",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-board-tabs.png": "f39e94ca2a4f43e9b4b6b539e653dac6c9aa07239231553e5643ef56ebcaa2b4",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-dark-board.png": "ce6ab2fe5a4aea43b57ddc9e988d89613809092f0f5e6bb178ec4265ac241592",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-dark-header-menu.png": "ca5bdb11e489eec793e542a7d21d6a471ccb1354059d5c3d839ad8909fe26865",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-design-system.png": "bd88aa1bdbb62fd5c86685289c73b041fa1dc74a2374c864fc25ed295bc09339",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-global-default-keyboard.png": "fa6663da972c4f200dbb50fb40b06371c71b14daa7567a717c78c40d4e26f759",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-guidelines.png": "8633b25f5c1aebe31479e5802e166cc273a36cbf4e83baca4c848f65c46dee1f",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-header-menu.png": "ca5bdb11e489eec793e542a7d21d6a471ccb1354059d5c3d839ad8909fe26865",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-help-bug.png": "ff2ccb242425ca53d118bea5a5cb79b2bd6a7006a7674043521c2c0e76d42efd",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-help-governance.png": "9ebd393afcc73bfc34cb68c1f29e6c4d2442d187b407c772b9be56b3bd491e09",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-help.png": "6343a557f4727982d01be92f5a665931547f56dbca4b90a09e24cc90ed7aec73",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-ideations.png": "aed4a4b8a9f2c91aca1ac16c74b251178533745f0683e8b3132ea6536c5dbfbe",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-knowledge-graph.png": "afddd0d7e099e63351d654aaf183b34427240b2de31a0b63f1d22c6e2e4c6e0b",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-refinements.png": "e3dfdd786d9aa25a0a489708c29a86c96a34d99584c17d4eaea766d320ca71d1",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-reviewer-policy.png": "c4a56178bc48ef9bc666e108a6fb4cc4d5be44dd922aa68a4348b72d06a27687",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-specs.png": "d15b13ba7e322f39ec68dfc5e679a0cf5970bd1940063fb898ebe125c102c60a",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-stories.png": "c950aac143b30f4e21aef73ee858c2b8c257e0eca69e6d897b4fc4dcda3ac72c",
+    "output/playwright/r5-dark-theme-pair/lite/mobile-tasks.png": "8d859f749e8a5bc557b1c5704619f36bf8e9dec2d13c8238d79319ad5f75b0b2",
+    "output/playwright/r5-dark-theme-pair/lite/short-mobile-about-license-end.png": "1c63b74492ebdc11a8ca3482bb74f884011861a37856f89a1e08a5b4c7623778",
+    "output/playwright/r5-dark-theme-pair/lite/short-mobile-about-license-start.png": "f48b73da61d1004eabfc5e2982ac03220e55a3706a9dfc27a682a6f68caf5678"
+  },
+  "visual_findings": {
+    "mobile_analytics": {
+      "image": "mobile-analytics.png",
+      "observation": "The end-date field extends past the visible right edge at 390 pixels in both editions.",
+      "source": "frontend/src/components/analytics/DateFilter.tsx",
+      "remaining_check": "Verify both date controls and the export control are reachable across narrow viewports."
+    },
+    "mobile_knowledge_graph": {
+      "image": "mobile-knowledge-graph.png",
+      "observation": "The open sidebar leaves part of the empty-state content outside the initial mobile viewport in both editions.",
+      "remaining_check": "Exercise the sidebar toggle and verify access to the full empty state."
+    },
+    "settled_state_required": [
+      "desktop-guidelines.png",
+      "desktop-agents-key-setup.png",
+      "mobile-agents-board-access.png"
+    ]
+  },
+  "source_audit": {
+    "report_sha256": "bff8891b633db21456782dca0d6ec879600a8fa09d59a4ddb70850cd8a644dac",
+    "original_paths": 736,
+    "removed_paths": 0
+  },
+  "file_audit": {
+    "report_sha256": "112182955e89ffeec4b4ff8abadb6e062bba15a2745de6df4b274afbe5bdc616",
+    "pinned_files": 5338,
+    "verified_reviews": 86
+  },
+  "storage": "The captured runs used separate disposable data directories prepared with each installed CLI init.",
+  "initial_lite_startup": {
+    "wait_seconds": 240,
+    "result": "The first cold Lite launch reached the API readiness timeout before the browser began.",
+    "local_log_sha256": "01fd026f5971d6036f58517917bbd95548963529fdab48b71015d00164470dcf",
+    "recovery": "The visual run used a fresh Lite home initialized by the native CLI before serve."
+  },
+  "remaining_scope": "The feature-wide visual review still includes populated detail states, additional canvas states and interactions outside the listed cases."
+}
