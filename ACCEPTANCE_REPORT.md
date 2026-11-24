@@ -2192,6 +2192,16 @@ read behavior. The write coverage report links each writer to its
 published revision requirements and selected passing cases.
 [Installed write contract coverage](inventory/r5-mcp-write-contract-coverage.json).
 
+The installed reference-gate wheel passed 21 distinct cases and three
+targeted reruns. Every public writer returned a stored result on replay
+and rejected reuse of the same request ID with a changed body. Competing
+edits to the six Requirement kinds and Decision supersession each
+persisted one receipt and one Spec revision increment. The MCP listener
+also rejected stale removals of Card and Spec predecessors. Of the 196
+failed writer calls in these fixtures, 14 returned a framework error
+without the public envelope.
+[Installed writer regression](inventory/r5-mcp-write-contract-coverage.json#installed_reference_gate_writer_regression).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across
