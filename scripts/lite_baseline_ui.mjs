@@ -16,6 +16,13 @@ const ts = require(tsArg ? resolve(tsArg) : 'typescript');
 const snapshot = resolve(snapshotArg);
 const output = resolve(outputArg);
 const ref = 'refs/tags/upstream/community/v0.4.3';
+const baselineCaptures = JSON.parse(readFileSync(join(root, 'inventory/ui-baseline-captures.json'), 'utf8'));
+const communityCommit = execFileSync('git', ['-C', root, 'rev-parse', `${ref}^{commit}`], {
+  encoding: 'utf8',
+}).trim();
+if (baselineCaptures.baseline_commit !== communityCommit) {
+  throw new Error('Baseline UI captures refer to a different Community commit');
+}
 const sources = execFileSync('git', ['-C', root, 'ls-tree', '-rz', ref, '--', 'frontend'], {
   encoding: 'utf8',
 }).split('\0').filter(Boolean);
@@ -200,16 +207,20 @@ for (const [path, module] of modules) {
   }
   apiByModule[path] = allApiReferences(path);
   for (const item of [{ symbol: '<module>', exported_as: '', line: 1 }, ...module.symbols]) {
+    const id = `ui_components:community:${path}#${item.symbol}:${item.exported_as}:${item.line}`;
     components.push({
-      id: `ui_components:community:${path}#${item.symbol}:${item.exported_as}:${item.line}`,
+      id,
       repository: 'community', path, ...item,
       entry_point: area === 'components' ? screen.replace(/\.[jt]sx?$/, '') : area,
       consumers: JSON.stringify(consumers),
       api_reference_candidates: `frontend-api-by-module.json#/${path.replaceAll('/', '~1')}`,
-      screenshot_baseline: '',
+      screenshot_baseline: baselineCaptures.entries[id]?.path ?? '',
       git_blob: module.blob, disposition: 'KEEP', justification: 'DEFAULT KEEP',
     });
   }
+}
+if (components.filter(row => row.screenshot_baseline).length !== Object.keys(baselineCaptures.entries).length) {
+  throw new Error('Baseline UI captures include an unknown declaration');
 }
 
 function csv(filename, rows) {
@@ -226,4 +237,7 @@ csv('frontend_tests.csv', tests);
 csv('frontend_api_calls.csv', apiCalls);
 writeFileSync(join(output, 'frontend-api-reference-candidates.json'), JSON.stringify(usage, null, 2) + '\n');
 writeFileSync(join(output, 'frontend-api-by-module.json'), JSON.stringify(apiByModule, null, 2) + '\n');
-console.log(JSON.stringify({ modules: modules.size, ui_surfaces: components.length, test_declarations: tests.length }));
+console.log(JSON.stringify({
+  modules: modules.size, ui_surfaces: components.length, test_declarations: tests.length,
+  baseline_capture_bindings: Object.keys(baselineCaptures.entries).length,
+}));

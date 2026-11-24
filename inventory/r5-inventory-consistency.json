@@ -25,10 +25,16 @@
       "HEAD:/openapi.json",
       "HEAD:/redoc"
     ],
+    "rest_openapi_operations": 424,
+    "rest_excluded_application_operations": [
+      "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+    ],
     "mcp_tools": 290,
     "mcp_resources": 54,
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 77,
+    "ui_baseline_capture_bindings": 20,
+    "ui_baseline_capture_files": 16,
     "addendum_rows": 15,
     "lite_additions": 94
   },
@@ -177,5 +183,6 @@
       "dangling_report_path": "Missing preservation evidence: inventory/absent-addendum-evidence-path.json"
     }
   },
-  "board_settings_persistence_evidence": 58
+  "board_settings_persistence_evidence": 58,
+  "latest_baseline_replay": "inventory/r5-baseline-inventory-replay-verification.json"
 }

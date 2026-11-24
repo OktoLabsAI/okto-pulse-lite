@@ -237,5 +237,25 @@
         "sha256": "e870106b12f414f6cdbfd42edf4406d3a657c95b548aeb8c2c0f4deefd83ef87"
       }
     }
+  },
+  "guidelines_layout_full_run": {
+    "frontend_source_commit": "456e85135b56758323afe2d8906ae72d232bb81f",
+    "frontend_tree": "87357843e763d9687263ef699766c4ab7a4d230c",
+    "embedded_frontend_tree": "f18516c2123f6913ec8e05d8e1f4b2121d82b2b9",
+    "suites": 307,
+    "results": {
+      "passed": 3112
+    },
+    "exit_code": 0,
+    "workers": 2,
+    "global_test_timeout_ms": 15000,
+    "junit": {
+      "path": "D:/tmp/r5-guidelines-layout/frontend-full.xml",
+      "sha256": "ff40a1d5a6f178cb0b549c9d2a1d7ab34e97639e46bdf532ebdf0cb3b2a33f5b"
+    },
+    "log": {
+      "path": "D:/tmp/r5-guidelines-layout/frontend-full.log",
+      "sha256": "ef172adf0e87a921a5a07daa54f488aacd38fa186e94aad4a8d3eeb6e79e206e"
+    }
   }
 }

@@ -1,0 +1,122 @@
+{
+  "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Reviewed mappings from tagged Chromium captures to declarations visible in those captures.",
+  "sources": {
+    "dark_theme": {
+      "report": "inventory/r5-dark-theme-pair-verification.json",
+      "commit_pointer": "/pinned/community_commit"
+    },
+    "settled_dialogs": {
+      "report": "inventory/r5-settled-guidelines-agents-verification.json",
+      "commit_pointer": "/pinned/community_commit"
+    },
+    "analytics": {
+      "report": "inventory/r5-analytics-preservation-verification.json",
+      "commit_pointer": "/upstream/community_commit"
+    }
+  },
+  "entries": {
+    "ui_components:community:frontend/src/App.tsx#App::154": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-stories.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-analytics.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365": {
+      "path": "output/playwright/r5-analytics-preservation/baseline/overview.png",
+      "source": "analytics",
+      "sha256_pointer": "/tagged/screenshots/output~1playwright~1r5-analytics-preservation~1baseline~1overview.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#DateFilter:DateFilter:21": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-analytics.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-analytics.png"
+    },
+    "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-board-settings.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-board-settings.png"
+    },
+    "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#BoardStageContent:BoardStageContent:24": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-stories.png"
+    },
+    "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-design-system.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-design-system.png"
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#GuidelinesPanel:GuidelinesPanel:85": {
+      "path": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-guidelines.png",
+      "source": "settled_dialogs",
+      "sha256_pointer": "/image_pairs/2/images/baseline",
+      "path_pointer": "/image_pairs/2/paths/baseline"
+    },
+    "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-help.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-help.png"
+    },
+    "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-ideations.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-ideations.png"
+    },
+    "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-tasks.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-tasks.png"
+    },
+    "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#EmptyState:EmptyState:10": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-knowledge-graph.png"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-knowledge-graph.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-knowledge-graph.png"
+    },
+    "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91": {
+      "path": "output/playwright/r5-settled-guidelines-agents/baseline/dark/desktop-agents-key-setup.png",
+      "source": "settled_dialogs",
+      "sha256_pointer": "/image_pairs/1/images/baseline",
+      "path_pointer": "/image_pairs/1/paths/baseline"
+    },
+    "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-header-menu.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-header-menu.png"
+    },
+    "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-refinements.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-refinements.png"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#SpecCoveragePanel:SpecCoveragePanel:112": {
+      "path": "output/playwright/r5-analytics-preservation/baseline/coverage.png",
+      "source": "analytics",
+      "sha256_pointer": "/tagged/screenshots/output~1playwright~1r5-analytics-preservation~1baseline~1coverage.png"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": {
+      "path": "output/playwright/r5-analytics-preservation/baseline/spec-detail.png",
+      "source": "analytics",
+      "sha256_pointer": "/tagged/screenshots/output~1playwright~1r5-analytics-preservation~1baseline~1spec-detail.png"
+    },
+    "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-specs.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-specs.png"
+    },
+    "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": {
+      "path": "output/playwright/r5-dark-theme-pair/baseline/desktop-stories.png",
+      "source": "dark_theme",
+      "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1desktop-stories.png"
+    }
+  }
+}

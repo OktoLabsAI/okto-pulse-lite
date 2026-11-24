@@ -11,6 +11,17 @@ result covers the behavior and build
 identified in its evidence. The release requires the final candidate run and
 the additional preservation cases.
 
+The pinned replay matched 21 inventory artifacts, including the full Git
+file census and the 77 gate and setting rows. The HTTP inventory now binds
+424 OpenAPI operations with their parameters, request bodies and responses.
+It also records the eight framework registrations and the 202 readiness
+requeue outside OpenAPI. Registered dependency callables are recorded for
+all routes. The UI inventory links 20 reviewed declarations to 16 tagged
+captures. The CI verifier rejected nine injected inconsistencies in the route
+and capture metadata. A02 remains open for the rest of the rendered UI
+bindings and the semantic coverage review of domain and gate candidates.
+[Baseline inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
+
 The [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv) ties the 15
 addendum entries to pinned symbols, consumers and test targets. The first
 pinned run passed 78 Core and 50 Community tests for code traceability,
@@ -2148,6 +2159,11 @@ cases across 307 files. Five cases reached the 15-second limit. The same
 five cases all passed when selected and rerun on that source with one
 worker. The report retains both executions and the exact source tree.
 [Analytics frontend suite and serial retest](inventory/r5-current-frontend-suite.json).
+
+The full Guidelines revision Vitest run passed all 3,112 cases in 307
+files. The evidence binds that run to the precise source and embedded
+frontend trees.
+[Guidelines frontend suite](inventory/r5-current-frontend-suite.json).
 
 On the installed wheel, simultaneous Board title and policy edits used the
 same revision and distinct request IDs. One edit produced a new revision and

@@ -8,6 +8,7 @@ import csv
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
+import re
 
 from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
@@ -20,6 +21,14 @@ SOURCE_TABLES = (
     "gate_candidates", "resource_candidates", "test_baseline",
 )
 DISPOSITIONS = {"KEEP", "MODIFY", "REMOVE", "UNDECIDED_BLOCKING"}
+HTTP_METHODS = {"get", "head", "post", "put", "patch", "delete", "options", "trace"}
+FRAMEWORK_HTTP_HANDLERS = {
+    "/openapi.json": "openapi",
+    "/docs": "swagger_ui_html",
+    "/docs/oauth2-redirect": "swagger_ui_redirect",
+    "/redoc": "redoc_html",
+}
+HIDDEN_APPLICATION_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
 
 
 def indexed_csv(root: Path, path: Path) -> dict[str, dict]:
@@ -43,6 +52,111 @@ def same_ids(label: str, expected, actual) -> None:
 def require_fields(label: str, recorded: dict, expected: dict) -> None:
     if any(recorded.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{label} disagrees with {expected}")
+
+
+def verify_rest_contracts(routes: dict[str, dict], openapi: dict) -> dict:
+    operations = {
+        (method.upper(), path): operation
+        for path, item in openapi["paths"].items()
+        for method, operation in item.items()
+        if method in HTTP_METHODS
+    }
+    hidden = {
+        ("dependency", method, path): (handler, "")
+        for path, handler in FRAMEWORK_HTTP_HANDLERS.items()
+        for method in ("GET", "HEAD")
+    }
+    hidden["community", "POST", HIDDEN_APPLICATION_PATH] = ("requeue_persisted_delivery_readiness", "202")
+    seen = set()
+    seen_hidden = set()
+    for identity, row in routes.items():
+        edition, method, path = (row[field] for field in ("repository", "method", "route"))
+        openapi_path = re.sub(r"\{([^}:]+):[^}]+\}", r"{\1}", path)
+        if identity != f"api_routes:{edition}:{method}:{path}" or row["openapi_path"] != openapi_path:
+            raise ValueError(f"REST identity or path disagrees with the inventory row: {identity}")
+        dependencies = json.loads(row["registered_dependencies"])
+        if not isinstance(dependencies, list) or not all(isinstance(name, str) and "." in name for name in dependencies):
+            raise ValueError(f"Invalid registered dependencies for {identity}")
+        if dependencies != sorted(set(dependencies)):
+            raise ValueError(f"Noncanonical registered dependencies for {identity}")
+
+        key = (method, openapi_path)
+        if key not in operations:
+            excluded = (edition, method, path)
+            if excluded not in hidden:
+                raise ValueError(f"Unclassified operation outside OpenAPI: {identity}")
+            handler, status = hidden[excluded]
+            require_fields(identity, row, {
+                "include_in_schema": "false", "operation_id": "", "parameters": "",
+                "request": "", "responses": "", "handler": handler, "status": status,
+            })
+            seen_hidden.add(excluded)
+            continue
+        if key in seen or edition != "community":
+            raise ValueError(f"Conflicting OpenAPI operation binding for {identity}")
+        operation = operations[key]
+        require_fields(identity, row, {"include_in_schema": "true", "operation_id": operation["operationId"]})
+        for field, schema_key, default in (
+            ("parameters", "parameters", []), ("request", "requestBody", {}), ("responses", "responses", {}),
+        ):
+            if json.loads(row[field]) != operation.get(schema_key, default):
+                raise ValueError(f"OpenAPI {field} disagrees with {identity}")
+        if row["status"] and row["status"] not in operation["responses"]:
+            raise ValueError(f"Explicit response status is missing from OpenAPI for {identity}")
+        seen.add(key)
+    same_ids("OpenAPI bindings", operations, seen)
+    same_ids("Registered routes outside OpenAPI", hidden, seen_hidden)
+    return {
+        "rest_openapi_operations": len(seen),
+        "rest_excluded_application_operations": ["POST:" + HIDDEN_APPLICATION_PATH],
+    }
+
+
+def json_pointer(document, pointer: str):
+    if not pointer.startswith("/"):
+        raise ValueError(f"Expected a JSON pointer, received {pointer!r}")
+    for part in pointer[1:].split("/"):
+        key = part.replace("~1", "/").replace("~0", "~")
+        document = document[int(key)] if isinstance(document, list) else document[key]
+    return document
+
+
+def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
+    _, pinned, _ = BASELINES["community"]
+    require_fields("UI capture catalog", catalog, {"baseline_commit": pinned})
+    entries = catalog["entries"]
+    same_ids("UI capture bindings", entries, (key for key, row in ui.items() if row["screenshot_baseline"]))
+    same_ids("UI capture reports", catalog["sources"], (row["source"] for row in entries.values()))
+
+    sources = {}
+    for name, record in catalog["sources"].items():
+        relative = Path(record["report"])
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root) or relative.parts[:1] != ("inventory",) or path.suffix != ".json":
+            raise ValueError(f"Invalid baseline UI report path: {relative}")
+        document = json.loads(path.read_bytes())
+        if json_pointer(document, record["commit_pointer"]) != pinned:
+            raise ValueError(f"UI capture report does not refer to the pinned Community commit: {relative}")
+        sources[name] = document
+
+    hashes = {}
+    for identity, entry in entries.items():
+        capture = entry["path"]
+        relative = Path(capture)
+        path = (root / relative).resolve()
+        if (not path.is_relative_to(root) or relative.parts[:2] != ("output", "playwright")
+                or "baseline" not in relative.parts or path.suffix != ".png"):
+            raise ValueError(f"Invalid baseline screenshot path for {identity}: {capture}")
+        require_fields(identity, ui[identity], {"screenshot_baseline": capture})
+        source = sources[entry["source"]]
+        if "path_pointer" in entry and json_pointer(source, entry["path_pointer"]) != capture:
+            raise ValueError(f"Screenshot differs from its tagged evidence path: {capture}")
+        if capture not in hashes:
+            with path.open("rb") as image:
+                hashes[capture] = file_digest(image, "sha256").hexdigest()
+        if hashes[capture] != json_pointer(source, entry["sha256_pointer"]):
+            raise ValueError(f"Baseline UI screenshot checksum disagrees with its report: {capture}")
+    return {"ui_baseline_capture_bindings": len(entries), "ui_baseline_capture_files": len(hashes)}
 
 
 def verify_retained_pytest_results(root: Path, declarations: dict, entries: dict) -> dict:
@@ -146,6 +260,7 @@ def verify(root: Path) -> dict:
     }
     if len(routes) != len(app_routes) + len(framework_routes):
         raise ValueError("REST inventory has routes outside the application and framework registrations")
+    rest_contracts = verify_rest_contracts(routes, document("baseline-openapi.json"))
     require_fields("Pinned registry counts", document("baseline-contract-counts.json"), {
         "core_and_transport_tool_count": len(tools),
         "community_resource_count": len(recorded_resources),
@@ -156,6 +271,7 @@ def verify(root: Path) -> dict:
     for row in ui.values():
         file_id = f"files:community:{row['path']}"
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
+    ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
     additions = {key for key, row in matrix.items() if row["repository"] == "lite"}
     for identity in additions:
@@ -263,8 +379,10 @@ def verify(root: Path) -> dict:
         "derived_inventories": {
             "rest_application_registrations": len(app_routes),
             "rest_framework_registrations": sorted(framework_routes),
+            **rest_contracts,
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
+            **ui_captures,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),

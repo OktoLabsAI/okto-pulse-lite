@@ -56,13 +56,25 @@ before request-time authorization filters. The HTTP total contains 425
 application registrations and eight GET or HEAD bindings for the four
 FastAPI documentation paths.
 
+The HTTP inventory binds the method and path of every documented operation
+to its OpenAPI parameters, request body and responses. The recorded routes
+also carry their registered dependency callables and explicit status when
+supplied. The excluded registrations comprise the framework bindings and
+the 202 delivery-readiness requeue. The UI capture catalog links reviewed
+declarations to tagged screenshots and their recorded checksums.
+[HTTP inventory](inventory/api_routes.csv) ·
+[UI capture catalog](inventory/ui-baseline-captures.json) ·
+[Pinned inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
+
 ## Reproduction
 
 Create byte-preserving source archives with
 `git -c core.autocrlf=false archive` using the two local upstream refs.
 Extract them into sibling directories named `okto-pulse-core` and
 `okto-pulse`. Run the following from the R5 worktree. For the contract probe
-use the Community lock's dependency environment.
+install the paired v0.4.3 Core and Community wheel metadata in the Community
+lock's dependency environment. The probe imports the application callbacks
+from the Git archives.
 
 ```sh
 python -B scripts/lite_baseline_inventory.py --snapshots <snapshots>

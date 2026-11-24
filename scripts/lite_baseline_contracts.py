@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+from functools import partial
 from importlib.metadata import version
 import inspect
 import json
@@ -85,6 +86,21 @@ async def mcp_contracts(output: Path, source_roots: dict[str, Path], settings) -
     return len(rows), len(resources)
 
 
+def registered_dependencies(route) -> list[str]:
+    dependant = getattr(route, "dependant", None)
+    pending = list(dependant.dependencies) if dependant is not None else []
+    names = set()
+    while pending:
+        dependency = pending.pop()
+        callback = inspect.unwrap(dependency.call)
+        while isinstance(callback, partial):
+            callback = inspect.unwrap(callback.func)
+        owner = callback if inspect.isroutine(callback) or inspect.isclass(callback) else type(callback)
+        names.add(f"{owner.__module__}.{owner.__qualname__}")
+        pending.extend(dependency.dependencies)
+    return sorted(names)
+
+
 def rest_contracts(output: Path, source_roots: dict[str, Path]) -> tuple[int, int]:
     from okto_pulse.community.main import create_community_app
 
@@ -107,8 +123,12 @@ def rest_contracts(output: Path, source_roots: dict[str, Path]) -> tuple[int, in
             })
             continue
         route_path = getattr(route, "path_format", route.path)
+        schema_visible = bool(getattr(route, "include_in_schema", False))
+        dependencies = registered_dependencies(route)
         for method in sorted(methods):
             operation = paths.get(route_path, {}).get(method.lower())
+            if (operation is not None) != schema_visible:
+                raise ValueError(f"OpenAPI visibility disagrees with the registered route: {method} {route.path}")
             if operation is not None:
                 exposed.add((route_path, method.lower()))
             rows.append({
@@ -116,10 +136,14 @@ def rest_contracts(output: Path, source_roots: dict[str, Path]) -> tuple[int, in
                 "repository": edition, "path": path, "line": line,
                 "method": method, "route": route.path,
                 "handler": route.endpoint.__name__,
+                "openapi_path": route_path,
+                "include_in_schema": str(schema_visible).lower(),
                 "operation_id": operation.get("operationId", "") if operation else "",
+                "parameters": json.dumps(operation.get("parameters", [])) if operation else "",
                 "request": json.dumps(operation.get("requestBody", {})) if operation else "",
                 "responses": json.dumps(operation.get("responses", {})) if operation else "",
                 "status": getattr(route, "status_code", None),
+                "registered_dependencies": json.dumps(dependencies),
                 "disposition": "KEEP",
             })
     expected = {(path, method) for path, operations in paths.items() for method in operations}
