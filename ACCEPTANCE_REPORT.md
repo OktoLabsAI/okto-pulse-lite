@@ -2042,6 +2042,18 @@ suspension moves through false, true and false. All 13 cases in the
 Kanban file passed after the correction.
 [Frontend run and Kanban reconciliation](inventory/r5-current-frontend-suite.json).
 
+The Spec transition preview and the Lite MCP write now use the same native
+decomposition reason. A Draft Spec cannot start execution. With qualitative
+evaluation enabled and technical validation disabled, a Spec in Review
+with no current approval receives `spec_evaluation_required` once the other
+start checks pass. The rejected write keeps its status and revision. The
+same authorized author can submit the required evaluations and start the
+Spec. The retained ambiguity
+override still enforces its edition fence, and the operator's REST decision
+records the actor and reason. These cases supply direct evidence for the
+qualitative evaluation, state transition and human-control rows.
+[Native gate outcomes verification](inventory/r5-native-gate-outcomes-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

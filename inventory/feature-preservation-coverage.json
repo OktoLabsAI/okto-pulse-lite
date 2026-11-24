@@ -5144,7 +5144,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/analytics_helpers.py": {
       "disposition": "MODIFY",
@@ -5848,7 +5850,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/spec_evaluation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/spec_planning.py": {
       "disposition": "MODIFY",
@@ -9806,7 +9810,9 @@
     },
     "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._spec_blocked_reason": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._test_scenario_blocked_reason": {
       "disposition": "KEEP",
@@ -12648,7 +12654,9 @@
     },
     "domain:core:src/okto_pulse/core/domain/spec_evaluation.py#SpecDecompositionVerdict": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/domain/spec_evaluation.py#SpecEvaluationInput": {
       "disposition": "KEEP",
@@ -34001,7 +34009,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/analytics_helpers.py": {
       "disposition": "MODIFY",
@@ -34721,7 +34731,9 @@
     },
     "files:core:src/okto_pulse/core/domain/spec_evaluation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/spec_planning.py": {
       "disposition": "MODIFY",
@@ -42633,7 +42645,8 @@
     "files:lite:tests/test_lite_completion.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-receipt-authority.json"
+        "inventory/r5-lifecycle-receipt-authority.json",
+        "inventory/r5-native-gate-outcomes-verification.json"
       ]
     },
     "files:lite:tests/test_lite_lifecycle_transition_transport.py": {
