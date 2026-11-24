@@ -671,5 +671,17 @@
     "embedded_frontend_git_tree": "7a43c024814188eae375fcf70f7a3d517336ed90",
     "result_sha256": "6b2027827ce86ee1bfa9757bbf95aa6b3e8510d81863c89aa763abd94c6c0202",
     "report": "inventory/r5-lineage-narrow-verification.json"
+  },
+  "lineage_overlay_bundle_replay": {
+    "candidate_commit": "0296ee76d869597814b441ed0122e03921f3000c",
+    "change_matrix_git_blob": "a66402a4a43b2f5b1fc587ca8ade05bfdf69d864",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 84,
+    "stale_file_reviews": 0,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review": 0,
+    "embedded_frontend_git_tree": "5509306a91a4cfbca1675bca1f8aa18cf81e6bb8",
+    "result_sha256": "4bd9da1b398c5d5974f91cfe8ee34fc1ffba23691e2a1d303c74cafcd72344f1",
+    "report": "inventory/r5-lineage-overlays-verification.json"
   }
 }
