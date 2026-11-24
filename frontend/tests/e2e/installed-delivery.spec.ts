@@ -1,4 +1,11 @@
+import { writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import type { DeliveryEvidenceProjection } from '../../src/types/delivery-evidence';
+
+const specPath = '/api/v1/boards/board/specs/spec';
+const evidencePath = specPath + '/delivery-evidence';
+const readinessPath = specPath + '/delivery-readiness-projection';
+const justification = 'Installed SPA associates the authenticated blocking observation.';
 
 test('installed SPA shows accepted native proof without granting missing IR coverage', async ({ page }) => {
   test.skip(process.env.PULSE_INSTALLED_DELIVERY_TEST !== "1", "Run only through the disposable installed-runtime harness");
@@ -18,18 +25,27 @@ test('installed SPA shows accepted native proof without granting missing IR cove
   const modal = page.getByRole('dialog', { name: 'Spec', exact: true });
   await expect(modal).toBeVisible();
   await modal.getByRole('tab', { name: 'Coverage', exact: true }).click();
+  await modal.getByRole('button', { name: 'Show details', exact: true }).click();
   await modal.getByRole('tab', { name: 'Implementation', exact: true }).click();
-  const readinessResponse = await page.request.get('/api/v1/boards/board/specs/spec/delivery-evidence?view=readiness');
-  expect(readinessResponse.status()).toBe(200);
-  const before = await readinessResponse.json();
-  expect(before.contract_version).toBe('delivery-readiness/v1');
-  expect(before.implementation).toMatchObject({ percent: 42, satisfied: 3, applicable: 7 });
-  expect(before.verification).toMatchObject({ percent: 42, satisfied: 3, applicable: 7 });
-  const priorRollupResponse = await page.request.get('/api/v1/boards/board/specs/spec/delivery-evidence');
-  expect(priorRollupResponse.status()).toBe(200);
-  const priorRollup = await priorRollupResponse.json();
-  const previousOutcomeCount = priorRollup.tests.filter((item: { card_id: string }) => item.card_id === 'test-card').length;
-  expect(previousOutcomeCount).toBeGreaterThan(0);
+  const readReadiness = async () => {
+    const response = await page.request.get(readinessPath);
+    expect(response.status(), await response.text()).toBe(200);
+    return response.json();
+  };
+  await expect.poll(async () => (await readReadiness()).projection.freshness).toBe('current');
+  const before = await readReadiness();
+  const beforeSummary = before.summaries.find((summary: { card_id: string | null }) => summary.card_id === null);
+  const partialProof = { percent: 42, satisfied: 3, applicable: 7 };
+  expect(beforeSummary).toMatchObject({ implementation: partialProof, verification: partialProof,
+    context: { delivery_gate: { status: 'blocked' } } });
+  const readRollup = async (): Promise<DeliveryEvidenceProjection> => {
+    const response = await page.request.get(evidencePath);
+    expect(response.status(), await response.text()).toBe(200);
+    return response.json();
+  };
+  const priorRollup = await readRollup();
+  const originalProof = priorRollup.tests?.find(item => item.card_id === 'test-card' && item.scenario_id === 'ts');
+  expect(originalProof?.current_verified_run).toBe(true);
   const metrics = modal.getByRole('region', { name: 'Delivery readiness', exact: true });
   await expect(metrics.getByRole('progressbar', { name: 'Implementation' })).toHaveAttribute('aria-valuenow', '42');
   await expect(metrics.getByRole('progressbar', { name: 'Verification' })).toHaveAttribute('aria-valuenow', '42');
@@ -54,50 +70,74 @@ test('installed SPA shows accepted native proof without granting missing IR cove
   }
   await accessibility.detach();
   await metrics.screenshot({ path: test.info().outputPath('installed-readiness-metrics.png') });
+  await modal.getByRole('button', { name: 'Show detailed evidence' }).click();
   await expect(modal.getByText('Blocked', { exact: true })).toBeVisible();
-  const table = modal.getByTestId('delivery-coverage-table');
+  const table = modal.getByTestId('delivery-detailed-coverage-table');
   await expect(table.getByText('✓', { exact: true })).toHaveCount(6);
   await expect(table.getByText('◌', { exact: true })).toHaveCount(8);
   await modal.getByRole('button', { name: 'Close spec' }).click();
   await page.getByRole('button', { name: 'Tasks', exact: true }).click();
   await page.getByText('Observe blocking', { exact: true }).first().click();
   await page.getByRole('tab', { name: 'Delivery', exact: true }).click();
-  await page.getByText('How this affects delivery', { exact: true }).click();
-  await expect(page.getByText(/Test Cards are excluded from the implementation DoD gate/)).toBeVisible();
-  await expect(page.getByTestId('dod-gate-pill')).toHaveCount(0);
-  await expect(page.getByTestId('dod-blocked-banner')).toHaveCount(0);
-  await page.getByTestId('dod-record-button').click();
-  for (const ref of ['fr:fr', 'br:br', 'ac:ac']) await page.getByLabel('Select ' + ref, { exact: true }).check();
-  await page.getByRole('combobox', { name: 'Authenticated run on this test card' }).selectOption('test-card:ts');
-  await page.getByRole('checkbox', { name: /src\/file.py/ }).check();
-  await page.getByLabel('Explanation / audit reason').fill('Installed SPA associates the authenticated blocking observation.');
-  const saved = page.waitForResponse(response => response.request().method() === 'POST'
-    && response.url().endsWith('/cards/test-card/specs/spec/delivery-evidence'));
-  await page.getByRole('button', { name: 'Record delivery evidence', exact: true }).click();
-  const response = await saved;
-  expect(response.status()).toBe(200);
+  const taskDelivery = page.getByRole('region', { name: 'Task delivery', exact: true });
+  await taskDelivery.getByRole('button', { name: 'Show details', exact: true }).click();
+  await taskDelivery.getByRole('button', { name: 'View test results', exact: true }).click();
+  await expect(page.getByRole('tab', { name: 'Tests 1', exact: true })).toHaveAttribute('aria-selected', 'true');
+  const card = priorRollup.per_card?.find(item => item.card_id === 'test-card');
+  expect(card?.card_version).toBeGreaterThan(0);
+  const proofIds = priorRollup.implementations.filter(item => item.card_id === 'implementation-card')
+    .map(item => item.id);
+  expect(proofIds).toHaveLength(1);
+  const associationPath = '/api/v1/boards/board/cards/test-card/specs/spec/delivery-evidence';
+  const payload = {
+    kind: 'test', expected_card_version: card!.card_version, expected_spec_edition: priorRollup.edition,
+    idempotency_key: 'installed-browser-test-association', scenario_id: 'ts',
+    obligation_refs: ['fr:fr', 'br:br', 'ac:ac'], implementation_ids: proofIds, justification,
+  };
+  const response = await page.request.post(associationPath, { data: payload });
+  expect(response.status(), await response.text()).toBe(200);
   const recorded = await response.json();
-  expect(recorded).toMatchObject({ replayed: false });
-  await expect(page.getByRole('tab', { name: 'Delivery', exact: true })).toBeVisible();
+  expect(recorded).toMatchObject({ id: expect.any(String), replayed: false });
+  const replay = await page.request.post(associationPath, { data: payload });
+  expect(replay.status(), await replay.text()).toBe(200);
+  expect(await replay.json()).toMatchObject({ id: recorded.id, replayed: true });
+
+  await page.getByRole('button', { name: 'Close card dialog', exact: true }).click();
+  await page.reload();
+  await page.getByRole('button', { name: 'Tasks', exact: true }).click();
+  await page.getByText('Observe blocking', { exact: true }).first().click();
   await page.getByRole('tab', { name: 'Delivery', exact: true }).click();
-  await expect(page.getByTestId('dod-record-form')).toHaveCount(0);
-  const outcomes = page.getByRole('region', { name: 'Recorded test outcomes' });
-  await expect(outcomes.getByText('passed', { exact: true })).toHaveCount(previousOutcomeCount + 1);
-  await expect(outcomes.getByText(/Closing cards is a separate workflow step/)).toBeVisible();
-  const readback = await page.request.get('/api/v1/boards/board/specs/spec/delivery-evidence');
-  expect(readback.status()).toBe(200);
-  const rollup = await readback.json();
+  await page.getByRole('button', { name: 'Show details', exact: true }).click();
+  const history = page.getByRole('region', { name: 'Delivery record history' });
+  await history.getByRole('button', { name: 'Browse delivery records', exact: true }).click();
+  await history.getByText(justification, { exact: true }).first().click();
+  await history.getByRole('button', { name: 'Read delivery record ' + recorded.id, exact: true }).click();
+  const detail = history.getByRole('article', { name: 'Delivery record detail' });
+  await expect(detail.getByText(justification, { exact: true })).toBeVisible();
+  await expect(detail.getByText('Scenario: ts. Recorded result: passed.', { exact: true })).toBeVisible();
+
+  const rollup = await readRollup();
   expect(rollup.allowed).toBe(false);
-  expect(rollup.tests.some((item: { id: string }) => item.id === recorded.id)).toBe(true);
-  expect(rollup.rows.filter((row: { test_satisfied: boolean }) => !row.test_satisfied)).toHaveLength(4);
-  const afterResponse = await page.request.get('/api/v1/boards/board/specs/spec/delivery-evidence?view=readiness');
-  expect(afterResponse.status()).toBe(200);
-  const after = await afterResponse.json();
-  // M23: associating the same authenticated result again does not manufacture
-  // credit for the four missing IR obligations or change the denominator.
-  expect(after.implementation).toEqual(before.implementation);
-  expect(after.verification).toEqual(before.verification);
+  expect(rollup.tests?.find(item => item.id === originalProof!.id)).toEqual(originalProof);
+  expect(rollup.tests?.find(item => item.id === recorded.id)).toMatchObject({
+    card_id: 'test-card', scenario_id: 'ts', result: 'passed', current_verified_run: true,
+  });
+  expect(rollup.rows.filter(row => !row.test_satisfied)).toHaveLength(4);
+  await expect.poll(async () => {
+    const { projection } = await readReadiness();
+    return projection.freshness === 'current' ? projection.source_revision : -1;
+  }, { timeout: 15000 }).toBeGreaterThan(before.projection.source_revision);
+  const after = await readReadiness();
+  const afterSummary = after.summaries.find((summary: { card_id: string | null }) => summary.card_id === null);
+  expect(after.projection.generation_id).not.toBe(before.projection.generation_id);
+  expect(afterSummary).toMatchObject({ implementation: beforeSummary.implementation,
+    verification: beforeSummary.verification, context: { delivery_gate: { status: 'blocked' } } });
 
   expect(errors).toEqual([]);
-  await page.screenshot({ path: test.info().outputPath('installed-delivery.png'), fullPage: true });
+  await detail.screenshot({ path: test.info().outputPath('installed-delivery.png') });
+  writeFileSync(test.info().outputPath('installed-delivery-observation.json'), JSON.stringify({
+    before: before.projection, after: after.projection, expectedMetrics: partialProof,
+    gate: afterSummary.context.delivery_gate.status, missingVerification: rollup.rows.filter(row => !row.test_satisfied).length,
+    recordedId: recorded.id, replayed: true,
+  }));
 });

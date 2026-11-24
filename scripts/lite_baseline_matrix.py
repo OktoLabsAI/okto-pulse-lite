@@ -251,6 +251,9 @@ TEST_DELTA_SYMBOLS = {
     "tests/test_native_verification_context.py": {
         "test_inherited_br_promoted_ir_and_partial_work_remain_distinct",
     },
+    "tests/test_installed_delivery_browser.py": {
+        "test_installed_spa_preserves_native_partial_delivery",
+    },
     "tests/test_native_verification_applicability.py": {
         "test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition",
     },
@@ -2440,6 +2443,10 @@ FILE_DELTAS = {
         "K15/K17/A1-04/A1-05",
         "Reserve and publish native verification before checking inherited and promoted obligations. Publish the native readiness generation for the browser and verify association replay and partial coverage across REST and MCP.",
     ),
+    ("community", "tests/test_installed_delivery_browser.py"): (
+        "M01/K15/K17/A1-04/A1-05",
+        "Verify the single installed wheel and its served frontend. Initialize a disposable Lite home and verify the native Delivery record through browser and persistence checks.",
+    ),
     ("community", "tests/test_native_verification_applicability.py"): (
         "K15/K17/A1-05",
         "Reserve and publish native current proof while verifying that a fresh signature for an older scenario cannot satisfy the revised scope.",
@@ -2622,6 +2629,10 @@ FILE_DELTAS = {
     ("community", "frontend/tests/canvas/delivery-evidence.spec.ts"): (
         "K01/K15/K17/A1-04/A1-05",
         "Exercise the persisted projection and detailed rollup, record the signed association through the native Card route and read it back in the Card history panel.",
+    ),
+    ("community", "frontend/tests/e2e/installed-delivery.spec.ts"): (
+        "M01/K01/K15/K17/A1-04/A1-05",
+        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage.",
     ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",

@@ -2,8 +2,8 @@
   "total_inventory": 30347,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26387,
-    "MODIFY": 3957,
+    "KEEP": 26383,
+    "MODIFY": 3961,
     "REMOVE": 3
   },
   "surfaces": {
@@ -25505,7 +25505,7 @@
       "evidence": []
     },
     "files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
@@ -29430,7 +29430,7 @@
       "evidence": []
     },
     "files:community:tests/test_installed_delivery_browser.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:tests/test_installed_recovery_channel_transport.py": {
@@ -44257,7 +44257,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
@@ -66990,7 +66990,7 @@
       ]
     },
     "test_baseline:community:tests/test_installed_delivery_browser.py#test_installed_spa_preserves_native_partial_delivery": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_installed_recovery_channel_transport.py#test_invalid_response_is_not_treated_as_transient": {
