@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "c933cad90a34c43de83471001e32f9e0a18accc6d523e5039fb3d9c7be2d7780",
+  "matrix_sha256": "6919d438d92da9945be0727db95d14f7fb9f7ac581644fc240d21784978b5d5a",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,22 +30,22 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 67,
     "addendum_rows": 15,
-    "lite_additions": 46
+    "lite_additions": 47
   },
-  "matrix_rows": 30335,
+  "matrix_rows": 30336,
   "matrix_dispositions": {
     "KEEP": 26459,
-    "MODIFY": 3873,
+    "MODIFY": 3874,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 825,
+    "MODIFY": 826,
     "KEEP": 2198,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 86,
+  "distinct_evidence_paths": 87,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "eaf169f1cfb3cbb7f4018cf61ed3457492fd37fa",
+  "candidate_commit": "ebb0294c5d5e94e80a045a43336ec2d3788f7ada",
   "rows_without_evidence_links": 27309,
   "installed_rest": {
     "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
