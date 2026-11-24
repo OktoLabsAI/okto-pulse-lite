@@ -46,6 +46,21 @@ async def test_requirement_lint_keeps_native_scale_receipt_and_replay(validation
     assert alias.status_code == 200 and alias.json() == preflight
     native = json.loads(await native_mcp.okto_pulse_get_requirement_lint_preflight.fn(**scope))
     assert native == {"outcome": "success", "data": preflight}
+    board = await rest.get("/api/v1/boards/work")
+    assert board.status_code == 200 and board.json()["settings"]["lint_languages"] == []
+    configured = await rest.patch("/api/v1/boards/work", json={"settings": {
+        "lint_languages": ["pt-BR", "de-DE", "pt-BR"],
+    }})
+    assert configured.status_code == 200, configured.text
+    assert configured.json()["settings"]["lint_languages"] == ["pt-BR", "de-DE"]
+    saved = (await rest.get("/api/v1/boards/work")).json()
+    invalid = await rest.patch("/api/v1/boards/work", json={"settings": {"lint_languages": ["xx-XX"]}})
+    assert invalid.status_code == 422
+    assert (await rest.get("/api/v1/boards/work")).json() == saved
+    assert (await rest.get("/api/v1/boards/other")).json()["settings"]["lint_languages"] == []
+    current_preflight = await rest.get(subject + "/requirement-lint/preflight")
+    assert current_preflight.status_code == 200 and current_preflight.json() == preflight
+    assert json.loads(await native_mcp.okto_pulse_get_requirement_lint_preflight.fn(**scope)) == native
     assert preflight["submission_fence"]["expected_head_revision"] == 0
     default_count = external_requirement_lint_rule_capacity_v1(len(preflight["requirement_anchors"]))
     explicit_count = default_count + 7

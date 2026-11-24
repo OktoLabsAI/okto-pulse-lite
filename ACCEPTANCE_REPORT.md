@@ -1757,6 +1757,24 @@ checklist binding.
 A16 remains partial and A92 remains pending.
 [Board scenario limit verification](inventory/r5-scenario-limit-board-verification.json).
 
+The pinned Community build and the installed Lite wheel saved Portuguese
+and German from the original Board Config selector. The selected languages
+reopened after a server restart, and deselecting Portuguese left German
+saved. The control Board stayed at the empty default. Both REST adapters
+deduplicated repeated codes in input order and returned HTTP 422 for an
+unsupported code.
+
+The two Requirement Lint preflight routes returned the same edition,
+anchors, ruleset digest and submission fence across all selections in
+both builds. The pinned preflight contract omits the language selection.
+Both builds returned the same typed HTTP 422 for an unconfigured
+checklist. The native UI handles that reason as the initial setup state.
+The tagged browser also logged HTTP 503 while activating the control Board
+before opening My Board.
+The focused runs passed 144 frontend and installed backend cases.
+A16 remains partial and A92 remains pending.
+[Board lint language verification](inventory/r5-lint-language-board-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

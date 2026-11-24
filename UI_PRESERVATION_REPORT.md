@@ -67,6 +67,12 @@ and Bug Delivery showed the configured difference for identical progress.
 [Blocking Bug](output/playwright/r5-gate-policy/bug-delivery-blocking.png),
 [Advisory Bug](output/playwright/r5-gate-policy/bug-delivery-advisory.png).
 
+Chromium checked the five Requirement Lint options in Board Config on the
+pinned Community build and the installed Lite wheel. Both
+reopened with Portuguese and German selected, then saved German on its own.
+[Community captures](output/playwright/r5-lint-languages/baseline) and
+[Lite captures](output/playwright/r5-lint-languages/lite).
+
 The shipped baseline and the installed Lite wheel showed the same rendered
 Markdown and resource revision in the Spec and Card Knowledge Workspace.
 Chromium uploaded and downloaded the same Card attachment and reopened its

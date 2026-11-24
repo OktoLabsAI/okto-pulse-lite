@@ -596,7 +596,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-lint-language-board-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/checklist-receipts/{receipt_id}": {
@@ -1629,7 +1630,8 @@
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-assessments/preflight": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-lint-language-board-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-findings": {
@@ -1642,7 +1644,8 @@
     "api_routes:community:GET:/api/v1/specs/{spec_id}/requirement-lint/preflight": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-lint-language-board-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/validations": {
@@ -8268,7 +8271,9 @@
     },
     "board_setting:lint_languages": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lint-language-board-verification.json"
+      ]
     },
     "board_setting:max_drift": {
       "disposition": "KEEP",
@@ -42199,7 +42204,8 @@
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-lint-language-board-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
@@ -48656,11 +48662,16 @@
     },
     "gate_contract:spec_checklist": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-checklist-gate-board-settings-verification.json",
+        "inventory/r5-lint-language-board-verification.json"
+      ]
     },
     "gate_contract:spec_dependencies": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-dependency-rest.json"
+      ]
     },
     "gate_contract:spec_qualitative_evaluation": {
       "disposition": "KEEP",
