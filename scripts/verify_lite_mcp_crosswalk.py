@@ -48,6 +48,9 @@ REST_SCHEMA_DELTAS = {
         "/properties/evidence/additionalProperties", "/properties/evidence/anyOf", "/properties/evidence/type",
     }),
     "CardMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
+    "CoverageObligationDTO": ("M10/K17", {
+        "/properties/decision_proof_refs", "/properties/decision_status",
+    }),
     "DeliveryReportMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
     "DeriveIdeationSpecRequest": ("M02/R08/K09/K17/A1-10", DERIVATION_RESOURCE_PROPERTIES),
     "DeriveSpecKnowledgeRequest": ("M02/R08/K09/K17/A1-10", DERIVATION_RESOURCE_PROPERTIES | {"/description"}),
@@ -126,11 +129,14 @@ async def measure_registries() -> tuple[dict, dict, dict, set[str], dict[str, st
                 context for context in route_contexts(app.routes)
                 if isinstance(context.original_route, routing.APIRoute)
             ]
-        registered_routes = {
+        route_counts = Counter(
             f"{method}:{route.path}"
             for route in api_routes
             for method in route.methods
-        }
+        )
+        if duplicates := sorted(route for route, count in route_counts.items() if count > 1):
+            raise ValueError(f"Duplicate installed REST registrations: {duplicates}")
+        registered_routes = set(route_counts)
         framework_routes = {
             f"{method}:{route.path}": route.endpoint.__name__
             for route in app.routes
@@ -316,6 +322,13 @@ def check_rest_contract(
             "authority": authority,
             "fields": schema_field_changes(original_schemas[key], candidate_schemas[key], pointers),
         }
+    approved_decision_fields = read_json(
+        root / "inventory" / "r5-decision-coverage-transport-verification.json"
+    )["openapi"]["added_optional_properties"]
+    coverage = candidate_schemas["CoverageObligationDTO"]
+    for field, approved in approved_decision_fields.items():
+        if coverage["properties"].get(field) != approved or field in coverage["required"]:
+            raise ValueError(f"Changed approved optional Decision coverage field: {field}")
     if baseline["components"].get("securitySchemes") != installed["components"].get("securitySchemes"):
         raise ValueError("REST security scheme declarations differ from the baseline")
 

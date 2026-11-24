@@ -1,12 +1,12 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "94e25810680247ca6ab0996104ef10944568efd1",
-  "change_matrix_blob": "d45beb5cc43f90de9ae6910f0c462cb1248557b1",
+  "candidate_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+  "change_matrix_blob": "aac7f6c7d325d7467a6ce1e4288d6a5d9d021e1e",
   "original_paths": 736,
-  "unchanged_paths": 675,
-  "modified_paths": 61,
-  "added_paths": 5,
+  "unchanged_paths": 673,
+  "modified_paths": 63,
+  "added_paths": 6,
   "removed_paths": 0,
   "changes": [
     {
@@ -108,7 +108,7 @@
     {
       "change": "A",
       "path": "frontend/src/components/code-traceability/ScopeProgressPanel.tsx",
-      "authority": "M05/M07/A1-05",
+      "authority": "M05/M07/M09/A1-05/A16",
       "matrix_id": "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx"
     },
     {
@@ -116,6 +116,12 @@
       "path": "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx",
       "authority": "K01/A62",
       "matrix_id": "files:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx"
+    },
+    {
+      "change": "A",
+      "path": "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
+      "authority": "M09/A16",
+      "matrix_id": "files:lite:frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx"
     },
     {
       "change": "M",
@@ -210,7 +216,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/kanban/CardModal.tsx",
-      "authority": "M02/M05/M07/M08/R02/R05/R08/K17/A1-05",
+      "authority": "M02/M05/M07/M08/R02/R05/R08/K17/A1-05/A16",
       "matrix_id": "files:community:frontend/src/components/kanban/CardModal.tsx"
     },
     {
@@ -299,6 +305,18 @@
     },
     {
       "change": "M",
+      "path": "frontend/src/components/shared/MissingLinkNotice.tsx",
+      "authority": "M08/K17/A16",
+      "matrix_id": "files:community:frontend/src/components/shared/MissingLinkNotice.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx",
+      "authority": "M08/A16",
+      "matrix_id": "files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx"
+    },
+    {
+      "change": "M",
       "path": "frontend/src/components/specs/SpecCoveragePanel.tsx",
       "authority": "M05/A1-05",
       "matrix_id": "files:community:frontend/src/components/specs/SpecCoveragePanel.tsx"
@@ -306,7 +324,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/specs/SpecModal.tsx",
-      "authority": "M08/R01/A1-06",
+      "authority": "M08/R01/A1-06/A16",
       "matrix_id": "files:community:frontend/src/components/specs/SpecModal.tsx"
     },
     {
@@ -402,7 +420,7 @@
     {
       "change": "A",
       "path": "frontend/src/types/scope-progress.ts",
-      "authority": "M05/M07/A1-05",
+      "authority": "M05/M07/M09/A1-05/A16",
       "matrix_id": "files:lite:frontend/src/types/scope-progress.ts"
     }
   ],

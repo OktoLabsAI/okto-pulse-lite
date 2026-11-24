@@ -768,7 +768,11 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
-  "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
+  "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+  "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+  "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched.",
+  "installed_package_members_verified": true,
+  "public_input_and_output_json_schemas_validated_draft_2020_12": 38,
+  "public_resource_count_verified_on_same_wheel": 8,
+  "public_resource_evidence": "inventory/r5-relational-reference-gate-verification.json"
 }

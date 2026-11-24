@@ -59,15 +59,20 @@ addendum entries, missing links and missing reports. Regenerating the
 coverage index restores the declared links from the crosswalk.
 [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv).
 
-The current candidate retains all 736 original frontend source paths. The
-audit matched 681 identical paths, 55 modifications and 5 additions to the
-pinned tag and matrix. The installed REST registry retains all 425 original
+The frontend source audit verified all 736 original source paths. It matched
+673 identical paths, 63 modifications and 6 additions to the pinned tag and
+matrix. The current installed REST registry retains all 425 original
 operations, including the internal readiness requeue outside OpenAPI, and
-registers 39 classified additions. The installed comparison records 17
-declaration changes with MODIFY rows and 17 existing component schema deltas.
+registers 39 classified additions. The installed comparison accounts for
+18 changed operation declarations and 18 changes to existing component
+schemas. The approved optional Decision fields retain their declared types,
+and the Spec-scoped progress response includes the typed completion gate.
 The original Guideline export resolves to the same wire schema.
+The audit rejected an extra property, a missing proof field, a changed
+field type and a missing original route. Both installed Decision coverage
+tests passed.
 The installed Pulse Lite public MCP endpoint lists exactly 19 tools and
-8 resources. That is the MCP catalog available to Lite clients. The A44
+8 resources. All 38 published input and output schemas validate. The A44
 preservation crosswalk covers 290 tools from the pinned `v0.4.3` catalog.
 Of those baseline tools, 181 have verified REST destinations, 107 map to the
 19 public tools and two were authorized for removal. All input binding

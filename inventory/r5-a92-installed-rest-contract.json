@@ -1,7 +1,7 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "f68b94cace104c62156dfee6384bd1475693afab95ad019a21264797d014a45b",
+  "installed_openapi_canonical_sha256": "f47b4ae45eb7d36f24808f33e155dc2dda2fdc7c09e766c69b8f9f5c7f722528",
   "baseline_route_registrations": 425,
   "installed_route_registrations": 464,
   "framework_registrations": {
@@ -31,7 +31,7 @@
     "GET:/api/v1/boards/{board_id}/me/mentions": "M02/M14/R08/K15/K17",
     "GET:/api/v1/boards/{board_id}/me/mentions/summary": "M02/M14/R08/K15/K17",
     "GET:/api/v1/boards/{board_id}/scope-progress": "M05/A1-05",
-    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": "M05/A1-05",
+    "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress": "M05/A1-05/M09/A16",
     "GET:/api/v1/kg/boards/{board_id}/audit/takedown": "M02/M11/R08/K15/K17",
     "GET:/api/v1/kg/boards/{board_id}/bug-learnings": "M02/M11/R08/K17",
     "GET:/api/v1/kg/boards/{board_id}/cognitive-pending/items": "M02/M11/M14/R08/K15/K17",
@@ -223,7 +223,7 @@
     }
   },
   "baseline_schema_count": 729,
-  "installed_schema_count": 816,
+  "installed_schema_count": 819,
   "added_schemas": [
     "AbortConsolidationResponse",
     "AbortSessionBody",
@@ -311,8 +311,11 @@
     "ReflectiveQueryRetrieval",
     "RelatedContextResponse",
     "ResearchDecisionListResponse",
+    "ScopeProgressGateScope",
+    "ScopeProgressGateView",
     "ScopeProgressItemView",
     "ScopeProgressMetric",
+    "ScopeProgressRequirements",
     "ScopeProgressResponse",
     "SessionStatus",
     "SimilarNode",
@@ -387,6 +390,35 @@
           "pointer": "/properties/conclusion/description",
           "before": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
           "after": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        }
+      ]
+    },
+    "CoverageObligationDTO": {
+      "authority": "M10/K17",
+      "fields": [
+        {
+          "pointer": "/properties/decision_proof_refs",
+          "after": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Decision Proof Refs"
+          }
+        },
+        {
+          "pointer": "/properties/decision_status",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Status"
+          }
         }
       ]
     },
@@ -1002,7 +1034,155 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
-  "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
+  "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
+  "wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+  "scope": "Installed route registration and OpenAPI declarations with separate targeted handler verification.",
+  "installed_package_members_verified": true,
+  "scope_progress_gate": {
+    "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/scope-progress",
+    "response_ref": "#/components/schemas/ScopeProgressResponse",
+    "nullable_field": "completion_gate",
+    "schema": {
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "Id"
+        },
+        "origin": {
+          "type": "string",
+          "const": "lite_scope_progress",
+          "title": "Origin"
+        },
+        "enabled": {
+          "type": "boolean",
+          "title": "Enabled"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "blocking",
+            "advisory"
+          ],
+          "title": "Severity"
+        },
+        "configuration": {
+          "$ref": "#/components/schemas/ScopeProgressRequirements"
+        },
+        "scope": {
+          "$ref": "#/components/schemas/ScopeProgressGateScope"
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision"
+        },
+        "evaluation_reason": {
+          "type": "string",
+          "title": "Evaluation Reason"
+        },
+        "result": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "skipped"
+          ],
+          "title": "Result"
+        }
+      },
+      "type": "object",
+      "required": [
+        "id",
+        "origin",
+        "enabled",
+        "severity",
+        "configuration",
+        "scope",
+        "revision",
+        "evaluation_reason",
+        "result"
+      ],
+      "title": "ScopeProgressGateView"
+    },
+    "configuration_schema": {
+      "properties": {
+        "implementation_results_required": {
+          "type": "boolean",
+          "title": "Implementation Results Required"
+        },
+        "criterion_links_required": {
+          "type": "boolean",
+          "title": "Criterion Links Required"
+        },
+        "scenario_results_required": {
+          "type": "boolean",
+          "title": "Scenario Results Required"
+        }
+      },
+      "type": "object",
+      "required": [
+        "implementation_results_required",
+        "criterion_links_required",
+        "scenario_results_required"
+      ],
+      "title": "ScopeProgressRequirements"
+    },
+    "board_scope_has_gate_field": false,
+    "scope_schema": {
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "task",
+            "bug",
+            "test"
+          ],
+          "title": "Type"
+        },
+        "id": {
+          "type": "string",
+          "title": "Id"
+        }
+      },
+      "type": "object",
+      "required": [
+        "type",
+        "id"
+      ],
+      "title": "ScopeProgressGateScope"
+    }
+  },
+  "negative_contract_probes": [
+    {
+      "case": "undeclared optional Coverage field",
+      "diagnostic": "Unreconciled REST schema changes in CoverageObligationDTO: ['/properties/unapproved_extra']"
+    },
+    {
+      "case": "missing authorized Decision proof field",
+      "diagnostic": "Unreconciled REST schema changes in CoverageObligationDTO: ['/properties/decision_proof_refs']"
+    },
+    {
+      "case": "changed type on an authorized optional field",
+      "diagnostic": "Changed approved optional Decision coverage field: decision_status"
+    },
+    {
+      "case": "missing original Board activation",
+      "diagnostic": "Missing installed REST registrations: ['POST:/api/v1/boards/{board_id}/runtime/activate']"
+    }
+  ],
+  "targeted_installed_handler_tests": {
+    "decision_coverage": {
+      "passed": 2,
+      "cases": [
+        "test_native_review_agrees_with_coverage_and_does_not_add_implementation_credit",
+        "test_board_decision_coverage_preserves_current_proof_and_legacy_skip[native_schema]"
+      ],
+      "source_test_sha256_lf": {
+        "tests/test_decision_reviews.py": "6ff6bcc7560bd67d7a38c6af781b73494d3073c96a7dc3deb4db0f37ec6fc516"
+      },
+      "junit_sha256": "7f3f8b751ba4ff7768f257af82a3faf542f23120fe16cce6304f3d51b657283c"
+    },
+    "scope_progress_gate": "inventory/r5-visible-scope-progress-gate-verification.json",
+    "reference_gate_and_scope_replay": "inventory/r5-relational-reference-gate-verification.json"
+  }
 }
