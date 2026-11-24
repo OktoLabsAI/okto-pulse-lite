@@ -64,7 +64,10 @@ LITE_FRONTEND_ADDITIONS = {
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
     ),
     "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": (
-        "M05/M07/A1-05", "Show separate recorded implementation and validation in native detail views.",
+        "M05/M07/M09/A1-05/A16", "Show recorded implementation, validation, and the effective completion gate in native detail views.",
+    ),
+    "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": (
+        "M09/A16", "Verify that the evaluated, blocked, and disabled completion gate stays visible with its effective configuration.",
     ),
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": (
         "M13", "Exercise the Lite Quickstart while keeping the native Help entry points.",
@@ -73,7 +76,7 @@ LITE_FRONTEND_ADDITIONS = {
         "K07", "Verify the original guideline unlink route and HTTP 204 response.",
     ),
     "frontend/src/types/scope-progress.ts": (
-        "M05/M07/A1-05", "Type the scoped progress projection displayed in the existing views.",
+        "M05/M07/M09/A1-05/A16", "Type the scoped progress and effective completion gate displayed in the existing views.",
     ),
 }
 SPEC_VALIDATION_TEST_EVIDENCE = (
@@ -1374,8 +1377,8 @@ LITE_FILE_DELTAS = {
         "Verify Lite guidance is added to the Spec validation explanation while preserving the native transition result and access rules.",
     ),
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
-        "next_progress, _guide, report_progress", "M02/M05/M09/R08/K15/K17",
-        "Project native gate explanations, origins and effective requirements with Lite operations. "
+        "next_progress, _guide, report_progress, read_scope_progress", "M02/M05/M09/R08/K15/K17/A16",
+        "Project native gate explanations, origins and effective requirements with Lite operations and the scoped REST read. "
         "Preserve planning revisions and replay progress with the original Spec read fence.",
     ),
     "tests/test_lite_mcp_progress.py": (
@@ -4557,12 +4560,16 @@ def build_matrix(
         ("{board_id}/specs/{spec_id}/scope-progress", "get_scope_progress"),
         ("{board_id}/scope-progress", "get_board_scope_progress"),
     ):
+        authority, justification = SCOPED_DELIVERY_PROGRESS_DELTA
+        if handler == "get_scope_progress":
+            authority += "/M09/A16"
+            justification += " Publish the same effective scope completion gate as pulse_next."
         matrix.append({
             "id": f"api_routes:lite:GET:/api/v1/boards/{path}",
             "repository": "lite", "path": "src/pulse_lite/api/scope_progress.py",
             "symbol": handler, "disposition": "MODIFY",
-            "authority": SCOPED_DELIVERY_PROGRESS_DELTA[0],
-            "justification": SCOPED_DELIVERY_PROGRESS_DELTA[1],
+            "authority": authority,
+            "justification": justification,
         })
     for operation, (path, symbol, delta) in LITE_REST_DESTINATIONS.items():
         matrix.append({

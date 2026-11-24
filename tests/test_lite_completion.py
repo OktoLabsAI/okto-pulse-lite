@@ -39,6 +39,7 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.api import allowed_transitions as transitions_api
 from pulse_lite.api import boards as boards_api
 from pulse_lite.api import cards as cards_api, ideations as ideations_api, refinements as refinements_api, specs as specs_api
+from pulse_lite.api import scope_progress as scope_progress_api
 from pulse_lite.config import CommunitySettings
 from pulse_lite.inbound import lite_mcp_transition
 
@@ -121,6 +122,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
         claims={"permissions": registered_permission_flags()},
     )
     app.dependency_overrides[transitions_api.get_realm_id] = lambda: "local"
+    app.include_router(scope_progress_api.router)
+    app.dependency_overrides[scope_progress_api.get_read_unit_of_work] = rest_uow
 
     try:
         async with factory.begin() as session:
@@ -505,6 +508,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 "scenario_results_required": True,
             }
             assert (blocking_progress["enabled"], blocking_progress["result"]) == (True, "fail")
+            work_progress = await rest.get("/boards/work/specs/spec/scope-progress", params={"card_id": "task"})
+            assert work_progress.status_code == 200, work_progress.text
+            assert work_progress.json()["completion_gate"] == blocking_progress
             assert any(item["kind"] == "transition_blocked" and item["reason"].startswith("scope_progress_incomplete:")
                        for item in before["pending"])
             blocked = await transition("task", "task", "complete", "incomplete", before["transition_revision"])
@@ -534,6 +540,7 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             same_state_old_revision = await transition("task", "task", "block", "old-hold", before["transition_revision"])
             assert same_state_old_revision.structuredContent["error"]["details"]["reason"] == "transition_revision_changed"
             board_path = "/boards/advisory"
+            scoped_path = f"{board_path}/specs/advisory-spec/scope-progress"
             for mode in ("blocking", "advisory"):
                 patched = await rest.patch(board_path, json={"settings": {"missing_link_gate": mode}})
                 assert patched.status_code == 200, patched.text
@@ -564,6 +571,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     "criterion_links_required": mode == "blocking",
                     "scenario_results_required": False,
                 }
+                scoped_progress = await rest.get(scoped_path, params={"card_id": "unplanned"})
+                assert scoped_progress.status_code == 200, scoped_progress.text
+                assert scoped_progress.json()["completion_gate"] == progress_gate
                 if mode == "blocking":
                     assert (progress_gate["enabled"], progress_gate["result"]) == (True, "fail")
                     assert done_edge["blocked_reason"].startswith("missing_links_open:")
@@ -593,6 +603,10 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 "scenario_results_required": True,
             }
             assert (validation_gate["enabled"], validation_gate["result"]) == (True, "fail")
+            scenario_progress = await rest.get(scoped_path, params={"card_id": "unplanned"})
+            assert scenario_progress.status_code == 200, scenario_progress.text
+            assert scenario_progress.json()["completion_gate"] == validation_gate
+            assert scenario_progress.json()["snapshot_id"] != scoped_progress.json()["snapshot_id"]
             assert any(item["kind"] == "card_without_scenarios" and item["blocking"] for item in validation_guide["pending"])
             restored = await rest.patch(board_path, json={"settings": {"require_task_validation": False}})
             assert restored.status_code == 200, restored.text

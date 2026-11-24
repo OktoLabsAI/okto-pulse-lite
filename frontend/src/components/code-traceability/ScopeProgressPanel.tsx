@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { READINESS_CHANGED } from '@/lib/readinessEvents';
 import { useDashboardApi } from '@/services/api';
-import type { BoardScopeProgress, ScopeProgress, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
+import type { BoardScopeProgress, ScopeProgress, ScopeProgressGate, ScopeProgressItem, ScopeProgressMetric } from '@/types/scope-progress';
 
 const statusLabels: Record<ScopeProgressItem['status'], string> = {
   done: 'Done',
@@ -20,6 +20,35 @@ const kindLabels = {
   scenario: 'Scenario',
   scope: 'Scope',
 };
+
+const gateResults = { pass: 'Passed', fail: 'Blocked', skipped: 'Skipped' };
+
+const gateChecks: Record<keyof ScopeProgressGate['configuration'], string> = {
+  implementation_results_required: 'Implementation results',
+  criterion_links_required: 'Criterion links',
+  scenario_results_required: 'Scenario results',
+};
+
+function CompletionGate({ gate }: { gate: ScopeProgressGate }) {
+  return <details className="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
+    <summary className="cursor-pointer font-medium">
+      Scope completion gate · <span className={gate.result === 'fail' ? 'text-amber-700 dark:text-amber-400' : undefined}>
+        {gateResults[gate.result]}
+      </span>
+    </summary>
+    <p className="mt-2">{gate.evaluation_reason}</p>
+    <dl className="mt-2 grid gap-x-4 gap-y-2 break-words text-xs sm:grid-cols-2">
+      <div><dt>Gate ID</dt><dd>{gate.id}</dd></div>
+      <div><dt>Origin</dt><dd>{gate.origin}</dd></div>
+      <div><dt>Status</dt><dd>{gate.enabled ? 'Enabled' : 'Disabled'} · {gate.severity}</dd></div>
+      <div><dt>Scope</dt><dd>{gate.scope.type} {gate.scope.id} · Revision {gate.revision}</dd></div>
+      {(Object.keys(gateChecks) as (keyof typeof gateChecks)[]).map(check => <div key={check}>
+        <dt>{gateChecks[check]}</dt>
+        <dd>{gate.configuration[check] ? 'Required' : 'Advisory'}</dd>
+      </div>)}
+    </dl>
+  </details>;
+}
 
 function ProgressMetric({ label, unit, value }: { label: string; unit: string; value: ScopeProgressMetric }) {
   const counts = `${value.completed} of ${value.total} ${unit}`;
@@ -102,6 +131,7 @@ export function ScopeProgressPanel({ boardId, specId, cardId, revision, active =
         {value.blocking_count > 0 && <p className="text-amber-700 dark:text-amber-400">
           Blocking items {value.blocking_count}
         </p>}
+        {subject?.completion_gate && <CompletionGate gate={subject.completion_gate} />}
         {board && board.specs.length > 0 && <ul aria-label="Spec progress" className="divide-y divide-gray-200 dark:divide-gray-700">
           {board.specs.map(spec => {
             const open = expandedSpec?.snapshot === board.snapshot_id && expandedSpec.id === spec.spec_id;

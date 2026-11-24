@@ -172,6 +172,22 @@ async def _scope_assessment(
     return progress, completion, scope
 
 
+def _scope_progress_gate(target: _Target, completion: LiteCompletion, revision: int) -> dict:
+    if completion.blockers:
+        reason, result = "Current scope has blocking progress items.", "fail"
+    elif completion.enforced:
+        reason, result = "Current scope satisfies the configured progress requirements.", "pass"
+    else:
+        reason, result = "Progress is advisory for this scope.", "skipped"
+    return {
+        "id": f"{target.native_kind}.done.scope_progress", "enabled": completion.enforced,
+        "severity": "blocking" if completion.enforced else "advisory",
+        "scope": {"type": target.kind, "id": target.entity.id}, "revision": revision,
+        "origin": "lite_scope_progress", "configuration": asdict(completion.requirements),
+        "evaluation_reason": reason, "result": result,
+    }
+
+
 async def _guide(
     target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
     scope: AuthoredProgressScope | None = None, revision: int | None = None,
@@ -206,18 +222,7 @@ async def _guide(
                for item in (completion.pending if completion else progress.pending)]
     gates, recommended = [], []
     if completion is not None:
-        gates.append({
-            "id": f"{target.native_kind}.done.scope_progress", "enabled": completion.enforced,
-            "severity": "blocking" if completion.enforced else "advisory",
-            "scope": reference, "revision": revision,
-            "origin": "lite_scope_progress", "configuration": asdict(completion.requirements),
-            "evaluation_reason": (
-                "Current scope has blocking progress items." if blockers else
-                "Current scope satisfies the configured progress requirements." if completion.enforced else
-                "Progress is advisory for this scope."
-            ),
-            "result": "fail" if blockers else ("pass" if completion.enforced else "skipped"),
-        })
+        gates.append(_scope_progress_gate(target, completion, revision))
     if target.native_kind != "board":
         preview = await ListAllowedTransitionsUseCase().execute(
             ListAllowedTransitionsCommand(board_id, target.native_kind, entity_id=entity_id),
@@ -434,6 +439,7 @@ async def read_scope_progress(
         "revision": target.revision, "spec_revision": spec.version, "lifecycle": target.status,
         "implementation": _metric(progress.implementation), "validation": _metric(progress.validation),
         "blocking_count": len(blockers),
+        "completion_gate": _scope_progress_gate(target, completion, target.revision) if completion is not None else None,
     }
     snapshot_id = delivery_digest({"scope": payload, "items": items})
     page, next_cursor = _page(items, snapshot_id, cursor, limit)

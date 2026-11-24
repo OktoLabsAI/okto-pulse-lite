@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30559,
+  "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26424,
-    "MODIFY": 4132,
+    "MODIFY": 4133,
     "REMOVE": 3
   },
   "surfaces": {
@@ -43405,6 +43405,10 @@
         "inventory/r5-board-scope-progress-verification.json",
         "inventory/ui-preservation-source.json"
       ]
+    },
+    "files:lite:frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
       "disposition": "MODIFY",

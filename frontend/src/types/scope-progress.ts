@@ -13,6 +13,22 @@ export interface ScopeProgressItem {
   reason: string | null;
 }
 
+export interface ScopeProgressGate {
+  id: string;
+  origin: 'lite_scope_progress';
+  enabled: boolean;
+  severity: 'blocking' | 'advisory';
+  configuration: {
+    implementation_results_required: boolean;
+    criterion_links_required: boolean;
+    scenario_results_required: boolean;
+  };
+  scope: { type: 'spec' | 'task' | 'bug' | 'test'; id: string };
+  revision: number;
+  evaluation_reason: string;
+  result: 'pass' | 'fail' | 'skipped';
+}
+
 export interface ScopeProgress {
   board_id: string;
   spec_id: string;
@@ -23,6 +39,7 @@ export interface ScopeProgress {
   implementation: ScopeProgressMetric;
   validation: ScopeProgressMetric;
   blocking_count: number;
+  completion_gate?: ScopeProgressGate | null;
   snapshot_id: string;
   items: ScopeProgressItem[];
   next_cursor: string | null;

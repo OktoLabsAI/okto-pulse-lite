@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 
+from core.application.lite_scope_progress import ScopeProgressRequirements
 from core.application.use_cases.base import EntityNotFoundError, PermissionDeniedError
 from core.domain.scope_progress import ProgressItemStatus
 from core.ports.authentication import Principal
@@ -33,6 +34,23 @@ class ScopeProgressItemView(BaseModel):
     reason: str | None
 
 
+class ScopeProgressGateScope(BaseModel):
+    type: Literal["spec", "task", "bug", "test"]
+    id: str
+
+
+class ScopeProgressGateView(BaseModel):
+    id: str
+    origin: Literal["lite_scope_progress"]
+    enabled: bool
+    severity: Literal["blocking", "advisory"]
+    configuration: ScopeProgressRequirements
+    scope: ScopeProgressGateScope
+    revision: int
+    evaluation_reason: str
+    result: Literal["pass", "fail", "skipped"]
+
+
 class ScopeProgressResponse(BaseModel):
     board_id: str
     spec_id: str
@@ -43,6 +61,7 @@ class ScopeProgressResponse(BaseModel):
     implementation: ScopeProgressMetric
     validation: ScopeProgressMetric
     blocking_count: int
+    completion_gate: ScopeProgressGateView | None
     snapshot_id: str
     items: list[ScopeProgressItemView]
     next_cursor: str | None
