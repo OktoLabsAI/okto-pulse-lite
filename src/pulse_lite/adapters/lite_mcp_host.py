@@ -49,7 +49,7 @@ from pulse_lite.inbound.lite_mcp_context import read_board_context
 from pulse_lite.inbound.lite_mcp_discovery import save_discovery
 from pulse_lite.inbound.lite_mcp_knowledge import search_knowledge
 from pulse_lite.inbound.lite_mcp_knowledge_proposals import propose_knowledge, read_knowledge_proposal
-from pulse_lite.inbound.lite_mcp_messages import post_message, read_thread
+from pulse_lite.inbound.lite_mcp_messages import post_message, read_choice_comment, read_thread
 from pulse_lite.inbound.lite_mcp_planning_context import read_entity_context
 from pulse_lite.inbound.lite_mcp_specs import save_spec
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError
@@ -162,8 +162,13 @@ async def _read(arguments: dict, actor: ActorContext, uow: PulseUnitOfWork) -> d
         return await read_spec_evaluations(arguments, actor, uow)
     if profile == "context":
         return await read_entity_context(arguments, actor, uow)
+    if target == "choice_comment":
+        return await read_choice_comment(**scope, target_id=target_id)
     if profile in {"questions", "discussion"}:
-        return await read_thread(**scope, **page, target_type=target, target_id=target_id, profile=profile)
+        return await read_thread(
+            **scope, **page, target_type=target, target_id=target_id, profile=profile,
+            qa_filter=arguments.get("qa_filter"),
+        )
     if target not in {"context", "lineage", "resource"} and profile in {None, "summary", "full"}:
         if "cursor" not in arguments and "limit" not in arguments:
             return await read_entity(**scope, target_type=target, target_id=target_id, profile=profile or "summary")

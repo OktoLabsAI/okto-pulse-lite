@@ -592,12 +592,7 @@
       "allow_free_text",
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "comment_type",
-      "options",
-      "question"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "body",
       "choice_mode",
@@ -611,7 +606,29 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "scope_ref.id",
+      "comment_type": "choice_mode",
+      "question": "body",
+      "options": "choices",
+      "allow_free_text": "allow_free_text"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "card",
+      "message_type": "choice"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "comment": "message"
+    },
+    "transport_rules": [
+      "Trim each label and assign opt_0, opt_1 and so on in the original order to reproduce legacy option IDs. Omit mode for choice. Legacy unrecognized modes fall back to choice. Planning also accepts single_choice."
+    ]
   },
   "okto_pulse_add_comment": {
     "destination": "pulse_message_post",
@@ -641,10 +658,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "content"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -659,7 +673,24 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "scope_ref.id",
+      "content": "body"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "card",
+      "message_type": "comment"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "comment": "message"
+    },
+    "transport_rules": []
   },
   "okto_pulse_add_decision": {
     "destination": "pulse_decision_save",
@@ -1859,11 +1890,7 @@
       "board_id",
       "selected"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "answer",
-      "ideation_id",
-      "qa_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -1877,7 +1904,29 @@
       "request_id",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "ideation_id": "scope_ref.id",
+      "qa_id": "reply_to",
+      "answer": "body",
+      "selected": "selected"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "ideation",
+      "message_type": "answer"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current questions revision from pulse_read for the parent."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim option IDs, drop blanks and omit an empty optional answer string."
+    ]
   },
   "okto_pulse_answer_question": {
     "destination": "pulse_message_post",
@@ -1907,10 +1956,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "answer",
-      "qa_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -1925,7 +1971,28 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "qa_id": "reply_to",
+      "answer": "body"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "card",
+      "message_type": "answer"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "scope_ref.id": "Parent Card ID from the question's Card thread.",
+      "expected_revision": "Current questions revision from pulse_read for the parent."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim option IDs, drop blanks and omit an empty optional answer string."
+    ]
   },
   "okto_pulse_answer_refinement_question": {
     "destination": "pulse_message_post",
@@ -1974,11 +2041,7 @@
       "board_id",
       "selected"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "answer",
-      "qa_id",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -1992,7 +2055,29 @@
       "request_id",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "refinement_id": "scope_ref.id",
+      "qa_id": "reply_to",
+      "answer": "body",
+      "selected": "selected"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "refinement",
+      "message_type": "answer"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current questions revision from pulse_read for the parent."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim option IDs, drop blanks and omit an empty optional answer string."
+    ]
   },
   "okto_pulse_answer_spec_question": {
     "destination": "pulse_message_post",
@@ -2041,11 +2126,7 @@
       "board_id",
       "selected"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "answer",
-      "qa_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -2059,7 +2140,29 @@
       "request_id",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "scope_ref.id",
+      "qa_id": "reply_to",
+      "answer": "body",
+      "selected": "selected"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "spec",
+      "message_type": "answer"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "expected_revision": "Current questions revision from pulse_read for the parent."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim option IDs, drop blanks and omit an empty optional answer string."
+    ]
   },
   "okto_pulse_append_research_decision": {
     "destination": "REST/UI-only",
@@ -2441,11 +2544,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "parent_id",
-      "question",
-      "target_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -2460,7 +2559,24 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "target_type": "scope_ref.type",
+      "parent_id": "scope_ref.id",
+      "question": "body"
+    },
+    "lite_selectors": {
+      "message_type": "question"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": []
   },
   "okto_pulse_ask_ideation_choice_question": {
     "destination": "pulse_message_post",
@@ -2528,12 +2644,7 @@
       "allow_free_text",
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "ideation_id",
-      "options",
-      "question",
-      "question_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "body",
       "choice_mode",
@@ -2547,7 +2658,29 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "ideation_id": "scope_ref.id",
+      "question_type": "choice_mode",
+      "question": "body",
+      "options": "choices",
+      "allow_free_text": "allow_free_text"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "ideation",
+      "message_type": "choice"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim each label and assign opt_0, opt_1 and so on in the original order to reproduce legacy option IDs. Omit mode for choice. Legacy unrecognized modes fall back to choice. Planning also accepts single_choice."
+    ]
   },
   "okto_pulse_ask_refinement_choice_question": {
     "destination": "pulse_message_post",
@@ -2615,12 +2748,7 @@
       "allow_free_text",
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "options",
-      "question",
-      "question_type",
-      "refinement_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "body",
       "choice_mode",
@@ -2634,7 +2762,29 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "refinement_id": "scope_ref.id",
+      "question_type": "choice_mode",
+      "question": "body",
+      "options": "choices",
+      "allow_free_text": "allow_free_text"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "refinement",
+      "message_type": "choice"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim each label and assign opt_0, opt_1 and so on in the original order to reproduce legacy option IDs. Omit mode for choice. Legacy unrecognized modes fall back to choice. Planning also accepts single_choice."
+    ]
   },
   "okto_pulse_ask_spec_choice_question": {
     "destination": "pulse_message_post",
@@ -2702,12 +2852,7 @@
       "allow_free_text",
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "options",
-      "question",
-      "question_type",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "body",
       "choice_mode",
@@ -2721,7 +2866,29 @@
       "scope_ref",
       "selected"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "spec_id": "scope_ref.id",
+      "question_type": "choice_mode",
+      "question": "body",
+      "options": "choices",
+      "allow_free_text": "allow_free_text"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "spec",
+      "message_type": "choice"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "qa": "message"
+    },
+    "transport_rules": [
+      "Trim each label and assign opt_0, opt_1 and so on in the original order to reproduce legacy option IDs. Omit mode for choice. Legacy unrecognized modes fall back to choice. Planning also accepts single_choice."
+    ]
   },
   "okto_pulse_associate_amendment_revision_artifacts": {
     "destination": "REST/UI-only",
@@ -7187,9 +7354,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "comment_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "context",
       "current_status",
@@ -7205,7 +7370,28 @@
       "target_type",
       "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "comment_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "choice_comment",
+      "profile": "choice_responses"
+    },
+    "lite_added_required_fields": {},
+    "lite_result_mapping": {
+      "id": "result.message.id",
+      "comment_type": "result.message.comment_type",
+      "choices": "result.message.choices",
+      "allow_free_text": "result.message.allow_free_text",
+      "question": "result.message.content",
+      "responses": "result.message.responses or []",
+      "response_count": "result.response_count"
+    },
+    "transport_rules": [
+      "The Card is resolved under Board scope. The returned revision also fences a response to the poll."
+    ]
   },
   "okto_pulse_get_code_evidence": {
     "destination": "REST/UI-only",
@@ -12763,7 +12949,7 @@
     "verification": "pending field-level mapping and binding"
   },
   "okto_pulse_list_comments": {
-    "destination": "pulse_list",
+    "destination": "pulse_read",
     "authority": "M02/R08",
     "input_before": {
       "properties": {
@@ -12781,23 +12967,43 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_list.input.schema.json",
-    "candidate_output_schema": "pulse_list.output.schema.json",
+    "candidate_input_schema": "pulse_read.input.schema.json",
+    "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "context",
+      "current_status",
       "cursor",
-      "entity_type",
-      "filter",
+      "evaluation_id",
+      "include",
       "limit",
       "offset",
-      "projection"
+      "profile",
+      "resource_type",
+      "scope_ref",
+      "target_id",
+      "target_type",
+      "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target_id"
+    },
+    "lite_selectors": {
+      "target_type": "card",
+      "profile": "discussion"
+    },
+    "lite_added_required_fields": {},
+    "lite_result_mapping": {
+      "comments array": "result.items"
+    },
+    "transport_rules": [
+      "Pass result.next_cursor to read more comments. Null responses on a choice comment represent an empty list."
+    ]
   },
   "okto_pulse_list_default_board_config_versions": {
     "destination": "REST/UI-only",
@@ -13496,7 +13702,7 @@
     }
   },
   "okto_pulse_list_qa": {
-    "destination": "pulse_list",
+    "destination": "pulse_read",
     "authority": "M02/R08",
     "input_before": {
       "properties": {
@@ -13535,24 +13741,49 @@
       "type": "object"
     },
     "output_before": null,
-    "candidate_input_schema": "pulse_list.input.schema.json",
-    "candidate_output_schema": "pulse_list.output.schema.json",
+    "candidate_input_schema": "pulse_read.input.schema.json",
+    "candidate_output_schema": "pulse_read.output.schema.json",
     "same_envelope_names": [
-      "board_id",
-      "entity_type"
+      "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "entity_id",
-      "filters"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
+      "context",
+      "current_status",
       "cursor",
-      "filter",
+      "evaluation_id",
+      "include",
       "limit",
       "offset",
-      "projection"
+      "profile",
+      "qa_filter",
+      "resource_type",
+      "scope_ref",
+      "target_id",
+      "target_type",
+      "view"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "entity_type": "target_type",
+      "entity_id": "target_id",
+      "filters": "qa_filter. Move filters.asked_by and filters.status under qa_filter."
+    },
+    "lite_selectors": {
+      "profile": "questions"
+    },
+    "lite_added_required_fields": {},
+    "lite_result_mapping": {
+      "entity_type": "provenance[0].type",
+      "entity_id": "provenance[0].id",
+      "count": "result.total_hint",
+      "qa_items": "result.items"
+    },
+    "transport_rules": [
+      "Trim and lowercase legacy status. Omit an empty asked_by or null status. answered uses answered_at, including choice answers with no text. open and unanswered are aliases.",
+      "Use result.next_cursor with the same filter. The revision represents the full thread and fences answers."
+    ]
   },
   "okto_pulse_list_quality_assessments": {
     "destination": "REST/UI-only",
@@ -19043,9 +19274,7 @@
       "comment_id",
       "selected"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "free_text"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "allow_free_text",
       "body",
@@ -19058,7 +19287,30 @@
       "request_id",
       "scope_ref"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-conversation-transport-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "comment_id": "reply_to",
+      "selected": "selected",
+      "free_text": "body"
+    },
+    "lite_selectors": {
+      "scope_ref.type": "card",
+      "reply_kind": "choice_comment",
+      "message_type": "answer"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Reuse the same key and body for exact retry.",
+      "scope_ref.id": "Card ID from pulse_read on the choice comment.",
+      "expected_revision": "Current discussion revision from the Card or choice comment."
+    },
+    "lite_result_mapping": {
+      "success": "Successful operation envelope",
+      "comment": "message"
+    },
+    "transport_rules": [
+      "Trim option IDs, drop blanks and omit an empty optional answer string."
+    ]
   },
   "okto_pulse_restore_story": {
     "destination": "pulse_retire",

@@ -630,7 +630,7 @@ MCP_GROUPS = {
         "list_my_boards", "list_by_board", "list_cards_by_status", "list_api_contracts",
         "list_test_scenarios", "list_integration_requirements", "list_observability_requirements",
         "list_business_rules", "list_architecture_designs", "list_screen_mockups",
-        "list_comments", "list_qa", "list_knowledge",
+        "list_knowledge",
     ),
     "pulse_read": (
         "get_board", "get_card", "get_ideation", "get_refinement", "get_spec", "list_attachments",
@@ -639,7 +639,7 @@ MCP_GROUPS = {
         "get_board_design_system", "get_board_guidelines", "get_card_dependencies",
         "get_design_system", "get_ideation_knowledge", "get_refinement_knowledge",
         "get_spec_knowledge", "get_card_knowledge", "get_architecture_design",
-        "get_traceability_report", "get_choice_responses", "get_allowed_transitions",
+        "get_traceability_report", "get_choice_responses", "list_comments", "list_qa", "get_allowed_transitions",
         "list_spec_dependencies", "get_spec_evaluation", "list_spec_evaluations",
     ),
     "pulse_next": (
@@ -847,7 +847,21 @@ SPEC_CHILD_AUTHORING_TOOLS = {
     "add_integration_requirement", "add_observability_requirement",
     "add_test_scenario", "update_test_scenario", "add_decision",
 }
+CONVERSATION_EVIDENCE = "inventory/r5-conversation-transport-parity.json"
+CONVERSATION_TOOLS = {
+    "ask", "ask_ideation_choice_question", "ask_refinement_choice_question", "ask_spec_choice_question",
+    "answer_question", "answer_ideation_question", "answer_refinement_question", "answer_spec_question",
+    "add_comment", "add_choice_comment", "respond_to_choice", "get_choice_responses", "list_comments", "list_qa",
+}
 LITE_MCP_FILE_DELTAS = {
+    "src/pulse_lite/adapters/sqlalchemy_lite_progress.py": (
+        "thread_records", "M02/R08/K12/K15/K17",
+        "Read stored timestamp representations so conversation write receipts and subsequent read revisions agree.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_messages.py": (
+        "read_thread, read_choice_comment", "M02/R08/K12/K15/K17",
+        "Bind paged native Q&A filters and the scoped choice-comment lookup to Lite reads.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_retire.py": (
         "retire_work", "M02/M03/R08/K05/K15/K17",
         "Dispatch native archive restoration when a planning root is active and descendants remain archived.",
@@ -884,7 +898,8 @@ LITE_MCP_FILE_DELTAS = {
         "Page the native metadata-only Knowledge projection through pulse_list. "
         "Expose the authenticated credential's Board directory through pulse_list. "
         "Advertise author-owned comment and Spec evaluation mutations and native Card traceability links. "
-        "Dispatch the native consolidated SDLC report and four specialist traceability queries.",
+        "Dispatch the native consolidated SDLC report and four specialist traceability queries. "
+        "Dispatch scoped Q&A filters and choice-comment lookup under pulse_read.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"
@@ -3298,6 +3313,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {AUTHORING_RETIREMENT_EVIDENCE}"
         if name in SPEC_CHILD_AUTHORING_TOOLS:
             verification += f"; {SPEC_CHILD_AUTHORING_EVIDENCE}"
+        if name in CONVERSATION_TOOLS:
+            verification += f"; {CONVERSATION_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

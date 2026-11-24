@@ -1011,9 +1011,17 @@ The Spec child authoring comparison covers eight legacy commands. The
 Lite outputs retain native coverage, structured change and scenario
 evidence diagnostics and include superseded Decisions in the total.
 The installed wheel retains the structured API Contract REST operations
-and serves the same public tool and resource count. A44 remains partial
-with 134 field-level mappings or bindings pending.
+and serves the same public tool and resource count. This checkpoint left
+134 field-level mappings or bindings pending.
 [Spec child transport evidence](inventory/r5-spec-child-authoring-transport-parity.json).
+
+The conversation comparison covers 14 legacy operations. It verifies
+Card comments and polls, planning Q&A and its native answer-state
+filters, and direct poll response lookup by comment ID. A saved poll
+response carries the revision returned by the subsequent discussion read.
+The installed REST contract matches the preceding wheel. A44 remains
+partial with 120 field-level mappings or bindings pending.
+[Conversation transport evidence](inventory/r5-conversation-transport-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

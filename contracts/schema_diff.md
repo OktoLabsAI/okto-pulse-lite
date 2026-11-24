@@ -297,6 +297,31 @@ author-owned PATCH and DELETE operations. Card and planning Q&A deletion
 use the native REST paths, which return HTTP 204.
 [Field mappings and transport evidence](../inventory/r5-topic-discussion-transport-parity.json).
 
+## Questions and discussion
+
+Text questions, comments and choices move their content to `body` in
+`pulse_message_post`. The parent type and ID use `scope_ref`. Choice
+options move to `choices` and require stable IDs. Assign `opt_0`, `opt_1`
+and subsequent IDs in the original order to reproduce the legacy tool
+output. Text and choice answers take the original question or comment
+ID in `reply_to` and the current thread revision in `expected_revision`.
+The response provides the saved native record in `message`.
+With only the Card question ID, the retained
+`POST /api/v1/qa/{qa_id}/answer` route takes the answer directly.
+
+The former Card comment and planning Q&A lists use `pulse_read` with
+`discussion` or `questions`. The planning Q&A filters `asked_by` and
+`status` move under `qa_filter`. An answer counts as recorded when it has
+an `answered_at` timestamp, including a choice submitted without text.
+A filtered page carries the revision of the whole thread so it can also
+be used to answer a question. The cursor carries the filter and revision.
+
+To migrate the standalone poll-response read, pass the comment ID as
+`target_id` with `target_type=choice_comment` and `profile=choice_responses`.
+The Card is resolved within the Board. The result contains the native
+comment and response count.
+[Conversation transport evidence](../inventory/r5-conversation-transport-parity.json).
+
 ## Native deletion and attachment listing
 
 | Legacy operations | Equivalent path and selectors |

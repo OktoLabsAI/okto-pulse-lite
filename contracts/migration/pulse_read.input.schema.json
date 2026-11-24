@@ -43,7 +43,8 @@
         "knowledge_proposal",
         "design_system",
         "test_scenario",
-        "traceability"
+        "traceability",
+        "choice_comment"
       ]
     },
     "profile": {
@@ -65,8 +66,28 @@
         "context",
         "allowed_transitions",
         "history",
-        "overview"
+        "overview",
+        "choice_responses"
       ]
+    },
+    "qa_filter": {
+      "type": "object",
+      "properties": {
+        "asked_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "answered",
+            "open",
+            "unanswered"
+          ]
+        }
+      },
+      "additionalProperties": false
     },
     "include": {
       "type": "array",
@@ -544,6 +565,76 @@
     "target_type"
   ],
   "allOf": [
+    {
+      "if": {
+        "required": [
+          "qa_filter"
+        ]
+      },
+      "then": {
+        "required": [
+          "profile"
+        ],
+        "properties": {
+          "profile": {
+            "const": "questions"
+          },
+          "target_type": {
+            "type": "string",
+            "enum": [
+              "ideation",
+              "refinement",
+              "spec"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "choice_responses"
+          }
+        },
+        "required": [
+          "profile"
+        ]
+      },
+      "then": {
+        "required": [
+          "target_id"
+        ],
+        "properties": {
+          "target_type": {
+            "const": "choice_comment"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cursor"
+              ]
+            },
+            {
+              "required": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "target_type": {
+            "not": {
+              "const": "choice_comment"
+            }
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -1125,36 +1216,60 @@
               "lifecycle",
               "context",
               "allowed_transitions",
-              "detail"
+              "detail",
+              "questions",
+              "discussion"
             ]
           }
         },
-        "if": {
-          "properties": {
-            "profile": {
-              "const": "detail"
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "profile": {
+                  "type": "string",
+                  "enum": [
+                    "questions",
+                    "discussion"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target_id"
+              ]
             }
-          }
-        },
-        "then": {
-          "required": [
-            "target_id"
-          ],
-          "not": {
-            "anyOf": [
-              {
-                "required": [
-                  "cursor"
-                ]
-              },
-              {
-                "required": [
-                  "limit"
+          },
+          {
+            "if": {
+              "properties": {
+                "profile": {
+                  "const": "detail"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "target_id"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "cursor"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "limit"
+                    ]
+                  }
                 ]
               }
-            ]
+            }
           }
-        }
+        ]
       }
     },
     {

@@ -5,6 +5,7 @@ from __future__ import annotations
 from copy import deepcopy
 import json
 
+from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_VALUES
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     ALLOWED_TRANSITIONS_TRANSPORT_TEST,
@@ -16,6 +17,8 @@ from lite_baseline_matrix import (
     BOARD_DIRECTORY_TRANSPORT_TEST,
     BOARD_ENTITY_LIST_TRANSPORT_TEST,
     BOARD_OVERVIEW_TRANSPORT_TEST,
+    CONVERSATION_EVIDENCE,
+    CONVERSATION_TOOLS,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES,
     KNOWLEDGE_DETAIL_TOOLS,
@@ -834,9 +837,12 @@ def message_input() -> dict:
         closed({**shared, "scope_ref": target, "message_type": constant("question"), "body": text}, *required, "body"),
         closed({
             **shared, "scope_ref": target, "message_type": constant("choice"), "body": text,
-            "choices": array(ref("LiteChoice"), minItems=2),
-            "choice_mode": choices("choice", "multi_choice"), "allow_free_text": BOOLEAN,
-        }, *required, "body", "choices"),
+            "choices": array(ref("LiteChoice"), minItems=1),
+            "choice_mode": choices("choice", "single_choice", "multi_choice"), "allow_free_text": BOOLEAN,
+        }, *required, "body", "choices", allOf=[{
+            "if": {"properties": {"scope_ref": card}},
+            "then": {"properties": {"choice_mode": choices("choice", "multi_choice")}},
+        }]),
         closed({
             **answer, "scope_ref": target, "reply_kind": constant("question"),
         }, *answer_required, allOf=[
@@ -1468,8 +1474,9 @@ def input_for(models: dict, tools: dict) -> dict:
         "pulse_read": closed({
             **board, "target_id": IDENTIFIER, **paging,
             "board_id": IDENTIFIER | {"maxLength": COMMUNITY_BOARD_ID_MAX_LENGTH},
-            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario", "traceability"),
-            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview"),
+            "target_type": choices(*targets["enum"], "card", "context", "lineage", "resource", "knowledge_proposal", "design_system", "test_scenario", "traceability", "choice_comment"),
+            "profile": choices(*DESIGN_SYSTEM_PROFILES, "effective", "dependencies", "questions", "discussion", "lifecycle", "project", "native", "knowledge", "evaluations", "context", "allowed_transitions", "history", "overview", "choice_responses"),
+            "qa_filter": closed({"asked_by": IDENTIFIER, "status": choices(*sorted(QA_STATUS_VALUES))}),
             "include": array(choices(*BOARD_OVERVIEW_COLLECTIONS), minItems=1, maxItems=4, uniqueItems=True),
             "limit": LIMIT | {"maximum": PAGE_LIMIT_MAX},
             "current_status": IDENTIFIER,
@@ -1489,6 +1496,21 @@ def input_for(models: dict, tools: dict) -> dict:
                 "then": {"properties": {"profile": constant("full")}, "required": ["profile"]},
             }]),
         }, "board_id", "target_type", allOf=[
+            {
+                "if": {"required": ["qa_filter"]},
+                "then": {
+                    "required": ["profile"],
+                    "properties": {"profile": constant("questions"), "target_type": choices("ideation", "refinement", "spec")},
+                },
+            },
+            {
+                "if": {"properties": {"profile": constant("choice_responses")}, "required": ["profile"]},
+                "then": {
+                    "required": ["target_id"], "properties": {"target_type": constant("choice_comment")},
+                    "not": {"anyOf": [{"required": [field]} for field in ("cursor", "limit")]},
+                },
+                "else": {"properties": {"target_type": {"not": constant("choice_comment")}}},
+            },
             {
                 "if": {"properties": {"target_type": constant("traceability")}},
                 "then": {
@@ -1600,9 +1622,17 @@ def input_for(models: dict, tools: dict) -> dict:
                 "if": {"properties": {"target_type": constant("card")}},
                 "then": {
                     "required": ["profile"],
-                    "properties": {"profile": choices("lifecycle", "context", "allowed_transitions", "detail")},
-                    "if": {"properties": {"profile": constant("detail")}},
-                    "then": {"required": ["target_id"], "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]}},
+                    "properties": {"profile": choices("lifecycle", "context", "allowed_transitions", "detail", "questions", "discussion")},
+                    "allOf": [
+                        {
+                            "if": {"properties": {"profile": choices("questions", "discussion")}},
+                            "then": {"required": ["target_id"]},
+                        },
+                        {
+                            "if": {"properties": {"profile": constant("detail")}},
+                            "then": {"required": ["target_id"], "not": {"anyOf": [{"required": ["cursor"]}, {"required": ["limit"]}]}},
+                        },
+                    ],
                 },
             },
             {
@@ -2520,14 +2550,21 @@ def output_for() -> dict:
         }],
     )
     read_fields = fields["pulse_read"]
+    choice_responses = closed({"message": ref("CommentResponse"), "response_count": REVISION}, "message", "response_count")
     success["pulse_read"] = closed(
-        {**read_fields, "result": {}, "profile": choices("knowledge", "detail", "traceability"),
+        {**read_fields, "result": {}, "profile": choices("knowledge", "detail", "traceability", "choice_responses"),
          "view": choices(*(view for view, _ in traceability_results))}, *read_fields,
         allOf=[{
             "if": {"required": ["profile"], "properties": {"profile": constant("knowledge")}},
             "then": {"properties": {
                 "result": ref("LiteKnowledgeDetail"), "revision": SHA256,
                 "provenance": array(resource_scope(*RESOURCE_PARENT_TYPES["knowledge"], "card"), minItems=1, maxItems=1),
+            }},
+        }, {
+            "if": {"required": ["profile"], "properties": {"profile": constant("choice_responses")}},
+            "then": {"properties": {
+                "result": choice_responses, "revision": THREAD_REVISION,
+                "provenance": array(resource_scope("card"), minItems=1, maxItems=1),
             }},
         }, {
             "if": {"required": ["profile"], "properties": {"profile": constant("detail")}},
@@ -2544,7 +2581,10 @@ def output_for() -> dict:
                     for view, schema in traceability_results
                 ],
             },
-            "else": {"properties": {"result": read_fields["result"]}, "not": {"required": ["view"]}},
+            "else": {"not": {"required": ["view"]}},
+        }, {
+            "if": {"required": ["profile"], "properties": {"profile": choices("traceability", "choice_responses")}},
+            "else": {"properties": {"result": read_fields["result"]}},
         }],
         **{"$defs": {name: schema for _, name, schema in traceability_models}},
     )
@@ -3013,6 +3053,94 @@ def spec_child_authoring_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def conversation_mapping(name: str, before: set[str]) -> dict:
+    fields = {"board_id": "board_id"}
+    selectors, required, result = {}, {}, {}
+    rules = []
+    if name == "list_qa":
+        fields.update(entity_type="target_type", entity_id="target_id",
+                      filters="qa_filter. Move filters.asked_by and filters.status under qa_filter.")
+        selectors["profile"] = "questions"
+        result.update(entity_type="provenance[0].type", entity_id="provenance[0].id",
+                      count="result.total_hint", qa_items="result.items")
+        rules += [
+            "Trim and lowercase legacy status. Omit an empty asked_by or null status. "
+            "answered uses answered_at, including choice answers with no text. open and unanswered are aliases.",
+            "Use result.next_cursor with the same filter. The revision represents the full thread and fences answers.",
+        ]
+    elif name == "list_comments":
+        fields["card_id"] = "target_id"
+        selectors.update(target_type="card", profile="discussion")
+        result["comments array"] = "result.items"
+        rules.append("Pass result.next_cursor to read more comments. Null responses on a choice comment represent an empty list.")
+    elif name == "get_choice_responses":
+        fields["comment_id"] = "target_id"
+        selectors.update(target_type="choice_comment", profile="choice_responses")
+        result.update({field: f"result.message.{field}" for field in ("id", "comment_type", "choices", "allow_free_text")})
+        result.update(question="result.message.content", responses="result.message.responses or []",
+                      response_count="result.response_count")
+        rules.append("The Card is resolved under Board scope. The returned revision also fences a response to the poll.")
+    else:
+        required["request_id"] = "Reuse the same key and body for exact retry."
+        result["success"] = "Successful operation envelope"
+        is_choice = name == "add_choice_comment" or name.endswith("_choice_question")
+        is_answer = name.startswith("answer_") or name == "respond_to_choice"
+        if name == "ask":
+            fields.update(target_type="scope_ref.type", parent_id="scope_ref.id", question="body")
+            selectors["message_type"] = "question"
+            result["qa"] = "message"
+        elif name in {"add_comment", "add_choice_comment", "respond_to_choice"}:
+            selectors["scope_ref.type"] = "card"
+            result["comment"] = "message"
+            if name == "respond_to_choice":
+                selectors["reply_kind"] = "choice_comment"
+                fields.update(comment_id="reply_to", selected="selected", free_text="body")
+                required["scope_ref.id"] = "Card ID from pulse_read on the choice comment."
+            else:
+                fields["card_id"] = "scope_ref.id"
+                if is_choice:
+                    fields["comment_type"] = "choice_mode"
+                else:
+                    selectors["message_type"] = "comment"
+                    fields["content"] = "body"
+        else:
+            kind = name.split("_")[1] if name != "answer_question" else "card"
+            selectors["scope_ref.type"] = kind
+            result["qa"] = "message"
+            if kind == "card":
+                required["scope_ref.id"] = "Parent Card ID from the question's Card thread."
+            else:
+                fields[f"{kind}_id"] = "scope_ref.id"
+            if is_choice:
+                fields["question_type"] = "choice_mode"
+            else:
+                fields.update(qa_id="reply_to", answer="body")
+                if kind != "card":
+                    fields["selected"] = "selected"
+        if is_choice:
+            selectors["message_type"] = "choice"
+            fields.update(question="body", options="choices", allow_free_text="allow_free_text")
+            rules.append(
+                "Trim each label and assign opt_0, opt_1 and so on in the original order to reproduce legacy option IDs. "
+                "Omit mode for choice. Legacy unrecognized modes fall back to choice. Planning also accepts single_choice."
+            )
+        if is_answer:
+            selectors["message_type"] = "answer"
+            required["expected_revision"] = (
+                "Current discussion revision from the Card or choice comment."
+                if name == "respond_to_choice" else "Current questions revision from pulse_read for the parent."
+            )
+            rules.append("Trim option IDs, drop blanks and omit an empty optional answer string.")
+
+    if before != fields.keys():
+        raise ValueError(f"Incomplete conversation mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [], "lite_field_mapping": fields,
+        "lite_selectors": selectors, "lite_added_required_fields": required, "lite_result_mapping": result,
+        "transport_rules": rules, "verification": CONVERSATION_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3093,6 +3221,8 @@ def main() -> None:
             after -= {"spec_id", "expected_card_revision"}
         if target == "pulse_read" and name != "okto_pulse_get_traceability_report":
             after.discard("traceability")
+        if target == "pulse_read" and name != "okto_pulse_list_qa":
+            after.discard("qa_filter")
         diffs[name] = {
             "destination": target, "authority": row["authority"],
             "input_before": original["published_input_schema"],
@@ -3126,6 +3256,8 @@ def main() -> None:
             diffs[name].update(authoring_retirement_mapping(short_name, before))
         if short_name in SPEC_CHILD_AUTHORING_TOOLS:
             diffs[name].update(spec_child_authoring_mapping(short_name, before))
+        if short_name in CONVERSATION_TOOLS:
+            diffs[name].update(conversation_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

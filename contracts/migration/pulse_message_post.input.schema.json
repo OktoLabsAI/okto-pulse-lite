@@ -303,12 +303,13 @@
           "items": {
             "$ref": "#/$defs/LiteChoice"
           },
-          "minItems": 2
+          "minItems": 1
         },
         "choice_mode": {
           "type": "string",
           "enum": [
             "choice",
+            "single_choice",
             "multi_choice"
           ]
         },
@@ -324,6 +325,49 @@
         "message_type",
         "body",
         "choices"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope_ref": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "card",
+                      "task",
+                      "test",
+                      "bug"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "id"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "choice_mode": {
+                "type": "string",
+                "enum": [
+                  "choice",
+                  "multi_choice"
+                ]
+              }
+            }
+          }
+        }
       ]
     },
     {

@@ -83,7 +83,8 @@ class CommunityLiteProgressStore:
         model = Comment if discussion else _QUESTION_MODELS[kind]
         records = await self.session.stream_scalars(
             select(model).where(getattr(model, f"{kind}_id") == identity)
-            .order_by(model.created_at, model.id).execution_options(yield_per=100)
+            .order_by(model.created_at, model.id)
+            .execution_options(yield_per=100, populate_existing=True)
         )
         try:
             async for record in records:

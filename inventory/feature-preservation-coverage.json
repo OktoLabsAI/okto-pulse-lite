@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30336,
+  "total_inventory": 30338,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26459,
-    "MODIFY": 3874,
+    "MODIFY": 3876,
     "REMOVE": 3
   },
   "surfaces": {
@@ -41718,7 +41718,8 @@
         "inventory/r5-knowledge-list-and-assignments-transport-parity.json",
         "inventory/r5-spec-detail-transport-parity.json",
         "inventory/r5-task-link-transport-parity.json",
-        "inventory/r5-traceability-report-transport-parity.json"
+        "inventory/r5-traceability-report-transport-parity.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
@@ -48640,13 +48641,15 @@
     "mcp_tools:core:okto_pulse_add_choice_comment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_comment": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_decision": {
@@ -48736,25 +48739,29 @@
     "mcp_tools:core:okto_pulse_answer_ideation_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_answer_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_answer_refinement_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_answer_spec_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_append_research_decision": {
@@ -48794,25 +48801,29 @@
     "mcp_tools:core:okto_pulse_ask": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_ask_ideation_choice_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_ask_refinement_choice_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_ask_spec_choice_question": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_associate_amendment_revision_artifacts": {
@@ -49250,7 +49261,8 @@
     "mcp_tools:core:okto_pulse_get_choice_responses": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_code_evidence": {
@@ -49893,7 +49905,8 @@
     "mcp_tools:core:okto_pulse_list_comments": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_default_board_config_versions": {
@@ -49981,7 +49994,8 @@
     "mcp_tools:core:okto_pulse_list_qa": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_quality_assessments": {
@@ -50244,7 +50258,8 @@
     "mcp_tools:core:okto_pulse_respond_to_choice": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-conversation-transport-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_restore_story": {
@@ -128177,6 +128192,18 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-child-authoring-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_messages.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-conversation-transport-parity.json"
+      ]
+    },
+    "files:lite:src/pulse_lite/adapters/sqlalchemy_lite_progress.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-conversation-transport-parity.json"
       ]
     }
   }

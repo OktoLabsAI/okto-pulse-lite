@@ -31,7 +31,8 @@
           "enum": [
             "knowledge",
             "detail",
-            "traceability"
+            "traceability",
+            "choice_responses"
           ]
         },
         "view": {
@@ -83,6 +84,70 @@
                         "ideation",
                         "refinement",
                         "spec",
+                        "card"
+                      ]
+                    },
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "type",
+                    "id"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "choice_responses"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "result": {
+                "type": "object",
+                "properties": {
+                  "message": {
+                    "$ref": "#/$defs/CommentResponse"
+                  },
+                  "response_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "message",
+                  "response_count"
+                ]
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4503599627370496
+              },
+              "provenance": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
                         "card"
                       ]
                     },
@@ -256,6 +321,29 @@
                 }
               }
             ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "view"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "type": "string",
+                "enum": [
+                  "traceability",
+                  "choice_responses"
+                ]
+              }
+            }
           },
           "else": {
             "properties": {
@@ -2486,11 +2574,6 @@
                   }
                 ]
               }
-            },
-            "not": {
-              "required": [
-                "view"
-              ]
             }
           }
         }

@@ -8,6 +8,7 @@ from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.mcp_collaboration import (
     McpDeleteCommentCommand, McpDeleteCommentUseCase, McpUpdateCommentCommand, McpUpdateCommentUseCase,
 )
+from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_ANSWERED
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
@@ -32,7 +33,7 @@ _QUESTION_MODELS = {
     "refinement": (RefinementQACreate, RefinementQAAnswer, RefinementQAResponse),
     "spec": (SpecQACreate, SpecQAAnswer, SpecQAResponse),
 }
-_THREAD_CURSOR = re.compile(r"thread-v1:([1-9][0-9]{0,15}):([1-9][0-9]{0,8})")
+_THREAD_CURSOR = re.compile(r"thread-v1:([1-9][0-9]{0,15}):([1-9][0-9]{0,8})(?::([a-f0-9]{64}))?")
 
 
 async def _parent_state(
@@ -55,6 +56,7 @@ async def _parent_state(
 async def _thread_snapshot(
     uow: CommunityUnitOfWork, board_id: str, kind: str, identity: str, *,
     discussion: bool, offset: int = 0, limit: int = 0, focus: str | None = None,
+    asked_by: str | None = None, answered: bool | None = None,
 ) -> tuple[int, list[dict], int, dict | None]:
     model = CommentResponse if discussion else _QUESTION_MODELS[kind][2]
     digest = sha256(bytes.fromhex(delivery_digest([board_id, kind, identity, discussion])))
@@ -62,6 +64,10 @@ async def _thread_snapshot(
     async for row in uow.lite_progress.thread_records(kind=kind, identity=identity, discussion=discussion):
         data = model.model_validate(row).model_dump(mode="json")
         digest.update(bytes.fromhex(delivery_digest(data)))
+        if asked_by is not None and data.get("asked_by") != asked_by:
+            continue
+        if answered is not None and (data.get("answered_at") is not None) != answered:
+            continue
         if offset <= count < offset + limit:
             items.append(data)
         if row.id == focus:
@@ -72,7 +78,7 @@ async def _thread_snapshot(
 
 async def read_thread(
     *, board_id: str, target_type: str, target_id: str, profile: str, actor: ActorContext,
-    uow: CommunityUnitOfWork, cursor: str | None, limit: int,
+    uow: CommunityUnitOfWork, cursor: str | None, limit: int, qa_filter: dict | None = None,
 ) -> dict:
     await uow.begin_consistent_read()
     await _accessible_board(board_id, actor, uow)
@@ -83,14 +89,19 @@ async def read_thread(
     await require_all(actor, PermissionRequirement(permission, entity=kind, state=state),
                       uow=uow, board_id=board_id)
 
+    asked_by = (qa_filter or {}).get("asked_by")
+    status = (qa_filter or {}).get("status")
+    answered = None if status is None else status == QA_STATUS_ANSWERED
+    filter_digest = None if not qa_filter else delivery_digest([asked_by, answered])
     offset = 0
     if cursor is not None:
         match = _THREAD_CURSOR.fullmatch(cursor)
-        if match is None or int(match[2]) > PAGE_OFFSET_MAX:
+        if match is None or int(match[2]) > PAGE_OFFSET_MAX or match[3] != filter_digest:
             raise LiteToolError("VALIDATION_ERROR", "invalid_thread_cursor", "Read the first thread page again.")
         offset = int(match[2])
     revision, items, count, _ = await _thread_snapshot(
         uow, board_id, kind, target_id, discussion=discussion, offset=offset, limit=limit,
+        asked_by=asked_by, answered=answered,
     )
     if cursor is not None and int(match[1]) != revision:
         raise LiteMutationConflict("thread_revision_changed")
@@ -99,8 +110,35 @@ async def read_thread(
         f"thread-v1:{revision}:{next_offset}"
         if next_offset < count and next_offset <= PAGE_OFFSET_MAX else None
     )
+    if next_cursor and filter_digest:
+        next_cursor = f"{next_cursor}:{filter_digest}"
     return {
         "result": {"thread": profile, "items": items, "total_hint": count, "next_cursor": next_cursor},
+        "revision": revision,
+        "provenance": [scope],
+    }
+
+
+async def read_choice_comment(
+    *, board_id: str, target_id: str, actor: ActorContext, uow: CommunityUnitOfWork,
+) -> dict:
+    await uow.begin_consistent_read()
+    await _accessible_board(board_id, actor, uow)
+    comment = await uow.services.comments.get_comment(target_id)
+    if comment is None or comment.comment_type == "text":
+        raise EntityNotFoundError("choice_comment", target_id)
+    scope = {"type": "card", "id": comment.card_id}
+    _, state = await _parent_state(uow, actor, board_id, scope, write=False)
+    await require_all(actor, PermissionRequirement("card.comments.read", entity="card", state=state),
+                      uow=uow, board_id=board_id)
+    revision, _, _, message = await _thread_snapshot(
+        uow, board_id, "card", comment.card_id, discussion=True, focus=target_id,
+    )
+    if message is None:
+        raise EntityNotFoundError("choice_comment", target_id)
+    return {
+        "profile": "choice_responses",
+        "result": {"message": message, "response_count": len(message["responses"] or [])},
         "revision": revision,
         "provenance": [scope],
     }

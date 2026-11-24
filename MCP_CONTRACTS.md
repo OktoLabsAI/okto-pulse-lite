@@ -610,18 +610,29 @@ use the native Draft rules, and open questions still gate evaluation.
 
 On a Card, `comment` posts text and `choice` creates a native discussion
 poll. On an Ideation, Refinement or Spec, `choice` creates a Q&A item.
-Use `choice_mode` for single or multiple selections and `selected` for
-the chosen option IDs. Set `reply_kind: "choice_comment"` when answering
-a Card poll. Plain Card comments and Card Q&A use separate threads.
+Use `choice_mode` for `choice` or `multi_choice`. Planning Q&A also
+accepts `single_choice`. One option is enough to create a choice.
+Send the chosen option IDs in `selected` and set
+`reply_kind: "choice_comment"` when answering a Card poll.
+Plain Card comments and Card Q&A use separate threads.
 
 Read the thread with `pulse_read`, the subject reference, and
-`profile: "questions"` or `profile: "discussion"`. The read result
-includes `revision` and a cursor tied to that snapshot. To edit or delete
+`profile: "questions"` or `profile: "discussion"`. Use
+`target_type: "card"` with a Card ID, or pass its concrete type.
+For planning Q&A, `qa_filter` accepts `asked_by` and the answer state
+`answered`, `unanswered` or `open`. Continue with the same filter and
+the returned cursor. The revision represents the whole thread.
+Read one poll by its comment ID with `target_type: "choice_comment"` and
+`profile: "choice_responses"`. It returns the poll, response count,
+Card reference and current discussion revision.
+
+To edit or delete
 your own Card comment, use `comment_edit` or `comment_delete` as
 `message_type`, with `comment_id` and the current `expected_revision`.
 An edit takes `body` and returns the saved record. A deletion returns
 `deleted_comment_id`. Both return the new `thread_revision`. Retry an
 identical mutation with its original `request_id` for exact replay.
+[Conversation field mappings](contracts/schema_diff.md#questions-and-discussion).
 
 ## Spec authoring
 
