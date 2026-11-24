@@ -2591,6 +2591,9 @@ FILE_DELTAS = {
     ("community", "frontend/tests/e2e/lineage-without-sprints.spec.ts"): (
         "K03/K04/K17/A1-11", "Exercise the board activation and revision probes while retaining the lineage navigation and read-side assertions.",
     ),
+    ("community", "frontend/tests/e2e/onboarding.spec.ts"): (
+        "K01/A62", "Assert the accessible welcome heading, live announcement and all four onboarding slides before dismissal.",
+    ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",
     ),

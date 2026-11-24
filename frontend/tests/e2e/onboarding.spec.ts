@@ -30,7 +30,8 @@ test.describe('OnboardingModal — TS-1 first-time user', () => {
     const modal = page.getByTestId('onboarding-modal');
     await expect(modal).toBeVisible();
     await expect(modal).toHaveAttribute('data-slide', '1');
-    await expect(page.getByText('Welcome to')).toBeVisible();
+    await expect(modal.getByRole('heading', { name: 'Welcome to Okto Pulse', exact: true })).toBeVisible();
+    await expect(modal.getByRole('status')).toHaveText('Slide 1 of 4: Welcome to Okto Pulse');
   });
 });
 
@@ -67,7 +68,7 @@ test.describe('OnboardingModal — TS-7 keyboard navigation', () => {
 });
 
 test.describe('OnboardingModal — TS-10 dismissal paths', () => {
-  test('"Get started" CTA on slide 3 sets flag + fires CustomEvent', async ({ page }) => {
+  test('"Get started" CTA on slide 4 sets flag + fires CustomEvent', async ({ page }) => {
     await clearStorage(page);
     await page.goto(TERMS_URL);
     await page.evaluate(() => {
@@ -77,9 +78,14 @@ test.describe('OnboardingModal — TS-10 dismissal paths', () => {
         () => ((window as any).__onboardingEvents += 1),
       );
     });
-    await page.getByTestId('onboarding-primary-cta').click(); // -> slide 2
-    await page.getByTestId('onboarding-primary-cta').click(); // -> slide 3
-    await page.getByTestId('onboarding-primary-cta').click(); // Get started
+    const modal = page.getByTestId('onboarding-modal');
+    const primary = modal.getByTestId('onboarding-primary-cta');
+    for (const slide of ['2', '3', '4']) {
+      await expect(primary).toHaveText('Next →');
+      await primary.click();
+      await expect(modal).toHaveAttribute('data-slide', slide);
+    }
+    await modal.getByRole('button', { name: 'Get started', exact: true }).click();
 
     await expect(page.getByTestId('onboarding-modal')).toHaveCount(0);
     const flag = await page.evaluate((key) => localStorage.getItem(key), FLAG);
@@ -109,6 +115,7 @@ test.describe('OnboardingModal — TS-10 dismissal paths', () => {
   test('Esc key sets flag + fires CustomEvent', async ({ page }) => {
     await clearStorage(page);
     await page.goto(TERMS_URL);
+    await expect(page.getByTestId('onboarding-primary-cta')).toBeFocused();
     await page.evaluate(() => {
       (window as any).__onboardingEvents = 0;
       window.addEventListener(

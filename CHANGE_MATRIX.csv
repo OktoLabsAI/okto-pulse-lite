@@ -5591,7 +5591,7 @@ files:community:frontend/tests/e2e/installed-delivery.spec.ts,community,frontend
 files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts,community,frontend/tests/e2e/kg-canvas-auto-update.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/kg-health.spec.ts,community,frontend/tests/e2e/kg-health.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,MODIFY,K03/K04/K17/A1-11,Exercise the board activation and revision probes while retaining the lineage navigation and read-side assertions.
-files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,MODIFY,K01/A62,"Assert the accessible welcome heading, live announcement and all four onboarding slides before dismissal."
 files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,MODIFY,M05,Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.
 files:community:frontend/tests/fixtures/architecture-canvas.html,community,frontend/tests/fixtures/architecture-canvas.html,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/tests/fixtures/architecture-canvas.tsx,community,frontend/tests/fixtures/architecture-canvas.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9887,7 +9887,7 @@ frontend_test_files:community:frontend/tests/e2e/installed-delivery.spec.ts,comm
 frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts,community,frontend/tests/e2e/kg-canvas-auto-update.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/kg-health.spec.ts,community,frontend/tests/e2e/kg-health.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts,community,frontend/tests/e2e/lineage-without-sprints.spec.ts,,MODIFY,K03/K04/K17/A1-11,Exercise the board activation and revision probes while retaining the lineage navigation and read-side assertions.
-frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts,community,frontend/tests/e2e/onboarding.spec.ts,,MODIFY,K01/A62,"Assert the accessible welcome heading, live announcement and all four onboarding slides before dismissal."
 frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts,community,frontend/tests/e2e/readiness-persisted.spec.ts,,MODIFY,M05,Open persisted readiness through the existing Details control and verify scope denial at the Delivery summary.
 frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts,community,frontend/tests/unit/forceLayout.bench.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 frontend_test_files:community:frontend/tests/unit/forceLayout.test.ts,community,frontend/tests/unit/forceLayout.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation

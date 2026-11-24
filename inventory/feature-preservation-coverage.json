@@ -2,8 +2,8 @@
   "total_inventory": 30347,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26407,
-    "MODIFY": 3937,
+    "KEEP": 26405,
+    "MODIFY": 3939,
     "REMOVE": 3
   },
   "surfaces": {
@@ -25514,7 +25514,7 @@
       "evidence": []
     },
     "files:community:frontend/tests/e2e/onboarding.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
@@ -44251,7 +44251,7 @@
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
