@@ -37,7 +37,7 @@ jobs:
           SUITE: ${{ matrix.suite }}
         run: |
           python -m pip install uv
-          uv run --locked --extra dev pytest -x -v --tb=short -m 'not e2e and not stress' "$SUITE"
+          uv run --locked --extra dev python -m pytest -x -v --tb=short -m 'not e2e and not stress' "$SUITE"
 
   build-verify:
     name: Verify the frontend, installed wheel and container
