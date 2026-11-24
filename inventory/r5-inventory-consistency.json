@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "c6893d54ffd352ef4b7578e1d48cf76112f5fba19d8654cab1cee55bce8ae1ce",
+  "matrix_sha256": "62f9f17aa0f3f8b21b66b0132407e327a6a879208d97efd67f03a83ee5fb34a1",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,22 +34,22 @@
   },
   "matrix_rows": 30338,
   "matrix_dispositions": {
-    "KEEP": 26450,
-    "MODIFY": 3885,
+    "KEEP": 26442,
+    "MODIFY": 3893,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 845,
-    "KEEP": 2189,
+    "MODIFY": 865,
+    "KEEP": 2185,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 93,
+  "distinct_evidence_paths": 94,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "31dc1dee2fc32b22957de24bb8bba25ed5964788",
-  "rows_without_evidence_links": 27301,
+  "candidate_commit": "0c4031b92bc44477dde927dc5a434f6da77ef93d",
+  "rows_without_evidence_links": 27285,
   "installed_rest": {
-    "source_commit": "31dc1dee2fc32b22957de24bb8bba25ed5964788",
-    "wheel_sha256": "a40baf4c8af129152aea60da47bd01cf89b9c521dcd8867179e50e56d5fa1620",
+    "source_commit": "0c4031b92bc44477dde927dc5a434f6da77ef93d",
+    "wheel_sha256": "2f40425ed6487d07c2f7c0071f421d6dd2f6dbd11a1ce511ab351da8243d3f8a",
     "application_registrations": 457,
     "framework_registrations": {
       "GET:/docs": "swagger_ui_html",
@@ -64,11 +64,11 @@
     "total_registrations": 465,
     "rest_audit": {
       "path": "inventory/r5-a92-installed-rest-contract.json",
-      "sha256": "13e7e3df9b5c07a1984ae85a465769ba15a50a0e83fe56676e89dc8d4950d46d"
+      "sha256": "0be8d3ab3b194fb5ab1f3a1de8c08e1fd45018433bc80b85f9d5c994d030d1d3"
     },
     "mcp_audit": {
       "path": "inventory/r5-installed-mcp-crosswalk.json",
-      "sha256": "83e8a8e708ed740b7042124ded1f3ef2fca9b395ca401e3d669214b241230df7"
+      "sha256": "18eff0007f218fbe508d818955500a3de5ee943a9f6b5afec2e4c2ce0fa4d92b"
     }
   },
   "rejects_injected_inconsistencies": {

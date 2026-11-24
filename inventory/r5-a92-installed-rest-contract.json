@@ -1,7 +1,7 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "93ee4ac073e75255679241b748db5716d43e7851473784a14e4debb28a29cdaa",
+  "installed_openapi_canonical_sha256": "dde86afedcedd5b109262f32496a61641721dd3cd6e5d67b9db416beafe28b1e",
   "baseline_route_registrations": 425,
   "installed_route_registrations": 457,
   "framework_registrations": {
@@ -142,6 +142,17 @@
       "disposition": "MODIFY",
       "authority": "M02/R08/K17"
     },
+    "GET:/api/v1/refinements/{refinement_id}/research-decisions": {
+      "pointers": [
+        "/description",
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17/A1-04"
+    },
     "GET:/api/v1/specs/{spec_id}/quality-assessments": {
       "pointers": [
         "/parameters",
@@ -182,7 +193,7 @@
     }
   },
   "baseline_schema_count": 729,
-  "installed_schema_count": 806,
+  "installed_schema_count": 807,
   "added_schemas": [
     "AbortConsolidationResponse",
     "AbortSessionBody",
@@ -260,6 +271,7 @@
     "ReflectiveQueryResponse",
     "ReflectiveQueryRetrieval",
     "RelatedContextResponse",
+    "ResearchDecisionListResponse",
     "ScopeProgressItemView",
     "ScopeProgressMetric",
     "ScopeProgressResponse",
@@ -331,6 +343,105 @@
           "pointer": "/properties/conclusion/description",
           "before": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes.",
           "after": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+        }
+      ]
+    },
+    "DeriveIdeationSpecRequest": {
+      "authority": "M02/R08/K09/K17/A1-10",
+      "fields": [
+        {
+          "pointer": "/properties/architecture_design_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Design Ids"
+          }
+        },
+        {
+          "pointer": "/properties/architecture_propagation_mode",
+          "after": {
+            "type": "string",
+            "title": "Architecture Propagation Mode",
+            "default": "copy"
+          }
+        },
+        {
+          "pointer": "/properties/mockup_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Ids"
+          }
+        }
+      ]
+    },
+    "DeriveSpecKnowledgeRequest": {
+      "authority": "M02/R08/K09/K17/A1-10",
+      "fields": [
+        {
+          "pointer": "/description",
+          "before": "Governed refinement derivation; unknown historical fields are rejected.",
+          "after": "Governed derivation with optional native architecture and mockup selection."
+        },
+        {
+          "pointer": "/properties/architecture_design_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Design Ids"
+          }
+        },
+        {
+          "pointer": "/properties/architecture_propagation_mode",
+          "after": {
+            "type": "string",
+            "title": "Architecture Propagation Mode",
+            "default": "copy"
+          }
+        },
+        {
+          "pointer": "/properties/mockup_ids",
+          "after": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Ids"
+          }
         }
       ]
     },
@@ -449,6 +560,26 @@
               }
             ],
             "title": "Evaluated Rule Count"
+          }
+        }
+      ]
+    },
+    "ResearchDecisionWriteRequest": {
+      "authority": "M02/R08/K17/A1-04",
+      "fields": [
+        {
+          "pointer": "/properties/expected_refinement_version",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Refinement Version"
           }
         }
       ]
@@ -807,7 +938,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "31dc1dee2fc32b22957de24bb8bba25ed5964788",
-  "wheel_sha256": "a40baf4c8af129152aea60da47bd01cf89b9c521dcd8867179e50e56d5fa1620",
+  "wheel_source_commit": "0c4031b92bc44477dde927dc5a434f6da77ef93d",
+  "wheel_sha256": "2f40425ed6487d07c2f7c0071f421d6dd2f6dbd11a1ce511ab351da8243d3f8a",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }
