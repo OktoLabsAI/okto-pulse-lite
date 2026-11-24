@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "1c3f9b5a58eb3fad963d3ae833108ad7e7d9001c97ff41a035ddcf94081eef10",
+  "matrix_sha256": "c6893d54ffd352ef4b7578e1d48cf76112f5fba19d8654cab1cee55bce8ae1ce",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,22 +34,22 @@
   },
   "matrix_rows": 30338,
   "matrix_dispositions": {
-    "KEEP": 26457,
-    "MODIFY": 3878,
+    "KEEP": 26450,
+    "MODIFY": 3885,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 836,
-    "KEEP": 2196,
+    "MODIFY": 845,
+    "KEEP": 2189,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 91,
+  "distinct_evidence_paths": 92,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "5968724067d60fbab5f6fe0bcb576f8d05411f13",
-  "rows_without_evidence_links": 27303,
+  "candidate_commit": "4ab3f1fc52b0ad94cf7bf7149a1ddc65e0ef0ff6",
+  "rows_without_evidence_links": 27301,
   "installed_rest": {
-    "source_commit": "85d739b10b11840e3261e4c655cb2c7ec6cb016b",
-    "wheel_sha256": "95e2f7090e69f2fcaf073ff0dd0bb8c16d36786e36b3eef0f0023ad4c0e68b08",
+    "source_commit": "4ab3f1fc52b0ad94cf7bf7149a1ddc65e0ef0ff6",
+    "wheel_sha256": "2b72d7837bfc34f90013c15d5b4628b0c6ede04550316c2304395d31fbcec685",
     "application_registrations": 457,
     "framework_registrations": {
       "GET:/docs": "swagger_ui_html",
@@ -63,12 +63,12 @@
     },
     "total_registrations": 465,
     "rest_audit": {
-      "path": "D:/tmp/r5q/inventory-audit-installed/rest.json",
-      "sha256": "53878ebe18c37fb4f3848f98a1efdeb7c72e74591fcc6ac22276e4c08c2ae637"
+      "path": "inventory/r5-a92-installed-rest-contract.json",
+      "sha256": "8d8a94a76dc5d246e138532a2d2f17cafb67a05498d70ef08c4bd38fa5727e21"
     },
     "mcp_audit": {
-      "path": "D:/tmp/r5q/inventory-audit-installed/mcp.json",
-      "sha256": "77ee3805350b33f5c08a4ad34aaf9209f6544d2efc632d078b2c1699cc32fc21"
+      "path": "inventory/r5-installed-mcp-crosswalk.json",
+      "sha256": "b2f76bf8d687741a129fb6cdc3bb8f9d9eab55b913426651711648a7859320ad"
     }
   },
   "rejects_injected_inconsistencies": {

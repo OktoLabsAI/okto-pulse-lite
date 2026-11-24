@@ -1,9 +1,21 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "3d043178e12c944f246271f036332adb81caa84992cdfd96014b07ed5cac690e",
+  "installed_openapi_canonical_sha256": "93ee4ac073e75255679241b748db5716d43e7851473784a14e4debb28a29cdaa",
   "baseline_route_registrations": 425,
   "installed_route_registrations": 457,
+  "framework_registrations": {
+    "GET:/docs": "swagger_ui_html",
+    "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
+    "GET:/openapi.json": "openapi",
+    "GET:/redoc": "redoc_html",
+    "HEAD:/docs": "swagger_ui_html",
+    "HEAD:/docs/oauth2-redirect": "swagger_ui_redirect",
+    "HEAD:/openapi.json": "openapi",
+    "HEAD:/redoc": "redoc_html"
+  },
+  "baseline_route_registrations_including_framework": 433,
+  "installed_route_registrations_including_framework": 465,
   "preserved_registrations_outside_openapi": [
     "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
   ],
@@ -60,6 +72,13 @@
       "authority": "DEFAULT KEEP",
       "identical_resolved_contract_sha256": "97237e0062fb75214231e32e962601347fd9182c0b27357d8961209b38c6c09d"
     },
+    "GET:/api/v1/cards/{card_id}/regression-scenario-candidates": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/M07/R08/K17"
+    },
     "GET:/api/v1/default-board-config/versions": {
       "pointers": [
         "/description",
@@ -67,6 +86,26 @@
       ],
       "disposition": "MODIFY",
       "authority": "M01/M02/R08/K17"
+    },
+    "GET:/api/v1/ideations/{ideation_id}/quality-assessments": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/ideations/{ideation_id}/quality-findings": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
     },
     "GET:/api/v1/kg/boards/{board_id}/contradictions": {
       "pointers": [
@@ -82,6 +121,46 @@
       ],
       "disposition": "MODIFY",
       "authority": "M14/R04"
+    },
+    "GET:/api/v1/refinements/{refinement_id}/quality-assessments": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/refinements/{refinement_id}/quality-findings": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/specs/{spec_id}/quality-assessments": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
+    },
+    "GET:/api/v1/specs/{spec_id}/quality-findings": {
+      "pointers": [
+        "/parameters",
+        "/responses/200/content/application~1json/schema/$ref",
+        "/responses/200/content/application~1json/schema/anyOf",
+        "/responses/200/content/application~1json/schema/title"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17"
     },
     "POST:/api/v1/boards/{board_id}/guidelines/import": {
       "pointers": [
@@ -103,7 +182,7 @@
     }
   },
   "baseline_schema_count": 729,
-  "installed_schema_count": 804,
+  "installed_schema_count": 806,
   "added_schemas": [
     "AbortConsolidationResponse",
     "AbortSessionBody",
@@ -170,6 +249,8 @@
     "NodeCandidate",
     "ProposeReconciliationResponse",
     "PublicEdgeCandidate",
+    "QualityKeysetPage_QualityAssessmentListItemResponse_",
+    "QualityKeysetPage_QualityFindingResponse_",
     "ReconciliationHint",
     "ReconciliationOperation",
     "ReflectiveQueryBody",
@@ -323,6 +404,119 @@
             },
             "type": "object",
             "title": "Proposed Metric Threshold Overrides"
+          }
+        }
+      ]
+    },
+    "RequestSemanticWaiverRequest": {
+      "authority": "M02/R08/A1-12",
+      "fields": [
+        {
+          "pointer": "/required",
+          "before": [
+            "metric_result_id",
+            "finding_id",
+            "receipt_id",
+            "justification",
+            "evidence_refs",
+            "expires_at",
+            "idempotency_key"
+          ],
+          "after": [
+            "metric_result_id",
+            "finding_id",
+            "receipt_id",
+            "justification",
+            "evidence_refs",
+            "idempotency_key"
+          ]
+        }
+      ]
+    },
+    "RequirementLintAssessmentInput": {
+      "authority": "M02/K17",
+      "fields": [
+        {
+          "pointer": "/properties/evaluated_rule_count",
+          "after": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evaluated Rule Count"
+          }
+        }
+      ]
+    },
+    "RetireGuidelineRequest": {
+      "authority": "M02/R08/A1-12",
+      "fields": [
+        {
+          "pointer": "/properties/retirement_id/anyOf",
+          "after": [
+            {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "pointer": "/properties/retirement_id/maxLength",
+          "before": 36
+        },
+        {
+          "pointer": "/properties/retirement_id/minLength",
+          "before": 1
+        },
+        {
+          "pointer": "/properties/retirement_id/type",
+          "before": "string"
+        },
+        {
+          "pointer": "/required",
+          "before": [
+            "retirement_id",
+            "reason",
+            "idempotency_key"
+          ],
+          "after": [
+            "reason",
+            "idempotency_key"
+          ]
+        }
+      ]
+    },
+    "ScenarioEvidenceExecutionRequest": {
+      "authority": "M02/R08/K15/K17",
+      "fields": [
+        {
+          "pointer": "/description",
+          "before": "Select a manifest or a locally registered runner, never execution code.",
+          "after": "Select a manifest, an inline replay, or a locally registered runner."
+        },
+        {
+          "pointer": "/properties/replay",
+          "after": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replay",
+            "description": "A JSON string containing a bounded local GET replay or a registered runner selector."
           }
         }
       ]
@@ -526,7 +720,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "4a3d2ea6b6a4259dd81ffa2191417905284fd203",
-  "wheel_sha256": "5bb3a3be6e3d090557aef0f3b5969ca3526a0696b03422083248ef1926d24776",
+  "wheel_source_commit": "4ab3f1fc52b0ad94cf7bf7149a1ddc65e0ef0ff6",
+  "wheel_sha256": "2b72d7837bfc34f90013c15d5b4628b0c6ede04550316c2304395d31fbcec685",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }
