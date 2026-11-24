@@ -42703,7 +42703,8 @@
     "files:lite:tests/test_lite_mcp_projects.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-current-installed-mcp-suite.json"
+        "inventory/r5-current-installed-mcp-suite.json",
+        "inventory/r5-mcp-write-contract-coverage.json"
       ]
     },
     "files:lite:tests/test_lite_mcp_retire.py": {

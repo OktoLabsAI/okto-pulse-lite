@@ -148,5 +148,147 @@
       "mcp_read_and_database_row_match_winner": true
     },
     "storage": "Disposable SQLite test database with stub Knowledge Graph providers."
+  },
+  "discovery_relation_receipts_regression": {
+    "runtime_source_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+    "candidate_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "005aa456601040d02d4a9bbb32b8b301d7b1accc22191a403ef76d2f163299ec",
+      "wheel_sha256": "43474820bf05b1481e9fde49944cf75d03f63d2058abdea1408ba518f0240d0a",
+      "installed_member_count": 1486
+    },
+    "functional_passed_outside_checkout": 35,
+    "source_paths_match_runtime_commit": true,
+    "test_file_sha256": {
+      "tests/test_lite_completion.py": "bb5e98de31806332eb49b90cd2573c8df0391e59eb04baede6c3697bcb33f35e",
+      "tests/test_lite_mcp_allowed_transitions.py": "8afabc4b15e1484f51bf12f6a934a99393b5aefb8eedfab0e420643da886028b",
+      "tests/test_lite_mcp_board_directory.py": "f8b3d824d66394e467844b7e2d8832c5901d4e625673659c7a26e9375b271fdb",
+      "tests/test_lite_mcp_board_entities.py": "5e6bc93ef894d55c58886aa4426cdfb44dc3cda45aaf99d65bbf811f6e55c284",
+      "tests/test_lite_mcp_board_overview.py": "82a3d7c40fed040db737c6b8e9546e743419bbb186f92fe3ff4628449da0cd28",
+      "tests/test_lite_mcp_card_context.py": "66eee134e4f1e4299efd0b1698d864703c5fd6827ea9dde0531bfe9e95f224f9",
+      "tests/test_lite_mcp_card_reads.py": "f0e8d8258ac6ea53562c432842b69550b73dd68c00da262ff7d279c7f3652d1a",
+      "tests/test_lite_mcp_cards.py": "2ad4437ebc18838462ab7c5aaa92d23c210de8810e7de12b76adeb6e776cdf9a",
+      "tests/test_lite_mcp_corrections.py": "2f12d54b9189cb7bb11a8706b5df5a4c78f1a3bc3b6dda4a0a0da81f94b8f59e",
+      "tests/test_lite_mcp_discovery.py": "36e0c880988480d2187009a871a1db73ff0e2e20c62380dbe6636dc24e7d02bf",
+      "tests/test_lite_mcp_host.py": "fdd263a1667105510c03ea15d1edd250ffa944e53a344d3ea0192759bdbd08ab",
+      "tests/test_lite_mcp_knowledge.py": "cd2fb302d4b6c989c44284c32e5fdce5c43834ad3fc3b8ddd78b79915d426352",
+      "tests/test_lite_mcp_knowledge_detail.py": "f3bebc234f46f6cc5a91a801f28b9cc0bdad3f4f5c074466b57aa160d08b9e8a",
+      "tests/test_lite_mcp_knowledge_list.py": "4729899d3fd4dd8ac465e7afefbb9200c1b836112975e15607726a6b92e60e7f",
+      "tests/test_lite_mcp_messages.py": "8dda9dc2037d6c5c6972a0a2c5acc2f9b163d8e40c79b043119d1cf70ff679fe",
+      "tests/test_lite_mcp_planning_context.py": "4542a3c45bf9794e776f819981566fe7f5bd71b318531ccac2a61d83c8b4644b",
+      "tests/test_lite_mcp_planning_history.py": "f1ad5397d40e38ebcbac2bbedd7e6ea327c3bf95f5792d3096c9e19b277900f8",
+      "tests/test_lite_mcp_progress.py": "ca5e37e5f4d97c2c19a1dfef3e8dc70fd4df02433aff435b7c6fb1ce1a01f510",
+      "tests/test_lite_mcp_projects.py": "a94abd46fcd73211ba265b3aa094cd17ee01ff7607896a7e4501c6c32e7f13f3",
+      "tests/test_lite_mcp_resources.py": "13ee3bb46c2601e6361ff1066675ae96a177a1636021d736196ccb26dfc614f6",
+      "tests/test_lite_mcp_retire.py": "6bb5031e050062f63ce5966b5a30b8fbfdef21e932427cd928a47f49d012bb20",
+      "tests/test_lite_mcp_spec_children.py": "a58917bfaba5bcee80c82944f130fbb5179bc77328891bd0c7d720fb196fe068",
+      "tests/test_lite_mcp_spec_collections.py": "9d3419f8dd4dca2942dcd02f5ea5d6513e588f2eda834c8ab13a1ad1be4a6f6d",
+      "tests/test_lite_mcp_spec_detail.py": "af1dfbd52ff3b1a26075fb0100cd7805fbfa9a7fbc6e4527283fd915ba6e6258",
+      "tests/test_lite_mcp_spec_evaluations.py": "d0ec185c53612a99f0bda7bb51c02ee5b7ee550cf69f09f42242a2cf185e8d4b",
+      "tests/test_lite_mcp_specs.py": "221dd1fc6dd50cc088acbfa5ddc5b7c91df825a16fac3c228c460840edadeadd"
+    },
+    "shards": [
+      {
+        "passed": 8,
+        "cases": [
+          "tests/test_lite_mcp_allowed_transitions.py::test_lite_transition_discovery_preserves_registry_scope_and_policy",
+          "tests/test_lite_mcp_card_reads.py::test_card_detail_and_status_pages_preserve_native_scope_and_projection",
+          "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_knowledge_list.py::test_knowledge_list_preserves_native_metadata_and_revisioned_pages",
+          "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+          "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates",
+          "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+        ],
+        "junit_sha256": "47e67e68d651bf9c912d470fbc9c1ead239a9c4e7b28644730ea7aae474ffacd",
+        "shard": "group-1",
+        "origins": {
+          "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+          "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+        },
+        "log_sha256": "5e3de85cae51b82e809046e46369715becb4d71b11ccc9b652cced2514b7748d"
+      },
+      {
+        "passed": 13,
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_board_entities.py::test_native_board_lists_preserve_five_entity_filters_and_counts",
+          "tests/test_lite_mcp_card_context.py::test_card_context_preserves_native_profiles_and_one_snapshot",
+          "tests/test_lite_mcp_knowledge_detail.py::test_card_knowledge_detail_preserves_effective_assignments[drop]",
+          "tests/test_lite_mcp_knowledge_detail.py::test_card_knowledge_detail_preserves_effective_assignments[reference]",
+          "tests/test_lite_mcp_knowledge_detail.py::test_card_knowledge_detail_preserves_effective_assignments[snapshot]",
+          "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp",
+          "tests/test_lite_mcp_planning_history.py::test_planning_history_and_rest_snapshots_preserve_native_records",
+          "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+          "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+          "tests/test_lite_mcp_spec_detail.py::test_spec_detail_preserves_native_families_cards_and_policy_with_legacy_storage"
+        ],
+        "junit_sha256": "97ebf7d49519444fc1460103fdb83ab5657e90d785e4fee75eab6032c862e926",
+        "shard": "group-2",
+        "origins": {
+          "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+          "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+        },
+        "log_sha256": "2d8a4af4eacd7b756a4e6b69aee853cb58791f38fafa255135a461e022fb5b3f"
+      },
+      {
+        "passed": 14,
+        "cases": [
+          "tests/test_lite_mcp_board_directory.py::test_board_directory_preserves_native_memberships_and_binds_pages_to_credential",
+          "tests/test_lite_mcp_board_overview.py::test_board_overview_matches_native_totals_and_reads_only_requested_pages",
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+          "tests/test_lite_mcp_host.py::test_lite_admission_saturation_uses_the_public_error_contract",
+          "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "tests/test_lite_mcp_host.py::test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "tests/test_lite_mcp_host.py::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources",
+          "tests/test_lite_mcp_knowledge.py::test_missing_graph_query_port_keeps_typed_lite_error",
+          "tests/test_lite_mcp_planning_context.py::test_planning_context_matches_native_profiles_without_writes",
+          "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+          "tests/test_lite_mcp_spec_collections.py::test_native_spec_lists_keep_resolved_links_coverage_and_snapshot_pages",
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "initial_run": {
+          "passed": 13,
+          "cases": [
+            "tests/test_lite_mcp_board_directory.py::test_board_directory_preserves_native_memberships_and_binds_pages_to_credential",
+            "tests/test_lite_mcp_board_overview.py::test_board_overview_matches_native_totals_and_reads_only_requested_pages",
+            "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+            "tests/test_lite_mcp_host.py::test_lite_admission_saturation_uses_the_public_error_contract",
+            "tests/test_lite_mcp_host.py::test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+            "tests/test_lite_mcp_host.py::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+            "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+            "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources",
+            "tests/test_lite_mcp_knowledge.py::test_missing_graph_query_port_keeps_typed_lite_error",
+            "tests/test_lite_mcp_planning_context.py::test_planning_context_matches_native_profiles_without_writes",
+            "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+            "tests/test_lite_mcp_spec_collections.py::test_native_spec_lists_keep_resolved_links_coverage_and_snapshot_pages",
+            "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+          ],
+          "junit_sha256": "7630c1b89303ba0ec7d4b07849ae02e7588188388dd582a323bfb9ee67c1897f"
+        },
+        "protocol_retest": {
+          "passed": 1,
+          "cases": [
+            "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback"
+          ],
+          "junit_sha256": "d18adcfbb3025d628aa9ed2f9db1e89cfdf44f546f908866beea57ba6b3fa239",
+          "cause": "The external harness needed the committed contract fixtures for the schema comparison.",
+          "fixture_archive_sha256": "2b00f4df7f4a3fe532279c52a014381a1cf4cf6607f2687447f39d7d6bdf3ecb",
+          "log_sha256": "f0fd9f56f9b4158e01b09314b047a8ab58a0063c60ee5040ea522de9c64c035f"
+        },
+        "shard": "group-3",
+        "origins": {
+          "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+          "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+        },
+        "log_sha256": "ce65656d20e9a8f58a70d9cb130803b854dc3828cc7afc7cdc61b197fd70724b"
+      }
+    ]
   }
 }

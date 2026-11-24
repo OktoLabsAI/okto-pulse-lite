@@ -1,0 +1,1127 @@
+{
+  "scope": "The 15 installed writer contracts and passing current-wheel cases that invoke them. The branch requirements describe top-level fields and direct conditional requirements. The functional selection represents the tested paths in each writer.",
+  "authority": [
+    "A43",
+    "A46",
+    "A47",
+    "A68"
+  ],
+  "runtime_source_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+  "package_sha256": "43474820bf05b1481e9fde49944cf75d03f63d2058abdea1408ba518f0240d0a",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "installed_tool_total": 19,
+  "installed_writer_total": 15,
+  "functional_suite": "inventory/r5-current-installed-mcp-suite.json",
+  "writers": {
+    "pulse_card_save": {
+      "schema_sha256": "47253c61c950b6034a9c91ca90400612a4f8e3993491d046dbf6934879412752",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "card_type": [
+              "task"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "card_type": [
+              "task"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "card_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "card_type": [
+              "test"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "card_type": [
+              "test"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "card_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "card_type": [
+              "bug"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "card_type": [
+              "bug"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "card_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
+      ]
+    },
+    "pulse_criterion_save": {
+      "schema_sha256": "818543e66ae192437382920150303da2690eb279b21687febf3d6c53b5c85949",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "criterion_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_decision_save": {
+      "schema_sha256": "e6822b57949bac0aad9e591e6d87ac8d49054b4bfd32a82cd8fbf67730529769",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "decision_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_discovery_save": {
+      "schema_sha256": "5b91a5e687f5a20a8936807835a545fc82cdff038850f330b07a179233eb619b",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "kind": [
+              "story",
+              "ideation",
+              "refinement"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id"
+          ],
+          "conditional_requirements": [
+            {
+              "if": {
+                "required": [
+                  "entity_id"
+                ]
+              },
+              "requires": [
+                "expected_revision"
+              ]
+            }
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
+      ]
+    },
+    "pulse_knowledge_propose": {
+      "schema_sha256": "ea80765f6677536f696fcd60dab4e46654b4b6c15d3635bac68238487bf2e078",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources"
+      ]
+    },
+    "pulse_message_post": {
+      "schema_sha256": "9edf9ca5a5628cb67c1137ab6301e4bb6c5e769b66e4b1c7c6ac46881154fb4b",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "message_type": [
+              "comment"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "comment_edit"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "comment_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "comment_delete"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "comment_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "message_type": [
+              "question"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "message_type": [
+              "choice"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "answer"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "message_type": [
+              "answer"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp"
+      ]
+    },
+    "pulse_project_save": {
+      "schema_sha256": "de190a314c0c91eecf26d4982e7977bae86265dd8990952182d40f4c46218727",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {},
+          "required_subject_fields": []
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state"
+      ]
+    },
+    "pulse_relation_save": {
+      "schema_sha256": "2617c1d86f22566139634a5b19a19596a8ae1956555e14292762134f60467fe8",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "operation": [
+              "add",
+              "remove"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "source",
+            "target"
+          ],
+          "conditional_requirements": [
+            {
+              "if": {
+                "properties": {
+                  "relation_type": {
+                    "const": "link_task"
+                  }
+                }
+              },
+              "requires": [
+                "expected_card_revision",
+                "expected_edition"
+              ]
+            },
+            {
+              "if": {
+                "properties": {
+                  "relation_type": {
+                    "const": "precedes"
+                  },
+                  "source": {
+                    "properties": {
+                      "type": {
+                        "const": "spec"
+                      }
+                    }
+                  },
+                  "target": {
+                    "properties": {
+                      "type": {
+                        "const": "spec"
+                      }
+                    }
+                  }
+                }
+              },
+              "requires": [
+                "expected_edition"
+              ]
+            }
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+        "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+        "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions"
+      ]
+    },
+    "pulse_report_progress": {
+      "schema_sha256": "80211b20b6ed808c6d840f9a2d3f0cfcb6491504df7d2f2db27d9dd9932468d5",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision",
+            "expected_spec_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "card_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+        "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope"
+      ]
+    },
+    "pulse_requirement_save": {
+      "schema_sha256": "ddeecdbb037d71d08f241d61e9a165fc5931f3aeed31f8492a8fe5938408e0b2",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "functional"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "functional"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "technical"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "technical"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "business_rule"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "business_rule"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "api_contract"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "api_contract"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "integration"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "integration"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "observability"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "kind": [
+              "observability"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "requirement_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_resource_save": {
+      "schema_sha256": "23c9a6c691352660551a060e38f71ce14e029004112b7062e85091f9229b2b68",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "knowledge"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "diagram"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "resource_type": [
+              "mockup"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref",
+            "resource_id"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "attachment"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        },
+        {
+          "requires": [],
+          "selector_values": {
+            "resource_type": [
+              "attachment"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "scope_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+        "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance"
+      ]
+    },
+    "pulse_retire": {
+      "schema_sha256": "b9c088e001652ab53adda719b4901918ffcbd4cac948802a63cf2b289c5d57c4",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "archive",
+              "retire",
+              "restore"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "archive",
+              "retire",
+              "restore",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "archive",
+              "retire",
+              "restore",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates"
+      ]
+    },
+    "pulse_scenario_save": {
+      "schema_sha256": "4f8f77f46cc5b20e5533700d75e8549068f556e7a7f8fd3059d05622dc78a581",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id",
+            "scenario_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+        "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain"
+      ]
+    },
+    "pulse_spec_save": {
+      "schema_sha256": "605382a5a5f5a9cece2556a3426077cde91b53f08c0c8ada0f3cd907619666d0",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {},
+          "required_subject_fields": [
+            "board_id",
+            "spec_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+      ]
+    },
+    "pulse_transition": {
+      "schema_sha256": "1112ffe5a1adeacad917446881df9f64a8fc04c4314ff45343a979acb0e82bee",
+      "request_id_required_in_every_top_level_variant": true,
+      "optimistic_revision_requirements": [
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "revise",
+              "complete"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "revise",
+              "approve",
+              "complete",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "revise",
+              "approve",
+              "complete",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "evaluate",
+              "approve",
+              "revise",
+              "validate",
+              "start",
+              "complete",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "start",
+              "block",
+              "resume",
+              "validate",
+              "complete",
+              "revise",
+              "reopen",
+              "cancel"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "submit_evaluation"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref"
+          ]
+        },
+        {
+          "requires": [
+            "expected_revision"
+          ],
+          "selector_values": {
+            "action": [
+              "delete_evaluation"
+            ]
+          },
+          "required_subject_fields": [
+            "board_id",
+            "entity_ref",
+            "evaluation_id"
+          ]
+        }
+      ],
+      "direct_functional_cases": [
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+      ]
+    }
+  },
+  "project_distinct_edits": {
+    "passed": 1,
+    "cases": [
+      "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state"
+    ],
+    "junit_sha256": "65a7370a66b3479447fc16c66df9f9790e42607c168de08db6956b5c5491246a",
+    "test_file_sha256": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+    "origins": {
+      "core": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\core\\__init__.py",
+      "pulse_lite": "D:\\tmp\\r5-discovery-receipt-authority\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+    },
+    "observed": "Two differently keyed edits to the same Board revision yielded one stored receipt and one retryable project_revision_changed conflict. The current response and native SQLite row contain the winner's title or policy. The winning request replays its exact stored result."
+  },
+  "additional_relation_scope": "The existing native task link policy applies. The receipt also checks the current Card and each recorded impacted Spec. The fixture verifies refusal when Card read authority is absent and one unchanged stored receipt after an authorized retry.",
+  "acceptance_scope": "The evidence covers the selected paths across all writer families. The aggregate A46 and A47 rows remain partial."
+}

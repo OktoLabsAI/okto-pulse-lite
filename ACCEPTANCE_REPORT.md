@@ -2084,6 +2084,12 @@ adjacent paths. The installed public contract still contains 19 Lite tools
 and eight resources.
 [Discovery and relation receipt authority](inventory/r5-discovery-and-relation-receipt-authority.json).
 
+The installed MCP regression passed all 35 selected cases. The protocol
+case passed on retry after the harness received the committed schema fixtures. The tests exercise all 15 public writer families and the preserved
+read behavior. The write coverage report links each writer to its
+published revision requirements and selected passing cases.
+[Installed write contract coverage](inventory/r5-mcp-write-contract-coverage.json).
+
 On the installed wheel, simultaneous Board title and policy edits used the
 same revision and distinct request IDs. One edit produced a new revision and
 one stored receipt. The competing edit returned a retryable
