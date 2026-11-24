@@ -245,9 +245,7 @@
       "GET /api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions/{amendment_id}"
     ],
     "okto_pulse_get_analytics": [
-      "GET /api/v1/analytics/overview",
-      "GET /api/v1/boards/{board_id}/analytics/coverage/canonical",
-      "GET /api/v1/boards/{board_id}/analytics/delivery-intelligence"
+      "GET /api/v1/boards/{board_id}/analytics/metrics"
     ],
     "okto_pulse_get_architecture_design": [
       "GET /api/v1/architecture/{design_id}"
@@ -767,7 +765,7 @@
   "rest_ui_only_without_route_candidates": [],
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "1cdc0ee2e290ebf2a6c45f5155ed6806676a7651",
-  "wheel_sha256": "a15ffd288d676fbb227117050d2009535ac10b1dbaf12f3537d83c0843ff8c12",
+  "wheel_source_commit": "101e38b2ab9bfcade49092adbd0cda32efe0dc07",
+  "wheel_sha256": "4fb10ecf8b24e728f60d366dcdf773edf68f3a6d2b20d66ed46f7bad65325ed5",
   "scope": "Registry, schemas, crosswalk references and installed REST registration. No tool or REST handler dispatched."
 }
