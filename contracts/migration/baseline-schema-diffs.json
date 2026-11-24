@@ -10881,13 +10881,27 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "kg_generation_id",
-      "source_ref"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-cognitive-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/{board_id}/cognitive-readiness/clear"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "kg_generation_id": "body.kg_generation_id",
+      "source_ref": "body.source_ref"
+    },
+    "rest_result_mapping": {
+      "data": "Native verdict or ledger result in the REST response body"
+    },
+    "transport_rules": [
+      "Omit the generation selector to use the current generation. A supplied generation scopes the reopen.",
+      "Use the existing human REST control. The native MCP call returns human_control_required without changing state."
+    ]
   },
   "okto_pulse_kg_commit_consolidation": {
     "destination": "REST/UI-only",
@@ -11207,18 +11221,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "bug_id",
-      "evidence",
-      "evidence_refs",
-      "justification",
-      "reason_code",
-      "requested_action",
-      "revisit_at"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-cognitive-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "query.board_id",
+      "bug_id": "path.bug_id",
+      "evidence": "body.evidence",
+      "evidence_refs": "body.evidence_refs",
+      "justification": "body.justification",
+      "reason_code": "body.reason_code",
+      "requested_action": "body.requested_action",
+      "revisit_at": "body.revisit_at"
+    },
+    "rest_result_mapping": {
+      "data": "Native verdict or ledger result in the REST response body"
+    },
+    "transport_rules": [
+      "Supply board_id to require a match with the Bug's Board. Omitting it uses the Board resolved from the Bug.",
+      "Omitted or null evidence goes through the same native validation. The existing human REST control handles skip or no_action."
+    ]
   },
   "okto_pulse_kg_evaluate_cognitive_readiness": {
     "destination": "REST/UI-only",
@@ -12377,18 +12405,32 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "budget_units",
-      "deadline_ms",
-      "graph_layer",
-      "limit",
-      "max_iterations",
-      "min_confidence",
-      "nl_query"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-cognitive-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/boards/{board_id}/query/reflective"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "budget_units": "body.budget_units",
+      "deadline_ms": "body.deadline_ms",
+      "graph_layer": "body.graph_layer",
+      "limit": "body.limit",
+      "max_iterations": "body.max_iterations",
+      "min_confidence": "body.min_confidence",
+      "nl_query": "body.nl_query"
+    },
+    "rest_result_mapping": {
+      "data": "Native verdict or ledger result in the REST response body"
+    },
+    "transport_rules": [
+      "Use an active local credential assigned to the Board. The deadline may narrow the configured Board timeout.",
+      "The native retrieval and critic budget apply. Wall-clock and cache observations depend on the execution."
+    ]
   },
   "okto_pulse_kg_record_cognitive_skip": {
     "destination": "REST/UI-only",
@@ -12463,17 +12505,31 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "evidence_refs",
-      "justification",
-      "kg_generation_id",
-      "reason_code",
-      "revisit_at",
-      "source_ref"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-cognitive-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/kg/{board_id}/cognitive-readiness/skip"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "evidence_refs": "body.evidence_refs",
+      "justification": "body.justification",
+      "kg_generation_id": "body.kg_generation_id",
+      "reason_code": "body.reason_code",
+      "revisit_at": "body.revisit_at",
+      "source_ref": "body.source_ref"
+    },
+    "rest_result_mapping": {
+      "data": "Native verdict or ledger result in the REST response body"
+    },
+    "transport_rules": [
+      "Use the existing human REST control. The native MCP call returns human_control_required without changing state.",
+      "The native ledger retains reason, justification, evidence and revisit metadata. Technical debt prevents a skip."
+    ]
   },
   "okto_pulse_kg_schema_info": {
     "destination": "REST/UI-only",
@@ -12664,21 +12720,35 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "consolidation_session_id",
-      "evidence_refs",
-      "generated_candidate_decision_ids",
-      "item_id",
-      "kg_generation_id",
-      "outcome_type",
-      "promoted_formal_decision_ids",
-      "reason",
-      "status",
-      "summary_text"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-kg-cognitive-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "consolidation_session_id": "body.consolidation_session_id",
+      "evidence_refs": "body.evidence_refs",
+      "generated_candidate_decision_ids": "body.generated_candidate_decision_ids",
+      "item_id": "path.item_id",
+      "kg_generation_id": "path.kg_generation_id",
+      "outcome_type": "body.outcome_type",
+      "promoted_formal_decision_ids": "body.promoted_formal_decision_ids",
+      "reason": "body.reason",
+      "status": "body.status",
+      "summary_text": "body.summary_text"
+    },
+    "rest_result_mapping": {
+      "data": "Native verdict or ledger result in the REST response body"
+    },
+    "transport_rules": [
+      "Bind the Board, generation and item in the path. The authorized agent updates one item and receives the generation counts.",
+      "The native service validates summary_text for unsafe input and persists the structured outcome fields. Protected holds remain unchanged."
+    ]
   },
   "okto_pulse_kg_verify_grounding": {
     "destination": "REST/UI-only",

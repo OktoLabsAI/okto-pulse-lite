@@ -44,6 +44,9 @@ REST_SCHEMA_DELTAS = {
     "BoardSettings": ("M03/M08/R02", {
         "/properties/allow_agent_self_answering/default", "/properties/reviewer_separation_mode/default",
     }),
+    "BugCognitiveClosureEvaluateRequest": ("M02/M11/M14/R08/K17", {
+        "/properties/evidence/additionalProperties", "/properties/evidence/anyOf", "/properties/evidence/type",
+    }),
     "CardMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
     "DeliveryReportMove": ("M07/M08/R05", DELIVERY_DESCRIPTIONS),
     "DeriveIdeationSpecRequest": ("M02/R08/K09/K17/A1-10", DERIVATION_RESOURCE_PROPERTIES),

@@ -310,7 +310,10 @@ async def test_reflective_rest_matches_native_graph_loop(workflows):
         "relevance_score": 1.0,
         "embedding": registry.require_embedding_provider().encode(query),
     })
-    accepted_payload = {"nl_query": query, "max_iterations": 1, "budget_units": 1}
+    accepted_payload = {
+        "nl_query": query, "limit": 1, "min_confidence": 0.9, "graph_layer": "canonical",
+        "max_iterations": 1, "budget_units": 1,
+    }
     accepted = await client.post(path, headers=headers, json=accepted_payload)
     assert accepted.status_code == 200, accepted.text
     accepted_result = accepted.json()
@@ -397,7 +400,14 @@ async def test_cognitive_pending_rest_matches_native_validation_and_persists_one
     assert hold.status_code == 403 and hold.json()["detail"]["code"] == "human_only_reason_code"
     assert ledger.list_items("assigned", generation) == [first, protected]
 
-    request |= {"outcome_type": "relation_created", "evidence_refs": ["spec:proof"]}
+    request |= {
+        "outcome_type": "relation_created",
+        "reason": "Saved a verified relation",
+        "summary_text": "Verification complete",
+        "evidence_refs": ["spec:proof"],
+        "generated_candidate_decision_ids": ["candidate-1"],
+        "promoted_formal_decision_ids": ["decision-1"],
+    }
     updated = await client.patch(path, headers=headers, json=request)
     assert updated.status_code == 200, updated.text
     result = updated.json()
@@ -405,6 +415,9 @@ async def test_cognitive_pending_rest_matches_native_validation_and_persists_one
     assert persisted[second.item_id] == protected
     assert persisted[first.item_id].outcome_type == result["item"]["outcome_type"] == "relation_created"
     assert result["item"]["evidence_refs"] == list(persisted[first.item_id].evidence_refs) == ["spec:proof"]
+    assert persisted[first.item_id].reason == request["reason"]
+    for field in ("generated_candidate_decision_ids", "promoted_formal_decision_ids"):
+        assert result["item"][field] == list(getattr(persisted[first.item_id], field)) == request[field]
     assert persisted[first.item_id].updated_by_agent_id == result["item"]["updated_by_agent_id"] == "kg-agent"
     native = json.loads(await tool.fn(board_id="assigned", kg_generation_id=generation, item_id=first.item_id, **request))
     for projection in (result, native):

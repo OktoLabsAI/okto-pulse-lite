@@ -391,12 +391,13 @@ class GetLineageGraphUseCase:
 @dataclass(frozen=True)
 class EvaluateBugCognitiveClosureByBugIdCommand:
     bug_id: str
-    evidence: dict[str, Any]
+    evidence: dict[str, Any] | None
     requested_action: str
     reason_code: str | None
     justification: str | None
     evidence_refs: list[str] | None
     revisit_at: str | None
+    expected_board_id: str | None = None
 
 
 class EvaluateBugCognitiveClosureByBugIdUseCase:
@@ -414,7 +415,7 @@ class EvaluateBugCognitiveClosureByBugIdUseCase:
 
         card = await uow.services.cards.get_card(command.bug_id)
         board_id = getattr(card, "board_id", None) if card is not None else None
-        if not board_id:
+        if not board_id or (command.expected_board_id is not None and board_id != command.expected_board_id):
             raise BugNotFoundError(command.bug_id)
         if await load_accessible_board(uow, board_id, actor) is None:
             raise BugNotFoundError(command.bug_id)

@@ -240,7 +240,10 @@ async def test_rest_bug_evaluation_matches_native_mcp_verdict(tmp_path, db_facto
     monkeypatch.setattr(cognitive_readiness, "_readiness_service", lambda: CognitiveReadinessService(store))
 
     async with db_factory() as db:
-        db.add(Board(id=board, name="Bug verdict", owner_id=actor, realm_id=LOCAL_REALM_ID))
+        db.add_all([
+            Board(id=board, name="Bug verdict", owner_id=actor, realm_id=LOCAL_REALM_ID),
+            Board(id="foreign-board", name="Other Board", owner_id=actor, realm_id=LOCAL_REALM_ID),
+        ])
         db.add(Card(id=UUID_A, board_id=board, title="Closed Bug", created_by=actor,
                     status="done", card_type="bug"))
         await db.flush()
@@ -267,11 +270,29 @@ async def test_rest_bug_evaluation_matches_native_mcp_verdict(tmp_path, db_facto
     app.include_router(router, prefix="/api/v1")
     app.dependency_overrides[require_user] = lambda: actor
     app.dependency_overrides[get_unit_of_work] = _rest_uow
-    response = TestClient(app).post(
-        f"/api/v1/bugs/{UUID_A}/cognitive-closure/evaluate", json={"evidence": GOOD_EVIDENCE},
-    )
-    assert response.status_code == 200, response.text
-    assert response.json() == legacy
+    route = f"/api/v1/bugs/{UUID_A}/cognitive-closure/evaluate"
+    no_evidence = json.loads(await command.fn(board_id=board, bug_id=UUID_A, evidence=None))
+    with TestClient(app) as client:
+        for params in ({}, {"board_id": board}):
+            response = client.post(route, params=params, json={"evidence": GOOD_EVIDENCE})
+            assert response.status_code == 200, response.text
+            assert response.json() == legacy
+
+        missing = client.post(route.replace(UUID_A, "absent"), json={"evidence": GOOD_EVIDENCE})
+        wrong_board = client.post(
+            route, params={"board_id": "foreign-board"}, json={"evidence": GOOD_EVIDENCE},
+        )
+        assert wrong_board.status_code == missing.status_code == 404
+        assert wrong_board.json()["detail"]["code"] == missing.json()["detail"]["code"] == "bug_not_found"
+
+        omitted = client.post(route, params={"board_id": board}, json={})
+        explicit_null = client.post(route, params={"board_id": board}, json={"evidence": None})
+        assert omitted.status_code in (200, 400), omitted.text
+        assert omitted.status_code == explicit_null.status_code, explicit_null.text
+        if omitted.status_code == 200:
+            assert omitted.json() == explicit_null.json() == no_evidence
+        else:
+            assert omitted.json()["detail"] == explicit_null.json()["detail"] == no_evidence
     assert legacy["blocking"] is True
     assert legacy["readiness_effect"] == "blocking_technical"
     assert legacy["precedence_explanation"]["tier"] == "canonical_debt_open"

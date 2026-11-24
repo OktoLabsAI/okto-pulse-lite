@@ -2,8 +2,8 @@
   "total_inventory": 30342,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26428,
-    "MODIFY": 3911,
+    "KEEP": 26424,
+    "MODIFY": 3915,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2240,9 +2240,10 @@
       ]
     },
     "api_routes:community:POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/bugs/{bug_id}/learning-captures": {
@@ -2483,13 +2484,15 @@
     "api_routes:community:POST:/api/v1/kg/{board_id}/cognitive-readiness/clear": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/kg/{board_id}/cognitive-readiness/skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/metrics/local/events": {
@@ -2974,7 +2977,8 @@
     "api_routes:lite:PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "api_routes:lite:PATCH:/api/v1/me/agent-profile": {
@@ -3071,7 +3075,8 @@
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/query/reflective": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/__init__.py": {
@@ -4184,7 +4189,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/bug_cognitive_closure.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/cards.py": {
       "disposition": "MODIFY",
@@ -5298,7 +5305,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/operational_rest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/permission_preset_reconciliation.py": {
       "disposition": "MODIFY",
@@ -26994,7 +27003,9 @@
     },
     "files:community:src/okto_pulse/community/api/bug_cognitive_closure.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/cards.py": {
       "disposition": "MODIFY",
@@ -33807,7 +33818,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/operational_rest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/permission_preset_reconciliation.py": {
       "disposition": "MODIFY",
@@ -37690,7 +37703,9 @@
     },
     "files:core:tests/test_bug_evaluate_s2.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-cognitive-field-parity.json"
+      ]
     },
     "files:core:tests/test_bug_flow_doc_reconciliation.py": {
       "disposition": "MODIFY",
@@ -38048,7 +38063,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-kg-learning-capture-readiness-list.json"
+        "inventory/r5-kg-learning-capture-readiness-list.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "files:core:tests/test_cognitive_action_center_s3_1.py": {
@@ -49802,7 +49818,8 @@
     "mcp_tools:core:okto_pulse_kg_clear_cognitive_skip": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_commit_consolidation": {
@@ -49822,7 +49839,8 @@
     "mcp_tools:core:okto_pulse_kg_evaluate_bug_cognitive_closure": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_evaluate_cognitive_readiness": {
@@ -49972,13 +49990,15 @@
     "mcp_tools:core:okto_pulse_kg_query_reflective": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_record_cognitive_skip": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_schema_info": {
@@ -49998,7 +50018,8 @@
     "mcp_tools:core:okto_pulse_kg_update_cognitive_pending_item": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_kg_verify_grounding": {
@@ -78776,9 +78797,10 @@
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_clear_reopen": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_list_enforcement_annotation": {
@@ -78795,9 +78817,10 @@
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_mcp_skip_parity": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_metrics_bounded": {
@@ -78819,9 +78842,10 @@
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_skip_400_revisit_required": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-core-qualification-reconciliation.json"
+        "inventory/r5-retained-core-qualification-reconciliation.json",
+        "inventory/r5-kg-cognitive-field-parity.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_rest_s3_3.py#test_rest_skip_409_by_dlq_no_write": {

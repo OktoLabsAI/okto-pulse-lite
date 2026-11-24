@@ -151,6 +151,9 @@ UI_DELTA_SYMBOLS = {
 }
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_cognitive_action_center_rest_s3_3.py": {
+        "test_rest_clear_reopen", "test_rest_mcp_skip_parity", "test_rest_skip_400_revisit_required",
+    },
     "tests/test_grafx_composed_store_reads.py": {
         "test_rest_supersedence_uses_real_core_routed_store_and_native_engine",
     },
@@ -757,6 +760,16 @@ KG_COGNITIVE_UPDATE_REST = (
     "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
 )
 KG_AGENT_WORKFLOW_AUTHORITY = "M02/M11/M14/R08/K15/K17"
+KG_COGNITIVE_FIELD_EVIDENCE = "inventory/r5-kg-cognitive-field-parity.json"
+KG_COGNITIVE_FIELD_TOOLS = frozenset({
+    "kg_clear_cognitive_skip", "kg_evaluate_bug_cognitive_closure", "kg_query_reflective",
+    "kg_record_cognitive_skip", "kg_update_cognitive_pending_item",
+})
+KG_BUG_COGNITIVE_REST = "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate"
+KG_BUG_COGNITIVE_DELTA = (
+    "M02/M11/M14/R08/K17",
+    "Bind the optional native Board selector to the Bug's actual Board and accept nullable evidence before native validation.",
+)
 AGENT_MENTIONS_REST = "GET:/api/v1/boards/{board_id}/me/mentions"
 AGENT_MENTIONS_SEEN_REST = "POST:/api/v1/boards/{board_id}/me/mentions/seen"
 AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary"
@@ -1971,8 +1984,8 @@ VERIFIED_REST_DESTINATIONS = {
         "tests/test_kg_agent_workflows_rest.py::test_cognitive_pending_rest_matches_native_validation_and_persists_one_item",
     ),
     "kg_evaluate_bug_cognitive_closure": (
-        ("POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate",),
-        "Bug evaluation through the shared verdict service and Board scope resolved from the Bug",
+        (KG_BUG_COGNITIVE_REST,),
+        "Bug evaluation through the shared verdict service with a native Board scope check and nullable evidence",
         "upstream/core/tests/test_bug_evaluate_s2.py::test_rest_bug_evaluation_matches_native_mcp_verdict",
     ),
     "kg_evaluate_cognitive_readiness": (
@@ -2861,7 +2874,13 @@ FILE_DELTAS = {
         "M02/R08/K09/K15/K17/A1-08", "Compare native inline and reference attachments with the retained multipart writer and downloader.",
     ),
     ("core", "tests/test_bug_evaluate_s2.py"): (
-        "M02/M11/R08/K17", "Compare the retained REST and native MCP Bug evaluation verdict on the same persisted debt and pending item.",
+        KG_BUG_COGNITIVE_DELTA[0], "Compare the native Bug evaluation verdict, expected Board scope and omitted or null evidence.",
+    ),
+    ("core", "src/okto_pulse/core/application/use_cases/operational_rest.py"): (
+        f"M01/{KG_BUG_COGNITIVE_DELTA[0]}", KG_BUG_COGNITIVE_DELTA[1],
+    ),
+    ("community", "src/okto_pulse/community/api/bug_cognitive_closure.py"): (
+        f"M01/{KG_BUG_COGNITIVE_DELTA[0]}", KG_BUG_COGNITIVE_DELTA[1],
     ),
     ("community", "src/okto_pulse/community/adapters/health_route_observation.py"): (
         "M01/K15/K17", "Cap the remaining worker budget at the existing route observation deadline after clock rounding.",
@@ -2882,7 +2901,8 @@ FILE_DELTAS = {
         "M02/M11/R08/K15/K17", "Compare signed-source preview, standalone capture and durable history with the native MCP handlers.",
     ),
     ("core", "tests/test_cognitive_action_center_rest_s3_3.py"): (
-        "M02/M11/R08/K17", "Seed valid cognitive ledger rows and verify skip, reopen, debt protection and filtered REST/MCP verdicts.",
+        "M02/M11/R08/K17",
+        "Verify skip and reopen on the selected generation, debt protection, native MCP mutation refusals and filtered verdicts.",
     ),
     ("core", "tests/test_mcp_mockups_copy_lists_board_scope.py"): (
         "M02/R08/K09/K17/A1-09", "Compare retained snapshot fields and verify source annotations and governed copies across Board boundaries. Register the test Resource Gate adapter with each seeded scope for mixed Core and Lite runs.",
@@ -3596,6 +3616,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {CONSOLIDATION_FIELD_EVIDENCE}"
         if name in KG_QUERY_FIELD_TOOLS:
             verification += f"; {KG_QUERY_FIELD_EVIDENCE}"
+        if name in KG_COGNITIVE_FIELD_TOOLS:
+            verification += f"; {KG_COGNITIVE_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,
@@ -3759,6 +3781,9 @@ def apply_source_delta(entry: dict) -> None:
         return
     if entry["id"] == SCENARIO_EXECUTION_ROUTE_ID:
         entry.update(disposition="MODIFY", authority=SCENARIO_REPLAY_DELTA[0], justification=SCENARIO_REPLAY_DELTA[1])
+        return
+    if entry["id"] == f"api_routes:community:{KG_BUG_COGNITIVE_REST}":
+        entry.update(disposition="MODIFY", authority=KG_BUG_COGNITIVE_DELTA[0], justification=KG_BUG_COGNITIVE_DELTA[1])
         return
     edition, path = entry["repository"], entry["path"]
     if entry["id"].startswith("ui_components:") and path in UI_DELTA_SYMBOLS:

@@ -109,7 +109,7 @@ async def list_learning_captures(
 class BugCognitiveClosureEvaluateRequest(BaseModel):
     """api_8c29ce5d request: evidence, requested_action, optional revisit_at."""
 
-    evidence: dict[str, Any] = Field(default_factory=dict)
+    evidence: dict[str, Any] | None = Field(default_factory=dict)
     requested_action: str = "evaluate"
     reason_code: str | None = None
     justification: str | None = None
@@ -126,6 +126,7 @@ async def evaluate_bug_cognitive_closure_endpoint(
     payload: BugCognitiveClosureEvaluateRequest,
     db: PulseUnitOfWork = Depends(get_unit_of_work),
     actor: str = Depends(require_user),
+    board_id: str | None = None,
 ) -> dict[str, Any]:
     try:
         result = await EvaluateBugCognitiveClosureByBugIdUseCase().execute(
@@ -137,6 +138,7 @@ async def evaluate_bug_cognitive_closure_endpoint(
                 payload.justification,
                 payload.evidence_refs,
                 payload.revisit_at,
+                expected_board_id=board_id,
             ),
             actor=RESTAdapterContract.actor(actor),
             uow=db,

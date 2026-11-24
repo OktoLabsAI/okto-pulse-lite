@@ -288,10 +288,13 @@ async def test_rest_skip_400_revisit_required(tmp_path, db_factory, monkeypatch)
             board,
             CognitiveSkipRequest(
                 source_ref=f"bug:{UUID_A}", reason_code="path_b_pending", revisit_at=FUTURE,
+                kg_generation_id=gen,
             ),
             _uow(db), actor="u",
         )
     assert out["classification"] == "revisit_required" and out["revisit_at"] == FUTURE
+    current, = store.list_items(board, gen)
+    assert current.item_id == out["item_id"] and current.revisit_at == FUTURE
 
 
 # ---------------------------------------------------------------------------
@@ -304,20 +307,26 @@ async def test_rest_clear_reopen(tmp_path, db_factory, monkeypatch):
     board, gen = "ac3-clear", "gen-1"
     await _board(db_factory, board, owner_id="rest-user")
     store = CognitiveConsolidationItemStore(base_dir=tmp_path)
-    _seed_items(store, board, gen, [
-        {"source_ref": f"bug:{UUID_A}", "status": CognitiveItemStatus.SKIPPED.value,
-         "reason_code": "trivial_fix"},
-    ])
+    seed = [{"source_ref": f"bug:{UUID_A}", "status": CognitiveItemStatus.SKIPPED.value,
+             "reason_code": "trivial_fix"}]
+    _seed_items(store, board, gen, seed)
+    _seed_items(store, board, "gen-2", seed)
+    other_items = store.list_items(board, "gen-2")
     _use_store(monkeypatch, store)
     async with db_factory() as db:
         out = await clear_cognitive_skip_endpoint(
-            board, CognitiveClearRequest(source_ref=f"bug:{UUID_A}"), _uow(db), actor="rest-user",
+            board, CognitiveClearRequest(source_ref=f"bug:{UUID_A}", kg_generation_id=gen),
+            _uow(db), actor="rest-user",
         )
     assert set(out.keys()) == CLEAR_KEYS
     assert out["status"] == CognitiveItemStatus.PENDING.value
     assert out["reason_code"] is None
     assert out["readiness_effect"] == "blocking_cognitive"
     assert out["actor"] == "rest-user"
+    current, = store.list_items(board, gen)
+    assert current.item_id == out["item_id"] and current.status == out["status"]
+    assert current.reason_code is None
+    assert store.list_items(board, "gen-2") == other_items
 
 
 @pytest.mark.asyncio
@@ -488,6 +497,14 @@ async def test_rest_mcp_skip_parity(tmp_path, db_factory, monkeypatch):
     assert mcp["code"] == "human_control_required"
     assert mcp["details"]["mutation_allowed"] is False
     assert mcp["details"]["state_changed"] is False
+    clear = await mcp_server.mcp.get_tool("okto_pulse_kg_clear_cognitive_skip")
+    refused = json.loads(await clear.fn(board_id=board, source_ref=f"bug:{UUID_A}", kg_generation_id=gen))
+    assert refused["code"] == "human_control_required"
+    assert refused["details"]["mutation_allowed"] is refused["details"]["state_changed"] is False
+    assert {item.source_ref: item.status for item in store.list_items(board, gen)} == {
+        f"bug:{UUID_A}": CognitiveItemStatus.SKIPPED.value,
+        f"bug:{UUID_B}": CognitiveItemStatus.PENDING.value,
+    }
 
 
 @pytest.mark.asyncio

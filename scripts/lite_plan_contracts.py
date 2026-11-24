@@ -35,6 +35,8 @@ from lite_baseline_matrix import (
     CONSOLIDATION_REST,
     KG_QUERY_FIELD_EVIDENCE,
     KG_QUERY_FIELD_TOOLS,
+    KG_COGNITIVE_FIELD_EVIDENCE,
+    KG_COGNITIVE_FIELD_TOOLS,
     STRUCTURED_SPEC_FIELD_EVIDENCE,
     STRUCTURED_SPEC_FIELD_TOOLS,
     PLANNING_FIELD_EVIDENCE,
@@ -4018,6 +4020,45 @@ def kg_query_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def kg_cognitive_field_mapping(name: str, before: set[str]) -> dict:
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    method, path = routes[0].split(":", 1)
+    rules = {
+        "kg_clear_cognitive_skip": [
+            "Omit the generation selector to use the current generation. A supplied generation scopes the reopen.",
+            "Use the existing human REST control. The native MCP call returns human_control_required without changing state.",
+        ],
+        "kg_evaluate_bug_cognitive_closure": [
+            "Supply board_id to require a match with the Bug's Board. Omitting it uses the Board resolved from the Bug.",
+            "Omitted or null evidence goes through the same native validation. The existing human REST control handles skip or no_action.",
+        ],
+        "kg_query_reflective": [
+            "Use an active local credential assigned to the Board. The deadline may narrow the configured Board timeout.",
+            "The native retrieval and critic budget apply. Wall-clock and cache observations depend on the execution.",
+        ],
+        "kg_record_cognitive_skip": [
+            "Use the existing human REST control. The native MCP call returns human_control_required without changing state.",
+            "The native ledger retains reason, justification, evidence and revisit metadata. Technical debt prevents a skip.",
+        ],
+        "kg_update_cognitive_pending_item": [
+            "Bind the Board, generation and item in the path. The authorized agent updates one item and receives the generation counts.",
+            "The native service validates summary_text for unsafe input and persists the structured outcome fields. Protected holds remain unchanged.",
+        ],
+    }
+    fields = {field: f"body.{field}" for field in sorted(before)}
+    fields.update({field: f"path.{field}" for field in before if f"{{{field}}}" in path})
+    if name == "kg_evaluate_bug_cognitive_closure":
+        fields["board_id"] = "query.board_id"
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path}],
+        "rest_field_mapping": fields,
+        "rest_result_mapping": {"data": "Native verdict or ledger result in the REST response body"},
+        "transport_rules": rules[name],
+        "verification": KG_COGNITIVE_FIELD_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -4158,6 +4199,8 @@ def main() -> None:
             diffs[name].update(consolidation_field_mapping(short_name, before))
         if short_name in KG_QUERY_FIELD_TOOLS:
             diffs[name].update(kg_query_field_mapping(short_name, before))
+        if short_name in KG_COGNITIVE_FIELD_TOOLS:
+            diffs[name].update(kg_cognitive_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

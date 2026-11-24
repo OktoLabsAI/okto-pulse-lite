@@ -113,6 +113,21 @@ send the retrieved rows and any explicit entities as JSON arrays. Omit the
 entities to use the native inference rule.
 [Field mappings and installed evidence](../inventory/r5-knowledge-query-field-parity.json).
 
+## Cognitive readiness and reflective queries
+
+The Bug evaluation route accepts an optional `board_id` query parameter.
+Supply it to require a match with the Bug's Board. Missing and mismatched
+Bugs return HTTP 404. Omitted and null evidence use the same native
+evaluation. The existing human controls handle a skip or reopen. Pass
+`kg_generation_id` to target a specific ledger generation.
+
+The reflective query and pending-item update routes require an active local
+credential assigned to the Board. Reflective reads use the native filters,
+Board deadline and critic budget. Pending updates retain the outcome, evidence
+and decision identifiers in the selected generation. The native validation of
+summary text and protection for operator-only holds also apply.
+[Field mappings and installed evidence](../inventory/r5-kg-cognitive-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.

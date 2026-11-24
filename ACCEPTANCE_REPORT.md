@@ -1210,6 +1210,16 @@ added operations preserved all 367 paths and 778 schemas from the preceding whee
 [Agent graph workflow evidence](inventory/r5-agent-graph-workflows-verification.json) and
 [installed OpenAPI diff](inventory/r5-agent-graph-workflows-openapi-diff.json).
 
+The installed follow-up verified 37 input bindings across five cognitive
+operations. Bug evaluation now checks an explicitly supplied Board against
+the persisted Bug and accepts null evidence through the native verdict path.
+The prior wheel returned HTTP 200 for a mismatched Board. The new wheel
+returns the same HTTP 404 error code as for a missing Bug. The tests exercised
+generation-scoped skip and reopen, technical debt protection, reflective
+retrieval and pending-item outcome persistence. All 100 Core tests, 36
+Community tests and seven public MCP tests passed. Three A44 mappings remain.
+[Cognitive workflow field parity](inventory/r5-kg-cognitive-field-parity.json).
+
 JSON-LD export is available to an active agent on an assigned Board. REST and
 native MCP produced byte-identical pages on the same disposable Grafx graph.
 The tests verified cursor boundaries, edge placement, provenance, and a typed

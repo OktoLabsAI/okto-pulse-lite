@@ -725,3 +725,9 @@ The Board's similarity route forwards the original native ranking window and
 treats a supplied empty topic as a query. It still returns `results` and
 `total` for existing consumers.
 [Knowledge Graph query field parity](../inventory/r5-knowledge-query-field-parity.json).
+
+The Bug cognitive-closure endpoint binds an optional Board selector before
+invoking the existing verdict service. The Board resolved from the persisted
+Bug remains the default. Passing null evidence invokes the same native
+evaluation as omitting it.
+[Cognitive workflow field parity](../inventory/r5-kg-cognitive-field-parity.json).

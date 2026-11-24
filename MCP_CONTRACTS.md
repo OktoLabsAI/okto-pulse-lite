@@ -23,6 +23,12 @@ takedown timelines and grounding. Use `node_type` on the supersedence route
 to request a specific native node type.
 [Knowledge Graph query mappings](inventory/r5-knowledge-query-field-parity.json).
 
+The cognitive readiness controls, Bug evaluation, reflective queries and
+pending-item updates use the retained REST workflows. The optional `board_id`
+on Bug evaluation must match the Bug's Board. The human skip and reopen
+controls preserve the generation selector and protect technical debt.
+[Cognitive workflow field mappings](inventory/r5-kg-cognitive-field-parity.json).
+
 An active agent can read or update its own profile at
 `/api/v1/me/agent-profile` using its local bearer key. Send PATCH with
 `description`, `objective` or both. Omit a field or pass null to leave its
