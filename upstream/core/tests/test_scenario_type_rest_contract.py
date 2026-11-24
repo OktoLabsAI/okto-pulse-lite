@@ -356,3 +356,20 @@ def test_rest_patch_omitted_type_refuses_unknown_stored_type(
     )
     assert response.status_code == 422, response.text
     assert "regression" in response.text
+
+
+def test_rest_patch_repairs_explicit_legacy_scenario_type(rest_legacy_spec):
+    client, _board, spec_id = rest_legacy_spec
+    path = f"/api/v1/specs/{spec_id}"
+    repair = _scenario("e2e", scenario_id="ts_legacy", title="historical")
+    saved = client.patch(path, json={"test_scenarios": [repair]})
+    assert saved.status_code == 200, saved.text
+    repaired = saved.json()
+    assert repaired["test_scenarios"][0]["id"] == "ts_legacy"
+    assert repaired["test_scenarios"][0]["scenario_type"] == "e2e"
+    persisted = client.get(path)
+    assert persisted.status_code == 200, persisted.text
+    current = persisted.json()
+    assert current["version"] == repaired["version"]
+    assert current["scenario_snapshot"] == repaired["scenario_snapshot"]
+    assert current["test_scenarios"] == repaired["test_scenarios"]

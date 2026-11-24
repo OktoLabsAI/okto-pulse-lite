@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import secrets
 import time
@@ -10506,10 +10507,11 @@ class SpecService:
         added_scenarios: list[dict] = []
         if replacing_scenarios or update_data.get("screen_mockups") is not None:
             collection_base = spec.version if expected_collection_version is None else expected_collection_version
-            scenario_snapshot = expected_scenario_snapshot or (scenario_collection_snapshot(
-                board_id=spec.board_id, spec_id=spec.id, edition=spec.edition,
-                version=spec.version, scenarios=spec.test_scenarios,
-            ) if replacing_scenarios else None)
+            scenario_snapshot = expected_scenario_snapshot
+            if replacing_scenarios and expected_scenario_snapshot is None:
+                # A Draft repair can replace a legacy value that the public
+                # projection cannot parse. Fence the stored JSON in that path.
+                scenario_snapshot = json.dumps(spec.test_scenarios, sort_keys=True)
             mockup_snapshot = expected_mockup_snapshot or (mockup_collection_snapshot(
                 board_id=spec.board_id, spec_id=spec.id, edition=spec.edition,
                 mockups=spec.screen_mockups,
@@ -10529,11 +10531,16 @@ class SpecService:
             # that fence: the identity map may predate a same-version unlink or
             # status change. Comparing before acquiring it would leave a race.
             await _application_refresh(self.db, spec)
-            if replacing_scenarios and scenario_collection_snapshot(
-                board_id=spec.board_id, spec_id=spec.id, edition=spec.edition,
-                version=spec.version, scenarios=spec.test_scenarios,
-            ) != scenario_snapshot:
-                raise ValueError("scenario_snapshot_conflict")
+            if replacing_scenarios:
+                if expected_scenario_snapshot is None:
+                    refreshed_snapshot = json.dumps(spec.test_scenarios, sort_keys=True)
+                else:
+                    refreshed_snapshot = scenario_collection_snapshot(
+                        board_id=spec.board_id, spec_id=spec.id, edition=spec.edition,
+                        version=spec.version, scenarios=spec.test_scenarios,
+                    )
+                if refreshed_snapshot != scenario_snapshot:
+                    raise ValueError("scenario_snapshot_conflict")
             if mockup_snapshot is not None and mockup_collection_snapshot(
                 board_id=spec.board_id, spec_id=spec.id, edition=spec.edition,
                 mockups=spec.screen_mockups,

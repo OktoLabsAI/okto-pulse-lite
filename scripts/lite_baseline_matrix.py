@@ -286,6 +286,7 @@ TEST_DELTA_SYMBOLS = {
         "test_add_omitted_scenario_type_defaults_integration",
         "test_add_refuses_invalid_existing_type_without_mutation",
         "test_add_valid_scenario_type_persists_exactly",
+        "test_real_fastmcp_transport_rejects_invalid_value_and_type_alias",
         "test_update_body_refuses_invalid_existing_type",
         "test_update_invalid_scenario_type_fails_closed",
         "test_update_valid_scenario_type_persists",
@@ -2526,7 +2527,13 @@ FILE_DELTAS = {
         "M01/K17", "Check the measured v0.4.3 native tool count and the exact retained versions of its lazy tool documents.",
     ),
     ("core", "tests/test_scenario_type_fail_closed.py"): (
-        "M01/K17", "Run retained native scenario tests with the create and edit permissions their fixtures exercise.",
+        "M01/K17", "Run native scenario tests with their operation permissions and verify redaction of undeclared input fields.",
+    ),
+    ("core", "tests/test_scenario_type_rest_contract.py"): (
+        "M02/K15/K17", "Verify an explicit Draft repair persists a valid legacy scenario type through the existing REST route.",
+    ),
+    ("core", "tests/test_scenario_verification_method.py"): (
+        "M08/K15/K17", "Verify implicit Draft repair fences the raw scenario collection under the Spec lock.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/quality_assessment.py"): AMBIGUITY_ASSESSMENT_REPLAY_DELTA,
     ("core", "src/okto_pulse/core/domain/quality_assessment.py"): (
@@ -3693,7 +3700,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M02/M03/M08/R08/K15/K17", "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports."),
     ("core", "tests/test_spec_dependencies_core.py"): ("M03/M08", "Verify that the native dependency fence applies when execution starts from Review."),
     ("community", "tests/test_skm_spec_dependency_rest.py"): ("M02/K15/K17", "Verify legacy records without audit snapshots preserve their response shape."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot."),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal and preserve native Spec dependency audit snapshots.",

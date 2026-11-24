@@ -2,8 +2,8 @@
   "total_inventory": 30374,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26282,
-    "MODIFY": 4089,
+    "KEEP": 26279,
+    "MODIFY": 4092,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1857,7 +1857,8 @@
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status": {
@@ -37042,7 +37043,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-topic-discussion-transport-parity.json"
+        "inventory/r5-topic-discussion-transport-parity.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -41695,7 +41697,8 @@
     "files:core:tests/test_scenario_type_fail_closed.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "files:core:tests/test_scenario_type_reporting.py": {
@@ -41703,12 +41706,16 @@
       "evidence": []
     },
     "files:core:tests/test_scenario_type_rest_contract.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "files:core:tests/test_scenario_verification_method.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "files:core:tests/test_sdlc_sprint_authority_v2.py": {
       "disposition": "KEEP",
@@ -134014,105 +134021,129 @@
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_invalid_scenario_type_fails_closed_no_mutation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_omitted_scenario_type_defaults_integration": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_refuses_invalid_existing_type_without_mutation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_add_valid_scenario_type_persists_exactly": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_create_spec_invalid_scenario_type_rejected": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_create_spec_valid_scenario_type_ok": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_mcp_authoring_and_list_filter_publish_closed_enum": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_read_and_write_schemas_publish_the_same_closed_taxonomy": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_real_fastmcp_transport_rejects_invalid_value_and_type_alias": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_body_refuses_invalid_existing_type": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_invalid_scenario_type_fails_closed": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_changing_legacy_to_invalid_rejected": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_changing_legacy_to_valid_ok": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_new_invalid_scenario_rejected": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_preserves_existing_and_defaults_new": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_refuses_unknown_stored_value": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_refuses_unchanged_invalid_type": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-legacy-scenario-fence-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_valid_scenario_type_persists": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_write_schema_rejects_legacy_type_alias_field": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-scenario-type-baseline-control.json"
+        "inventory/r5-scenario-type-baseline-control.json",
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_reporting.py#test_list_exact_filter_enumerates_current_type": {
@@ -134142,169 +134173,169 @@
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_authored_mockup_collection_requires_a_valid_snapshot": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_authored_version_requires_a_well_formed_scenario_snapshot": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_mockup_collection_rejects_old_base_without_erasing_new_screen": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_rest_invalid_scenario_type_is_rejected_before_dependencies": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_rest_patch_omitted_type_preserves_existing_and_defaults_new": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_rest_patch_omitted_type_refuses_unknown_stored_type": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_rest_patch_rejects_type_alias_without_mutation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_rest_patch_spec_invalid_scenario_type_fails_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_rest_patch_spec_valid_scenario_type_persists": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_scenario_collection_rejects_stale_authored_version_without_erasing_first_write": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_scenario_collection_version_is_strict_positive_integer": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_scenario_snapshot_conflict_is_actionable_and_reviewed_write_succeeds": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_rest_contract.py#test_scenario_version_guard_cannot_be_presented_as_generic_spec_cas": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_body_edit_preserves_type_resets_proof_and_rejects_stale_version": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_capability_requires_both_the_core_contract_and_concrete_verifier": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_collection_does_not_restore_stale_operational_state_without_version_bump": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_collection_snapshot_is_rechecked_under_fence_with_stale_identity_map": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_collection_version_fence_rechecks_after_initial_read": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_explicit_method_cannot_receive_legacy_credit_even_with_board_skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_method_and_scenario_type_are_independent_closed_dimensions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_method_changes_receipt_binding_but_absence_and_editorial_changes_do_not": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_method_version_fence_rechecks_after_initial_read": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_mockup_snapshot_is_checked_after_fence_without_bumping_spec_version": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_native_digest_binds_selected_criterion_qualification_even_before_method_selection": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_native_digest_limits_applicability_to_exact_selected_criteria": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_omission_preserves_current_method_and_invalid_values_are_refused": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_scenario_snapshot_binds_operational_facts_and_scope_not_json_key_order": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_verification_method.py#test_unsupported_values_are_not_ignored_by_model_or_direct_writer": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-legacy-scenario-fence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_sdlc_sprint_authority_v2.py#test_locked_traceability_narrow_writer_persists_links_without_version_bump": {

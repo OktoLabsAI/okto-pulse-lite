@@ -1,0 +1,137 @@
+{
+  "scope": "Explicit Draft repair of an unsupported stored scenario type through the retained REST writer and Core service. Client snapshots and published contracts remain unchanged.",
+  "parent_commit": "f2891fd89f1a979646a65929ead0a1cfd8495b40",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "implementation": {
+    "service": "src/core/services/main.py",
+    "implicit_comparison": "Canonical representation of stored JSON before and after the existing Spec write fence",
+    "public_snapshot": "Existing scenario-authoring/v1 token and canonical projection",
+    "invalid_stored_type_omitted_or_repeated": "Rejected by the closed scenario type validator",
+    "same_version_concurrent_edit": "scenario_snapshot_conflict",
+    "transport_alias": "Undeclared keys are redacted as <item> and rejected before context and the unit of work"
+  },
+  "source_test_blobs": {
+    "upstream/core/tests/test_scenario_type_fail_closed.py": "03368c00075d93a587ff5a7262922a0ebd478cf0",
+    "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
+    "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f"
+  },
+  "regressions_reproduced_before_fix": {
+    "outcomes": {
+      "failure": 2
+    },
+    "junit_sha256": "85cd61db2178aa08f3bd7ff53dd02a0175cbb37893398d5c0b326110e170da2c",
+    "before_fix_tests": [
+      "test_legacy_scenario_repair_rechecks_implicit_snapshot_under_fence",
+      "test_rest_patch_repairs_explicit_legacy_scenario_type"
+    ]
+  },
+  "previous_failing_selectors_passed_in_source_and_wheel": [
+    "test_real_fastmcp_transport_rejects_invalid_value_and_type_alias",
+    "test_update_spec_changing_legacy_to_invalid_rejected",
+    "test_update_spec_changing_legacy_to_valid_ok",
+    "test_update_spec_omitted_type_refuses_unknown_stored_value",
+    "test_update_spec_refuses_unchanged_invalid_type"
+  ],
+  "focused_tests": {
+    "core_source": {
+      "outcomes": {
+        "passed": 78
+      },
+      "junit_sha256": "729f4ddc188472c20649c390a0af3765c1d476947f935ccc1de45ba2f967eda8"
+    },
+    "lite_source": {
+      "outcomes": {
+        "passed": 7
+      },
+      "junit_sha256": "46d01d64a129905d4d8c469469579d63074d43df7e31b7f2e1890d1f085fd614"
+    },
+    "core_installed": {
+      "outcomes": {
+        "passed": 78
+      },
+      "junit_sha256": "b9f9b6f735cdf370a6166feff722d4827d6e50ffefcf1759d1d1c64b1e9cba18"
+    },
+    "lite_installed": {
+      "outcomes": {
+        "passed": 7
+      },
+      "junit_sha256": "9451f33e45f2c4f8a0fdb534fc7f34fa3b01b39916a811a40e7c16c5e74621f9"
+    },
+    "installed_fixtures": "An isolated venv used locked dependencies, installed runtime packages and source test helpers."
+  },
+  "wheel": {
+    "previous_wheel_sha256": "f946942625f6f8322abdba41b3f64197d5bf902af14989ac75068bd341a1ecde",
+    "wheel_sha256": "3d23f4002b16296a4cb8863e914ab934b3b68112eb0acc203fd14848176a51ad",
+    "members": 1487,
+    "modified_members": [
+      "core/services/main.py",
+      "okto_pulse_lite-0.4.3.dist-info/METADATA",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ]
+  },
+  "installed_dependency_versions_verified_against_lock": {
+    "fastmcp": "2.14.7",
+    "pydantic": "2.13.3",
+    "fastapi": "0.136.1",
+    "starlette": "1.6.0",
+    "sqlalchemy": "2.0.49",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.4.0",
+    "httpx": "0.28.1"
+  },
+  "installed_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "installed_f16": {
+    "ok": true,
+    "report_sha256": "5bfb5bde5010ee49cac9415a4511978f4631c9c56d510c3c62766a9e6878ed2f",
+    "ownership_rows": 9857,
+    "findings": [],
+    "documentation_findings": [],
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ],
+    "checks": {
+      "af35_s5_ok": true,
+      "community_to_core_import_rows": 1609,
+      "conformance_matrix_ok": true,
+      "core_import_rows": 8218,
+      "dependency_rows": 30,
+      "distribution_report_ok": true,
+      "rebuild_storage_violation_count": 0,
+      "singleton_gate_scanned_file_count": 900,
+      "singleton_gate_status": "passed"
+    }
+  },
+  "installed_runtime": {
+    "report_sha256": "14c4858bea180efea4c2628de1934aa21b0a00f541cae7d11a7ebc1d92e9bde2",
+    "public_mcp_tools": 19,
+    "public_mcp_resources": 8,
+    "restart": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681
+  },
+  "storage_isolation": "All runtime tests and smoke runs used disposable stores."
+}

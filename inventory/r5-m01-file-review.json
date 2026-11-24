@@ -455,7 +455,7 @@
       "authority": "M01/M12/M14/R07",
       "observed": "changed",
       "baseline_blob": "117910274c627265d6ae461d046db4800695fd10",
-      "candidate_blob": "b6ca140129c219d08e00db5cf44d3172ee33d80d",
+      "candidate_blob": "fa9815a3c64e5a3691ab49bd180db343d1f17ba3",
       "review": "Document the local Lite distribution, loopback Docker publishing and separate data home while retaining upstream reference documentation. Render the F16 matrix from the successful installed monorepo audit.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"

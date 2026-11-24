@@ -708,6 +708,17 @@ the collection membership. The Card preview continues to show the
 governed snapshot copied from its Spec. A direct Card write remains
 rejected by the existing guard.
 
+## Draft repair of legacy scenario types
+
+The existing Spec PATCH can replace an unsupported stored scenario type with
+an explicit valid type while the Spec is in Draft. Without a client snapshot,
+Core compares the stored scenario JSON before and after acquiring the Spec
+write fence. A concurrent collection change still returns
+`scenario_snapshot_conflict`. The final collection passes the same closed
+scenario validation, so an omitted type cannot silently repair a legacy
+value. Client-provided tokens still use the existing public snapshot
+projection.
+
 ## Resource Gate transition errors
 
 The native Ideation and Refinement transition routes project a Resource Gate

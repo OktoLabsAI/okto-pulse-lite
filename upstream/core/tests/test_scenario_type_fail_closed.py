@@ -564,7 +564,7 @@ async def test_real_fastmcp_transport_rejects_invalid_value_and_type_alias():
     assert invalid_alias.structured_content["error_code"] == "validation_failed"
     alias_issue = invalid_alias.structured_content["data"]["issues"][0]
     assert alias_issue["type"] == "unexpected_keyword_argument"
-    assert alias_issue["loc"] == ["type"]
+    assert alias_issue["loc"] == ["<item>"]  # The host redacts keys outside the tool schema.
 
     assert empty_update_type.is_error is True
     assert empty_update_type.structured_content["error_code"] == "validation_failed"

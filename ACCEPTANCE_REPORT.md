@@ -284,6 +284,18 @@ and the earlier R5 checkout both reproduced five separate failures in
 legacy scenario repair and FastMCP validation error locations.
 [Scenario and Canonical layer evidence](inventory/r5-core-scenario-and-canonical-qualification.json).
 
+An explicit valid type now repairs a legacy scenario through the existing
+Draft Spec PATCH. Omitting the type still fails validation. When the caller
+provides no public snapshot, the Core writer compares the stored collection
+under the existing Spec fence. An intervening edit at the same version
+returns `scenario_snapshot_conflict`. The published snapshot format and
+the installed REST and MCP contracts matched the preceding wheel exactly.
+All five previously failing scenario cases passed in the 78-case Core
+suite. The seven focused Lite cases also passed in source and from the
+installed wheel. Installed F16 passed with all eight budgets at zero.
+The installed smoke passed startup, restart and full backup restoration.
+[Legacy scenario repair evidence](inventory/r5-legacy-scenario-fence-verification.json).
+
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
 Knowledge Graph pipeline and the Grafx release stress test. The stress run

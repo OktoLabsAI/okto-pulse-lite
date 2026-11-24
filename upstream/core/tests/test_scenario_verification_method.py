@@ -392,6 +392,33 @@ async def test_collection_snapshot_is_rechecked_under_fence_with_stale_identity_
 
 
 @pytest.mark.asyncio
+async def test_legacy_scenario_repair_rechecks_implicit_snapshot_under_fence(db_factory, monkeypatch):
+    original = scenario(scenario_type="regression", status="draft")
+    _, spec_id, _ = await _seed_spec(db_factory, scenarios=[original])
+    original_fence = service_module._application_fence
+    changed = {**original, "notes": "Concurrent edit"}
+
+    async def intervening_write(context, entity, record_id, *, expected_values):
+        await context.execute(
+            update(Spec).where(Spec.id == record_id)
+            .values(test_scenarios=[changed]).execution_options(synchronize_session=False)
+        )
+        return await original_fence(context, entity, record_id, expected_values=expected_values)
+
+    monkeypatch.setattr(service_module, "_application_fence", intervening_write)
+    async with db_factory() as db:
+        before = await db.get(Spec, spec_id)
+        version = before.version
+        with pytest.raises(ValueError, match="^scenario_snapshot_conflict$"):
+            await SpecService(db).update_spec(
+                spec_id, USER, SpecUpdate(test_scenarios=[{**original, "scenario_type": "e2e"}])
+            )
+        await db.refresh(before)
+        assert before.version == version
+        assert before.test_scenarios == [changed]
+
+
+@pytest.mark.asyncio
 async def test_mockup_snapshot_is_checked_after_fence_without_bumping_spec_version(db_factory, monkeypatch):
     from core.models.schemas import mockup_collection_snapshot
 
