@@ -43,7 +43,7 @@
     "KEEP": 14966,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 123,
+  "distinct_evidence_paths": 124,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "rows_without_evidence_links": 14282,
@@ -150,48 +150,18 @@
       "matrix authority",
       "matrix justification",
       "REST inventory disposition"
-    ]
+    ],
+    "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
   },
   "current_file_review_replay": {
-    "candidate_commit": "1faac85d9af35da958dc857a1f7c203b3765a565",
+    "candidate_commit": "b39f3168e63c706dd2299e116429b56ee90eb235",
     "change_matrix_git_blob": "a754f49b675eb65345b9d24fff95e5de516a5e95",
     "pinned_git_files": 5338,
     "keep_files_requiring_review": 0,
     "m01_files_requiring_review_beyond_namespace_rewrite": 0,
-    "verified_file_reviews": 52,
-    "stale_file_review_ids": [
-      "files:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-727SXJPM-rwA_xPQy.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-BM42HDAG-zfBc0CPQ.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/index-ChlOiHX9.css",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js",
-      "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js",
-      "files:community:src/okto_pulse/community/frontend_dist/index.html",
-      "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json"
-    ]
+    "verified_file_reviews": 84,
+    "stale_file_review_ids": [],
+    "embedded_frontend_evidence": "inventory/r5-current-embedded-frontend-verification.json",
+    "packaged_excalidraw_fullscreen_same_png": "1ed81d70f54d619acf9894f0f463f0c32f7d4bb58b3143311b2128ba2cdffa0f"
   }
 }
