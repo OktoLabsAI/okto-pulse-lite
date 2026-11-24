@@ -13,7 +13,7 @@
  * single-click preview is rendered by GraphCanvas itself (AC-8).
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { AlertTriangle, HelpCircle, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { GraphCanvas } from './GraphCanvas';
 import { KGHelpModal } from './KGHelpModal';
@@ -223,6 +223,10 @@ export function KnowledgeGraphPage({ boardId }: Props) {
     if (typeof window === 'undefined') return false;
     return window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === '1';
   });
+  const sidebarId = useId();
+  const hideControlsButton = useRef<HTMLButtonElement>(null);
+  const showControlsButton = useRef<HTMLButtonElement>(null);
+  const restoreControlsFocus = useRef(false);
   const dragState = useRef<{ startX: number; startWidth: number } | null>(null);
   const graphRequest = useRef(0);
   const diagnosticsRequest = useRef(0);
@@ -254,15 +258,23 @@ export function KnowledgeGraphPage({ boardId }: Props) {
   const [refitTrigger, setRefitTrigger] = useState(0);
 
   const toggleSidebar = useCallback(() => {
+    restoreControlsFocus.current = true;
     setSidebarCollapsed((prev) => {
       const next = !prev;
       window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, next ? '1' : '0');
       return next;
     });
-    // Re-fit the canvas after the width transition completes so the graph
+    // Re-fit the canvas after the panel transition completes so the graph
     // re-frames into the new available area.
     setRefitTrigger((k) => k + 1);
   }, []);
+
+  useLayoutEffect(() => {
+    if (!restoreControlsFocus.current) return;
+    restoreControlsFocus.current = false;
+    const toggle = sidebarCollapsed ? showControlsButton.current : hideControlsButton.current;
+    toggle?.focus({ preventScroll: true });
+  }, [sidebarCollapsed]);
 
   const loadGraph = useCallback(
     async (limit: number) => {
@@ -517,28 +529,28 @@ export function KnowledgeGraphPage({ boardId }: Props) {
   }
 
   return (
-    <div className="flex h-full">
-      {/* Left: Controls panel — width animates between sidebarWidth and 0
-          when the user toggles collapse. The inner content keeps its full
-          width during the transition (via the inline style on the inner
-          wrapper) so it doesn't reflow as the outer width shrinks; the
-          outer overflow:hidden clips it cleanly. */}
+    <div className="flex h-full flex-col md:flex-row">
+      {/* Stack controls above the canvas on narrow screens. Keep the resizable sidebar on desktop. */}
       <div
-        style={{ width: sidebarCollapsed ? 0 : sidebarWidth, flexShrink: 0 }}
-        className="relative border-r border-gray-200 dark:border-gray-700 overflow-hidden transition-[width] duration-300 ease-in-out"
+        id={sidebarId}
+        ref={element => { if (element) element.inert = sidebarCollapsed; }}
+        style={{ '--kg-sidebar-width': `${sidebarWidth}px` } as CSSProperties}
+        className={`relative w-full shrink-0 overflow-hidden border-gray-200 transition-[height,width] duration-300 ease-in-out dark:border-gray-700 motion-reduce:transition-none md:h-auto md:max-w-[calc(100%-16rem)] md:border-b-0 md:border-r ${
+          sidebarCollapsed ? 'h-0 md:w-0' : 'h-[min(40%,16rem)] border-b md:w-[var(--kg-sidebar-width)]'
+        }`}
         data-testid="kg-sidebar"
         data-collapsed={sidebarCollapsed}
       >
-        <div
-          style={{ width: sidebarWidth, height: '100%' }}
-          className="overflow-y-auto"
-        >
+        <div className="h-full w-full overflow-y-auto md:w-[var(--kg-sidebar-width)]">
           <button
             type="button"
+            ref={hideControlsButton}
             onClick={toggleSidebar}
             data-testid="kg-sidebar-collapse"
             title="Hide controls panel"
             aria-label="Hide controls panel"
+            aria-controls={sidebarId}
+            aria-expanded
             className="absolute top-2 right-2 z-10 p-1 rounded text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
           >
             <PanelLeftClose size={14} />
@@ -572,6 +584,7 @@ export function KnowledgeGraphPage({ boardId }: Props) {
         role="separator"
         aria-orientation="vertical"
         aria-label="Resize controls panel"
+        aria-hidden={sidebarCollapsed}
         data-testid="kg-sidebar-divider"
         onMouseDown={sidebarCollapsed ? undefined : handleDividerMouseDown}
         onDoubleClick={() => {
@@ -581,25 +594,31 @@ export function KnowledgeGraphPage({ boardId }: Props) {
         }}
         title="Drag to resize (double-click to reset)"
         style={{ width: sidebarCollapsed ? 0 : 4 }}
-        className="cursor-col-resize bg-gray-200 dark:bg-gray-700 hover:bg-blue-500 dark:hover:bg-blue-500 transition-[width,background-color] duration-300 ease-in-out flex-shrink-0 overflow-hidden"
+        className="hidden shrink-0 cursor-col-resize overflow-hidden bg-gray-200 transition-[width,background-color] duration-300 ease-in-out hover:bg-blue-500 dark:bg-gray-700 dark:hover:bg-blue-500 motion-reduce:transition-none md:block"
       />
 
       {/* Re-open strip — width animates 0 → 28 when collapsed. Always in
           the DOM so the icon can fade in via the same transition. */}
       <button
         type="button"
+        ref={showControlsButton}
         onClick={toggleSidebar}
         data-testid="kg-sidebar-expand"
         title="Show controls panel"
         aria-label="Show controls panel"
-        style={{ width: sidebarCollapsed ? 28 : 0 }}
-        className="flex-shrink-0 overflow-hidden flex items-start justify-center pt-2 border-r border-gray-200 dark:border-gray-700 text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 transition-[width] duration-300 ease-in-out"
+        aria-controls={sidebarId}
+        aria-expanded={false}
+        aria-hidden={!sidebarCollapsed}
+        tabIndex={sidebarCollapsed ? 0 : -1}
+        className={`flex w-full shrink-0 items-center justify-center overflow-hidden border-gray-200 text-gray-500 transition-[height,width] duration-300 ease-in-out hover:bg-gray-100 hover:text-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100 motion-reduce:transition-none md:h-auto md:items-start md:border-b-0 md:border-r md:pt-2 ${
+          sidebarCollapsed ? 'h-7 border-b md:w-7' : 'h-0 md:w-0'
+        }`}
       >
         <PanelLeftOpen size={16} />
       </button>
 
       {/* Center: Graph or sub-view */}
-      <div className="flex-1 relative">
+      <div className="relative min-h-0 min-w-0 flex-1">
         {subView === 'graph' ? (
           <>
             {/* KG Refresh button — spec f33eb9ca, BR `Empty State CTA` adjacent
@@ -669,7 +688,7 @@ export function KnowledgeGraphPage({ boardId }: Props) {
               </div>
             )}
             {nodes.length === 0 ? (
-              <div data-testid="kg-empty-yet" className="h-full">
+              <div data-testid="kg-empty-yet" className="h-full overflow-y-auto md:overflow-visible">
                 <EmptyState boardId={boardId} onRefresh={refreshGraph} />
               </div>
             ) : <GraphCanvas
@@ -696,7 +715,7 @@ export function KnowledgeGraphPage({ boardId }: Props) {
 
       {/* Right: Node detail */}
       {selectedNode && (
-        <div className="w-80 border-l border-gray-200 dark:border-gray-700 overflow-y-auto">
+        <div className="max-h-[40%] w-full shrink-0 overflow-y-auto border-t border-gray-200 dark:border-gray-700 md:max-h-none md:w-80 md:shrink md:border-l md:border-t-0">
           <NodeDetailPanel
             node={selectedNode}
             boardId={boardId}

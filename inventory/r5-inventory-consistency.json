@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "e377d66e13b9277290495e46c65230f0983ea24342e258d77601117bb2fa8c13",
+  "matrix_sha256": "629cb99749a7c2768f044173c8c2a2ec0283e6d42a2b3e8e457b02ce831c5ce1",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,19 +34,19 @@
   },
   "matrix_rows": 30393,
   "matrix_dispositions": {
-    "KEEP": 26267,
-    "MODIFY": 4123,
+    "KEEP": 26261,
+    "MODIFY": 4129,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 15059,
-    "MODIFY": 1251,
+    "KEEP": 15057,
+    "MODIFY": 1257,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 169,
+  "distinct_evidence_paths": 170,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "rows_without_evidence_links": 14080,
+  "rows_without_evidence_links": 14076,
   "installed_rest": {
     "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
     "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
@@ -154,8 +154,8 @@
     "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
   },
   "current_file_review_replay": {
-    "candidate_commit": "7ade8811c9cb738248d46f6043db61cae9da4215",
-    "change_matrix_git_blob": "a6c0fba5434ac1b6ccffd67d6f1f8b376d640f8e",
+    "candidate_commit": "94e25810680247ca6ab0996104ef10944568efd1",
+    "change_matrix_git_blob": "d45beb5cc43f90de9ae6910f0c462cb1248557b1",
     "pinned_git_files": 5338,
     "keep_files_requiring_review": 0,
     "m01_files_requiring_review_beyond_namespace_rewrite": 0,

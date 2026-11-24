@@ -2104,6 +2104,19 @@ detail and canvas states outside the suite remain
 part of the broader visual acceptance.
 [Dark theme comparison](inventory/r5-dark-theme-pair-verification.json).
 
+On the previous installed source, the open Knowledge Graph controls left
+part of the empty guidance and Help outside the viewport at 320 and 390
+px. The controls now stack above the original canvas on narrow screens.
+Both themes fit the measured controls. Keyboard collapse and expand
+transfer focus and preserve the saved preference. The measured control
+positions at 768 and 1440 px match the previous wheel. The packaged Sigma
+renderer kept an open node detail panel visible after resizing to 390 px.
+The mobile node preview and its Show more action passed along with the
+desktop ForceAtlas2 test and 28 focused frontend cases.
+Both light desktop and tablet captures match pixel for pixel. The dark
+captures differ inside the sidebar where the Lite images show node count badges.
+[Mobile Knowledge Graph verification](inventory/r5-mobile-knowledge-controls-verification.json).
+
 The comparison was repeated after the empty global Guidelines catalog and
 the seeded Local Agent records loaded. All 16 Chromium cases passed across
 the two installed editions, both themes and both viewport sizes. The four

@@ -10,7 +10,7 @@ interface Props {
 export function EmptyState(_props: Props) {
   const [showHelp, setShowHelp] = useState(false);
   return (
-    <div className="flex flex-col items-center justify-center h-full text-center p-8" data-tour-id="kg.discovery.search" role="status">
+    <div className="flex min-h-full flex-col items-center justify-center p-4 pt-12 text-center md:h-full md:p-8" data-tour-id="kg.discovery.search" role="status">
       <div className="text-6xl mb-4">🕸️</div>
       <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">Knowledge Graph is empty</h2>
       <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md">

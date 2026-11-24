@@ -1,11 +1,11 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "7ade8811c9cb738248d46f6043db61cae9da4215",
-  "change_matrix_blob": "a6c0fba5434ac1b6ccffd67d6f1f8b376d640f8e",
+  "candidate_commit": "94e25810680247ca6ab0996104ef10944568efd1",
+  "change_matrix_blob": "d45beb5cc43f90de9ae6910f0c462cb1248557b1",
   "original_paths": 736,
-  "unchanged_paths": 677,
-  "modified_paths": 59,
+  "unchanged_paths": 675,
+  "modified_paths": 61,
   "added_paths": 5,
   "removed_paths": 0,
   "changes": [
@@ -242,6 +242,18 @@
       "path": "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx",
       "authority": "M02/M07/R08/K17",
       "matrix_id": "files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/knowledge/EmptyState.tsx",
+      "authority": "K01/K09/A60/A62",
+      "matrix_id": "files:community:frontend/src/components/knowledge/EmptyState.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/knowledge/KnowledgeGraphPage.tsx",
+      "authority": "K01/K09/A60/A62",
+      "matrix_id": "files:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx"
     },
     {
       "change": "M",
