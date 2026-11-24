@@ -265,6 +265,20 @@ head leaves the Board on its pinned revision until adoption succeeds.
 [Guideline transport comparison](../inventory/r5-guideline-transport-parity.json).
 [Guideline field mappings](../inventory/r5-guideline-field-parity.json).
 
+## Card authoring and prerequisites
+
+Create and update use `pulse_card_save`. The legacy `normal` type maps to
+`task`. Move editable fields into `patch` and use the Card read to obtain
+the parent Spec, type and revision before editing. Card creation returns the
+native Knowledge selection state and assignments alongside the Card and its
+blockers. Reuse `request_id` to replay the original result.
+
+Card dependency writes use `pulse_relation_save` with `precedes`. The
+prerequisite (`depends_on_id`) goes in `source` and the dependent
+(`card_id`) in `target`. The expected revision belongs to the dependent.
+The dependency ID appears under `relation.id` after adding the edge.
+[Card field mappings and transport evidence](../inventory/r5-card-authoring-field-parity.json).
+
 ## Design System catalog and board pins
 
 Read a catalog item with `pulse_read` using `target_type=design_system`,

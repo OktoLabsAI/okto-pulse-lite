@@ -548,10 +548,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "depends_on_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "criterion_ids",
       "expected_edition",
@@ -564,7 +561,29 @@
       "source",
       "target"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-authoring-field-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target.id",
+      "depends_on_id": "source.id"
+    },
+    "lite_selectors": {
+      "relation_type": "precedes",
+      "operation": "add"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay.",
+      "source.type": "The prerequisite's actual Card kind.",
+      "target.type": "The dependent's actual Card kind.",
+      "expected_revision": "Current revision of the dependent Card."
+    },
+    "lite_result_mapping": {
+      "success": "Successful tool response",
+      "card_id": "relation.target.id",
+      "depends_on_id": "relation.source.id",
+      "dependency_id": "relation.id"
+    },
+    "transport_rules": []
   },
   "okto_pulse_add_choice_comment": {
     "destination": "pulse_message_post",
@@ -4198,32 +4217,57 @@
       "card_type",
       "spec_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "action_plan",
-      "assignee_id",
-      "business_rule_ids",
-      "description",
-      "details",
-      "expected_behavior",
-      "functional_requirement_ids",
-      "knowledge_propagation",
-      "labels",
-      "observed_behavior",
-      "origin_task_id",
-      "priority",
-      "severity",
-      "status",
-      "steps_to_reproduce",
-      "test_scenario_ids",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "card_id",
       "expected_revision",
       "patch",
       "request_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-authoring-field-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "details": "patch.details",
+      "priority": "patch.priority",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels",
+      "test_scenario_ids": "patch.test_scenario_ids",
+      "severity": "patch.severity",
+      "expected_behavior": "patch.expected_behavior",
+      "observed_behavior": "patch.observed_behavior",
+      "steps_to_reproduce": "patch.steps_to_reproduce",
+      "action_plan": "patch.action_plan",
+      "spec_id": "spec_id",
+      "card_type": "card_type; convert normal (the legacy default) to task",
+      "status": "patch.status",
+      "functional_requirement_ids": "patch.functional_requirement_ids",
+      "business_rule_ids": "patch.business_rule_ids",
+      "origin_task_id": "patch.origin_task_id",
+      "knowledge_propagation": "patch.knowledge_propagation; promote idempotency_key to request_id"
+    },
+    "lite_selectors": {},
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay."
+    },
+    "lite_result_mapping": {
+      "success": "Successful tool response",
+      "card": "card",
+      "contract_version": "knowledge_propagation.contract_version",
+      "operation_id": "knowledge_propagation.operation_id",
+      "revision": "knowledge_propagation.revision",
+      "replayed": "knowledge_propagation.replayed",
+      "selection_state": "knowledge_propagation.selection_state",
+      "assignments": "knowledge_propagation.assignments"
+    },
+    "transport_rules": [
+      "For legacy callers, decode escaped newlines in long text and trim and filter multi-value entries before submission.",
+      "Omit patch.knowledge_propagation for omitted selection. The selection state, mode, IDs, justification and relevance links keep their native fields.",
+      "Creation resolves the Knowledge expected_revision at zero. The returned Knowledge revision is separate from the Card revision.",
+      "For a Bug, supply origin_task_id and the required Bug fields. For a Test, supply test_scenario_ids.",
+      "An exact replay returns the original Lite response, including the creation-time Knowledge replay flag."
+    ]
   },
   "okto_pulse_create_default_board_config_version": {
     "destination": "REST/UI-only",
@@ -19185,10 +19229,7 @@
     "same_envelope_names": [
       "board_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "card_id",
-      "depends_on_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "criterion_ids",
       "expected_edition",
@@ -19201,7 +19242,28 @@
       "source",
       "target"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-authoring-field-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "card_id": "target.id",
+      "depends_on_id": "source.id"
+    },
+    "lite_selectors": {
+      "relation_type": "precedes",
+      "operation": "remove"
+    },
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay.",
+      "source.type": "The prerequisite's actual Card kind.",
+      "target.type": "The dependent's actual Card kind.",
+      "expected_revision": "Current revision of the dependent Card."
+    },
+    "lite_result_mapping": {
+      "success": "Successful tool response"
+    },
+    "transport_rules": [
+      "A missing edge maps to a typed NOT_FOUND. An exact replay of the removal returns the original success."
+    ]
   },
   "okto_pulse_remove_spec_dependency": {
     "destination": "pulse_relation_save",
@@ -23045,21 +23107,7 @@
       "board_id",
       "card_id"
     ],
-    "old_envelope_names_requiring_field_mapping": [
-      "action_plan",
-      "assignee_id",
-      "description",
-      "details",
-      "expected_behavior",
-      "labels",
-      "linked_test_task_ids",
-      "observed_behavior",
-      "priority",
-      "severity",
-      "steps_to_reproduce",
-      "test_scenario_ids",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [
       "card_type",
       "expected_revision",
@@ -23067,7 +23115,39 @@
       "request_id",
       "spec_id"
     ],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-card-authoring-field-parity.json",
+    "lite_field_mapping": {
+      "board_id": "board_id",
+      "title": "patch.title",
+      "description": "patch.description",
+      "details": "patch.details",
+      "priority": "patch.priority",
+      "assignee_id": "patch.assignee_id",
+      "labels": "patch.labels",
+      "test_scenario_ids": "patch.test_scenario_ids",
+      "severity": "patch.severity",
+      "expected_behavior": "patch.expected_behavior",
+      "observed_behavior": "patch.observed_behavior",
+      "steps_to_reproduce": "patch.steps_to_reproduce",
+      "action_plan": "patch.action_plan",
+      "card_id": "card_id",
+      "linked_test_task_ids": "patch.linked_test_task_ids"
+    },
+    "lite_selectors": {},
+    "lite_added_required_fields": {
+      "request_id": "Stable identity for exact replay.",
+      "spec_id": "Current parent from the Card read.",
+      "card_type": "Current Card kind from the Card read; convert normal to task.",
+      "expected_revision": "Current Card revision from pulse_next or pulse_read."
+    },
+    "lite_result_mapping": {
+      "success": "Successful tool response",
+      "card": "card"
+    },
+    "transport_rules": [
+      "For legacy callers, decode escaped newlines in long text and trim and filter multi-value entries before submission.",
+      "Omit fields that the legacy tool treated as no-ops; explicit empty arrays in Lite may clear values."
+    ]
   },
   "okto_pulse_update_comment": {
     "destination": "pulse_message_post",

@@ -2,6 +2,7 @@
 
 from pydantic import ValidationError
 
+from core.application.knowledge_propagation_projection import project_knowledge_mutation_response
 from core.application.use_cases.authorization import PermissionRequirement, require_all
 from core.application.use_cases.base import ActorContext, EntityNotFoundError
 from core.application.use_cases.card_crud import (
@@ -72,6 +73,7 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     card_id = arguments.get("card_id")
     patch = dict(arguments["patch"])
     prerequisites = patch.pop("depends_on", None)
+    knowledge_propagation = None
     if card_id is not None:
         target = await _target(board_id, kind, card_id, actor, uow, board=board)
         if target.entity.spec_id != spec_id:
@@ -95,7 +97,8 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
                 McpCreateCardCommand(board_id, spec_id, data, data.test_scenario_ids or [], {"source": "lite_mcp"}),
                 actor=actor, uow=uow, commit_changes=False,
             )
-            card_id = created.knowledge_mutation.receipt.target.target_id
+            knowledge_propagation = project_knowledge_mutation_response(created.knowledge_mutation)
+            card_id = knowledge_propagation.target_id
         elif patch:
             await McpUpdateCardUseCase().execute(
                 McpUpdateCardCommand(card_id, board_id, CardUpdate.model_validate(patch), {"source": "lite_mcp"}),
@@ -126,6 +129,8 @@ async def save_card(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         "card": card["result"], "revision": target.revision,
         "blockers": [item for item in guide["pending"] if item["blocking"]],
     }
+    if knowledge_propagation is not None:
+        response["knowledge_propagation"] = knowledge_propagation.model_dump(mode="json")
     uow.lite_progress.remember(**key, response=response)
     return response
 

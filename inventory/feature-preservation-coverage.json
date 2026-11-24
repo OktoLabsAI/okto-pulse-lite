@@ -48652,7 +48652,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-mcp-relation-idempotency-verification.json"
+        "inventory/r5-mcp-relation-idempotency-verification.json",
+        "inventory/r5-card-authoring-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_add_choice_comment": {
@@ -48916,7 +48917,8 @@
     "mcp_tools:core:okto_pulse_create_card": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-card-authoring-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_default_board_config_version": {
@@ -50260,7 +50262,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-mcp-relation-idempotency-verification.json"
+        "inventory/r5-mcp-relation-idempotency-verification.json",
+        "inventory/r5-card-authoring-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_remove_spec_dependency": {
@@ -50495,7 +50498,8 @@
     "mcp_tools:core:okto_pulse_update_card": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-card-authoring-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_update_comment": {

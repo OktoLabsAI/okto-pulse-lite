@@ -873,6 +873,8 @@ GUIDELINE_FIELD_TOOLS = {
     "get_semantic_guideline_waiver", "list_semantic_guideline_waiver_events", "request_semantic_guideline_waiver",
     "review_semantic_guideline_waiver", "revalidate_semantic_guideline_waiver", "revoke_semantic_guideline_waiver",
 }
+CARD_AUTHORING_EVIDENCE = "inventory/r5-card-authoring-field-parity.json"
+CARD_AUTHORING_TOOLS = {"create_card", "update_card", "add_card_dependency", "remove_card_dependency"}
 GUIDELINE_COMPAT_REST_DELTAS = {
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": (
         "M02/R08/A1-12", "Allow omission of retirement_id and issue the original deterministic MCP identity.",
@@ -3381,6 +3383,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {ARCHITECTURE_MOCKUP_FIELD_EVIDENCE}"
         if name in GUIDELINE_FIELD_TOOLS and GUIDELINE_FIELD_EVIDENCE not in verification:
             verification += f"; {GUIDELINE_FIELD_EVIDENCE}"
+        if name in CARD_AUTHORING_TOOLS:
+            verification += f"; {CARD_AUTHORING_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

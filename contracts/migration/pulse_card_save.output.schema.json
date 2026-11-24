@@ -18,6 +18,14 @@
           "items": {
             "$ref": "#/$defs/LitePending"
           }
+        },
+        "knowledge_propagation": {
+          "$ref": "#/$defs/KnowledgeMutationResponse",
+          "properties": {
+            "target_type": {
+              "const": "card"
+            }
+          }
         }
       },
       "additionalProperties": false,
@@ -1415,6 +1423,124 @@
         "repo",
         "test_file_path"
       ]
+    },
+    "KnowledgeAssignmentState": {
+      "type": "string",
+      "enum": [
+        "active",
+        "stale",
+        "source_deleted",
+        "dropped",
+        "inactive"
+      ],
+      "title": "KnowledgeAssignmentState"
+    },
+    "KnowledgeMutationAssignmentResponse": {
+      "properties": {
+        "root_knowledge_id": {
+          "type": "string",
+          "title": "Root Knowledge Id"
+        },
+        "source_knowledge_id": {
+          "type": "string",
+          "title": "Source Knowledge Id"
+        },
+        "mode": {
+          "$ref": "#/$defs/KnowledgePropagationMode"
+        },
+        "state": {
+          "$ref": "#/$defs/KnowledgeAssignmentState"
+        },
+        "stale": {
+          "type": "boolean",
+          "title": "Stale"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "root_knowledge_id",
+        "source_knowledge_id",
+        "mode",
+        "state",
+        "stale"
+      ],
+      "title": "KnowledgeMutationAssignmentResponse",
+      "description": "Stable flat assignment projection shared by REST and MCP."
+    },
+    "KnowledgeMutationResponse": {
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 2,
+          "title": "Contract Version",
+          "default": 2
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "spec",
+            "card"
+          ],
+          "title": "Target Type"
+        },
+        "target_id": {
+          "type": "string",
+          "title": "Target Id"
+        },
+        "operation_id": {
+          "type": "string",
+          "title": "Operation Id"
+        },
+        "revision": {
+          "type": "integer",
+          "title": "Revision"
+        },
+        "replayed": {
+          "type": "boolean",
+          "title": "Replayed"
+        },
+        "selection_state": {
+          "$ref": "#/$defs/KnowledgeSelectionState"
+        },
+        "assignments": {
+          "items": {
+            "$ref": "#/$defs/KnowledgeMutationAssignmentResponse"
+          },
+          "type": "array",
+          "title": "Assignments"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "target_type",
+        "target_id",
+        "operation_id",
+        "revision",
+        "replayed",
+        "selection_state"
+      ],
+      "title": "KnowledgeMutationResponse",
+      "description": "Canonical mutation projection stored with, and rebuilt from, the receipt."
+    },
+    "KnowledgePropagationMode": {
+      "type": "string",
+      "enum": [
+        "reference",
+        "snapshot",
+        "drop"
+      ],
+      "title": "KnowledgePropagationMode"
+    },
+    "KnowledgeSelectionState": {
+      "type": "string",
+      "enum": [
+        "omitted",
+        "explicit_empty",
+        "explicit_ids"
+      ],
+      "title": "KnowledgeSelectionState"
     },
     "LiteEntityReference": {
       "type": "object",

@@ -151,6 +151,11 @@ Use `pulse_card_save` with a board, owning Spec and `card_type` of `task`,
 Tests need scenario IDs. Bugs need an origin from the owning Spec, a
 severity and the expected and observed behavior. An optional governed
 Knowledge selection can attach a reference or snapshot at creation.
+On creation, `knowledge_propagation` returns the native selection state,
+operation ID, Knowledge revision and assignments. The top-level revision
+identifies the Card. Existing creation receipts replay their original shape,
+so the new property is optional in the response schema.
+[Card authoring contract](inventory/r5-card-authoring-field-parity.json).
 
 On edit, supply `card_id` and the current `revision` from `pulse_next`
 or the previous save as `expected_revision`. Missing fields preserve

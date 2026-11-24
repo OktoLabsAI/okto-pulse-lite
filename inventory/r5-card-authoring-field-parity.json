@@ -1,0 +1,145 @@
+{
+  "acceptance": [
+    "A08",
+    "A10",
+    "A44",
+    "A46",
+    "A47",
+    "A51"
+  ],
+  "authority": [
+    "M02",
+    "M06",
+    "M07"
+  ],
+  "baselines": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "6ca40d569d18955add5d1326685ffed20836b1599d8ba21dea5d3e4671a06a11",
+    "wheel_sha256": "dc8eb6fb52cd6cc47793e61d85e064be5f60bb9ca3f5b9c75109ebd1e3a4f981",
+    "installed_member_count": 1484
+  },
+  "preceding_wheel_sha256": "10519ff8b680c56dcfffc94d2773e55c9e70b279fdec8406e44ab5d8158e2ecf",
+  "wheel_members_changed": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/inbound/lite_mcp_cards.py",
+    "pulse_lite/resources/mcp-contracts/baseline-schema-diffs.json",
+    "pulse_lite/resources/mcp-contracts/pulse_card_save.output.schema.json"
+  ],
+  "packaged_tool_schemas_verified": 38,
+  "rest_openapi_matches_preceding_installed_document": true,
+  "installed_mcp_catalog": {
+    "public_tools": 19,
+    "public_resources": 8,
+    "pinned_legacy_tools": 290,
+    "legacy_rest_rows_without_route_candidates": 0,
+    "package_tool_input_and_output_schemas_match_list_tools": true
+  },
+  "mapped_operations": {
+    "okto_pulse_add_card_dependency": [
+      "board_id",
+      "card_id",
+      "depends_on_id"
+    ],
+    "okto_pulse_create_card": [
+      "action_plan",
+      "assignee_id",
+      "board_id",
+      "business_rule_ids",
+      "card_type",
+      "description",
+      "details",
+      "expected_behavior",
+      "functional_requirement_ids",
+      "knowledge_propagation",
+      "labels",
+      "observed_behavior",
+      "origin_task_id",
+      "priority",
+      "severity",
+      "spec_id",
+      "status",
+      "steps_to_reproduce",
+      "test_scenario_ids",
+      "title"
+    ],
+    "okto_pulse_remove_card_dependency": [
+      "board_id",
+      "card_id",
+      "depends_on_id"
+    ],
+    "okto_pulse_update_card": [
+      "action_plan",
+      "assignee_id",
+      "board_id",
+      "card_id",
+      "description",
+      "details",
+      "expected_behavior",
+      "labels",
+      "linked_test_task_ids",
+      "observed_behavior",
+      "priority",
+      "severity",
+      "steps_to_reproduce",
+      "test_scenario_ids",
+      "title"
+    ]
+  },
+  "pending_field_level_mappings": 74,
+  "verification": {
+    "preceding_wheel_omits_knowledge_propagation": {
+      "expected_failures": 1,
+      "junit_sha256": "761942424c9293a79bf96666bb00bfe125a6701e291d901356eaba943168a962"
+    },
+    "installed_transport_and_regression": {
+      "passed": 28,
+      "failed": 0,
+      "test_modules": [
+        "tests.test_agent_card_dependencies_rest",
+        "tests.test_knowledge_propagation_rest_routes",
+        "tests.test_lite_bug_regression",
+        "tests.test_lite_completion",
+        "tests.test_lite_mcp_card_context",
+        "tests.test_lite_mcp_card_reads",
+        "tests.test_lite_mcp_cards",
+        "tests.test_lite_mcp_corrections",
+        "tests.test_lite_mcp_host",
+        "tests.test_lite_mcp_spec_children"
+      ],
+      "first_run_junit_sha256": "56f30b509b7411e873597ac7d0b4780e3e4bce51c83266aefa500f97186cab00",
+      "first_run_fixture_failed_to_update_an_immutable_receipt": 1,
+      "rerun_with_legacy_receipt_insert": {
+        "passed": 1,
+        "failed": 0,
+        "junit_sha256": "3c30ce40a55e4309864ea49664103275e7becfae4764192fa3c9be04cd714fb9",
+        "test_modules": [
+          "tests.test_lite_mcp_cards"
+        ]
+      }
+    },
+    "preceding_wheel_fixture_replay": {
+      "preceding_fixture_sqlite_sha256": "0da7b4d7c9bd0dff411a86f83fabda3c6487656a7c395e44d08aba528411246e",
+      "preceding_receipt_fields": [
+        "blockers",
+        "card",
+        "revision"
+      ],
+      "exact_mcp_replay_from_backup": true,
+      "preceding_fixture_bytes_unchanged": true
+    }
+  },
+  "cases": [
+    "Create with persisted Card fields and backlink the Spec scenario, functional requirement and business rule.",
+    "Edit all legacy Card fields together and read them back through REST, including the Bug test link.",
+    "Return omitted, explicit empty and explicit snapshot selection, read inherited Knowledge through REST and verify immutable snapshot content.",
+    "Replay the original creation with the same operation ID and replay a stored response that predates the Knowledge field.",
+    "Add and remove the prerequisite in the graph direction, verify REST visibility, reject a cycle and roll back invalid output.",
+    "Reject stale Card revisions and conflicting request IDs, including contention across relation branches."
+  ]
+}

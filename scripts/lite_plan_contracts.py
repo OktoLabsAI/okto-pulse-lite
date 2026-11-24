@@ -21,6 +21,8 @@ from lite_baseline_matrix import (
     BOARD_OVERVIEW_TRANSPORT_TEST,
     CONVERSATION_EVIDENCE,
     CONVERSATION_TOOLS,
+    CARD_AUTHORING_EVIDENCE,
+    CARD_AUTHORING_TOOLS,
     CARD_CONTEXT_TRANSPORT_TEST,
     CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES,
     KNOWLEDGE_DETAIL_TOOLS,
@@ -2531,6 +2533,13 @@ def output_for() -> dict:
         },
     }
     success = {name: closed(properties, *properties) for name, properties in fields.items()}
+    card_fields = fields["pulse_card_save"]
+    success["pulse_card_save"] = closed({
+        **card_fields,
+        "knowledge_propagation": ref("KnowledgeMutationResponse") | {
+            "properties": {"target_type": constant("card")},
+        },
+    }, *card_fields)
     resource_fields = fields["pulse_resource_save"]
     design_system_gate = closed({
         "mode": choices("off", "advisory", "blocking"),
@@ -3489,6 +3498,72 @@ def guideline_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def card_authoring_mapping(name: str, before: set[str]) -> dict:
+    fields = {"board_id": "board_id"}
+    required = {"request_id": "Stable identity for exact replay."}
+    rules = []
+    if name in {"create_card", "update_card"}:
+        create = name == "create_card"
+        patch_fields = (
+            "title", "description", "details", "priority", "assignee_id", "labels", "test_scenario_ids",
+            "severity", "expected_behavior", "observed_behavior", "steps_to_reproduce", "action_plan",
+        )
+        fields.update({field: f"patch.{field}" for field in patch_fields})
+        rules.append("For legacy callers, decode escaped newlines in long text and trim and filter multi-value entries before submission.")
+        if create:
+            fields.update({
+                "spec_id": "spec_id",
+                "card_type": "card_type; convert normal (the legacy default) to task",
+                **{field: f"patch.{field}" for field in (
+                    "status", "functional_requirement_ids", "business_rule_ids", "origin_task_id",
+                )},
+                "knowledge_propagation": "patch.knowledge_propagation; promote idempotency_key to request_id",
+            })
+            rules.extend([
+                "Omit patch.knowledge_propagation for omitted selection. The selection state, mode, IDs, justification and relevance links keep their native fields.",
+                "Creation resolves the Knowledge expected_revision at zero. The returned Knowledge revision is separate from the Card revision.",
+                "For a Bug, supply origin_task_id and the required Bug fields. For a Test, supply test_scenario_ids.",
+            ])
+        else:
+            fields.update(card_id="card_id", linked_test_task_ids="patch.linked_test_task_ids")
+            required.update({
+                "spec_id": "Current parent from the Card read.",
+                "card_type": "Current Card kind from the Card read; convert normal to task.",
+                "expected_revision": "Current Card revision from pulse_next or pulse_read.",
+            })
+            rules.append("Omit fields that the legacy tool treated as no-ops; explicit empty arrays in Lite may clear values.")
+        selectors = {}
+        result = {"success": "Successful tool response", "card": "card"}
+        if create:
+            result.update({
+                field: f"knowledge_propagation.{field}"
+                for field in ("contract_version", "operation_id", "revision", "replayed", "selection_state", "assignments")
+            })
+            rules.append("An exact replay returns the original Lite response, including the creation-time Knowledge replay flag.")
+    else:
+        add = name == "add_card_dependency"
+        fields.update(card_id="target.id", depends_on_id="source.id")
+        selectors = {"relation_type": "precedes", "operation": "add" if add else "remove"}
+        required.update({
+            "source.type": "The prerequisite's actual Card kind.",
+            "target.type": "The dependent's actual Card kind.",
+            "expected_revision": "Current revision of the dependent Card.",
+        })
+        result = {"success": "Successful tool response"}
+        if add:
+            result.update(card_id="relation.target.id", depends_on_id="relation.source.id", dependency_id="relation.id")
+        else:
+            rules.append("A missing edge maps to a typed NOT_FOUND. An exact replay of the removal returns the original success.")
+    if before != fields.keys():
+        raise ValueError(f"Incomplete Card authoring mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "lite_field_mapping": fields, "lite_selectors": selectors,
+        "lite_added_required_fields": required, "lite_result_mapping": result,
+        "transport_rules": rules, "verification": CARD_AUTHORING_EVIDENCE,
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3610,6 +3685,8 @@ def main() -> None:
             diffs[name].update(architecture_mockup_mapping(short_name, before))
         if short_name in GUIDELINE_FIELD_TOOLS:
             diffs[name].update(guideline_field_mapping(short_name, before))
+        if short_name in CARD_AUTHORING_TOOLS:
+            diffs[name].update(card_authoring_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

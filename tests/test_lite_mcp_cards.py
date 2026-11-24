@@ -69,7 +69,14 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 Board(id="foreign", name="Foreign", owner_id="elsewhere", realm_id="local"),
             ])
             await session.flush()
-            working = _draft_spec(owner, "spec", test_scenarios=[scenario])
+            working = _draft_spec(
+                owner, "spec", test_scenarios=[scenario],
+                functional_requirements=[{"id": "fr_status", "text": "Persist status", "status": "active"}],
+                business_rules=[{
+                    "id": "rule_status", "title": "Restore status", "rule": "Restore the last status",
+                    "when": "The record is reopened", "then": "The last status is visible",
+                }],
+            )
             working.status = SpecStatus.IN_PROGRESS
             session.add_all([working, _draft_spec(owner, "other")])
             await session.flush()
@@ -99,12 +106,28 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 assert not reply.isError, reply.content
                 return reply.structuredContent
 
-            first, second = await asyncio.gather(*(save("task", {"title": "Build it"}) for _ in range(2)))
+            task_patch = {
+                "title": "Build it", "description": "Persist the record", "details": "Write locally\nVerify after reload",
+                "status": "not_started", "priority": "high", "assignee_id": "owner", "labels": ["persistence"],
+                "test_scenario_ids": ["scenario"], "functional_requirement_ids": ["fr_status"],
+                "business_rule_ids": ["rule_status"],
+            }
+            first, second = await asyncio.gather(*(save("task", task_patch) for _ in range(2)))
             assert first == second
             task = first["card"]["id"]
             assert (await save("task", {"title": "Different"}, error="CONFLICT"))["reason"] == "request_id_reused"
             assert first["card"]["status"] == "not_started"
             assert first["revision"] == (await guide(task))["revision"]
+            stored = await rest.get(f"/cards/{task}")
+            assert stored.is_success, stored.text
+            for field in ("title", "description", "details", "status", "priority", "assignee_id", "labels", "test_scenario_ids"):
+                assert stored.json()[field] == first["card"][field] == task_patch[field]
+            assert first["card"]["card_type"] == "normal"
+            async with factory() as session:
+                spec = await session.get(Spec, "spec")
+                assert spec.functional_requirements[0]["linked_task_ids"] == [task]
+                assert spec.business_rules[0]["linked_task_ids"] == [task]
+                assert spec.test_scenarios[0]["linked_task_ids"] == [task]
             await save("foreign", {"title": "No leak", "depends_on": ["foreign-card"]}, error="NOT_FOUND")
             await save("bad-test", {"title": "Missing scenario"}, kind="test", error="VALIDATION_ERROR")
             tested = await save("test", {
@@ -116,11 +139,33 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             bug = await save("bug", {
                 "title": "Fix it", "origin_task_id": task, "severity": "major",
                 "expected_behavior": "Status persists", "observed_behavior": "Status reset",
+                "steps_to_reproduce": "Open the saved record", "action_plan": "Read the stored status",
             }, kind="bug")
-            assert bug["card"]["origin_task_id"] == task
-            edited_bug = await save("bug-edit", {"severity": "minor"}, kind="bug", card_id=bug["card"]["id"],
-                                    expected_revision=bug["revision"])
-            assert edited_bug["card"]["severity"] == "minor"
+            assert {key: bug["card"][key] for key in (
+                "origin_task_id", "severity", "expected_behavior", "observed_behavior", "steps_to_reproduce", "action_plan",
+            )} == {
+                "origin_task_id": task, "severity": "major",
+                "expected_behavior": "Status persists", "observed_behavior": "Status reset",
+                "steps_to_reproduce": "Open the saved record", "action_plan": "Read the stored status",
+            }
+            regression = await save("regression", {
+                "title": "Verify the repair", "test_scenario_ids": ["scenario"],
+            }, kind="test")
+            bug_patch = {
+                "title": "Fix saved status", "description": "Retain it between sessions", "details": "Update the reader",
+                "priority": "critical", "assignee_id": "owner", "labels": ["repair"],
+                "test_scenario_ids": ["scenario"], "severity": "minor", "expected_behavior": "Status stays saved",
+                "observed_behavior": "Status was cleared", "steps_to_reproduce": "Reopen the saved record",
+                "action_plan": "Restore the persisted value", "linked_test_task_ids": [regression["card"]["id"]],
+            }
+            edited_bug = await save(
+                "bug-edit", bug_patch, kind="bug", card_id=bug["card"]["id"], expected_revision=bug["revision"],
+            )
+            stored_bug = await rest.get(f"/cards/{bug['card']['id']}")
+            assert stored_bug.is_success, stored_bug.text
+            for field, value in bug_patch.items():
+                assert stored_bug.json()[field] == edited_bug["card"][field] == value
+            assert "knowledge_propagation" not in edited_bug
 
             await save("wrong-spec", {"title": "Bad binding"}, spec_id="other", card_id=task,
                        expected_revision=first["revision"], error="NOT_FOUND")
@@ -162,6 +207,11 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             }
             added = await mcp.call_tool_mcp("pulse_relation_save", edge)
             assert not added.isError, added.content
+            assert added.structuredContent["relation"] == {
+                "type": "precedes", "operation": "add", "source": edge["source"], "target": edge["target"],
+                "id": added.structuredContent["relation"]["id"],
+            }
+            assert added.structuredContent["relation"]["id"]
             assert added.structuredContent["graph_impacts"] == [edge["source"], edge["target"]]
             assert (await mcp.call_tool_mcp("pulse_relation_save", edge)).structuredContent == added.structuredContent
             spec_edge = {
@@ -212,13 +262,19 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
             assert not graph.isError, graph.content
             relation, = graph.structuredContent["result"]["edges"]
             assert (relation["source"], relation["target"], relation["relationship"]) == (f"task:{task}", f"test:{test}", "precedes")
-            removed = await mcp.call_tool_mcp("pulse_relation_save", {
+            removal = {
                 **edge, "operation": "remove", "request_id": "edge-remove",
                 "expected_revision": added.structuredContent["revision"],
-            })
+            }
+            removed = await mcp.call_tool_mcp("pulse_relation_save", removal)
             assert not removed.isError, removed.content
             assert removed.structuredContent["revision"] > added.structuredContent["revision"]
             assert (await rest.get(f"/cards/{test}/dependencies")).json() == []
+            assert (await mcp.call_tool_mcp("pulse_relation_save", removal)).structuredContent == removed.structuredContent
+            missing = await mcp.call_tool_mcp("pulse_relation_save", {
+                **removal, "request_id": "edge-missing", "expected_revision": removed.structuredContent["revision"],
+            })
+            assert missing.isError and missing.structuredContent["error"]["code"] == "NOT_FOUND"
 
             race = (
                 {**edge, "request_id": "cross-race", "expected_revision": removed.structuredContent["revision"]},
@@ -253,18 +309,52 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 assert (await session.get(Spec, "spec")).status == SpecStatus.IN_PROGRESS
                 assert not (await session.scalars(select(KnowledgeSnapshotRecord))).all()
             assert (await save("atomic", {"title": "Atomic", "depends_on": [task]}))["card"]["title"] == "Atomic"
-            inherited = await save("inherit", {
+            inherit_patch = {
                 "title": "Use the rule",
                 "knowledge_propagation": {
                     "selection_state": "explicit_ids", "mode": "snapshot",
                     "knowledge_ids": ["example"], "justification": "Read the rule while implementing.",
                 },
+            }
+            inherited = await save("inherit", inherit_patch)
+            propagation = inherited["knowledge_propagation"]
+            assert propagation == {
+                "contract_version": 2, "target_type": "card", "target_id": inherited["card"]["id"],
+                "operation_id": propagation["operation_id"], "revision": 1, "replayed": False,
+                "selection_state": "explicit_ids", "assignments": [{
+                    "root_knowledge_id": "example", "source_knowledge_id": "example",
+                    "mode": "snapshot", "state": "active", "stale": False,
+                }],
+            }
+            assert propagation["operation_id"]
+            assert await save("inherit", inherit_patch) == inherited
+            assert first["knowledge_propagation"]["selection_state"] == "omitted"
+            assert first["knowledge_propagation"]["assignments"] == []
+            skipped = await save("skip-inheritance", {
+                "title": "Work independently",
+                "knowledge_propagation": {
+                    "selection_state": "explicit_empty", "mode": "drop", "justification": "No applicable rules.",
+                },
             })
+            assert skipped["knowledge_propagation"]["selection_state"] == "explicit_empty"
+            assert skipped["knowledge_propagation"]["assignments"] == []
             knowledge = await rest.get(f"/cards/{inherited['card']['id']}/knowledge")
             assert knowledge.is_success, knowledge.text
             assert [item["title"] for item in knowledge.json()["knowledge"]] == ["Rules"]
             async with factory() as session:
                 snapshot = await session.scalar(select(KnowledgeSnapshotRecord).where(KnowledgeSnapshotRecord.root_id == "example"))
                 assert snapshot and b"Keep the status." in snapshot.content_bytes
+            # A receipt written before the response field was added still replays as stored.
+            remember = CommunityLiteProgressStore.remember
+
+            def remember_legacy(self, *, response, **key):
+                remember(self, response={name: response[name] for name in ("card", "revision", "blockers")}, **key)
+
+            legacy_patch = {"title": "Replay the earlier Card response"}
+            with monkeypatch.context() as legacy:
+                legacy.setattr(CommunityLiteProgressStore, "remember", remember_legacy)
+                created_with_legacy_receipt = await save("legacy-receipt", legacy_patch)
+            replayed = await save("legacy-receipt", legacy_patch)
+            assert replayed == {name: created_with_legacy_receipt[name] for name in ("card", "revision", "blockers")}
     finally:
         await runtime.engine.dispose()

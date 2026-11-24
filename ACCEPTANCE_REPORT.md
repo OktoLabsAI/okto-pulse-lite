@@ -1040,6 +1040,15 @@ OpenAPI comparison found two request schema changes. A44 remains partial
 with 78 field-level mappings or bindings pending.
 [Guideline field evidence](inventory/r5-guideline-field-parity.json).
 
+The Card authoring comparison covers creation, editing and both dependency
+writes. The wheel preserves the native Knowledge selection result on creation
+and replayed a receipt from a copy of the preceding wheel's fixture while
+preserving the source fixture bytes. The 28 installed regression cases cover
+saved Card fields through REST, Spec backlinks, prerequisite direction,
+rollback and removal in disposable SQLite workspaces. A44 remains partial
+with 74 field-level mappings or bindings pending.
+[Card authoring evidence](inventory/r5-card-authoring-field-parity.json).
+
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies
 `offset` or `limit`. Five page requests returned identical native MCP and REST
