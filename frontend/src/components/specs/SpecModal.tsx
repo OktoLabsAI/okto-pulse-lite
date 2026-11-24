@@ -2381,7 +2381,8 @@ export function SpecModal({
 
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-4">
-          <MissingLinkNotice context={spec.missing_link_context} />
+          <MissingLinkNotice context={spec.missing_link_context}
+            scope={{ type: 'spec', id: spec.id, revision: spec.version }} />
           {['coverage', 'references', 'dependencies'].includes(activeTab) && (workspaceSyncError || ['offline', 'unavailable'].includes(syncState)) && (
             <div role="status" className="mb-3 rounded-lg border border-amber-300 p-3 text-xs text-amber-700 dark:text-amber-300">
               <p>{workspaceSyncError || 'Live updates are unavailable. Displayed data may be out of date.'}</p>

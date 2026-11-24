@@ -451,6 +451,13 @@ scenario transitions. It supports entity-scoped previews and status-only
 discovery, and retains permission-based Policy Compliance redaction.
 [Allowed transitions transport evidence](../inventory/r5-allowed-transitions-transport-parity.json).
 
+The Spec and Card reference notices now show the relational gate when the
+reference check passes or blocking is disabled. They use the existing
+`missing_link_context` returned on the entity detail routes. The Lite guide
+includes the same mode and decision when the caller can read that context.
+Progress and transition receipts containing the gate require current access
+to the reference context on replay.
+
 The Lite MCP history profile reuses native projections for Ideation,
 Refinement and Spec. Page rows and totals share a read snapshot. Versioned
 Ideation and Refinement snapshots remain accessible through the existing

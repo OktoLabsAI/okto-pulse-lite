@@ -28,7 +28,7 @@ from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_errors import LiteToolError, full_context_denial, spec_gate_remediation
 from pulse_lite.inbound.lite_mcp_progress import (
-    _Target, _accessible_board, _guide, _load_target_entity, _target, transition_revision,
+    _Target, _accessible_board, _guide, _load_target_entity, _target, require_gate_replay_access, transition_revision,
 )
 from pulse_lite.inbound.lite_mcp_spec_evaluations import save_spec_evaluation
 
@@ -108,8 +108,10 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
     if replay is not None:
         if evaluation_action:
             await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
-        elif "spec_validation" in arguments:
-            await require_all(actor, PermissionRequirement("spec.validation.read"), uow=uow, board_id=board_id)
+        else:
+            if "spec_validation" in arguments:
+                await require_all(actor, PermissionRequirement("spec.validation.read"), uow=uow, board_id=board_id)
+            await require_gate_replay_access(target, replay["gates"], actor, uow)
         return replay
     if evaluation_action:
         response = await save_spec_evaluation(arguments, actor, uow, target)

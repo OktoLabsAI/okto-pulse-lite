@@ -34,7 +34,11 @@ links and scenario results. `core_sdlc_registry_v1` reports the gate identifier,
 request preconditions and policy applicability from the native transition
 preview. The output schemas accept existing receipts that precede these
 two fields. New records that include metadata must supply both fields and
-the configuration for their declared origin.
+the configuration for their declared origin. `relational_source` reports the
+resolved missing-reference mode for Spec and Card completion. Its configuration
+contains only `mode`, either `advisory` or `blocking`. A blocked result can mean
+the relational check is unavailable under blocking policy. The source context
+permissions also apply when replaying a receipt that contains this origin.
 [Installed gate metadata and schema checks](../inventory/r5-public-gate-metadata-verification.json).
 
 ## Agent profile, mentions and activity

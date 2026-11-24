@@ -2926,7 +2926,8 @@ function CardLineagePanel({
   return (
     <div className="space-y-4" data-testid="card-lineage-panel">
       <CardScenarioReferenceNotice context={card.scenario_reference_context} />
-      <MissingLinkNotice context={card.missing_link_context} />
+      <MissingLinkNotice context={card.missing_link_context}
+        scope={{ type: 'card', id: card.id, revision: card.subject_version }} />
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-gray-200 p-3 dark:border-gray-700">
           <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">

@@ -13,6 +13,7 @@ from core.application.use_cases.authorization import PermissionRequirement, deci
 from core.application.use_cases.base import ActorContext, EntityNotFoundError, PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
 from core.application.use_cases.card_crud import GetTaskValidationCommand, GetTaskValidationUseCase
+from core.application.use_cases.missing_link_context import GetMissingLinkContextUseCase, MISSING_LINK_CONTEXT_PERMISSIONS
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
@@ -188,6 +189,45 @@ def _scope_progress_gate(target: _Target, completion: LiteCompletion, revision: 
     }
 
 
+async def _missing_link_gate(
+    target: _Target, revision: int, actor: ActorContext, uow: CommunityUnitOfWork,
+) -> dict | None:
+    context = await GetMissingLinkContextUseCase().execute(
+        board_id=target.board.id, entity_type=target.native_kind,
+        entity_id=target.entity.id, actor=actor, uow=uow,
+    )
+    if context.status == "not_authorized" or context.mode is None or context.would_block_done is None:
+        return None
+    blocking = context.mode == "blocking"
+    if context.status == "unavailable":
+        reason = "Current reference checks are unavailable."
+    elif context.would_block_done:
+        reason = "Correct the unresolved declared references before completion."
+    elif context.finding_count:
+        reason = "Unresolved declared references are advisory for this scope."
+    else:
+        reason = "Current declared references are resolved."
+    return {
+        "id": f"{target.native_kind}.done.missing_link_gate",
+        "origin": context.authority, "configuration": {"mode": context.mode},
+        "enabled": blocking, "severity": context.mode,
+        "scope": {"type": target.kind, "id": target.entity.id}, "revision": revision,
+        "evaluation_reason": reason,
+        "result": "fail" if context.would_block_done else ("pass" if blocking else "skipped"),
+    }
+
+
+async def require_gate_replay_access(
+    target: _Target, gates: list[dict], actor: ActorContext, uow: CommunityUnitOfWork,
+) -> None:
+    gate_id = f"{target.native_kind}.done.missing_link_gate"
+    if any(gate["id"] == gate_id for gate in gates):
+        await require_all(
+            actor, *(PermissionRequirement(flag) for flag in MISSING_LINK_CONTEXT_PERMISSIONS[target.native_kind]),
+            uow=uow, board_id=target.board.id,
+        )
+
+
 async def _guide(
     target: _Target, *, actor: ActorContext, uow: CommunityUnitOfWork,
     scope: AuthoredProgressScope | None = None, revision: int | None = None,
@@ -223,6 +263,10 @@ async def _guide(
     gates, recommended = [], []
     if completion is not None:
         gates.append(_scope_progress_gate(target, completion, revision))
+    if target.native_kind in {"spec", "card"}:
+        missing_link_gate = await _missing_link_gate(target, revision, actor, uow)
+        if missing_link_gate is not None:
+            gates.append(missing_link_gate)
     if target.native_kind != "board":
         preview = await ListAllowedTransitionsUseCase().execute(
             ListAllowedTransitionsCommand(board_id, target.native_kind, entity_id=entity_id),
@@ -534,6 +578,7 @@ async def report_progress(arguments: dict, actor: ActorContext, uow: CommunityUn
         original_spec_id, response = replay
         if original_spec_id != current_spec_id:
             await _target(board_id, "spec", original_spec_id, actor, uow, board=target.board, include_archived=True)
+        await require_gate_replay_access(target, response["next"]["gates"], actor, uow)
         return response
     if target.spec is None:
         raise LiteToolError("POLICY_BLOCKED", "progress_spec_required", "Link the Card to a Spec before reporting progress.")

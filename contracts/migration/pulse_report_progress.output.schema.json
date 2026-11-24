@@ -894,7 +894,8 @@
           "type": "string",
           "enum": [
             "lite_scope_progress",
-            "core_sdlc_registry_v1"
+            "core_sdlc_registry_v1",
+            "relational_source"
           ]
         },
         "configuration": {
@@ -989,6 +990,37 @@
                   "registry_gate",
                   "preconditions",
                   "policy_compliance"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "origin"
+            ],
+            "properties": {
+              "origin": {
+                "const": "relational_source"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "configuration": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "advisory",
+                      "blocking"
+                    ]
+                  }
+                },
+                "required": [
+                  "mode"
                 ],
                 "additionalProperties": false
               }

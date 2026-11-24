@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26424,
-    "MODIFY": 4133,
+    "KEEP": 26418,
+    "MODIFY": 4139,
     "REMOVE": 3
   },
   "surfaces": {
@@ -24759,10 +24759,8 @@
       ]
     },
     "files:community:frontend/src/components/shared/MissingLinkNotice.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/shared/PulseErrorMessage.tsx": {
       "disposition": "KEEP",
@@ -24912,11 +24910,8 @@
       ]
     },
     "files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx": {
       "disposition": "KEEP",
@@ -45087,11 +45082,8 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx": {
       "disposition": "KEEP",
@@ -150827,11 +150819,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/MissingLinkNotice.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/MissingLinkNotice.tsx#MissingLinkNotice:MissingLinkNotice:3": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/PulseErrorMessage.tsx#<module>::1": {
@@ -151027,7 +151019,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx#<module>::1": {

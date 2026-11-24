@@ -71,6 +71,8 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
     )
     permissions = [
         "board.read", "card.entity.read", "spec.entity.read", "card.entity.manage_dependencies",
+        "card.entity.context_read", "card.tests.read", "spec.tests.read", "spec.rules.read",
+        "spec.contracts.read", "spec.integration_requirements.read", "spec.observability_requirements.read",
         "card.conclusion.write", "spec.tests.execute",
         "card.move.in_progress_to_done", "spec.move.in_progress_to_done",
         "card.move.in_progress_to_on_hold", "card.move.on_hold_to_in_progress", "spec.move.review_to_in_progress",
@@ -557,13 +559,30 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 next_work = await guide("task", "unplanned", "advisory")
                 assert next_work["policy"]["missing_link_gate"] == mode
                 done_gate = next(gate for gate in next_work["gates"] if gate["id"].startswith("card.done.")
-                                 and gate["id"] != "card.done.scope_progress")
+                                 and gate["origin"] == native_preview["source"])
                 assert done_gate["origin"] == native_preview["source"]
                 assert done_gate["configuration"] == {
                     "registry_gate": done_edge["gate"],
                     "preconditions": done_edge["preconditions"],
                     "policy_compliance": done_edge["policy_compliance"],
                 }
+                native_card = await rest.get("/cards/unplanned")
+                assert native_card.status_code == 200, native_card.text
+                reference_context = native_card.json()["missing_link_context"]
+                assert reference_context["finding_count"] == 1
+                assert reference_context["would_block_done"] == (mode == "blocking")
+                reference_gate = next(gate for gate in next_work["gates"] if gate["id"] == "card.done.missing_link_gate")
+                assert reference_gate["origin"] == reference_context["authority"]
+                assert reference_gate["configuration"] == {"mode": reference_context["mode"]}
+                assert reference_gate["scope"] == {"type": "task", "id": "unplanned"}
+                assert reference_gate["revision"] == next_work["revision"]
+                assert reference_gate["enabled"] is reference_context["would_block_done"]
+                assert reference_gate["result"] == ("fail" if mode == "blocking" else "skipped")
+                assert "missing-test" not in reference_gate["evaluation_reason"]
+
+                clean_spec = await guide("spec", "advisory-spec", "advisory")
+                clean_gate = next(gate for gate in clean_spec["gates"] if gate["id"] == "spec.done.missing_link_gate")
+                assert clean_gate["result"] == ("pass" if mode == "blocking" else "skipped")
                 progress_gate = next(gate for gate in next_work["gates"] if gate["id"] == "card.done.scope_progress")
                 assert progress_gate["origin"] == "lite_scope_progress"
                 assert progress_gate["configuration"] == {
@@ -593,6 +612,15 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                     assert any(item["kind"] == "card_without_criteria" and not item["blocking"]
                                for item in next_work["pending"])
 
+            advisory_actor = agents["advisory"]
+            agents["advisory"] = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="advisory", realm_id="local",
+                permissions=[flag for flag in permissions if flag != "card.tests.read"],
+            )
+            redacted_guide = await guide("task", "unplanned", "advisory")
+            assert all(gate["id"] != "card.done.missing_link_gate" for gate in redacted_guide["gates"])
+            agents["advisory"] = advisory_actor
+
             validation_policy = await rest.patch(board_path, json={"settings": {"require_task_validation": True}})
             assert validation_policy.status_code == 200, validation_policy.text
             validation_guide = await guide("task", "unplanned", "advisory")
@@ -612,9 +640,28 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert restored.status_code == 200, restored.text
             await move("card", "unplanned")
 
-            reported = await report("task", "task", "implementation", criterion_results=[{"criterion_id": "result", "status": "done"}])
+            report_guide = await guide("task", "task")
+            report_arguments = {
+                "board_id": "work", "card_id": "task", "request_id": "implementation",
+                "expected_revision": report_guide["revision"], "expected_spec_revision": report_guide["spec_revision"],
+                "criterion_results": [{"criterion_id": "result", "status": "done"}],
+            }
+            reported = await tool("pulse_report_progress", **report_arguments)
             reported_progress = next(gate for gate in reported["next"]["gates"] if gate["origin"] == "lite_scope_progress")
             assert reported_progress["configuration"] == blocking_progress["configuration"]
+            assert any(gate["origin"] == "relational_source" for gate in reported["next"]["gates"])
+            assert any(gate["origin"] == "relational_source" for gate in held.structuredContent["gates"])
+            agents["work"] = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=[flag for flag in permissions if flag != "card.tests.read"],
+            )
+            denied_report_replay = await mcp.call_tool_mcp("pulse_report_progress", report_arguments)
+            denied_hold_replay = await transition("task", "task", "block", "hold", before["transition_revision"])
+            for denied_replay in (denied_report_replay, denied_hold_replay):
+                assert denied_replay.isError
+                assert denied_replay.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            agents["work"] = original_actor
+            assert (await tool("pulse_report_progress", **report_arguments)) == reported
             await report("bug", "bug", "regression-only",
                          scenario_results=[{"scenario_id": "scenario", "status": "passed", "validated_revision": 1}])
             assert (await bug_completion_preview())["blocked_reason"].startswith("scope_progress_incomplete:")

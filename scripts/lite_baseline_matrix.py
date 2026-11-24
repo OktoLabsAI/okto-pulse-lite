@@ -1354,7 +1354,7 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
         "save_transition, _apply_move, _submit_validation", "M02/M08/M09/M14/R08/K15/K17",
-        "Recover lifecycle receipts with current access, classify reused native validation keys, preserve the full-context denial audit and describe the public Spec gate operations.",
+        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and describe the public Spec gate operations.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": (
         "save_spec_evaluation", "M08/K15",
@@ -1379,7 +1379,7 @@ LITE_FILE_DELTAS = {
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
         "next_progress, _guide, report_progress, read_scope_progress", "M02/M05/M09/R08/K15/K17/A16",
         "Project native gate explanations, origins and effective requirements with Lite operations and the scoped REST read. "
-        "Preserve planning revisions and replay progress with the original Spec read fence.",
+        "Show authorized relational reference gate metadata. Preserve planning revisions and replay progress with the original Spec and reference context read fences.",
     ),
     "tests/test_lite_mcp_progress.py": (
         "test_report_commits_the_same_guide_as_next_and_preserves_scope", "M05/K15/A46/A47",
@@ -3870,9 +3870,15 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
         "M03/M05/M08/R01/R02/A1-06", "Describe progress validation and the Refinement ambiguity gate for Review and Approved.",
     ),
-    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K17/A1-05", "Use recorded progress for the native transition, show Delivery progress and validation access, and submit bound coverage evidence in the Amendment tab."),
+    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K17/A1-05/A16", "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
-    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/A1-06", "Open native validation directly in Review. Show the actual start blocker and keep the dependency link."),
+    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/A1-06/A16", "Open native validation directly in Review, show the actual start blocker, and identify the reference gate's scope and revision."),
+    ("community", "frontend/src/components/shared/MissingLinkNotice.tsx"): (
+        "M08/K17/A16", "Show the current native reference gate even with no unresolved references or with blocking disabled.",
+    ),
+    ("community", "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx"): (
+        "M08/A16", "Verify reference gate state, policy, reasons and the original authorization boundary.",
+    ),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06", "Verify Scenario authoring in the active Spec edition with optimistic snapshots."),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
