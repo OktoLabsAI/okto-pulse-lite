@@ -23,7 +23,7 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Agent, AgentBoard, Board, ChecklistBindingRow
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Agent, AgentBoard, Board, ChecklistBindingRow, LiteMutationReceiptRow
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api.auth_deps import get_current_principal
 from pulse_lite.api.design_systems import router as design_system_router
@@ -213,6 +213,29 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             assert context["design_system"]["effective"] is None
             assert context["effective_guidelines"] == []
 
+            before_race = await read()
+            base_revision = before_race["revision"]
+            edits = [
+                {"board_id": board_id, "expected_revision": base_revision, "request_id": "race-title",
+                 "patch": {"name": "Concurrent title"}},
+                {"board_id": board_id, "expected_revision": base_revision, "request_id": "race-policy",
+                 "patch": {"gate_policy": {"require_task_validation": True}}},
+            ]
+            outcomes = await asyncio.gather(*(client.call_tool_mcp("pulse_project_save", request) for request in edits))
+            winner, = [index for index, response in enumerate(outcomes) if not response.isError]
+            conflict = outcomes[1 - winner].structuredContent["error"]
+            assert (conflict["code"], conflict["details"], conflict["retryable"]) == (
+                "CONFLICT", {"reason": "project_revision_changed"}, True,
+            )
+            committed = outcomes[winner].structuredContent
+            assert committed["revision"] != base_revision
+            assert committed["changed_fields"] == (["name"] if winner == 0 else ["gate_policy.require_task_validation"])
+            assert await call(**edits[winner]) == committed
+            after_race = await read()
+            assert after_race["revision"] == committed["revision"]
+            assert after_race["result"]["board"]["name"] == ("Concurrent title" if winner == 0 else "Edited")
+            assert after_race["result"]["effective_policy"]["require_task_validation"] is (winner == 1)
+
             await call(request_id="failed-create", patch={"name": "Discard", "design_system": "missing"}, error="NOT_FOUND")
             assert attempts == [board_id]
             fail_next = True
@@ -243,6 +266,16 @@ async def test_project_save_is_atomic_and_shares_native_board_state(tmp_path, mo
             ))).one()
             assert (audit.actor_id, audit.actor_type) == ("creator", "agent")
             assert (await session.get(Agent, "creator")).permission_flags == legacy_flags
-            assert set((await session.scalars(select(Board.name))).all()) == {"Another owner's project", "Edited", "Valid"}
+            board = await session.get(Board, board_id)
+            assert board.name == committed["board"]["name"]
+            assert board.settings["require_task_validation"] is committed["effective_policy"]["require_task_validation"]
+            receipts = await session.scalars(select(LiteMutationReceiptRow.request_id).where(
+                LiteMutationReceiptRow.board_id == board_id,
+                LiteMutationReceiptRow.request_id.in_([request["request_id"] for request in edits]),
+            ))
+            assert receipts.all() == [edits[winner]["request_id"]]
+            assert set((await session.scalars(select(Board.name))).all()) == {
+                "Another owner's project", committed["board"]["name"], "Valid",
+            }
     finally:
         await runtime.engine.dispose()

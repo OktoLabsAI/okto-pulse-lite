@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30390,
+  "total_inventory": 30391,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26273,
-    "MODIFY": 4114,
+    "MODIFY": 4115,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42699,6 +42699,10 @@
       "evidence": [
         "inventory/r5-progress-relink-replay.json"
       ]
+    },
+    "files:lite:tests/test_lite_mcp_projects.py": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:lite:tests/test_lite_mcp_retire.py": {
       "disposition": "MODIFY",

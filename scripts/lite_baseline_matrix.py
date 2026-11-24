@@ -1236,6 +1236,10 @@ LITE_FILE_DELTAS = {
         "save_discovery", "M02/M14/K15/A46/A47",
         "Check current discovery and parent read access before replaying a saved response.",
     ),
+    "tests/test_lite_mcp_projects.py": (
+        "test_project_save_is_atomic_and_shares_native_board_state", "M02/M14/K15/A46/A47",
+        "Verify that distinct edits at the same Board revision produce one committed receipt and one conflict.",
+    ),
     "tests/test_lite_mcp_discovery.py": (
         "test_discovery_authoring_uses_native_records_scope_and_revisions", "M02/M14/K15/A46/A47",
         "Verify discovery and Story link replay visibility and the single committed edit at a shared revision.",
