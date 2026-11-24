@@ -23,7 +23,12 @@ interactions, theme coverage and per-view visual comparisons remain pending.
 
 Baseline Vitest measured 3,102 passed and 3 failed tests across 305 test files.
 The failures were in `HelpPanel.resourceGate.test.tsx` and two foreign Spec
-context cases in `CardModal.test.tsx`. The upstream browser run against the
+context cases in `CardModal.test.tsx`. The paired rerun completed 3,105
+passing tests on the tag and 3,111 on R5, with two workers per run and
+a 15-second test timeout. All 305 tag Vitest files ran on R5.
+[Paired Vitest results](inventory/r5-frontend-v043-paired-results.json).
+
+The upstream browser run against the
 disposable server with the freshly built bundle measured 8 passed, 26 failed, 2 skipped and
 1 that did not run. This run included the upstream graph, historical archive,
 onboarding, lineage and delivery suites. The R5 preservation spec passed all

@@ -2133,6 +2133,14 @@ in that bundle. The gate still flags standalone matching values in the same
 file. The complete rerun passed 3,103 tests across the same 307 files.
 [Frontend reconciliation evidence](inventory/r5-frontend-vitest-reconciliation.json).
 
+A new paired Vitest run used Node 24.15.0, the same locked dependencies,
+two workers per run and a 15-second test timeout. The pinned Community
+tag passed all 3,105 tests across 305 files. R5 passed all 3,111 tests
+across 307 files, including each of the 305 files exercised on the tag.
+The three earlier tag failures did not recur. The case-name comparison
+records 3,068 shared names, 37 tag-only records and 43 Lite-only records.
+[Paired Vitest results by file](inventory/r5-frontend-v043-paired-results.json).
+
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not
 stress`. The summary includes retained tests that still targeted the old

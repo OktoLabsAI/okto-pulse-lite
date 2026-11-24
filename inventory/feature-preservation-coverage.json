@@ -42056,788 +42056,919 @@
     "frontend_test_files:community:frontend/src/components/__tests__/PaginatedEntityPanels.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/BugClustersView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/KgEffectivenessFullView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsBugClustersRoute.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsCanonicalPanels.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsDeliveryIntelligenceRoutes.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsDeliveryKgPanels.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsFlowHealthRoutes.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsInitiativeRoutes.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsIrOrCoverage.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/analyticsKgEffectivenessRoute.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/boardDashboardInitiativesIntegration.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/canonicalCoverageFullView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/canonicalCoverageRoute.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/deliveryIntelligenceQueryState.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/driftIcon.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/flowHealthMetrics.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/flowHealthSurfaces.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/analytics/overviewSprintRetirement.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureBoundariesEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/architectureVisualRegistry.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/banners/EvidenceGateSkipBanner.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-lint-language-board-verification.json"
+        "inventory/r5-lint-language-board-verification.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/ChecklistBindingSettings.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/refinementAmbiguitySettings.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/cards/__tests__/ImpactEvidenceEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardLedgerPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardProgressHistory.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardProgressPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CardResumePanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CodeEvidencePanel.authority.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CodeEvidencePanel.sourceContext.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryEvidencePanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryExceptionDetails.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryNetImpactPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadiness.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessDoD.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliverySummaryPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/HumanTaskSubmissionForm.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/TaskDeliveryDiagnosis.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/TaskRequirementHistory.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/readinessNavigation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/readinessPolling.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/sourceContextPresentation.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/useCodeTraceabilityAuthority.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/useDeliveryReadiness.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/export/EntityExportDialog.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/export/EntityExportWiring.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/anchors.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/positioning.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/registry.rejected.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/storage.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/telemetry.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guidelines/__tests__/guidelineImpactModel.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.codeTraceability.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.requirementLint.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.resourceGate.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.specValidation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.taskProgress.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.taskRequirements.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.testScenarioSemantics.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationReferencesPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardKnowledgeTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.refresh.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanColumn.counts.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanColumnPage.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningCapturePanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningCaptureSelector.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningIntentSelector.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/LearningSubmissionEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/kanbanDnd.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/CognitiveActionCenterView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/EmptyState.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/PrivacyView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/CandidateDecisionPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/CognitivePendingBadge.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphControlsPanel.maintenance.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphControlsPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHealthCognitivePendingPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHealthOverview.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHealthView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGSyncIndicator.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodeDetailPanel.traceability.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodePreviewPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodeSourceLink.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/NodeTooltip.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/nodes/__tests__/nodes.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/Header.board-settings.test.tsx": {
@@ -42846,1022 +42977,1192 @@
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/ShareBoardModal.permissions.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/PermissionDiffView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/PermissionFlagsEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/PresetEditorModal.lineage.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/PresetListModal.lineage.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/PresetListModal.permissions.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/permissionLabels.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/permissionLayers.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/permissions/presetResolution.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/ActionablePinpoint.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/PolicyCompliancePanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/PolicyWaiverDialogs.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/PolicyWaiverPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/policyLifecycleSnapshot.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/policyTransitionPreviewModel.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/policyWaiverModel.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.v2.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/policy-compliance/__tests__/usePolicyTransitionAuthority.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/quality/__tests__/QualitySummaryBadges.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementEvidenceMatrixNavigation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.cancellation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementReferencesPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementResourcesPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/ResearchDecisionPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/resources/__tests__/KnowledgeWorkspace.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/resources/__tests__/ResourceGateDisclosure.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/resources/__tests__/ResourceGateSummary.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/GrafxBranding.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/ImportExportButtons.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/ValidationGateOverride.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/AccessiblePaginator.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/AccessibleTabs.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/ActivityHistoryList.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/ActivityLogList.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/AmbiguityGateSkipToggle.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/CancellationPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/ContextSelector.qa.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/DerivationPendingBadge.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/EditableField.liveUpdates.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/HierarchicalList.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/KnowledgePropagationSelector.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/MarkdownContent.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/MetricScoreRing.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/PulseToaster.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/QABadge.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/SearchInput.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/tabRouting.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/DecisionImpactPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/EvidenceBadge.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/SpecCoveragePanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ArchitectureCandidatesPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ArchitectureClassificationAuthoring.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ArchitectureClassificationsPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ContractsTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/CriterionVerificationPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/DecisionReviewSection.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/DecisionVerificationEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/DecisionsTab.badge.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/KGValidationTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/MockupsTab.designsystem.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/MockupsTab.synchronization.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/NativeVerificationContext.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ProjectStructureTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ScenarioReceiptDetails.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ScenarioTypeBadge.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ScenarioVerificationMethodEditor.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecDecompositionHistory.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecKnowledgeResources.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.structuredEditing.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationHistoryPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/TestScenarioPolicyCompliance.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/TextRequirementsTab.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/ValidationErrorDisplay.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/VerificationReportSubmission.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/acceptanceCriteriaCoverage.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/projectStructureModel.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/specSemanticAnchors.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-cross-reference-verification.json"
+        "inventory/r5-cross-reference-verification.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/useMeasuredLineageNodes.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/validation-cycle/__tests__/ValidationCyclePrimitives.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/contexts/__tests__/ApiContext.identity.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useCognitivePendingBadges.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useKgLiveEvents.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useListSearch.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useOpaqueCursorPager.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.refresh.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.ska.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.skb.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/usePermissions.stateful.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/usePersistedPagination.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useWorkspaceRevisions.access.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/workspaceRevisionWatch.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/authFetch.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/exportMarkdown.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/getErrorMessage.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/qaAnswerSubmit.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/r4ScopeGuard.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/readinessEvents.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/toastError.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/entity-export/reportRenderers.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.architectureCandidates.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.architectureClassifications.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.boardDeletion.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.checklistBinding.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.codeTraceability.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.guidelinesCurrent.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.knowledgePropagation.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.pagination.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.permissionPresets.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.projectStructure.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.qualityAssessments.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.refinementAmbiguityGate.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.requirementVerification.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.specDependencies.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.stories.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.structuredSpecEntities.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.taskValidation.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.testScenarioStatus.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/api.traceability.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/learning-capture-api.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/__tests__/policy-compliance-telemetry.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.bugClusters.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.decisionImpact.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.designSystems.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.kgEffectiveness.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.knowledgeWorkspace.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.lineageQuery.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/api.specCoverage.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/cognitive-readiness-api.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/effectiveResources.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/entity-export-api.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/kg-api.auth.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/policy-governance-api.test.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/services/research-decisions-api.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/store/__tests__/dashboard.addBoard.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/store/__tests__/dashboard.pagination.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/src/types/__tests__/resourceGateTypes.designsystem.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/test_kg.spec.ts": {
@@ -43953,25 +44254,29 @@
     "frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/unit/forceLayout.test.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/unit/frontendContract.test.mjs": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/unit/frontendCredentialSurfaceGate.test.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-frontend-vitest-reconciliation.json"
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/visual/architecture-visual-registry.spec.ts": {
