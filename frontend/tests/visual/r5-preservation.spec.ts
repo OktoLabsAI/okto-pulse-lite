@@ -85,6 +85,21 @@ async function verifyBoardSettingsKeyboard(page: Page, variant: string) {
   await expect(panel).toHaveAttribute('id', (await defaults.getAttribute('aria-controls'))!);
   await page.keyboard.press('Tab');
   await expect(panel).toBeFocused();
+  const defaultConfig = panel.getByTestId('default-board-config-panel');
+  const actionIds = ['board_config-export', 'board_config-import', 'dbc-discard-template', 'dbc-save-template'];
+  for (const id of actionIds) await expect(defaultConfig.getByTestId(id)).toBeVisible();
+  const viewport = page.viewportSize()!;
+  for (const width of variant === 'mobile' ? [viewport.width, 320] : [viewport.width]) {
+    if (width !== viewport.width) await page.setViewportSize({ ...viewport, width });
+    await expect.poll(() => defaultConfig.evaluate((element, ids) => {
+      const content = element.getBoundingClientRect();
+      return ids.filter(id => {
+        const action = element.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect();
+        return action.left < content.left - 1 || action.right > content.right + 1;
+      });
+    }, actionIds), { message: `Global Default actions fit at ${width}px` }).toEqual([]);
+  }
+  if (variant === 'mobile') await page.setViewportSize(viewport);
   await capture(page, `${variant}-global-default-keyboard`);
   await page.keyboard.press('Shift+Tab');
   await expect(defaults).toBeFocused();

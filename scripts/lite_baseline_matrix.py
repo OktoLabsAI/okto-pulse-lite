@@ -52,7 +52,7 @@ LITE_FRONTEND_ADDITIONS = {
         "Reference capture of the pinned Community Sigma canvas in light mode.",
     ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
-        "K01/A59/A60/A62", "Compare desktop and mobile flows, verify About scrolling and exercise the Board settings tabs by keyboard.",
+        "K01/A59/A60/A62", "Compare desktop and mobile flows, verify About scrolling, exercise keyboard tab navigation and measure Global Default action fit.",
     ),
     "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": (
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
@@ -3801,7 +3801,10 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): ("M08/R02", "Test the updated author-separation controls."),
-    ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): ("M03/M08/R02", "Use current authorship and reviewer defaults for new templates."),
+    ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): (
+        "M03/M08/R02/K01/A62",
+        "Use current authorship and reviewer defaults for new templates and allow the existing actions to wrap on narrow screens.",
+    ),
     ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M03/M08/R02", "Test current authorship defaults and versioned reviewer settings."),
     ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),

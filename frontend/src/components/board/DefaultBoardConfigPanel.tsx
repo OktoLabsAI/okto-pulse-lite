@@ -544,7 +544,7 @@ export function DefaultBoardConfigPanel({
             is created only when you save.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex max-w-full flex-wrap items-center gap-2">
           <ImportExportButtons
             kind="board_config"
             onExport={() => importExportRef.current.exportBoardConfig()}
