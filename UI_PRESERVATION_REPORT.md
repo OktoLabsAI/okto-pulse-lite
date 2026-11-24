@@ -320,6 +320,16 @@ The revised onboarding assertions also passed in both editions, including
 the welcome announcement and four dismissal paths.
 [Browser results](inventory/r5-paired-playwright-results.json).
 
+The shipped Board menu opened the Knowledge Graph in both editions.
+Chromium distinguished an empty Board from a filter that hides all nodes.
+The Retry action reloaded the graph. The node limit refetched 50 nodes,
+and Load more appended five distinct nodes and then cleared the control.
+The light and dark architecture visual resolver matrices passed against
+the committed `v0.4.3` references.
+[Native empty Board](output/playwright/r5-graph-browser/lite/graph-board-empty.png)
+· [Relevance filter](output/playwright/r5-graph-browser/lite/graph-filtered-empty.png)
+· [Paired verification](inventory/r5-graph-browser-and-registry-verification.json).
+
 The paired Chromium scenario exercised archive and restore from the Specs
 list, including Show archived. Activity preserved the previous and current
 values for the Spec description and the Card title. The Spec's older markup

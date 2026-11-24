@@ -1,39 +1,37 @@
-/**
- * E2E coverage for AC-5 (edge chip toggle) and AC-6 (confidence slider) —
- * Sprint 4 / S4.9a.
- *
- * Spec: ts_d060ba1e + ts_a8497d22.
- */
-
+/** Board graph filters for edge type and minimum relevance (AC-5, AC-6). */
 import { expect, test } from '@playwright/test';
+import { disposableGraphBoard, fixtureEdges, fixtureNodes, graphBody, openKnowledgeGraph, routeGraph } from '../fixtures/installed-kg-graph';
 
-const BOARD_ID = process.env.E2E_KG_BOARD_ID || 'c167f5f1-8123-4522-918a-36fcca461538';
-
-test('edge chip toggle hides only the targeted edge type (AC-5)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  await page.locator('.react-flow__node').first().waitFor({ state: 'visible' });
-
-  const totalEdgesBefore = await page.locator('.react-flow__edge').count();
-  const contradictsChip = page.locator('[data-testid="kg-edge-chip-contradicts"]');
-  await contradictsChip.click();
-
-  // After one click, chip should flip its aria-checked state.
-  await expect(contradictsChip).toHaveAttribute('aria-checked', 'false');
-
-  // At least one edge disappears if any `contradicts` edge existed.
-  const totalEdgesAfter = await page.locator('.react-flow__edge').count();
-  expect(totalEdgesAfter).toBeLessThanOrEqual(totalEdgesBefore);
+test.beforeEach(async ({ page }) => {
+  const board = disposableGraphBoard();
+  await routeGraph(page, board, route => route.fulfill({ json: graphBody(fixtureNodes, fixtureEdges) }));
 });
 
-test('confidence slider filters the graph in real time (AC-6)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  await page.locator('.react-flow__node').first().waitFor({ state: 'visible' });
+test('edge chip toggle hides only the targeted edge type (AC-5)', async ({ page }) => {
+  const graph = await openKnowledgeGraph(page, disposableGraphBoard());
+  const canvas = graph.getByRole('region', { name: 'Knowledge graph with 3 nodes' });
+  const note = canvas.getByTestId('kg-origin-proxy-note');
+  await expect(note).toBeVisible();
+  const violates = graph.getByTestId('kg-edge-chip-violates');
+  const supports = graph.getByTestId('kg-edge-chip-supports');
 
-  const initialNodes = await page.locator('.react-flow__node').count();
-  const slider = page.locator('[data-testid="kg-confidence-slider"]');
-  await slider.fill('1');
+  await violates.click();
+  await expect(violates).toHaveAttribute('aria-checked', 'false');
+  await expect(supports).toHaveAttribute('aria-checked', 'true');
+  await expect(note).toHaveCount(0);
+  await expect(canvas).toBeVisible();
 
-  await expect
-    .poll(async () => await page.locator('.react-flow__node').count())
-    .toBeLessThanOrEqual(initialNodes);
+  await violates.click();
+  await expect(violates).toHaveAttribute('aria-checked', 'true');
+  await expect(note).toBeVisible();
+});
+
+test('minimum relevance filters nodes in real time (AC-6)', async ({ page }) => {
+  const graph = await openKnowledgeGraph(page, disposableGraphBoard());
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 3 nodes' })).toBeVisible();
+  const slider = graph.getByRole('slider', { name: 'Minimum relevance filter' });
+  await slider.fill('0.75');
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 2 nodes' })).toBeVisible();
+  await slider.fill('0');
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 3 nodes' })).toBeVisible();
 });

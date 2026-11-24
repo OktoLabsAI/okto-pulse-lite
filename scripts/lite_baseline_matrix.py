@@ -31,6 +31,10 @@ LITE_FRONTEND_ADDITIONS = {
         "K11/K14/K15/K16/K17",
         "Exercise native Kanban and Stories plus Spec and Card Activity across archive and restore on the exact tags and installed Lite wheel.",
     ),
+    "frontend/tests/fixtures/installed-kg-graph.ts": (
+        "K01/K09/K14/K17",
+        "Open the shipped Board graph on an explicit disposable runtime and supply reproducible graph response fixtures.",
+    ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
         "K01/A59/A60/A62", "Compare the native desktop and mobile flows and verify About keyboard scrolling in a short viewport.",
     ),
@@ -2629,6 +2633,18 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/tests/e2e/delivery-readiness.spec.ts"): (
         "K01/A62", "Exercise persisted readiness, native evidence navigation and accessibility through the current Kanban and Coverage flows.",
+    ),
+    ("community", "frontend/tests/e2e/graph-empty-states.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Open the Board graph from its menu and verify the native empty response, filtered-empty state and retry of the graph request.",
+    ),
+    ("community", "frontend/tests/e2e/graph-filters.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Verify independent edge switches and live minimum relevance filtering on the retained Board graph.",
+    ),
+    ("community", "frontend/tests/e2e/graph-pagination.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Verify native node-limit refetch and cursor-driven append and deduplication with a reproducible second page.",
     ),
     ("community", "frontend/tests/canvas/delivery-evidence.spec.ts"): (
         "K01/K15/K17/A1-04/A1-05",

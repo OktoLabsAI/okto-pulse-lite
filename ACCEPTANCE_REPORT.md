@@ -2226,10 +2226,21 @@ The dedicated imported Archives and Historical context views are
 descriptions and SQLite schemas agree with the three earlier browser
 failures. Four requests covering both expected route families returned
 404 in each edition. The imported test files and documentation remain
-in the inventory. Of 330 pinned frontend test files, 316 have functional
-evidence and two have evidence for this baseline diagnosis. A92 remains
-open for the remaining preservation tests.
+in the inventory and have evidence for this baseline diagnosis.
 [Native Activity and historical fixture evidence](inventory/r5-native-activity-preservation.json).
+
+The shipped Board graph passed seven Chromium scenarios on each of the
+exact upstream tag pair and the installed Lite wheel. The native empty
+Board returned HTTP 200 with zero nodes and edges in each disposable home.
+Controlled responses at the graph read endpoint exercised relevance and
+edge filters, retry after a failed fetch, node-limit refetch and append
+with cursor overlap and deduplication. The two architecture visual
+registry cases passed against the original light and dark snapshots in
+each edition. The paired source suites passed the same 305 component
+and live event hook cases per edition. The inventory links functional
+evidence to 320 of 330 pinned frontend test files and baseline diagnosis
+to two more. A92 remains open.
+[Board graph and visual registry evidence](inventory/r5-graph-browser-and-registry-verification.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not

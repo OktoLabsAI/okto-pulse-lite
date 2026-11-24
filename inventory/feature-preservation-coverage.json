@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30348,
+  "total_inventory": 30349,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26383,
-    "MODIFY": 3962,
+    "KEEP": 26377,
+    "MODIFY": 3969,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1285,7 +1285,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-graph-browser-and-registry-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/metrics": {
@@ -25482,20 +25483,26 @@
       ]
     },
     "files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "files:community:frontend/tests/e2e/graph-filters.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "files:community:frontend/tests/e2e/graph-layout.spec.ts": {
       "disposition": "KEEP",
       "evidence": []
     },
     "files:community:frontend/tests/e2e/graph-pagination.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "files:community:frontend/tests/e2e/graph-selection.spec.ts": {
       "disposition": "KEEP",
@@ -25623,15 +25630,21 @@
     },
     "files:community:frontend/tests/visual/architecture-visual-registry.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "files:community:frontend/tests/visual/architecture-visual-registry.spec.ts-snapshots/architecture-visual-registry-dark-visual-regression-win32.png": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "files:community:frontend/tests/visual/architecture-visual-registry.spec.ts-snapshots/architecture-visual-registry-light-visual-regression-win32.png": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "files:community:frontend/tests/visual/graph-canvas.spec.ts": {
       "disposition": "KEEP",
@@ -41977,6 +41990,12 @@
         "inventory/r5-native-activity-preservation.json"
       ]
     },
+    "files:lite:frontend/tests/fixtures/installed-kg-graph.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
+    },
     "files:lite:frontend/tests/visual/r5-preservation.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
@@ -44248,20 +44267,26 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-filters.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-layout.spec.ts": {
       "disposition": "KEEP",
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-pagination.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-selection.spec.ts": {
       "disposition": "KEEP",
@@ -44348,7 +44373,9 @@
     },
     "frontend_test_files:community:frontend/tests/visual/architecture-visual-registry.spec.ts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-browser-and-registry-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/visual/graph-canvas.spec.ts": {
       "disposition": "KEEP",

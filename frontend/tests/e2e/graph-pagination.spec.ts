@@ -1,56 +1,50 @@
-/**
- * E2E coverage for AC-9 (node-limit dropdown triggers refetch) and AC-17
- * (Load More appends + hides when next_cursor is null) — Sprint 4 / S4.9b.
- *
- * Spec: ts_4b522cb4 + ts_be395923.
- */
+/** Board graph node limit and cursor pagination (AC-9, AC-17). */
+import { expect, test, type Page } from '@playwright/test';
+import type { KGNode } from '../../src/types/knowledge-graph';
+import { disposableGraphBoard, graphBody, openKnowledgeGraph, routeGraph } from '../fixtures/installed-kg-graph';
 
-import { expect, test } from '@playwright/test';
+const nodes: KGNode[] = Array.from({ length: 55 }, (_, index) => ({
+  id: 'decision-' + index, title: 'Decision ' + index, node_type: 'Decision',
+  relevance_score: 0.8, source_confidence: 0.9,
+}));
 
-const BOARD_ID = process.env.E2E_KG_BOARD_ID || 'c167f5f1-8123-4522-918a-36fcca461538';
+async function prepareGraph(page: Page) {
+  const board = disposableGraphBoard();
+  const requests: { limit: string | null; cursor: string | null }[] = [];
+  await routeGraph(page, board, (route, query) => {
+    const limit = query.get('limit');
+    const cursor = query.get('cursor');
+    requests.push({ limit, cursor });
+    if (cursor) {
+      expect(cursor).toBe('after-50');
+      return route.fulfill({ json: graphBody([nodes[49], ...nodes.slice(50)]) });
+    }
+    if (limit === '50') {
+      return route.fulfill({ json: graphBody(nodes.slice(0, 50), [], 'after-50') });
+    }
+    expect(limit).toBe('500');
+    return route.fulfill({ json: graphBody(nodes) });
+  });
+  const graph = await openKnowledgeGraph(page, board);
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 55 nodes' })).toBeVisible();
+  return { graph, requests };
+}
 
 test('changing node-limit dropdown refetches and updates node count (AC-9)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  await page.locator('.react-flow__node').first().waitFor({ state: 'visible' });
-
-  const initialCount = await page.locator('.react-flow__node').count();
-
-  await page.locator('[data-testid="kg-node-limit"]').selectOption('50');
-
-  // After the refetch we expect the node count to settle at ≤ 50.
-  await expect
-    .poll(async () => await page.locator('.react-flow__node').count(), { timeout: 10_000 })
-    .toBeLessThanOrEqual(50);
-
-  // And to differ from the pre-change count (unless the board was smaller anyway).
-  if (initialCount > 50) {
-    expect(await page.locator('.react-flow__node').count()).toBeLessThan(initialCount);
-  }
+  const { graph, requests } = await prepareGraph(page);
+  await graph.getByRole('combobox', { name: 'Nodes per page' }).selectOption('50');
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 50 nodes' })).toBeVisible();
+  expect(requests.at(-1)).toEqual({ limit: '50', cursor: null });
 });
 
-test('Load More appends rows and vanishes when next_cursor is null (AC-17)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  await page.locator('.react-flow__node').first().waitFor({ state: 'visible' });
-  await page.locator('[data-testid="kg-node-limit"]').selectOption('50');
-
-  const loadMore = page.locator('[data-testid="kg-load-more"]');
-  // If the test board has ≤50 nodes the button should already be gone.
-  if (!(await loadMore.isVisible())) {
-    test.skip(true, 'Board does not have a second page under the 50-node cut-off');
-    return;
-  }
-
-  const before = await page.locator('.react-flow__node').count();
+test('Load More appends a page once and hides when the cursor is exhausted (AC-17)', async ({ page }, info) => {
+  const { graph, requests } = await prepareGraph(page);
+  await graph.getByRole('combobox', { name: 'Nodes per page' }).selectOption('50');
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 50 nodes' })).toBeVisible();
+  const loadMore = graph.getByTestId('kg-load-more');
+  await loadMore.screenshot({ path: info.outputPath('graph-load-more.png') });
   await loadMore.click();
-
-  await expect
-    .poll(async () => await page.locator('.react-flow__node').count(), { timeout: 10_000 })
-    .toBeGreaterThan(before);
-
-  // Clicking until the cursor is exhausted makes the button disappear.
-  while (await loadMore.isVisible()) {
-    await loadMore.click();
-    await page.waitForTimeout(200);
-  }
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 55 nodes' })).toBeVisible();
   await expect(loadMore).toHaveCount(0);
+  expect(requests.filter(request => request.cursor)).toEqual([{ limit: '50', cursor: 'after-50' }]);
 });
