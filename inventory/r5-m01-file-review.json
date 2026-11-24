@@ -1175,5 +1175,10 @@
     "report": "inventory/r5-board-tab-navigation-verification.json",
     "embedded_frontend_git_tree": "6fff8773b37c72b433390c024571d85affbda8a4",
     "verified_reviews": 32
+  },
+  "current_global_default_asset_rebuild": {
+    "report": "inventory/r5-global-default-responsive-verification.json",
+    "embedded_frontend_git_tree": "d8f83dab59830b025264fb5c4b9867e4ed13153a",
+    "verified_reviews": 32
   }
 }

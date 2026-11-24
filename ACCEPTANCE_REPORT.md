@@ -2025,6 +2025,15 @@ view failures in both editions. The separate Lite readiness retest passed all
 complete loop, with the one-second target measured on every opening.
 [Board tab verification](inventory/r5-board-tab-navigation-verification.json).
 
+Global Default wraps its template actions on narrow screens. On the
+installed tag and preceding Lite wheel, Save as new version overflowed
+at 390 px, with Discard also overflowing at 320 px. Chromium measured
+all existing controls inside the candidate panel at both widths. At
+320 px, Enter created a new active template with the edited validation
+gate. Reopening the panel read back the saved value. The action-strip
+captures match the pinned baseline at 768 and 1440 px.
+[Global Default responsive verification](inventory/r5-global-default-responsive-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

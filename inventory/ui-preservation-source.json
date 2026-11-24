@@ -1,8 +1,8 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
-  "change_matrix_blob": "b2267483166e263ba3590b73fe8d68c08f874407",
+  "candidate_commit": "765d4be0e95aa1e61c651d9bfde2952a31803361",
+  "change_matrix_blob": "f7a5ad9f66fc61c00f9689febb0a28bfd0dec00f",
   "original_paths": 736,
   "unchanged_paths": 680,
   "modified_paths": 56,
@@ -48,7 +48,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/board/DefaultBoardConfigPanel.tsx",
-      "authority": "M03/M08/R02",
+      "authority": "M03/M08/R02/K01/A62",
       "matrix_id": "files:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx"
     },
     {

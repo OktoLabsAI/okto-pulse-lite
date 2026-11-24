@@ -692,5 +692,14 @@
     "pinned_git_files": 5338,
     "result_sha256": "7615dc8fc2b1a4464e22d9e37876a09bd5d517aa9a4ca6cae973f554a9080b52",
     "report": "inventory/r5-board-tab-navigation-verification.json"
+  },
+  "global_default_bundle_replay": {
+    "candidate_commit": "765d4be0e95aa1e61c651d9bfde2952a31803361",
+    "change_matrix_git_blob": "f7a5ad9f66fc61c00f9689febb0a28bfd0dec00f",
+    "embedded_frontend_git_tree": "d8f83dab59830b025264fb5c4b9867e4ed13153a",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 86,
+    "result_sha256": "011de7d96f5422e11624af596663710178cf238b75249a7765caf72abf97dc32",
+    "report": "inventory/r5-global-default-responsive-verification.json"
   }
 }

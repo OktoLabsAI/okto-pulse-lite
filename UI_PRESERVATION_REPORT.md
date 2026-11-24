@@ -438,8 +438,19 @@ Chromium navigated Board Config and Global Default at 1440 × 1000 and
 template. Enter loaded the active-template state through REST. Tab entered
 the selected panel, Shift+Tab returned to its tab, and Escape restored
 focus to the Header menu. The pinned and Lite tab strips matched exactly.
-The mobile capture also shows the right edge of Save as new version clipped
-within Global Default. That layout remains open in the accessibility audit.
+That mobile capture also recorded the clipped right edge of Save as new
+version in Global Default.
 [Mobile tab strip](output/playwright/r5-board-tab-navigation/lite/mobile-board-tabs.png)
 · [Mobile Global Default](output/playwright/r5-board-tab-navigation/lite/mobile-global-default-keyboard.png)
 · [Paired verification](inventory/r5-board-tab-navigation-verification.json).
+
+The installed tag and preceding Lite wheel clipped Save as new version
+at 390 px and clipped both Discard and Save at 320 px. The updated action
+row wraps within the same Global Default panel. Chromium verified all four
+controls at 320, 390, 768 and 1440 px and repeated the 320 px check with
+an unsaved draft. The 768 and 1440 px action-strip captures match across
+all three versions. At 320 px, keyboard activation saved version 1 and
+reopening the panel returned the persisted validation setting.
+[Tagged 320 px capture](output/playwright/r5-global-default-responsive/baseline/template-actions-320.png)
+· [Lite 320 px draft](output/playwright/r5-global-default-responsive/lite/template-actions-320-dirty.png)
+· [Responsive verification](inventory/r5-global-default-responsive-verification.json).
