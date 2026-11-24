@@ -1,9 +1,9 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "dde86afedcedd5b109262f32496a61641721dd3cd6e5d67b9db416beafe28b1e",
+  "installed_openapi_canonical_sha256": "5f7a1a1e412c5190a8c64cab46f3b9aae01198cb8dd71d4d176ad52d121c3e23",
   "baseline_route_registrations": 425,
-  "installed_route_registrations": 457,
+  "installed_route_registrations": 459,
   "framework_registrations": {
     "GET:/docs": "swagger_ui_html",
     "GET:/docs/oauth2-redirect": "swagger_ui_redirect",
@@ -15,12 +15,12 @@
     "HEAD:/redoc": "redoc_html"
   },
   "baseline_route_registrations_including_framework": 433,
-  "installed_route_registrations_including_framework": 465,
+  "installed_route_registrations_including_framework": 467,
   "preserved_registrations_outside_openapi": [
     "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
   ],
   "baseline_operations": 424,
-  "installed_operations": 456,
+  "installed_operations": 458,
   "removed_operations": [],
   "added_operations": {
     "GET:/api/v1/boards/{board_id}/activity": "M02/M14/R08/K15/K17",
@@ -41,7 +41,9 @@
     "GET:/api/v1/kg/boards/{board_id}/export/jsonld": "M02/M11/M14/R08/K15/K17",
     "GET:/api/v1/kg/boards/{board_id}/related-context": "M02/M11/M14/R08/K15/K17",
     "GET:/api/v1/kg/health/profile": "M02/M11/R08/K17",
+    "GET:/api/v1/me/agent-profile": "M02/M14/R04/R08/K17",
     "PATCH:/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": "M02/M11/M14/R08/K15/K17",
+    "PATCH:/api/v1/me/agent-profile": "M02/M14/R04/R08/K17",
     "POST:/api/v1/boards/{board_id}/amendment-revisions/{amendment_id}/coverage-confirmation": "M02/M07/R08/K17",
     "POST:/api/v1/boards/{board_id}/me/mentions/seen": "M02/M14/R08/K15/K17",
     "POST:/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa": "M02/R08/K09/K17/A1-09",
@@ -193,7 +195,7 @@
     }
   },
   "baseline_schema_count": 729,
-  "installed_schema_count": 807,
+  "installed_schema_count": 811,
   "added_schemas": [
     "AbortConsolidationResponse",
     "AbortSessionBody",
@@ -203,6 +205,10 @@
     "AddNodeCandidateResponse",
     "Adequacy",
     "AgentMentionsResponse",
+    "AgentProfileFields",
+    "AgentSelfProfileResponse",
+    "AgentSelfProfileUpdate",
+    "AgentSelfProfileUpdateResponse",
     "AlternativeResult",
     "AlternativesResponse",
     "AmendmentCoverageConfirmation",
@@ -938,7 +944,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "0c4031b92bc44477dde927dc5a434f6da77ef93d",
-  "wheel_sha256": "2f40425ed6487d07c2f7c0071f421d6dd2f6dbd11a1ce511ab351da8243d3f8a",
+  "wheel_source_commit": "1cdc0ee2e290ebf2a6c45f5155ed6806676a7651",
+  "wheel_sha256": "a15ffd288d676fbb227117050d2009535ac10b1dbaf12f3537d83c0843ff8c12",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }
