@@ -345,6 +345,16 @@ remained blocked.
 · [Card history capture](output/playwright/r5-native-delivery-canvas/native-card-association.png)
 · [Verification details](inventory/r5-native-delivery-canvas-verification.json).
 
+The installed wheel served the full Spec Coverage and Test Card Delivery
+flows. Chromium exposed separate Implementation and Verification progress
+bars, both with the accessible value of 42%, 3 of 7 applicable obligations.
+The Test Card's View test results control opened Tests. After a native REST
+association and page reload, the Delivery record detail showed the saved
+justification and passed scenario.
+[Installed Coverage metrics](output/playwright/r5-installed-native-delivery/installed-readiness-metrics.png)
+· [Installed Card record](output/playwright/r5-installed-native-delivery/installed-delivery.png)
+· [Verification details](inventory/r5-installed-native-delivery-browser-verification.json).
+
 Chromium exercised the rebuilt Header with the keyboard in the installed
 wheel. Desktop focus entered and stayed within Board until Escape restored
 the menu button. Mobile focus returned to the menu after closing About.

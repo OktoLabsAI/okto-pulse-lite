@@ -2196,10 +2196,23 @@ association. The projection advanced from revision 26 to 27. At both
 revisions, 3 of 7 applicable obligations were verified and the Spec gate
 was blocked. All 37
 supporting transport, readiness and verification tests passed in the installed
-backend environment. The inventory links evidence to 315 of 330 pinned
-frontend test files. Qualification remains open for the fully packaged
-Delivery browser suite, the imported historical-view cases and A92.
+backend environment.
 [Native Delivery canvas verification](inventory/r5-native-delivery-canvas-verification.json).
+
+The same Delivery contract passed in Chromium against the complete SPA
+served by the single installed Lite wheel. The served JavaScript entry point
+matched the wheel byte for byte. Coverage exposed separate implementation and
+verification progress to Chromium's accessibility tree, each at 42% with
+3 of 7 applicable obligations. A native REST association appended one
+record under the local operator and replay returned the same record. The
+Test Card history showed the proof after reload. The persisted projection
+advanced from revision 27 to 28, with four verification gaps and a blocked
+Spec gate. Four earlier records and the source fixture hash were preserved.
+The SQLite-only fixture lacked a provisioned Board graph. Five package
+artifact controls also passed. The inventory links evidence to 316 of 330
+pinned frontend test files. The imported historical-view cases and A92
+remain open.
+[Installed native Delivery browser verification](inventory/r5-installed-native-delivery-browser-verification.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not

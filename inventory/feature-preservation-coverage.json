@@ -876,7 +876,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
-        "inventory/r5-native-delivery-canvas-verification.json"
+        "inventory/r5-native-delivery-canvas-verification.json",
+        "inventory/r5-installed-native-delivery-browser-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection": {
@@ -884,7 +885,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
-        "inventory/r5-native-delivery-canvas-verification.json"
+        "inventory/r5-native-delivery-canvas-verification.json",
+        "inventory/r5-installed-native-delivery-browser-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary": {
@@ -1966,7 +1968,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
-        "inventory/r5-native-delivery-canvas-verification.json"
+        "inventory/r5-native-delivery-canvas-verification.json",
+        "inventory/r5-installed-native-delivery-browser-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence": {
@@ -25506,7 +25509,9 @@
     },
     "files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-native-delivery-browser-verification.json"
+      ]
     },
     "files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
       "disposition": "KEEP",
@@ -29431,7 +29436,9 @@
     },
     "files:community:tests/test_installed_delivery_browser.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-native-delivery-browser-verification.json"
+      ]
     },
     "files:community:tests/test_installed_recovery_channel_transport.py": {
       "disposition": "KEEP",
@@ -44258,7 +44265,9 @@
     },
     "frontend_test_files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-native-delivery-browser-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
       "disposition": "KEEP",
@@ -66991,7 +67000,9 @@
     },
     "test_baseline:community:tests/test_installed_delivery_browser.py#test_installed_spa_preserves_native_partial_delivery": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-installed-native-delivery-browser-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_installed_recovery_channel_transport.py#test_invalid_response_is_not_treated_as_transient": {
       "disposition": "KEEP",

@@ -1,0 +1,131 @@
+{
+  "scope": "Packaged frontend and native Delivery HTTP runtime from one verified Lite wheel. No Vite frontend, mocked responses or original databases.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "test_commit": "8db276d5728bc83d25b338ebe1dbd800b5a671be",
+  "fixture": {
+    "source": "Disposable SQLite snapshot and signed-test fixtures from the native Delivery canvas verification.",
+    "verification": "inventory/r5-native-delivery-canvas-verification.json",
+    "unchanged_source_sqlite_sha256": "ce37d563cb61828ae9d8d884c52677cee4cfa2241d76a92e6b8e81363becacd5",
+    "graph": "The SQLite-only fixture does not contain a provisioned Board graph. Activation returned graph_capability_unavailable. Graph behavior is outside this run.",
+    "unrelated_queue": "The separate incomplete other-board fixture logged readiness retries. The target projection was current before and after association."
+  },
+  "installed_runtime": {
+    "wheel_provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "0c198485f0fea868c9eb123f0fd5b0932f271a420f579dbc398e0996298fbe13",
+      "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+      "installed_member_count": 1484
+    },
+    "served_index_sha256": "6019666610fc7db15c750178dfb0362f6926f2a5dbc89913a699881b78de7f25",
+    "served_entrypoint_matches_wheel": true,
+    "served_entrypoint_sha256": "2687bc0c08a744a0373eda411a9ea1126b98e748744e13172919e09d66a4d36a",
+    "browser_returncode": 0,
+    "prior_records_preserved": 4,
+    "new_records": 1,
+    "recorded_id": "card_delivery_34f9f5ff41cf42fea6e4fa44526a5f64",
+    "recorded_actor": "local-user",
+    "embedding": "deterministic stub; graph semantics not under test"
+  },
+  "native_readback": {
+    "before": {
+      "projection_version": 1,
+      "generation_id": "72c70e9357a643c9b89ff369013e6619",
+      "snapshot_id": "7e27b746ed7983be50f67b6c9b15738a822bd6d47eb031a4163d5494d2b64407",
+      "source_revision": 27,
+      "target_revision": 27,
+      "evaluated_at": "2026-11-24T08:26:05.009957+00:00",
+      "evaluator_version": "delivery-readiness-evaluator/v13",
+      "freshness": "current",
+      "error_code": null
+    },
+    "after": {
+      "projection_version": 1,
+      "generation_id": "450a361348b04c08a8f27950a12ac8af",
+      "snapshot_id": "af72f1a605378da70aa4744beab43443638bcf026bc736a1a58df3ceeb3a90a5",
+      "source_revision": 28,
+      "target_revision": 28,
+      "evaluated_at": "2026-11-24T08:45:36.736257+00:00",
+      "evaluator_version": "delivery-readiness-evaluator/v13",
+      "freshness": "current",
+      "error_code": null
+    },
+    "implementation": {
+      "percent": 42,
+      "satisfied": 3,
+      "applicable": 7
+    },
+    "verification": {
+      "percent": 42,
+      "satisfied": 3,
+      "applicable": 7
+    },
+    "missing_verification_obligations": 4,
+    "delivery_gate": "blocked",
+    "recorded_id": "card_delivery_34f9f5ff41cf42fea6e4fa44526a5f64",
+    "replayed": true,
+    "browser_entry_points": [
+      "Spec > Coverage > Implementation",
+      "Test Card > Delivery > Tests",
+      "Test Card > Delivery > Delivery record history"
+    ],
+    "write_surface": "Native REST Card evidence endpoint via Playwright request. The browser UI verifies the appended record after reload.",
+    "chromium_accessibility": {
+      "roles": [
+        "Implementation progressbar",
+        "Verification progressbar"
+      ],
+      "current_value": 42,
+      "minimum": 0,
+      "maximum": 100,
+      "value_text": "42%, 3 of 7 applicable obligations",
+      "source": "Chromium Accessibility.getFullAXTree and DOM attributes"
+    }
+  },
+  "tests": {
+    "installed_pytest": {
+      "passed": 1,
+      "cases": [
+        "test_installed_spa_preserves_native_partial_delivery"
+      ],
+      "junit_sha256": "bd0917f2bd4870d0f1166184e8c3ac884752ba56299e7ff09abe99ad0aef92ee"
+    },
+    "packaged_playwright": {
+      "passed": 1,
+      "cases": [
+        "installed SPA shows accepted native proof without granting missing IR coverage"
+      ],
+      "junit_sha256": "eac718d8ab81728a267231b199dac9a65fce62c00cec08391d11358b23f5d8da"
+    },
+    "artifact_controls": {
+      "passed": 5,
+      "cases": [
+        "test_wheel_cannot_omit_a_packaged_contract",
+        "test_wheel_record_cannot_describe_different_bytes",
+        "test_wheel_with_a_valid_record_must_match_its_source",
+        "test_wheel_cannot_depend_on_a_separate_core",
+        "test_installed_wheel_must_match_the_qualified_archive"
+      ],
+      "junit_sha256": "f36fdcc18f4e7103276afaaed540e98e40c6def253cfa82e83f9913da14f22f3"
+    }
+  },
+  "screenshots": [
+    {
+      "path": "output/playwright/r5-installed-native-delivery/installed-readiness-metrics.png",
+      "width": 720,
+      "height": 250,
+      "sha256": "92d0d4a85393d2b9106526990420c51ccd6aab6c92bbdb4f3fcea9340e187310"
+    },
+    {
+      "path": "output/playwright/r5-installed-native-delivery/installed-delivery.png",
+      "width": 820,
+      "height": 126,
+      "sha256": "56f9d8f745fbe95cedf085b098757fa1346f682fd39e9d85cba609d4e1611c67"
+    }
+  ]
+}
