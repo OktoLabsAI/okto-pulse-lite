@@ -8482,7 +8482,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-missing-reference-closeout-verification.json",
-        "inventory/r5-public-gate-metadata-verification.json"
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-relational-reference-gate-verification.json"
       ]
     },
     "board_setting:require_full_context_for_critical_actions": {
@@ -24760,7 +24761,10 @@
     },
     "files:community:frontend/src/components/shared/MissingLinkNotice.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-relational-reference-gate-verification.json"
+      ]
     },
     "files:community:frontend/src/components/shared/PulseErrorMessage.tsx": {
       "disposition": "KEEP",
@@ -24911,7 +24915,11 @@
     },
     "files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-relational-reference-gate-verification.json"
+      ]
     },
     "files:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx": {
       "disposition": "KEEP",
@@ -45083,7 +45091,11 @@
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-frontend-vitest-reconciliation.json",
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-relational-reference-gate-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx": {
       "disposition": "KEEP",
@@ -150820,11 +150832,15 @@
     },
     "ui_components:community:frontend/src/components/shared/MissingLinkNotice.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-relational-reference-gate-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/MissingLinkNotice.tsx#MissingLinkNotice:MissingLinkNotice:3": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-relational-reference-gate-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/PulseErrorMessage.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -151020,7 +151036,9 @@
     },
     "ui_components:community:frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-relational-reference-gate-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/__tests__/PulseLoader.test.tsx#<module>::1": {
       "disposition": "KEEP",

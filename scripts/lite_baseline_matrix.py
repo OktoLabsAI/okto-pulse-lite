@@ -102,6 +102,7 @@ CRITICAL_CONTEXT_DENIAL_EVIDENCE = "inventory/r5-lite-critical-context-denial-ve
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 MISSING_REFERENCE_CLOSEOUT_EVIDENCE = "inventory/r5-missing-reference-closeout-verification.json"
+RELATIONAL_REFERENCE_GATE_EVIDENCE = "inventory/r5-relational-reference-gate-verification.json"
 DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
 PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
 GATE_TEST_EVIDENCE = {
@@ -117,7 +118,8 @@ GATE_TEST_EVIDENCE = {
         )
     },
     "board_setting:missing_link_gate": (
-        f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}"
+        f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}; "
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {RELATIONAL_REFERENCE_GATE_EVIDENCE}"
     ),
     "board_setting:skip_decisions_coverage_global": DECISION_COVERAGE_TRANSPORT_EVIDENCE,
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",

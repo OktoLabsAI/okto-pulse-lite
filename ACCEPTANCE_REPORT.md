@@ -1924,6 +1924,16 @@ MCP exposes 19 tools and eight resources. A16 remains partial across the other
 gate sources and their UI presentation.
 [Scope progress gate verification](inventory/r5-visible-scope-progress-gate-verification.json).
 
+The native missing-reference gate remains visible on the Spec and Card when
+there are zero findings or blocking is disabled. Chromium reopened one Spec
+after a Board settings change and showed the skipped and passed results.
+Eight installed cases checked REST and MCP, including blocking references and
+denial of saved gate access after permission was revoked. Three output schemas
+accept both prior receipts and the new typed origin. The frontend suite passed
+117 cases. The browser logged HTTP 503 during Board runtime activation and
+rendered the Spec from its available REST detail.
+[Relational reference gate evidence](inventory/r5-relational-reference-gate-verification.json).
+
 Chromium turned off resource-to-Task coverage from the original Board Config.
 The same Spec retained its mockup obligation and the coverage decision became
 allowed. A fresh installed process and browser reopened the same Board with
