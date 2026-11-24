@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "770b3b3192b7d0de5afab07f0daf4d1dd2f71d211bbc16c217b0503e5f4c1d62",
+  "matrix_sha256": "ef60d1650aa5cfcf3af7fa9bb2f0e350deb0dce89f288f9a64b3925105ab6bb7",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -34,22 +34,22 @@
   },
   "matrix_rows": 30347,
   "matrix_dispositions": {
-    "KEEP": 26405,
-    "MODIFY": 3939,
+    "KEEP": 26389,
+    "MODIFY": 3955,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "MODIFY": 1052,
-    "KEEP": 14963,
+    "MODIFY": 1068,
+    "KEEP": 14957,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 116,
+  "distinct_evidence_paths": 117,
   "scope": "Inventory identities, counts, crosswalk, authority presence and evidence links. Functional coverage requires separate evidence.",
-  "candidate_commit": "f2aa93c8853c981f780930c36ea386cc18b232f9",
-  "rows_without_evidence_links": 14329,
+  "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "rows_without_evidence_links": 14319,
   "installed_rest": {
-    "source_commit": "f2aa93c8853c981f780930c36ea386cc18b232f9",
-    "wheel_sha256": "60d12993bcd7a70448bd2ef7598886fdcb7df2b70e40ff5c327265fea1256641",
+    "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+    "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
     "application_registrations": 464,
     "framework_registrations": {
       "GET:/docs": "swagger_ui_html",
@@ -64,11 +64,11 @@
     "total_registrations": 472,
     "rest_audit": {
       "path": "inventory/r5-a92-installed-rest-contract.json",
-      "sha256": "025171f02636d404835d40a2061971f4e722f2a8d98ac1e71bac283110dac681"
+      "sha256": "4cee197607feeaca2f2bd29c3723a0027c4aa389fb484386660524bbe834267e"
     },
     "mcp_audit": {
       "path": "inventory/r5-installed-mcp-crosswalk.json",
-      "sha256": "8869354572ccca3749cd016113ce93b535f7f49a273369d9ac166fa43c16cf24"
+      "sha256": "8d66152818e506385fdafdfa44ee1b21398c6fcc18153b11a6bde9da8637f5ac"
     }
   },
   "rejects_injected_inconsistencies": {

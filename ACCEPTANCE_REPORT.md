@@ -2173,6 +2173,22 @@ canvas attempt also failed its two browser assertions. The inventory now
 links evidence for 313 of 330 pinned frontend test files.
 [Browser outcomes, source identities and remaining files](inventory/r5-paired-playwright-results.json).
 
+The repaired Delivery browser scenario uses the persisted Board and Card
+projections and the native evidence navigation. Three controls on the tag
+reproduced invalid metric markup, keyboard-inaccessible overflow and lost
+focus after Escape. In R5 the Task panel passed the scoped axe scans, the
+requirement matrix scrolled with ArrowRight, and closing the modal restored
+focus to the Kanban shortcut. The test also verified that Board projection
+reads paused while the Card modal was open, with independent metrics for
+the Task, Spec and Test Card.
+
+The scenario passed against the built wheel and the source. All 98 focused
+frontend unit cases passed. The inventory now links evidence for 314 of
+330 pinned frontend test files. The imported historical-view cases and
+the separate native Delivery canvas integration remain open. A62 remains
+partial and A92 remains pending.
+[Delivery accessibility and release evidence](inventory/r5-delivery-accessibility-verification.json).
+
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not
 stress`. The summary includes retained tests that still targeted the old

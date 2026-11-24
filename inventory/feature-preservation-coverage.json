@@ -21370,7 +21370,9 @@
     },
     "files:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "files:community:frontend/src/components/code-traceability/DeliverySelectionEditor.tsx": {
       "disposition": "KEEP",
@@ -21434,7 +21436,9 @@
     },
     "files:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "files:community:frontend/src/components/code-traceability/TaskRequirementControl.tsx": {
       "disposition": "KEEP",
@@ -21739,7 +21743,9 @@
     },
     "files:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "files:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts": {
       "disposition": "KEEP",
@@ -22211,7 +22217,9 @@
     },
     "files:community:frontend/src/components/kanban/KanbanBoard.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "files:community:frontend/src/components/kanban/KanbanCard.tsx": {
       "disposition": "KEEP",
@@ -25454,7 +25462,9 @@
     },
     "files:community:frontend/tests/e2e/delivery-readiness.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
       "disposition": "KEEP",
@@ -44201,7 +44211,9 @@
     },
     "frontend_test_files:community:frontend/tests/e2e/delivery-readiness.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
       "disposition": "KEEP",
@@ -142179,15 +142191,21 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#DeliveryReadinessState:DeliveryReadinessState:4": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#DeliveryReadinessView:DeliveryReadinessView:48": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx#Metric::17": {
       "disposition": "KEEP",
@@ -142375,11 +142393,15 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#Metric::34": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseNextStep::7": {
       "disposition": "KEEP",
@@ -142391,7 +142413,9 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#TaskDeliveryMatrix:TaskDeliveryMatrix:51": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/TaskRequirementControl.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -142915,11 +142939,15 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts#useBoardDeliveryReadiness:useBoardDeliveryReadiness:11": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts#<module>::1": {
       "disposition": "KEEP",
@@ -144471,7 +144499,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": {
       "disposition": "KEEP",
@@ -144487,7 +144517,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-accessibility-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": {
       "disposition": "KEEP",

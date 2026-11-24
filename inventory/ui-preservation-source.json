@@ -1,11 +1,11 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "647bb1f6a38ce92a7d892ff504fa1961a2981f13",
-  "change_matrix_blob": "a07b1d6c54d92cf8f526e32d42af2baa1913e26d",
+  "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "change_matrix_blob": "caf98794132cb43ad10a6573ab4d22731bb22320",
   "original_paths": 736,
-  "unchanged_paths": 685,
-  "modified_paths": 51,
+  "unchanged_paths": 681,
+  "modified_paths": 55,
   "added_paths": 5,
   "removed_paths": 0,
   "changes": [
@@ -88,10 +88,28 @@
       "matrix_id": "files:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"
     },
     {
+      "change": "M",
+      "path": "frontend/src/components/code-traceability/DeliveryReadinessView.tsx",
+      "authority": "K01/A62",
+      "matrix_id": "files:community:frontend/src/components/code-traceability/DeliveryReadinessView.tsx"
+    },
+    {
       "change": "A",
       "path": "frontend/src/components/code-traceability/ScopeProgressPanel.tsx",
       "authority": "M05/M07/A1-05",
       "matrix_id": "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx",
+      "authority": "K01/A62",
+      "matrix_id": "files:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts",
+      "authority": "K01/A62",
+      "matrix_id": "files:community:frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts"
     },
     {
       "change": "M",
@@ -182,6 +200,12 @@
       "path": "frontend/src/components/kanban/CardModal.tsx",
       "authority": "M02/M05/M07/M08/R02/R05/R08/K17/A1-05",
       "matrix_id": "files:community:frontend/src/components/kanban/CardModal.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/kanban/KanbanBoard.tsx",
+      "authority": "K01/A62",
+      "matrix_id": "files:community:frontend/src/components/kanban/KanbanBoard.tsx"
     },
     {
       "change": "M",

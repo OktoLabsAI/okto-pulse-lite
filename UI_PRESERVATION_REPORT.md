@@ -307,7 +307,7 @@ attached the source mockup to an existing Task and satisfied the gate.
 
 The source verifier compared the pinned Community tag with the committed R5
 tree and its change matrix. All 736 original paths under `frontend/src` are
-present. It found 685 identical files, 51 modifications and 5 classified
+present. It found 681 identical files, 55 modifications and 5 classified
 additions. The per-path evidence includes the governing matrix row. Paired
 visual and behavioral checks remain the evidence for functionality under A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
@@ -322,6 +322,19 @@ historical context navigation failed at the same controls on the pinned
 tag and R5. The baseline Spec and Card tests explicitly expect the imported
 Historical context tab to be absent.
 [Browser results](inventory/r5-paired-playwright-results.json).
+
+The Delivery flow preserves separate Implementation and Verification values
+across the Kanban cover, Task details, Spec Coverage and the Test Card. At
+390 by 844 in dark mode, the requirement matrix accepts keyboard focus and
+scrolls horizontally. Escape restores focus to the same Kanban shortcut
+after closing the Card. The installed browser scenario also follows native
+links to criteria, inspection, test receipt, exception, record and execution.
+The paired desktop captures of the Kanban cover and the Task Delivery panel
+are byte-identical between the tag and the corrected source.
+[Kanban capture](output/playwright/r5-delivery-accessibility/readiness-cover.png) ·
+[Mobile Task capture](output/playwright/r5-delivery-accessibility/readiness-delivery-dark-mobile.png) ·
+[Spec criterion](output/playwright/r5-delivery-accessibility/readiness-native-criterion.png) ·
+[Verification details](inventory/r5-delivery-accessibility-verification.json).
 
 Chromium exercised the rebuilt Header with the keyboard in the installed
 wheel. Desktop focus entered and stayed within Board until Escape restored
