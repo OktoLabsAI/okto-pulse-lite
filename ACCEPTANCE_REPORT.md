@@ -1934,6 +1934,16 @@ accept both prior receipts and the new typed origin. The frontend suite passed
 rendered the Spec from its available REST detail.
 [Relational reference gate evidence](inventory/r5-relational-reference-gate-verification.json).
 
+The current Lite wheel and the pinned Core and Community pair activated fresh
+disposable Boards and served their graphs. With the same native writer lock
+held, both returned HTTP 503 with `board_runtime_busy` and `Retry-After: 1`.
+Releasing the lock restored activation and graph reads in both editions. The
+Board from the reference-gate capture also activated on a subsequent run with
+default embedding settings and returned its stored node and edge. The original
+browser capture retained the HTTP status, so its precise cause is unconfirmed.
+The focused suites passed 64 backend and 25 frontend cases.
+[Board runtime activation evidence](inventory/r5-board-runtime-activation-verification.json).
+
 Chromium turned off resource-to-Task coverage from the original Board Config.
 The same Spec retained its mockup obligation and the coverage decision became
 allowed. A fresh installed process and browser reopened the same Board with

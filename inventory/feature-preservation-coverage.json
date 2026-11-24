@@ -2173,7 +2173,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-board-runtime-activation-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-assessments/v2": {
@@ -25875,14 +25876,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-board-runtime-activation-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useBoardRuntimeActivation.ts": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-board-runtime-activation-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useCandidateDecisions.ts": {
@@ -45578,7 +45581,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-board-runtime-activation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/authFetch.test.ts": {
@@ -153173,15 +153177,21 @@
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-runtime-activation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.ts#<module>::1": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-runtime-activation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.ts#useBoardRuntimeActivation:useBoardRuntimeActivation:15": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-runtime-activation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/hooks/useCandidateDecisions.ts#<module>::1": {
       "disposition": "KEEP",
