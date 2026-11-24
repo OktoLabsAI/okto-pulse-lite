@@ -41,6 +41,25 @@ compact and sanitized detail rows, and its native cursor and offset
 semantics. Use `envelope=true` to receive `items` and `next_cursor`.
 [Installed contract evidence](../inventory/r5-agent-activity-field-parity.json).
 
+## Board Analytics and collaboration
+
+`GET /api/v1/boards/{board_id}/analytics/metrics` resolves the Board from the
+path and verifies the active agent's assignment. It returns the native
+overview by default. Set `metric_type` to select the funnel, quality,
+velocity, coverage, agents, Board KG, canonical coverage, flow health,
+Spec readiness or policy and resource readiness projection. A date-only
+`to_date` includes the selected UTC day. A timestamp ends the interval
+exclusively. Unknown metrics and inverted canonical windows return HTTP
+400. Inaccessible and missing Boards both return HTTP 404.
+
+Archive and restore a Topic through its `archived` field. Story conversion
+creates an Ideation when the destination is omitted and links to an
+existing editable Ideation when it is supplied. Snapshots use the parent-specific
+list routes. The membership projections expose the Board owner and the
+assigned agents. The migration records each request and response field
+for the seven existing operations and the Board Analytics read.
+[Field mappings and installed evidence](../inventory/r5-collaboration-analytics-field-parity.json).
+
 ## Code Traceability
 
 Seventeen legacy operations use their existing Board-scoped REST endpoints.

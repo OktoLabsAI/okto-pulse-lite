@@ -1015,6 +1015,12 @@ async def test_qa_ask_and_answer(_seed):
     assert asked["success"] is True
     qa_id = asked["qa"]["id"]
     opt_id = asked["qa"]["choices"][0]["id"]
+    invalid = await _call(
+        "okto_pulse_answer_refinement_question", board_id=BOARD_ID, refinement_id=_seed,
+        qa_id=qa_id, selected=["unknown-option"],
+    )
+    assert invalid["code"] == "invalid_qa_selection"
+    assert invalid["mutation_applied"] is False
     answered = await _call(
         "okto_pulse_answer_refinement_question",
         board_id=BOARD_ID,
@@ -1022,6 +1028,12 @@ async def test_qa_ask_and_answer(_seed):
         qa_id=qa_id,
         selected=[opt_id],
     )
-    # Same agent asked + answers -> McpAnswerRefinementQuestionUseCase catches
-    # QASelfAnsweringNotAllowedError (committing, legacy parity) -> error envelope.
-    assert "error" in answered and "detail" in answered
+    assert answered["success"] is True
+    assert answered["qa"]["selected"] == [opt_id]
+
+    from core.infra.database import get_session_factory
+
+    async with get_session_factory()() as db:
+        persisted = await db.get(RefinementQAItem, qa_id)
+        assert persisted.selected == [opt_id]
+        assert persisted.asked_by == persisted.answered_by == USER_ID

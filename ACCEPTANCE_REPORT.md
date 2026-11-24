@@ -45,12 +45,12 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,340 unique
+The inventory and coverage index contain the same 30,341 unique
 classified IDs. CI now checks those identities, dispositions, authority
 references and evidence links. The 433 tagged REST registrations comprise
 425 application registrations and eight FastAPI documentation registrations.
-The installed audit matched all eight framework handlers and reported 467
-registrations in total, including 459 from the application.
+The installed audit matched all eight framework handlers and reported 468
+registrations in total, including 460 from the application.
 [Inventory consistency evidence](inventory/r5-inventory-consistency.json).
 
 The file audit compares all 5,338 pinned blobs to their candidate locations.
@@ -1087,6 +1087,17 @@ ordering and sanitized activity detail. The installed OpenAPI comparison
 adds the two self-profile methods. A44 remains partial with 34 operations
 awaiting field-level mapping or binding.
 [Agent profile, mentions and activity evidence](inventory/r5-agent-activity-field-parity.json).
+
+Eight more legacy operations have field-level mappings for Board Analytics,
+Topics, Story conversion, Q&A copy, snapshots and membership. The assigned
+agent's Analytics read returns all eleven native projections with the native
+UTC date windows. Tests cover isolation between Boards, archive and restore
+with a linked Story, and conversion to new and existing Ideations. Same-agent
+Q&A tests check persisted selections, both attribution fields and invalid
+option rejection under M03/R02. The installed wheel passed 182 cases, including
+the public MCP host and its eight guide resources. A44 remains partial with
+26 operations awaiting field-level mapping or binding.
+[Collaboration and Analytics evidence](inventory/r5-collaboration-analytics-field-parity.json).
 
 The default board configuration history carries the native MCP page contract
 through `GET /api/v1/default-board-config/versions` when a caller supplies

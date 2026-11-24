@@ -15,7 +15,7 @@ from pulse_lite.api.analytics_transport import (
     DeliveryIntelligenceResponseDTO,
     FlowHealthSettingsResponseDTO,
 )
-from pulse_lite.api.deps import get_unit_of_work
+from pulse_lite.api.deps import get_agent_board_unit_of_work, get_unit_of_work
 from pulse_lite.api.bug_clusters import router as bug_clusters_router
 from pulse_lite.api.spec_coverage_query import router as spec_coverage_router
 from pulse_lite.api.decision_impact import router as decision_impact_router
@@ -71,9 +71,14 @@ from core.application.use_cases.delivery_intelligence import (
     DeliveryIntelligenceCommand,
     DeliveryIntelligenceUseCase,
 )
+from core.application.use_cases.mcp_admin_validation_analytics import (
+    McpGetAnalyticsCommand,
+    McpGetAnalyticsUseCase,
+)
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
-from pulse_lite.api.auth_deps import require_user
+from pulse_lite.api.auth_deps import require_agent_principal, require_user
 from core.ports.application_persistence import PAGE_OFFSET_MAX
+from core.ports.authentication import Principal
 from core.ports.analytics_foundation import (
     AnalyticsFilterClause,
     AnalyticsUtcWindow,
@@ -290,6 +295,51 @@ async def analytics_overview(
         uow=uow,
     )
     return result.data
+
+
+@router.get(
+    "/boards/{board_id}/analytics/metrics",
+    responses={
+        400: {"description": "Unknown metric or invalid canonical time window."},
+        401: {"description": "An active local agent bearer key is required."},
+        404: {"description": "Board not found."},
+    },
+)
+async def board_metrics(
+    board_id: str,
+    metric_type: str = Query(
+        "overview",
+        description=(
+            "overview, funnel, quality, velocity, coverage, agents, board_kg, "
+            "canonical_coverage, flow_health, spec_readiness or policy_resource_readiness."
+        ),
+    ),
+    from_date: str = Query("", description="Inclusive date or timestamp in UTC."),
+    to_date: str = Query("", description="Exclusive timestamp or inclusive calendar date in UTC."),
+    principal: Principal = Depends(require_agent_principal),
+    uow: PulseUnitOfWork = Depends(get_agent_board_unit_of_work),
+) -> dict | list:
+    """Return the native analytics projection for an assigned Board."""
+    actor = RESTAdapterContract.actor_from_principal(
+        principal, board_id=board_id, verified_agent_board_access=True,
+    )
+    try:
+        result = await McpGetAnalyticsUseCase().execute(
+            McpGetAnalyticsCommand(
+                board_id, metric_type=metric_type, from_date=from_date, to_date=to_date,
+            ),
+            actor=actor, uow=uow,
+        )
+    except EntityNotFoundError as exc:
+        raise RESTAdapterContract.http_error(exc, not_found_detail="Board not found") from exc
+    except ValueError as exc:
+        if str(exc) != "analytics_temporal_query_invalid":
+            raise
+        raise HTTPException(status_code=400, detail={"error": str(exc)}) from exc
+    data = result.data
+    if isinstance(data, dict) and "error" in data:
+        raise HTTPException(status_code=400, detail=data)
+    return data
 
 
 # ---------------------------------------------------------------------------

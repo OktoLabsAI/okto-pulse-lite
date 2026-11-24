@@ -39,6 +39,7 @@ class ActorContext:
         "actor_name",
         "actor_kind",
         "board_id",
+        "verified_agent_board_access",
         "realm_id",
         "realm_scope",
         "permissions",
@@ -53,6 +54,7 @@ class ActorContext:
         actor_name: str | None = None,
         actor_kind: PrincipalKind = "unknown",
         board_id: str | None = None,
+        verified_agent_board_access: bool = False,
         realm_id: str | None = None,
         realm_scope: RealmScope | None = None,
         permissions: Any = None,
@@ -65,6 +67,7 @@ class ActorContext:
         self.actor_name = actor_name
         self.actor_kind: PrincipalKind = actor_kind
         self.board_id = board_id
+        self.verified_agent_board_access = verified_agent_board_access
         if realm_scope is None and realm_id:
             realm_scope = (
                 RealmScope.local()
@@ -93,6 +96,7 @@ def actor_context_from_principal(
     *,
     source: Source,
     board_id: str | None = None,
+    verified_agent_board_access: bool = False,
 ) -> ActorContext:
     """Normalize a transport-free principal for application authorization.
 
@@ -122,6 +126,7 @@ def actor_context_from_principal(
         actor_name=str(actor_name) if actor_name else None,
         actor_kind=principal.actor_kind,
         board_id=board_id,
+        verified_agent_board_access=verified_agent_board_access,
         realm_scope=(
             RealmScope.local()
             if principal.realm_id == LOCAL_REALM_ID

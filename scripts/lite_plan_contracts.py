@@ -29,6 +29,8 @@ from lite_baseline_matrix import (
     EXECUTION_FIELD_TOOLS,
     CODE_TRACEABILITY_FIELD_EVIDENCE,
     CODE_TRACEABILITY_TRANSPORT_EVIDENCE,
+    COLLABORATION_FIELD_EVIDENCE,
+    COLLABORATION_FIELD_TOOLS,
     PLANNING_FIELD_EVIDENCE,
     PLANNING_FIELD_TOOLS,
     CARD_CONTEXT_TRANSPORT_TEST,
@@ -3785,6 +3787,91 @@ def agent_activity_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
+def collaboration_field_mapping(name: str, before: set[str]) -> dict:
+    routes, _, _ = VERIFIED_REST_DESTINATIONS[name]
+    fields = {"board_id": "path.board_id"}
+    result = {"data": "REST response body"}
+    rules = []
+    fixed = {}
+    if name in {"archive_topic", "restore_topic"}:
+        fields = {
+            "topic_id": "path.topic_id",
+            "board_id": "Immutable parent Board. Verify the Topic in GET /api/v1/boards/{board_id}/topics?include_archived=true.",
+        }
+        fixed["body.archived"] = name == "archive_topic"
+        result = {
+            "success": "HTTP 200", "topic": "REST response body",
+            "impact": "Use body.id as topic_id and copy the four Story count fields.",
+            "message": "Legacy informational prose from the archived state and body.name.",
+        }
+        rules.append("The local operator must have write access to the Topic's Board. The Topic write preserves its Stories.")
+    elif name == "convert_stories_to_ideation":
+        fields.update({field: f"body.{field}" for field in (
+            "story_ids", "ideation_id", "title", "description", "problem_statement", "proposed_approach", "mockup_ids",
+        )})
+        fixed["body.mark_converted"] = True
+        result = {
+            "success": "body.success", "ideation": "body.ideation.id, title and status",
+            "links": "body.links projected to id, story_id and ideation_id",
+            "propagated_mockups": "body.propagated_mockups",
+        }
+        rules.extend([
+            "Trim Story and mockup IDs and discard blank items. Send at least one Story ID.",
+            "Omit an empty raw mockup array to keep the legacy all-mockups default. Send an empty normalized array for an explicit list reduced to zero items.",
+            "Omit empty optional strings and convert literal backslash-n sequences in the three text fields to newlines.",
+            "Omit ideation_id to create a new Ideation. Supply it to link the Stories to an existing editable Ideation in the Board.",
+            "The native service limits each Story to one Ideation and rejects a link to a different one.",
+        ])
+    elif name == "copy_qa_to_card":
+        fields.update(spec_id="path.spec_id", card_id="path.card_id")
+        rules.append("Both parents must belong to the selected Board. Answered items become one Card comment per successful copy.")
+        result = {
+            "success": "body.success", "copied": "body.copied",
+            "reason": "body.reason when no answered Q&A exists",
+        }
+    elif name == "list_snapshots":
+        fields = {
+            "entity_type": "Select the ideations or refinements route.",
+            "entity_id": "path.ideation_id or path.refinement_id",
+            "board_id": "Immutable parent Board. Verify board_id using the corresponding parent detail route.",
+        }
+        result = {
+            "entity_type": "Selected route family", "entity_id": "Parent path ID",
+            "count": "Length of the REST snapshot array", "snapshots": "REST snapshot array",
+        }
+    elif name == "list_agents":
+        result = {
+            "agents": "REST response array with identity, description, objective, active state and timestamps.",
+            "role_summary": "Legacy effective role summary retired under M14/R04.",
+        }
+        rules.append("Use the local operator's Board access for the existing administration list.")
+    elif name == "list_board_members":
+        result = {
+            "owner": "body.owner_id and type=user",
+            "agents": "body.agents projected to id, name, description, objective, is_active and type=agent",
+        }
+        rules.append("Use the local operator's Board access for the existing Board detail.")
+    elif name == "get_analytics":
+        fields.update(metric_type="query.metric_type", from_date="query.from_date", to_date="query.to_date")
+        rules.extend([
+            "An active local bearer key must be assigned to the selected Board.",
+            "Overview is the default. Projections use the native dispatcher for all eleven metric types.",
+            "Date-only upper bounds include the selected UTC day. Timestamp upper bounds are exclusive. Empty or unparseable dates retain native optional bounds.",
+            "Unknown metrics and inverted canonical windows return HTTP 400. Inaccessible Boards return the missing-Board HTTP 404.",
+        ])
+    if before != fields.keys():
+        raise ValueError(f"Incomplete collaboration field mapping for {name}: {sorted(before ^ fields.keys())}")
+    return {
+        "old_envelope_names_requiring_field_mapping": [],
+        "rest_operations": [{"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)],
+        "rest_field_mapping": dict(sorted(fields.items())),
+        "rest_result_mapping": result,
+        "transport_rules": rules,
+        "verification": COLLABORATION_FIELD_EVIDENCE,
+        **({"rest_required_fields": fixed} if fixed else {}),
+    }
+
+
 def main() -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
@@ -3917,6 +4004,8 @@ def main() -> None:
             diffs[name].update(planning_field_mapping(short_name, before))
         if short_name in AGENT_ACTIVITY_FIELD_TOOLS:
             diffs[name].update(agent_activity_field_mapping(short_name, before))
+        if short_name in COLLABORATION_FIELD_TOOLS:
+            diffs[name].update(collaboration_field_mapping(short_name, before))
         if short_name in VERIFIED_FORMAL_REMOVALS:
             if target != "FORMAL_REMOVAL":
                 raise ValueError(f"Invalid formal removal verification for {name}")

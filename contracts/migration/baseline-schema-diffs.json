@@ -2591,12 +2591,31 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/topics/{topic_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Immutable parent Board. Verify the Topic in GET /api/v1/boards/{board_id}/topics?include_archived=true.",
+      "topic_id": "path.topic_id"
+    },
+    "rest_result_mapping": {
+      "success": "HTTP 200",
+      "topic": "REST response body",
+      "impact": "Use body.id as topic_id and copy the four Story count fields.",
+      "message": "Legacy informational prose from the archived state and body.name."
+    },
+    "transport_rules": [
+      "The local operator must have write access to the Topic's Board. The Topic write preserves its Stories."
+    ],
+    "rest_required_fields": {
+      "body.archived": true
+    }
   },
   "okto_pulse_archive_tree": {
     "destination": "pulse_retire",
@@ -3762,18 +3781,41 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "description",
-      "ideation_id",
-      "mockup_ids",
-      "problem_statement",
-      "proposed_approach",
-      "story_ids",
-      "title"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/stories/convert-to-ideation"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "description": "body.description",
+      "ideation_id": "body.ideation_id",
+      "mockup_ids": "body.mockup_ids",
+      "problem_statement": "body.problem_statement",
+      "proposed_approach": "body.proposed_approach",
+      "story_ids": "body.story_ids",
+      "title": "body.title"
+    },
+    "rest_result_mapping": {
+      "success": "body.success",
+      "ideation": "body.ideation.id, title and status",
+      "links": "body.links projected to id, story_id and ideation_id",
+      "propagated_mockups": "body.propagated_mockups"
+    },
+    "transport_rules": [
+      "Trim Story and mockup IDs and discard blank items. Send at least one Story ID.",
+      "Omit an empty raw mockup array to keep the legacy all-mockups default. Send an empty normalized array for an explicit list reduced to zero items.",
+      "Omit empty optional strings and convert literal backslash-n sequences in the three text fields to newlines.",
+      "Omit ideation_id to create a new Ideation. Supply it to link the Stories to an existing editable Ideation in the Board.",
+      "The native service limits each Story to one Ideation and rejects a link to a different one."
+    ],
+    "rest_required_fields": {
+      "body.mark_converted": true
+    }
   },
   "okto_pulse_copy_architecture_to_card": {
     "destination": "REST/UI-only",
@@ -3931,13 +3973,28 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "card_id",
-      "spec_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "card_id": "path.card_id",
+      "spec_id": "path.spec_id"
+    },
+    "rest_result_mapping": {
+      "success": "body.success",
+      "copied": "body.copied",
+      "reason": "body.reason when no answered Q&A exists"
+    },
+    "transport_rules": [
+      "Both parents must belong to the selected Board. Answered items become one Card comment per successful copy."
+    ]
   },
   "okto_pulse_create_amendment_revision": {
     "destination": "REST/UI-only",
@@ -7207,14 +7264,30 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "from_date",
-      "metric_type",
-      "to_date"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}/analytics/metrics"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id",
+      "from_date": "query.from_date",
+      "metric_type": "query.metric_type",
+      "to_date": "query.to_date"
+    },
+    "rest_result_mapping": {
+      "data": "REST response body"
+    },
+    "transport_rules": [
+      "An active local bearer key must be assigned to the selected Board.",
+      "Overview is the default. Projections use the native dispatcher for all eleven metric types.",
+      "Date-only upper bounds include the selected UTC day. Timestamp upper bounds are exclusive. Empty or unparseable dates retain native optional bounds.",
+      "Unknown metrics and inverted canonical windows return HTTP 400. Inaccessible Boards return the missing-Board HTTP 404."
+    ]
   },
   "okto_pulse_get_architecture_design": {
     "destination": "pulse_read",
@@ -12786,11 +12859,25 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/agents/board/{board_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id"
+    },
+    "rest_result_mapping": {
+      "agents": "REST response array with identity, description, objective, active state and timestamps.",
+      "role_summary": "Legacy effective role summary retired under M14/R04."
+    },
+    "transport_rules": [
+      "Use the local operator's Board access for the existing administration list."
+    ]
   },
   "okto_pulse_list_amendment_revisions": {
     "destination": "REST/UI-only",
@@ -13258,11 +13345,25 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/boards/{board_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "path.board_id"
+    },
+    "rest_result_mapping": {
+      "owner": "body.owner_id and type=user",
+      "agents": "body.agents projected to id, name, description, objective, is_active and type=agent"
+    },
+    "transport_rules": [
+      "Use the local operator's Board access for the existing Board detail."
+    ]
   },
   "okto_pulse_list_business_rules": {
     "destination": "pulse_list",
@@ -15500,13 +15601,31 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "entity_id",
-      "entity_type"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/ideations/{ideation_id}/snapshots"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/refinements/{refinement_id}/snapshots"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Immutable parent Board. Verify board_id using the corresponding parent detail route.",
+      "entity_id": "path.ideation_id or path.refinement_id",
+      "entity_type": "Select the ideations or refinements route."
+    },
+    "rest_result_mapping": {
+      "entity_type": "Selected route family",
+      "entity_id": "Parent path ID",
+      "count": "Length of the REST snapshot array",
+      "snapshots": "REST snapshot array"
+    },
+    "transport_rules": []
   },
   "okto_pulse_list_spec_dependencies": {
     "destination": "pulse_read",
@@ -20334,12 +20453,31 @@
     "candidate_input_schema": null,
     "candidate_output_schema": null,
     "same_envelope_names": [],
-    "old_envelope_names_requiring_field_mapping": [
-      "board_id",
-      "topic_id"
-    ],
+    "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "pending field-level mapping and binding"
+    "verification": "inventory/r5-collaboration-analytics-field-parity.json",
+    "rest_operations": [
+      {
+        "method": "PATCH",
+        "path": "/api/v1/topics/{topic_id}"
+      }
+    ],
+    "rest_field_mapping": {
+      "board_id": "Immutable parent Board. Verify the Topic in GET /api/v1/boards/{board_id}/topics?include_archived=true.",
+      "topic_id": "path.topic_id"
+    },
+    "rest_result_mapping": {
+      "success": "HTTP 200",
+      "topic": "REST response body",
+      "impact": "Use body.id as topic_id and copy the four Story count fields.",
+      "message": "Legacy informational prose from the archived state and body.name."
+    },
+    "transport_rules": [
+      "The local operator must have write access to the Topic's Board. The Topic write preserves its Stories."
+    ],
+    "rest_required_fields": {
+      "body.archived": false
+    }
   },
   "okto_pulse_restore_tree": {
     "destination": "pulse_retire",

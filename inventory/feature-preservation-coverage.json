@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30340,
+  "total_inventory": 30341,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26442,
-    "MODIFY": 3895,
+    "KEEP": 26436,
+    "MODIFY": 3902,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2831,6 +2831,12 @@
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
+    "api_routes:lite:GET:/api/v1/boards/{board_id}/analytics/metrics": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
+    },
     "api_routes:lite:GET:/api/v1/boards/{board_id}/architecture/schema": {
       "disposition": "MODIFY",
       "evidence": [
@@ -4119,7 +4125,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/analytics.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/analytics_transport.py": {
       "disposition": "MODIFY",
@@ -4429,7 +4437,9 @@
     },
     "architecture:community:src/okto_pulse/community/inbound/rest_adapter.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/local_secrets.py": {
       "disposition": "MODIFY",
@@ -5037,11 +5047,15 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/base.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/board_access.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/board_kg_analytics.py": {
       "disposition": "MODIFY",
@@ -26911,7 +26925,9 @@
     },
     "files:community:src/okto_pulse/community/api/analytics.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/analytics_transport.py": {
       "disposition": "MODIFY",
@@ -27607,7 +27623,9 @@
     },
     "files:community:src/okto_pulse/community/inbound/rest_adapter.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:community:src/okto_pulse/community/local_secrets.py": {
       "disposition": "MODIFY",
@@ -33518,11 +33536,15 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/base.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/board_access.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/board_kg_analytics.py": {
       "disposition": "MODIFY",
@@ -40552,8 +40574,10 @@
       ]
     },
     "files:core:tests/test_r01a_mcp_ideation_uow.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:core:tests/test_r01a_mcp_kg_health_cluster.py": {
       "disposition": "KEEP",
@@ -40568,8 +40592,10 @@
       "evidence": []
     },
     "files:core:tests/test_r01a_mcp_refinement_uow.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:core:tests/test_r01a_mcp_spec_uow.py": {
       "disposition": "MODIFY",
@@ -41572,8 +41598,10 @@
       "evidence": []
     },
     "files:core:tests/test_story_refinement_rest_regressions.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "files:core:tests/test_story_topic_permissions.py": {
       "disposition": "KEEP",
@@ -48895,7 +48923,8 @@
     "mcp_tools:core:okto_pulse_archive_topic": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_archive_tree": {
@@ -48973,7 +49002,8 @@
     "mcp_tools:core:okto_pulse_convert_stories_to_ideation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_copy_architecture_to_card": {
@@ -48993,7 +49023,8 @@
     "mcp_tools:core:okto_pulse_copy_qa_to_card": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_create_amendment_revision": {
@@ -49298,7 +49329,8 @@
     "mcp_tools:core:okto_pulse_get_analytics": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_architecture_design": {
@@ -49949,7 +49981,8 @@
     "mcp_tools:core:okto_pulse_list_agents": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_amendment_revisions": {
@@ -50014,7 +50047,8 @@
     "mcp_tools:core:okto_pulse_list_board_members": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_business_rules": {
@@ -50212,7 +50246,8 @@
     "mcp_tools:core:okto_pulse_list_snapshots": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_list_spec_dependencies": {
@@ -50438,7 +50473,8 @@
     "mcp_tools:core:okto_pulse_restore_topic": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-mcp-crosswalk.json"
+        "inventory/r5-installed-mcp-crosswalk.json",
+        "inventory/r5-collaboration-analytics-field-parity.json"
       ]
     },
     "mcp_tools:core:okto_pulse_restore_tree": {
@@ -103029,8 +103065,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_mcp_ideation_uow.py#test_qa_ask_and_answer": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_ideation_uow.py#test_scope_score_accepts_only_in_range_ascii_integers": {
       "disposition": "KEEP",
@@ -103177,8 +103215,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_qa_ask_and_answer": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_context_projects_traceability_and_refuses_retired_profile": {
       "disposition": "KEEP",
@@ -111709,8 +111749,10 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_story_refinement_rest_regressions.py#test_story_conversion_endpoint_returns_success_after_persisting": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-collaboration-analytics-field-parity.json"
+      ]
     },
     "test_baseline:core:tests/test_story_topic_permissions.py#test_api_require_permissions_reports_story_create_context": {
       "disposition": "KEEP",

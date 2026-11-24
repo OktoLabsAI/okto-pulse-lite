@@ -30,7 +30,9 @@ async def _client_and_board():
     board_id = _id("rest-reg-board")
     topic_id = _id("rest-reg-topic")
     story_id = _id("rest-reg-story")
+    link_story_id = _id("rest-reg-link-story")
     ideation_id = _id("rest-reg-ideation")
+    editable_ideation_id = _id("rest-reg-editable-ideation")
 
     async with db_factory() as db:
         db.add(
@@ -73,6 +75,11 @@ async def _client_and_board():
                 ],
             )
         )
+        db.add(Story(
+            id=link_story_id, board_id=board_id, topic_id=topic_id,
+            title="Link an additional Story", description="Ready for an existing Ideation.",
+            status=StoryStatus.READY, created_by=USER_ID,
+        ))
         db.add(
             Ideation(
                 id=ideation_id,
@@ -95,6 +102,10 @@ async def _client_and_board():
                 created_by=USER_ID,
             )
         )
+        db.add(Ideation(
+            id=editable_ideation_id, board_id=board_id, title="Editable Ideation",
+            status=IdeationStatus.DRAFT, created_by=USER_ID,
+        ))
         await db.commit()
 
     app = FastAPI()
@@ -116,16 +127,30 @@ async def _client_and_board():
 
     return TestClient(app), {
         "board_id": board_id,
+        "topic_id": topic_id,
         "story_id": story_id,
+        "link_story_id": link_story_id,
         "ideation_id": ideation_id,
+        "editable_ideation_id": editable_ideation_id,
     }
 
 
 def test_story_conversion_endpoint_returns_success_after_persisting(_client_and_board):
     client, ids = _client_and_board
+    topic_path = f"/api/v1/topics/{ids['topic_id']}"
+    story_path = f"/api/v1/stories/{ids['story_id']}"
+    for state in (True, False):
+        topic = client.patch(topic_path, json={"archived": state})
+        assert topic.status_code == 200, topic.text
+        assert topic.json()["archived"] is state
+        assert topic.json()["total_associated_count"] == 2
+        story = client.get(story_path)
+        assert story.status_code == 200, story.text
+        assert story.json()["archived"] is False
 
+    conversion_path = f"/api/v1/boards/{ids['board_id']}/stories/convert-to-ideation"
     response = client.post(
-        f"/api/v1/boards/{ids['board_id']}/stories/convert-to-ideation",
+        conversion_path,
         json={
             "story_ids": [ids["story_id"]],
             "title": "Product usage and KG reporting",
@@ -140,8 +165,31 @@ def test_story_conversion_endpoint_returns_success_after_persisting(_client_and_
     body = response.json()
     assert body["success"] is True
     assert body["ideation"]["title"] == "Product usage and KG reporting"
+    assert body["ideation"]["description"] == "Created from selected Stories."
     assert body["links"][0]["story_id"] == ids["story_id"]
     assert body["propagated_mockups"] == 1
+
+    closed = client.post(conversion_path, json={
+        "story_ids": [ids["link_story_id"]], "ideation_id": ids["ideation_id"], "mockup_ids": [],
+    })
+    assert closed.status_code == 400, closed.text
+    assert "editable Ideations" in closed.json()["detail"]
+
+    relink = client.post(conversion_path, json={
+        "story_ids": [ids["story_id"]], "ideation_id": ids["editable_ideation_id"], "mockup_ids": [],
+    })
+    assert relink.status_code == 400, relink.text
+    assert "already linked to another Ideation" in relink.json()["detail"]
+
+    existing = client.post(conversion_path, json={
+        "story_ids": [ids["link_story_id"]], "ideation_id": ids["editable_ideation_id"], "mockup_ids": [],
+    })
+    assert existing.status_code == 200, existing.text
+    linked = existing.json()
+    assert linked["ideation"]["id"] == ids["editable_ideation_id"]
+    assert linked["ideation"]["title"] == "Editable Ideation"
+    assert linked["links"][0]["story_id"] == ids["link_story_id"]
+    assert linked["propagated_mockups"] == 0
 
 
 def test_rich_refinement_create_endpoint_serializes_complete_payload(_client_and_board):

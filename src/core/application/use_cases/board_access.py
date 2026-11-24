@@ -18,7 +18,7 @@ async def load_accessible_board(
     *,
     allowed_share_permissions: Collection[str] | None = None,
 ) -> Any | None:
-    """Return the board only when ``actor`` owns it or has a board share.
+    """Return the board for its owner, a share recipient or a verified agent.
 
     ``None`` deliberately covers both a missing board and a denied board so callers
     can preserve non-enumerable not-found envelopes at their inbound boundary.
@@ -36,13 +36,15 @@ async def load_accessible_board(
     board_realm = getattr(board, "realm_id", None) or LOCAL_REALM_ID
     if board_realm != actor_realm:
         return None
-    # MCP authentication resolves an agent's board grant before constructing a
-    # board-bound ActorContext.  Agent grants do not live in the user-share
-    # repository, so repeating the REST owner/share lookup would reject every
-    # legitimate MCP call.  The binding remains fail-closed above and a missing
-    # board still has the same non-enumerable outcome.
-    if board_membership_allows_read(owner_id=getattr(board, "owner_id", None), actor_id=actor.actor_id,
-            verified_agent_board_access=actor.source == "mcp" and actor.board_id == board_id):
+    # MCP already verifies the agent's grant at authentication. An agent REST
+    # adapter can carry the same fact after checking the grant in its own UoW.
+    verified_agent = actor.board_id == board_id and (
+        actor.source == "mcp" or (actor.actor_kind == "agent" and actor.verified_agent_board_access)
+    )
+    if board_membership_allows_read(
+        owner_id=getattr(board, "owner_id", None), actor_id=actor.actor_id,
+        verified_agent_board_access=verified_agent,
+    ):
         return board
 
     shares = uow.services.shares

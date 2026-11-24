@@ -159,6 +159,9 @@ TEST_DELTA_SYMBOLS = {
         "test_evaluation_rejected_in_draft", "test_mcp_tool_shares_service_write_path",
     },
     "tests/test_r01a_specs_knowledge_qa_eval_uow.py": {"test_answer_self_answer_403_with_reason"},
+    "tests/test_r01a_mcp_ideation_uow.py": {"test_qa_ask_and_answer"},
+    "tests/test_r01a_mcp_refinement_uow.py": {"test_qa_ask_and_answer"},
+    "tests/test_story_refinement_rest_regressions.py": {"test_story_conversion_endpoint_returns_success_after_persisting"},
     "tests/test_scenario_readiness_currentness.py": {
         "test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump",
     },
@@ -739,6 +742,13 @@ AGENT_MENTIONS_SUMMARY_REST = "GET:/api/v1/boards/{board_id}/me/mentions/summary
 AGENT_SELF_PROFILE_READ_REST = "GET:/api/v1/me/agent-profile"
 AGENT_SELF_PROFILE_UPDATE_REST = "PATCH:/api/v1/me/agent-profile"
 BOARD_ACTIVITY_REST = "GET:/api/v1/boards/{board_id}/activity"
+BOARD_METRICS_REST = "GET:/api/v1/boards/{board_id}/analytics/metrics"
+BOARD_METRICS_AUTHORITY = "M02/M10/M14/R08/K17"
+COLLABORATION_FIELD_EVIDENCE = "inventory/r5-collaboration-analytics-field-parity.json"
+COLLABORATION_FIELD_TOOLS = frozenset({
+    "archive_topic", "restore_topic", "convert_stories_to_ideation", "copy_qa_to_card",
+    "get_analytics", "list_agents", "list_board_members", "list_snapshots",
+})
 AGENT_MENTIONS_AUTHORITY = "M02/M14/R08/K15/K17"
 AGENT_SELF_PROFILE_AUTHORITY = "M02/M14/R04/R08/K17"
 AGENT_ACTIVITY_FIELD_EVIDENCE = "inventory/r5-agent-activity-field-parity.json"
@@ -1082,6 +1092,10 @@ LITE_REST_DESTINATIONS = {
     AGENT_SELF_PROFILE_UPDATE_REST: (
         "src/pulse_lite/api/me.py", "update_my_agent_profile",
         (AGENT_SELF_PROFILE_AUTHORITY, "Update the authenticated agent's own description and objective."),
+    ),
+    BOARD_METRICS_REST: (
+        "src/pulse_lite/api/analytics.py", "board_metrics",
+        (BOARD_METRICS_AUTHORITY, "Preserve native analytics variants and date filters for an agent assigned to the Board."),
     ),
 }
 
@@ -1978,11 +1992,9 @@ VERIFIED_REST_DESTINATIONS = {
         "inventory/r5-a1-design-resources-verification.json",
     ),
     "get_analytics": (
-        ("GET:/api/v1/analytics/overview",
-         "GET:/api/v1/boards/{board_id}/analytics/coverage/canonical",
-         "GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence"),
-        "Analytics overview, canonical Coverage and Delivery Intelligence",
-        "inventory/r5-mcp-rest-boundary-verification.json",
+        (BOARD_METRICS_REST,),
+        "Board-scoped analytics for the assigned agent, with all eleven native metric variants and the original UTC windows",
+        "tests/test_board_metrics_rest.py::test_assigned_board_metrics_match_native_analytics_and_date_windows",
     ),
     "update_spec_entity": (
         ("POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}",
@@ -2136,6 +2148,27 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/api/analytics.py"): (
+        BOARD_METRICS_AUTHORITY, "Add the original Board metric projections through a Board-scoped agent REST endpoint.",
+    ),
+    ("community", "src/okto_pulse/community/inbound/rest_adapter.py"): (
+        BOARD_METRICS_AUTHORITY, "Allow a REST handler to carry a proven agent Board grant to the native analytics reader.",
+    ),
+    ("core", "src/okto_pulse/core/application/use_cases/base.py"): (
+        BOARD_METRICS_AUTHORITY, "Record a verified Board grant in the use case actor context.",
+    ),
+    ("core", "src/okto_pulse/core/application/use_cases/board_access.py"): (
+        BOARD_METRICS_AUTHORITY, "Accept the explicitly verified grant only for the bound agent and Board in the matching realm.",
+    ),
+    ("core", "tests/test_r01a_mcp_ideation_uow.py"): (
+        "M03/R02/K12", "Verify same-agent Ideation answers, retained option validation and both audit actors.",
+    ),
+    ("core", "tests/test_r01a_mcp_refinement_uow.py"): (
+        "M03/R02/K12", "Verify same-agent Refinement answers, retained option validation and both audit actors.",
+    ),
+    ("core", "tests/test_story_refinement_rest_regressions.py"): (
+        "M02/R08/K15/K17", "Exercise reversible Topic archive with linked Stories and both Story conversion branches.",
+    ),
     ("community", "src/okto_pulse/community/adapters/test_evidence.py"): (
         "M02/R08/K17", "Describe the existing bounded replay used by both transports.",
     ),
@@ -3493,6 +3526,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {PLANNING_FIELD_EVIDENCE}"
         if name in AGENT_ACTIVITY_FIELD_TOOLS:
             verification += f"; {AGENT_ACTIVITY_FIELD_EVIDENCE}"
+        if name in COLLABORATION_FIELD_TOOLS:
+            verification += f"; {COLLABORATION_FIELD_EVIDENCE}"
         rows.append({
             "id": row["id"], "old_tool": old_tool,
             "destination": destination, "authority": authority,

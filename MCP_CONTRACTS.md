@@ -17,6 +17,13 @@ value unchanged. Send an empty string to clear it. Board activity and
 mentions use the assigned Board's REST endpoints.
 [Agent profile, mentions and activity mappings](inventory/r5-agent-activity-field-parity.json).
 
+An agent assigned to a Board can read its analytics at
+`GET /api/v1/boards/{board_id}/analytics/metrics`. Omit `metric_type` for the
+Board overview. Use `from_date` and `to_date` to filter the native metric
+projections. Topic archive and restore, Story conversion, answered Q&A
+copy, snapshot history and Board membership use their existing REST routes.
+[Collaboration and Analytics mappings](inventory/r5-collaboration-analytics-field-parity.json).
+
 To submit a Spec validation, use `pulse_transition` with action `validate`.
 Place the native submission under `spec_validation`. Take the transition
 revision, planning manifest and submission fence from one `pulse_next`

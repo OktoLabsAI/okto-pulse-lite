@@ -76,12 +76,14 @@ class RESTAdapterContract:
         principal: Principal,
         *,
         board_id: str | None = None,
+        verified_agent_board_access: bool = False,
     ) -> ActorContext:
         """Build an actor from the normalized authentication contract."""
         return actor_context_from_principal(
             principal,
             source="rest",
             board_id=board_id,
+            verified_agent_board_access=verified_agent_board_access,
         )
 
     @staticmethod
