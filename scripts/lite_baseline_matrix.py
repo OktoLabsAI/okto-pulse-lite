@@ -51,6 +51,9 @@ LITE_FRONTEND_ADDITIONS = {
         "K01/K09/A59",
         "Reference capture of the pinned Community Sigma canvas in light mode.",
     ),
+    "frontend/tests/e2e/installed-analytics-preservation.spec.ts": (
+        "K01/A59/A60/A62", "Verify the installed Analytics date controls, keyboard access, CSV export and mobile and desktop layout.",
+    ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
         "K01/A59/A60/A62", "Compare desktop and mobile flows in light and dark themes, verify About scrolling, exercise keyboard tab navigation and measure Global Default action fit.",
     ),
@@ -189,6 +192,8 @@ UI_DELTA_SYMBOLS = {
         "<module>", "DEFAULT_TEMPLATE_SETTINGS", "toBoardSettings", "DefaultBoardConfigPanel",
     },
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
+    "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
+    "frontend/src/components/analytics/DateFilter.tsx": {"<module>", "DateFilter"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
     "frontend/src/components/specs/SpecValidationPanel.tsx": {"<module>", "SpecValidationPanel"},
     "frontend/src/types/index.ts": {"<module>", "SpecValidationConclusionResponse", "RequirementLintPreflight"},
@@ -3565,6 +3570,12 @@ FILE_DELTAS = {
         "M01/R07", "Scan the relocated Core for the original KG scope authorization checks.",
     ),
     ("community", "frontend/src/components/analytics/BoardDashboard.tsx"): SCOPED_DELIVERY_PROGRESS_DELTA,
+    ("community", "frontend/src/components/analytics/AnalyticsPage.tsx"): (
+        "K01/A60/A62", "Wrap the existing Analytics date, export and Board actions within narrow viewports.",
+    ),
+    ("community", "frontend/src/components/analytics/DateFilter.tsx"): (
+        "K01/A60/A62", "Keep the existing date range together on narrow screens and name both inputs for keyboard navigation.",
+    ),
     ("community", "tests/test_delivery_readiness_batch.py"): (
         "A1-05", "Correct the copied query budget for the tagged, bounded amendment attribution lookup.",
     ),

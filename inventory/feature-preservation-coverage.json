@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30391,
+  "total_inventory": 30392,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26273,
-    "MODIFY": 4115,
+    "KEEP": 26267,
+    "MODIFY": 4122,
     "REMOVE": 3
   },
   "surfaces": {
@@ -20983,10 +20983,8 @@
       ]
     },
     "files:community:frontend/src/components/analytics/AnalyticsPage.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/analytics/BoardDashboard.tsx": {
       "disposition": "MODIFY",
@@ -21032,10 +21030,8 @@
       ]
     },
     "files:community:frontend/src/components/analytics/DateFilter.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx": {
       "disposition": "KEEP",
@@ -42406,6 +42402,10 @@
         "inventory/r5-board-scope-progress-verification.json",
         "inventory/ui-preservation-source.json"
       ]
+    },
+    "files:lite:frontend/tests/e2e/installed-analytics-preservation.spec.ts": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:lite:frontend/tests/e2e/installed-kanban-preservation.spec.ts": {
       "disposition": "MODIFY",
@@ -141600,7 +141600,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34": {
@@ -141608,7 +141608,7 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsState::45": {
@@ -141776,11 +141776,11 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#DateFilter:DateFilter:21": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#DateFilterProps::5": {
