@@ -1,7 +1,7 @@
 {
   "baseline_openapi_sha256": "948782618a0e4c554f58276c87ac509577ff95bd1ffb0b19cf611c86a2cdeca7",
   "baseline_openapi_canonical_sha256": "f3309491f58941298042f896c2243c6492faf86382a0aac48ed5e5612c239378",
-  "installed_openapi_canonical_sha256": "9323729f9fe4c90f1b8605208320209edb37ae610409774bfeca937f27b1f568",
+  "installed_openapi_canonical_sha256": "0c8bbdc60251827b247889fe6ae522137e93096d53691969a5bf78704ce2f207",
   "baseline_route_registrations": 425,
   "installed_route_registrations": 461,
   "framework_registrations": {
@@ -200,6 +200,13 @@
       "disposition": "MODIFY",
       "authority": "A1-13"
     },
+    "POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate": {
+      "pointers": [
+        "/parameters"
+      ],
+      "disposition": "MODIFY",
+      "authority": "M02/M11/M14/R08/K17"
+    },
     "POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{spec_id}": {
       "pointers": [
         "/description",
@@ -327,6 +334,31 @@
           "pointer": "/properties/reviewer_separation_mode/default",
           "before": "enforce",
           "after": "warn"
+        }
+      ]
+    },
+    "BugCognitiveClosureEvaluateRequest": {
+      "authority": "M02/M11/M14/R08/K17",
+      "fields": [
+        {
+          "pointer": "/properties/evidence/additionalProperties",
+          "before": true
+        },
+        {
+          "pointer": "/properties/evidence/anyOf",
+          "after": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "pointer": "/properties/evidence/type",
+          "before": "object"
         }
       ]
     },
@@ -962,7 +994,7 @@
   "security_schemes_identical": true,
   "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
   "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "wheel_source_commit": "83d9647ca88d00c34606e7dcd4c9071b3ea8a24d",
-  "wheel_sha256": "2bf0067345b592cc3f07b1add1a03d80333b273245c20c8e4b36d33df21cd7c8",
+  "wheel_source_commit": "cbfa0969e3f828c8967cad94f05958ecb8a72953",
+  "wheel_sha256": "cb19f6d689fb9ecd1b1b7e8596fd9834cef7c05cb1ecaf6d5316ef7080be855e",
   "scope": "Installed route registration and OpenAPI declarations. No application lifespan or HTTP handlers were invoked."
 }
