@@ -55,6 +55,23 @@ async function assertEdges(dialog: Locator, expected: string[]) {
   await expect.poll(() => edges.locator('path[marker-end]').count()).toBe(expected.length);
 }
 
+async function expectHeaderControlReachable(dialog: Locator, name: string) {
+  const control = dialog.getByRole('button', { name, ...exact });
+  await expect(control).toBeVisible();
+  await expect.poll(() => control.evaluate(button => {
+    const bounds = button.getBoundingClientRect();
+    const frame = button.closest('[role="dialog"]')?.getBoundingClientRect();
+    const hit = document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+    return {
+      insideDialog: !!frame && bounds.left >= frame.left && bounds.right <= frame.right
+        && bounds.top >= frame.top && bounds.bottom <= frame.bottom,
+      receivesPointer: button.contains(hit),
+    };
+  }), { message: `${name} fits in the dialog and receives pointer input` }).toEqual({
+    insideDialog: true, receivesPointer: true,
+  });
+}
+
 test.beforeEach(async ({ page }) => {
   test.skip(!enabled, 'Requires the disposable native SQLite lineage fixture');
   await page.addInitScript(() => {
@@ -185,6 +202,35 @@ test('native lineage reports legacy cycles and can return to the origin graph', 
   await expect(node(dialog, 'task:lineage-cycle-left')).toBeVisible();
   await expect(dialog.getByRole('alert')).toHaveCount(0);
   await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
+test('narrow lineage keeps both graph modes and dialog controls reachable', async ({ page }, info) => {
+  test.skip(process.env.PULSE_INSTALLED_LINEAGE_RESPONSIVE_TEST !== '1', 'Requires the Lite responsive header');
+  await page.setViewportSize({ width: 430, height: 932 });
+  const open = await openSpec(page, 'Lineage Spec A');
+  await open.focus();
+  await page.keyboard.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'SDLC Lineage' });
+  await expect(dialog.getByTitle('Close', exact)).toBeFocused();
+  const overlayResponse = graphRead(page, 'dependency');
+  await dialog.getByRole('button', { name: 'Dependencies', ...exact }).click();
+  expect((await overlayResponse).ok()).toBe(true);
+  await assertEdges(dialog, [...originEdges, ...precedenceIds]);
+
+  const controls = ['Source paths', 'Origin / derivation', 'Dependencies', 'Refresh', 'Close'];
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const name of [...controls, 'Fullscreen']) await expectHeaderControlReachable(dialog, name);
+    await page.screenshot({ path: info.outputPath(`contained-${width}.png`), animations: 'disabled' });
+    await dialog.getByRole('button', { name: 'Fullscreen', ...exact }).click();
+    for (const name of [...controls, 'Exit fullscreen']) await expectHeaderControlReachable(dialog, name);
+    await page.screenshot({ path: info.outputPath(`fullscreen-${width}.png`), animations: 'disabled' });
+    await dialog.getByRole('button', { name: 'Exit fullscreen', ...exact }).click();
+  }
+
+  await dialog.getByRole('button', { name: 'Close', ...exact }).click();
   await expect(dialog).toHaveCount(0);
   await expect(open).toBeFocused();
 });

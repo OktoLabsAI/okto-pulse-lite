@@ -685,6 +685,12 @@ provides the modal stack, and the installed regression covers pointer and
 keyboard navigation through the original Spec and Task details.
 [Matrix and verification evidence](../inventory/r5-cross-reference-verification.json).
 
+On narrow viewports, the original graph heading and controls wrap onto
+separate lines inside the dialog. This keeps both graph modes, Source paths,
+Refresh, Fullscreen and Close reachable in both layouts. The packaged
+Chromium regression checks each control at 320, 390 and 430 px.
+[Responsive lineage evidence](../inventory/r5-lineage-narrow-verification.json).
+
 ## Mockup lineage on collection edits
 
 The public `ScreenMockup` shape carries authorable fields. The 0.4.3

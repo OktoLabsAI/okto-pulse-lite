@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,358 classified IDs.
+The inventory and coverage index contain the same 30,360 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -89,6 +89,14 @@ the inventory and file checks on the committed candidate. Three isolated
 mode changes triggered the expected failures for a KEEP file, an M01 file
 and a previously reviewed file. Each run retained its diagnostic report.
 [Strict file audit evidence](inventory/r5-pinned-file-delta.json).
+
+The narrow lineage test reproduced a clipped Dependencies button on the
+previous wheel. The corrected wheel passed all five installed Chromium
+scenarios and 37 focused frontend cases. On the pinned tag, the three
+original lineage scenarios passed. The five graph source tables matched
+before and after the current browser run. The bundle audit verified all
+80 packaged frontend files and their 32 updated file reviews.
+[Narrow lineage evidence](inventory/r5-lineage-narrow-verification.json).
 
 The frozen Community run at `8971081d` reached pytest shutdown with its file
 descriptors exhausted and could not write JUnit. The replacement run uses

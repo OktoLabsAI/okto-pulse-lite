@@ -1111,6 +1111,14 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "frontend/tests/e2e/installed-lineage.spec.ts": (
+        "expectHeaderControlReachable", "K03/K13/A1-11/A13/A62",
+        "Verify reachability of the existing graph modes and dialog controls in both layouts at narrow viewport widths.",
+    ),
+    "scripts/run_lite_lineage_pair.py": (
+        "verify", "K03/K13/A1-11/A13/A62",
+        "Run the responsive lineage regression on the installed Lite bundle alongside the paired native lineage suite.",
+    ),
     "scripts/lite_baseline_matrix.py": (
         "build_matrix, write_matrix", "M01/A03/A04/A68/A92",
         "Generate authoritative classifications and preserve declared addendum evidence when rebuilding the coverage index.",
@@ -2863,7 +2871,8 @@ FILE_DELTAS = {
         "M01/R07/K15", "Compose the native projection fence before testing relational Board erasure ordering.",
     ),
     ("community", "frontend/src/components/traceability/LineageGraphModal.tsx"): (
-        "K03/A1-11/A27/A62", "Keep graph links reachable from a nested detail and preserve keyboard and Back navigation.",
+        "K03/K13/A1-11/A13/A27/A62",
+        "Keep graph links reachable from nested details and wrap the existing controls on narrow viewports in both dialog layouts.",
     ),
     ("community", "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx"): (
         "K03/A1-11/A27/A62", "Supply the entity modal stack to the existing lineage test harness.",

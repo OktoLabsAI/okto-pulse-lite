@@ -1200,8 +1200,8 @@ export function LineageGraphModal({ boardId }: Props) {
             : 'h-[min(900px,92vh)] w-[min(1500px,96vw)] rounded-xl',
         ].join(' ')}
       >
-        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-3 dark:border-gray-800">
-          <div className="min-w-0">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-y-2 border-b border-gray-200 px-3 py-3 dark:border-gray-800 sm:flex-nowrap sm:px-5">
+          <div className="min-w-0 basis-full sm:basis-auto">
             <div
               id="lineage-graph-title"
               className="flex items-center gap-2 text-sm font-semibold text-gray-900 dark:text-white"
@@ -1216,7 +1216,7 @@ export function LineageGraphModal({ boardId }: Props) {
               {activeGraphTitle}
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap">
             <button type="button" className="rounded border px-2 py-1 text-xs dark:border-gray-700"
               aria-pressed={pathsSubject !== null}
               onClick={() => setPathsSubject(pathsSubject ? null : `${semanticEntityType(request.entityType)}:${request.entityId}`)}>

@@ -82,6 +82,7 @@ def verify(python: Path, work: Path, node: str, sources: list[str]) -> None:
             browser_env = {
                 **os.environ, "E2E_BASE_URL": root, "PULSE_INSTALLED_LINEAGE_TEST": "1",
                 "PULSE_INSTALLED_LINEAGE_NESTED_TEST": "0" if sources else "1",
+                "PULSE_INSTALLED_LINEAGE_RESPONSIVE_TEST": "0" if sources else "1",
             }
             browser_env.pop("CI", None)
             subprocess.run([

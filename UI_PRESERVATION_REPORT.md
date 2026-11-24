@@ -122,8 +122,8 @@ merging precedence graph, cross-Spec Task/Test dependencies, the linked Bug
 detail, source paths, minimap, status, zoom, pan, fullscreen and keyboard focus
 restoration. A separate fixture produces HTTP 409 and a recoverable cycle
 warning. The browser flow leaves the five graph source tables unchanged.
-The 430 px fullscreen capture shows the existing header overlap and clipped
-right edge in both builds. Desktop fullscreen is pixel-identical. The largest
+The 430 px fullscreen capture shows the header overlap and clipped right edge
+in both builds from that run. Desktop fullscreen is pixel-identical. The largest
 unmasked difference across the five paired captures is 0.1071%.
 [Native lineage evidence](inventory/r5-a1-lineage-verification.json).
 [Baseline captures](output/playwright/r5-native-lineage-baseline).
@@ -409,3 +409,14 @@ the additional About assertions apply only to Lite.
 [Start of About](output/playwright/r5-about-scroll/390x320-licensing-start.png) ·
 [End of the license](output/playwright/r5-about-scroll/390x320-licensing-end.png) ·
 [Verification details](inventory/r5-about-scroll-verification.json).
+
+The installed lineage dialog now wraps its existing header controls on narrow
+screens. Chromium verified that all six controls stay within the dialog and
+receive pointer input at 320, 390 and 430 px in both layouts. Closing the
+dialog restores focus to its trigger. The 1440 px fullscreen header matched
+the prior wheel across 81,664 pixels. The selected node panel can still overlap
+the graph legend on narrow screens.
+[Previous 320 px fullscreen](output/playwright/r5-lineage-narrow/previous-fullscreen-320.png) ·
+[Current 320 px fullscreen](output/playwright/r5-lineage-narrow/lite-fullscreen-320.png) ·
+[Current 390 px dialog](output/playwright/r5-lineage-narrow/lite-contained-390.png) ·
+[Lineage accessibility evidence](inventory/r5-lineage-narrow-verification.json).
