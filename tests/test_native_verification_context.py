@@ -214,9 +214,52 @@ async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
                 assert resume["latest_checkpoint"]["actor_id"] == "executor"
                 assert not resume["actions"]["record_progress"]
     if os.environ.get("PULSE_NATIVE_BROWSER_TEST") == "1":
-        await verify_native_browser(app, tmp_path)
-        recorded = json.loads((tmp_path / "browser-write.json").read_text(encoding="utf-8"))
+        from core import get_settings
+        from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+        from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, PermissionPreset
+        from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
+        from pulse_lite.api.boards import router as boards_router
+
+        app.include_router(boards_router, prefix="/boards")
+        monkeypatch.setattr(get_settings(), "guideline_policy_cursor_signing_key",
+                            "native-browser-test-cursor-signing-key")
+        db.add(PermissionPreset(id="native-readiness-review", name="Native readiness review", owner_id="author",
+                                flags=flags))
+        db.add(Agent(id="author", name="Native readiness reviewer", created_by="author",
+                     api_key="unused-native-browser-marker", api_key_hash="unused-native-browser-hash",
+                     preset_id="native-readiness-review", permission_flags={}))
+        db.add(AgentBoard(id="native-readiness-grant", agent_id="author", board_id="board", granted_by="author"))
+        await db.commit()
+        worker = ReadinessProjectionProcessor(
+            db.bind, TrackedBlockingExecution(), maintenance_enabled=False,
+            evidence_root=tmp_path / "partial-proof",
+        )
+
+        async def publish():
+            for _ in range(10):
+                if not await worker.store.eligible_pending_count():
+                    return
+                await worker.process_once()
+            raise AssertionError("Disposable readiness queue did not drain")
+
+        projection_path = "/boards/board/specs/spec/delivery-readiness-projection"
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as rest, Client(host) as mcp:
+            async def readiness():
+                response = await rest.get(projection_path, params={"unit_limit": 20})
+                assert response.status_code == 200, response.text
+                native = await mcp.call_tool("okto_pulse_get_persisted_delivery_readiness",
+                                             {"board_id": "board", "spec_id": "spec", "unit_limit": 20})
+                body = json.loads(native.content[0].text)
+                assert not native.is_error, body
+                assert response.json() == body["data"]
+                result = response.json()
+                assert result["projection"]["freshness"] == "current"
+                return result
+
+            await publish()
+            before = await readiness()
+            await verify_native_browser(app, tmp_path)
+            recorded = json.loads((tmp_path / "browser-write.json").read_text(encoding="utf-8"))
             replay = await rest.post(recorded["path"], json=recorded["payload"])
             assert replay.status_code == 200, replay.text
             assert replay.json() == {**recorded["response"], "replayed": True}
@@ -226,12 +269,31 @@ async def compare_transports(db, monkeypatch, plan, delivery, tmp_path):
             assert current == json.loads(result.content[0].text)["data"]
             assert not current["allowed"]
             assert any(row["id"] == recorded["response"]["id"] for row in current["tests"])
+            await publish()
+            after = await readiness()
+            before_summary = next(row for row in before["summaries"] if row["card_id"] is None)
+            after_summary = next(row for row in after["summaries"] if row["card_id"] is None)
+            for field in ("implementation", "verification", "population_known", "evaluation_complete"):
+                assert after_summary[field] == before_summary[field]
+            assert after_summary["context"]["delivery_gate"] == before_summary["context"]["delivery_gate"]
+            assert after_summary["context"]["delivery_gate"]["status"] == "blocked"
+            assert after["projection"]["generation_id"] != before["projection"]["generation_id"]
+            assert after["projection"]["source_revision"] > before["projection"]["source_revision"]
         from pulse_lite.adapters.sqlalchemy_models import CardDeliveryEvidenceRecordRow
         async with factory() as verified:
             saved = await verified.get(CardDeliveryEvidenceRecordRow, recorded["response"]["id"])
             assert (saved.actor_id, saved.actor_kind, saved.kind, saved.card_id) == ("author", "human", "test", "test-card")
             records = list(await verified.scalars(select(CardDeliveryEvidenceRecordRow)))
             assert len(records) == 4  # checkpoint, implementation, original test, browser association
+        (tmp_path / "browser-native-proof.json").write_text(json.dumps({
+            "before": before["projection"],
+            "after": after["projection"],
+            "spec_metrics": {key: after_summary[key] for key in ("implementation", "verification")},
+            "delivery_gate": after_summary["context"]["delivery_gate"]["status"],
+            "records": len(records),
+            "association": {"actor_id": saved.actor_id, "actor_kind": saved.actor_kind, "card_id": saved.card_id},
+            "replayed": replay.json()["replayed"],
+        }, indent=2) + "\n", encoding="utf-8")
 
     return resume
 
@@ -341,11 +403,12 @@ async def verify_native_browser(app, tmp_path):
             await asyncio.sleep(0.05)
         assert server.started
         env = dict(os.environ, CI="1", PULSE_NATIVE_DELIVERY_BACKEND=f"http://127.0.0.1:{port}",
-                   PULSE_NATIVE_BROWSER_RESULT=str(tmp_path / "browser-write.json"))
+                   PULSE_NATIVE_BROWSER_RESULT=str(tmp_path / "browser-write.json"),
+                   PLAYWRIGHT_JUNIT_OUTPUT_FILE=str(tmp_path / "browser.xml"))
         process = await asyncio.create_subprocess_exec(
             "node", "node_modules/@playwright/test/cli.js", "test",
             "--config=playwright.architecture.config.ts", "delivery-evidence.spec.ts",
-            "--retries=0", "--output=" + str(tmp_path / "browser"),
+            "--retries=0", "--reporter=list,junit", "--output=" + str(tmp_path / "browser"),
             cwd=frontend, env=env, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.STDOUT,
         )

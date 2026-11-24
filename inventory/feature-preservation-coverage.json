@@ -2,8 +2,8 @@
   "total_inventory": 30347,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26389,
-    "MODIFY": 3955,
+    "KEEP": 26387,
+    "MODIFY": 3957,
     "REMOVE": 3
   },
   "surfaces": {
@@ -25449,7 +25449,7 @@
       "evidence": []
     },
     "files:community:frontend/tests/canvas/delivery-evidence.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "files:community:frontend/tests/canvas/evidence-matrix.spec.ts": {
@@ -44194,7 +44194,7 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/canvas/delivery-evidence.spec.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "frontend_test_files:community:frontend/tests/canvas/evidence-matrix.spec.ts": {

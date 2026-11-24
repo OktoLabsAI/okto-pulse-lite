@@ -2438,7 +2438,7 @@ FILE_DELTAS = {
     ),
     ("community", "tests/test_native_verification_context.py"): (
         "K15/K17/A1-04/A1-05",
-        "Reserve and publish native verification before checking the inherited rule, promoted integration requirements and partial delivery over REST and the original MCP service.",
+        "Reserve and publish native verification before checking inherited and promoted obligations. Publish the native readiness generation for the browser and verify association replay and partial coverage across REST and MCP.",
     ),
     ("community", "tests/test_native_verification_applicability.py"): (
         "K15/K17/A1-05",
@@ -2618,6 +2618,10 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/tests/e2e/delivery-readiness.spec.ts"): (
         "K01/A62", "Exercise persisted readiness, native evidence navigation and accessibility through the current Kanban and Coverage flows.",
+    ),
+    ("community", "frontend/tests/canvas/delivery-evidence.spec.ts"): (
+        "K01/K15/K17/A1-04/A1-05",
+        "Exercise the persisted projection and detailed rollup, record the signed association through the native Card route and read it back in the Card history panel.",
     ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",
