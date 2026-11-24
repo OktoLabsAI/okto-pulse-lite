@@ -2,8 +2,8 @@
   "total_inventory": 30393,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26267,
-    "MODIFY": 4123,
+    "KEEP": 26261,
+    "MODIFY": 4129,
     "REMOVE": 3
   },
   "surfaces": {
@@ -22627,9 +22627,10 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/EmptyState.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-mobile-knowledge-controls-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/GlobalKGActivityIndicator.tsx": {
@@ -22705,10 +22706,11 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-mobile-knowledge-controls-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/NodeDetailModal.tsx": {
@@ -25660,7 +25662,8 @@
     "files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-browser-and-registry-verification.json"
+        "inventory/r5-graph-browser-and-registry-verification.json",
+        "inventory/r5-mobile-knowledge-controls-verification.json"
       ]
     },
     "files:community:frontend/tests/e2e/graph-filters.spec.ts": {
@@ -25672,7 +25675,8 @@
     "files:community:frontend/tests/e2e/graph-layout.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-sigma-interactions-and-snapshots.json"
+        "inventory/r5-sigma-interactions-and-snapshots.json",
+        "inventory/r5-mobile-knowledge-controls-verification.json"
       ]
     },
     "files:community:frontend/tests/e2e/graph-pagination.spec.ts": {
@@ -44919,7 +44923,8 @@
     "frontend_test_files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-browser-and-registry-verification.json"
+        "inventory/r5-graph-browser-and-registry-verification.json",
+        "inventory/r5-mobile-knowledge-controls-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-filters.spec.ts": {
@@ -44931,7 +44936,8 @@
     "frontend_test_files:community:frontend/tests/e2e/graph-layout.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-sigma-interactions-and-snapshots.json"
+        "inventory/r5-sigma-interactions-and-snapshots.json",
+        "inventory/r5-mobile-knowledge-controls-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-pagination.spec.ts": {
@@ -146188,12 +146194,16 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-mobile-knowledge-controls-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#EmptyState:EmptyState:10": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-mobile-knowledge-controls-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/knowledge/EmptyState.tsx#Props::5": {
       "disposition": "KEEP",
@@ -146652,8 +146662,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-mobile-knowledge-controls-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#DEFAULT_FILTERS::72": {
       "disposition": "KEEP",
@@ -146672,8 +146684,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-mobile-knowledge-controls-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#Props::44": {
       "disposition": "KEEP",

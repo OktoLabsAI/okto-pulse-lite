@@ -35,20 +35,32 @@ test('installed narrow Sigma canvas stays usable with controls and node details'
   const board = disposableGraphBoard();
   await routeGraph(page, board, route => route.fulfill({ json: graphBody(fixtureNodes, fixtureEdges) }));
   const graph = await openKnowledgeGraph(page, board);
-  await page.setViewportSize({ width: 390, height: 844 });
   const canvas = await waitForSigma(graph, page);
-  await expect(graph.getByRole('navigation', { name: 'Knowledge graph controls' })).toBeVisible();
-  await expect(canvas).toBeInViewport({ ratio: 1 });
-  expect((await canvas.boundingBox())!.width).toBeGreaterThanOrEqual(389);
   const node = await locateNode(canvas, 'bug');
   await page.mouse.dblclick(node.x, node.y);
   const panel = graph.getByRole('complementary', { name: 'Node detail panel', exact: true });
-  await expect(panel.getByRole('heading', { name: 'Retained Bug', exact: true })).toBeInViewport();
+  const heading = panel.getByRole('heading', { name: 'Retained Bug', exact: true });
+  await expect(heading).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(graph.getByRole('navigation', { name: 'Knowledge graph controls' })).toBeVisible();
   await expect(canvas).toBeInViewport({ ratio: 1 });
+  expect((await canvas.boundingBox())!.width).toBeGreaterThanOrEqual(389);
+  await expect(heading).toBeInViewport({ ratio: 1 });
   await expect(canvas).toHaveAttribute('data-renderer', 'sigma');
   await graph.screenshot({
     path: info.outputPath('sigma-narrow-node-detail.png'),
     animations: 'disabled',
     style: 'article:has(button[aria-label="Dismiss notification"]) { visibility: hidden; }',
   });
+  await panel.getByRole('button', { name: 'Close panel' }).press('Enter');
+  await expect(panel).toHaveCount(0);
+  const preview = canvas.getByRole('dialog', { name: 'Preview of Retained Bug', exact: true });
+  if (await preview.isVisible()) {
+    await preview.getByRole('button', { name: 'Close preview' }).press('Enter');
+  }
+  const narrowNode = await locateNode(canvas, 'bug');
+  await page.mouse.click(narrowNode.x, narrowNode.y);
+  await expect(preview).toBeInViewport({ ratio: 1 });
+  await preview.getByRole('button', { name: 'Show more' }).press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Node detail', exact: true })).toBeInViewport();
 });

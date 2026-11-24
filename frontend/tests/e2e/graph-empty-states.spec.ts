@@ -111,16 +111,28 @@ for (const theme of ['light', 'dark'] as const) {
     expect(test.info().errors, 'Graph controls and guidance fit inside the viewport').toHaveLength(0);
 
     await expect(show).toBeFocused();
-    await expect(navigation).toHaveCount(0);
-    expect(await page.evaluate(() => localStorage.getItem('kg-sidebar-collapsed'))).toBe('1');
-    await page.keyboard.press('Space');
-    await expect(hide).toBeFocused();
+    await expect(sidebar).toHaveAttribute('inert', '');
+    const accessibility = await page.context().newCDPSession(page);
+    const controlsInAccessibilityTree = async () => {
+      const { nodes } = await accessibility.send('Accessibility.getFullAXTree');
+      return nodes.some(node => !node.ignored && node.role?.value === 'navigation'
+        && node.name?.value === 'Knowledge graph controls');
+    };
+    try {
+      expect(await controlsInAccessibilityTree()).toBe(false);
+      expect(await page.evaluate(() => localStorage.getItem('kg-sidebar-collapsed'))).toBe('1');
+      await page.keyboard.press('Space');
+      await expect(hide).toBeFocused();
+      await expect.poll(controlsInAccessibilityTree).toBe(true);
+    } finally {
+      await accessibility.detach();
+    }
     await expect(navigation).toBeVisible();
     await expect(show).toHaveAttribute('aria-hidden', 'true');
     expect(await page.evaluate(() => localStorage.getItem('kg-sidebar-collapsed'))).toBe('0');
     const search = navigation.getByRole('textbox', { name: 'Search knowledge graph nodes' });
     await search.focus();
-    await expect(search).toBeInViewport();
+    await expect(search).toBeInViewport({ ratio: 1 });
     await expect(search).toBeFocused();
   });
 }
