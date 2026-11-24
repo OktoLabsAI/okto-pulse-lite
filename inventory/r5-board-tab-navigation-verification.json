@@ -1,0 +1,637 @@
+{
+  "scope": "Keyboard-only navigation of the retained Board Config and Global Default tabs, with appearance checked against the installed tag and preceding Lite wheel.",
+  "authority": [
+    "K01",
+    "K06",
+    "A59",
+    "A60",
+    "A61",
+    "A62",
+    "A68",
+    "A92"
+  ],
+  "previous_commit": "99cc7a6ecfc75c78057746373e014d2d7b1772c3",
+  "candidate_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
+  "pinned": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "community_wheel_sha256": "10711d553dadc103564314514961110513bcb1989032a316d7fbfbbf7598f363",
+    "core_wheel_sha256": "9de20b79281f4cf8d900197499dd6d586d414e1207c141617e4fd831dec2c718",
+    "environment": "Fresh isolated pinned-wheel installation with dependency versions selected from the available cache."
+  },
+  "before": {
+    "previous_wheel_keyboard_failure": {
+      "outcomes": {
+        "failure": 2
+      },
+      "junit_sha256": "39f8faf6677c9b04194f1ada1a399a3beb908bee0a8266386c9706f495c7ec08",
+      "failures": [
+        {
+          "file": "../visual/r5-preservation.spec.ts",
+          "case": "desktop › header opens Board",
+          "outcome": "failure",
+          "output_sha256": "e49ae670753c3a2889489cf58ad463f480b6263aec896155cdd0f1423397baa1"
+        },
+        {
+          "file": "../visual/r5-preservation.spec.ts",
+          "case": "mobile › header opens Board",
+          "outcome": "failure",
+          "output_sha256": "8aee124220a9a07bb60cce0c7a9384edbfd5528cd8a741e399b8c1db5635c2c1"
+        }
+      ]
+    },
+    "previous_wheel_existing_board_view": {
+      "outcomes": {
+        "passed": 2
+      },
+      "junit_sha256": "5ef37e181ff39360287d34303528804822e6d4784e9085778ba0531c8875a130",
+      "failures": []
+    }
+  },
+  "runtime": {
+    "viewports": {
+      "desktop": [
+        1440,
+        1000
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "baseline": {
+      "outcomes": {
+        "passed": 20
+      },
+      "junit_sha256": "db52292e9e2223bd8e27e76ce782793deb35eb733431f095ad96503d31e67bbc",
+      "failures": []
+    },
+    "lite": {
+      "outcomes": {
+        "passed": 20
+      },
+      "junit_sha256": "f5f5eae00dcf409525ea8d41cff641ec2fdb5f5698f2ed5d5eaa5dca7c79faae",
+      "failures": []
+    },
+    "verified": [
+      "Arrow keys and Home and End move focus within the tablist.",
+      "Tab enters the selected panel, Shift+Tab returns to its tab, Escape restores Header focus.",
+      "Enter and Space activate the focused tab. Global Default loads its existing REST settings on activation.",
+      "The tab and panel refer to each other by ID; only the roving tab is in the tab order.",
+      "Both saved tab-strip images match the pinned and preceding Lite captures byte for byte."
+    ],
+    "open_layout_finding": "The mobile Global Default capture shows the right edge of Save as new version clipped at 390px.",
+    "storage": "All three installed services and the standalone browsers used disposable data or mock responses."
+  },
+  "screenshots": {
+    "baseline_desktop": {
+      "path": "output/playwright/r5-board-tab-navigation/baseline/desktop-board-tabs.png",
+      "sha256": "667135f19e79277b822c9086d54f792dbda0084c48cb4416782dbf36aceb7c54"
+    },
+    "lite_desktop": {
+      "path": "output/playwright/r5-board-tab-navigation/lite/desktop-board-tabs.png",
+      "sha256": "667135f19e79277b822c9086d54f792dbda0084c48cb4416782dbf36aceb7c54"
+    },
+    "lite_desktop_global_default": {
+      "path": "output/playwright/r5-board-tab-navigation/lite/desktop-global-default-keyboard.png",
+      "sha256": "c2ebdd4c188cad9532a0f1c40fcad0b47720c3300ea4638f693f75bebd032528"
+    },
+    "baseline_mobile": {
+      "path": "output/playwright/r5-board-tab-navigation/baseline/mobile-board-tabs.png",
+      "sha256": "ce685eff28a90a80e156da9e9d810e2c9fff48cf44e3aa1121684b84a8291cb7"
+    },
+    "lite_mobile": {
+      "path": "output/playwright/r5-board-tab-navigation/lite/mobile-board-tabs.png",
+      "sha256": "ce685eff28a90a80e156da9e9d810e2c9fff48cf44e3aa1121684b84a8291cb7"
+    },
+    "lite_mobile_global_default": {
+      "path": "output/playwright/r5-board-tab-navigation/lite/mobile-global-default-keyboard.png",
+      "sha256": "5967f6021f7f9fb60be478b2ca501e6a0b522061bea0530d56fe96a1d9dc31d4"
+    }
+  },
+  "frontend": {
+    "focused_vitest": {
+      "outcomes": {
+        "passed": 129
+      },
+      "junit_sha256": "c8523fec154fcbf34cc39061aace5fca4f70d96923185335121ca01ed3a4a644",
+      "failures": []
+    }
+  },
+  "paired_retained_browser": {
+    "source": {
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "community_frontend_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+      "lite_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
+      "lite_frontend_tree": "de463e5fed4457f629a5344a5e274d44a8b56260",
+      "verified_pinned_frontend_git_blobs": 805
+    },
+    "tag": {
+      "outcomes": {
+        "passed": 13,
+        "failure": 8,
+        "error": 4
+      },
+      "junit_sha256": "604b98127daa298d3d6447ad041c4b97e67fef36df1bde92bc7516ef04655d20",
+      "failures": [
+        {
+          "file": "tests/e2e/delivery-readiness.spec.ts",
+          "case": "P08/U01/U04/U09: native board and Delivery show separate accessible metrics",
+          "outcome": "failure",
+          "output_sha256": "128797a5f3e76ed0057468fea091dfa1832982dbfd33e2fd2b449780ff7acf61"
+        },
+        {
+          "file": "tests/e2e/historical-archives.spec.ts",
+          "case": "packaged archive navigation, section access, revocation, responsive layout and accessibility",
+          "outcome": "error",
+          "output_sha256": "50fa5da8e9c4f607d372af917b2a83a4c71bdbc2204201fc30dac8fc1e8364a8"
+        },
+        {
+          "file": "tests/e2e/historical-context.spec.ts",
+          "case": "packaged spec historical context preserves provenance, safe text and revoked access",
+          "outcome": "error",
+          "output_sha256": "daf50a1875b390d272617b60e94b13b3eaf014dcdd50f47769064180dc07683a"
+        },
+        {
+          "file": "tests/e2e/historical-context.spec.ts",
+          "case": "packaged card historical context preserves provenance, safe text and revoked access",
+          "outcome": "error",
+          "output_sha256": "b47c3cbc557fb5254a6a9ef7f0979f2e458a914525e79a91aeb9633a8f33ad59"
+        },
+        {
+          "file": "tests/e2e/lineage-without-sprints.spec.ts",
+          "case": "packaged lineage connects Spec to task and opens its details without a Sprint stage",
+          "outcome": "error",
+          "output_sha256": "b2e19deb910821e09232d938eb2a441262e81a89ef4f7b7ab7409cb3e2d7aff2"
+        },
+        {
+          "file": "tests/e2e/onboarding.spec.ts",
+          "case": "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept",
+          "outcome": "failure",
+          "output_sha256": "67dfd5bb39a25f475b559572c18eba2578294501e4558c347c82f9c9f0978752"
+        },
+        {
+          "file": "tests/e2e/onboarding.spec.ts",
+          "case": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent",
+          "outcome": "failure",
+          "output_sha256": "18afe53d012934b3bc937e272b9e67b518813969edd57169fa78e23fe570ed29"
+        },
+        {
+          "file": "tests/e2e/readiness-persisted.spec.ts",
+          "case": "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
+          "outcome": "failure",
+          "output_sha256": "c848097c045d41592afaff7ed0495d2d43ed4684300d56e2a02b1d569e7ec941"
+        },
+        {
+          "file": "tests/e2e/readiness-persisted.spec.ts",
+          "case": "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+          "outcome": "failure",
+          "output_sha256": "d1034b1351e6513ef23eb8ac876dce67ecc1cc17ccb88ce964d5b05d822974eb"
+        },
+        {
+          "file": "tests/e2e/readiness-persisted.spec.ts",
+          "case": "SC20: a failing Spec retains its prior generation while another Spec remains current",
+          "outcome": "failure",
+          "output_sha256": "65f8f24e63a504d7464aa0ef01af034d0d1a7e746dad9019b1b504b9b77358bf"
+        },
+        {
+          "file": "tests/e2e/readiness-persisted.spec.ts",
+          "case": "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
+          "outcome": "failure",
+          "output_sha256": "79724048ea314f0774319787caa636eeb9d48668fee12688905465bafdcbe161"
+        },
+        {
+          "file": "tests/e2e/readiness-persisted.spec.ts",
+          "case": "persisted panel renders percentages within one second in 100 warm openings",
+          "outcome": "failure",
+          "output_sha256": "f6c8a5e5a2772e3b3682deb9e4eeb03b95132e979f132c32a64599587b24a091"
+        }
+      ]
+    },
+    "lite": {
+      "outcomes": {
+        "passed": 21,
+        "error": 4
+      },
+      "junit_sha256": "92a44ddf97168fb27aec1fa80eced3a9aef6b673434c39bfde93347110311ded",
+      "failures": [
+        {
+          "file": "tests/e2e/historical-archives.spec.ts",
+          "case": "packaged archive navigation, section access, revocation, responsive layout and accessibility",
+          "outcome": "error",
+          "output_sha256": "d54bd28fac74a4b5914b3f4f4053eaab6752b1b65db06ac798aa97d9e0fa9628"
+        },
+        {
+          "file": "tests/e2e/historical-context.spec.ts",
+          "case": "packaged spec historical context preserves provenance, safe text and revoked access",
+          "outcome": "error",
+          "output_sha256": "978424f8e6bae5732ab6d442142766093c5f4bd8c47a6b3bf0adf9d026c70831"
+        },
+        {
+          "file": "tests/e2e/historical-context.spec.ts",
+          "case": "packaged card historical context preserves provenance, safe text and revoked access",
+          "outcome": "error",
+          "output_sha256": "70d59f36e6ac17c65530b9a47a125bc88bc731f6c5a3436c4fa68a3dcb60c05b"
+        },
+        {
+          "file": "tests/e2e/readiness-persisted.spec.ts",
+          "case": "persisted panel renders percentages within one second in 100 warm openings",
+          "outcome": "error",
+          "output_sha256": "a42ed23df6c811e350f830112bbd19b7837e1c29ecda0caa2f515d39bd0105f3"
+        }
+      ]
+    },
+    "selection": "The same eleven files are run with their per-edition test fixtures, using a standalone Vite test server.",
+    "warm_readiness_retest": {
+      "outcomes": {
+        "passed": 1
+      },
+      "junit_sha256": "a7f5457c9a743f93eaa9cb3e76c00ee9bf5b749564dd6099ba902bfaab3502bd",
+      "failures": [],
+      "aggregate_case_timeout_ms": 120000,
+      "per_opening_target_ms": 1000,
+      "control": "The complete selection reached its 45-second case timeout during the 100-opening loop.",
+      "measurements": {
+        "openings": 100,
+        "p50_ms": 235.60000002384186,
+        "p95_ms": 273.80000001192093,
+        "p99_ms": 325.89999997615814,
+        "max_ms": 344.69999998807907,
+        "surface": "disposable React panel fixture; full installed board still requires separate proof",
+        "raw_report_sha256": "f74e541ec692ecd2f81e9ecff3b48c5564461d67acfe8ded89fc06425c22919b"
+      }
+    },
+    "unsupported_imported_views": {
+      "disposition": "NOT_IN_BASELINE",
+      "reproduced_failures": 3,
+      "proof": "inventory/r5-native-activity-preservation.json",
+      "detail": "The retained imported fixture failures remain recorded in both distributions."
+    }
+  },
+  "embedded_bundle": {
+    "sources": {
+      "frontend/src/components/layout/Header.tsx": "07053575f7f7097cdf5048aefdda6edde2277eb7",
+      "frontend/src/components/shared/AccessibleTabs.tsx": "96e4bbb1ef8417f2bafeac221b3cef634195ab86",
+      "frontend/src/components/layout/Header.board-settings.test.tsx": "a5591518922233485b0115dde42b2d8317b77a11",
+      "frontend/tests/visual/r5-preservation.spec.ts": "c9116f5678bfd5ca78c3aca94bb0fd9d394d2cdb"
+    },
+    "embedded_git_tree": "6fff8773b37c72b433390c024571d85affbda8a4",
+    "previous_embedded_git_tree": "5509306a91a4cfbca1675bca1f8aa18cf81e6bb8",
+    "baseline_embedded_git_tree": "9a27b6a312f24c0a3ffef46d53f9eeae016478b3",
+    "baseline_tag_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-y1RTMPY_.js",
+        "git_blob": "29994ccaa152451a16e7b8123e5d9f99a2937f8c",
+        "sha256": "7f8db7d218635913330f1a5cc89578fbf98b4a8952e746a43fc3d4302daee71b"
+      },
+      "assets/chunk-727SXJPM-rwA_xPQy.js": {
+        "path": "assets/chunk-727SXJPM-DdmRLmXI.js",
+        "git_blob": "5c5e9e230ce0317488624e10940edf9d9659f5fd",
+        "sha256": "31ddfe2827b81fd6b3306500924bad5e9ed17a03e7cccebadcfdd2ff576f8770"
+      },
+      "assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
+        "path": "assets/chunk-AQP2D5EJ-D8L1TG0D.js",
+        "git_blob": "21a1f88b461eaa5bd751b5dbf11b30e969818091",
+        "sha256": "426c474c072702843be9e8171ebe71f4fcad949c77b39c0acecd71db3401536a"
+      },
+      "assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-GWo8WFgL.js",
+        "git_blob": "c7c0e91ba02f1353c3796c0178d1661111d0c014",
+        "sha256": "6e366e0127b7ef2b7dea50f5d3cd2f862db04889acfa7552845d3e511ea75ae0"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-GWo8WFgL.js",
+        "git_blob": "c7c0e91ba02f1353c3796c0178d1661111d0c014",
+        "sha256": "6e366e0127b7ef2b7dea50f5d3cd2f862db04889acfa7552845d3e511ea75ae0"
+      },
+      "assets/dagre-BM42HDAG-zfBc0CPQ.js": {
+        "path": "assets/dagre-BM42HDAG-CIGmvB6s.js",
+        "git_blob": "59f707e97e0c33f6381699da85c544722e2e46cd",
+        "sha256": "17532b5d84a7d105c5f91770bd382d0caf4dc532097fd4bafd7cd610743c50e9"
+      },
+      "assets/diagram-2AECGRRQ-B7pSu2uE.js": {
+        "path": "assets/diagram-2AECGRRQ-BzaDrjsR.js",
+        "git_blob": "24966efc77b08bc30779ae4f9dd50149d4ce3e0f",
+        "sha256": "35b5ca87db22991c777fc8e2c90d143d4b4e85e9fada923efc4d47d051f20fe8"
+      },
+      "assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
+        "path": "assets/diagram-5GNKFQAL-BeJNmNhQ.js",
+        "git_blob": "01c611d2ce547c52471e85d71d99aa3f4565c0d9",
+        "sha256": "f286f6c18ca3afa013186e262244bc2a68d71fd558337cc4c7a4ce0d869f9d40"
+      },
+      "assets/diagram-LMA3HP47-DKEbqzxF.js": {
+        "path": "assets/diagram-LMA3HP47-C235sY5-.js",
+        "git_blob": "9972e12f1c9a4320ef2953f32810b9dc6ccbb2c5",
+        "sha256": "726bdff13b7f07ae1ddc5c115cea29c126c27bc0efbb44c480ec29bfe47cfd64"
+      },
+      "assets/diagram-OG6HWLK6-CmRWw41p.js": {
+        "path": "assets/diagram-OG6HWLK6-CgsFAXvB.js",
+        "git_blob": "2e7914cf4bb9ec90e44f0686e8b8c372d1b57808",
+        "sha256": "7998a4150bf46cd1b34dd65635972e80cb6af9728cf3d9a0cee598d69b2cc263"
+      },
+      "assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
+        "path": "assets/erDiagram-TEJ5UH35-BVw8Rwsd.js",
+        "git_blob": "4b08308eeb42ad3defefe4a9b5f65f308bdbe833",
+        "sha256": "98e3a9ed5c176a0ed04028f36c6294b2574f4f1f70bc11de169f69ec3ae76538"
+      },
+      "assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-Dp_AydSl.js",
+        "git_blob": "a69029378e4766c840ef4935d7e043a4e6b92d54",
+        "sha256": "43aafb4c20f392d5a554576534aa2ec4dca076b6cc8d7d69026bb8408735afac"
+      },
+      "assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-Dy-1d3LN.js",
+        "git_blob": "7e3f49bb0159255b6a12d995253ca8e39b3d3cbe",
+        "sha256": "67e0e169b5d60b2cdfb0206a9d457b96e226e7339472ac15e84bf04219493481"
+      },
+      "assets/index-ChlOiHX9.css": {
+        "path": "assets/index-CAQzSKmv.css",
+        "git_blob": "16238151e3075e26d77fcfdd48403ec99127af65",
+        "sha256": "5b7494da1b187758072ccae792777fb82f5de2e9a6e4ac0c1834cb236d9de736"
+      },
+      "assets/index-gtAlzE4A.js": {
+        "path": "assets/index-DmVEsnMc.js",
+        "git_blob": "96bcd7a24c670fc7721561f42a1fdb3ce61aa0f4",
+        "sha256": "36da7db0f0ddf2bc263a593935a4d6788159005487469f02bf73f3aff65b6478"
+      },
+      "assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
+        "path": "assets/infoDiagram-5YYISTIA-CZr8fRoj.js",
+        "git_blob": "2910112e337349a6188a6ca10f618089a3292a32",
+        "sha256": "0e27474c187adb1f1c5886319f5d91e12a193e7efed172051fabb69267b19077"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-yS7yuvk3.js",
+        "git_blob": "82b7beb94aa83a7be602a8db9c727eb051f13b79",
+        "sha256": "b85a45abc163eb29eba6fbdf4daa7d89bd32b9cfa2dbc2a1b9d6218c41f1f092"
+      },
+      "assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-CK75achv.js",
+        "git_blob": "b2be836035040d078b849afe5b520238ad95921a",
+        "sha256": "af8560b33db0fce615d836a9f877313e301782286005656a88719278de023253"
+      },
+      "assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-DSssA88W.js",
+        "git_blob": "db17dca4e372760a8664da37846bc475c25f143b",
+        "sha256": "3b7bae4591bf637fde0394a341f439066f62b994d79d954a85b16cddf1280683"
+      },
+      "assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
+        "path": "assets/pieDiagram-4H26LBE5-Ct1rXqEE.js",
+        "git_blob": "40b38f73ce304a88af2a48ef458aadac885342e8",
+        "sha256": "cbaf670615c34b19a7a106e46051e7cf8d607caaccb10bb1061ed442b3bab1d6"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-DDXCU2_F.js",
+        "git_blob": "88823d8b7473f933ad8aaa088d01278ace86b867",
+        "sha256": "48f2b363f4ca60fd097d9a36bb9cc0b33d5674df4eac190d1ba3b53ec2cc8a97"
+      },
+      "assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-CkjKHS6Y.js",
+        "git_blob": "36b6b9778e8444187e58d88f4d1b0543e315f645",
+        "sha256": "e976f0fd750aa2936a4dde5a7a8e44a1a4e27c49caa9058d19009b897572f53e"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-vP_hLYXT.js",
+        "git_blob": "5edfe1e3a9af0544b3b7b4fd897d6a3107bf0b26",
+        "sha256": "8c012ccd0ebff9c1afc4b9f2e66f70eba017580def6dcf7cd58b4a0fac4019d2"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-EMJivIKQ.js",
+        "git_blob": "8441c02ec1bfc28a578f806023b072f0a2b75fc9",
+        "sha256": "cb222b64b01f55b4c3ce0149161aeaf86e7c71b56315180d44299fc1c907c896"
+      },
+      "assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
+        "path": "assets/stateDiagram-AJRCARHV-SkG4abcz.js",
+        "git_blob": "2c59a498b81ac61de9a59834054a1106d77e6575",
+        "sha256": "6e2530e73c15eb7de749af8a700e092ae6ddc6297be70330902bbe2dd38f3008"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-CM1DNgHT.js",
+        "git_blob": "623eb79df7829b3e1216157061ec62ddb37971a8",
+        "sha256": "812010da45b9413bb490f9cadb6ebdffac74ed063072f2b1a948ea9555363f5b"
+      },
+      "assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-CyOEkeKA.js",
+        "git_blob": "e75223fb90f487fa1bcf255a45bf504db76be1a3",
+        "sha256": "63c63c18b579192a39743d276c2a8df7f83eee1235843452b04a4ae05147d008"
+      },
+      "assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-DtgG1mBw.js",
+        "git_blob": "879d83a8193424237bd97dc6ae425bd9b3a4c793",
+        "sha256": "a7a8b06b1e2e71f77545fe9d3c4e2c6f88a04e3a1a812c5e010ccf5d2ecdc15f"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-BZZaTbpu.js",
+        "git_blob": "9cdf764b243fa3a33b344e971647eca5255318fc",
+        "sha256": "a36f2483fbfc84a0ec48902b3342531b041b07acfe6b604256fa2bc9dad3f6cc"
+      },
+      "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-BJlEvpJo.js",
+        "git_blob": "0633f519c432d00d26a575d827607474aa4c91e0",
+        "sha256": "29726e2d87bc055a21c622c2a6f02b3f7b3454bb95fcea9e7c2d2fe5f70dd801"
+      }
+    },
+    "prior_wheel_replacements": {
+      "assets/architectureDiagram-3BPJPVTR-DG6lJo5e.js": {
+        "path": "assets/architectureDiagram-3BPJPVTR-y1RTMPY_.js",
+        "git_blob": "29994ccaa152451a16e7b8123e5d9f99a2937f8c",
+        "sha256": "7f8db7d218635913330f1a5cc89578fbf98b4a8952e746a43fc3d4302daee71b"
+      },
+      "assets/chunk-727SXJPM-BCw6dYcr.js": {
+        "path": "assets/chunk-727SXJPM-DdmRLmXI.js",
+        "git_blob": "5c5e9e230ce0317488624e10940edf9d9659f5fd",
+        "sha256": "31ddfe2827b81fd6b3306500924bad5e9ed17a03e7cccebadcfdd2ff576f8770"
+      },
+      "assets/chunk-AQP2D5EJ-63I8vCN4.js": {
+        "path": "assets/chunk-AQP2D5EJ-D8L1TG0D.js",
+        "git_blob": "21a1f88b461eaa5bd751b5dbf11b30e969818091",
+        "sha256": "426c474c072702843be9e8171ebe71f4fcad949c77b39c0acecd71db3401536a"
+      },
+      "assets/classDiagram-4FO5ZUOK-DL7L0NPz.js": {
+        "path": "assets/classDiagram-4FO5ZUOK-GWo8WFgL.js",
+        "git_blob": "c7c0e91ba02f1353c3796c0178d1661111d0c014",
+        "sha256": "6e366e0127b7ef2b7dea50f5d3cd2f862db04889acfa7552845d3e511ea75ae0"
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-DL7L0NPz.js": {
+        "path": "assets/classDiagram-v2-Q7XG4LA2-GWo8WFgL.js",
+        "git_blob": "c7c0e91ba02f1353c3796c0178d1661111d0c014",
+        "sha256": "6e366e0127b7ef2b7dea50f5d3cd2f862db04889acfa7552845d3e511ea75ae0"
+      },
+      "assets/dagre-BM42HDAG-BfmM_UhI.js": {
+        "path": "assets/dagre-BM42HDAG-CIGmvB6s.js",
+        "git_blob": "59f707e97e0c33f6381699da85c544722e2e46cd",
+        "sha256": "17532b5d84a7d105c5f91770bd382d0caf4dc532097fd4bafd7cd610743c50e9"
+      },
+      "assets/diagram-2AECGRRQ-BDzt7X7o.js": {
+        "path": "assets/diagram-2AECGRRQ-BzaDrjsR.js",
+        "git_blob": "24966efc77b08bc30779ae4f9dd50149d4ce3e0f",
+        "sha256": "35b5ca87db22991c777fc8e2c90d143d4b4e85e9fada923efc4d47d051f20fe8"
+      },
+      "assets/diagram-5GNKFQAL-B_L5p-Tp.js": {
+        "path": "assets/diagram-5GNKFQAL-BeJNmNhQ.js",
+        "git_blob": "01c611d2ce547c52471e85d71d99aa3f4565c0d9",
+        "sha256": "f286f6c18ca3afa013186e262244bc2a68d71fd558337cc4c7a4ce0d869f9d40"
+      },
+      "assets/diagram-LMA3HP47-Dt85_xKT.js": {
+        "path": "assets/diagram-LMA3HP47-C235sY5-.js",
+        "git_blob": "9972e12f1c9a4320ef2953f32810b9dc6ccbb2c5",
+        "sha256": "726bdff13b7f07ae1ddc5c115cea29c126c27bc0efbb44c480ec29bfe47cfd64"
+      },
+      "assets/diagram-OG6HWLK6-DIWsNmoU.js": {
+        "path": "assets/diagram-OG6HWLK6-CgsFAXvB.js",
+        "git_blob": "2e7914cf4bb9ec90e44f0686e8b8c372d1b57808",
+        "sha256": "7998a4150bf46cd1b34dd65635972e80cb6af9728cf3d9a0cee598d69b2cc263"
+      },
+      "assets/erDiagram-TEJ5UH35-DO8A1DFE.js": {
+        "path": "assets/erDiagram-TEJ5UH35-BVw8Rwsd.js",
+        "git_blob": "4b08308eeb42ad3defefe4a9b5f65f308bdbe833",
+        "sha256": "98e3a9ed5c176a0ed04028f36c6294b2574f4f1f70bc11de169f69ec3ae76538"
+      },
+      "assets/flowDiagram-I6XJVG4X-DLEWfJCR.js": {
+        "path": "assets/flowDiagram-I6XJVG4X-Dp_AydSl.js",
+        "git_blob": "a69029378e4766c840ef4935d7e043a4e6b92d54",
+        "sha256": "43aafb4c20f392d5a554576534aa2ec4dca076b6cc8d7d69026bb8408735afac"
+      },
+      "assets/ganttDiagram-6RSMTGT7-ClRTxXy7.js": {
+        "path": "assets/ganttDiagram-6RSMTGT7-Dy-1d3LN.js",
+        "git_blob": "7e3f49bb0159255b6a12d995253ca8e39b3d3cbe",
+        "sha256": "67e0e169b5d60b2cdfb0206a9d457b96e226e7339472ac15e84bf04219493481"
+      },
+      "assets/index-CqrqAsUO.js": {
+        "path": "assets/index-DmVEsnMc.js",
+        "git_blob": "96bcd7a24c670fc7721561f42a1fdb3ce61aa0f4",
+        "sha256": "36da7db0f0ddf2bc263a593935a4d6788159005487469f02bf73f3aff65b6478"
+      },
+      "assets/infoDiagram-5YYISTIA-CD0FmFit.js": {
+        "path": "assets/infoDiagram-5YYISTIA-CZr8fRoj.js",
+        "git_blob": "2910112e337349a6188a6ca10f618089a3292a32",
+        "sha256": "0e27474c187adb1f1c5886319f5d91e12a193e7efed172051fabb69267b19077"
+      },
+      "assets/ishikawaDiagram-YF4QCWOH-Z329RH7Z.js": {
+        "path": "assets/ishikawaDiagram-YF4QCWOH-yS7yuvk3.js",
+        "git_blob": "82b7beb94aa83a7be602a8db9c727eb051f13b79",
+        "sha256": "b85a45abc163eb29eba6fbdf4daa7d89bd32b9cfa2dbc2a1b9d6218c41f1f092"
+      },
+      "assets/kanban-definition-UN3LZRKU-BQ9AOVHI.js": {
+        "path": "assets/kanban-definition-UN3LZRKU-CK75achv.js",
+        "git_blob": "b2be836035040d078b849afe5b520238ad95921a",
+        "sha256": "af8560b33db0fce615d836a9f877313e301782286005656a88719278de023253"
+      },
+      "assets/mindmap-definition-RKZ34NQL-CYPC3M7k.js": {
+        "path": "assets/mindmap-definition-RKZ34NQL-DSssA88W.js",
+        "git_blob": "db17dca4e372760a8664da37846bc475c25f143b",
+        "sha256": "3b7bae4591bf637fde0394a341f439066f62b994d79d954a85b16cddf1280683"
+      },
+      "assets/pieDiagram-4H26LBE5-B0DEvoZc.js": {
+        "path": "assets/pieDiagram-4H26LBE5-Ct1rXqEE.js",
+        "git_blob": "40b38f73ce304a88af2a48ef458aadac885342e8",
+        "sha256": "cbaf670615c34b19a7a106e46051e7cf8d607caaccb10bb1061ed442b3bab1d6"
+      },
+      "assets/quadrantDiagram-W4KKPZXB-DqrXXebW.js": {
+        "path": "assets/quadrantDiagram-W4KKPZXB-DDXCU2_F.js",
+        "git_blob": "88823d8b7473f933ad8aaa088d01278ace86b867",
+        "sha256": "48f2b363f4ca60fd097d9a36bb9cc0b33d5674df4eac190d1ba3b53ec2cc8a97"
+      },
+      "assets/requirementDiagram-4Y6WPE33-mQ8jgGkZ.js": {
+        "path": "assets/requirementDiagram-4Y6WPE33-CkjKHS6Y.js",
+        "git_blob": "36b6b9778e8444187e58d88f4d1b0543e315f645",
+        "sha256": "e976f0fd750aa2936a4dde5a7a8e44a1a4e27c49caa9058d19009b897572f53e"
+      },
+      "assets/sankeyDiagram-5OEKKPKP-HdnUeLGC.js": {
+        "path": "assets/sankeyDiagram-5OEKKPKP-vP_hLYXT.js",
+        "git_blob": "5edfe1e3a9af0544b3b7b4fd897d6a3107bf0b26",
+        "sha256": "8c012ccd0ebff9c1afc4b9f2e66f70eba017580def6dcf7cd58b4a0fac4019d2"
+      },
+      "assets/sequenceDiagram-3UESZ5HK-DTlp82Hs.js": {
+        "path": "assets/sequenceDiagram-3UESZ5HK-EMJivIKQ.js",
+        "git_blob": "8441c02ec1bfc28a578f806023b072f0a2b75fc9",
+        "sha256": "cb222b64b01f55b4c3ce0149161aeaf86e7c71b56315180d44299fc1c907c896"
+      },
+      "assets/stateDiagram-AJRCARHV-ndViVZub.js": {
+        "path": "assets/stateDiagram-AJRCARHV-SkG4abcz.js",
+        "git_blob": "2c59a498b81ac61de9a59834054a1106d77e6575",
+        "sha256": "6e2530e73c15eb7de749af8a700e092ae6ddc6297be70330902bbe2dd38f3008"
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-CM0dy1KU.js": {
+        "path": "assets/stateDiagram-v2-BHNVJYJU-CM1DNgHT.js",
+        "git_blob": "623eb79df7829b3e1216157061ec62ddb37971a8",
+        "sha256": "812010da45b9413bb490f9cadb6ebdffac74ed063072f2b1a948ea9555363f5b"
+      },
+      "assets/timeline-definition-PNZ67QCA-DOOCD-P3.js": {
+        "path": "assets/timeline-definition-PNZ67QCA-CyOEkeKA.js",
+        "git_blob": "e75223fb90f487fa1bcf255a45bf504db76be1a3",
+        "sha256": "63c63c18b579192a39743d276c2a8df7f83eee1235843452b04a4ae05147d008"
+      },
+      "assets/vennDiagram-CIIHVFJN-8V8lvu3o.js": {
+        "path": "assets/vennDiagram-CIIHVFJN-DtgG1mBw.js",
+        "git_blob": "879d83a8193424237bd97dc6ae425bd9b3a4c793",
+        "sha256": "a7a8b06b1e2e71f77545fe9d3c4e2c6f88a04e3a1a812c5e010ccf5d2ecdc15f"
+      },
+      "assets/wardleyDiagram-YWT4CUSO-DdO-6QRf.js": {
+        "path": "assets/wardleyDiagram-YWT4CUSO-BZZaTbpu.js",
+        "git_blob": "9cdf764b243fa3a33b344e971647eca5255318fc",
+        "sha256": "a36f2483fbfc84a0ec48902b3342531b041b07acfe6b604256fa2bc9dad3f6cc"
+      },
+      "assets/xychartDiagram-2RQKCTM6-C7DUUgDn.js": {
+        "path": "assets/xychartDiagram-2RQKCTM6-BJlEvpJo.js",
+        "git_blob": "0633f519c432d00d26a575d827607474aa4c91e0",
+        "sha256": "29726e2d87bc055a21c622c2a6f02b3f7b3454bb95fcea9e7c2d2fe5f70dd801"
+      }
+    },
+    "bundle_member_count": 80,
+    "non_frontend_wheel_members_match_previous": true,
+    "installed_package": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "8190a64e8a0de5d4ca62603ee6681d9cf4804ccacb54af105b76487f77402159",
+      "wheel_sha256": "a1ad1d7eb2c35d6b55f553e1a3fa814fa2137f3e6fc143f96f7053295f52f95d",
+      "installed_member_count": 1486
+    },
+    "previous_wheel_sha256": "1d4977559a3922733fd2648b38f3d7dd442e08f6f4c978b1a66cdd59fcb94c51",
+    "served": {
+      "previous": {
+        "served_files_verified": 79,
+        "served_index_sha256": "8637a12617316e6241fc18f1e30baa174c751986296efcd02f55f7f0d2a2a4ee"
+      },
+      "candidate": {
+        "served_files_verified": 79,
+        "served_index_sha256": "fadefd769427733b654a1ac3000e02046cb8dfbc6a4e74f92953c27e72116930"
+      }
+    }
+  },
+  "public_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "f16": {
+    "report_sha256": "02384823d8b00b518e114dbc8fdb8dc40576113dfb196be42c6a9b19b13511b5",
+    "ownership_rows": 9860,
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ]
+  },
+  "source_and_files": {
+    "frontend_audit": "inventory/ui-preservation-source.json",
+    "candidate_file_reviews": 86,
+    "pinned_files": 5338,
+    "file_audit_sha256": "7615dc8fc2b1a4464e22d9e37876a09bd5d517aa9a4ca6cae973f554a9080b52",
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review_beyond_namespace_rewrite": 0,
+    "stale_file_review_ids": 0
+  }
+}

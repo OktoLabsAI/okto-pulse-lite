@@ -307,7 +307,7 @@ attached the source mockup to an existing Task and satisfied the gate.
 
 The source verifier compared the pinned Community tag with the committed R5
 tree and its change matrix. All 736 original paths under `frontend/src` are
-present. It found 681 identical files, 55 modifications and 5 classified
+present. It found 680 identical files, 56 modifications and 5 classified
 additions. The per-path evidence includes the governing matrix row. Paired
 visual and behavioral checks remain the evidence for functionality under A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
@@ -432,3 +432,14 @@ The 1440 × 900 px fullscreen image matched the preceding wheel across all
 [Current 320 px dialog](output/playwright/r5-lineage-overlays/lite-contained-320.png) ·
 [Short viewport focus](output/playwright/r5-lineage-overlays/lite-short-viewport-focus.png) ·
 [Chromium and bundle evidence](inventory/r5-lineage-overlays-verification.json).
+
+Chromium navigated Board Config and Global Default at 1440 × 1000 and
+390 × 844. Arrow keys, Home and End moved focus without loading the global
+template. Enter loaded the active-template state through REST. Tab entered
+the selected panel, Shift+Tab returned to its tab, and Escape restored
+focus to the Header menu. The pinned and Lite tab strips matched exactly.
+The mobile capture also shows the right edge of Save as new version clipped
+within Global Default. That layout remains open in the accessibility audit.
+[Mobile tab strip](output/playwright/r5-board-tab-navigation/lite/mobile-board-tabs.png)
+· [Mobile Global Default](output/playwright/r5-board-tab-navigation/lite/mobile-global-default-keyboard.png)
+· [Paired verification](inventory/r5-board-tab-navigation-verification.json).

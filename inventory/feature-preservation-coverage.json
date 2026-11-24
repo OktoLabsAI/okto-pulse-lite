@@ -23036,7 +23036,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
@@ -23046,7 +23047,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-about-scroll-verification.json"
+        "inventory/r5-about-scroll-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -23599,7 +23601,9 @@
     },
     "files:community:frontend/src/components/shared/AccessibleTabs.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "files:community:frontend/src/components/shared/ActivityHistoryList.tsx": {
       "disposition": "KEEP",
@@ -27576,7 +27580,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/array-BifhSqXX.js": {
@@ -27621,7 +27626,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-AQP2D5EJ-DUgOfGyr.js": {
@@ -27630,7 +27636,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/chunk-BSJP7CBP-ixL7P0PJ.js": {
@@ -27675,7 +27682,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
@@ -27684,7 +27692,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/cose-bilkent-S5V4N54A-DburZpQV.js": {
@@ -27701,7 +27710,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dagre-Bx709z4p.js": {
@@ -27714,7 +27724,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
@@ -27723,7 +27734,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-KO2AKTUF-BEdSJKRk.js": {
@@ -27736,7 +27748,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
@@ -27745,7 +27758,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/dist-Beqw4fXJ.js": {
@@ -27758,7 +27772,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/eventmodeling-FCH6USID-2F5gwpjH.js": {
@@ -27771,7 +27786,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
@@ -27780,7 +27796,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/gitGraph-WXDBUCRP-qkCa_mTh.js": {
@@ -27801,7 +27818,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/index-gtAlzE4A.js": {
@@ -27810,7 +27828,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/info-J43DQDTF---7BOnfc.js": {
@@ -27823,7 +27842,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
@@ -27832,7 +27852,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": {
@@ -27845,7 +27866,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/katex-B11obVnJ.js": {
@@ -27874,7 +27896,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/oktolabs-icon-CTo2UV0H.svg": {
@@ -27899,7 +27922,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/pulse-icon-DpkC5foU.svg": {
@@ -27912,7 +27936,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/radar-GUYGQ44K-DU9f2ZHP.js": {
@@ -27925,7 +27950,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/rough.esm-CSKSodPl.js": {
@@ -27938,7 +27964,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
@@ -27947,7 +27974,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/src-BKR-Ap-5.js": {
@@ -27960,7 +27988,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
@@ -27969,7 +27998,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": {
@@ -27978,7 +28008,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/treeView-BLDUP644-CdQGG7Jz.js": {
@@ -27995,7 +28026,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/wardley-L42UT6IY-g8ecCPEa.js": {
@@ -28008,7 +28040,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
@@ -28017,7 +28050,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/index.html": {
@@ -28026,7 +28060,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json": {
@@ -28035,7 +28070,8 @@
         "inventory/r5-m01-file-review.json",
         "inventory/r5-current-embedded-frontend-verification.json",
         "inventory/r5-lineage-narrow-verification.json",
-        "inventory/r5-lineage-overlays-verification.json"
+        "inventory/r5-lineage-overlays-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/inbound/__init__.py": {
@@ -42368,7 +42404,8 @@
     "files:lite:frontend/tests/visual/r5-preservation.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-about-scroll-verification.json"
+        "inventory/r5-about-scroll-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "files:lite:scripts/lite_baseline_matrix.py": {
@@ -43542,7 +43579,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -44738,13 +44776,15 @@
     "frontend_test_files:community:frontend/tests/canvas/architecture-margins.spec.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/canvas/cognitive-center.spec.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/canvas/delivery-evidence.spec.ts": {
@@ -44756,19 +44796,22 @@
     "frontend_test_files:community:frontend/tests/canvas/evidence-matrix.spec.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/canvas/lineage-routing.spec.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/delivery-readiness.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-accessibility-verification.json"
+        "inventory/r5-delivery-accessibility-verification.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-empty-states.spec.ts": {
@@ -44834,26 +44877,30 @@
     "frontend_test_files:community:frontend/tests/e2e/kg-health.spec.ts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/onboarding.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/readiness-persisted.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-readiness-scenario-verification.json",
-        "inventory/r5-paired-playwright-results.json"
+        "inventory/r5-paired-playwright-results.json",
+        "inventory/r5-board-tab-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/unit/forceLayout.bench.test.ts": {
@@ -149101,19 +149148,27 @@
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabItem:AccessibleTabItem:12": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabListProps:AccessibleTabListProps:22": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabMountStrategy:AccessibleTabMountStrategy:10": {
       "disposition": "KEEP",
@@ -149129,19 +149184,27 @@
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_IDLE::56": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_SELECTED::54": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_IDLE::60": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_SELECTED::58": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-tab-navigation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#<module>::1": {
       "disposition": "KEEP",

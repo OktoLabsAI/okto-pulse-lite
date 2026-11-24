@@ -2013,6 +2013,18 @@ replay returns the original result. The focused suites cover denied Spec moves
 and Spec evaluations, as well as the retained validation transport.
 [Critical-context denial verification](inventory/r5-lite-critical-context-denial-verification.json).
 
+Board Config and Global Default now use the existing keyboard tab behavior.
+Arrow keys move focus, Enter and Space select the focused tab, and Escape
+returns focus to the Header menu. Global Default reads its active template
+only after selection. The installed Community tag and the rebuilt Lite
+wheel each passed the 20-case visual preservation run. The two tab-strip
+captures are byte-identical on desktop and mobile.
+The retained 25-case fixture run reproduced the three imported historical
+view failures in both editions. The separate Lite readiness retest passed all
+100 warm openings with a maximum of 344.7 ms. Its case timeout covered the
+complete loop, with the one-second target measured on every opening.
+[Board tab verification](inventory/r5-board-tab-navigation-verification.json).
+
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to
 the opener. Help returns focus to the menu or the contextual Checklist

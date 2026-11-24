@@ -1170,5 +1170,10 @@
     "report": "inventory/r5-lineage-overlays-verification.json",
     "embedded_frontend_git_tree": "5509306a91a4cfbca1675bca1f8aa18cf81e6bb8",
     "verified_reviews": 32
+  },
+  "current_board_tab_asset_rebuild": {
+    "report": "inventory/r5-board-tab-navigation-verification.json",
+    "embedded_frontend_git_tree": "6fff8773b37c72b433390c024571d85affbda8a4",
+    "verified_reviews": 32
   }
 }

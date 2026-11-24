@@ -1,11 +1,11 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "0296ee76d869597814b441ed0122e03921f3000c",
-  "change_matrix_blob": "a66402a4a43b2f5b1fc587ca8ade05bfdf69d864",
+  "candidate_commit": "0e172dfca7affd1d1df2165181577273d6d352d0",
+  "change_matrix_blob": "b2267483166e263ba3590b73fe8d68c08f874407",
   "original_paths": 736,
-  "unchanged_paths": 681,
-  "modified_paths": 55,
+  "unchanged_paths": 680,
+  "modified_paths": 56,
   "added_paths": 5,
   "removed_paths": 0,
   "changes": [
@@ -260,6 +260,12 @@
       "path": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
       "authority": "M03/M04/M08/R01/A1-06",
       "matrix_id": "files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/shared/AccessibleTabs.tsx",
+      "authority": "K01/A62",
+      "matrix_id": "files:community:frontend/src/components/shared/AccessibleTabs.tsx"
     },
     {
       "change": "M",
