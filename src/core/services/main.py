@@ -1572,23 +1572,21 @@ async def _record_critical_context_decision(
     actor_name: str | None = None,
     actor_type: str = "user",
     card_id: str | None = None,
-) -> None:
+) -> ApplicationRecord:
     resolved_name = actor_name or await resolve_actor_name(
         db, decision.actor_id, decision.board_id
     )
-    await _application_add(
-        db,
-        _new_application_record(
-            "activity_log",
-            board_id=decision.board_id,
-            card_id=card_id if decision.entity_type != "card" else decision.entity_id,
-            action=CRITICAL_CONTEXT_DECISION_ACTION,
-            actor_type=actor_type,
-            actor_id=decision.actor_id,
-            actor_name=resolved_name,
-            details=decision.audit_details(),
-        ),
+    record = _new_application_record(
+        "activity_log",
+        board_id=decision.board_id,
+        card_id=card_id if decision.entity_type != "card" else decision.entity_id,
+        action=CRITICAL_CONTEXT_DECISION_ACTION,
+        actor_type=actor_type,
+        actor_id=decision.actor_id,
+        actor_name=resolved_name,
+        details=decision.audit_details(),
     )
+    await _application_add(db, record)
     emit_governance_metric(decision.metric_labels(), raise_on_violation=False)
     emit_governance_metric(
         decision.latency_metric_labels(),
@@ -1604,6 +1602,7 @@ async def _record_critical_context_decision(
             raise_on_violation=False,
         )
     await _application_flush(db)
+    return record
 
 
 async def evaluate_critical_context(
@@ -1651,7 +1650,7 @@ async def _authorize_critical_context_or_raise(
             surface=surface,
         )
     except FullContextGuardError as exc:
-        await _record_critical_context_decision(
+        exc.audit_record = await _record_critical_context_decision(
             db,
             decision=exc.decision,
             actor_name=actor_name,

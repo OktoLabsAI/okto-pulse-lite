@@ -428,7 +428,7 @@ async def test_mcp_spec_evaluation_failure_does_not_append_evaluation(
         USER_ID,
         "BG Wiring Agent",
         board_id,
-        permissions=[],
+        permissions=["spec.evaluations.submit", "spec.entity.read"],
     )
 
     with patch.object(

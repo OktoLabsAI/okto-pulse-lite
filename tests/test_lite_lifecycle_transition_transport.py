@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastmcp import Client
 from httpx import ASGITransport, AsyncClient
 import pytest
+from sqlalchemy import select
 
 from core.application.use_cases.base import ActorContext
 from core.domain.checklist import ChecklistMode
@@ -13,6 +14,7 @@ from core.domain.enums import CardStatus, IdeationStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.realm import RealmScope
 from core.mcp import server as native_mcp
+from core.ports.critical_context import get_critical_context_read_port, register_critical_context_read_port
 from core.ports.relational_application import register_relational_application_adapter
 from core.services.checklist import ChecklistService
 from pulse_lite.adapters.composition import configure_community_kg_registry
@@ -22,7 +24,9 @@ from pulse_lite.adapters.relational_application import CommunityRelationalApplic
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_checklist import CommunitySqlAlchemyChecklist
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Board, Card, Ideation, Refinement, Story, Topic
+from pulse_lite.adapters.sqlalchemy_models import (
+    ActivityLog, Board, Card, Ideation, LiteMutationReceiptRow, Refinement, Story, Topic,
+)
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api.auth_deps import get_current_principal
 from pulse_lite.api.router import api_router
@@ -189,5 +193,70 @@ async def test_lite_lifecycle_moves_share_current_rest_state(tmp_path, monkeypat
                 session.info["realm_scope"] = RealmScope.local()
                 assert (await session.get(Card, "card")).position == 0
                 assert (await session.get(Card, "anchor")).position > 0
+
+            settings_response = await rest.patch("/api/v1/boards/work", json={
+                "settings": {"require_full_context_for_critical_actions": True},
+            })
+            assert settings_response.status_code == 200, settings_response.text
+            current = await success("pulse_next", target_type="spec", target_id=spec_id)
+
+            async def unavailable_context(session, **scope):
+                assert scope["board_id"] == "work" and scope["entity_id"] == spec_id
+                session.add(ActivityLog(
+                    board_id="work", action="fixture_request_side_effect",
+                    actor_type="agent", actor_id=owner, actor_name="Fixture",
+                ))
+                raise RuntimeError("private fixture resolver failure")
+
+            request_id = "spec-denied-context"
+            context_request = {
+                "entity_ref": {"type": "spec", "id": spec_id},
+                "action": "evaluate", "request_id": request_id,
+                "expected_revision": current["transition_revision"],
+            }
+            native_reader = get_critical_context_read_port()
+            register_critical_context_read_port(SimpleNamespace(resolve_full_context=unavailable_context))
+            try:
+                denied = await mcp.call_tool_mcp("pulse_transition", {"board_id": "work", **context_request})
+            finally:
+                register_critical_context_read_port(native_reader)
+            assert denied.isError
+            error = denied.structuredContent["error"]
+            assert error["code"] == "POLICY_BLOCKED"
+            assert error["details"]["reason"] == "full_context_unavailable"
+            assert "private fixture" not in json.dumps(error)
+            async with factory() as session:
+                events = (await session.scalars(select(ActivityLog).where(
+                    ActivityLog.board_id == "work",
+                    ActivityLog.action == "critical_context_guard_decision",
+                    ActivityLog.details["outcome"].as_string() == "deny",
+                ))).all()
+                event, = events
+                assert event.details == error["details"]["decision"]
+                assert event.details["entity_id"] == spec_id
+                assert "context_fingerprint" not in event.details
+                assert await session.scalar(select(ActivityLog.id).where(
+                    ActivityLog.action == "fixture_request_side_effect",
+                )) is None
+                assert await session.scalar(select(LiteMutationReceiptRow).where(
+                    LiteMutationReceiptRow.request_id == request_id,
+                )) is None
+            current_spec = await rest.get(f"/api/v1/specs/{spec_id}")
+            assert current_spec.status_code == 200, current_spec.text
+            assert current_spec.json()["status"] == "draft"
+
+            recovered = await success("pulse_transition", **context_request)
+            assert recovered["state"] == "review"
+            assert await success("pulse_transition", **context_request) == recovered
+            async with factory() as session:
+                allowed = (await session.scalars(select(ActivityLog).where(
+                    ActivityLog.board_id == "work",
+                    ActivityLog.action == "critical_context_guard_decision",
+                    ActivityLog.details["entity_id"].as_string() == spec_id,
+                    ActivityLog.details["reason"].as_string() == "full_context_resolved",
+                ))).all()
+                allowed_event, = allowed
+                assert allowed_event.details["context_profile"] == "full"
+                assert allowed_event.details["context_fingerprint"]
     finally:
         await runtime.engine.dispose()

@@ -1,0 +1,196 @@
+{
+  "scope": "Native Board full-context policy on public pulse_transition.",
+  "parent_commit": "8ba52114b8548b40bcd9fe380ff4717060cf701a",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "before_fix": {
+    "outcomes": {
+      "failure": 1
+    },
+    "junit_sha256": "e2922a051a4e9fb88c8a4d31fb416992e1691ea0b93ce48f0b19abb2ac44a586",
+    "modules": [
+      "test_lite_lifecycle_transition_transport"
+    ],
+    "observed": "The public policy block reached the client but the transaction removed its only audit row."
+  },
+  "verified_outcomes": {
+    "board_setting": "require_full_context_for_critical_actions",
+    "direct_denial_cases": [
+      "Spec move",
+      "Spec evaluation"
+    ],
+    "retained_transport_regressions": [
+      "Spec validation",
+      "read-only readiness preview"
+    ],
+    "public_error": {
+      "code": "POLICY_BLOCKED",
+      "reason": "full_context_unavailable"
+    },
+    "rollback": "No Spec state change, unrelated staged audit or Lite mutation receipt from the refused request.",
+    "audit": "Exactly one native deny event with the same bounded public decision details. Resolver failure text and absent fingerprint are excluded.",
+    "recovery": "The same request ID and revision succeed when the native context resolver recovers. The accepted action records one full-context fingerprint and exact replay returns the same result."
+  },
+  "source_test_blobs": {
+    "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07"
+  },
+  "focused_tests": {
+    "core_source": {
+      "outcomes": {
+        "passed": 23
+      },
+      "junit_sha256": "82d9e58a19705bba974702829429772c737238d463bc1830c3663c477dd45624",
+      "modules": [
+        "test_board_governance_critical_context_guard",
+        "test_board_governance_critical_context_wiring",
+        "test_board_governance_observability"
+      ]
+    },
+    "lite_source": {
+      "outcomes": {
+        "passed": 10
+      },
+      "junit_sha256": "ef9e9140d6d2da2770d9fa6f9e76bb5144abbbaef6be8321f264004be43d23f1",
+      "modules": [
+        "test_delivery_readiness_critical_context",
+        "test_lite_lifecycle_transition_transport",
+        "test_lite_mcp_spec_evaluations",
+        "test_lite_validation_transport"
+      ]
+    },
+    "core_installed": {
+      "outcomes": {
+        "passed": 23
+      },
+      "junit_sha256": "0ef150f1c13e2111dc28323357130d199c59a9dd1418a89ed34d315de4361492",
+      "modules": [
+        "test_board_governance_critical_context_guard",
+        "test_board_governance_critical_context_wiring",
+        "test_board_governance_observability"
+      ]
+    },
+    "lite_installed": {
+      "outcomes": {
+        "passed": 10
+      },
+      "junit_sha256": "0247eaaf07c8c64ec1299a266971265366e7900dafae49cf5acd4158bd1ec13a",
+      "modules": [
+        "test_delivery_readiness_critical_context",
+        "test_lite_lifecycle_transition_transport",
+        "test_lite_mcp_spec_evaluations",
+        "test_lite_validation_transport"
+      ]
+    },
+    "final_lite_regression": {
+      "source": {
+        "outcomes": {
+          "passed": 1
+        },
+        "junit_sha256": "771458665f0e20daa555022e6f387f14441ed36bd4c6887885229e8869af9cab",
+        "modules": [
+          "test_lite_lifecycle_transition_transport"
+        ]
+      },
+      "installed": {
+        "outcomes": {
+          "passed": 1
+        },
+        "junit_sha256": "47c71f8325597edfb4b32149ed9f2fcfc14902c47433fec0d2ec0c1caedc78d2",
+        "modules": [
+          "test_lite_lifecycle_transition_transport"
+        ]
+      }
+    }
+  },
+  "wheel": {
+    "preceding_sha256": "374b67525b16f114d7dbfa07deaffe74f65c44f0f74131fafbb37ec7aae8b66b",
+    "sha256": "1d4977559a3922733fd2648b38f3d7dd442e08f6f4c978b1a66cdd59fcb94c51",
+    "changed_members": [
+      "core/services/critical_context_guard.py",
+      "core/services/main.py",
+      "okto_pulse_lite-0.4.3.dist-info/METADATA",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/adapters/sqlalchemy_unit_of_work.py",
+      "pulse_lite/inbound/lite_mcp_errors.py",
+      "pulse_lite/inbound/lite_mcp_spec_evaluations.py",
+      "pulse_lite/inbound/lite_mcp_transition.py"
+    ]
+  },
+  "installed_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "f16": {
+    "source": {
+      "report_sha256": "02384823d8b00b518e114dbc8fdb8dc40576113dfb196be42c6a9b19b13511b5",
+      "ownership_rows": 9860,
+      "zero_budgets": [
+        "import_boundary_baseline",
+        "singleton_baseline",
+        "dependency_temporary_exceptions",
+        "graph_runtime_compatibility",
+        "rebuild_artifact_compatibility",
+        "community_private_reach_ins",
+        "community_adapter_bridges",
+        "af35_relational_residue"
+      ],
+      "checks": {
+        "af35_s5_ok": true,
+        "community_to_core_import_rows": 1611,
+        "conformance_matrix_ok": true,
+        "core_import_rows": 8219,
+        "dependency_rows": 30,
+        "distribution_report_ok": true,
+        "rebuild_storage_violation_count": 0,
+        "singleton_gate_scanned_file_count": 900,
+        "singleton_gate_status": "passed"
+      }
+    },
+    "installed": {
+      "report_sha256": "02384823d8b00b518e114dbc8fdb8dc40576113dfb196be42c6a9b19b13511b5",
+      "ownership_rows": 9860,
+      "zero_budgets": [
+        "import_boundary_baseline",
+        "singleton_baseline",
+        "dependency_temporary_exceptions",
+        "graph_runtime_compatibility",
+        "rebuild_artifact_compatibility",
+        "community_private_reach_ins",
+        "community_adapter_bridges",
+        "af35_relational_residue"
+      ],
+      "checks": {
+        "af35_s5_ok": true,
+        "community_to_core_import_rows": 1611,
+        "conformance_matrix_ok": true,
+        "core_import_rows": 8219,
+        "dependency_rows": 30,
+        "distribution_report_ok": true,
+        "rebuild_storage_violation_count": 0,
+        "singleton_gate_scanned_file_count": 900,
+        "singleton_gate_status": "passed"
+      }
+    }
+  },
+  "installed_runtime": {
+    "report_sha256": "2e478c126701ba14690cdcc2e202d50ec9d055db53430a81acb4eb8c9dec9944",
+    "public_mcp_tools": 19,
+    "public_mcp_resources": 8,
+    "restart": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true
+  },
+  "storage_isolation": "The focused suites and installed smoke used disposable stores."
+}

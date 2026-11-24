@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30374,
+  "total_inventory": 30376,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26279,
-    "MODIFY": 4092,
+    "KEEP": 26278,
+    "MODIFY": 4095,
     "REMOVE": 3
   },
   "surfaces": {
@@ -7853,7 +7853,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/critical_context_guard.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/dead_letter_inspector_service.py": {
       "disposition": "MODIFY",
@@ -8476,7 +8478,8 @@
     "board_setting:require_full_context_for_critical_actions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "board_setting:require_ideation_ambiguity_gate": {
@@ -27114,7 +27117,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-overview-transport-parity.json",
-        "inventory/r5-validation-transport-parity.json"
+        "inventory/r5-validation-transport-parity.json",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py": {
@@ -36927,7 +36931,9 @@
     },
     "files:core:src/okto_pulse/core/services/critical_context_guard.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/dead_letter_inspector_service.py": {
       "disposition": "MODIFY",
@@ -37048,7 +37054,8 @@
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-legacy-scenario-fence-verification.json"
+        "inventory/r5-legacy-scenario-fence-verification.json",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -38015,7 +38022,9 @@
     },
     "files:core:tests/test_board_governance_critical_context_wiring.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json"
+      ]
     },
     "files:core:tests/test_board_governance_observability.py": {
       "disposition": "MODIFY",
@@ -42456,7 +42465,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-knowledge-resources-verification.json"
+        "inventory/r5-knowledge-resources-verification.json",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_list.py": {
@@ -42521,6 +42531,12 @@
         "inventory/r5-spec-child-authoring-transport-parity.json"
       ]
     },
+    "files:lite:src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json"
+      ]
+    },
     "files:lite:src/pulse_lite/inbound/lite_mcp_specs.py": {
       "disposition": "MODIFY",
       "evidence": []
@@ -42542,13 +42558,20 @@
       "evidence": [
         "tests/test_lite_completion.py",
         "inventory/r5-native-spec-validation-replay.json",
-        "inventory/r5-lifecycle-receipt-authority.json"
+        "inventory/r5-lifecycle-receipt-authority.json",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "files:lite:tests/test_lite_completion.py": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-lifecycle-receipt-authority.json"
+      ]
+    },
+    "files:lite:tests/test_lite_lifecycle_transition_transport.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "files:lite:tests/test_lite_mcp_cards.py": {
@@ -42576,7 +42599,8 @@
     "files:lite:tests/test_lite_mcp_spec_evaluations.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-receipt-authority.json"
+        "inventory/r5-lifecycle-receipt-authority.json",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "files:lite:tests/test_lite_mcp_specs.py": {
@@ -85536,139 +85560,152 @@
     "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_critical_action_registry_covers_required_categories": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_disabled_guard_preserves_existing_behavior_without_resolver_call": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_fails_closed_on_resolver_or_fingerprint_failure": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_fails_closed_when_no_resolver_is_registered": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_resolves_full_context_and_returns_safe_fingerprint": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_bg01_4_inventory_has_no_silent_service_layer_gaps": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_card_move_resolves_full_context_before_status_mutation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_create_card_resolves_parent_spec_context_before_insert": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_full_context_failure_blocks_card_move_before_mutation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_guard_disabled_records_decision_without_context_fingerprint": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_mcp_spec_evaluation_failure_does_not_append_evaluation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_read_only_mcp_paths_do_not_invoke_critical_context_guard": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_story_mutations_are_explicit_non_critical_exclusions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_wiring.py#test_update_card_resolves_card_context_before_write": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_board_setting_change_records_safe_metric_sample": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_context_fingerprint_is_audit_metadata_not_metric_label": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_empty_board_description_update_emits_missing_context_warning_metric": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_empty_board_guidelines_emit_missing_context_warning_metric": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_full_context_failure_and_latency_metric_labels_are_safe": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_governance_metric_emit_can_swallow_violation_after_counting_it": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_governance_metric_rejects_free_form_label_values": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_observability.py#test_governance_metric_rejects_unsafe_extra_payload_keys": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-lite-critical-context-denial-verification.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_settings.py#test_board_settings_no_longer_expose_retired_cognitive_inference_config": {

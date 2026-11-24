@@ -398,6 +398,13 @@ class CommunityUnitOfWork:
             self._session.info.pop(_CONSISTENT_READ_INFO_KEY, None)
             self._session.info.pop(_WRITE_INTENT_INFO_KEY, None)
 
+    async def preserve_critical_context_denial(self, audit_record: ApplicationRecord) -> None:
+        """Discard staged work and commit only the native denial audit."""
+        await self.rollback()
+        await self.begin_write()
+        await self._application_persistence.add(self._session, audit_record)
+        await self.commit()
+
     async def begin_write(self) -> None:
         """Acquire the SQLite write lock before the first read of a mutation.
 

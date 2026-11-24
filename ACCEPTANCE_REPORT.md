@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,374 classified IDs.
+The inventory and coverage index contain the same 30,376 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -2003,6 +2003,15 @@ the authored file entry. Advisory allowed the report and recorded one
 The mode controls and typed setting matched the pinned baseline.
 The focused source suites passed 59 Core and 37 Community cases.
 [Impact evidence policy verification](inventory/r5-impact-evidence-board-verification.json).
+
+When the Board requires full context and the server cannot resolve it,
+`pulse_transition` returns `POLICY_BLOCKED/full_context_unavailable`.
+The Spec keeps its status and the database retains one sanitized denial audit.
+After the resolver recovers, the same request ID and revision can succeed.
+The successful decision records a full-context fingerprint, and its exact
+replay returns the original result. The focused suites cover denied Spec moves
+and Spec evaluations, as well as the retained validation transport.
+[Critical-context denial verification](inventory/r5-lite-critical-context-denial-verification.json).
 
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to

@@ -14,7 +14,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Any, Mapping, Protocol
+from typing import TYPE_CHECKING, Any, Mapping, Protocol
 
 from core.ports.critical_context import get_critical_context_read_port
 from core.services.board_governance import BoardGovernanceService
@@ -26,6 +26,9 @@ from core.services.governance_observability import (
     build_critical_context_resolution_failure_metric_labels,
     build_critical_context_resolution_latency_metric_labels,
 )
+
+if TYPE_CHECKING:
+    from core.ports.application_persistence import ApplicationRecord
 
 
 CRITICAL_CONTEXT_DECISION_ACTION = "critical_context_guard_decision"
@@ -404,6 +407,7 @@ class FullContextGuardError(ValueError):
     def __init__(self, message: str, *, decision: CriticalContextDecision) -> None:
         super().__init__(message)
         self.decision = decision
+        self.audit_record: ApplicationRecord | None = None
 
 
 class FullContextRequiredError(FullContextGuardError):

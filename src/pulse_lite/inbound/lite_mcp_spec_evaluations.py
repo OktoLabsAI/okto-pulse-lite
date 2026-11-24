@@ -12,7 +12,7 @@ from core.services.critical_context_guard import FullContextGuardError
 from core.services.gate_contracts import GateContractError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, full_context_denial
 from pulse_lite.inbound.lite_mcp_progress import _Target, _target
 
 
@@ -74,11 +74,8 @@ async def _submit(spec_id: str, evaluation: dict, actor: ActorContext, uow: Comm
     except LifecycleTransitionConflictError as exc:
         raise LiteMutationConflict("spec_evaluation_revision_changed") from exc
     except FullContextGuardError as exc:
-        # The service records the denial before staging any evaluation change.
-        await uow.commit()
-        raise LiteToolError(
-            "POLICY_BLOCKED", exc.reason, "The native full-context check blocked this evaluation.",
-            details={"decision": exc.decision.audit_details()},
+        raise await full_context_denial(
+            uow, exc, message="The native full-context check blocked this evaluation.",
         ) from exc
     except GateContractError as exc:
         raise LiteToolError("POLICY_BLOCKED", exc.code, "The native Spec evaluation gate blocked this action.") from exc

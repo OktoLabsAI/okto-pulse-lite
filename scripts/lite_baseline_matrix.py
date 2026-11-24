@@ -87,6 +87,7 @@ BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verific
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
 IMPACT_EVIDENCE_BOARD_EVIDENCE = "inventory/r5-impact-evidence-board-verification.json"
+CRITICAL_CONTEXT_DENIAL_EVIDENCE = "inventory/r5-lite-critical-context-denial-verification.json"
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 GATE_TEST_EVIDENCE = {
@@ -108,6 +109,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
     "board_setting:max_scenarios_per_card": SCENARIO_LIMIT_BOARD_EVIDENCE,
     "board_setting:impact_evidence_mode": IMPACT_EVIDENCE_BOARD_EVIDENCE,
+    "board_setting:require_full_context_for_critical_actions": CRITICAL_CONTEXT_DENIAL_EVIDENCE,
     "board_setting:lint_languages": LINT_LANGUAGE_BOARD_EVIDENCE,
     "board_setting:skip_cognitive_consolidation": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
     "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,
@@ -687,6 +689,7 @@ TEST_DELTA_SYMBOLS = {
         "test_guard_disabled_records_decision_without_context_fingerprint",
         "test_full_context_failure_blocks_card_move_before_mutation",
         "test_mcp_spec_evaluation_resolves_full_context_and_appends_evaluation",
+        "test_mcp_spec_evaluation_failure_does_not_append_evaluation",
     },
     "tests/test_board_governance_observability.py": {"test_board_setting_change_records_safe_metric_sample"},
     "tests/test_af23_allowed_transitions.py": {"test_mcp_board_context_allows_authorized_non_owner_agent"},
@@ -1301,8 +1304,16 @@ LITE_FILE_DELTAS = {
         "Preserve native saturation, structured changes, scenario evidence invalidation and Decision totals in Lite receipts.",
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
-        "save_transition, _submit_validation", "M02/M14/R08/K15/K17",
-        "Recover lifecycle receipts with current target and review access and classify reused native validation keys.",
+        "save_transition, _apply_move, _submit_validation", "M02/M08/M14/R08/K15/K17",
+        "Recover lifecycle receipts with current access, classify reused native validation keys and preserve the full-context denial audit.",
+    ),
+    "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": (
+        "save_spec_evaluation", "M08/K15",
+        "Record a native full-context denial after rolling back the evaluation transaction.",
+    ),
+    "tests/test_lite_lifecycle_transition_transport.py": (
+        "test_lite_lifecycle_moves_share_current_rest_state", "M08/K15/A03/A04/A16",
+        "Verify durable typed context denial, rollback, and authorized retry with the same request.",
     ),
     "tests/test_lite_mcp_spec_evaluations.py": (
         "test_public_spec_evaluations_preserve_authorship_and_native_history", "M02/M14/K15/A46/A47",
@@ -1321,8 +1332,8 @@ LITE_FILE_DELTAS = {
         "Exercise exact progress replay after native REST unlink and relink, including typed collisions and current permissions.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
-        "LiteToolError", "M02/K09/K17/A1-08",
-        "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
+        "LiteToolError, full_context_denial", "M02/M08/K09/K15/K17/A1-08",
+        "Preserve native Knowledge governance field issues and a sanitized critical-context denial with its durable audit.",
     ),
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, _list, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",
@@ -3355,7 +3366,7 @@ FILE_DELTAS = {
         "M01/R07", "Apply the single-distribution ownership ledger without granting server imports to Core.",
     ),
     ("core", "tests/test_board_governance_critical_context_wiring.py"): (
-        "M03/M08/A1-06", "Exercise the current Card start and Spec evaluation through the retained full-context guard.",
+        "M03/M08/A1-06", "Exercise Card start and authorized Spec evaluation through the retained full-context guard, including a denied evaluation.",
     ),
     ("core", "tests/test_board_governance_observability.py"): (
         "M08/R02", "Verify safe metrics when an effective board context policy changes.",
@@ -3625,6 +3636,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/mcp/resources/workflows/cards.md"): ("M08/R02", "Document task validation and legacy reviewer policy resolution."),
     ("core", "src/okto_pulse/core/mcp/resources/workflows/preflight.md"): ("M08/R02", "Describe the validation preflight with reviewer attribution."),
     ("core", "src/okto_pulse/core/services/story_permissions.py"): ("M01/R08", "Reuse the domain permission rules and preserve existing imports."),
+    ("core", "src/okto_pulse/core/services/critical_context_guard.py"): ("M08/K15", "Carry the detached native audit record on a typed critical-context denial for preservation across rollback."),
     ("core", "src/okto_pulse/core/services/main.py"): ("M01/M05/R08", "Expose execution-scope validation through SpecService in the existing write transaction."),
     ("community", "scripts/build-community-release.sh"): ("M01/R07", "Route the former release build command to the single Lite wheel builder."),
     ("community", ".dockerignore"): ("M01/R07", "Use the monorepo build context and exclude local runtime data and development dependencies."),
@@ -3705,7 +3717,7 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M02/M03/M08/R08/K15/K17", "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports."),
     ("core", "tests/test_spec_dependencies_core.py"): ("M03/M08", "Verify that the native dependency fence applies when execution starts from Review."),
     ("community", "tests/test_skm_spec_dependency_rest.py"): ("M02/K15/K17", "Verify legacy records without audit snapshots preserve their response shape."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot."),
+    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot. Attach the already-staged audit record to critical-context denials."),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal and preserve native Spec dependency audit snapshots.",
@@ -3771,7 +3783,7 @@ FILE_DELTAS = {
     ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_checklist.py"): ("M03/M08", "Allow Checklist execution during the admitted review phase."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M02/M03/M10/M11/K15", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M02/M03/M08/M10/M11/K15", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot. Preserve only the native denial audit after a critical action rolls back."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
         "M03/M05/M08/R01/R02/A1-06", "Describe progress validation and the Refinement ambiguity gate for Review and Approved.",
     ),
