@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "cab84487710738a23f0d4026c1151f9f3803a142fd5772b7b513241d2ac71f0b",
+  "matrix_sha256": "a68df88770ad889b1c76928e3d8e85020322f21aa15919d7a5aea418a5179cf1",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,23 +30,23 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 77,
     "addendum_rows": 15,
-    "lite_additions": 88
+    "lite_additions": 91
   },
-  "matrix_rows": 30387,
+  "matrix_rows": 30390,
   "matrix_dispositions": {
     "KEEP": 26273,
-    "MODIFY": 4111,
+    "MODIFY": 4114,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
     "KEEP": 15061,
-    "MODIFY": 1239,
+    "MODIFY": 1244,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 162,
+  "distinct_evidence_paths": 163,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
-  "rows_without_evidence_links": 14084,
+  "rows_without_evidence_links": 14082,
   "installed_rest": {
     "source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
     "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
@@ -87,7 +87,7 @@
     "linked_declarations": 13189
   },
   "change_matrix_replay": {
-    "classifications_verified": 30387,
+    "classifications_verified": 30390,
     "rest_inventory_classifications_verified": 433,
     "original_authority_or_justification_differences": 41,
     "stale_rest_dispositions_corrected": 39,
@@ -154,12 +154,12 @@
     "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
   },
   "current_file_review_replay": {
-    "candidate_commit": "b39f3168e63c706dd2299e116429b56ee90eb235",
-    "change_matrix_git_blob": "a754f49b675eb65345b9d24fff95e5de516a5e95",
+    "candidate_commit": "3c370f178e657623e6dd1debc067df8439e21a8a",
+    "change_matrix_git_blob": "cc9bd49dd828be04988d6a199dfb14320263a92a",
     "pinned_git_files": 5338,
     "keep_files_requiring_review": 0,
     "m01_files_requiring_review_beyond_namespace_rewrite": 0,
-    "verified_file_reviews": 84,
+    "verified_file_reviews": 86,
     "stale_file_review_ids": [],
     "embedded_frontend_evidence": "inventory/r5-current-embedded-frontend-verification.json",
     "packaged_excalidraw_fullscreen_same_png": "1ed81d70f54d619acf9894f0f463f0c32f7d4bb58b3143311b2128ba2cdffa0f"

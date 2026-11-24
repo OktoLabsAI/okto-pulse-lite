@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,387 classified IDs.
+The inventory and coverage index contain the same 30,390 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -2074,6 +2074,15 @@ coverage predicate has the classified R5 change for active same-board Task,
 Test and Bug links. The installed suites passed 41 selected cases covering
 planning, coverage overrides, scenario links and Decision verification.
 [Spec planning structural gate verification](inventory/r5-spec-planning-structural-gate-verification.json).
+
+Discovery and relation receipts now check current read access before
+returning their stored results. Two different edits at one Ideation revision
+produced a single committed edit and a retryable conflict. REST confirmed
+one version increment, and the authorized retry returned the stored result.
+Five source tests and eight installed tests passed on the affected and
+adjacent paths. The installed public contract still contains 19 Lite tools
+and eight resources.
+[Discovery and relation receipt authority](inventory/r5-discovery-and-relation-receipt-authority.json).
 
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to

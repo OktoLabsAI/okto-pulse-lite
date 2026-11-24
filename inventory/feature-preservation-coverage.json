@@ -42540,11 +42540,15 @@
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_cards.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
+      ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_discovery.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
+      ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_errors.py": {
       "disposition": "MODIFY",
@@ -42591,7 +42595,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_relation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-f16-public-transport-qualification.json"
+        "inventory/r5-f16-public-transport-qualification.json",
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_resources.py": {
@@ -42631,7 +42636,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-task-link-transport-parity.json"
+        "inventory/r5-task-link-transport-parity.json",
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_traceability.py": {
@@ -42672,11 +42678,15 @@
     },
     "files:lite:tests/test_lite_mcp_cards.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
+      ]
     },
     "files:lite:tests/test_lite_mcp_discovery.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
+      ]
     },
     "files:lite:tests/test_lite_mcp_messages.py": {
       "disposition": "MODIFY",
@@ -42709,7 +42719,9 @@
     },
     "files:lite:tests/test_lite_task_link_transport.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-and-relation-receipt-authority.json"
+      ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {
       "disposition": "MODIFY",
