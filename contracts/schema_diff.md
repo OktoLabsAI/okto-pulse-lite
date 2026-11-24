@@ -52,6 +52,13 @@ Spec readiness or policy and resource readiness projection. A date-only
 exclusively. Unknown metrics and inverted canonical windows return HTTP
 400. Inaccessible and missing Boards both return HTTP 404.
 
+`GET /api/v1/boards/{board_id}/analytics/coverage/canonical` exposes the
+optional `decision_status` and `decision_proof_refs` fields on a Decision
+row when the Core projection supplies them. The required fields and the
+shape of other obligation rows are preserved. The canonical CSV export
+returns these same Decision fields.
+[Installed REST and schema comparison](../inventory/r5-decision-coverage-transport-verification.json).
+
 Archive and restore a Topic through its `archived` field. Story conversion
 creates an Ideation when the destination is omitted and links to an
 existing editable Ideation when it is supplied. Snapshots use the parent-specific

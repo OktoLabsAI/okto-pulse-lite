@@ -1108,6 +1108,7 @@ async def _canonical_coverage_payload(
 @router.get(
     "/boards/{board_id}/analytics/coverage/canonical",
     response_model=CanonicalCoverageResponseDTO,
+    response_model_exclude_unset=True,
 )
 async def canonical_board_coverage(
     board_id: str,

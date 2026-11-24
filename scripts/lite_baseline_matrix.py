@@ -99,6 +99,7 @@ CRITICAL_CONTEXT_DENIAL_EVIDENCE = "inventory/r5-lite-critical-context-denial-ve
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 MISSING_REFERENCE_CLOSEOUT_EVIDENCE = "inventory/r5-missing-reference-closeout-verification.json"
+DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -112,6 +113,7 @@ GATE_TEST_EVIDENCE = {
         )
     },
     "board_setting:missing_link_gate": f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}",
+    "board_setting:skip_decisions_coverage_global": DECISION_COVERAGE_TRANSPORT_EVIDENCE,
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
@@ -833,6 +835,9 @@ TEST_DELTA_SYMBOLS = {
     },
     "tests/test_executor_reviewer_handoff.py": {
         "test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries",
+    },
+    "tests/test_analytics_a3_a4_transport.py": {
+        "test_canonical_a3_a4_dtos_keep_every_public_core_field",
     },
     "tests/test_decision_reviews.py": {
         "test_forgery_and_stale_fences_rejected_before_insert",
@@ -2593,7 +2598,15 @@ FILE_DELTAS = {
         AMBIGUITY_ASSESSMENT_REPLAY_DELTA[0], "Carry the immutable assessment input digest in a replay lookup result.",
     ),
     ("community", "src/okto_pulse/community/api/analytics.py"): (
-        BOARD_METRICS_AUTHORITY, "Add the original Board metric projections through a Board-scoped agent REST endpoint.",
+        BOARD_METRICS_AUTHORITY,
+        "Add the original Board metric projections through a Board-scoped agent REST endpoint. "
+        "Serialize canonical coverage fields supplied by Core, including Decision verification.",
+    ),
+    ("community", "src/okto_pulse/community/api/analytics_transport.py"): (
+        "M10/K17", "Declare the two optional Decision evidence fields already produced by Core for canonical coverage.",
+    ),
+    ("community", "tests/test_analytics_a3_a4_transport.py"): (
+        "M10/K17", "Exercise the canonical coverage response model with its HTTP serialization options.",
     ),
     ("community", "src/okto_pulse/community/inbound/rest_adapter.py"): (
         BOARD_METRICS_AUTHORITY, "Allow a REST handler to carry a proven agent Board grant to the native analytics reader.",
@@ -4347,6 +4360,12 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage/canonical": (
+        "M10/K17", "Return Core's Decision verification status and proof references when available in the canonical coverage response.",
+    ),
+    "files:community:tests/test_decision_reviews.py": (
+        "M04/M08/M10/R02/K17", "Verify attributed Decision observations, version and source fences, and the canonical REST and CSV responses.",
+    ),
     "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._spec_blocked_reason": (
         "M02/M08/A1-06", "Use the decomposition verdict's reason code in the transition preview.",
     ),

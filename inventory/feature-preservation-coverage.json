@@ -2,8 +2,8 @@
   "total_inventory": 30559,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26427,
-    "MODIFY": 4129,
+    "KEEP": 26424,
+    "MODIFY": 4132,
     "REMOVE": 3
   },
   "surfaces": {
@@ -464,15 +464,17 @@
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage/canonical": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-decision-coverage-transport-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage/canonical/export": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-decision-coverage-transport-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence": {
@@ -2444,7 +2446,8 @@
     "api_routes:community:POST:/api/v1/discovery/intents/{intent_id}/execute": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-decision-coverage-transport-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/guidelines": {
@@ -8569,7 +8572,8 @@
     "board_setting:skip_decisions_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-decision-coverage-transport-verification.json"
       ]
     },
     "board_setting:skip_ir_coverage_global": {
@@ -28269,12 +28273,15 @@
     "files:community:src/okto_pulse/community/api/analytics.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-collaboration-analytics-field-parity.json"
+        "inventory/r5-collaboration-analytics-field-parity.json",
+        "inventory/r5-decision-coverage-transport-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/analytics_transport.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-decision-coverage-transport-verification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/architecture.py": {
       "disposition": "MODIFY",
@@ -29489,8 +29496,10 @@
       "evidence": []
     },
     "files:community:tests/test_analytics_a3_a4_transport.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-decision-coverage-transport-verification.json"
+      ]
     },
     "files:community:tests/test_analytics_a5_a6_adapter.py": {
       "disposition": "KEEP",
@@ -29958,7 +29967,9 @@
     },
     "files:community:tests/test_decision_reviews.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-decision-coverage-transport-verification.json"
+      ]
     },
     "files:community:tests/test_delivery_batch.py": {
       "disposition": "MODIFY",
@@ -56782,9 +56793,10 @@
       ]
     },
     "test_baseline:community:tests/test_analytics_a3_a4_transport.py#test_canonical_a3_a4_dtos_keep_every_public_core_field": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-decision-coverage-transport-verification.json"
       ]
     },
     "test_baseline:community:tests/test_analytics_a3_a4_transport.py#test_canonical_routes_publish_closed_response_models": {

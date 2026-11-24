@@ -122,6 +122,106 @@ async def test_native_review_agrees_with_coverage_and_does_not_add_implementatio
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('ledger', ['native_schema'], indirect=True)
+async def test_board_decision_coverage_preserves_current_proof_and_legacy_skip(ledger, tmp_path):
+    import csv
+    import io
+    import json
+
+    from fastapi import FastAPI
+    from httpx import ASGITransport, AsyncClient
+
+    from core.application.use_cases.base import ActorContext
+    from core.discovery_intent_catalog import DEFAULT_DISCOVERY_INTENTS
+    from core.ports.authentication import Principal
+    from core.ports.permission_policy import registered_permission_flags
+    from core.ports.relational_application import register_relational_application_adapter
+    from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+    from pulse_lite.adapters.relational_effects import register_community_relational_effects
+    from pulse_lite.adapters.sqlalchemy_models import DiscoveryIntent
+    from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+    from pulse_lite.api import analytics, boards, discovery
+    from pulse_lite.config import CommunitySettings
+    from test_delivery_evidence_integration import BOARD_ID, SPEC_ID
+
+    session, store, _ = ledger
+    query = DecisionReviewQuery(board_id=BOARD_ID, spec_id=SPEC_ID)
+    spec = await session.get(Spec, SPEC_ID)
+    decision = {'id': 'choice', 'title': 'Only the mock', 'rationale': 'Bounded exercise', 'status': 'active',
+        'verification': {'inspection': {'condition': 'The observed delivery is limited to the mock.',
+            'scope_refs': [{'kind': 'spec', 'id': SPEC_ID}]}}}
+    spec.decisions = [decision]
+    session.add(SpecHistory(spec_id=SPEC_ID, action='updated', actor_type='user', actor_id='owner',
+        actor_name='Owner', version=1, changes=[{'field': 'decisions', 'old': [], 'new': [decision]}]))
+    seed = next(intent for intent in DEFAULT_DISCOVERY_INTENTS if intent['name'] == 'uncovered_requirements')
+    session.add(DiscoveryIntent(id='uncovered', **seed))
+    await session.commit()
+    register_community_relational_effects(settings=CommunitySettings(data_dir=str(tmp_path)))
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    uows = CommunityUnitOfWorkFactory(build_community_session_factory(session.bind))
+    snapshot = await store.load_snapshot(DeliveryScope(BOARD_ID, SPEC_ID, 1))
+    assert snapshot.complete, evaluate_delivery_coverage(snapshot).blockers
+    await session.commit()
+
+    async def request_uow():
+        async with uows(actor=ActorContext('owner', 'rest', actor_kind='human', realm_id='local')) as uow:
+            yield uow
+
+    app = FastAPI()
+    app.include_router(analytics.router, prefix='/api/v1')
+    app.include_router(boards.router, prefix='/api/v1/boards')
+    app.include_router(discovery.router, prefix='/api/v1')
+    app.dependency_overrides[boards.get_unit_of_work] = request_uow
+    app.dependency_overrides[analytics.require_user] = lambda: 'owner'
+    app.dependency_overrides[boards.require_principal] = lambda: Principal(
+        subject='owner', realm_id='local', actor_kind='human', claims={'permissions': registered_permission_flags()},
+    )
+
+    board_path = f'/api/v1/boards/{BOARD_ID}'
+    coverage_path = f'{board_path}/analytics/coverage/canonical'
+    async with AsyncClient(transport=ASGITransport(app=app), base_url='http://test') as client:
+        async def read_current_decision():
+            response = await client.get(coverage_path)
+            assert response.status_code == 200, response.text
+            groups = response.json()['coverage']
+            index, group = next((i, group) for i, group in enumerate(groups)
+                                if group['obligation_type'] == 'decision')
+            decision, = group['rows']
+            assert decision['identity']['obligation_id'] == 'choice'
+            requirements = next(group for group in groups if group['obligation_type'] == 'fr')['rows']
+            requirement, = requirements
+            assert 'decision_status' not in requirement and 'decision_proof_refs' not in requirement
+            return index, decision
+
+        for skip in (False, True):
+            changed = await client.patch(board_path, json={'settings': {'skip_decisions_coverage_global': skip}})
+            assert changed.status_code == 200, changed.text
+            assert changed.json()['settings']['skip_decisions_coverage_global'] is skip
+            result = await client.post('/api/v1/discovery/intents/uncovered/execute', json={'board_id': BOARD_ID})
+            assert result.status_code == 200, result.text
+            gap, = [row for row in result.json()['rows'] if row['type'] == 'UncoveredDecision']
+            assert gap['meta']['child_id'] == 'choice'
+            assert gap['meta']['skipped_at_validation'] is skip
+            _, pending = await read_current_decision()
+            assert pending['decision_status'] == 'inspection_pending'
+            assert pending['covered'] is False and pending['skip']['effective'] is False
+
+        receipt = await record(store, await command(store, query=query))
+        await session.commit()
+        index, verified = await read_current_decision()
+        assert verified['decision_status'] == 'verified' and verified['covered'] is True
+        assert verified['decision_proof_refs'] == [receipt['id']]
+        assert verified['evidence'] == [] and verified['skip']['effective'] is False
+
+        exported = await client.get(f'{coverage_path}/export')
+        assert exported.status_code == 200, exported.text
+        rows = {row['path']: json.loads(row['json_value']) for row in csv.DictReader(io.StringIO(exported.text))}
+        prefix = f'$.coverage[{index}].rows[0]'
+        assert rows[f'{prefix}.decision_status'] == verified['decision_status']
+        assert rows[f'{prefix}.decision_proof_refs[0]'] == receipt['id']
+
+
+@pytest.mark.asyncio
 async def test_conflicting_result_is_not_hidden_until_explicit_reconciliation(reviews):
     _, store = reviews
     a = await record(store, await command(store))

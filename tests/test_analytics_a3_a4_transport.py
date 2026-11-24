@@ -267,7 +267,7 @@ def test_canonical_a3_a4_dtos_keep_every_public_core_field() -> None:
     flow_health = _canonical_flow_health()
 
     assert (
-        CanonicalCoverageResponseDTO.model_validate(coverage).model_dump(mode="json")
+        CanonicalCoverageResponseDTO.model_validate(coverage).model_dump(mode="json", exclude_unset=True)
         == coverage
     )
     assert (

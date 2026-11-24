@@ -182,6 +182,8 @@ class CoverageObligationDTO(_CanonicalDTO):
     authority_ref: str | None
     reason: str | None
     evidence: list[CoverageEvidenceDTO]
+    decision_status: str | None = None
+    decision_proof_refs: list[str] = Field(default_factory=list)
 
 
 class CoverageCountsDTO(_CanonicalDTO):

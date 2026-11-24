@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "authority": "M10/K17",
+  "acceptance_cases": [
+    "A16",
+    "A30",
+    "A92"
+  ],
+  "pinned": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "canonical_row_validation": {
+      "rejected": [
+        {
+          "field": "decision_status",
+          "code": "extra_forbidden"
+        },
+        {
+          "field": "decision_proof_refs",
+          "code": "extra_forbidden"
+        }
+      ]
+    }
+  },
+  "build": {
+    "candidate_base_commit": "ce64fda6",
+    "before_wheel_sha256": "61dfa6015bbc9d3bcfeffabec734f98afb283ca4abcba063aa44946f6fbb2f1c",
+    "candidate_wheel_sha256": "fe422b7645b20c05be4a9129ad5ab819fe32ebee3bdad0368c00b1371ef0b1ed",
+    "runtime_source_files_lf_sha256": {
+      "src/pulse_lite/api/analytics.py": "689245b2af846f1c54a748092bdfeffefb51c75124af0ac8e1609c189121fa7d",
+      "src/pulse_lite/api/analytics_transport.py": "41a1e313c3ed1caef31ec90b1a240ca975e3955e14a8a4149bdbcb2067b4a8f2"
+    },
+    "changed_archive_members": [
+      "pulse_lite/api/analytics.py",
+      "pulse_lite/api/analytics_transport.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "installed_modules_loaded_from_site_packages": [
+      "core",
+      "pulse_lite"
+    ]
+  },
+  "openapi": {
+    "scope": "Installed analytics router, mounted at /api/v1",
+    "analytics_paths": 35,
+    "analytics_path_operations_before_and_after_equal": true,
+    "route": "GET /api/v1/boards/{board_id}/analytics/coverage/canonical",
+    "changed_component": "CoverageObligationDTO",
+    "pinned_component_sha256": "fde109a2ba13f5d65f9c3c3fa234bc9e73a597a36780d53bb8cc8dd7f34a1393",
+    "candidate_component_sha256": "59339a903a282edef5a1a8f6850aa25a18930d192581558f4d4b336a10c93abf",
+    "added_optional_properties": {
+      "decision_status": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "title": "Decision Status"
+      },
+      "decision_proof_refs": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "title": "Decision Proof Refs"
+      }
+    },
+    "required_fields_unchanged": [
+      "identity",
+      "state",
+      "applicable",
+      "covered",
+      "skip",
+      "authority_ref",
+      "reason",
+      "evidence"
+    ],
+    "additional_properties": false,
+    "non_decision_wire_shape": "Both fields remain absent from a functional requirement row"
+  },
+  "tests": {
+    "baseline_target_result": "REST ResponseValidationError on decision_status and decision_proof_refs",
+    "baseline_target_junit_sha256": "62a0dc0ea88e4744944448048e7cd5598085375ef94c4aefaf6a46bbd0ffd640",
+    "candidate_passed": 36,
+    "candidate_failed": 0,
+    "candidate_junit_sha256": "9834ab3214c384b26fb5e234be0a40205d1f1d0eb606b65c62852e616ff815cf",
+    "candidate_sources_lf_sha256": {
+      "tests/test_decision_reviews.py": "6ff6bcc7560bd67d7a38c6af781b73494d3073c96a7dc3deb4db0f37ec6fc516",
+      "tests/test_analytics_a3_a4_transport.py": "83cc16108fe22bd8c046d8b074a602fef6fb13d7fd562a2a6c34e71bb33c5ee1",
+      "tests/test_board_kg_analytics_transport.py": "b5fae9bea820db17865bd198115ef2881e5c8792ecf78543b76e4158e8b9a0e3"
+    },
+    "fixture": "Native relational schema and real Board, Discovery and Analytics REST handlers over a disposable SQLite database"
+  },
+  "observed": {
+    "board_policy": "PATCH persisted both values of skip_decisions_coverage_global and Discovery reported each value on the same historical uncovered-Decision row.",
+    "pending": "Canonical Analytics returned inspection_pending with covered false and effective skip false under both Board settings.",
+    "verified": "Recording the native inspection produced verified with covered true and the persisted review reference. Canonical JSON and CSV returned the same status and reference."
+  }
+}

@@ -2174,6 +2174,17 @@ native endpoint downloaded a CSV for the edited range. The desktop
 control strip matches pixel for pixel in both themes.
 [Installed Analytics date controls](inventory/r5-analytics-date-layout-verification.json).
 
+Canonical Board coverage now returns the Decision verification status and
+proof references supplied by Core. Both the pinned Community model and the
+previous Lite model rejected these fields. In the installed candidate, an
+inspection moved the same Decision from `inspection_pending` to `verified`.
+JSON and CSV reported the same inspection reference, and the functional
+requirement row kept its original shape. The Board's legacy skip setting
+still changes the historical Discovery flag. Current Analytics continues to
+require verification evidence for coverage. The focused native REST and
+transport suite passed 36 cases.
+[Decision coverage runtime and OpenAPI verification](inventory/r5-decision-coverage-transport-verification.json).
+
 The full Vitest run against the Analytics layout source passed 3,107
 cases across 307 files. Five cases reached the 15-second limit. The same
 five cases all passed when selected and rerun on that source with one
