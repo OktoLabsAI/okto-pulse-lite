@@ -256,6 +256,14 @@ Card filtering for scenario coverage. All 78 cases in the four affected
 modules passed in source and in the isolated installed wheel.
 [Retained test replacements](inventory/r5-retained-test-replacements.json).
 
+The isolated Core retest checked all 296 still-collected selectors from the
+frozen failure set on commit `4f40876d`. It recorded 151 passes, 144 failures
+and one skip. All 76 additional cases in the modules with changed selectors
+passed in the same retest. The retained results identify the original and
+current cases by selector and record the later native manifest correction.
+The Core suite remains open for release qualification.
+[Exact Core retest results](inventory/r5-core-historical-failure-retest.json).
+
 Separate marked runs passed the three Code Traceability cases, PostgreSQL
 repeatable-read isolation on a local disposable server, the complete native
 Knowledge Graph pipeline and the Grafx release stress test. The stress run
