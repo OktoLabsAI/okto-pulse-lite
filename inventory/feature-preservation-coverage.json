@@ -20984,7 +20984,9 @@
     },
     "files:community:frontend/src/components/analytics/AnalyticsPage.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-analytics-date-layout-verification.json"
+      ]
     },
     "files:community:frontend/src/components/analytics/BoardDashboard.tsx": {
       "disposition": "MODIFY",
@@ -21031,7 +21033,9 @@
     },
     "files:community:frontend/src/components/analytics/DateFilter.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-analytics-date-layout-verification.json"
+      ]
     },
     "files:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx": {
       "disposition": "KEEP",
@@ -42405,7 +42409,9 @@
     },
     "files:lite:frontend/tests/e2e/installed-analytics-preservation.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-analytics-date-layout-verification.json"
+      ]
     },
     "files:lite:frontend/tests/e2e/installed-kanban-preservation.spec.ts": {
       "disposition": "MODIFY",

@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "6882f0077497ee988d51fa0f14787de0d4fa64ead2d241e8f5fe3e748dbc3211",
+  "matrix_sha256": "d2663a222a5abbdb9e8b44a3cbc2b1949ca6fc326397ca1f4b38cb0577b0e5eb",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,20 +30,20 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 77,
     "addendum_rows": 15,
-    "lite_additions": 92
+    "lite_additions": 93
   },
-  "matrix_rows": 30391,
+  "matrix_rows": 30392,
   "matrix_dispositions": {
-    "KEEP": 26273,
-    "MODIFY": 4115,
+    "KEEP": 26267,
+    "MODIFY": 4122,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 15061,
-    "MODIFY": 1245,
+    "KEEP": 15059,
+    "MODIFY": 1248,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 166,
+  "distinct_evidence_paths": 167,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "rows_without_evidence_links": 14082,
@@ -87,7 +87,7 @@
     "linked_declarations": 13189
   },
   "change_matrix_replay": {
-    "classifications_verified": 30391,
+    "classifications_verified": 30392,
     "rest_inventory_classifications_verified": 433,
     "original_authority_or_justification_differences": 41,
     "stale_rest_dispositions_corrected": 39,
@@ -154,8 +154,8 @@
     "fresh_replay_matches_commit": "6fdba4a0e210d61346adc686e2f4ad5f11f2f6f0"
   },
   "current_file_review_replay": {
-    "candidate_commit": "84dc0c994f44a5769376cd598eca53c7d92c3fb6",
-    "change_matrix_git_blob": "2772e9afdc18d48b0f514a2ae7cf5be77a3dd2ad",
+    "candidate_commit": "ca74be55ff58eaacaecd8f651c36605f39cba010",
+    "change_matrix_git_blob": "1f5acb94f9d69723b62e3f0d06b1004fb7fa5358",
     "pinned_git_files": 5338,
     "keep_files_requiring_review": 0,
     "m01_files_requiring_review_beyond_namespace_rewrite": 0,
