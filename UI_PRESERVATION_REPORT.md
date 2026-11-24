@@ -330,6 +330,15 @@ the committed `v0.4.3` references.
 · [Relevance filter](output/playwright/r5-graph-browser/lite/graph-filtered-empty.png)
 · [Paired verification](inventory/r5-graph-browser-and-registry-verification.json).
 
+The shipped Sigma canvas exercised ForceAtlas2, node selection and neighbor
+highlighting. The original preview and detail views opened with real
+pointer clicks. The tooltips appeared after the hover delay and disappeared
+when the pointer moved away. Both editions also matched the new light and
+dark references generated from the pinned Community build.
+[Layout](output/playwright/r5-sigma-interactions/lite/sigma-force-layout.png)
+· [Tooltip](output/playwright/r5-sigma-interactions/lite/sigma-tooltip.png)
+· [Paired verification](inventory/r5-sigma-interactions-and-snapshots.json).
+
 The paired Chromium scenario exercised archive and restore from the Specs
 list, including Show archived. Activity preserved the previous and current
 values for the Spec description and the Card title. The Spec's older markup

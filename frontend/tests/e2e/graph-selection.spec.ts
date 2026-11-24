@@ -1,46 +1,44 @@
-/**
- * E2E coverage for AC-4 (click selection + neighbour highlight) — Sprint 4 / S4.8.
- *
- * Steps:
- *   1. Navigate to a seeded KG board.
- *   2. Click the first node. Assert data-selected-id on the canvas matches.
- *   3. Assert at least one other node has data-faded="true" (fade on others).
- *   4. Click the pane. Assert selection clears and faded state is removed.
- *   5. Double-click a node. Assert the detail panel opens (aside element).
- *
- * ts_c6af8b05.
- */
-
+/** Browser coverage of Sigma selection and the native detail panel (AC-4). */
 import { expect, test } from '@playwright/test';
+import { disposableGraphBoard, fixtureEdges, fixtureNodes, graphBody, openKnowledgeGraph, routeGraph } from '../fixtures/installed-kg-graph';
+import { locateNode, sigmaNodes, softwareWebGL, waitForSigma } from '../fixtures/sigma-canvas';
 
-const BOARD_ID = process.env.E2E_KG_BOARD_ID || 'c167f5f1-8123-4522-918a-36fcca461538';
+test.use({ ...softwareWebGL, viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
 
 test('click selection highlights neighbours and paneClick clears it (AC-4)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  const firstNode = page.locator('.react-flow__node').first();
-  await firstNode.waitFor({ state: 'visible', timeout: 15_000 });
+  const board = disposableGraphBoard();
+  await routeGraph(page, board, route => route.fulfill({ json: graphBody(fixtureNodes, fixtureEdges) }));
+  const graph = await openKnowledgeGraph(page, board);
+  const canvas = await waitForSigma(graph, page);
+  const node = await locateNode(canvas, 'bug');
+  const [neighbor, unrelated] = await sigmaNodes(canvas, ['constraint', 'decision']);
 
-  await firstNode.click();
+  await page.mouse.click(node.x, node.y);
+  await expect(canvas).toHaveAttribute('data-selected-id', 'bug');
+  await expect(canvas.getByRole('dialog', { name: 'Preview of Retained Bug', exact: true })).toBeVisible();
+  await page.mouse.move(2, 2);
+  await expect.poll(async () => (await sigmaNodes(canvas, ['constraint', 'decision'])).map(node => node.color))
+    .toEqual([neighbor.color, '#E5E7EB']);
 
-  const canvas = page.locator('[data-testid="kg-canvas"]');
-  await expect(canvas).not.toHaveAttribute('data-selected-id', '');
-
-  await expect.poll(async () => {
-    return await page.locator('[data-faded="true"]').count();
-  }).toBeGreaterThan(0);
-
-  await page.locator('.react-flow__pane').click({ position: { x: 10, y: 10 } });
+  // Sigma groups consecutive clicks inside its 300 ms double-click interval.
+  await page.waitForTimeout(350);
+  const stage = canvas.locator('canvas.sigma-mouse');
+  const bounds = (await stage.boundingBox())!;
+  await stage.click({ position: { x: bounds.width * 0.8, y: bounds.height * 0.75 } });
   await expect(canvas).toHaveAttribute('data-selected-id', '');
-  await expect(page.locator('[data-faded="true"]')).toHaveCount(0);
+  await expect(canvas.getByTestId('kg-preview-panel')).toHaveCount(0);
+  await page.mouse.move(2, 2);
+  await expect.poll(async () => (await sigmaNodes(canvas, ['decision']))[0].color).toBe(unrelated.color);
 });
 
-test('double-click opens the detail panel', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  const firstNode = page.locator('.react-flow__node').first();
-  await firstNode.waitFor({ state: 'visible', timeout: 15_000 });
-
-  await firstNode.dblclick();
-
-  const detailPanel = page.locator('aside, [aria-label*="detail" i], [data-testid="kg-node-detail"]').first();
-  await expect(detailPanel).toBeVisible({ timeout: 5_000 });
+test('double-click opens the detail panel', async ({ page }, info) => {
+  const board = disposableGraphBoard();
+  await routeGraph(page, board, route => route.fulfill({ json: graphBody(fixtureNodes, fixtureEdges) }));
+  const graph = await openKnowledgeGraph(page, board);
+  const canvas = await waitForSigma(graph, page);
+  const node = await locateNode(canvas, 'bug');
+  await page.mouse.dblclick(node.x, node.y);
+  const panel = graph.getByRole('complementary', { name: 'Node detail panel', exact: true });
+  await expect(panel.getByRole('heading', { name: 'Retained Bug', exact: true })).toBeVisible();
+  await panel.screenshot({ path: info.outputPath('sigma-node-detail.png') });
 });

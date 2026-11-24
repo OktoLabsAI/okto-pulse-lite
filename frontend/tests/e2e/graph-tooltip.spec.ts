@@ -1,52 +1,45 @@
-/**
- * E2E coverage for AC-7 (hover tooltip <=100ms) and AC-8 (single-click
- * preview panel) — Sprint 5 / S5.6.
- *
- * Spec: ts_6051cd4e (tooltip) + ts_d1df9c90 (preview).
- */
+/** Browser coverage of the pinned Sigma hover delay and inline preview (AC-7, AC-8). */
+import { expect, test, type Page } from '@playwright/test';
+import { disposableGraphBoard, fixtureEdges, fixtureNodes, graphBody, openKnowledgeGraph, routeGraph } from '../fixtures/installed-kg-graph';
+import { locateNode, softwareWebGL, waitForSigma } from '../fixtures/sigma-canvas';
 
-import { expect, test } from '@playwright/test';
+test.use({ ...softwareWebGL, viewport: { width: 1440, height: 900 }, colorScheme: 'light' });
 
-const BOARD_ID = process.env.E2E_KG_BOARD_ID || 'c167f5f1-8123-4522-918a-36fcca461538';
+async function openFixture(page: Page) {
+  const board = disposableGraphBoard();
+  await routeGraph(page, board, route => route.fulfill({ json: graphBody(fixtureNodes, fixtureEdges) }));
+  const graph = await openKnowledgeGraph(page, board);
+  const canvas = await waitForSigma(graph, page);
+  return { canvas, node: await locateNode(canvas, 'bug') };
+}
 
-test('hover on a node shows tooltip within 100ms (AC-7)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  const firstNode = page.locator('.react-flow__node').first();
-  await firstNode.waitFor({ state: 'visible', timeout: 15_000 });
-
-  const t0 = Date.now();
-  await firstNode.hover();
-  const tooltip = page.locator('[data-testid="kg-node-tooltip"]');
-  await expect(tooltip).toBeVisible({ timeout: 200 });
-  const elapsed = Date.now() - t0;
-  // Cap is 100ms per AC-7; give a 50ms jitter buffer for transport + event loop.
-  expect(elapsed).toBeLessThanOrEqual(150);
-
-  // Tooltip carries title + confidence markers.
-  await expect(tooltip).toContainText(/conf \d+%/);
+test('hover on a node shows a delayed tooltip with title and confidence (AC-7)', async ({ page }, info) => {
+  const { canvas, node } = await openFixture(page);
+  const tooltip = canvas.getByRole('tooltip', { name: 'Tooltip for Retained Bug', exact: true });
+  await page.mouse.move(node.x, node.y);
+  await expect(tooltip).toHaveCount(0);
+  await expect(tooltip).toBeVisible({ timeout: 1_500 });
+  await expect(tooltip).toContainText('conf 80%');
+  await tooltip.screenshot({ path: info.outputPath('sigma-tooltip.png') });
 });
 
 test('tooltip disappears when the mouse leaves the node', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  const firstNode = page.locator('.react-flow__node').first();
-  await firstNode.waitFor({ state: 'visible' });
-  await firstNode.hover();
-  await expect(page.locator('[data-testid="kg-node-tooltip"]')).toBeVisible();
-
-  // Move the mouse far off the node onto the pane background.
-  await page.mouse.move(10, 10);
-  await expect(page.locator('[data-testid="kg-node-tooltip"]')).toHaveCount(0);
+  const { canvas, node } = await openFixture(page);
+  const tooltip = canvas.getByRole('tooltip', { name: 'Tooltip for Retained Bug', exact: true });
+  await page.mouse.move(node.x, node.y);
+  await expect(tooltip).toBeVisible();
+  await page.mouse.move(2, 2);
+  await expect(tooltip).toHaveCount(0);
 });
 
-test('single-click opens the preview panel, close button clears it (AC-8)', async ({ page }) => {
-  await page.goto(`/boards/${BOARD_ID}/kg`);
-  const firstNode = page.locator('.react-flow__node').first();
-  await firstNode.waitFor({ state: 'visible' });
-
-  await firstNode.click();
-  const preview = page.locator('[data-testid="kg-preview-panel"]');
-  await expect(preview).toBeVisible();
-
-  await page.locator('[data-testid="kg-preview-close"]').click();
+test('single-click opens the preview panel, close button clears it (AC-8)', async ({ page }, info) => {
+  const { canvas, node } = await openFixture(page);
+  await page.mouse.click(node.x, node.y);
+  const preview = canvas.getByRole('dialog', { name: 'Preview of Retained Bug', exact: true });
+  await expect(preview.getByRole('heading', { name: 'Retained Bug', exact: true })).toBeVisible();
+  await expect(preview).toContainText('80%');
+  await preview.screenshot({ path: info.outputPath('sigma-node-preview.png') });
+  await preview.getByRole('button', { name: 'Close preview', exact: true }).click();
   await expect(preview).toHaveCount(0);
+  await expect(canvas).toHaveAttribute('data-selected-id', '');
 });

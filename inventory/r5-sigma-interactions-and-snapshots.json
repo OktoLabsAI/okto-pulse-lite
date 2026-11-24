@@ -1,0 +1,171 @@
+{
+  "scope": "Shipped Community v0.4.3 and the installed Lite wheel. Real Chromium pointer events, WebGL, native UI routes and fresh disposable Boards. Controlled graph rows and live-stream frames provide repeatable UI inputs.",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
+  "runtime_audit": {
+    "tag": {
+      "served_entrypoint": "/assets/index-gtAlzE4A.js",
+      "served_entrypoint_sha256": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128"
+    },
+    "lite": {
+      "served_entrypoint": "/assets/index-CvK6Ykch.js",
+      "served_entrypoint_sha256": "2687bc0c08a744a0373eda411a9ea1126b98e748744e13172919e09d66a4d36a"
+    },
+    "wheel_provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1480,
+      "payload_sha256": "0c198485f0fea868c9eb123f0fd5b0932f271a420f579dbc398e0996298fbe13",
+      "wheel_sha256": "dec2af06f4a69023f07926aa74c0b0f913c92a81e19cb55eb115b407c0fd5df8",
+      "installed_member_count": 1484
+    }
+  },
+  "baseline_frontend_git_blobs_checked": 800,
+  "test_overlay_blobs": {
+    "frontend/tests/e2e/graph-layout.spec.ts": "9e70e1fd9a52400c40eaaf946d3189fe3ee6a819",
+    "frontend/tests/e2e/graph-selection.spec.ts": "fa6cce66cb412e3ec5d423ddc65d93eebb439cf1",
+    "frontend/tests/e2e/graph-tooltip.spec.ts": "3f1cdcddb0c8c2f6a3e65e1a06995ceb994491d6",
+    "frontend/tests/e2e/kg-canvas-auto-update.spec.ts": "a9876b1a8b0b274a3a2529512a635ff20344d86d",
+    "frontend/tests/visual/graph-canvas.spec.ts": "5ad07474ce1d7e93960817014689fc699a7d5f15",
+    "frontend/tests/fixtures/sigma-canvas.ts": "f2af6f2c9253799b9aac0530ea48bc56dbbea51c",
+    "frontend/tests/fixtures/installed-kg-graph.ts": "fae70ed7f3ae72805ea64b2691f707e58c36bf59"
+  },
+  "qualification": {
+    "v0.4.3": {
+      "passed_interaction_cases": [
+        "KG canvas renders a non-grid, force-directed layout (AC-1)",
+        "click selection highlights neighbours and paneClick clears it (AC-4)",
+        "double-click opens the detail panel",
+        "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+        "tooltip disappears when the mouse leaves the node",
+        "single-click opens the preview panel, close button clears it (AC-8)",
+        "canvas reacts to a kg.session.committed event within 2s"
+      ],
+      "initial_run": {
+        "passed": 8,
+        "failed": 1,
+        "junit_sha256": "7055cf2abc828ba35d2781b32dd8f910c5d2992bc1ad716fdfc124980a147dab",
+        "case_retested": "click selection highlights neighbours and paneClick clears it (AC-4)"
+      },
+      "selection_retest": {
+        "passed": 1,
+        "cases": [
+          "click selection highlights neighbours and paneClick clears it (AC-4)"
+        ],
+        "junit_sha256": "2d33f9b715da7f035d71228e6eede4e4a673eaa81065d316b307b4fb2c32c390"
+      },
+      "visual_comparison": {
+        "passed": 2,
+        "cases": [
+          "baseline snapshot in light mode",
+          "baseline snapshot in dark mode"
+        ],
+        "junit_sha256": "f4ed63265593dbe3bef10df11ff627038e80660f54df5e6506550d10b80c4f52"
+      }
+    },
+    "Lite": {
+      "interactions": {
+        "passed": 7,
+        "cases": [
+          "KG canvas renders a non-grid, force-directed layout (AC-1)",
+          "click selection highlights neighbours and paneClick clears it (AC-4)",
+          "double-click opens the detail panel",
+          "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+          "tooltip disappears when the mouse leaves the node",
+          "single-click opens the preview panel, close button clears it (AC-8)",
+          "canvas reacts to a kg.session.committed event within 2s"
+        ],
+        "junit_sha256": "58679c6a520ea12c42e518e925c45ad69bdd024d540f005da66488865c957469"
+      },
+      "visual_comparison": {
+        "passed": 2,
+        "cases": [
+          "baseline snapshot in light mode",
+          "baseline snapshot in dark mode"
+        ],
+        "junit_sha256": "029fd43c1d65cf67fc49b4f5ee18ee6d5b2d318af72d89768cf9dc9e756485b8"
+      }
+    }
+  },
+  "details": {
+    "interaction": "The test observes native Sigma positions through the mounted React reference. It uses browser pointer events for selection, hover and detail. The stage click is kept outside the preceding double-click window.",
+    "hover_delay": "Both tag and Lite implement 500 ms before display. The amended test checks immediate absence, subsequent display within 1500 ms and removal on mouse exit.",
+    "live_event": "An injected ReadableStream supplies a handshake and a controlled kg.session.committed frame. The native parser, debounce, graph refetch and Apply UI run in the served app. The two-second assertion covers this browser boundary.",
+    "visual": "24 real worker iterations with a deterministic input graph, followed by an idle camera and normal screenshot comparison. These are new references recorded from the pinned tag."
+  },
+  "visual_references": {
+    "max_diff_pixel_ratio": 0.01,
+    "references": {
+      "dark": {
+        "path": "frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png",
+        "sha256": "16334c22daaab33bc5b88198b4a63ca969a2e61c60d5798d98009d32079cd6fe",
+        "width": 1659,
+        "height": 1025
+      },
+      "light": {
+        "path": "frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png",
+        "sha256": "1bc6a197f10b3d8101dd3107592f7533ae229418db60af3d7324c2920403c0c3",
+        "width": 1659,
+        "height": 1025
+      }
+    },
+    "update_snapshots_on_qualifying_reruns": "none"
+  },
+  "screenshots": {
+    "tag": [
+      {
+        "path": "output/playwright/r5-sigma-interactions/tag/sigma-force-layout.png",
+        "sha256": "ded61974683130bdbfc7bbe3683ccf806fa8e6602e3d33b048944e30fb5bb94d",
+        "width": 1179,
+        "height": 845
+      },
+      {
+        "path": "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png",
+        "sha256": "a5cd6642c059fe7eb9e6848f700a48b2b5931fef31fa755e1d3f5b3f3acba6dd",
+        "width": 319,
+        "height": 450
+      },
+      {
+        "path": "output/playwright/r5-sigma-interactions/tag/sigma-tooltip.png",
+        "sha256": "5297b142b0d8a3c763b23a6f2c0d732af240ca686caba2471d3ec7cc5ec64410",
+        "width": 113,
+        "height": 60
+      },
+      {
+        "path": "output/playwright/r5-sigma-interactions/tag/sigma-node-preview.png",
+        "sha256": "21074fd91a5f61458f3a6e7c5f9d8cd7abf49367c206bafdcf0db9a39fe4f9b5",
+        "width": 320,
+        "height": 250
+      }
+    ],
+    "lite": [
+      {
+        "path": "output/playwright/r5-sigma-interactions/lite/sigma-force-layout.png",
+        "sha256": "efc062ece377245a8e2aee0df264392863133099301bef395d9b4706403788a3",
+        "width": 1179,
+        "height": 845
+      },
+      {
+        "path": "output/playwright/r5-sigma-interactions/lite/sigma-node-detail.png",
+        "sha256": "d411784689242708041aefcd19a22568802cd9a25f6b77b6f51ae2703aeeb176",
+        "width": 319,
+        "height": 450
+      },
+      {
+        "path": "output/playwright/r5-sigma-interactions/lite/sigma-tooltip.png",
+        "sha256": "5297b142b0d8a3c763b23a6f2c0d732af240ca686caba2471d3ec7cc5ec64410",
+        "width": 113,
+        "height": 60
+      },
+      {
+        "path": "output/playwright/r5-sigma-interactions/lite/sigma-node-preview.png",
+        "sha256": "8f05e13fe23ad678b60f3729c9df358b99f7f5d631e522d15a22d4a6e640ba0f",
+        "width": 320,
+        "height": 250
+      }
+    ]
+  }
+}

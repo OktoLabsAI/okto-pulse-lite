@@ -2237,10 +2237,20 @@ edge filters, retry after a failed fetch, node-limit refetch and append
 with cursor overlap and deduplication. The two architecture visual
 registry cases passed against the original light and dark snapshots in
 each edition. The paired source suites passed the same 305 component
-and live event hook cases per edition. The inventory links functional
-evidence to 320 of 330 pinned frontend test files and baseline diagnosis
-to two more. A92 remains open.
+and live event hook cases per edition.
 [Board graph and visual registry evidence](inventory/r5-graph-browser-and-registry-verification.json).
+
+The packaged Sigma canvas passed seven more browser cases in each edition.
+Real pointer input exercised selection, neighbor dimming, a click on the
+canvas background, the full detail panel, delayed hover and inline preview.
+The native event consumer processed a controlled commit frame and refetched
+the graph within the two-second assertion. Apply returned the sync
+indicator to Live. The light and dark WebGL captures each passed against
+new references captured on the pinned Community build. The comparison
+used the original 1% limit and a fixed number of real layout iterations.
+The inventory links functional evidence to 325 of 330 pinned frontend test
+files and baseline diagnosis to two more. A92 remains open.
+[Sigma interactions and visual evidence](inventory/r5-sigma-interactions-and-snapshots.json).
 
 The broad Core run on the earlier R5 worktree reported 15,082 passes, 500
 failures, 76 errors, 19 skips and two deselections. It used `not e2e and not

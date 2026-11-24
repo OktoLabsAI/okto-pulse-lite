@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30349,
+  "total_inventory": 30352,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26377,
-    "MODIFY": 3969,
+    "KEEP": 26367,
+    "MODIFY": 3982,
     "REMOVE": 3
   },
   "surfaces": {
@@ -25495,8 +25495,10 @@
       ]
     },
     "files:community:frontend/tests/e2e/graph-layout.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "files:community:frontend/tests/e2e/graph-pagination.spec.ts": {
       "disposition": "MODIFY",
@@ -25505,12 +25507,16 @@
       ]
     },
     "files:community:frontend/tests/e2e/graph-selection.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "files:community:frontend/tests/e2e/graph-tooltip.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "files:community:frontend/tests/e2e/historical-archives.spec.ts": {
       "disposition": "KEEP",
@@ -25531,8 +25537,10 @@
       ]
     },
     "files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "files:community:frontend/tests/e2e/kg-health.spec.ts": {
       "disposition": "KEEP",
@@ -25647,8 +25655,10 @@
       ]
     },
     "files:community:frontend/tests/visual/graph-canvas.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "files:community:frontend/tsconfig.json": {
       "disposition": "KEEP",
@@ -41996,6 +42006,24 @@
         "inventory/r5-graph-browser-and-registry-verification.json"
       ]
     },
+    "files:lite:frontend/tests/fixtures/sigma-canvas.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
+    },
+    "files:lite:frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
+    },
+    "files:lite:frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
+    },
     "files:lite:frontend/tests/visual/r5-preservation.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
@@ -44279,8 +44307,10 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-layout.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-pagination.spec.ts": {
       "disposition": "MODIFY",
@@ -44289,12 +44319,16 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-selection.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/graph-tooltip.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/historical-archives.spec.ts": {
       "disposition": "KEEP",
@@ -44315,8 +44349,10 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-health.spec.ts": {
       "disposition": "KEEP",
@@ -44378,8 +44414,10 @@
       ]
     },
     "frontend_test_files:community:frontend/tests/visual/graph-canvas.spec.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sigma-interactions-and-snapshots.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/credential_surface_gate.py#run_community_credential_surface_gate": {
       "disposition": "MODIFY",

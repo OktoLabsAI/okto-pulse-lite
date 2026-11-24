@@ -35,6 +35,18 @@ LITE_FRONTEND_ADDITIONS = {
         "K01/K09/K14/K17",
         "Open the shipped Board graph on an explicit disposable runtime and supply reproducible graph response fixtures.",
     ),
+    "frontend/tests/fixtures/sigma-canvas.ts": (
+        "K01/K09/K14/K17",
+        "Read native Sigma positions for real pointer input and share the repeatable graph data with the visual suite.",
+    ),
+    "frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-dark-visual-regression-win32.png": (
+        "K01/K09/A59",
+        "Reference capture of the pinned Community Sigma canvas in dark mode.",
+    ),
+    "frontend/tests/visual/graph-canvas.spec.ts-snapshots/kg-canvas-light-visual-regression-win32.png": (
+        "K01/K09/A59",
+        "Reference capture of the pinned Community Sigma canvas in light mode.",
+    ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
         "K01/A59/A60/A62", "Compare the native desktop and mobile flows and verify About keyboard scrolling in a short viewport.",
     ),
@@ -2642,9 +2654,29 @@ FILE_DELTAS = {
         "K01/K09/K14/K17",
         "Verify independent edge switches and live minimum relevance filtering on the retained Board graph.",
     ),
+    ("community", "frontend/tests/e2e/graph-layout.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Exercise ForceAtlas2 positions and rerun the retained Sigma layout with the normal canvas control.",
+    ),
     ("community", "frontend/tests/e2e/graph-pagination.spec.ts"): (
         "K01/K09/K14/K17",
         "Verify native node-limit refetch and cursor-driven append and deduplication with a reproducible second page.",
+    ),
+    ("community", "frontend/tests/e2e/graph-selection.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Exercise Sigma selection, neighbor highlighting, clearing selection and the native detail panel with actual pointer input.",
+    ),
+    ("community", "frontend/tests/e2e/graph-tooltip.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Exercise the pinned Sigma hover delay, tooltip removal and inline preview with actual pointer input.",
+    ),
+    ("community", "frontend/tests/e2e/kg-canvas-auto-update.spec.ts"): (
+        "K01/K09/K14/K17",
+        "Deliver a controlled commit frame to the real event consumer and verify refetch and the Apply indicator.",
+    ),
+    ("community", "frontend/tests/visual/graph-canvas.spec.ts"): (
+        "K01/K09/K14/K17/A59",
+        "Compare the shipped Sigma canvas in light and dark with matching inputs and fixed ForceAtlas2 iterations.",
     ),
     ("community", "frontend/tests/canvas/delivery-evidence.spec.ts"): (
         "K01/K15/K17/A1-04/A1-05",

@@ -1,89 +1,64 @@
-/**
- * E2E coverage for ts_764e8664 (Sprint 3, card 963dc743):
- *   "Canvas KG atualiza automaticamente após commit".
- *
- * Strategy: stub the SSE endpoint to emit a single `kg.session.committed`
- * event immediately, then stub the subgraph endpoint to return one extra
- * node on the next call. We assert (a) the sync indicator chip never goes
- * to the disconnected state, (b) the new node id appears in the DOM
- * within 2s of the SSE event landing, (c) the indicator returns to the
- * "live" steady state after `markSeen + reload`.
- */
-
+/** The shipped graph refetches in response to the live-event stream (AC-3). */
 import { expect, test } from '@playwright/test';
-
-const BOARD_ID = process.env.E2E_KG_BOARD_ID || 'c167f5f1-8123-4522-918a-36fcca461538';
+import { disposableGraphBoard, fixtureNodes, graphBody, openKnowledgeGraph, routeGraph } from '../fixtures/installed-kg-graph';
 
 test('canvas reacts to a kg.session.committed event within 2s', async ({ page }) => {
-  let subgraphCalls = 0;
-  let sseSent = false;
+  const board = disposableGraphBoard();
+  const eventPath = '/api/v1/kg/boards/' + board + '/events';
+  await page.addInitScript(path => {
+    const streams = new Set<ReadableStreamDefaultController<Uint8Array>>();
+    const nativeFetch = window.fetch.bind(window);
+    const encoder = new TextEncoder();
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), location.href);
+      if (url.origin !== location.origin || url.pathname !== path) return nativeFetch(input, init);
 
-  // Stubbed graph: first call returns one node; second call (post-event)
-  // returns two so we can detect the auto-refresh visually.
-  await page.route('**/api/v1/kg/boards/*/graph*', (route) => {
-    subgraphCalls += 1;
-    const nodes = subgraphCalls === 1
-      ? [{ id: 'node_initial', node_type: 'Decision', title: 'Existing decision' }]
-      : [
-          { id: 'node_initial', node_type: 'Decision', title: 'Existing decision' },
-          { id: 'node_postcommit', node_type: 'Decision', title: 'Brand-new decision' },
-        ];
-    return route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        nodes,
-        edges: [],
-        metadata: {},
-        next_cursor: null,
-      }),
-    });
-  });
-
-  // Stubbed SSE: emit hello, then emit one committed event after 200ms.
-  await page.route('**/api/v1/kg/boards/*/events*', (route) => {
-    if (sseSent) {
-      // For a 2nd call (after the hook re-subscribes following a reload)
-      // just keep the stream alive.
-      return route.fulfill({
-        status: 200,
-        contentType: 'text/event-stream',
-        body: 'event: hello\ndata: {}\n\n',
+      let listener: ReadableStreamDefaultController<Uint8Array>;
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          listener = controller;
+          streams.add(listener);
+          controller.enqueue(encoder.encode('event: hello\ndata: {}\n\n'));
+          init?.signal?.addEventListener('abort', () => {
+            if (streams.delete(listener)) controller.close();
+          }, { once: true });
+        },
+        cancel() {
+          streams.delete(listener);
+        },
       });
-    }
-    sseSent = true;
-    const body =
-      'event: hello\ndata: {}\n\n' +
-      'event: kg.session.committed\n' +
-      'data: ' + JSON.stringify({
-        event_id: 'evt_e2e_1',
-        session_id: 'ses_1',
-        event_type: 'kg.session.committed',
-        created_at: new Date().toISOString(),
-        payload: { node_count: 1 },
-      }) + '\n\n';
-    return route.fulfill({
-      status: 200,
-      contentType: 'text/event-stream',
-      body,
+      document.documentElement.dataset.graphFixtureStreams = String(streams.size);
+      return new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } });
+    };
+    document.addEventListener('graph-fixture-commit', () => {
+      const event = { event_id: 'fixture-commit', session_id: 'fixture-session',
+        event_type: 'kg.session.committed', created_at: new Date().toISOString(), payload: { node_count: 1 } };
+      const frame = 'event: kg.session.committed\ndata: ' + JSON.stringify(event) + '\n\n';
+      for (const stream of streams) stream.enqueue(encoder.encode(frame));
     });
+  }, eventPath);
+  let committed = false;
+  let graphRequests = 0;
+  await routeGraph(page, board, route => {
+    graphRequests++;
+    return route.fulfill({ json: graphBody(fixtureNodes.slice(0, committed ? 2 : 1)) });
   });
 
-  await page.goto(`/boards/${BOARD_ID}/kg`);
+  const graph = await openKnowledgeGraph(page, board);
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 1 nodes' })).toBeVisible();
+  await expect.poll(async () => page.locator('html').getAttribute('data-graph-fixture-streams')).toMatch(/^[2-9]\d*$/);
+  const indicator = graph.getByTestId('kg-sync-indicator');
+  await expect(indicator).toHaveAttribute('data-state', 'live');
+  const before = graphRequests;
 
-  // Initial node is there.
-  await expect(page.locator('text=Existing decision')).toBeVisible({ timeout: 5_000 });
+  committed = true;
+  await page.evaluate(() => document.dispatchEvent(new Event('graph-fixture-commit')));
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 2 nodes' })).toBeVisible({ timeout: 2_000 });
+  expect(graphRequests).toBeGreaterThan(before);
+  await expect(indicator).toHaveAttribute('data-state', 'behind');
+  await expect(indicator).toContainText('1 new commit');
 
-  // The sync indicator should be visible and NOT in the disconnected state.
-  const indicator = page.locator('[data-testid="kg-sync-indicator"]');
-  await expect(indicator).toBeVisible();
-  await expect(indicator).not.toHaveAttribute('data-state', 'disconnected');
-
-  // The hook's debounce is 500ms; allow up to 2s end-to-end for the
-  // auto-refresh to land per the test scenario AC.
-  await expect(page.locator('text=Brand-new decision')).toBeVisible({ timeout: 2_000 });
-
-  // After auto-flush, indicator returns to a live state (or "behind"
-  // briefly if a race surfaced the chip first).
-  await expect(indicator).toBeVisible();
+  await indicator.click();
+  await expect(indicator).toHaveAttribute('data-state', 'live');
+  await expect(graph.getByRole('region', { name: 'Knowledge graph with 2 nodes' })).toBeVisible();
 });
