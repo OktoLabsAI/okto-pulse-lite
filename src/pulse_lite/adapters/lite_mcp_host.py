@@ -30,6 +30,7 @@ from core.application.graph_write_contracts import GuardedWriteError
 from core.kg.interfaces.graph_errors import GraphError
 from core.mcp import get_authenticated_principal_for_mcp
 from core.ports.mcp_trace import McpTraceSink
+from core.ports.spec_planning_manifest import SpecPlanningManifestUnavailable
 from core.ports.traceability import TraceabilityReadError
 from core.repositories import PulseUnitOfWork
 from core.runtime_registry import resolve_unit_of_work_factory
@@ -249,6 +250,8 @@ class _LiteTool(Tool):
             return _error("NOT_FOUND", "The requested item is unavailable.")
         except PermissionDeniedError:
             return _error("POLICY_BLOCKED", "The credential cannot perform this operation.")
+        except SpecPlanningManifestUnavailable as exc:
+            return _error("CONFLICT", "Planning revision authority is unavailable.", reason=exc.code)
         except SpecDependencyOperationError as exc:
             code = _RELATION_ERROR_CODES.get(spec_dependency_error_category(exc))
             if code is None:

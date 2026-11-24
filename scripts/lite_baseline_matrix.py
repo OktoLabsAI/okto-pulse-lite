@@ -1106,6 +1106,10 @@ LITE_MCP_FILE_DELTAS = {
         "save_transition, _submit_validation", "M02/R08/K15/K17",
         "Recover native Spec Validation receipts across lifecycle transitions and classify reused validation keys.",
     ),
+    "src/pulse_lite/inbound/lite_mcp_progress.py": (
+        "next_progress", "M02/R08/K15/K17",
+        "Use the shared Lite transport projection when the native Spec planning revision is unavailable.",
+    ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
         "LiteToolError", "M02/K09/K17/A1-08",
         "Preserve the native Knowledge governance rejection and field issues in Lite MCP.",
@@ -1124,7 +1128,8 @@ LITE_MCP_FILE_DELTAS = {
         "Advertise author-owned comment and Spec evaluation mutations and native Card traceability links. "
         "Dispatch the native consolidated SDLC report and four specialist traceability queries. "
         "Dispatch scoped Q&A filters and choice-comment lookup under pulse_read. "
-        "Dispatch the native direct screen mockup page under pulse_list.",
+        "Dispatch the native direct screen mockup page under pulse_list. "
+        "Project unavailable Spec planning revisions as the same non-retryable error for reads and writes.",
     ),
 }
 LITE_RESOURCE_SAVE_FILE = "src/pulse_lite/inbound/lite_mcp_resources.py"

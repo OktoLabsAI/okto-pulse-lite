@@ -18,7 +18,6 @@ from core.domain.delivery_inventory import delivery_digest
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
 from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
-from core.ports.spec_planning_manifest import SpecPlanningManifestUnavailable
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
@@ -464,8 +463,6 @@ async def next_progress(arguments: dict, actor: ActorContext, uow: CommunityUnit
             )
         except ValidationCycleReadAccessDenied as exc:
             raise PermissionDeniedError(exc.code) from exc
-        except SpecPlanningManifestUnavailable as exc:
-            raise LiteToolError("CONFLICT", exc.code, "Planning revision authority is unavailable.") from exc
         details["validation_cycle"] = project_validation_cycle(cycle)
     if "validation_id" in arguments:
         result = await GetTaskValidationUseCase().execute(

@@ -6,11 +6,13 @@ from fastapi import FastAPI
 from fastmcp import Client
 from httpx import ASGITransport, AsyncClient
 import pytest
+from sqlalchemy import func, select, text
 
 from core.application.use_cases.base import ActorContext
-from core.domain.enums import BugSeverity, CardStatus, CardType
+from core.domain.enums import BugSeverity, CardStatus, CardType, SpecStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.realm import RealmScope
+from core.domain.spec_planning import SpecPlanningManifest
 from core.mcp import server as native_mcp
 from core.models.schemas import project_task_validation_public
 from core.ports.relational_application import register_relational_application_adapter
@@ -21,7 +23,9 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import Board, Card
+from pulse_lite.adapters.sqlalchemy_models import (
+    Board, Card, LiteMutationReceiptRow, Spec, SpecValidationOperationReceiptRow,
+)
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.adapters.sqlalchemy_validation_cycle import CommunitySqlAlchemyValidationCycleReader
 from pulse_lite.api.auth_deps import get_current_principal
@@ -33,6 +37,7 @@ from pulse_lite.inbound.lite_mcp_access import _BOARD_OPERATIONS
 from spec_validation_fixtures import native_validation
 from test_lite_completion import _record_subject
 from test_lite_mcp_spec_children import _draft_spec
+from test_spec_planning_lint_parity import _validation_payload
 
 
 @pytest.fixture
@@ -246,6 +251,95 @@ async def test_spec_validation_cycle_and_history_across_transports(validation_tr
     cycle_result = redacted.structuredContent["validation_cycle"]
     assert "spec_validation" not in cycle_result["visible_sections"]
     assert {"planning_manifest", "submission_fence", "current_result", "previous_results"}.isdisjoint(cycle_result)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(("scope_kind", "scope_id"), [("spec", "spec"), ("board", "work")])
+async def test_spec_validation_fails_closed_without_planning_authority(validation_transports, scope_kind, scope_id):
+    mcp, rest, _, factory, _ = validation_transports
+    async with factory.begin() as session:
+        session.info["realm_scope"] = RealmScope.local()
+        spec = await session.get(Spec, "spec")
+        spec.status = SpecStatus.REVIEW
+        board = await session.get(Board, "work")
+        board.settings = {**board.settings, "require_spec_validation": True}
+        await session.flush()
+        await _record_subject(session, board="work", kind=PolicyEntityType.SPEC, identity="spec", change="seed-review")
+
+    next_args = {"board_id": "work", "target_type": "spec", "target_id": "spec", "validation_cycle": {}}
+    current = await mcp.call_tool_mcp("pulse_next", next_args)
+    assert not current.isError, current.content
+    guide = current.structuredContent
+    cycle = guide["validation_cycle"]
+    fence = cycle["submission_fence"]
+    payload = {
+        **_validation_payload(),
+        "idempotency_key": "missing-planning-authority",
+        "expected_planning_manifest": cycle["planning_manifest"],
+        "expected_spec_version": fence["expected_subject_version"],
+        "expected_validation_edition": fence["expected_validation_edition"],
+        "expected_head_revision": fence["expected_head_revision"],
+    }
+    spec_path = "/api/v1/specs/spec"
+    history = await rest.get(f"{spec_path}/validations")
+    assert history.status_code == 200, history.text
+    assert len(history.json()["validations"]) == 3
+
+    # Simulate lost revision authority in this disposable fixture.
+    async with factory.begin() as session:
+        await session.execute(text("DROP TRIGGER validation_revision_no_delete"))
+        deleted = await session.execute(text(
+            "DELETE FROM validation_source_revisions WHERE scope_kind = :kind AND scope_id = :id"
+        ), {"kind": scope_kind, "id": scope_id})
+        assert deleted.rowcount == 1
+
+    reason = "spec_planning_manifest_unavailable"
+    read = await rest.get(f"{spec_path}/validation-cycle")
+    assert read.status_code == 503, read.text
+    assert read.json() == {"detail": {"error_code": reason, "retryable": False}}
+    native_args = {"board_id": "work", "spec_id": "spec"}
+    expected_native = {
+        "outcome": "error", "error_code": reason, "code": reason,
+        "message": "Planning revision authority is unavailable.", "category": "unavailable", "retryable": False,
+    }
+    native_read = await native_mcp.okto_pulse_get_spec_validation_cycle.fn(**native_args)
+    assert json.loads(native_read) == expected_native
+
+    write = await rest.post(f"{spec_path}/validation", json=payload)
+    assert write.status_code == 503, write.text
+    assert write.json() == {"detail": expected_native}
+    native_payload = {
+        **payload,
+        "expected_planning_manifest": SpecPlanningManifest.model_validate(cycle["planning_manifest"]),
+    }
+    native_write = await native_mcp.okto_pulse_submit_spec_validation.fn(**native_args, **native_payload)
+    assert json.loads(native_write) == expected_native
+
+    lite_read = await mcp.call_tool_mcp("pulse_next", next_args)
+    lite_write = await mcp.call_tool_mcp("pulse_transition", {
+        "board_id": "work", "entity_ref": {"type": "spec", "id": "spec"}, "action": "validate",
+        "request_id": "missing-planning-authority", "expected_revision": guide["transition_revision"],
+        "spec_validation": payload,
+    })
+    remaining_history = await rest.get(f"{spec_path}/validations")
+    assert remaining_history.status_code == 200, remaining_history.text
+    assert remaining_history.json() == history.json()
+    async with factory() as session:
+        session.info["realm_scope"] = RealmScope.local()
+        spec = await session.get(Spec, "spec")
+        assert (spec.status, spec.version, spec.edition, spec.current_validation_id) == (
+            SpecStatus.REVIEW, fence["expected_subject_version"], fence["expected_validation_edition"], "current",
+        )
+        for receipt in (LiteMutationReceiptRow, SpecValidationOperationReceiptRow):
+            assert await session.scalar(select(func.count()).select_from(receipt)) == 0
+
+    for outcome in (lite_read, lite_write):
+        assert outcome.isError
+        assert outcome.structuredContent == {"error": {
+            "code": "CONFLICT", "message": expected_native["message"],
+            "details": {"reason": reason}, "retryable": False,
+        }}, outcome.content
+        assert json.loads(outcome.content[0].text) == outcome.structuredContent
 
 
 @pytest.mark.asyncio
