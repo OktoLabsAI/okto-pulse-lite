@@ -17,6 +17,7 @@ export interface AccessibleTabItem<TId extends string> {
   attention?: boolean;
   disabled?: boolean;
   onActivate?: () => void;
+  testId?: string;
 }
 
 export interface AccessibleTabListProps<TId extends string> {
@@ -26,7 +27,7 @@ export interface AccessibleTabListProps<TId extends string> {
   value: TId;
   onValueChange: (id: TId) => void;
   orientation?: 'horizontal' | 'vertical';
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'board-settings';
   className?: string;
 }
 
@@ -51,14 +52,26 @@ function accessibleTabPanelId(idBase: string, tabId: string): string {
   return `${domToken(idBase)}-${domToken(tabId)}-panel`;
 }
 
-const PRIMARY_SELECTED =
-  'border-blue-500 text-blue-600 dark:text-blue-400';
-const PRIMARY_IDLE =
-  'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300';
-const SECONDARY_SELECTED =
-  'bg-white text-blue-700 shadow-sm dark:bg-surface-700 dark:text-blue-200';
-const SECONDARY_IDLE =
-  'text-surface-500 hover:text-surface-800 dark:text-surface-400 dark:hover:text-surface-100';
+const TAB_STYLES = {
+  primary: {
+    list: 'flex border-b border-gray-200 dark:border-gray-700',
+    tab: 'shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm -mb-px',
+    selected: 'border-blue-500 text-blue-600 dark:text-blue-400',
+    idle: 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300',
+  },
+  secondary: {
+    list: 'inline-flex max-w-full rounded-lg border border-surface-200 bg-surface-50 p-1 dark:border-surface-700 dark:bg-surface-900',
+    tab: 'rounded-md px-3 py-1.5 text-xs',
+    selected: 'bg-white text-blue-700 shadow-sm dark:bg-surface-700 dark:text-blue-200',
+    idle: 'text-surface-500 hover:text-surface-800 dark:text-surface-400 dark:hover:text-surface-100',
+  },
+  'board-settings': {
+    list: 'mb-4 inline-flex rounded-lg border border-gray-200 bg-white p-1 dark:border-gray-800 dark:bg-gray-900',
+    tab: 'rounded-md px-3 py-1.5 text-xs',
+    selected: 'bg-gray-900 text-white dark:bg-white dark:text-gray-900',
+    idle: 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800',
+  },
+};
 
 /**
  * Accessible, controlled tab list with manual activation.
@@ -156,21 +169,15 @@ export function AccessibleTabList<TId extends string>({
     focusItem(enabledItems[nextIndex]);
   };
 
-  const listTone = variant === 'secondary'
-    ? 'inline-flex max-w-full rounded-lg border border-surface-200 bg-surface-50 p-1 dark:border-surface-700 dark:bg-surface-900'
-    : 'flex border-b border-gray-200 dark:border-gray-700';
+  const isBoardSettings = variant === 'board-settings';
+  const styles = TAB_STYLES[variant];
   const orientationClass = orientation === 'vertical'
     ? 'flex-col overflow-y-auto'
     : 'items-center gap-1 overflow-x-auto pb-1';
 
   const tabButtons = items.map((item) => {
         const selected = item.id === value;
-        const primaryTone = selected ? PRIMARY_SELECTED : PRIMARY_IDLE;
-        const secondaryTone = selected ? SECONDARY_SELECTED : SECONDARY_IDLE;
-        const tone = variant === 'secondary' ? secondaryTone : primaryTone;
-        const shape = variant === 'secondary'
-          ? 'rounded-md px-3 py-1.5 text-xs'
-          : 'shrink-0 whitespace-nowrap border-b-2 px-3 py-2 text-sm -mb-px';
+        const tone = selected ? styles.selected : styles.idle;
 
         return (
           <button
@@ -184,6 +191,7 @@ export function AccessibleTabList<TId extends string>({
             role="tab"
             aria-selected={selected}
             aria-controls={accessibleTabPanelId(idBase, item.id)}
+            data-testid={item.testId}
             tabIndex={focusedId === item.id ? 0 : -1}
             disabled={item.disabled}
             onFocus={() => {
@@ -191,7 +199,7 @@ export function AccessibleTabList<TId extends string>({
             }}
             onClick={() => activate(item)}
             onKeyDown={(event) => handleKeyDown(event, item)}
-            className={`flex items-center gap-1.5 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${shape} ${tone}`}
+            className={`flex items-center gap-1.5 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${styles.tab} ${tone}`}
           >
             {item.icon}
             <span>{item.label}</span>
@@ -213,10 +221,10 @@ export function AccessibleTabList<TId extends string>({
         );
       });
 
-  const listClassName =
-    `${listTone} ${orientationClass} ${className}`.trim();
+  const listClassName = [styles.list, isBoardSettings ? '' : orientationClass, className]
+    .filter(Boolean).join(' ');
 
-  if (orientation === 'vertical') {
+  if (orientation === 'vertical' || isBoardSettings) {
     return (
       <div
         role="tablist"

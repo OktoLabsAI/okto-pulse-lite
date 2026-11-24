@@ -2,8 +2,8 @@
   "total_inventory": 30376,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26278,
-    "MODIFY": 4095,
+    "KEEP": 26269,
+    "MODIFY": 4104,
     "REMOVE": 3
   },
   "surfaces": {
@@ -23598,10 +23598,8 @@
       ]
     },
     "files:community:frontend/src/components/shared/AccessibleTabs.tsx": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/ui-preservation-source.json"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:frontend/src/components/shared/ActivityHistoryList.tsx": {
       "disposition": "KEEP",
@@ -149102,19 +149100,19 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabItem:AccessibleTabItem:12": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabList:AccessibleTabList:70": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabListProps:AccessibleTabListProps:22": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabMountStrategy:AccessibleTabMountStrategy:10": {
@@ -149130,19 +149128,19 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_IDLE::56": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_SELECTED::54": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_IDLE::60": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_SELECTED::58": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#<module>::1": {

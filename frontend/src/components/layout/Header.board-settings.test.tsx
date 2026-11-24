@@ -479,6 +479,39 @@ describe('Header Board settings resource automation', () => {
     expect(screen.queryByTestId('settings-default-board-config')).not.toBeInTheDocument();
   });
 
+  it('navigates Board settings tabs with arrows before loading the selected panel', async () => {
+    renderOpenHeader();
+    const boardTab = screen.getByRole('tab', { name: 'Board Config' });
+    const defaultsTab = screen.getByRole('tab', { name: 'Global Default' });
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Close board settings' })).toHaveFocus());
+    act(() => boardTab.focus());
+    fireEvent.keyDown(boardTab, { key: 'ArrowRight' });
+
+    expect(defaultsTab).toHaveFocus();
+    expect(defaultsTab).toHaveAttribute('tabindex', '0');
+    expect(boardTab).toHaveAttribute('tabindex', '-1');
+    expect(boardTab).toHaveAttribute('aria-selected', 'true');
+    expect(apiMock.getActiveDefaultBoardConfig).not.toHaveBeenCalled();
+    const boardPanel = screen.getByRole('tabpanel', { name: 'Board Config' });
+    expect(boardPanel.id).toBe(boardTab.getAttribute('aria-controls'));
+
+    fireEvent.keyDown(defaultsTab, { key: 'Enter' });
+    expect(defaultsTab).toHaveAttribute('aria-selected', 'true');
+    const defaultsPanel = screen.getByRole('tabpanel', { name: 'Global Default' });
+    expect(defaultsPanel.id).toBe(defaultsTab.getAttribute('aria-controls'));
+    expect(await within(defaultsPanel).findByTestId('default-board-config-panel')).toBeVisible();
+
+    fireEvent.keyDown(defaultsTab, { key: 'Home' });
+    expect(boardTab).toHaveFocus();
+    fireEvent.keyDown(boardTab, { key: ' ' });
+    expect(screen.getByRole('tabpanel', { name: 'Board Config' })).toBeVisible();
+    fireEvent.keyDown(boardTab, { key: 'End' });
+    expect(defaultsTab).toHaveFocus();
+    fireEvent.keyDown(defaultsTab, { key: 'ArrowLeft' });
+    expect(boardTab).toHaveFocus();
+    expect(apiMock.updateBoard).not.toHaveBeenCalled();
+  });
+
   it('opens the requested Help section through the typed contextual event', () => {
     boardState.currentBoard = boardWith({});
     render(<Header />);

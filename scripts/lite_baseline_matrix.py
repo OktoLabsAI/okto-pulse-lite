@@ -52,7 +52,7 @@ LITE_FRONTEND_ADDITIONS = {
         "Reference capture of the pinned Community Sigma canvas in light mode.",
     ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
-        "K01/A59/A60/A62", "Compare the native desktop and mobile flows and verify About keyboard scrolling in a short viewport.",
+        "K01/A59/A60/A62", "Compare desktop and mobile flows, verify About scrolling and exercise the Board settings tabs by keyboard.",
     ),
     "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": (
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
@@ -161,6 +161,10 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/shared/AccessibleTabs.tsx": {
+        "<module>", "AccessibleTabItem", "AccessibleTabList", "AccessibleTabListProps",
+        "PRIMARY_IDLE", "PRIMARY_SELECTED", "SECONDARY_IDLE", "SECONDARY_SELECTED",
+    },
     "frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {
         "<module>", "DeliveryReadinessState", "DeliveryReadinessView",
     },
@@ -3803,7 +3807,11 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
     ("community", "frontend/src/components/layout/Header.tsx"): (
         "M03/M08/M13/M14/R02/R04/A1-06/A62",
-        "Display stored Board policies, retain Header keyboard access, fit About to short viewports and remove the former agent preset menu item.",
+        "Display stored Board policies, provide keyboard navigation for the Board settings tabs, fit About to short viewports and remove the former agent preset menu item.",
+    ),
+    ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
+        "K01/A62",
+        "Reuse manual keyboard activation and labelled panels for Board settings, preserving the existing tab styles and other consumers.",
     ),
     ("community", "tests/test_executor_reviewer_handoff.py"): ("M04/M08/R02", "Verify same-agent review and audit history while retaining capability and rework checks."),
     ("community", "tests/test_task_review_currentness.py"): ("M04/M08/R02", "Verify a concurrent policy update governs the persisted reviewer attribution."),
@@ -3833,7 +3841,7 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
         "M08/M13/M14/R04/A1-06/A62",
-        "Verify persisted Board policies, narrow setting updates, About attribution and keyboard navigation with focus return.",
+        "Verify persisted Board policies, narrow setting updates, About attribution, keyboard tab navigation and focus return.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),

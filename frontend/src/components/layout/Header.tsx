@@ -22,6 +22,7 @@ import {
   type HelpSectionId,
 } from '@/components/help';
 import { KnowledgeGraphPage } from '@/components/knowledge';
+import { AccessibleTabList, AccessibleTabPanel } from '@/components/shared/AccessibleTabs';
 import { GrafxBranding } from '@/components/shared/GrafxBranding';
 import { MetricsSettingsPanel } from '@/components/layout/MetricsSettingsPanel';
 import { useCurrentBoard } from '@/store/dashboard';
@@ -129,6 +130,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+  const boardSettingsTabsId = `${menuId}-board-settings`;
   const showHelp = helpOpen ?? localShowHelp;
   const setShowHelp = (open: boolean) => {
     if (helpOpen === undefined) {
@@ -630,43 +632,20 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     </div>
 
                     <div className="modal-body bg-gray-50/70 dark:bg-gray-950/30">
-                      <div
-                        className="mb-4 inline-flex rounded-lg border border-gray-200 bg-white p-1 dark:border-gray-800 dark:bg-gray-900"
-                        role="tablist"
-                        aria-label="Board settings sections"
-                      >
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={boardSettingsTab === 'board'}
-                          data-testid="board-settings-tab-board-config"
-                          onClick={() => setBoardSettingsTab('board')}
-                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                            boardSettingsTab === 'board'
-                              ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
-                              : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
-                          }`}
-                        >
-                          Board Config
-                        </button>
-                        <button
-                          type="button"
-                          role="tab"
-                          aria-selected={boardSettingsTab === 'global'}
-                          data-testid="board-settings-tab-global-default"
-                          onClick={() => setBoardSettingsTab('global')}
-                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                            boardSettingsTab === 'global'
-                              ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
-                              : 'text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800'
-                          }`}
-                        >
-                          Global Default
-                        </button>
-                      </div>
+                      <AccessibleTabList
+                        idBase={boardSettingsTabsId}
+                        ariaLabel="Board settings sections"
+                        variant="board-settings"
+                        items={[
+                          { id: 'board', label: 'Board Config', testId: 'board-settings-tab-board-config' },
+                          { id: 'global', label: 'Global Default', testId: 'board-settings-tab-global-default' },
+                        ]}
+                        value={boardSettingsTab}
+                        onValueChange={setBoardSettingsTab}
+                      />
 
-                      {boardSettingsTab === 'board' && (
-                        <>
+                      <AccessibleTabPanel idBase={boardSettingsTabsId} tabId="board" value={boardSettingsTab} mount="always">
+                        {boardSettingsTab === 'board' && <>
                           <fieldset disabled={!canEditBoard}>
                             <BoardSettingsForm
                               settings={settings}
@@ -683,23 +662,25 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                               }}
                             />
                           )}
-                        </>
-                      )}
+                        </>}
+                      </AccessibleTabPanel>
 
-                      {boardSettingsTab === 'global' && currentBoard?.id && (
-                        <section
-                          className="rounded-lg border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900/40"
-                          data-testid="settings-default-board-config"
-                        >
-                          <DefaultBoardConfigPanel
-                            boardId={currentBoard.id}
-                            onOpenHelp={() => {
-                              setHelpInitialSection('curated-spec-checklist');
-                              setShowHelp(true);
-                            }}
-                          />
-                        </section>
-                      )}
+                      <AccessibleTabPanel idBase={boardSettingsTabsId} tabId="global" value={boardSettingsTab} mount="always">
+                        {boardSettingsTab === 'global' && currentBoard?.id && (
+                          <section
+                            className="rounded-lg border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900/40"
+                            data-testid="settings-default-board-config"
+                          >
+                            <DefaultBoardConfigPanel
+                              boardId={currentBoard.id}
+                              onOpenHelp={() => {
+                                setHelpInitialSection('curated-spec-checklist');
+                                setShowHelp(true);
+                              }}
+                            />
+                          </section>
+                        )}
+                      </AccessibleTabPanel>
                     </div>
 
                     <div className="modal-footer !justify-between">

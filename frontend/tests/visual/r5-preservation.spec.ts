@@ -54,6 +54,54 @@ async function openMenu(page: Page) {
   await expect(page.getByRole('button', { name: 'Help', exact: true })).toBeVisible();
 }
 
+async function verifyBoardSettingsKeyboard(page: Page, variant: string) {
+  const board = page.getByRole('dialog', { name: 'Board', exact: true });
+  const close = board.getByRole('button', { name: 'Close board settings' });
+  const tabs = board.getByRole('tablist', { name: 'Board settings sections' });
+  const config = tabs.getByRole('tab', { name: 'Board Config' });
+  const defaults = tabs.getByRole('tab', { name: 'Global Default' });
+  const defaultConfigPath = '/api/v1/default-board-config/active';
+  const reads: string[] = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === defaultConfigPath) reads.push(request.method());
+  });
+
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(config).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(defaults).toBeFocused();
+  await expect(config).toHaveAttribute('aria-selected', 'true');
+  await expect(config).toHaveAttribute('tabindex', '-1');
+  await expect(board.getByRole('tabpanel', { name: 'Board Config' })).toBeVisible();
+  expect(reads).toEqual([]);
+
+  const activeDefault = page.waitForResponse(response => new URL(response.url()).pathname === defaultConfigPath);
+  await page.keyboard.press('Enter');
+  await expect(defaults).toHaveAttribute('aria-selected', 'true');
+  const panel = board.getByRole('tabpanel', { name: 'Global Default' });
+  await expect(panel.getByTestId('default-board-config-panel')).toBeVisible();
+  expect((await activeDefault).status()).toBe(200);
+  await expect(panel).toHaveAttribute('id', (await defaults.getAttribute('aria-controls'))!);
+  await page.keyboard.press('Tab');
+  await expect(panel).toBeFocused();
+  await capture(page, `${variant}-global-default-keyboard`);
+  await page.keyboard.press('Shift+Tab');
+  await expect(defaults).toBeFocused();
+
+  await page.keyboard.press('Home');
+  await expect(config).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(config).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('End');
+  await expect(defaults).toBeFocused();
+  await page.keyboard.press('ArrowLeft');
+  await expect(config).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(board).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Board and application menu' })).toBeFocused();
+}
+
 async function verifyHelpTopics(page: Page, variant: string) {
   const help = page.getByRole('dialog', { name: 'Help Guide', exact: true });
   const selector = help.getByRole('combobox', { name: 'Help topic' });
@@ -185,10 +233,19 @@ for (const [variant, viewport] of Object.entries(viewports)) {
           await expect(page.getByTestId('board-settings-modal')).toBeVisible();
           await expect(page.getByRole('tab', { name: 'Board Config' })).toBeVisible();
           await capture(page, `${variant}-${panel}`);
+          if (screenshots) {
+            await page.getByRole('tablist', { name: 'Board settings sections' }).screenshot({
+              path: path.join(screenshots, `${variant}-board-tabs.png`), animations: 'disabled',
+            });
+          }
           const policy = page.getByTestId('reviewer-separation-mode');
           await policy.scrollIntoViewIfNeeded();
           await expect(policy).toBeInViewport();
           await capture(page, `${variant}-reviewer-policy`);
+          if (expectLiteHelp) {
+            await page.getByRole('button', { name: 'Close board settings' }).focus();
+            await verifyBoardSettingsKeyboard(page, variant);
+          }
           return;
         } else if (entry === 'About') {
           const product = page.getByRole('heading', { name: 'Okto Pulse', exact: true });
