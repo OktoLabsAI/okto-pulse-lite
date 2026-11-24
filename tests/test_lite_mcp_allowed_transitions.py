@@ -112,8 +112,17 @@ async def test_lite_transition_discovery_preserves_registry_scope_and_policy(tmp
                 expected = json.loads(await legacy.fn(
                     board_id="work", entity_type=kind, entity_id=target_id or "", current_status=current_status or "",
                 ))
-                assert payload["result"] == expected
                 assert AllowedTransitionsResponse.model_validate(expected).model_dump(mode="json") == expected
+                for native, public in zip(expected["allowed_transitions"],
+                                          payload["result"]["allowed_transitions"], strict=True):
+                    reason = native["blocked_reason"]
+                    if reason and reason.startswith("spec_validation_required:"):
+                        public_reason = public["blocked_reason"]
+                        assert public_reason.startswith(reason + " ")
+                        assert "pulse_transition with action=validate" in public_reason
+                        assert "transition_revision as expected_revision" in public_reason
+                        native["blocked_reason"] = public_reason
+                assert payload["result"] == expected
                 return payload
 
             for kind, status in (

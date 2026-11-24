@@ -37,7 +37,7 @@ from core.ports.traceability import TraceabilityReadError
 from core.services.design_system import DesignSystemError
 from pulse_lite.adapters.lite_operational_resources import read_operational_resource
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, public_transition_blocker
 
 
 CARD_TYPE_BY_TARGET = {"task": "normal", "test": "test", "bug": "bug"}
@@ -228,6 +228,9 @@ async def read_allowed_transitions(arguments: dict, actor: ActorContext, uow: Pu
         raise LiteToolError("VALIDATION_ERROR", "invalid_transition_selector", str(exc)) from exc
     model = preview.read_model
     result = model.to_dict()
+    for edge in result["allowed_transitions"]:
+        if edge["blocked_reason"]:
+            edge["blocked_reason"] = public_transition_blocker(edge["blocked_reason"])
     subject = {"type": model.entity_type, "id": model.entity_id} if model.entity_id else {"type": "board", "id": board_id}
     return {"result": result, "revision": delivery_digest(result), "provenance": [subject]}
 

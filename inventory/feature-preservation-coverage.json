@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30376,
+  "total_inventory": 30377,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26264,
-    "MODIFY": 4109,
+    "MODIFY": 4110,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42654,6 +42654,10 @@
       "evidence": [
         "inventory/r5-lite-critical-context-denial-verification.json"
       ]
+    },
+    "files:lite:tests/test_lite_mcp_allowed_transitions.py": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:lite:tests/test_lite_mcp_cards.py": {
       "disposition": "MODIFY",

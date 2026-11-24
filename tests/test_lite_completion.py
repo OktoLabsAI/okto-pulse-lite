@@ -274,17 +274,31 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert not assessment.isError, assessment.content
             assert assessment.structuredContent["state"] == "review"
             revision = assessment.structuredContent["revision"]
-            assert revision == (await guide("spec", "ready-to-start"))["transition_revision"]
+            review_guide = await guide("spec", "ready-to-start")
+            assert revision == review_guide["transition_revision"]
             preview = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
                                  profile="allowed_transitions")
             start_edge = next(edge for edge in preview["result"]["allowed_transitions"]
                               if edge["to_status"] == "in_progress")
             assert start_edge["blocked_reason"].startswith("spec_evaluation_required:")
+            native_preview = await rest.get("/boards/work/allowed-transitions", params={
+                "entity_type": "spec", "entity_id": "ready-to-start",
+            })
+            assert native_preview.status_code == 200, native_preview.text
+            native_edge = next(edge for edge in native_preview.json()["allowed_transitions"]
+                               if edge["to_status"] == "in_progress")
+            assert "okto_pulse_submit_spec_evaluation" in native_edge["blocked_reason"]
+            assert "okto_pulse_submit_spec_evaluation" not in start_edge["blocked_reason"]
+            for text in ("profile=evaluations", "action=submit_evaluation", "expected_revision", "request_id"):
+                assert text in start_edge["blocked_reason"]
+            assert any(item["reason"] == start_edge["blocked_reason"] for item in review_guide["pending"])
+            assert any(item["evaluation_reason"] == start_edge["blocked_reason"] for item in review_guide["gates"])
 
             missing_review = await transition("spec", "ready-to-start", "start", "start-without-review", revision)
             assert missing_review.isError
             assert missing_review.structuredContent["error"]["code"] == "POLICY_BLOCKED"
             assert missing_review.structuredContent["error"]["details"]["reason"] == "spec_evaluation_required"
+            assert "action=submit_evaluation" in missing_review.structuredContent["error"]["message"]
             assert (await guide("spec", "ready-to-start"))["transition_revision"] == revision
             async with factory.begin() as session:
                 spec = await session.get(Spec, "ready-to-start")
@@ -292,12 +306,31 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 assert await session.get(LiteMutationReceiptRow, (
                     "work", "agent", "owner", "pulse_transition", "start-without-review",
                 )) is None
+            evaluations = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
+                                     profile="evaluations")
+            review = await transition("spec", "ready-to-start", "submit_evaluation", "author-evaluation",
+                                      evaluations["revision"], evaluation=decomposition_payload())
+            assert not review.isError, review.content
+            assert review.structuredContent["state"] == "review"
+            author_evaluation = review.structuredContent["spec_evaluation"]["evaluation"]
+            assert author_evaluation["evaluator_id"] == "owner"
+            after_review = await tool("pulse_read", target_type="spec", target_id="ready-to-start",
+                                      profile="allowed_transitions")
+            assert next(edge for edge in after_review["result"]["allowed_transitions"]
+                        if edge["to_status"] == "in_progress")["blocked_reason"] is None
+            async with factory.begin() as session:
                 board = await session.get(Board, "work")
                 board.settings = {**board.settings, "require_spec_validation": True}
             revision = (await guide("spec", "ready-to-start"))["transition_revision"]
 
             blocked_start = await transition("spec", "ready-to-start", "start", "start-from-review", revision)
             assert blocked_start.structuredContent["error"]["details"]["reason"] == "spec_validation_gate_required"
+            technical_message = blocked_start.structuredContent["error"]["message"]
+            for text in ("pulse_next", "validation_cycle", "transition_revision", "action=validate", "spec_validation"):
+                assert text in technical_message
+            technical_guide = await guide("spec", "ready-to-start")
+            assert any(technical_message in item["reason"] for item in technical_guide["pending"])
+            assert any(technical_message in item["evaluation_reason"] for item in technical_guide["gates"])
             native = await rest.post("/specs/ready-to-start/move", json={"status": "in_progress"})
             assert native.status_code == 409
             assert native.json()["detail"]["code"] == "spec_validation_gate_required"
@@ -399,8 +432,9 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 assert [(v["head_revision"], v["reviewer_id"]) for v in spec.validations] == [(1, "owner"), (2, "owner")]
                 assert spec.created_by == "owner"
                 assert [(review["evaluator_id"], review["recommendation"]) for review in spec.evaluations] == [
-                    ("owner", "approve"),
+                    ("owner", "approve"), ("owner", "approve"),
                 ]
+                assert author_evaluation["id"] in {review["id"] for review in spec.evaluations}
                 for request_id in ("native-key-reused", "validated-new-request"):
                     assert await session.get(LiteMutationReceiptRow, (
                         "work", "agent", "owner", "pulse_transition", request_id,

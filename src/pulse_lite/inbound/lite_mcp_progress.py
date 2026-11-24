@@ -23,7 +23,7 @@ from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from pulse_lite.inbound.lite_mcp_context import effective_board_policy
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, public_transition_blocker
 from pulse_lite.inbound.lite_mcp_read import CARD_TYPE_BY_TARGET
 
 
@@ -225,10 +225,11 @@ async def _guide(
         for transition in preview.read_model.allowed_transitions:
             action = f"transition:{transition.to_status}"
             gate_id = f"{target.native_kind}.{transition.to_status}.{transition.gate}"
-            if transition.blocked_reason:
+            blocked_reason = public_transition_blocker(transition.blocked_reason) if transition.blocked_reason else None
+            if blocked_reason:
                 pending.append({
                     "id": gate_id, "kind": "transition_blocked", "source_ref": reference,
-                    "blocking": True, "reason": transition.blocked_reason, "next_action": "resolve_gate",
+                    "blocking": True, "reason": blocked_reason, "next_action": "resolve_gate",
                 })
             elif transition.to_status in _NEXT_STATES and (
                 transition.to_status != "done" or not blockers
@@ -238,7 +239,7 @@ async def _guide(
             gates.append({
                 "id": gate_id, "enabled": gated, "severity": "blocking" if gated else "advisory",
                 "scope": reference, "revision": revision,
-                "evaluation_reason": transition.blocked_reason or (
+                "evaluation_reason": blocked_reason or (
                     "The transition preview allows this edge." if gated else "This edge has no configured gate."
                 ),
                 "result": "fail" if transition.blocked_reason else ("pass" if gated else "skipped"),

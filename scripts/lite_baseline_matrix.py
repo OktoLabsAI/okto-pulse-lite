@@ -1224,8 +1224,8 @@ LITE_FILE_DELTAS = {
         "Use the public Core projections for retained Board, Card and Spec collection reads.",
     ),
     "src/pulse_lite/inbound/lite_mcp_read.py": (
-        "read_board_overview, read_card_detail, read_spec_detail", "M01/M02/K11/K12/K17",
-        "Use the public Core projections for retained detail reads.",
+        "read_board_overview, read_card_detail, read_spec_detail, read_allowed_transitions", "M01/M02/M09/K11/K12/K17",
+        "Use the public Core projections for retained reads and direct agents to the Lite Spec gate operations.",
     ),
     "src/pulse_lite/inbound/lite_mcp_planning_context.py": (
         "read_entity_context", "M01/M02/M09/K11/K12/K17",
@@ -1312,8 +1312,8 @@ LITE_FILE_DELTAS = {
         "Preserve native saturation, structured changes, scenario evidence invalidation and Decision totals in Lite receipts.",
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
-        "save_transition, _apply_move, _submit_validation", "M02/M08/M14/R08/K15/K17",
-        "Recover lifecycle receipts with current access, classify reused native validation keys and preserve the full-context denial audit.",
+        "save_transition, _apply_move, _submit_validation", "M02/M08/M09/M14/R08/K15/K17",
+        "Recover lifecycle receipts with current access, classify reused native validation keys, preserve the full-context denial audit and describe the public Spec gate operations.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": (
         "save_spec_evaluation", "M08/K15",
@@ -1328,20 +1328,24 @@ LITE_FILE_DELTAS = {
         "Verify read-authorized evaluation replay and a single committed response for simultaneous writes on the same revision.",
     ),
     "tests/test_lite_completion.py": (
-        "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M08/M14/K15/A16/A46/A47",
-        "Verify an unavailable Draft transition, equivalent Spec evaluation blocker reasons, admission by the authorized author and exact lifecycle retries.",
+        "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M08/M09/M14/K15/A16/A46/A47",
+        "Verify unavailable Draft transitions, Spec gate remediation through the public operations, admission by the authorized author and exact lifecycle retries.",
+    ),
+    "tests/test_lite_mcp_allowed_transitions.py": (
+        "test_lite_transition_discovery_preserves_registry_scope_and_policy", "M02/M09/K15/K17",
+        "Verify Lite guidance is added to the Spec validation explanation while preserving the native transition result and access rules.",
     ),
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
-        "next_progress, report_progress", "M02/M05/R08/K15/K17",
-        "Project unavailable planning revisions consistently and replay progress after a native Card unlink or relink with the original Spec read fence.",
+        "next_progress, _guide, report_progress", "M02/M05/M09/R08/K15/K17",
+        "Project native gate explanations with Lite operations, preserve planning revisions and replay progress with the original Spec read fence.",
     ),
     "tests/test_lite_mcp_progress.py": (
         "test_report_commits_the_same_guide_as_next_and_preserves_scope", "M05/K15/A46/A47",
         "Exercise exact progress replay after native REST unlink and relink, including typed collisions and current permissions.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
-        "LiteToolError, full_context_denial", "M02/M08/K09/K15/K17/A1-08",
-        "Preserve native Knowledge governance field issues and a sanitized critical-context denial with its durable audit.",
+        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker", "M02/M08/M09/K09/K15/K17/A1-08",
+        "Preserve native Knowledge and critical-context errors and share actionable Spec gate guidance at the public MCP boundary.",
     ),
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, _list, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",

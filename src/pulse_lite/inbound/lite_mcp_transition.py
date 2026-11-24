@@ -26,7 +26,7 @@ from core.ports.spec_validation_receipts import SpecValidationIdempotencyConflic
 from core.services.critical_context_guard import FullContextGuardError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError, full_context_denial
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, full_context_denial, spec_gate_remediation
 from pulse_lite.inbound.lite_mcp_progress import (
     _Target, _accessible_board, _guide, _load_target_entity, _target, transition_revision,
 )
@@ -166,7 +166,10 @@ async def _apply_move(target: _Target, fields: dict, actor: ActorContext, uow: C
     except ValueError as exc:
         reason = getattr(exc, "code", None) or str(exc).split(":", 1)[0]
         reason = reason if isinstance(reason, str) and _ERROR_REASON.fullmatch(reason) else "transition_rejected"
-        raise LiteToolError("POLICY_BLOCKED", reason, "The native lifecycle gate blocked this action.") from exc
+        remediation = spec_gate_remediation(reason)
+        raise LiteToolError(
+            "POLICY_BLOCKED", reason, remediation or "The native lifecycle gate blocked this action.",
+        ) from exc
 
     entity = await _load_target_entity(uow, target.native_kind, identity)
     progress_revision = (

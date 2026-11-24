@@ -9,6 +9,34 @@ if TYPE_CHECKING:
     from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 
 
+_SPEC_VALIDATION_REMEDIATION = (
+    "Call pulse_next for the Spec with validation_cycle.include_planning=true. "
+    "Use transition_revision as expected_revision and build spec_validation from the planning_manifest "
+    "and submission_fence. Call pulse_transition with action=validate and a new request_id."
+)
+_SPEC_GATE_REMEDIATION = {
+    "spec_evaluation_required": (
+        "Call pulse_read with target_type=spec and profile=evaluations. "
+        "Use its revision as expected_revision in pulse_transition with action=submit_evaluation, "
+        "an evaluation payload and a new request_id."
+    ),
+    "spec_validation_gate_required": _SPEC_VALIDATION_REMEDIATION,
+    "spec_validation_required": _SPEC_VALIDATION_REMEDIATION,
+}
+
+
+def spec_gate_remediation(reason: str) -> str | None:
+    return _SPEC_GATE_REMEDIATION.get(reason)
+
+
+def public_transition_blocker(blocked_reason: str) -> str:
+    remediation = spec_gate_remediation(blocked_reason.partition(":")[0])
+    if remediation is None:
+        return blocked_reason
+    explanation = blocked_reason.removesuffix(" Submit an evaluation via okto_pulse_submit_spec_evaluation.")
+    return f"{explanation} {remediation}"
+
+
 class LiteToolError(ValueError):
     def __init__(
         self,
