@@ -158,5 +158,20 @@
       "read_authority_in_all_three_states": true
     },
     "runtime_behavior_reference": "inventory/r5-delivery-accessibility-verification.json"
+  },
+  "responsive_kanban_full_run": {
+    "outcomes": {
+      "passed": 3112
+    },
+    "junit_sha256": "4b21986191134d689dd43a4cf040c47696ff564b2e59586d8979c4f5c67a507b",
+    "suites": 307,
+    "frontend_source_commit": "03e8bae788ba6dde144fcb1369187af2abdd7cc6",
+    "frontend_tree": "189ccbfea83d8a599620e53812046ac6b58d9ab1",
+    "embedded_frontend_tree": "d8f83dab59830b025264fb5c4b9867e4ed13153a",
+    "workers": 2,
+    "test_timeout_ms": 15000,
+    "junit_path": "D:/tmp/r5-board-template-responsive/frontend-full-current.xml",
+    "log_path": "D:/tmp/r5-board-template-responsive/frontend-full-current.log",
+    "log_sha256": "b71c51fabc30ebd0603e003bd28ecd5e869aac08c9e445049d1974ff368942b3"
   }
 }

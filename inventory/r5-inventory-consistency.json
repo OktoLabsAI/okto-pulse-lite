@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "bc91fb70e76e4f9a0726466607e159ef397647995308024cab69a208b019d392",
+  "matrix_sha256": "fb34eb1ac064deeddf88bcd8d83bd40c1ce9f62ed753d0eb5ce9eaa0bed034c5",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,20 +30,20 @@
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 67,
     "addendum_rows": 15,
-    "lite_additions": 87
+    "lite_additions": 88
   },
-  "matrix_rows": 30376,
+  "matrix_rows": 30377,
   "matrix_dispositions": {
     "KEEP": 26264,
-    "MODIFY": 4109,
+    "MODIFY": 4110,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
     "KEEP": 15052,
-    "MODIFY": 1237,
+    "MODIFY": 1238,
     "REMOVE": 3
   },
-  "distinct_evidence_paths": 160,
+  "distinct_evidence_paths": 161,
   "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
   "candidate_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "rows_without_evidence_links": 14084,
@@ -87,7 +87,7 @@
     "linked_declarations": 13189
   },
   "change_matrix_replay": {
-    "classifications_verified": 30376,
+    "classifications_verified": 30377,
     "rest_inventory_classifications_verified": 433,
     "original_authority_or_justification_differences": 41,
     "stale_rest_dispositions_corrected": 39,

@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,376 classified IDs.
+The inventory and coverage index contain the same 30,377 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -2040,6 +2040,9 @@ in a focused run. Its assertion expected the older hook signature. The
 updated test checks that read authorization stays active and modal
 suspension moves through false, true and false. All 13 cases in the
 Kanban file passed after the correction.
+The complete frontend rerun passed all 3,112 tests in 307 files after the
+Kanban test correction. The recorded source and embedded frontend trees
+match this release candidate.
 [Frontend run and Kanban reconciliation](inventory/r5-current-frontend-suite.json).
 
 The Spec transition preview and the Lite MCP write now use the same native
@@ -2053,6 +2056,16 @@ override still enforces its edition fence, and the operator's REST decision
 records the actor and reason. These cases supply direct evidence for the
 qualitative evaluation, state transition and human-control rows.
 [Native gate outcomes verification](inventory/r5-native-gate-outcomes-verification.json).
+
+The public Lite MCP preview, progress guide and transition denial identify
+the available operation for a blocked Spec. The qualitative flow uses the
+evaluation revision from pulse_read. The technical flow uses the transition
+revision and planning fence from pulse_next. Four tests passed on the
+source and on the installed wheel, including the author completing both
+paths and the native REST preview returning its existing diagnostic. The
+installed contract comparison verified 19 public Lite tools, eight resources
+and 463 REST operations.
+[Public Spec gate remediation verification](inventory/r5-public-gate-remediation-verification.json).
 
 The original Header disclosure now exposes its name and expanded state.
 Board, About and Knowledge Graph receive dialog focus and return focus to

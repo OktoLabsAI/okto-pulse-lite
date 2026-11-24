@@ -42546,7 +42546,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
-        "inventory/r5-lite-critical-context-denial-verification.json"
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_list.py": {
@@ -42572,13 +42573,15 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-planning-authority-unavailable.json",
-        "inventory/r5-progress-relink-replay.json"
+        "inventory/r5-progress-relink-replay.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_read.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-f16-public-transport-qualification.json"
+        "inventory/r5-f16-public-transport-qualification.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_relation.py": {
@@ -42639,14 +42642,16 @@
         "tests/test_lite_completion.py",
         "inventory/r5-native-spec-validation-replay.json",
         "inventory/r5-lifecycle-receipt-authority.json",
-        "inventory/r5-lite-critical-context-denial-verification.json"
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "files:lite:tests/test_lite_completion.py": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-lifecycle-receipt-authority.json",
-        "inventory/r5-native-gate-outcomes-verification.json"
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "files:lite:tests/test_lite_lifecycle_transition_transport.py": {
@@ -42657,7 +42662,9 @@
     },
     "files:lite:tests/test_lite_mcp_allowed_transitions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-public-gate-remediation-verification.json"
+      ]
     },
     "files:lite:tests/test_lite_mcp_cards.py": {
       "disposition": "MODIFY",
@@ -49698,7 +49705,8 @@
     "gate_contract:spec_qualitative_evaluation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-gate-outcomes-verification.json"
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "gate_contract:spec_validation": {
@@ -49711,7 +49719,8 @@
         "tests/test_spec_planning_lint_parity.py",
         "tests/test_spec_planning_policy_parity.py",
         "inventory/r5-gate-policy-verification.json",
-        "inventory/r5-checklist-gate-board-settings-verification.json"
+        "inventory/r5-checklist-gate-board-settings-verification.json",
+        "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
     "gate_contract:state_transition": {

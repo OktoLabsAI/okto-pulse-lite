@@ -1,0 +1,131 @@
+{
+  "scope": "Actionable guidance for the required Spec evaluation and technical validation outcomes on public Lite MCP. The paired REST preview checks retention of its native diagnostic.",
+  "authority": [
+    "M02",
+    "M09",
+    "R08",
+    "A16",
+    "A46",
+    "A68"
+  ],
+  "pinned": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "e535b08cb0b426b1f2283952bafbfedad4073689",
+  "previous_commit": "35378d3e68383e7f49f1c2049f48774e4769fcc6",
+  "before": {
+    "reproduction": {
+      "outcomes": {
+        "failure": 1
+      },
+      "junit_sha256": "ebfbcd7c38aa73e7b898f17862519526fbd6094fa787994fd03295b730eb450f",
+      "suites": 1
+    },
+    "observed_public_guidance": "The allowed transition preview told the caller to submit using okto_pulse_submit_spec_evaluation."
+  },
+  "public_surfaces": [
+    "pulse_read with profile=allowed_transitions",
+    "pulse_next gates and pending reason",
+    "pulse_transition typed denial"
+  ],
+  "verified_remediation": {
+    "qualitative_evaluation": {
+      "reason": "spec_evaluation_required",
+      "revision_source": "pulse_read with profile=evaluations",
+      "write": "pulse_transition with action=submit_evaluation and a new request_id",
+      "outcome": "The same authorized author records a qualitative evaluation. The Spec remains in Review and the start edge becomes available."
+    },
+    "technical_validation": {
+      "reason": "spec_validation_gate_required",
+      "read": "pulse_next with validation_cycle.include_planning=true",
+      "revision_source": "pulse_next transition_revision",
+      "write": "pulse_transition with action=validate, a new request_id and spec_validation built from the planning manifest and fence",
+      "outcome": "The existing technical validation cycle applies the current fence. It preserves the qualitative evaluation history."
+    },
+    "native_rest": "The actual REST preview still returns its native qualitative evaluation diagnostic."
+  },
+  "test_suites": {
+    "source_complete_spec_flow": {
+      "outcomes": {
+        "passed": 1
+      },
+      "junit_sha256": "eb0a364760a35c1add9dc7ed5b8042ca04b506936ddd74759c9bec5acfcaf0c5",
+      "suites": 1
+    },
+    "source_compatibility": {
+      "outcomes": {
+        "passed": 3
+      },
+      "junit_sha256": "83069062ebe41e856ce763af8a92feee956760b0fd897be5820038b280c1fbb1",
+      "suites": 1
+    },
+    "external_wheel": {
+      "outcomes": {
+        "passed": 4
+      },
+      "junit_sha256": "8a7f46a7b509bd84201470a9762a0a2c49863a39a32f5220a5ba3a54713e0f55",
+      "suites": 1,
+      "origins": {
+        "core": "D:\\tmp\\r5-public-gate-remediation\\venv\\Lib\\site-packages\\core\\__init__.py",
+        "pulse_lite": "D:\\tmp\\r5-public-gate-remediation\\venv\\Lib\\site-packages\\pulse_lite\\__init__.py"
+      },
+      "cases": [
+        "tests.test_lite_completion::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "tests.test_lite_mcp_allowed_transitions::test_lite_transition_discovery_preserves_registry_scope_and_policy",
+        "tests.test_lite_mcp_progress::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+        "tests.test_lite_mcp_spec_evaluations::test_public_spec_evaluations_preserve_authorship_and_native_history"
+      ]
+    }
+  },
+  "wheel": {
+    "verification": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "cfa13bc0006da5c6e41f2d9775a721e1fc3db92ea72b7a16a827686e67364efc",
+      "wheel_sha256": "b4b99dcdb5f475b6115f775dadce83399752510536f0622a52024766f08896ee",
+      "installed_member_count": 1486
+    },
+    "preceding_sha256": "8b3d10e50a4467eff4edbecbc695a9caae011812c6800f1b9fc3952b040a366a",
+    "changed_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/inbound/lite_mcp_errors.py",
+      "pulse_lite/inbound/lite_mcp_progress.py",
+      "pulse_lite/inbound/lite_mcp_read.py",
+      "pulse_lite/inbound/lite_mcp_transition.py"
+    ],
+    "byte_identical_members": 1482
+  },
+  "public_contracts": {
+    "native_tools": 290,
+    "lite_tools": 19,
+    "lite_resources": 8,
+    "openapi_operations": 463,
+    "sha256": {
+      "lite": "ef8194ab7597dd26f20a59913bfe6a19259b2e25c1f4a405576c9b9120ff7216",
+      "native_tools": "07731c9bd585b0ae80d11b79af4037f9f5b6fd57c8a664b55c735d138cd2b636",
+      "rest": "2cedac696f5dd69d9c30980aa83e1c84beb4aa5b64f950f73b0b066fa994d58e"
+    },
+    "exact_match": true
+  },
+  "f16": {
+    "report_sha256": "62c0e61bc98c1702bce2583e74873524c52fa8013b05bd2e9bd83f375019a733",
+    "ownership_rows": 9860,
+    "zero_budgets": [
+      "import_boundary_baseline",
+      "singleton_baseline",
+      "dependency_temporary_exceptions",
+      "graph_runtime_compatibility",
+      "rebuild_artifact_compatibility",
+      "community_private_reach_ins",
+      "community_adapter_bridges",
+      "af35_relational_residue"
+    ]
+  },
+  "file_audit": {
+    "pinned_files": 5338,
+    "verified_file_reviews": 86,
+    "report_sha256": "e30ab37b6ff09420f70b13e962ac00d210a55397c3a65f65e27fcd267c681663"
+  }
+}
