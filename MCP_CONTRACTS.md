@@ -506,7 +506,10 @@ with a Spec `entity_ref` and `request_id`. Use `action: "submit_evaluation"`
 with the native `evaluation` input, or `action: "delete_evaluation"` with
 the `evaluation_id` of a record you authored. The response provides the
 updated evaluation revision and the current Spec state. An identical retry
-returns the original response. Use `pulse_next` for the current lifecycle gates.
+returns the original response when the caller can still read the Spec and
+its evaluations. Lifecycle receipts also check current target visibility.
+Spec validation receipts require access to the validation record. Use
+`pulse_next` for the current lifecycle gates.
 [Field mappings and transport evidence](inventory/r5-spec-evaluation-transport-parity.json).
 
 ## Planning context
@@ -814,6 +817,8 @@ The write returns lifecycle status, archive state, updated revision and
 references for the entities changed. Archive operations and archive
 restorations record the optional reason. Reopening cancelled work uses
 the native reopen command and adds the optional reason to its activity history.
+Exact retries return the original receipt while the caller can still read
+the target, including an archived root.
 
 The legacy permanent deletes for Cards, Ideations, Refinements, Specs,
 their planning Knowledge entries and Card attachments use the native REST

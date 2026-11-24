@@ -1,3 +1,5 @@
+import asyncio
+
 from fastmcp import Client
 from fastapi import FastAPI
 from httpx import ASGITransport, AsyncClient
@@ -16,7 +18,7 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, Spec
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, LiteMutationReceiptRow, Spec
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api import specs
 from pulse_lite.config import CommunitySettings
@@ -113,13 +115,37 @@ async def test_public_spec_evaluations_preserve_authorship_and_native_history(tm
             assert blocked["error"]["details"]["decision"]["outcome"] == "deny"
             assert first == await call("pulse_read", query)
 
-            wrote = await call("pulse_transition", submit)
+            competing = {
+                **submit, "request_id": "competing-submit",
+                "evaluation": {**opinion, "overall_justification": "A second assessment from the same revision."},
+            }
+            attempts = (submit, competing)
+            replies = await asyncio.gather(*(
+                mcp.call_tool_mcp("pulse_transition", {"board_id": "work", **attempt}) for attempt in attempts
+            ))
+            assert sum(not reply.isError for reply in replies) == 1
+            winner = next(index for index, reply in enumerate(replies) if not reply.isError)
+            wrote = replies[winner].structuredContent
+            rejected = replies[1 - winner].structuredContent["error"]
+            assert (rejected["code"], rejected["details"], rejected["retryable"]) == (
+                "CONFLICT", {"reason": "spec_evaluation_revision_changed"}, True,
+            )
+            submit = attempts[winner]
+            losing_request_id = attempts[1 - winner]["request_id"]
             supported = wrote["spec_evaluation"]
             evaluation = supported["evaluation"]
             assert wrote["state"] == supported["status_before"] == supported["status_after"] == "approved"
             assert supported["state_changed"] is False
             assert (evaluation["evaluator_id"], evaluation["evaluator_type"], evaluation["spec_edition"]) == ("writer", "agent", 2)
             assert evaluation["dimensions"]["granularity"] == {"score": 90, "justification": opinion["granularity_justification"]}
+            assert wrote == await call("pulse_transition", submit)
+            principal = ActorContext(
+                "writer", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read", "spec.entity.read"],
+            )
+            await call("pulse_read", query, "POLICY_BLOCKED")
+            await call("pulse_transition", submit, "POLICY_BLOCKED")
+            principal = actor
             assert wrote == await call("pulse_transition", submit)
             current = await call("pulse_read", {**query, "view": "current", "limit": 1})
             assert current["revision"] == wrote["revision"] != first["revision"]
@@ -159,6 +185,9 @@ async def test_public_spec_evaluations_preserve_authorship_and_native_history(tm
             stored = await session.get(Spec, "spec")
             assert stored.status == SpecStatus.APPROVED
             assert stored.evaluations == [prior]
+            assert await session.get(LiteMutationReceiptRow, (
+                "work", "agent", "writer", "pulse_transition", losing_request_id,
+            )) is None
             audit = (await session.scalars(select(ActivityLog).where(
                 ActivityLog.action == CRITICAL_CONTEXT_DECISION_ACTION, ActivityLog.actor_id == "writer",
             ))).all()

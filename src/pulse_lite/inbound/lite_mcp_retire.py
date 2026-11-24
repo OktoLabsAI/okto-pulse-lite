@@ -88,9 +88,9 @@ async def retire_work(arguments: dict, actor: ActorContext, uow: CommunityUnitOf
         "request_digest": delivery_digest({**arguments, "expected_revision": expected}),
     }
     replay = await uow.lite_progress.recall(**key)
+    target = await _target(board_id, ref["type"], ref["id"], actor, uow, board=board, include_archived=True)
     if replay is not None:
         return replay
-    target = await _target(board_id, ref["type"], ref["id"], actor, uow, board=board, include_archived=True)
     if await transition_revision(target, uow) != expected:
         raise LiteMutationConflict("transition_revision_changed")
 

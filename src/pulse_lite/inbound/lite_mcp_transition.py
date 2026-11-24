@@ -99,10 +99,17 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
         "request_digest": delivery_digest({**arguments, "expected_revision": expected}),
     }
     replay = await uow.lite_progress.recall(**key)
-    if replay is not None:
-        return replay
     evaluation_action = arguments["action"] in {"submit_evaluation", "delete_evaluation"}
-    target = await _target(board_id, ref["type"], ref["id"], actor, uow, board=board, include_archived=evaluation_action)
+    target = await _target(
+        board_id, ref["type"], ref["id"], actor, uow, board=board,
+        include_archived=evaluation_action or replay is not None,
+    )
+    if replay is not None:
+        if evaluation_action:
+            await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
+        elif "spec_validation" in arguments:
+            await require_all(actor, PermissionRequirement("spec.validation.read"), uow=uow, board_id=board_id)
+        return replay
     if evaluation_action:
         response = await save_spec_evaluation(arguments, actor, uow, target)
         uow.lite_progress.remember(**key, response=response)

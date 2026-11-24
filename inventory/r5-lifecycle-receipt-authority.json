@@ -1,0 +1,107 @@
+{
+  "scope": "Exact public lifecycle receipts, current native read grants and optimistic concurrency at one revision. Runtime checks use disposable stores.",
+  "authority": [
+    "M02",
+    "M03",
+    "M14",
+    "K15",
+    "A46",
+    "A47"
+  ],
+  "previous_product_commit": "0296ee76",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_parent": "810208673e5654c3a2f6f58797d7afd775feec54",
+  "candidate_source_git_blobs": {
+    "src/pulse_lite/inbound/lite_mcp_transition.py": "35fd7240dd5304f641aececf295e7e7057760675",
+    "src/pulse_lite/inbound/lite_mcp_retire.py": "edb2074fedcad1a41be8eed2be56f08d0e61660b",
+    "tests/test_lite_mcp_spec_evaluations.py": "ed10f1a17aefb61ec47c6dc1e68e635da0d6c55f",
+    "tests/test_lite_mcp_retire.py": "49daa7261891d46663e0d01c47466bc3b28a0111",
+    "tests/test_lite_completion.py": "1682e18de035ced2835a11f4a681c308d24543bf"
+  },
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "e0c50e1917a3acb43ef588a793a4c439f38b03c0d262e2a2b46749c16f52e8e0",
+    "wheel_sha256": "b5f6ccecebf4ce62db744355ffc6d406f6beb41d5d2c16ac2230427bd852d875",
+    "installed_member_count": 1484,
+    "previous_wheel_sha256": "4874cd0ed788807ac57b66398c20a0ebcf53e4c9978206b714c4905f64c9d1fa",
+    "changed_package_members": [
+      "pulse_lite/inbound/lite_mcp_retire.py",
+      "pulse_lite/inbound/lite_mcp_transition.py"
+    ]
+  },
+  "previous_installed_controls": {
+    "passed": 0,
+    "failed": 3,
+    "junit_sha256": "3b33bde4ca591c7460aedb7bbaf57474b83e45a1225d9d787244dbc61dbaa2c7",
+    "cases": [
+      "test_public_spec_evaluations_preserve_authorship_and_native_history",
+      "test_retire_uses_native_archives_revisions_and_move_gates",
+      "test_lite_completion_uses_current_scope_for_rest_and_mcp"
+    ],
+    "checked_failures": [
+      "The evaluation replay returned its native record after loss of spec.evaluations.read.",
+      "The archive replay returned its saved result after loss of spec.entity.read.",
+      "The validation replay returned its native record after loss of spec.validation.read."
+    ]
+  },
+  "source": {
+    "passed": 5,
+    "failed": 0,
+    "junit_sha256": "eb1563aa3147c77b1de644d9ddda83da79a8e9f6efdd2e8a4865c000af76381b",
+    "cases": [
+      "test_public_spec_evaluations_preserve_authorship_and_native_history",
+      "test_retire_uses_native_archives_revisions_and_move_gates",
+      "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "test_native_message_threads_across_rest_and_lite_mcp",
+      "test_report_commits_the_same_guide_as_next_and_preserves_scope"
+    ]
+  },
+  "installed_outside_checkout": {
+    "passed": 10,
+    "failed": 0,
+    "junit_sha256": "33c4a446274c5d17016bf1549f985829f910d323d87897dce2008e88151f0bf0",
+    "cases": [
+      "test_public_spec_evaluations_preserve_authorship_and_native_history",
+      "test_retire_uses_native_archives_revisions_and_move_gates",
+      "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+      "test_native_message_threads_across_rest_and_lite_mcp",
+      "test_report_commits_the_same_guide_as_next_and_preserves_scope",
+      "test_lite_admission_saturation_uses_the_public_error_contract",
+      "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+      "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+      "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+      "test_lite_resource_list_uses_the_workspace_resolver_and_revision"
+    ]
+  },
+  "previous_receipts_replayed_in_copies": {
+    "evaluation": {
+      "previous_fixture_sha256": "bee03dd07fdd3a42c25aed6f45d9e20b50eb119b191fc3936afb1effe7aa84f0",
+      "exact_prior_request_digest": "f91c455632a9263ab0c94479b8c90d3cd6c3eeae83a45b764ee05cb530a74219",
+      "verified_existing_receipt": true,
+      "denied_with_reduced_read_access": true,
+      "read_only_staff_can_replay": true,
+      "receipt_spec_and_event_projection_unchanged": true,
+      "old_disposable_fixture_unchanged": true
+    },
+    "archive": {
+      "previous_fixture_sha256": "0b88db1e963e189451a7d961a007df6e4eab1266cb79af0d5eb0cacafdffc968",
+      "exact_prior_request_digest": "35408754ea9562bde4fcc253173cbe5022ca6c62be25a4d56cd37828dfb5c1a1",
+      "verified_existing_receipt": true,
+      "denied_with_reduced_read_access": true,
+      "read_only_staff_can_replay": true,
+      "receipt_spec_and_event_projection_unchanged": true,
+      "old_disposable_fixture_unchanged": true
+    }
+  },
+  "verified_on_candidate": [
+    "Lifecycle transition and retirement retries check current target visibility, including archived roots.",
+    "Evaluation and Spec validation receipts require current permission to read their corresponding records.",
+    "The original read-authorized caller receives the exact stored response. Archive recovery works with read-only grants.",
+    "Two different evaluation submissions with the same expected revision yield one durable write and one retryable spec_evaluation_revision_changed conflict.",
+    "Two archive submissions with the same Story revision yield one durable write and one retryable transition_revision_changed conflict.",
+    "Both rejected competitors leave no receipt. The winning Story reason appears in its activity history."
+  ]
+}

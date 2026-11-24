@@ -335,6 +335,16 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert not validated.isError, validated.content
             assert validated.structuredContent["state"] == "validated"
             assert validated.structuredContent["spec_validation"]["planning_result"] == "ready"
+            original_actor = agents["work"]
+            agents["work"] = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=[flag for flag in permissions if flag != "spec.validation.read"],
+            )
+            denied_replay = await transition("spec", "ready-to-start", "validate", "current-quality", current_revision,
+                                             spec_validation=current_validation)
+            assert denied_replay.isError
+            assert denied_replay.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            agents["work"] = original_actor
             recovered = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
                                          validated.structuredContent["revision"], spec_validation=current_validation)
             assert {
@@ -432,6 +442,12 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert resumed.structuredContent["state"] == "in_progress"
             assert resumed.structuredContent["revision"] != before["transition_revision"]
             assert (await transition("task", "task", "block", "hold", before["transition_revision"])).structuredContent == held.structuredContent
+            agents["work"] = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=["board.read"],
+            )
+            denied_move = await transition("task", "task", "block", "hold", before["transition_revision"])
+            assert denied_move.isError and denied_move.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            agents["work"] = original_actor
             reused = await transition("task", "task", "complete", "hold", before["transition_revision"])
             assert reused.structuredContent["error"]["details"]["reason"] == "request_id_reused"
             same_state_old_revision = await transition("task", "task", "block", "old-hold", before["transition_revision"])

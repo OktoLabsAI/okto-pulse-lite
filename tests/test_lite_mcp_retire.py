@@ -19,7 +19,7 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_database import configure_community_database
-from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, Card, Spec, Story, Topic
+from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Board, Card, LiteMutationReceiptRow, Spec, Story, Topic
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api import boards
 from pulse_lite.config import CommunitySettings
@@ -117,6 +117,16 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
             }
             assert (await lifecycle("tree-test", "card"))["result"]["archived"]
             assert archived["revision"] == (await lifecycle("spec", "spec"))["revision"]
+            current_actor = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local", permissions=["board.read"],
+            )
+            await tool("pulse_retire", **archive, error="POLICY_BLOCKED")
+            current_actor = ActorContext(
+                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                permissions=["board.read", "spec.entity.read"],
+            )
+            assert archived == await tool("pulse_retire", **archive)
+            current_actor = owner
             stale = await tool("pulse_retire", entity_ref=root, action="restore", request_id="stale",
                                expected_revision=first["revision"], error="CONFLICT")
             assert stale["reason"] == "transition_revision_changed"
@@ -176,8 +186,22 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
 
             story = {"id": "story", "type": "story"}
             story_revision = (await lifecycle("story", "story"))["revision"]
-            story_archive = await tool("pulse_retire", entity_ref=story, action="archive", request_id="story-archive",
-                                       expected_revision=story_revision, reason="File the intake.")
+            first_archive = {"entity_ref": story, "action": "archive", "request_id": "story-archive",
+                             "expected_revision": story_revision, "reason": "File the intake."}
+            competing_archive = {**first_archive, "request_id": "competing-archive", "reason": "Close the old intake."}
+            actions = (first_archive, competing_archive)
+            outcomes = await asyncio.gather(*(
+                client.call_tool_mcp("pulse_retire", {"board_id": "work", **action}) for action in actions
+            ))
+            assert sum(not outcome.isError for outcome in outcomes) == 1
+            winner = next(index for index, outcome in enumerate(outcomes) if not outcome.isError)
+            story_archive = outcomes[winner].structuredContent
+            rejected = outcomes[1 - winner].structuredContent["error"]
+            assert (rejected["code"], rejected["details"], rejected["retryable"]) == (
+                "CONFLICT", {"reason": "transition_revision_changed"}, True,
+            )
+            assert story_archive == await tool("pulse_retire", **actions[winner])
+            losing_archive_id = actions[1 - winner]["request_id"]
             assert story_archive["impacts"] == [story]
             assert (await lifecycle("story", "story"))["result"]["archived"]
             story_restore = await tool("pulse_retire", entity_ref=story, action="restore", request_id="story-restore",
@@ -220,11 +244,14 @@ async def test_retire_uses_native_archives_revisions_and_move_gates(tmp_path, mo
                 assert not (await session.get(Spec, "foreign")).archived
                 assert not (await session.get(Card, "foreign-child")).archived
                 assert (await session.get(Card, "tree-task")).spec_id == "spec"
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_retire", losing_archive_id,
+                )) is None
                 logs = (await session.scalars(select(ActivityLog).where(
                     ActivityLog.action.in_(("tree_archived", "tree_restored", "story_archived", "work_restored")),
                 ))).all()
                 assert {log.details["reason"] for log in logs if "reason" in log.details} == {
-                    "This scope was replaced.", "Resume this scope.", "File the intake.", "Resume the task.",
+                    "This scope was replaced.", "Resume this scope.", actions[winner]["reason"], "Resume the task.",
                 }
     finally:
         await runtime.engine.dispose()

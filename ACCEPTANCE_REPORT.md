@@ -54,7 +54,7 @@ The installed and restored Board graph catalogs match the tagged catalog at
 verified 11 Global Discovery tables and four embedding spaces after a full
 backup and restore. [Installed storage checks](inventory/r5-a92-installed-storage.json).
 
-The inventory and coverage index contain the same 30,360 classified IDs.
+The inventory and coverage index contain the same 30,363 classified IDs.
 CI regenerates the matrix classifications and checks each disposition,
 authority and justification. The REST inventory now agrees with the matrix
 on all 433 tagged registrations, including the 39 rows with stale dispositions.
@@ -1081,12 +1081,21 @@ schema bytes. Six source tests and nine tests on the wheel installed
 outside the checkout passed.
 [Conversation replay evidence](inventory/r5-message-replay-authority.json).
 
-The current wheel passed 35 MCP and completion cases outside the checkout.
+The wheel at `6ab0d569` passed 35 MCP and completion cases outside the checkout.
 Three independent processes imported the installed package and exercised
 the native storage fixtures. The retained adapter import-boundary check
 also passed on the current source. A46 and A47 remain partial across all
 entry points.
 [Current installed MCP suite](inventory/r5-current-installed-mcp-suite.json).
+
+The previous wheel returned saved evaluation, validation and archive
+results after the test credential lost the corresponding read permission.
+The current transition and retirement handlers check that access before
+returning the original receipt. In the evaluation and Story archive races,
+only the winner committed a result and a receipt. Five source cases and
+ten installed cases passed. An evaluation and an archive receipt from the
+previous wheel replayed exactly in separate disposable database copies.
+[Lifecycle receipt and concurrency evidence](inventory/r5-lifecycle-receipt-authority.json).
 
 The architecture and mockup comparison covers 16 legacy operations. Lite
 retains empty architecture and screen placeholders, direct mockup filters

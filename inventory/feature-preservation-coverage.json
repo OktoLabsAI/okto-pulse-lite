@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30360,
+  "total_inventory": 30363,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26361,
-    "MODIFY": 3996,
+    "MODIFY": 3999,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42300,7 +42300,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_retire.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-authoring-retirement-transport-parity.json"
+        "inventory/r5-authoring-retirement-transport-parity.json",
+        "inventory/r5-lifecycle-receipt-authority.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_spec_children.py": {
@@ -42325,7 +42326,14 @@
       "disposition": "MODIFY",
       "evidence": [
         "tests/test_lite_completion.py",
-        "inventory/r5-native-spec-validation-replay.json"
+        "inventory/r5-native-spec-validation-replay.json",
+        "inventory/r5-lifecycle-receipt-authority.json"
+      ]
+    },
+    "files:lite:tests/test_lite_completion.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lifecycle-receipt-authority.json"
       ]
     },
     "files:lite:tests/test_lite_mcp_messages.py": {
@@ -42338,6 +42346,18 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-progress-relink-replay.json"
+      ]
+    },
+    "files:lite:tests/test_lite_mcp_retire.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lifecycle-receipt-authority.json"
+      ]
+    },
+    "files:lite:tests/test_lite_mcp_spec_evaluations.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-lifecycle-receipt-authority.json"
       ]
     },
     "frontend_test_files:community:frontend/explore.spec.ts": {

@@ -1144,8 +1144,12 @@ LITE_FILE_DELTAS = {
         "Verify exact conversation replay with current read access and reject a competing edit at the same thread revision.",
     ),
     "src/pulse_lite/inbound/lite_mcp_retire.py": (
-        "retire_work", "M02/M03/R08/K05/K15/K17",
-        "Dispatch native archive restoration when a planning root is active and descendants remain archived.",
+        "retire_work", "M02/M03/M14/R08/K05/K15/K17",
+        "Dispatch native archive restoration and check current target visibility before returning a receipt.",
+    ),
+    "tests/test_lite_mcp_retire.py": (
+        "test_retire_uses_native_archives_revisions_and_move_gates", "M02/M14/K15/A46/A47",
+        "Verify current target visibility on archive retry and a single winner between archive writes sharing a revision.",
     ),
     "src/pulse_lite/inbound/lite_mcp_traceability.py": (
         "read_traceability", "M02/R08/K05/K15/K17/A1-11",
@@ -1164,8 +1168,16 @@ LITE_FILE_DELTAS = {
         "Preserve native saturation, structured changes, scenario evidence invalidation and Decision totals in Lite receipts.",
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
-        "save_transition, _submit_validation", "M02/R08/K15/K17",
-        "Recover native Spec Validation receipts across lifecycle transitions and classify reused validation keys.",
+        "save_transition, _submit_validation", "M02/M14/R08/K15/K17",
+        "Recover lifecycle receipts with current target and review access and classify reused native validation keys.",
+    ),
+    "tests/test_lite_mcp_spec_evaluations.py": (
+        "test_public_spec_evaluations_preserve_authorship_and_native_history", "M02/M14/K15/A46/A47",
+        "Verify read-authorized evaluation replay and a single committed response for simultaneous writes on the same revision.",
+    ),
+    "tests/test_lite_completion.py": (
+        "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M14/K15/A46/A47",
+        "Verify current target and native validation read access on exact lifecycle retries.",
     ),
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
         "next_progress, report_progress", "M02/M05/R08/K15/K17",
