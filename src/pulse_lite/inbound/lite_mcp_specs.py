@@ -18,7 +18,6 @@ from core.models.schemas import SpecCreate, SpecUpdate
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.effective_resource_propagation import ResourceLineageResolutionError, ResourcePropagationError
 from core.services.knowledge_propagation import KnowledgePropagationServiceError
-from core.services.spec_planning_readiness import _COVERAGE_READ_PERMISSIONS
 from core.application.errors import SpecLineagePreflightError
 from pulse_lite.adapters.sqlalchemy_lite_progress import LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -36,10 +35,12 @@ _COVERAGE_FIELDS = {
 _FIELD_PERMISSIONS = {"labels": "label", "assignee_id": "assign"}
 _STALE_NATIVE_REASONS = {"spec_version_conflict", "scenario_snapshot_conflict", "mockup_snapshot_conflict"}
 _CARD_LINK_COLLECTIONS = {field for _, field in COLLECTIONS} | {"test_scenarios"}
-_VALIDATION_RECEIPT_READS = {
+_LEGACY_VALIDATION_RECEIPT_READS = {
     "spec.evaluations.read", "spec.architecture.read", "spec.entity.read", "guidelines.waiver.read",
     *(permission for _, permission in _SPEC_SECTION_PERMISSIONS),
-    *(permission for flags in _COVERAGE_READ_PERMISSIONS.values() for permission in flags),
+    "spec.tests.read", "spec.rules.read", "spec.contracts.read", "spec.integration_requirements.read",
+    "spec.observability_requirements.read", "card.entity.read",
+    "code_traceability.evidence.read", "code_traceability.investigation.read",
 }
 _VALIDATION_NEXT_ACTIONS = {
     "submit_spec_validation": "spec.validation.submit",
@@ -115,7 +116,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
         else:
             # Earlier receipts did not record which native components were
             # visible. Use the full read scope for their historical summary.
-            fallback = _VALIDATION_RECEIPT_READS
+            fallback = _LEGACY_VALIDATION_RECEIPT_READS
         permissions = set(response.pop(_VALIDATION_RECEIPT_ACCESS, fallback))
         next_action_permission = _VALIDATION_NEXT_ACTIONS.get(summary["next_action"])
         if next_action_permission is not None:
@@ -209,7 +210,7 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
 
     def can(permission: str) -> bool:
         allowed = decide_authorization(actor, _requirement(permission, spec["status"])).allowed
-        if allowed and permission in _VALIDATION_RECEIPT_READS:
+        if allowed and permission.endswith(".read"):
             validation_reads.add(permission)
         return allowed
 

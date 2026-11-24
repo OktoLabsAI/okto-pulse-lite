@@ -277,6 +277,14 @@ The focused Core suite passed 48 cases in source and 48 in the installed
 wheel, including the existing Amendment coverage confirmation through REST.
 [Native manifest and regression evidence](inventory/r5-native-manifest-regeneration.json).
 
+The installed release F16 check rejected the previous and current wheels.
+Spec receipt replay now applies the same 16 historical read permissions
+without importing a private Core constant. Three Spec authoring cases passed
+in source and three passed in the installed wheel. The full report still
+flags nine import ownership violations, adapter provenance, nonzero
+transitional budgets and outdated README matrices.
+[Installed F16 evidence](inventory/r5-installed-f16-boundary.json).
+
 The deterministic worker now applies the shared native ID validator while it
 indexes decisions for supersedence. All 11 malformed inputs in the installed
 comparison returned `spec_child_identity_required`. Four valid projections

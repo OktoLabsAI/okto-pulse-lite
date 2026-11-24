@@ -1,0 +1,311 @@
+{
+  "scope": "Run the installed release F16 checker and remove the newly introduced private import from Spec receipt replay.",
+  "previous_source_commit": "4f40876d52279ac466055868139063c5f74aa1ea",
+  "source_parent": "aa348c40de8f012543b648beb59d5aac53e0ed1f",
+  "previous_wheel_sha256": "be82be8d0c93942518fb15fb417b92fdb5a163c22a9b346e8f65fec5810fae68",
+  "candidate_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1480,
+    "payload_sha256": "6f926f4a591f64e09710a58e23939752bd4b5d01667ef396e06ed8b288d1abff",
+    "wheel_sha256": "8d642c1e8a5ac1e891666de61313effdb82f7fba549b2154d09d77b49193877b",
+    "installed_member_count": 1484,
+    "changed_wheel_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/inbound/lite_mcp_specs.py"
+    ]
+  },
+  "before": {
+    "report_sha256": "2cebdaf52d52b6424367006b547c6a4da8cbb1cf83a1978919221869c4f6334b",
+    "ok": false,
+    "ownership_rows": 9833,
+    "findings": [
+      {
+        "code": "community_adapter_provenance_violations",
+        "detail": "46 unresolved item(s).",
+        "location": "violations",
+        "surface": "community_adapter_provenance"
+      },
+      {
+        "code": "community_import_boundary_baseline_violations",
+        "detail": "1 unresolved item(s).",
+        "location": "baseline_violations",
+        "surface": "community_import_boundary"
+      },
+      {
+        "code": "community_import_boundary_violations",
+        "detail": "10 unresolved item(s).",
+        "location": "violations",
+        "surface": "community_import_boundary"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.kg.query_response_budget:KGNaturalQueryBoundaryGuard,round_kg_numbers is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/api/kg_agent_workflows.py:37",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.mcp.server:native_board_page_command,project_native_api_contracts,project_native_board_page,project_native_business_rules,project_native_card_list,project_native_test_scenarios is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_list.py:32",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.mcp.server:read_native_card_context,read_native_ideation_context,read_native_refinement_context,read_native_spec_context is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_planning_context.py:9",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.mcp.server:project_native_board_overview,project_native_card_detail,project_native_spec_detail is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_read.py:28",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.application.use_cases.spec_dependencies:AddSpecDependencyCommand,AddSpecDependencyUseCase,RemoveSpecDependencyCommand,RemoveSpecDependencyUseCase,_actor_type is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_relation.py:8",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.knowledge_governance_projection:serialize_knowledge_base is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_resources.py:58",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.critical_context_guard:FullContextGuardError is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py:11",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.spec_planning_readiness:_COVERAGE_READ_PERMISSIONS is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_specs.py:21",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.card_operational_freeze:require_card_operational_mutation_allowed is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_task_links.py:14",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.card_traceability:TRACEABILITY_TARGET_FIELDS,TraceabilityTargetNotFoundError is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_task_links.py:15",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "transitional_budget_nonzero",
+        "detail": "Observed 45; terminal limit is 0.",
+        "location": "community_adapter_bridges",
+        "surface": "budget"
+      },
+      {
+        "code": "transitional_budget_nonzero",
+        "detail": "Observed 5; terminal limit is 0.",
+        "location": "community_private_reach_ins",
+        "surface": "budget"
+      }
+    ],
+    "documentation_findings": [
+      {
+        "code": "readme_closure_matrix_mismatch",
+        "detail": "README F16 matrix differs from the executable closure report.",
+        "location": "core README",
+        "surface": "documentation"
+      },
+      {
+        "code": "readme_closure_matrix_mismatch",
+        "detail": "README F16 matrix differs from the executable closure report.",
+        "location": "community README",
+        "surface": "documentation"
+      }
+    ],
+    "nonzero_budgets": [
+      {
+        "current": 5,
+        "expires_on": null,
+        "implementation_card_id": "675c43ee-7d91-4cc3-8f87-44eeb293f90c",
+        "key": "community_private_reach_ins",
+        "limit": 0,
+        "ok": false,
+        "removal_criterion": "Remove every community_private_reach_ins allowance before F16 completion."
+      },
+      {
+        "current": 45,
+        "expires_on": null,
+        "implementation_card_id": "675c43ee-7d91-4cc3-8f87-44eeb293f90c",
+        "key": "community_adapter_bridges",
+        "limit": 0,
+        "ok": false,
+        "removal_criterion": "Remove every community_adapter_bridges allowance before F16 completion."
+      }
+    ]
+  },
+  "after": {
+    "report_sha256": "fd1882d78671802a4cdd459000ce4f9e397b3929431268cef15f947415fdc831",
+    "ok": false,
+    "ownership_rows": 9832,
+    "findings": [
+      {
+        "code": "community_adapter_provenance_violations",
+        "detail": "44 unresolved item(s).",
+        "location": "violations",
+        "surface": "community_adapter_provenance"
+      },
+      {
+        "code": "community_import_boundary_baseline_violations",
+        "detail": "1 unresolved item(s).",
+        "location": "baseline_violations",
+        "surface": "community_import_boundary"
+      },
+      {
+        "code": "community_import_boundary_violations",
+        "detail": "9 unresolved item(s).",
+        "location": "violations",
+        "surface": "community_import_boundary"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.kg.query_response_budget:KGNaturalQueryBoundaryGuard,round_kg_numbers is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/api/kg_agent_workflows.py:37",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.mcp.server:native_board_page_command,project_native_api_contracts,project_native_board_page,project_native_business_rules,project_native_card_list,project_native_test_scenarios is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_list.py:32",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.mcp.server:read_native_card_context,read_native_ideation_context,read_native_refinement_context,read_native_spec_context is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_planning_context.py:9",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.mcp.server:project_native_board_overview,project_native_card_detail,project_native_spec_detail is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_read.py:28",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.application.use_cases.spec_dependencies:AddSpecDependencyCommand,AddSpecDependencyUseCase,RemoveSpecDependencyCommand,RemoveSpecDependencyUseCase,_actor_type is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_relation.py:8",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.knowledge_governance_projection:serialize_knowledge_base is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_resources.py:58",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.critical_context_guard:FullContextGuardError is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py:11",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.card_operational_freeze:require_card_operational_mutation_allowed is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_task_links.py:14",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "ownership_row_blocking",
+        "detail": "core.services.card_traceability:TRACEABILITY_TARGET_FIELDS,TraceabilityTargetNotFoundError is classified as ungoverned_private_reach_in.",
+        "location": "src/pulse_lite/inbound/lite_mcp_task_links.py:15",
+        "surface": "community_to_core_import"
+      },
+      {
+        "code": "transitional_budget_nonzero",
+        "detail": "Observed 43; terminal limit is 0.",
+        "location": "community_adapter_bridges",
+        "surface": "budget"
+      },
+      {
+        "code": "transitional_budget_nonzero",
+        "detail": "Observed 4; terminal limit is 0.",
+        "location": "community_private_reach_ins",
+        "surface": "budget"
+      }
+    ],
+    "documentation_findings": [
+      {
+        "code": "readme_closure_matrix_mismatch",
+        "detail": "README F16 matrix differs from the executable closure report.",
+        "location": "core README",
+        "surface": "documentation"
+      },
+      {
+        "code": "readme_closure_matrix_mismatch",
+        "detail": "README F16 matrix differs from the executable closure report.",
+        "location": "community README",
+        "surface": "documentation"
+      }
+    ],
+    "nonzero_budgets": [
+      {
+        "current": 4,
+        "expires_on": null,
+        "implementation_card_id": "675c43ee-7d91-4cc3-8f87-44eeb293f90c",
+        "key": "community_private_reach_ins",
+        "limit": 0,
+        "ok": false,
+        "removal_criterion": "Remove every community_private_reach_ins allowance before F16 completion."
+      },
+      {
+        "current": 43,
+        "expires_on": null,
+        "implementation_card_id": "675c43ee-7d91-4cc3-8f87-44eeb293f90c",
+        "key": "community_adapter_bridges",
+        "limit": 0,
+        "ok": false,
+        "removal_criterion": "Remove every community_adapter_bridges allowance before F16 completion."
+      }
+    ]
+  },
+  "legacy_validation_receipt_read_permissions_unchanged": [
+    "card.entity.read",
+    "code_traceability.evidence.read",
+    "code_traceability.investigation.read",
+    "guidelines.assessments.read",
+    "guidelines.waiver.read",
+    "spec.architecture.read",
+    "spec.checklist.read",
+    "spec.contracts.read",
+    "spec.entity.read",
+    "spec.evaluations.read",
+    "spec.integration_requirements.read",
+    "spec.observability_requirements.read",
+    "spec.quality.read",
+    "spec.rules.read",
+    "spec.tests.read",
+    "spec.validation.read"
+  ],
+  "source_spec_save_and_child_tests": {
+    "passed": 3,
+    "junit_sha256": "4846d787dbe6cd9e522d82f5867df0812263f69179ee88146dccbf810a17df15",
+    "cases": [
+      "test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+      "test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+      "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+    ]
+  },
+  "installed_spec_save_and_child_tests": {
+    "passed": 3,
+    "junit_sha256": "ac3ea8366fc0e406ac9db881325ba32b3ef8ffc9e6b6e32ad2673a7521a66d30",
+    "cases": [
+      "test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+      "test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+      "test_spec_save_preserves_native_authoring_and_snapshot_fences"
+    ]
+  },
+  "remaining": "The release gate still reports import ownership, adapter provenance, nonzero transitional budgets and README findings."
+}
