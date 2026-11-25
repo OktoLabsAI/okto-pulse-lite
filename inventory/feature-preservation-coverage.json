@@ -71744,27 +71744,39 @@
     },
     "resource_candidates:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/GuidelinesPanel.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": {
       "disposition": "KEEP",
@@ -71774,7 +71786,9 @@
     },
     "resource_candidates:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts": {
       "disposition": "KEEP",
@@ -129520,7 +129534,9 @@
     },
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-pipeline-release-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_decision_digest_carries_graph_layer": {
       "disposition": "KEEP",
@@ -155834,7 +155850,9 @@
     },
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-pipeline-release-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts3_persistent_failure_stays_visible": {
       "disposition": "KEEP",
@@ -155922,7 +155940,9 @@
     },
     "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-pipeline-release-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_runtime_composition_03.py#test_composition_module_is_composition_layer": {
       "disposition": "KEEP",
@@ -168530,7 +168550,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#AdoptedGuidelineBindingAuthority:AdoptedGuidelineBindingAuthority:75": {
       "disposition": "KEEP",
@@ -168552,15 +168574,21 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:GuidelineImpactDialog:307": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialog:default:1462": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#GuidelineImpactDialogProps:GuidelineImpactDialogProps:84": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#ImpactItemRow::145": {
       "disposition": "KEEP",
@@ -168570,7 +168598,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#MetricOverrideCard::232": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#RevisionState::55": {
       "disposition": "KEEP",
@@ -168580,7 +168610,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#AGGREGATE_KEYS::30": {
       "disposition": "KEEP",
@@ -168620,7 +168652,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#GuidelinePolicyTransfer:GuidelinePolicyTransfer:1164": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx#GuidelinePolicyTransferProps::15": {
       "disposition": "KEEP",
@@ -168738,7 +168772,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#AdoptedGuidelineRevision:AdoptedGuidelineRevision:61": {
       "disposition": "KEEP",
@@ -168748,7 +168784,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditorProps:GuidelineRevisionEditorProps:73": {
       "disposition": "MODIFY",
@@ -168786,11 +168824,15 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SemanticMetricCard::185": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SystemConfidenceCard::128": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
@@ -168834,11 +168876,15 @@
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -168848,15 +168894,21 @@
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#ENVELOPE::46": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx#METRIC::56": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts#<module>::1": {
       "disposition": "KEEP",
@@ -181322,15 +181374,21 @@
     },
     "ui_components:community:frontend/src/services/policy-governance-api.test.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#PolicyGovernanceApi:PolicyGovernanceApi:236": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-guideline-frontend-contract-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/services/policy-governance-api.ts#PolicyGovernanceApiError:PolicyGovernanceApiError:23": {
       "disposition": "KEEP",

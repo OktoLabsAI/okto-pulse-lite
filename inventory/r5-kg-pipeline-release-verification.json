@@ -117,5 +117,67 @@
       "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/run/test_ci_destructive_release_ev0/evidence/stress/stress_UDb-PEbY9eaExEM1/evidence.json",
       "sha256": "1266d9a734106a2507715c4fef88cd50f29f6e3c8a89a45eb78ab6a39fbf1722"
     }
+  },
+  "retained_replay_after_fixture_repair": {
+    "source_commit": "8d2536682123d3213f09342f48fcaa8fb36d7ad7",
+    "cases": [
+      {
+        "id": "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap",
+        "run_id": "core-8d253668-retained-kg-replay-wal",
+        "tested_git_blob": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+        "same_test_source_at_candidate": "true",
+        "passed": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "id": "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph",
+        "run_id": "core-8d253668-retained-kg-replay-wal",
+        "tested_git_blob": "288419612ec9a7953938cfee2febc786fd974e36",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      {
+        "id": "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition",
+        "run_id": "core-8d253668-retained-kg-replay-wal",
+        "tested_git_blob": "dda93b794f232a7d272686e416546c20687c03bf",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    ],
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-igr/core-8d253668-retained-kg-replay-wal/selection.json",
+        "sha256": "52b92fb0c668a412b7cdf44c383872d55cc26b3d1232ba9dae1ad47d83d3fc73"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-igr/core-8d253668-retained-kg-replay-wal/collected.json",
+        "sha256": "04b09e4586bf8cd4ad9a371b1c0735ef640467a4cf9fe997c1f8efd87614da43"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-igr/core-8d253668-retained-kg-replay-wal/exit.json",
+        "sha256": "51620fbd6cdff154647fcc479f7e282085d19941645b7a93d96c308b9c94ffac"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/core-8d253668-retained-kg-replay-wal/junit.xml",
+        "sha256": "90519bb493d4e8cd45921da18bafdb8f39a4852259fcff98f5599d37e266bdb4"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-igr/core-8d253668-retained-kg-replay-wal/pytest.log",
+        "sha256": "99288da1a7b470ba458a0c02a5147f55f3029e113519c198f933d3ceb7c0f219"
+      }
+    },
+    "scope": [
+      "Reprocess one selected failed event through its real worker with no duplicate queue row or return to DLQ.",
+      "Verify the pre-existing cognitive Alternative remains present and unique through successful replay.",
+      "Refuse Global reinitialization twice for both orphaned and paired malformed legacy WALs. Verify unchanged bytes and absence of a new graph or binding."
+    ]
   }
 }

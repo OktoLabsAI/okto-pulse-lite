@@ -3799,6 +3799,18 @@ while preparing Spec projections and remain open in this execution.
 The ledger has 588 evidence gaps, including 6 pinned test declarations.
 [KG pipeline and release stress evidence](inventory/r5-kg-pipeline-release-verification.json).
 
+Both retained DLQ replays now pass through the real worker. It drains
+the selected event with one queue row, clears connectivity findings and
+retains the existing cognitive Alternative. Both malformed legacy WAL
+fixtures survive repeated route initialization attempts with their bytes
+unchanged and no new Grafx graph or binding.
+
+The Guideline frontend replay passed all 79 cases and its TypeScript
+check. It covers read-only historical scores, fenced Board adoption,
+revision authority, versioned transfer and the retained policy API.
+The evidence ledger has 559 gaps, including 3 pinned test declarations.
+[Guideline frontend verification](inventory/r5-guideline-frontend-contract-verification.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate
