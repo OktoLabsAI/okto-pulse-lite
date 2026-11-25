@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26381,
-    "MODIFY": 4176,
+    "KEEP": 26378,
+    "MODIFY": 4179,
     "REMOVE": 3
   },
   "surfaces": {
@@ -41685,8 +41685,10 @@
       "evidence": []
     },
     "files:core:tests/test_link_task_dispatcher.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_log_filename_portability.py": {
       "disposition": "KEEP",
@@ -41875,8 +41877,10 @@
       ]
     },
     "files:core:tests/test_mcp_traceability_report.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_mcp_xml_detection.py": {
       "disposition": "KEEP",
@@ -41891,8 +41895,10 @@
       "evidence": []
     },
     "files:core:tests/test_missing_link_context.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_missing_link_gate_contract.py": {
       "disposition": "KEEP",
@@ -52252,6 +52258,7 @@
     "mcp_tools:core:okto_pulse_get_spec_context": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-planning-context-transport-parity.json"
       ]
@@ -52295,6 +52302,7 @@
     "mcp_tools:core:okto_pulse_get_task_context": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-card-context-transport-parity.json"
       ]
@@ -52309,6 +52317,7 @@
     "mcp_tools:core:okto_pulse_get_traceability_report": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-traceability-report-transport-parity.json"
       ]
@@ -52599,6 +52608,7 @@
     "mcp_tools:core:okto_pulse_link_task": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-task-link-transport-parity.json"
       ]
@@ -120603,6 +120613,7 @@
     "test_baseline:core:tests/test_link_task_dispatcher.py#test_fr_target_persists_direct_traceability_without_closing_fr_coverage": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },
@@ -120621,6 +120632,7 @@
     "test_baseline:core:tests/test_link_task_dispatcher.py#test_locked_spec_allows_traceability_only_links_for_fr_tr_decision": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },
@@ -123564,6 +123576,7 @@
     "test_baseline:core:tests/test_mcp_traceability_report.py#test_traceability_report_lists_sdlc_chain_without_duplicate_direct_specs": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },
@@ -123774,6 +123787,7 @@
     "test_baseline:core:tests/test_missing_link_context.py#test_spec_rest_model_and_mcp_context_show_same_authorized_observation": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },

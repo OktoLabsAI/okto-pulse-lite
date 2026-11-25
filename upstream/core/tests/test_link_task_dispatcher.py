@@ -247,12 +247,11 @@ async def test_fr_target_persists_direct_traceability_without_closing_fr_coverag
             "agent_id": "link-task-agent",
             "agent_name": "link-task-agent",
             "board_id": board_id,
-            "permissions": ["card.entity.update"],
+            "permissions": ["spec.structured_entity.functional_requirement.link_task"],
         },
     )()
     register_mcp_test_runtime(db_factory)
-    with patch.object(server, "_get_agent_ctx", AsyncMock(return_value=ctx)), \
-         patch.object(server, "check_permission", return_value=None):
+    with patch.object(server, "_get_agent_ctx", AsyncMock(return_value=ctx)):
         result = json.loads(await server.okto_pulse_link_task.fn(
             board_id=board_id,
             target_type="fr",
@@ -261,7 +260,7 @@ async def test_fr_target_persists_direct_traceability_without_closing_fr_coverag
             spec_id=spec_id,
         ))
 
-    assert result["success"] is True
+    assert result.get("success") is True, result
     assert result["coverage_note"].startswith("Direct FR task link persisted")
 
     async with db_factory() as db:
@@ -274,11 +273,11 @@ async def test_fr_target_persists_direct_traceability_without_closing_fr_coverag
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "target_type,target_id,field",
+    "target_type,target_id,field,permission",
     [
-        ("fr", "fr_locked", "functional_requirements"),
-        ("tr", "tr_locked", "technical_requirements"),
-        ("decision", "dec_locked", "decisions"),
+        ("fr", "fr_locked", "functional_requirements", "spec.structured_entity.functional_requirement.link_task"),
+        ("tr", "tr_locked", "technical_requirements", "card.link_to.tr"),
+        ("decision", "dec_locked", "decisions", "spec.structured_entity.decision.link_task"),
     ],
 )
 async def test_locked_spec_allows_traceability_only_links_for_fr_tr_decision(
@@ -286,6 +285,7 @@ async def test_locked_spec_allows_traceability_only_links_for_fr_tr_decision(
     target_type,
     target_id,
     field,
+    permission,
 ):
     board_id = f"locked-link-board-{uuid.uuid4().hex[:8]}"
     spec_id = f"locked-link-spec-{uuid.uuid4().hex[:8]}"
@@ -346,12 +346,11 @@ async def test_locked_spec_allows_traceability_only_links_for_fr_tr_decision(
             "agent_id": actor_id,
             "agent_name": actor_id,
             "board_id": board_id,
-            "permissions": ["card.entity.update"],
+            "permissions": [permission],
         },
     )()
     register_mcp_test_runtime(db_factory)
-    with patch.object(server, "_get_agent_ctx", AsyncMock(return_value=ctx)), \
-         patch.object(server, "check_permission", return_value=None):
+    with patch.object(server, "_get_agent_ctx", AsyncMock(return_value=ctx)):
         result = json.loads(await server.okto_pulse_link_task.fn(
             board_id=board_id,
             target_type=target_type,
@@ -360,7 +359,7 @@ async def test_locked_spec_allows_traceability_only_links_for_fr_tr_decision(
             spec_id=spec_id,
         ))
 
-    assert result["success"] is True
+    assert result.get("success") is True, result
     assert result["traceability_only"] is True
     assert result["link_changed"] is True
 

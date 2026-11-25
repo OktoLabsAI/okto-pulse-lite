@@ -50,6 +50,8 @@ def _stub_ctx(board_id: str):
             "board_id": board_id,
             "permissions": [
                 "board.read",
+                "card.architecture.read",
+                "spec.architecture.read",
                 "code_traceability.investigation.read",
                 "code_traceability.evidence.read",
                 "code_traceability.target.read",
@@ -269,8 +271,7 @@ async def test_traceability_report_lists_sdlc_chain_without_duplicate_direct_spe
         db_factory, board_id, "card", task_id, [spec_kb_id], actor_id=USER_ID,
     )
 
-    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))), \
-         patch.object(mcp_server, "check_permission", return_value=None):
+    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))):
         report = await _call(
             "okto_pulse_get_traceability_report",
             board_id=board_id,

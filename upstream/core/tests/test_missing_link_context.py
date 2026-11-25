@@ -78,7 +78,14 @@ async def test_spec_rest_model_and_mcp_context_show_same_authorized_observation(
     from core.mcp import server
 
     board_id, spec_id = await seed(db_factory)
-    actor = ActorContext(USER_ID, 'mcp', board_id=board_id, realm_id=LOCAL_REALM_ID, permissions=['*'])
+    permissions = [
+        *context.MISSING_LINK_CONTEXT_PERMISSIONS['spec'],
+        'code_traceability.investigation.read',
+        'code_traceability.evidence.read',
+        'code_traceability.target.read',
+        'code_traceability.overlap.read',
+    ]
+    actor = ActorContext(USER_ID, 'mcp', board_id=board_id, realm_id=LOCAL_REALM_ID, permissions=permissions)
     async with db_factory() as db:
         result = await GetSpecUseCase().execute(GetSpecCommand(spec_id), actor=actor,
                                                 uow=resolve_unit_of_work_factory().wrap(db))
@@ -87,8 +94,7 @@ async def test_spec_rest_model_and_mcp_context_show_same_authorized_observation(
     register_mcp_test_runtime(db_factory)
     monkeypatch.setattr(server, '_get_agent_ctx', AsyncMock(return_value=SimpleNamespace(
         agent_id=USER_ID, agent_name='Reader', board_id=board_id,
-        permissions=list(context.MISSING_LINK_CONTEXT_PERMISSIONS['spec']))))
-    monkeypatch.setattr(server, '_mcp_code_traceability_projection', AsyncMock(return_value={}))
+        permissions=permissions)))
     tool = await server.mcp.get_tool('okto_pulse_get_spec_context')
     payload = json.loads(await tool.fn(board_id=board_id, spec_id=spec_id, include_knowledge=False,
         include_mockups=False, include_qa=False, include_architecture=False, profile='summary'))

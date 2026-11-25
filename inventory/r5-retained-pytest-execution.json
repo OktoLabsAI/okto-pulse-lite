@@ -2053,7 +2053,7 @@
   "current_traceability_regression_reproductions": {
     "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
     "candidate_commit": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
-    "status": "diagnosis in progress",
+    "status": "passed after fixture correction",
     "tagged_control": {
       "results": {
         "tests": 50,
@@ -2115,6 +2115,72 @@
     "other_observations": [
       "The SDLC chain test returned an empty Architecture collection where the tagged control returned the two seeded designs.",
       "The legacy Spec context handler denied the limited reader with code_traceability.investigation.read before returning the Missing Link observation."
-    ]
+    ],
+    "resolution": {
+      "runtime_source_commit": "0c0d316f0abaca0c5e4bb027951ab9b2fd5cf658",
+      "runtime_changed_by_retest": false,
+      "tagged_and_relocated_link_permission_checks": {
+        "_link_task_to_fr_internal": [
+          "spec.structured_entity.functional_requirement.link_task"
+        ],
+        "_link_task_to_tr_internal": [
+          "card.link_to.tr"
+        ],
+        "_link_task_to_decision_internal": [
+          "spec.structured_entity.decision.link_task"
+        ]
+      },
+      "tagged_architecture_permission_projection_ast_equal": true,
+      "fixture_changes": [
+        "Grant each linked target its exact tagged permission and exercise native authorization directly.",
+        "Give the Task context reader the Card and Spec Architecture permissions so both seeded designs are visible.",
+        "Use the same scoped reader through the REST model and MCP context. Invoke the real Code Traceability projection before comparing Missing Link values."
+      ],
+      "core_source_retest": {
+        "results": {
+          "tests": 59,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "6966aa08d6c2be5f87e8fd393e7f479f96e0d38a31620674b5426cd7c3a52fd7",
+        "pytest_log_sha256": "fd1cacdaf826a27022f9f1ea75e06f74fcad33fcab2f38e05d6943bda2cceb1a",
+        "cases_by_module": {
+          "upstream.core.tests.test_link_task_dispatcher": 48,
+          "upstream.core.tests.test_mcp_traceability_report": 2,
+          "upstream.core.tests.test_missing_link_context": 9
+        },
+        "test_sources_sha256_lf": {
+          "upstream/core/tests/test_link_task_dispatcher.py": "9103feacad31237fa0a0a76addfb9e56e478a79fc9991e8806e980afcdbfc9dc",
+          "upstream/core/tests/test_mcp_traceability_report.py": "f963fdb47a193305107f06f1cef5172ddf894e4715dad8e11535108ce48f70d0",
+          "upstream/core/tests/test_missing_link_context.py": "03b50ea08bfc86a3a9b46ceeab1d5f6c3bc619981e84676a3c2a1430c4527ec5"
+        }
+      },
+      "installed_transport_retest": {
+        "results": {
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "f502b278a69a7e8a0bc8cd17544f7b512e269a6328b9524cd5bf66f078bcc857",
+        "pytest_log_sha256": "f36ed88a43943717d8282cceed12e1abf7d86257969ea0e099da1f12d1944c73",
+        "cases_by_module": {
+          "": 6
+        },
+        "wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+        "selectors": [
+          "tests/test_lite_mcp_planning_context.py",
+          "tests/test_lite_task_link_transport.py",
+          "tests/test_lite_traceability_report_transport.py"
+        ],
+        "test_source_sha256_lf": {
+          "tests/test_lite_mcp_planning_context.py": "a34445123935cb7c7f665b00ff1dda341854127a369dc11359e0b4e4e5cd6774",
+          "tests/test_lite_task_link_transport.py": "897efcd225780dc7518f0a9af549187dd65c114d1ca8bd914e42cb491266970f",
+          "tests/test_lite_traceability_report_transport.py": "9037701001e0b2377401d0e264d92f7b34ac927dd642b4fe857db5e537790d67"
+        },
+        "installation_probe_sha256": "090441b8a8b9939a1a6f87accb09ad971a82a93f2760d0f168de1176ec5005d2"
+      }
+    }
   }
 }

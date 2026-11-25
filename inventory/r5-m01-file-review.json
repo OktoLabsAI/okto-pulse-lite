@@ -1525,6 +1525,39 @@
       "review": "Check the single Lite project metadata and the retained contributor tools and persistence dependencies.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_link_task_dispatcher.py",
+      "candidate_path": "upstream/core/tests/test_link_task_dispatcher.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "31c523314275d230c815db19a05593b4e80c3973",
+      "candidate_blob": "e6ecef0895209e223195ad46d085f99edd814030",
+      "review": "Use the tagged structured link permissions when exercising the relocated MCP dispatcher.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_mcp_traceability_report.py",
+      "candidate_path": "upstream/core/tests/test_mcp_traceability_report.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "9ae46096db6f09a17c92d0a6cf01dcf9c782e6f9",
+      "candidate_blob": "c6f256e1cfe9af16a08d74e2ec8f1437f4be12c0",
+      "review": "Read Card and Spec Architecture with the tagged permissions after moving the context projection.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_missing_link_context.py",
+      "candidate_path": "upstream/core/tests/test_missing_link_context.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "f7ecc42afdb057605cf57a00b2ba1e66692defbe",
+      "candidate_blob": "83bd9aa455a31f9a31a781f39adb98c6253e8747",
+      "review": "Compare REST and MCP Missing Link observations under the same scoped reader and the real context projection.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

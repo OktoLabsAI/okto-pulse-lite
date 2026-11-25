@@ -9288,7 +9288,7 @@ files:core:tests/test_lineage_graph_view_contract.py,core,tests/test_lineage_gra
 files:core:tests/test_lineage_query.py,core,tests/test_lineage_query.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_lineage_query_authorization.py,core,tests/test_lineage_query_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_lineage_query_mcp.py,core,tests/test_lineage_query_mcp.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_link_task_dispatcher.py,core,tests/test_link_task_dispatcher.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_link_task_dispatcher.py,core,tests/test_link_task_dispatcher.py,,MODIFY,M01/K17,Use the tagged structured link permissions when exercising the relocated MCP dispatcher.
 files:core:tests/test_log_filename_portability.py,core,tests/test_log_filename_portability.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_logging.py,core,tests/test_logging.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_logical_transfer_boundary.py,core,tests/test_logical_transfer_boundary.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9331,11 +9331,11 @@ files:core:tests/test_mcp_server_manifest.py,core,tests/test_mcp_server_manifest
 files:core:tests/test_mcp_spec_locked_error_contract.py,core,tests/test_mcp_spec_locked_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_tool_registration_contract.py,core,tests/test_mcp_tool_registration_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_tools_catalog_drift.py,core,tests/test_mcp_tools_catalog_drift.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
-files:core:tests/test_mcp_traceability_report.py,core,tests/test_mcp_traceability_report.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_mcp_traceability_report.py,core,tests/test_mcp_traceability_report.py,,MODIFY,M01/K17,Read Card and Spec Architecture with the tagged permissions after moving the context projection.
 files:core:tests/test_mcp_xml_detection.py,core,tests/test_mcp_xml_detection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_metrics_health_min_states_ts155de001.py,core,tests/test_metrics_health_min_states_ts155de001.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_metrics_health_runbook.py,core,tests/test_metrics_health_runbook.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_missing_link_context.py,core,tests/test_missing_link_context.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_missing_link_context.py,core,tests/test_missing_link_context.py,,MODIFY,M01/K17,Compare REST and MCP Missing Link observations under the same scoped reader and the real context projection.
 files:core:tests/test_missing_link_gate_contract.py,core,tests/test_missing_link_gate_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_missing_link_gate_service.py,core,tests/test_missing_link_gate_service.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_missing_link_validation.py,core,tests/test_missing_link_validation.py,,KEEP,DEFAULT KEEP,Baseline preservation

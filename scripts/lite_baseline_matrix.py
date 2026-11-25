@@ -4502,6 +4502,18 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Use the supported Board policy to isolate cognitive closeout and verify the canonical proof scope.",
     ),
+    "files:core:tests/test_link_task_dispatcher.py": (
+        "M01/K17",
+        "Use the tagged structured link permissions when exercising the relocated MCP dispatcher.",
+    ),
+    "files:core:tests/test_mcp_traceability_report.py": (
+        "M01/K17",
+        "Read Card and Spec Architecture with the tagged permissions after moving the context projection.",
+    ),
+    "files:core:tests/test_missing_link_context.py": (
+        "M01/K17",
+        "Compare REST and MCP Missing Link observations under the same scoped reader and the real context projection.",
+    ),
     "files:core:tests/test_project_metadata.py": (
         "M01/R07/K17",
         "Check the single Lite project metadata and the retained contributor tools and persistence dependencies.",

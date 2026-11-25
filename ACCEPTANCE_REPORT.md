@@ -3093,10 +3093,14 @@ frozen Community run continues.
 [Community execution and boundary retest](inventory/r5-retained-pytest-execution.json#third_current_community_execution).
 
 A separate 50-case traceability and context probe passed on tagged Core
-and reproduced six failures on R5. The failures affect the legacy
-Task-link dispatch, resolved Architecture in the SDLC report, and the
-Missing Link observation in the Spec context. These cases remain open.
-[Paired traceability reproductions](inventory/r5-retained-pytest-execution.json#current_traceability_regression_reproductions).
+and reproduced six failures on R5. The relocated tests now use the same
+granular permissions as the tagged handlers and exercise the real
+context projection. All 59 Core cases passed, including the four
+Task-link cases, the two resolved Architecture designs and the shared
+Missing Link observation. All six selected transport cases passed on
+the installed wheel. They cover the planning context read, Task links,
+the consolidated SDLC report and its native REST queries.
+[Traceability and context retest](inventory/r5-retained-pytest-execution.json#current_traceability_regression_reproductions).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
