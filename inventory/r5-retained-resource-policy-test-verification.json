@@ -170,5 +170,69 @@
       "path": "D:/tmp/r5-igr/cb9f99e4-log-filename/junit.xml",
       "sha256": "c7717d35a5da1b10ed2796181bfe757e066e1739b2d1fe617d51c834a978513c"
     }
+  },
+  "reporter_preset_recheck": {
+    "pinned_id": "test_baseline:core:tests/test_presets.py#test_reporter_preset_exists",
+    "source_commit": "cc9021db6bf03bedc7fc3fc5a553589ab357c9c0",
+    "git_blob": "33f517115770b3242cdaba528aebcff32f8c910a",
+    "passed": true,
+    "scope": "The retained Reporter preset and its pinned English Observer description.",
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-igr/core-cc9021db-reporter-preset/selection.json",
+        "sha256": "74d693d4c95ec03890e01b64339ed95e92f40929bb2d9b581aba084dda62f98f"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-igr/core-cc9021db-reporter-preset/collected.json",
+        "sha256": "2609b3ff1ce77fd3600a504bcb89113691c22baff8cb4b8adec9cbb0f34c8a06"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-igr/core-cc9021db-reporter-preset/exit.json",
+        "sha256": "3b6d4e49aaa1e263365eccfc0b1076492dd4b294cf3239e3575312cd8de5ed70"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/core-cc9021db-reporter-preset/junit.xml",
+        "sha256": "690acdc4c5b6c96ede2bbff1a347750f52181399a0eebb217ef701d6c74b42f2"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-igr/core-cc9021db-reporter-preset/pytest.log",
+        "sha256": "05cbec70766ad2a7d461ccd1b55a9a220e659610b597b176cb6a6f356095a43b"
+      }
+    }
+  },
+  "sc17_card_rejection_refresh": {
+    "pinned_id": "test_baseline:community:tests/test_card_status_frontend_scenario_runner.py#CardStatusFrontendScenarios.test_sc17_rejected_transition_and_refresh",
+    "source_commit": "cb9f99e40e09e15acdee1483dbed9f1c2a24513a",
+    "git_blob": "83ff30948cccaa9c94f487fefffce40e7cca7e7f",
+    "frontend_tree": "b88f65d8b02957f55ca27da7d45a99e684cef862",
+    "outcomes": {
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-igr/community-cb9f99e4-sc17-rejected-refresh/selection.json",
+        "sha256": "59a798b2e58c4fe956a043c912de109592fc21bb8dca7ed0efe2a26a931bad0e"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-igr/community-cb9f99e4-sc17-rejected-refresh/collected.json",
+        "sha256": "c8909f465ca9023aec4b0068f71e78d15533fde080a9d8096b090e02caae5e9e"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-igr/community-cb9f99e4-sc17-rejected-refresh/exit.json",
+        "sha256": "0a45af74411c62f057e8d920990c593bf43a07826a554a09be67c16d0c7bb37e"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/community-cb9f99e4-sc17-rejected-refresh/junit.xml",
+        "sha256": "dba7034a175bc37d7e803b2dee5ea9a850b532d95c8c25847ee641eb7aa3a027"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-igr/community-cb9f99e4-sc17-rejected-refresh/pytest.log",
+        "sha256": "0531d8779c3490571c89c8392b6bc5334e3b288315bef5632c6a99934a63ccab"
+      }
+    },
+    "scope": "The pinned Vitest selection and assertions for restoring the Card position, showing the rejection and refreshing its columns."
   }
 }

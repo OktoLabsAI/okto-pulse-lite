@@ -78785,7 +78785,9 @@
     },
     "test_baseline:community:tests/test_card_status_frontend_scenario_runner.py#CardStatusFrontendScenarios.test_sc17_rejected_transition_and_refresh": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_card_status_frontend_scenario_runner.py#CardStatusFrontendScenarios.test_sc18_types_docs_and_history": {
       "disposition": "KEEP",
@@ -145144,7 +145146,9 @@
     },
     "test_baseline:core:tests/test_presets.py#test_reporter_preset_exists": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_presets.py#test_reporter_write_flags": {
       "disposition": "KEEP",

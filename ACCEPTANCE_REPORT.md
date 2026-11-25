@@ -3784,9 +3784,11 @@ cases passed within the aggregate 1,800-second budget.
 The seven retained guideline modules passed all 119 cases. Five renamed
 policy and authoring checks passed all eleven variants under their matrix
 authorities. Three exact MCP and human-control cases passed. The Reporter
-preset remains open. The pinned filename helper is disabled for collection
-and its Windows portability regression passed again.
-The ledger has 592 remaining gaps, including 10 pinned test declarations.
+preset passed its recheck against the pinned English description. The
+pinned filename helper is disabled for collection and its Windows
+portability regression passed again. The pinned SC17 run passed the
+rejected Card transition, toast and refresh checks.
+The ledger has 590 remaining gaps, including 8 pinned test declarations.
 [Retained resource and policy checks](inventory/r5-retained-resource-policy-test-verification.json).
 
 The fast release gate now runs the full catalog comparison against the
