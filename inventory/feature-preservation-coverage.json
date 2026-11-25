@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30560,
+  "total_inventory": 30564,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26355,
-    "MODIFY": 4202,
+    "KEEP": 26357,
+    "MODIFY": 4204,
     "REMOVE": 3
   },
   "surfaces": {
@@ -50962,6 +50962,35 @@
     "gate_candidates:core:src/okto_pulse/core/testing/fake_saas_relational.py#_FakePermissionPresetGateway.update_preset": {
       "disposition": "KEEP",
       "evidence": []
+    },
+    "gate_contract:code_traceability_card_execution": {
+        "disposition": "KEEP",
+        "evidence": [
+            "inventory/r5-code-traceability-phase-inventory.json",
+            "upstream/core/tests/test_code_traceability_gate.py"
+        ]
+    },
+    "gate_contract:code_traceability_card_target": {
+        "disposition": "KEEP",
+        "evidence": [
+            "inventory/r5-code-traceability-phase-inventory.json",
+            "inventory/r5-board-traceability-mode-verification.json"
+        ]
+    },
+    "gate_contract:code_traceability_refinement_evidence": {
+        "disposition": "MODIFY",
+        "evidence": [
+            "inventory/r5-code-traceability-phase-inventory.json",
+            "inventory/r5-board-traceability-mode-verification.json"
+        ]
+    },
+    "gate_contract:code_traceability_spec_evidence_disposition": {
+        "disposition": "MODIFY",
+        "evidence": [
+            "inventory/r5-code-traceability-phase-inventory.json",
+            "inventory/r5-board-coverage-override-verification.json",
+            "tests/test_spec_validation_lifecycle_gate.py"
+        ]
     },
     "gate_contract:cognitive_readiness": {
       "disposition": "KEEP",

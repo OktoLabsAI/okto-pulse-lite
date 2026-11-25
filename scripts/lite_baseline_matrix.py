@@ -106,6 +106,7 @@ RELATIONAL_REFERENCE_GATE_EVIDENCE = "inventory/r5-relational-reference-gate-ver
 DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
 PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
 TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verification.json"
+TRACEABILITY_PHASE_INVENTORY_EVIDENCE = "inventory/r5-code-traceability-phase-inventory.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -4255,6 +4256,123 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     return rows
 
 
+def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> list[dict]:
+    """Classify each native Code Traceability phase against its pinned declaration."""
+    service_path = "src/okto_pulse/core/services/code_traceability_gate.py"
+    tests_path = "tests/test_code_traceability_gate.py"
+    source = ast.parse((core_snapshot / service_path).read_bytes())
+    classes = {node.name: node for node in source.body if isinstance(node, ast.ClassDef)}
+    phase_lines = {
+        ast.literal_eval(node.value): node.lineno
+        for node in classes["CodeTraceabilityGatePhase"].body
+        if isinstance(node, ast.Assign)
+    }
+    methods = {
+        node.name: node.lineno
+        for node in classes["CodeTraceabilityGateEvaluator"].body
+        if isinstance(node, ast.FunctionDef)
+    }
+    phase_selector = next(
+        node for node in source.body
+        if isinstance(node, ast.FunctionDef) and node.name == "phases_for_transition"
+    )
+    tests = {
+        node.name: node.lineno
+        for node in ast.parse((core_snapshot / tests_path).read_bytes()).body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    settings = {item["setting"]: item for item in board_settings}
+    receipt_fields = (
+        "code_traceability.preflight_freshness_seconds",
+        "code_traceability.minimum_trust",
+        "code_traceability.observed_state_policy",
+        "code_traceability.receipt_content",
+    )
+    contracts = {
+        "refinement_evidence": {
+            "entity": "Refinement",
+            "baseline_transition": "review to approved or approved to done",
+            "lite_transition": "Also review to done for direct completion.",
+            "condition": "Check current applicable receipts for cited active Code Evidence and verify materiality. Preserve valid greenfield absence and scoped source-unavailable waivers.",
+            "fields": ("code_traceability.evidence_attestation", *receipt_fields),
+            "method": "_refinement_evidence_blockers",
+            "test": "test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt",
+            "changed": True,
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE,),
+        },
+        "spec_evidence_disposition": {
+            "entity": "Spec",
+            "baseline_transition": "draft to review or review to approved",
+            "lite_transition": "Also review to in_progress for direct start.",
+            "condition": "Require a link or final disposition for every inherited active Evidence unless the Board or Spec coverage override applies.",
+            "entity_override": "Spec.skip_code_evidence_coverage",
+            "fields": ("skip_code_evidence_coverage_global",),
+            "method": "_spec_disposition_blockers",
+            "test": "test_spec_inheritance_includes_prior_active_evidence_from_snapshot",
+            "changed": True,
+            "evidence": (BOARD_COVERAGE_OVERRIDE_EVIDENCE, "tests/test_spec_validation_lifecycle_gate.py"),
+        },
+        "card_target": {
+            "entity": "Card",
+            "baseline_transition": "enter in_progress from a different state except done",
+            "lite_transition": "Use the native predicate for forward execution admission and preserve the Done reopen recovery path.",
+            "condition": "Check active targets, evidence-supported entity coverage, scoped waivers, configured target resolution and receipt freshness, and parallel overlap.",
+            "fields": ("code_traceability.target_resolution", "code_traceability.overlap_policy", *receipt_fields),
+            "method": "_card_target_blockers",
+            "test": "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
+            "changed": False,
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE,),
+        },
+        "card_execution": {
+            "entity": "Card",
+            "baseline_transition": "enter validation or done from a different state",
+            "lite_transition": "Use the native execution predicate on entry to validation or done.",
+            "condition": "Require a matching execution record and current technical result receipt for each active target revision.",
+            "fields": receipt_fields,
+            "method": "_card_execution_blockers",
+            "test": "test_card_execution_requires_current_agent_result_receipt",
+            "changed": False,
+            "evidence": ("upstream/core/tests/test_code_traceability_gate.py",),
+        },
+    }
+    if contracts.keys() != phase_lines.keys():
+        raise ValueError("Code Traceability phase inventory differs from the pinned Core enum")
+    rows = []
+    for phase, contract in contracts.items():
+        configured = [settings[field] for field in ("code_traceability.mode", *contract["fields"])]
+        method, test = contract["method"], contract["test"]
+        rows.append({
+            "id": f"gate_contract:code_traceability_{phase}",
+            "setting": f"code_traceability_{phase}",
+            "schema": f"core:{service_path}:{phase_lines[phase]}",
+            "baseline_contract": json.dumps({
+                "entity": contract["entity"],
+                "stage": phase,
+                "transition": contract["baseline_transition"],
+                "purpose": contract["condition"],
+                "board_settings": {
+                    row["setting"]: json.loads(row["baseline_contract"])["default"]
+                    for row in configured
+                },
+                "entity_override": contract.get("entity_override"),
+                "outcome": "Use native typed diagnostics and the saved enforcement mode.",
+            }, sort_keys=True),
+            "ui_references": json.dumps(sorted({
+                ref for row in configured for ref in json.loads(row["ui_references"])
+            })),
+            "service_reference_candidates": json.dumps([
+                f"core:{service_path}:{phase_selector.lineno}",
+                f"core:{service_path}:{methods[method]}",
+            ]),
+            "test_reference_candidates": json.dumps([f"core:{tests_path}:{tests[test]}"]),
+            "disposition": "MODIFY" if contract["changed"] else "KEEP",
+            "authority": "M03/M08/A1-06" if contract["changed"] else "DEFAULT KEEP/A1-06",
+            "resulting_rule": contract["lite_transition"],
+            "test_evidence": "; ".join((TRACEABILITY_PHASE_INVENTORY_EVIDENCE, *contract["evidence"])),
+        })
+    return rows
+
+
 def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     ui_path = "frontend/src/components/board/BoardSettingsForm.tsx"
     ui_files = [
@@ -4347,6 +4465,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             })
     board_rows = [row for row in rows if row["id"].startswith("board_setting:")]
     rows.extend(spec_planning_gate_rows(snapshots / "okto-pulse-core", board_rows))
+    rows.extend(code_traceability_gate_rows(snapshots / "okto-pulse-core", board_rows))
     for row in rows:
         if row["id"] == "gate_contract:spec_validation":
             row.update(disposition="MODIFY", authority="M03/M04/M08/R01",

@@ -1,0 +1,216 @@
+{
+  "scope": "Pinned Code Traceability phase declarations, source selector, Board defaults and native evaluator regression checks. Broader A02 and A16 remain partial.",
+  "phase_selector": {
+    "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "pinned_inputs_sha256": {
+      "src/okto_pulse/core/services/code_traceability_gate.py": "4518ef7497f5d6fc06c8a41d7aa42ae9b379533fc9a9f0ab33268c4788ba53d0",
+      "src/okto_pulse/core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e",
+      "tests/test_code_traceability_gate.py": "521b9ad87bd63b09e1d5b688fd0959e633800fd3551c24e270593610b544cbae"
+    },
+    "source_candidate_commit": "14f0e8907b0f11ce00973838999d33d186ea2a71",
+    "scope": "Replay of both checked-in phase selector functions over the pinned status values. A phase selection is evaluated separately from lifecycle edge admission.",
+    "selector_ast_sha256": {
+      "tagged": "e9fdbb5e76cedfaf9b28649f3663d68510e33d3534fd3b67ec425e9fb9b136cd",
+      "lite": "23beed5d79b1bb73f83e5997638d6901693b304b2a1538d8b0a97c7b898ec899"
+    },
+    "evaluated_status_pairs": {
+      "refinement": 25,
+      "spec": 49,
+      "card": 64
+    },
+    "baseline_selected_edges_by_phase": {
+      "refinement_evidence": [
+        [
+          "review",
+          "approved"
+        ],
+        [
+          "approved",
+          "done"
+        ]
+      ],
+      "spec_evidence_disposition": [
+        [
+          "draft",
+          "review"
+        ],
+        [
+          "review",
+          "approved"
+        ]
+      ],
+      "card_target": [
+        [
+          "not_started",
+          "in_progress"
+        ],
+        [
+          "started",
+          "in_progress"
+        ],
+        [
+          "validation",
+          "in_progress"
+        ],
+        [
+          "rejected",
+          "in_progress"
+        ],
+        [
+          "on_hold",
+          "in_progress"
+        ],
+        [
+          "cancelled",
+          "in_progress"
+        ]
+      ],
+      "card_execution": [
+        [
+          "not_started",
+          "validation"
+        ],
+        [
+          "not_started",
+          "done"
+        ],
+        [
+          "started",
+          "validation"
+        ],
+        [
+          "started",
+          "done"
+        ],
+        [
+          "in_progress",
+          "validation"
+        ],
+        [
+          "in_progress",
+          "done"
+        ],
+        [
+          "validation",
+          "done"
+        ],
+        [
+          "rejected",
+          "validation"
+        ],
+        [
+          "rejected",
+          "done"
+        ],
+        [
+          "on_hold",
+          "validation"
+        ],
+        [
+          "on_hold",
+          "done"
+        ],
+        [
+          "done",
+          "validation"
+        ],
+        [
+          "cancelled",
+          "validation"
+        ],
+        [
+          "cancelled",
+          "done"
+        ]
+      ]
+    },
+    "selector_changes": [
+      {
+        "subject": "refinement",
+        "from": "review",
+        "to": "done",
+        "baseline": [],
+        "lite": [
+          "refinement_evidence"
+        ]
+      },
+      {
+        "subject": "spec",
+        "from": "review",
+        "to": "in_progress",
+        "baseline": [],
+        "lite": [
+          "spec_evidence_disposition"
+        ]
+      }
+    ],
+    "matching_evaluator_methods_ast_sha256": {
+      "_refinement_evidence_blockers": "a4544fc917967a3c93d7302c0768731aec4b0b68a0009bd9cc86e7dd38693d55",
+      "_spec_disposition_blockers": "e1c7e39d13e6c67b3cbb6c541679ed5e0d9da53618573e47a60bfce689feed28",
+      "_card_target_blockers": "62f2055e5e23cd1c2f8da59d79f650c7e4c0e0ade78ab3478a7a5decec75ddaa",
+      "_card_execution_blockers": "7faa36b6bb577f139e2940c0a0b00132c1706a589ded20f500b8bee5a25ce54a",
+      "_receipt_policy_status": "51e6aea13ac8298e887818d07f090f9aea9416db6161e2e3451137e62e10d655"
+    },
+    "matrix": {
+      "retained_rows": 77,
+      "new_gate_rows": [
+        "gate_contract:code_traceability_refinement_evidence",
+        "gate_contract:code_traceability_spec_evidence_disposition",
+        "gate_contract:code_traceability_card_target",
+        "gate_contract:code_traceability_card_execution"
+      ]
+    }
+  },
+  "phase_selector_script": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-inventory/replay.py",
+    "sha256": "39efa4453f1c3aadad9095491a16f69568b0616c7a660f60ef30c943d3cef297"
+  },
+  "phase_selector_artifact": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-inventory/phase-selector-replay.json",
+    "sha256": "7a5f491cd209ff4da3ec066614b4fe8edd62fcfacc94d4487d06045d3545366f"
+  },
+  "board_gate_matrix_replay": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-inventory/GATE_MATRIX.csv",
+    "sha256": "49a7f81f8d831f47b5d289534a9090d630811f37a9553728da6c3b6c3bf46802"
+  },
+  "core_evaluator": {
+    "passed": 17,
+    "modules": [
+      "upstream.core.tests.test_code_traceability_gate"
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-native-replay/junit.xml",
+      "sha256": "26b2f40cd94f467c4b7c8fa89de78d8ef4c407b9456086c035e8bae628ae91f3"
+    },
+    "log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-native-replay/pytest.log",
+      "sha256": "e01bd87b632e038cac70a826e04c08c13f688a908c14e7256fe645ceccebe55c"
+    }
+  },
+  "rest_mcp_and_delivery": {
+    "passed": 43,
+    "modules": [
+      "tests.test_code_traceability_rest",
+      "tests.test_delivery_readiness_traceability",
+      "tests.test_lite_lifecycle_transition_transport",
+      "tests.test_spec_planning_code_evidence_parity"
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-transport-replay/junit.xml",
+      "sha256": "bce6bc9ae2c5885be64fbab587eb1e7788e0acbbbf3a477be9fb1c1cc1cc1b3f"
+    },
+    "log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-transport-replay/pytest.log",
+      "sha256": "521a3eb2b5e1401e7dd197067bc9289b3b5be2cf11ab67fd0c19b610a2fb59cb"
+    }
+  },
+  "inventory_verifier_rejected": {
+    "missing phase": "Pinned Code Traceability gate phases: missing ['gate_contract:code_traceability_card_execution'], extra []",
+    "missing test reference": "Missing native bindings for gate_contract:code_traceability_card_execution",
+    "invalid Board default": "Missing or changed Board setting code_traceability.receipt_content for gate_contract:code_traceability_refinement_evidence"
+  },
+  "inventory_negative_probes_artifact": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/traceability-phase-inventory/negative-probes.json",
+    "sha256": "d3940d6229b99900ab9d1921e59451a272bed0cd42b94cebd5a2c0fc6e265aee"
+  }
+}

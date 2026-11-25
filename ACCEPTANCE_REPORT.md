@@ -68,6 +68,17 @@ The evidence covers relational definitions and leaves the broader
 domain, gate and UI review open under A02.
 [Relational inventory verification](inventory/r5-relational-domain-verification.json).
 
+The gate matrix now records all four pinned Code Traceability phases and
+their Board fields, defaults and native validators. The source replay
+evaluated 138 status pairs across Refinement, Spec and Card. It identified
+two authorized additions to the phase selector. Direct Refinement completion
+runs the Evidence gate, and direct Spec start runs the Evidence disposition
+gate. The two Card phase selectors and all four native blocker methods
+matched the tag. The replay matched the 77 existing gate and setting rows and
+generated the four new rows. All 17 native evaluator and 43 selected REST,
+MCP and delivery checks passed. A02 and A16 remain partial.
+[Code Traceability phase evidence](inventory/r5-code-traceability-phase-inventory.json).
+
 All 54 tagged MCP documentation URIs remained readable in the installed
 internal catalog. Forty-one bodies matched the tagged digests, and thirteen
 carry changes traced to their source-file matrix rows. Two references now

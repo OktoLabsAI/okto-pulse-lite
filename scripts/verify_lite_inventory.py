@@ -13,7 +13,11 @@ from struct import unpack
 
 from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
-from lite_baseline_matrix import BOARD_SETTINGS_RUNTIME_EVIDENCE, build_matrix
+from lite_baseline_matrix import (
+    BOARD_SETTINGS_RUNTIME_EVIDENCE,
+    TRACEABILITY_PHASE_INVENTORY_EVIDENCE,
+    build_matrix,
+)
 from lite_relational_domain_inventory import verify_relational_domain
 
 
@@ -296,6 +300,28 @@ def verify(root: Path) -> dict:
     resources = indexed_csv(root, INVENTORY / "resources.csv")
     ui = indexed_csv(root, INVENTORY / "ui_components.csv")
     gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
+    phase_report = document(Path(TRACEABILITY_PHASE_INVENTORY_EVIDENCE).name)["phase_selector"]
+    phase_prefix = "gate_contract:code_traceability_"
+    same_ids(
+        "Pinned Code Traceability gate phases",
+        (phase_prefix + phase for phase in phase_report["baseline_selected_edges_by_phase"]),
+        (identity for identity in gates if identity.startswith(phase_prefix)),
+    )
+    for phase in phase_report["baseline_selected_edges_by_phase"]:
+        identity = phase_prefix + phase
+        gate = gates[identity]
+        contract = json.loads(gate["baseline_contract"])
+        if (
+            contract["stage"] != phase
+            or "code_traceability.mode" not in contract["board_settings"]
+            or not json.loads(gate["test_reference_candidates"])
+            or not json.loads(gate["service_reference_candidates"])
+        ):
+            raise ValueError(f"Missing native bindings for {identity}")
+        for field, default in contract["board_settings"].items():
+            setting = gates.get(f"board_setting:{field}")
+            if setting is None or json.loads(setting["baseline_contract"]).get("default") != default:
+                raise ValueError(f"Missing or changed Board setting {field} for {identity}")
     addendum = indexed_csv(root, INVENTORY / "r5-addendum-crosswalk.csv")
     same_ids("R5-A1 addendum", (f"A1-{number:02d}" for number in range(1, 16)), addendum)
     for identity, row in addendum.items():
