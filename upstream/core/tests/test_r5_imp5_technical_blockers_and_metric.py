@@ -40,6 +40,7 @@ from pulse_lite.api.cognitive_action_center import (
 )
 from core.kg.cognitive_readiness import CognitiveReadinessService
 from core.kg.rebuild_audit import (
+    CognitiveConsolidationItem,
     CognitiveConsolidationItemStore,
     CognitiveItemStatus,
     compute_cognitive_item_id,
@@ -101,7 +102,8 @@ def _seed_item(store, board, gen, source_ref, status):
         item["outcome_type"] = "no_action_required"
     record = {"board_id": board, "kg_generation_id": gen,
               "pending_count": 0, "pending_refs": [], "status": "complete",
-              "recorded_at": "2026-06-17T00:00:00+00:00", "items": [item]}
+              "recorded_at": "2026-06-17T00:00:00+00:00",
+              "items": [CognitiveConsolidationItem(**item).to_dict()]}
     store.artifact_store.write_json_atomic(
         RebuildAuditKey(
             namespace="cognitive_pending",

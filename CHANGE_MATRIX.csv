@@ -9502,11 +9502,11 @@ files:core:tests/test_r4_imp4_gate_readiness.py,core,tests/test_r4_imp4_gate_rea
 files:core:tests/test_r4_test2_test_card_gate_behavior.py,core,tests/test_r4_test2_test_card_gate_behavior.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r4_test3_readiness_policy_behavior.py,core,tests/test_r4_test3_readiness_policy_behavior.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r4_tool_family_consolidation.py,core,tests/test_r4_tool_family_consolidation.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r5_imp1_human_only_skip.py,core,tests/test_r5_imp1_human_only_skip.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r5_imp1_human_only_skip.py,core,tests/test_r5_imp1_human_only_skip.py,,MODIFY,M01/K17,"Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions."
 files:core:tests/test_r5_imp2_skip_overrides.py,core,tests/test_r5_imp2_skip_overrides.py,,MODIFY,M01/K15/K17,Seed cognitive records with the native persisted item serializer.
-files:core:tests/test_r5_imp3_human_skip_controls_audit.py,core,tests/test_r5_imp3_human_skip_controls_audit.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r5_imp3_human_skip_controls_audit.py,core,tests/test_r5_imp3_human_skip_controls_audit.py,,MODIFY,M01/K17,"Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions."
 files:core:tests/test_r5_imp4_human_only_remediation_text.py,core,tests/test_r5_imp4_human_only_remediation_text.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
-files:core:tests/test_r5_imp5_technical_blockers_and_metric.py,core,tests/test_r5_imp5_technical_blockers_and_metric.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r5_imp5_technical_blockers_and_metric.py,core,tests/test_r5_imp5_technical_blockers_and_metric.py,,MODIFY,M01/K17,"Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions."
 files:core:tests/test_r5_impl1_choice_option_fields.py,core,tests/test_r5_impl1_choice_option_fields.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r5_impl2_options_json_param.py,core,tests/test_r5_impl2_options_json_param.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r5_impl3_qa_role_separation.py,core,tests/test_r5_impl3_qa_role_separation.py,,MODIFY,M03/R02/K15,"Verify same-actor Q&A attribution, stored historical settings, Board scope and transport audit."

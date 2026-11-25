@@ -2481,5 +2481,153 @@
       "upstream/core/tests/test_r_p2_06b_scheduler_extraction.py": "3103fa4399e85881ae681a43f800b1660b9667327af54408c126b749747b0787"
     },
     "scope": "Static UnitOfWork gate with real package source enumeration. The source tests also exercise the affected use cases and retained settings, scheduler and SQLite rebuild checks."
+  },
+  "cognitive_control_native_ledger_retest": {
+    "reference": {
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "tests": 17,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 11,
+      "failed_cases": [
+        "test_record_cognitive_skip_mcp_is_human_only",
+        "test_clear_cognitive_skip_mcp_is_human_only",
+        "test_cognitive_human_apply_and_remove_are_audited",
+        "test_counter_not_incremented_on_human_rest_skip",
+        "test_skip_never_masks_open_debt_in_verdict",
+        "test_ambiguity_skip_does_not_mask_cognitive_technical_blocker"
+      ],
+      "module_counts": {
+        "tests.test_r5_imp1_human_only_skip": 7,
+        "tests.test_r5_imp3_human_skip_controls_audit": 4,
+        "tests.test_r5_imp5_technical_blockers_and_metric": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-tagged-repro/junit.xml",
+        "sha256": "5f0408cdffc900d82582d981b383acdd7f54c955116ff203a0c5ee3b2d086366"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-tagged-repro/pytest.log",
+        "sha256": "c2234be15e71a87ab58373d8bbea9a603415f10a9e78b5611dd300b5f388d3bb"
+      }
+    },
+    "before_fixture_update": {
+      "source_commit": "cfe5eb44743a3a99c9328f280a9da35502961081",
+      "tests": 17,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 11,
+      "failed_cases": [
+        "test_record_cognitive_skip_mcp_is_human_only",
+        "test_clear_cognitive_skip_mcp_is_human_only",
+        "test_cognitive_human_apply_and_remove_are_audited",
+        "test_counter_not_incremented_on_human_rest_skip",
+        "test_skip_never_masks_open_debt_in_verdict",
+        "test_ambiguity_skip_does_not_mask_cognitive_technical_blocker"
+      ],
+      "module_counts": {
+        "upstream.core.tests.test_r5_imp1_human_only_skip": 7,
+        "upstream.core.tests.test_r5_imp3_human_skip_controls_audit": 4,
+        "upstream.core.tests.test_r5_imp5_technical_blockers_and_metric": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-repro/junit.xml",
+        "sha256": "1aff47a13ca47d07b3eefe41617e39ef0b3d22ec01056edca850f29684f4a26e"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-repro/pytest.log",
+        "sha256": "df7e55d6ab97ada8aeb035a5ce5edd794c2d982bbeba10485f690ed0f717529f"
+      }
+    },
+    "after_fixture_update": {
+      "source_parent": "cfe5eb44743a3a99c9328f280a9da35502961081",
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 31,
+      "failed_cases": [],
+      "module_counts": {
+        "upstream.core.tests.test_cognitive_closure_store_s1": 14,
+        "upstream.core.tests.test_r5_imp1_human_only_skip": 7,
+        "upstream.core.tests.test_r5_imp3_human_skip_controls_audit": 4,
+        "upstream.core.tests.test_r5_imp5_technical_blockers_and_metric": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-native-fixtures/junit.xml",
+        "sha256": "e759c190328b1b4b794ab98d6ae2543cb54ba031c4fc3421d12c82b3164c23e9"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/human-skip-gate-current-native-fixtures/pytest.log",
+        "sha256": "8e236d34e5872e54a6d2bb4d7ee1a6a3e8dad7e82899d569f20c7a363e90f39d"
+      }
+    },
+    "tested_fixture_sha256_lf": {
+      "upstream/core/tests/test_r5_imp1_human_only_skip.py": "6835b59c77862a8d28448f6be583cde3024a11ba391fc8d60b058674c51c67bd",
+      "upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py": "289d5ea1530107f523ef3685cf71e4c2a63276148b7a4d01d3484c89a5c66e1d",
+      "upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py": "bed9882fdeb7dc6cd641f5ae27cee03f923ee50438f68a5c6e9889e5effc1ab5"
+    },
+    "scope": "The same six cases in both versions seed item dictionaries missing required native fields. The three fixtures now use CognitiveConsolidationItem.to_dict for the recorded items. Production sources and test assertions are identical to the immediate candidate parent. Six incomplete-item controls still verify rejection and storage immutability."
+  },
+  "resource_lineage_isolated_countercheck": {
+    "frozen_full_run": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "live_log": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/pytest.log",
+      "observed_failures": {
+        "test_lineage_counts_label_raw_vs_effective": "upstream/core/tests/test_r6_imp4_lineage_root_immediate_and_counts.py::test_lineage_counts_label_raw_vs_effective FAILED [ 81%]",
+        "test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops": "upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops FAILED [ 81%]",
+        "test_ts_3c459332_spec_context_lineage_counts_unambiguous": "upstream/core/tests/test_r6_test1_kb_propagation_context_counts.py::test_ts_3c459332_spec_context_lineage_counts_unambiguous FAILED [ 81%]",
+        "test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks": "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks FAILED [ 83%]",
+        "test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin": "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin FAILED [ 83%]"
+      }
+    },
+    "focused_same_commit": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 28,
+      "failed_cases": [],
+      "module_counts": {
+        "upstream.core.tests.test_r6_imp4_lineage_root_immediate_and_counts": 2,
+        "upstream.core.tests.test_r6_test1_kb_propagation_context_counts": 3,
+        "upstream.core.tests.test_resource_gate_service": 23
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-frozen-repro/junit.xml",
+        "sha256": "90e15aafdf6e0f272d7c554947a113e9ecaa241072a1c4204e70fd4e4fc15d2f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-frozen-repro/pytest.log",
+        "sha256": "a1e196867bbf8c05c27c028f9cbaee85093a4791b4c4218f4aa9df3ac6c99fa1"
+      }
+    },
+    "focused_current_commit": {
+      "source_commit": "cfe5eb44743a3a99c9328f280a9da35502961081",
+      "tests": 28,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 28,
+      "failed_cases": [],
+      "module_counts": {
+        "upstream.core.tests.test_r6_imp4_lineage_root_immediate_and_counts": 2,
+        "upstream.core.tests.test_r6_test1_kb_propagation_context_counts": 3,
+        "upstream.core.tests.test_resource_gate_service": 23
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-failure-repro/junit.xml",
+        "sha256": "9a15d2fafbba2041582cc015138222eaed6bc9b74ef0ca3e059a2f5f3f269de3"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-lineage-failure-repro/pytest.log",
+        "sha256": "d583d22cf89bc36d894a13b44a4ca1c5ed9673ca5ba58f830f649b01ef2b639d"
+      }
+    },
+    "scope": "All five reported failures pass in the focused three-module group at the same frozen revision. The full-suite failures remain open for interaction diagnosis from the completed trace. The focused evidence does not supersede the full-suite results."
   }
 }

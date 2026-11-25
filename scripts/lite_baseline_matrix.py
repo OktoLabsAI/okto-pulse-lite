@@ -4548,6 +4548,16 @@ REVIEWED_SURFACE_DELTAS = {
             "missing_link_context", "task_requirement_decision",
         )
     },
+    **{
+        f"files:core:tests/{name}.py": (
+            "M01/K17",
+            "Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions.",
+        )
+        for name in (
+            "test_r5_imp1_human_only_skip", "test_r5_imp3_human_skip_controls_audit",
+            "test_r5_imp5_technical_blockers_and_metric",
+        )
+    },
     "files:core:tests/test_f02_uow_session_boundary.py": (
         "M01/K17",
         "Require a complete real scan and verify refusal of missing sources and forbidden session references.",

@@ -3127,6 +3127,18 @@ All 99 focused source tests passed, including SQLite rebuild ownership,
 scheduler ownership, startup settings and the affected use cases.
 [UnitOfWork boundary and package evidence](inventory/r5-retained-pytest-execution.json#uow_session_layout_retest).
 
+The paired v0.4.3 tags and R5 each reproduced six cognitive-control failures
+from fixtures that stored incomplete ledger items. Three retained test
+fixtures now serialize native items. All 31 focused tests passed, including
+human skip and clear audit, MCP refusal, open-debt blockers and six
+controls confirming that the reader refuses incomplete persisted items.
+[Cognitive-control retest](inventory/r5-retained-pytest-execution.json#cognitive_control_native_ledger_retest).
+
+Five lineage and resource coverage cases failed during the frozen Core suite.
+Their three modules passed all 28 cases in isolation at both the frozen and
+current revisions. The full-suite interaction remains open.
+[Lineage and resource coverage countercheck](inventory/r5-retained-pytest-execution.json#resource_lineage_isolated_countercheck).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

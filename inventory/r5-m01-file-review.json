@@ -1734,6 +1734,39 @@
       "review": "Read the relocated settings facade with the original scheduler ownership assertions.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r5_imp1_human_only_skip.py",
+      "candidate_path": "upstream/core/tests/test_r5_imp1_human_only_skip.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "4e9fd8989e3cb64ca004b70353b439ea4bba7fc6",
+      "candidate_blob": "09c19cd335dead19673a7bb53d4da01c9d281488",
+      "review": "Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r5_imp3_human_skip_controls_audit.py",
+      "candidate_path": "upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "02c188794cda545c910bc614c7efcd379085c819",
+      "candidate_blob": "60bf37495110fafe22c4ab13507e42f76d36978c",
+      "review": "Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r5_imp5_technical_blockers_and_metric.py",
+      "candidate_path": "upstream/core/tests/test_r5_imp5_technical_blockers_and_metric.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "b2d9e505b21a106fce9d1a9d63ea0b6adf229b2e",
+      "candidate_blob": "a16546933fd811099edd2b81b8db7dd72bbe8b24",
+      "review": "Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

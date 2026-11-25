@@ -638,6 +638,11 @@ Repository resolution distinguishes a checkout named `core` from the
 package inside it.
 [Installed UnitOfWork gate evidence](../inventory/r5-retained-pytest-execution.json#uow_session_layout_retest).
 
+The retained cognitive-control tests seed the native ledger item shape.
+The fixture update restores coverage of human skip and clear audit and
+technical debt blockers. The reader still rejects incomplete stored items.
+[Cognitive-control fixture evidence](../inventory/r5-retained-pytest-execution.json#cognitive_control_native_ledger_retest).
+
 ## Starter Knowledge Graph
 
 First boot records the starter Board and its pending graph initialization in
