@@ -52,6 +52,15 @@ the existing health, log, scan, attestation and signature gates under the
 Lite image name. The installed paired-runtime matrix is tracked separately
 in the [acceptance report](../ACCEPTANCE_REPORT.md).
 
+The installed Global Discovery recovery suite uses one Lite wheel and an
+explicit Grafx artifact. It verifies the installation against the release
+payload, then tests the public MCP catalog and native recovery in disposable
+homes. Set `OKTO_E2E_GRAFX_WHEEL` for a frozen Grafx wheel or
+`OKTO_E2E_GRAFX_REPO` to build it from an explicit checkout. To reuse a
+qualified Lite wheel, point `OKTO_E2E_FINAL_WHEEL_DIR` at its directory and
+provide `OKTO_E2E_FINAL_LITE_WHEEL_SHA256` and
+`OKTO_E2E_FINAL_GRAFX_WHEEL_SHA256` with the two artifact digests.
+
 F16 scans `src/core` and `src/pulse_lite` in the monorepo. Its F14 audit
 compares the single distribution's manifest, lock and optional wheel
 while requiring each direct import to belong to its source package.

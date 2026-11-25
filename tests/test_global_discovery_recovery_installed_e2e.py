@@ -1,12 +1,9 @@
 """Installed-wheel internal recovery and real-HTTP public retirement acceptance.
 
-This is intentionally artifact-first.  It builds the current Pulse worktrees plus
-the pinned Grafx candidate, installs only those wheels into isolated virtual
-environments, starts the installed CLI's dual API/MCP server on loopback ports, and
-drives recovery through a test-only local control channel. Public inventory,
-resources and refusal of retired DLQ tools use real Streamable HTTP. Controlled fixture injections are
-declared in the sibling JSON manifest; there are no direct FastMCP ``.fn`` calls in
-this harness.
+Install the R5 release wheel and the explicit Grafx artifact into a fresh
+environment. Exercise the installed CLI over loopback and use the declared
+test-only control channel for native recovery. Public tool and resource checks
+and the refusal of retired DLQ operations use real Streamable HTTP.
 """
 
 from __future__ import annotations
@@ -14,7 +11,6 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import hashlib
-import importlib.util
 import json
 import os
 import re
@@ -39,19 +35,12 @@ import httpx
 import pytest
 from fastmcp import Client
 
-from core.application.boundary.repository_checkout import (
-    resolve_repository_checkout,
-)
 from packaging.requirements import Requirement
 
-COMMUNITY_REPO = Path(__file__).resolve().parents[1]
-_CORE_CHECKOUT = resolve_repository_checkout(
-    "core",
-    anchor_repo=COMMUNITY_REPO,
-)
-assert _CORE_CHECKOUT is not None
-CORE_REPO = _CORE_CHECKOUT.repo_root
-WORKSPACE_ROOT = COMMUNITY_REPO.parent.resolve()
+from scripts.verify_lite_wheel import verify_installed_wheel
+
+LITE_REPO = Path(__file__).resolve().parents[1]
+WORKSPACE_ROOT = LITE_REPO.parent.resolve()
 MANIFEST_PATH = Path(__file__).with_name(
     "global_discovery_recovery_installed_e2e_manifest.json"
 )
@@ -59,33 +48,27 @@ OPT_OUT_ENV = "OKTO_SKIP_GLOBAL_DISCOVERY_INSTALLED_E2E"
 GRAFX_WHEEL_ENV = "OKTO_E2E_GRAFX_WHEEL"
 GRAFX_REPO_ENV = "OKTO_E2E_GRAFX_REPO"
 FINAL_WHEEL_DIR_ENV = "OKTO_E2E_FINAL_WHEEL_DIR"
-FINAL_CORE_WHEEL_SHA256_ENV = "OKTO_E2E_FINAL_CORE_WHEEL_SHA256"
-FINAL_COMMUNITY_WHEEL_SHA256_ENV = "OKTO_E2E_FINAL_COMMUNITY_WHEEL_SHA256"
+FINAL_LITE_WHEEL_SHA256_ENV = "OKTO_E2E_FINAL_LITE_WHEEL_SHA256"
 FINAL_GRAFX_WHEEL_SHA256_ENV = "OKTO_E2E_FINAL_GRAFX_WHEEL_SHA256"
 # Derive the build requirement from the same local project used by this harness.
 _grafx_requirement = next(
     Requirement(value)
-    for value in tomllib.loads((COMMUNITY_REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["dependencies"]
+    for value in tomllib.loads((LITE_REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["dependencies"]
     if Requirement(value).name == "okto-grafx"
 )
 _grafx_pins = tuple(_grafx_requirement.specifier)
 assert len(_grafx_pins) == 1 and _grafx_pins[0].operator == "=="
 EXPECTED_GRAFX_VERSION = _grafx_pins[0].version
 EXPECTED_PULSE_VERSION = tomllib.loads(
-    (COMMUNITY_REPO / "pyproject.toml").read_text(encoding="utf-8")
+    (LITE_REPO / "pyproject.toml").read_text(encoding="utf-8")
 )["project"]["version"]
-assert tomllib.loads((CORE_REPO / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"] == EXPECTED_PULSE_VERSION
 BOARD_CENSUS_SIZE = 1_500
 # Observe the full 600s product attempt plus bounded polling/shutdown slack.
 # This does not extend the worker budget or reduce the 1,500-Board census.
 PREPARATION_OBSERVER_TIMEOUT = 660
-# Native registry measured at the pinned Core v0.4.3 tag.
-EXPECTED_TOOL_COUNT = 290
-EXPECTED_CANONICAL_TOOL_COUNT = 290
-EXPECTED_TOOL_INVENTORY_SHA256 = (
-    "3bcaac044f088f67412fb41d1e9303c5c216425ab46b06866471ef9698bae899"
-)
-EXPECTED_TOOL_ALIASES = {}
+EXPECTED_TOOL_COUNT = 19
+EXPECTED_RESOURCE_COUNT = 8
+LITE_ABOUT_LABEL = "Pulse Lite · Local edition · v"
 
 pytestmark = [
     pytest.mark.e2e,
@@ -109,6 +92,7 @@ def _run_checked(
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         timeout=timeout,
         check=False,
     )
@@ -147,7 +131,7 @@ def _sha256(path: Path) -> str:
 def _expected_sha256(environment_name: str, *, required: bool = False) -> str | None:
     raw = os.environ.get(environment_name, "").strip().lower()
     if not raw:
-        assert not required, f"{environment_name} is required in FINAL-pair mode"
+        assert not required, f"{environment_name} is required in final artifact mode"
         return None
     assert re.fullmatch(r"[0-9a-f]{64}", raw), (
         f"{environment_name} must be exactly 64 hexadecimal characters"
@@ -155,103 +139,46 @@ def _expected_sha256(environment_name: str, *, required: bool = False) -> str | 
     return raw
 
 
-def _resolve_pulse_wheel_pair(
-    *,
-    root: Path,
-    uv: str,
-    build_env: dict[str, str],
-) -> tuple[Path, Path]:
-    """Reuse the governed FINAL pair or build the two current Pulse worktrees."""
+def _resolve_lite_wheel(*, root: Path, uv: str, build_env: dict[str, str]) -> Path:
+    """Reuse the specified release wheel or build the one Lite project."""
+    final_wheel_dir = os.environ.get(FINAL_WHEEL_DIR_ENV, "").strip()
+    if final_wheel_dir:
+        directory = Path(final_wheel_dir).expanduser().resolve()
+        wheels = sorted(directory.glob("*.whl"))
+        assert len(wheels) == 1, wheels
+        wheel = wheels[0]
+        assert wheel.name.startswith(f"okto_pulse_lite-{EXPECTED_PULSE_VERSION}-"), wheel
+        expected_sha = _expected_sha256(FINAL_LITE_WHEEL_SHA256_ENV, required=True)
+        assert _sha256(wheel) == expected_sha, "Lite wheel SHA-256 mismatch"
+        return wheel
 
-    final_wheel_dir_raw = os.environ.get(FINAL_WHEEL_DIR_ENV, "").strip()
-    if final_wheel_dir_raw:
-        final_wheel_dir = Path(final_wheel_dir_raw).expanduser().resolve()
-        assert final_wheel_dir.is_dir(), final_wheel_dir
-        all_wheels = sorted(final_wheel_dir.glob("*.whl"))
-        core_candidates = [
-            wheel for wheel in all_wheels if wheel.name.startswith("okto_pulse_core-")
-        ]
-        community_candidates = [
-            wheel for wheel in all_wheels if wheel.name.startswith("okto_pulse-")
-        ]
-        assert len(all_wheels) == 2, all_wheels
-        assert len(core_candidates) == 1, all_wheels
-        assert len(community_candidates) == 1, all_wheels
-        core_wheel = core_candidates[0]
-        community_wheel = community_candidates[0]
-        assert f"-{EXPECTED_PULSE_VERSION}-" in core_wheel.name, core_wheel.name
-        assert f"-{EXPECTED_PULSE_VERSION}-" in community_wheel.name, community_wheel.name
-        expected_core_sha = _expected_sha256(FINAL_CORE_WHEEL_SHA256_ENV)
-        expected_community_sha = _expected_sha256(FINAL_COMMUNITY_WHEEL_SHA256_ENV)
-        if expected_core_sha is not None:
-            assert _sha256(core_wheel) == expected_core_sha
-        if expected_community_sha is not None:
-            assert _sha256(community_wheel) == expected_community_sha
-        return core_wheel, community_wheel
-
-    core_dist = root / "dist" / "core"
-    community_dist = root / "dist" / "community"
-    core_dist.mkdir(parents=True)
-    community_dist.mkdir(parents=True)
+    dist = root / "dist" / "lite"
+    dist.mkdir(parents=True)
     _run_checked(
-        [uv, "build", "--wheel", "--out-dir", str(core_dist), str(CORE_REPO)],
+        [uv, "build", "--wheel", "--out-dir", str(dist), str(LITE_REPO)],
         cwd=root,
         env=build_env,
     )
-    _run_checked(
-        [
-            uv,
-            "build",
-            "--wheel",
-            "--out-dir",
-            str(community_dist),
-            str(COMMUNITY_REPO),
-        ],
-        cwd=root,
-        env=build_env,
-    )
-    return (
-        _single_wheel(core_dist, "okto_pulse_core"),
-        _single_wheel(community_dist, "okto_pulse"),
-    )
+    return _single_wheel(dist, "okto_pulse_lite")
 
 
-def _assert_wheel_resource_ownership(
-    core_wheel: Path,
-    community_wheel: Path,
-) -> None:
-    """Prove concrete Community resource bodies/imports never enter Core."""
-
-    with zipfile.ZipFile(core_wheel) as archive:
-        core_names = tuple(archive.namelist())
-        core_python = {
-            name: archive.read(name).decode("utf-8")
-            for name in core_names
-            if name.endswith(".py")
-        }
-        core_payload = b"\n".join(
-            archive.read(name) for name in core_names if not name.endswith("/")
+def _assert_wheel_resource_ownership(wheel: Path) -> None:
+    """Keep edition-owned operational guides and imports out of Core."""
+    import_pattern = re.compile(r"(?m)^\s*(?:from|import)\s+pulse_lite\b")
+    with zipfile.ZipFile(wheel) as archive:
+        names = tuple(name for name in archive.namelist() if not name.endswith("/"))
+        core_members = [name for name in names if name.startswith("core/")]
+        assert core_members
+        assert not any(
+            import_pattern.search(archive.read(name).decode("utf-8"))
+            for name in core_members if name.endswith(".py")
         )
-    assert not any(name.startswith("okto_pulse/community/") for name in core_names)
-    import_pattern = re.compile(
-        r"(?m)^\s*(?:from\s+okto_pulse\.community\b|import\s+okto_pulse\.community\b)"
-    )
-    assert not {
-        name: line
-        for name, source in core_python.items()
-        for line in source.splitlines()
-        if import_pattern.search(line)
-    }
-
-    with zipfile.ZipFile(community_wheel) as archive:
-        operational = {
-            name: archive.read(name)
-            for name in archive.namelist()
-            if name.startswith("okto_pulse/community/resources/operational/")
-            and name.endswith(".md")
-        }
-    assert len(operational) == 4, sorted(operational)
-    assert all(body and body not in core_payload for body in operational.values())
+        core_payload = b"\n".join(archive.read(name) for name in core_members)
+        native = "pulse_lite/resources/operational/workflows/kg.md"
+        assert native in names
+        guides = [name for name in names if name.startswith("pulse_lite/resources/lite/") and name.endswith(".md")]
+        assert len(guides) == EXPECTED_RESOURCE_COUNT, guides
+        assert all((body := archive.read(name)) and body not in core_payload for name in [native, *guides])
 
 
 def _assert_grafx_candidate_wheel(wheel: Path) -> Path:
@@ -295,7 +222,7 @@ def _resolve_grafx_candidate_wheel(
 
     The installed acceptance never falls back to an index.  That keeps the
     Pulse gate on the exact pinned artifact (``EXPECTED_GRAFX_VERSION``),
-    while ``OKTO_E2E_FINAL_WHEEL_DIR`` remains the governed Core/Community pair.
+    when qualifying the explicit Lite release wheel.
     """
 
     wheel_raw = os.environ.get(GRAFX_WHEEL_ENV, "").strip()
@@ -303,14 +230,14 @@ def _resolve_grafx_candidate_wheel(
     assert not (wheel_raw and repo_raw), (
         f"set exactly one of {GRAFX_WHEEL_ENV} or {GRAFX_REPO_ENV}, not both"
     )
-    final_pair_mode = bool(os.environ.get(FINAL_WHEEL_DIR_ENV, "").strip())
+    final_wheel_mode = bool(os.environ.get(FINAL_WHEEL_DIR_ENV, "").strip())
     expected_final_sha = _expected_sha256(
         FINAL_GRAFX_WHEEL_SHA256_ENV,
-        required=final_pair_mode,
+        required=final_wheel_mode,
     )
-    if final_pair_mode:
+    if final_wheel_mode:
         assert wheel_raw, (
-            "FINAL-pair mode may not rebuild Grafx: pass the frozen candidate via "
+            "Final artifact mode requires the frozen Grafx wheel via "
             f"{GRAFX_WHEEL_ENV}"
         )
     if wheel_raw:
@@ -345,23 +272,30 @@ def _resolve_grafx_candidate_wheel(
 
 
 @dataclass(frozen=True)
-class InstalledRuntime:
-    root: Path
-    venv: Path
+class InstalledRelease:
     python: Path
     console: Path
+    lite_wheel: Path
+    grafx_wheel: Path
+    lite_sha256: str
+    grafx_sha256: str
+
+    def assert_artifact_hashes(self) -> None:
+        assert _sha256(self.lite_wheel) == self.lite_sha256
+        assert _sha256(self.grafx_wheel) == self.grafx_sha256
+
+
+@dataclass(frozen=True)
+class InstalledRuntime:
+    release: InstalledRelease
+    root: Path
+    python: Path
     data_dir: Path
     database_path: Path
     api_key: str
     actor_id: str
     peer_api_key: str
     peer_actor_id: str
-    core_wheel: Path
-    community_wheel: Path
-    grafx_wheel: Path
-    core_wheel_sha256: str
-    community_wheel_sha256: str
-    grafx_wheel_sha256: str
     clock_file: Path
     fail_once_marker: Path
     preparation_release_file: Path
@@ -398,32 +332,43 @@ def _isolated_runtime_environment(data_dir: Path) -> dict[str, str]:
     }
 
 
-def _prove_installed_pair(*, root, python, core_wheel, community_wheel, env):
-    """Use the release gate's full source/wheel/install proof before runtime IO."""
-    spec = importlib.util.spec_from_file_location(
-        "installed_e2e_payload_gate", COMMUNITY_REPO / "scripts/release_artifact_gate.py",
+@pytest.fixture(scope="module")
+def installed_release(tmp_path_factory: pytest.TempPathFactory) -> InstalledRelease:
+    uv = shutil.which("uv")
+    assert uv is not None, "uv is required for installed recovery qualification"
+    root = tmp_path_factory.mktemp("global-recovery-release")
+    build_env = {**os.environ, "UV_NO_PROGRESS": "1", "PYTHONUTF8": "1"}
+    build_env.pop("PYTHONHOME", None)
+    lite = _resolve_lite_wheel(root=root, uv=uv, build_env=build_env)
+    grafx = _resolve_grafx_candidate_wheel(root=root, uv=uv, build_env=build_env)
+    _assert_wheel_resource_ownership(lite)
+
+    venv = root / "venv"
+    release = InstalledRelease(_venv_python(venv), _venv_script(venv, "pulse-lite"),
+                               lite, grafx, _sha256(lite), _sha256(grafx))
+    constraints = root / "runtime-constraints.txt"
+    _run_checked(
+        [uv, "export", "--locked", "--no-dev", "--no-emit-project", "--no-hashes", "-o", str(constraints)],
+        cwd=LITE_REPO, env=build_env,
     )
-    assert spec is not None and spec.loader is not None
-    gate = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gate)
-    location = _run_checked(
-        [str(python), "-I", "-c", "import sysconfig; print(sysconfig.get_path('purelib'))"],
-        cwd=root, env=env,
+    _run_checked([uv, "venv", str(venv), "--python", sys.executable], cwd=root, env=build_env)
+    _run_checked(
+        [uv, "pip", "install", "--python", str(release.python), "--constraint", str(constraints),
+         str(lite), str(grafx)],
+        cwd=root, env=build_env, timeout=900,
     )
-    site_packages = Path(location.stdout.strip())
-    proof = gate._installed_payload_provenance(
-        core_wheel=core_wheel, community_wheel=community_wheel,
-        origin_evidence={"origins": {
-            f"okto_pulse.{edition}": str(site_packages / "okto_pulse" / edition / "__init__.py")
-            for edition in ("core", "community")
-        }},
-    )
-    (root / "installed-pair-provenance.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")
+    release.assert_artifact_hashes()
+    proof = verify_installed_wheel(lite, LITE_REPO, release.python)
+    assert proof["wheel_sha256"] == release.lite_sha256
+    (root / "installed-lite-provenance.json").write_text(json.dumps(proof, indent=2), encoding="utf-8")
+    _run_checked([uv, "pip", "check", "--python", str(release.python)], cwd=root, env=build_env)
+    return release
 
 
 @pytest.fixture(scope="module")
 def installed_runtime(
     tmp_path_factory: pytest.TempPathFactory,
+    installed_release: InstalledRelease,
 ) -> Iterator[InstalledRuntime]:
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     assert manifest["transport"] == (
@@ -433,55 +378,10 @@ def installed_runtime(
     assert any(item["id"] == "internal-recovery-control-channel" for item in manifest["runtime_injections"])
     assert manifest["direct_fastmcp_fn_calls"] == []
 
-    uv = shutil.which("uv")
-    assert uv is not None, "uv is required; set the explicit opt-out marker to skip"
-
-    root = tmp_path_factory.mktemp("global-recovery-installed-e2e")
-    build_env = {**os.environ, "UV_NO_PROGRESS": "1"}
-
-    core_wheel, community_wheel = _resolve_pulse_wheel_pair(
-        root=root,
-        uv=uv,
-        build_env=build_env,
-    )
-    grafx_wheel = _resolve_grafx_candidate_wheel(
-        root=root,
-        uv=uv,
-        build_env=build_env,
-    )
-    core_wheel_sha256 = _sha256(core_wheel)
-    community_wheel_sha256 = _sha256(community_wheel)
-    grafx_wheel_sha256 = _sha256(grafx_wheel)
-    _assert_wheel_resource_ownership(core_wheel, community_wheel)
-
-    venv = root / "venv"
-    _run_checked(
-        [uv, "venv", str(venv), "--python", sys.executable, "--seed"],
-        cwd=root,
-        env=build_env,
-    )
-    python = _venv_python(venv)
-    _run_checked(
-        [
-            uv,
-            "pip",
-            "install",
-            "--python",
-            str(python),
-            str(core_wheel),
-            str(community_wheel),
-            str(grafx_wheel),
-        ],
-        cwd=root,
-        env=build_env,
-        timeout=900,
-    )
-    assert _sha256(core_wheel) == core_wheel_sha256
-    assert _sha256(community_wheel) == community_wheel_sha256
-    assert _sha256(grafx_wheel) == grafx_wheel_sha256
-
-    _prove_installed_pair(root=root, python=python, core_wheel=core_wheel,
-                         community_wheel=community_wheel, env=build_env)
+    root = tmp_path_factory.mktemp("global-recovery-runtime")
+    python = installed_release.python
+    console = installed_release.console
+    grafx_wheel = installed_release.grafx_wheel
     data_dir = root / "pulse-home"
     clock_file = root / "confirmation-clock-offset-seconds.txt"
     clock_file.write_text("0", encoding="ascii")
@@ -507,6 +407,7 @@ def installed_runtime(
         "HF_HUB_OFFLINE": "1",
         "KG_GLOBAL_GRAPH_BACKEND": "grafx",
         "KG_GRAPH_BACKEND": "grafx",
+        "KG_EMBEDDING_MODE": "stub",
         "NO_PROXY": "127.0.0.1,localhost",
         "OKTO_PULSE_METRICS_BEACON_STARTUP_DELAY_SECONDS": "600",
         "OKTO_PULSE_NO_BANNER": "1",
@@ -551,17 +452,15 @@ for raw in sys.path:
     resolved = Path(raw).resolve()
     assert workspace != resolved and workspace not in resolved.parents, resolved
 
-core = distribution("okto-pulse-core")
-community = distribution("okto-pulse")
+lite = distribution("okto-pulse-lite")
 grafx = distribution("okto-grafx")
 grafx_direct_url = json.loads(grafx.read_text("direct_url.json") or "{}")
 assert grafx_direct_url["url"] == os.environ["E2E_GRAFX_WHEEL_URI"]
-core_files = [str(path).replace("\\", "/") for path in (core.files or ())]
-community_files = [str(path).replace("\\", "/") for path in (community.files or ())]
-assert not any(path.startswith("okto_pulse/community/") for path in core_files)
-assert "okto_pulse/community/frontend_dist/index.html" in community_files
-assert "okto_pulse/community/adapters/global_discovery_recovery_worker.py" in community_files
-requirements = [str(requirement).lower() for requirement in (community.requires or ())]
+lite_files = [str(path).replace("\\", "/") for path in (lite.files or ())]
+assert "core/__init__.py" in lite_files
+assert "pulse_lite/frontend_dist/index.html" in lite_files
+assert "pulse_lite/adapters/global_discovery_recovery_worker.py" in lite_files
+requirements = [str(requirement).lower() for requirement in (lite.requires or ())]
 assert any(
     row.replace(" ", "") == "okto-grafx[accel]==" + os.environ["E2E_EXPECTED_GRAFX_VERSION"]
     for row in requirements
@@ -575,32 +474,28 @@ for direct_dependency in (
     "sqlalchemy",
 ):
     assert any(row.startswith(direct_dependency) for row in requirements), direct_dependency
-core_requirement = next(
-    row for row in requirements if row.startswith("okto-pulse-core")
+assert not any(
+    row.split(" ", 1)[0].split("=", 1)[0] in ("okto-pulse", "okto-pulse-core")
+    for row in requirements
 )
-assert core_requirement.replace(" ", "") == "okto-pulse-core==" + os.environ["E2E_EXPECTED_PULSE_VERSION"]
 console_scripts = {
     entry.name: entry.value
-    for entry in community.entry_points
+    for entry in lite.entry_points
     if entry.group == "console_scripts"
 }
-assert console_scripts["okto-pulse"] == "pulse_lite.cli:main"
+assert console_scripts["pulse-lite"] == "pulse_lite.cli:main"
 
 javascript = []
-for package_path in community.files or ():
+for package_path in lite.files or ():
     normalized = str(package_path).replace("\\", "/")
-    if normalized.startswith("okto_pulse/community/frontend_dist/") and normalized.endswith(".js"):
-        javascript.append(community.locate_file(package_path).read_text(encoding="utf-8"))
-about = [source for source in javascript if "Community Edition — v" in source]
+    if normalized.startswith("pulse_lite/frontend_dist/") and normalized.endswith(".js"):
+        javascript.append(lite.locate_file(package_path).read_text(encoding="utf-8"))
+about = [source for source in javascript if "Pulse Lite · Local edition · v" in source]
 assert len(about) == 1
 assert os.environ["E2E_EXPECTED_PULSE_VERSION"] in about[0]
-assert "Community Edition — v0.2.5" not in "".join(javascript)
 
 print(json.dumps({
-    "versions": {
-        "core": version("okto-pulse-core"),
-        "community": version("okto-pulse"),
-    },
+    "version": version("okto-pulse-lite"),
     "grafx": {
         "version": version("okto-grafx"),
         "file_count": len(grafx.files or ()),
@@ -611,9 +506,8 @@ print(json.dumps({
         "direct_url": grafx_direct_url["url"],
     },
     "origins": origins,
-    "core_file_count": len(core_files),
-    "community_file_count": len(community_files),
-    "community_requirement_count": len(requirements),
+    "lite_file_count": len(lite_files),
+    "lite_requirement_count": len(requirements),
     "about_bundle_count": len(about),
 }, sort_keys=True))
 """
@@ -631,46 +525,19 @@ print(json.dumps({
         env=origin_env,
     )
     origin_report = json.loads(origin_result.stdout.strip().splitlines()[-1])
-    assert origin_report["versions"] == {"community": EXPECTED_PULSE_VERSION, "core": EXPECTED_PULSE_VERSION}
+    assert origin_report["version"] == EXPECTED_PULSE_VERSION
     assert origin_report["grafx"]["version"] == EXPECTED_GRAFX_VERSION
     assert origin_report["about_bundle_count"] == 1
+    (root / "installed-origins.json").write_text(json.dumps(origin_report, indent=2), encoding="utf-8")
 
-    resource_manifest_script = r"""
-import json
-
-from pulse_lite.adapters.resources import (
-    register_and_freeze_community_resource_catalog,
-)
-from core.composition import RuntimeValueRegistry, runtime_value_scope
-
-runtime_values = RuntimeValueRegistry()
-with runtime_value_scope(runtime_values):
-    transaction = register_and_freeze_community_resource_catalog(runtime_values)
-    assert transaction._registry is runtime_values
-    frozen, identity = transaction.require_frozen_projection()
-    assert identity == frozen.manifest.projection_identity
-    print(json.dumps(frozen.manifest.as_dict(), sort_keys=True))
-    transaction.rollback()
-"""
-    manifest_result = _run_checked(
-        [str(python), "-I", "-c", resource_manifest_script],
-        cwd=root,
-        env=runtime_env,
-        timeout=120,
-    )
-    resource_manifest = json.loads(manifest_result.stdout.strip().splitlines()[-1])
-    assert resource_manifest["count"] == len(resource_manifest["resources"])
-    assert resource_manifest["count"] > 0
-    assert (
-        resource_manifest["manifest_hash"] == resource_manifest["projection_identity"]
-    )
-
-    console = _venv_script(venv, "okto-pulse")
+    resources_path = LITE_REPO / "src/pulse_lite/resources/lite/manifest.json"
+    resource_manifest = json.loads(resources_path.read_text(encoding="utf-8"))
+    assert len(resource_manifest["resources"]) == EXPECTED_RESOURCE_COUNT
     assert console.is_file(), console
     version_result = _run_checked(
         [str(console), "--version"], cwd=root, env=runtime_env, timeout=60
     )
-    assert version_result.stdout.strip() == f"okto-pulse {EXPECTED_PULSE_VERSION} (okto-pulse-core {EXPECTED_PULSE_VERSION})"
+    assert version_result.stdout.strip() == f"pulse-lite {EXPECTED_PULSE_VERSION}"
 
     handoff_path = root / "bootstrap-api-key"
     initialized = _run_checked(
@@ -687,7 +554,7 @@ with runtime_value_scope(runtime_values):
 
     # --- Fixture mutation: global-discovery-total-loss ----------------------
     # A5 cmd_init now ALWAYS runs ``_bootstrap_global_discovery_graph`` (cli.py),
-    # so a fresh ``okto-pulse init`` MATERIALIZES the Global Discovery graph and
+    # so a fresh ``pulse-lite init`` MATERIALIZES the Global Discovery graph and
     # prints the exact evidence line below.  Post-init the graph is therefore
     # PRESENT_READABLE_CANDIDATE, and preparation CORRECTLY refuses recovery as
     # ``global_discovery_recovery_not_admitted`` (nothing needs recovering).  To
@@ -809,22 +676,15 @@ print(json.dumps({"api_key_hash": key_hash, "api_key_marker": credential_marker(
         connection.commit()
 
     yield InstalledRuntime(
+        release=installed_release,
         root=root,
-        venv=venv,
         python=python,
-        console=console,
         data_dir=data_dir,
         database_path=database_path,
         api_key=api_key,
         actor_id=actor_id,
         peer_api_key=peer_api_key,
         peer_actor_id=peer_actor_id,
-        core_wheel=core_wheel,
-        community_wheel=community_wheel,
-        grafx_wheel=grafx_wheel,
-        core_wheel_sha256=core_wheel_sha256,
-        community_wheel_sha256=community_wheel_sha256,
-        grafx_wheel_sha256=grafx_wheel_sha256,
         clock_file=clock_file,
         fail_once_marker=fail_once_marker,
         preparation_release_file=preparation_release_file,
@@ -865,12 +725,11 @@ def test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    final_pair = tmp_path / "final-pair"
-    final_pair.mkdir()
-    core_wheel = final_pair / f"okto_pulse_core-{EXPECTED_PULSE_VERSION}-py3-none-any.whl"
-    community_wheel = final_pair / f"okto_pulse-{EXPECTED_PULSE_VERSION}-py3-none-any.whl"
-    core_wheel.write_bytes(b"governed-core")
-    community_wheel.write_bytes(b"governed-community")
+    final_dir = tmp_path / "final-lite"
+    final_dir.mkdir()
+    lite_wheel = final_dir / f"okto_pulse_lite-{EXPECTED_PULSE_VERSION}-py3-none-any.whl"
+    lite_wheel.write_bytes(b"governed-lite")
+    lite_sha256 = _sha256(lite_wheel)
     grafx_wheel = tmp_path / f"okto_grafx-{EXPECTED_GRAFX_VERSION}-py3-none-any.whl"
     with zipfile.ZipFile(grafx_wheel, "w") as archive:
         archive.writestr(
@@ -888,11 +747,10 @@ def test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install(
             ),
         )
     grafx_sha256 = _sha256(grafx_wheel)
-    monkeypatch.setenv(FINAL_WHEEL_DIR_ENV, str(final_pair))
+    monkeypatch.setenv(FINAL_WHEEL_DIR_ENV, str(final_dir))
     monkeypatch.setenv(GRAFX_WHEEL_ENV, str(grafx_wheel))
     monkeypatch.delenv(GRAFX_REPO_ENV, raising=False)
-    monkeypatch.delenv(FINAL_CORE_WHEEL_SHA256_ENV, raising=False)
-    monkeypatch.delenv(FINAL_COMMUNITY_WHEEL_SHA256_ENV, raising=False)
+    monkeypatch.setenv(FINAL_LITE_WHEEL_SHA256_ENV, lite_sha256)
     monkeypatch.setenv(FINAL_GRAFX_WHEEL_SHA256_ENV, grafx_sha256)
     monkeypatch.setattr(
         sys.modules[__name__],
@@ -900,7 +758,7 @@ def test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install(
         lambda *_args, **_kwargs: pytest.fail("FINAL mode attempted a build"),
     )
 
-    selected_core, selected_community = _resolve_pulse_wheel_pair(
+    selected_lite = _resolve_lite_wheel(
         root=tmp_path / "unused-build-root",
         uv="uv-must-not-run",
         build_env={},
@@ -911,10 +769,21 @@ def test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install(
         build_env={},
     )
 
-    assert selected_core == core_wheel
-    assert selected_community == community_wheel
+    assert selected_lite == lite_wheel
     assert _sha256(selected_grafx) == grafx_sha256
     assert not (tmp_path / "unused-build-root").exists()
+
+    monkeypatch.delenv(FINAL_LITE_WHEEL_SHA256_ENV)
+    with pytest.raises(AssertionError, match=FINAL_LITE_WHEEL_SHA256_ENV):
+        _resolve_lite_wheel(root=tmp_path, uv="uv-must-not-run", build_env={})
+    monkeypatch.setenv(FINAL_LITE_WHEEL_SHA256_ENV, "0" * 64)
+    with pytest.raises(AssertionError, match="Lite wheel SHA-256 mismatch"):
+        _resolve_lite_wheel(root=tmp_path, uv="uv-must-not-run", build_env={})
+    monkeypatch.setenv(FINAL_LITE_WHEEL_SHA256_ENV, lite_sha256)
+    legacy_wheel = final_dir / f"okto_pulse-{EXPECTED_PULSE_VERSION}-py3-none-any.whl"
+    legacy_wheel.write_bytes(b"old-split-release")
+    with pytest.raises(AssertionError):
+        _resolve_lite_wheel(root=tmp_path, uv="uv-must-not-run", build_env={})
 
     monkeypatch.delenv(FINAL_GRAFX_WHEEL_SHA256_ENV)
     with pytest.raises(AssertionError, match=FINAL_GRAFX_WHEEL_SHA256_ENV):
@@ -934,63 +803,12 @@ def test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install(
 
 
 def test_installed_grafx_candidate_materializes_board_and_global_routes(
-    tmp_path: Path,
+    tmp_path: Path, installed_release: InstalledRelease,
 ) -> None:
-    """Prove the unpublished Grafx wheel through an isolated Pulse install."""
-
-    uv = shutil.which("uv")
-    assert uv is not None, "uv is required; set the explicit opt-out marker to skip"
-    root = tmp_path / "installed-grafx"
-    root.mkdir()
-    build_env = {**os.environ, "UV_NO_PROGRESS": "1"}
-    core_wheel, community_wheel = _resolve_pulse_wheel_pair(
-        root=root,
-        uv=uv,
-        build_env=build_env,
-    )
-    grafx_wheel = _resolve_grafx_candidate_wheel(
-        root=root,
-        uv=uv,
-        build_env=build_env,
-    )
-    core_wheel_sha256 = _sha256(core_wheel)
-    community_wheel_sha256 = _sha256(community_wheel)
-    grafx_wheel_sha256 = _sha256(grafx_wheel)
-    _assert_wheel_resource_ownership(core_wheel, community_wheel)
-
-    venv = root / "venv"
-    _run_checked(
-        [uv, "venv", str(venv), "--python", sys.executable, "--seed"],
-        cwd=root,
-        env=build_env,
-    )
-    python = _venv_python(venv)
-    _run_checked(
-        [
-            uv,
-            "pip",
-            "install",
-            "--python",
-            str(python),
-            str(core_wheel),
-            str(community_wheel),
-            str(grafx_wheel),
-        ],
-        cwd=root,
-        env=build_env,
-        timeout=900,
-    )
-    assert _sha256(core_wheel) == core_wheel_sha256
-    assert _sha256(community_wheel) == community_wheel_sha256
-    assert _sha256(grafx_wheel) == grafx_wheel_sha256
-    _prove_installed_pair(root=root, python=python, core_wheel=core_wheel,
-                         community_wheel=community_wheel, env=build_env)
-    _run_checked(
-        [uv, "pip", "check", "--python", str(python)],
-        cwd=root,
-        env=build_env,
-        timeout=120,
-    )
+    """Prove the explicit Grafx wheel through an isolated Lite install."""
+    root = tmp_path
+    python = installed_release.python
+    grafx_wheel = installed_release.grafx_wheel
 
     data_dir = root / "pulse-home"
     runtime_env = {
@@ -999,6 +817,7 @@ def test_installed_grafx_candidate_materializes_board_and_global_routes(
         "KG_GLOBAL_GRAPH_BACKEND": "grafx",
         "KG_GRAFX_PAGE_SIZE": "8192",
         "KG_GRAPH_BACKEND": "grafx",
+        "KG_EMBEDDING_MODE": "stub",
         "NO_PROXY": "127.0.0.1,localhost",
         "OKTO_PULSE_NO_BANNER": "1",
         "OKTO_PULSE_SKIP_DEMO_SEED": "1",
@@ -1009,9 +828,8 @@ def test_installed_grafx_candidate_materializes_board_and_global_routes(
     }
     runtime_env.pop("PYTHONPATH", None)
     runtime_env.pop("PYTHONHOME", None)
-    console = _venv_script(venv, "okto-pulse")
     initialized = _run_checked(
-        [str(console), "init"],
+        [str(installed_release.console), "init"],
         cwd=root,
         env=runtime_env,
         timeout=300,
@@ -1096,7 +914,7 @@ grafx_direct_url = json.loads(grafx_distribution.read_text("direct_url.json") or
 assert grafx_direct_url["url"] == os.environ["E2E_GRAFX_WHEEL_URI"]
 requirements = [
     str(requirement).lower().replace(" ", "")
-    for requirement in (distribution("okto-pulse").requires or ())
+    for requirement in (distribution("okto-pulse-lite").requires or ())
 ]
 assert "okto-grafx[accel]==" + os.environ["E2E_EXPECTED_GRAFX_VERSION"] in requirements, requirements
 print(json.dumps({
@@ -1131,9 +949,7 @@ print(json.dumps({
     assert report["grafx_direct_url"] == grafx_wheel.as_uri()
     assert report["board_table_count"] == 97
     assert report["global_table_count"] == 11
-    assert _sha256(core_wheel) == core_wheel_sha256
-    assert _sha256(community_wheel) == community_wheel_sha256
-    assert _sha256(grafx_wheel) == grafx_wheel_sha256
+    installed_release.assert_artifact_hashes()
 
 
 def _free_port() -> int:
@@ -1918,10 +1734,9 @@ async def _assert_served_about(server: RunningServer) -> None:
             response = await http.get(f"{server.api_url}/{script.lstrip('/')}")
             assert response.status_code == 200, script
             bundles.append(response.text)
-    about = [source for source in bundles if "Community Edition — v" in source]
+    about = [source for source in bundles if LITE_ABOUT_LABEL in source]
     assert len(about) == 1
     assert EXPECTED_PULSE_VERSION in about[0]
-    assert "Community Edition — v0.2.5" not in "".join(bundles)
 
 
 async def _assert_resource_manifest_parity(
@@ -1950,37 +1765,29 @@ async def _assert_resource_manifest_parity(
     }
     assert page_count >= 1
     assert set(listed_by_uri) == set(expected_entries)
-    assert len(listed_by_uri) == expected_manifest["count"]
+    assert len(listed_by_uri) == EXPECTED_RESOURCE_COUNT
 
     observed_unicode = False
     for uri, expected in expected_entries.items():
         listed = listed_by_uri[uri]
         assert listed.name == expected["name"]
-        assert listed.mimeType == expected["mime_type"]
+        assert listed.mimeType == "text/markdown"
+        assert listed.meta["pulseLite"] == expected
         contents = await client.read_resource(uri)
         assert len(contents) == 1, (uri, contents)
         content = contents[0]
         assert str(content.uri) == uri
-        assert content.mimeType == expected["mime_type"]
+        assert content.mimeType == "text/markdown"
         text = getattr(content, "text", None)
         assert isinstance(text, str), (uri, type(content))
         observed_unicode = observed_unicode or any(ord(char) > 127 for char in text)
+        assert len(text.encode("utf-8")) == expected["content_bytes"]
         assert (
             hashlib.sha256(text.encode("utf-8")).hexdigest()
-            == expected["content_sha256"]
+            == expected["sha256"]
         )
 
     assert observed_unicode
-    community_entries = [
-        entry
-        for entry in expected_entries.values()
-        if entry["owning_edition"] == "community"
-    ]
-    assert len(community_entries) == 4
-    assert all(
-        str(entry["source_identity"]).startswith("community:")
-        for entry in community_entries
-    )
 
 
 async def _assert_mcp_inventory(
@@ -1988,28 +1795,18 @@ async def _assert_mcp_inventory(
     resource_manifest: dict[str, Any],
 ) -> None:
     tools = await client.list_tools()
-    names = sorted(tool.name for tool in tools)
-    resource = await client.read_resource("okto-pulse://server-manifest")
-    manifest = json.loads(resource[0].text)
     assert client.initialize_result.serverInfo.version == EXPECTED_PULSE_VERSION
-    assert len(names) == EXPECTED_TOOL_COUNT
-    assert len(names) == manifest["tool_inventory"]["count"]
-    assert manifest["tool_inventory"]["aliases"] == EXPECTED_TOOL_ALIASES
-    assert len(names) - len(EXPECTED_TOOL_ALIASES) == EXPECTED_CANONICAL_TOOL_COUNT
-    tool_document = {
-        "tools": names,
-        "aliases": manifest["tool_inventory"]["aliases"],
-    }
-    tool_hash = hashlib.sha256(
-        json.dumps(
-            tool_document,
-            sort_keys=True,
-            separators=(",", ":"),
-            ensure_ascii=True,
-        ).encode("utf-8")
-    ).hexdigest()
-    assert tool_hash == manifest["tool_inventory"]["sha256"]
-    assert tool_hash == EXPECTED_TOOL_INVENTORY_SHA256
+    contracts = LITE_REPO / "contracts/migration"
+    inputs = {path.name.removesuffix(".input.schema.json"): path
+              for path in contracts.glob("*.input.schema.json")}
+    names = {tool.name for tool in tools}
+    assert len(tools) == len(names) == len(inputs) == EXPECTED_TOOL_COUNT
+    assert names == inputs.keys()
+    for tool in tools:
+        expected_input = json.loads(inputs[tool.name].read_text(encoding="utf-8"))
+        expected_output = json.loads((contracts / f"{tool.name}.output.schema.json").read_text(encoding="utf-8"))
+        assert tool.inputSchema == expected_input, tool.name
+        assert tool.outputSchema == expected_output, tool.name
     for retired in (
         "okto_pulse_kg_global_discovery_recovery_preflight",
         "okto_pulse_kg_global_discovery_recovery_confirm",
@@ -2030,13 +1827,8 @@ async def test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_h
     installed_runtime: InstalledRuntime,
 ) -> None:
     runtime = installed_runtime
-    assert runtime.origin_report["versions"] == {
-        "community": EXPECTED_PULSE_VERSION,
-        "core": EXPECTED_PULSE_VERSION,
-    }
-    assert _sha256(runtime.core_wheel) == runtime.core_wheel_sha256
-    assert _sha256(runtime.community_wheel) == runtime.community_wheel_sha256
-    assert _sha256(runtime.grafx_wheel) == runtime.grafx_wheel_sha256
+    assert runtime.origin_report["version"] == EXPECTED_PULSE_VERSION
+    runtime.release.assert_artifact_hashes()
     with _running_server(runtime, mode="normal") as server:
         async with Client(
             _authenticated_mcp_url(runtime, server),
@@ -2052,13 +1844,8 @@ async def test_installed_internal_recovery_and_public_dlq_retirement(
     request: pytest.FixtureRequest,
 ) -> None:
     runtime = installed_runtime
-    assert runtime.origin_report["versions"] == {
-        "community": EXPECTED_PULSE_VERSION,
-        "core": EXPECTED_PULSE_VERSION,
-    }
-    assert _sha256(runtime.core_wheel) == runtime.core_wheel_sha256
-    assert _sha256(runtime.community_wheel) == runtime.community_wheel_sha256
-    assert _sha256(runtime.grafx_wheel) == runtime.grafx_wheel_sha256
+    assert runtime.origin_report["version"] == EXPECTED_PULSE_VERSION
+    runtime.release.assert_artifact_hashes()
 
     # Deterministic queued replay/cancel: only the owned preparation consumer is
     # paused. Admission, persistence, auth, transport, and cancellation are real.
@@ -2068,7 +1855,7 @@ async def test_installed_internal_recovery_and_public_dlq_retirement(
             _InternalControlClient(runtime, server, peer=False) as client,
             _InternalControlClient(runtime, server, peer=True) as peer_client,
         ):
-            await _assert_mcp_inventory(client, runtime.resource_manifest)
+            await _assert_mcp_inventory(client.mcp, runtime.resource_manifest)
             queued = await _internal_payload(
                 client,
                 'prepare',

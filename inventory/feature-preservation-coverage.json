@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26232,
-    "MODIFY": 4338,
+    "KEEP": 26228,
+    "MODIFY": 4342,
     "REMOVE": 3
   },
   "surfaces": {
@@ -83117,11 +83117,11 @@
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_hard_kill_at_building_is_adopted_charged_and_completes": {
@@ -83129,7 +83129,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign": {
@@ -83137,7 +83137,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed": {
