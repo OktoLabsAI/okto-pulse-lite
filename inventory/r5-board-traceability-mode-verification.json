@@ -826,6 +826,7 @@
     }
   },
   "refinement_evidence_attestation_verification": {
+    "verified_test_source_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
     "test_parent_commit": "0ee36659384f247bf8a27c0a4b11337a612efa43",
     "test_source": "tests/test_code_traceability_rest.py",
     "test_source_sha256_lf": "2bc40f496864ec6e81b080a20191c2e99c275cc49acbb50aa822022ede970189",
@@ -1054,6 +1055,81 @@
           "sha256": "a6f603c3d65681f587e43a8a3ca4ecde6e1981ea971b11e9284846d51d8c7d63"
         }
       }
+    }
+  },
+  "card_execution_policy_verification": {
+    "test_parent_commit": "ee096cdfe503eac34a3bb85aa250c6b747b31154",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "9261af9425acec18065512b070ebf2465195bf5b8422e9cc278829e4d66e688b",
+    "test_case": "test_saved_board_code_traceability_controls_card_completion",
+    "scope": "Card completion from In Progress, using saved Board Settings REST, the real SQLite Unit of Work, native Code Traceability routes, REST transition preview and Card move, and the public Lite MCP host. The fixture supplies the local owner and Board-assigned agent identities.",
+    "without_execution_record": {
+      "advisory_mode": "The native evaluator reports target_execution_disposition_required as advisory. REST and the MCP guide allow completion.",
+      "blocking_mode": "The native diagnostic blocks. REST preview and the MCP guide report the same reason. REST returns HTTP 409 and pulse_transition returns the typed reason. SQLite retains In Progress.",
+      "seed": "One active implementation target and a prior accepted technical receipt establish that the contextual receipt alone does not satisfy completion."
+    },
+    "with_execution_record": {
+      "saved": "The Board-assigned agent opens an investigation, submits the result receipt through native REST, then records the target revision as touched.",
+      "corroborated": "The existing single-attestor execution receipt is insufficient after the saved trust increase. Both previews and writes use code_investigation_trust_insufficient. SQLite retains In Progress.",
+      "single_attestation": "Restoring single-attestation trust passes the same blocking mode. Both REST and MCP move the Card to Done in independent fixtures. The stored execution record still names the same result receipt, target revision and agent."
+    },
+    "source_regression": {
+      "tests": 49,
+      "passed": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/combined-source/junit.xml",
+        "sha256": "d557b0aef37655d4c6d395f382ba286ef227145ac1fe112ee0569d469f88707f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/combined-source/pytest.log",
+        "sha256": "79e9b3f81a0fe42447e021793c08cc7b6ba7a79cd6fbe747fc3dfa5c27cdbb87"
+      },
+      "files": [
+        "tests/test_code_traceability_rest.py",
+        "tests/test_code_traceability_transport_parity.py",
+        "tests/test_lite_lifecycle_transition_transport.py",
+        "tests/test_lite_completion.py"
+      ]
+    },
+    "retained_core_evaluator": {
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/native-evaluator/junit.xml",
+        "sha256": "71b83a20ec8a479c9a3ae05b6f42a2cf27189bfdcecd47c5ff21c608016ded2d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/native-evaluator/pytest.log",
+        "sha256": "1d582d50b940aeabcd20401d4312f21f0e98a90631c2fb13d82bad60f09c6d87"
+      },
+      "file": "upstream/core/tests/test_code_traceability_gate.py"
+    },
+    "installed_regression": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/installed/junit.xml",
+        "sha256": "4d319b36bbbd7f29011c3c294955f9c66adab0b4cf22c28fa208bf5f62584168"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/card-execution-board-policy/installed/pytest.log",
+        "sha256": "7bc62870b75b09541c8731088bdbea79be554b4f8fec7e42d753150dc2428023"
+      },
+      "source_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee"
+      },
+      "test_import_scope": "All loaded Core and Pulse Lite modules resolve from the installed wheel outside the checkout."
     }
   }
 }

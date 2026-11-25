@@ -66605,7 +66605,8 @@
         "disposition": "KEEP",
         "evidence": [
             "inventory/r5-code-traceability-phase-inventory.json",
-            "upstream/core/tests/test_code_traceability_gate.py"
+            "upstream/core/tests/test_code_traceability_gate.py",
+            "inventory/r5-board-traceability-mode-verification.json"
         ]
     },
     "gate_contract:code_traceability_card_target": {

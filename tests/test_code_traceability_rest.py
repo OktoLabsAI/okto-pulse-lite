@@ -5,12 +5,12 @@ from __future__ import annotations
 import ast
 import base64
 from contextlib import asynccontextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastmcp import Client
 import httpx
 from pydantic import SecretStr
@@ -22,13 +22,15 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_models import (
-    Agent, AgentBoard, Board, CodeEvidenceRow, Ideation, Refinement, RefinementSnapshot,
+    Agent, AgentBoard, Board, Card, CodeEvidenceRow, Ideation, ImplementationTargetExecutionRecordRow,
+    Refinement, RefinementSnapshot,
 )
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
 from pulse_lite.api import allowed_transitions, refinements
 from pulse_lite.api import boards as boards_api
+from pulse_lite.api import cards as cards_api
 from pulse_lite.api import code_traceability as api
 from pulse_lite.config import CommunitySettings
 from core.application.use_cases.base import ActorContext
@@ -38,8 +40,9 @@ from core.domain.code_traceability import (
     CodeTraceabilityPageCursor,
     CodeTraceabilityRemediation,
     CodeTraceabilitySubjectType,
+    DeliveryContext,
 )
-from core.domain.enums import RefinementStatus
+from core.domain.enums import CardStatus, RefinementStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
 from core.domain.realm import RealmScope
@@ -52,6 +55,7 @@ from core.ports.permission_policy import registered_permission_flags
 from core.ports.relational_application import register_relational_application_adapter
 from core.infra.config import configure_settings, get_settings
 from core.services.main import evaluate_code_traceability_transition
+from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 from test_spec_validation_lifecycle_gate import _new_spec
 from test_spec_validation_native_gate import USER_ID, db_factory  # noqa: F401
 
@@ -459,14 +463,21 @@ async def traceability_policy_client(db_factory, tmp_path):
     app = FastAPI()
     app.include_router(boards_api.router, prefix="/boards")
     app.include_router(api.router)
+    app.include_router(cards_api.router, prefix="/cards")
     app.include_router(allowed_transitions.router)
     app.include_router(refinements.router)
     uow_factory = CommunityUnitOfWorkFactory(db_factory)
     app.state.runtime_composition = SimpleNamespace(uow_factory=uow_factory)
     claims = {"permissions": registered_permission_flags()}
-    app.dependency_overrides[boards_api.require_principal] = lambda: Principal(
-        subject=USER_ID, realm_id="local", actor_kind="human", claims=claims,
-    )
+
+    def local_principal(request: Request):
+        agent_request = request.headers.get("X-Test-Traceability-Actor") == agent_id
+        return Principal(
+            subject=agent_id if agent_request else USER_ID,
+            realm_id="local", actor_kind="agent" if agent_request else "human", claims=claims,
+        )
+
+    app.dependency_overrides[boards_api.require_principal] = local_principal
     app.dependency_overrides[api.require_code_traceability_principal] = lambda: Principal(
         subject=agent_id, realm_id="local", actor_kind="agent", claims=claims,
     )
@@ -516,6 +527,171 @@ async def _capture_policy_receipt(
     })
     assert submitted.status_code == 201, submitted.text
     return submitted.json()["receipt"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("completion_surface", ["rest", "mcp"])
+async def test_saved_board_code_traceability_controls_card_completion(
+    db_factory, traceability_policy_client, completion_surface,
+):
+    client, board_id, agent_id, uow_factory = traceability_policy_client
+    register_community_relational_effects(settings=get_settings())
+    configure_community_kg_registry(db_factory, settings=get_settings())
+    register_relational_application_adapter(
+        CommunityRelationalApplicationAdapter(enable_lite_progress_completion=True),
+    )
+    card_id, spec_id = "execution-policy-card", "execution-policy-spec"
+    captured_at = datetime.now(timezone.utc) - timedelta(minutes=1)
+    async with db_factory.begin() as db:
+        board = await db.get(Board, board_id)
+        board.settings = {
+            **board.settings,
+            "delivery_evidence_gate": "advisory",
+            "require_task_validation": False,
+            "require_spec_validation": False,
+        }
+        spec = _new_spec(
+            id=spec_id, board_id=board_id, title="Execution policy", created_by=USER_ID,
+            status="in_progress", version=1,
+            functional_requirements=[{
+                "id": "fr-1", "title": "Record execution", "text": "Record the current target outcome.",
+                "linked_task_ids": [card_id],
+            }],
+        )
+        db.add(spec)
+        await db.flush()
+        db.add(Card(
+            id=card_id, board_id=board_id, spec_id=spec_id, title="Record current execution",
+            status=CardStatus.IN_PROGRESS, created_by=USER_ID,
+        ))
+        await db.flush()
+        await seed_complete_traceability_source(
+            db, board_id=board_id, spec_id=spec_id, card_id=card_id, now=captured_at,
+            include_parents=False, link_spec_version=spec.version + 1,
+            delivery_context=DeliveryContext.GREENFIELD,
+        )
+        spec.version += 1
+        resources = CommunitySqlAlchemyResourceGateAdapter(db)
+        for resource in ("architecture", "mockup"):
+            await resources.save_not_applicable(
+                board_id, "card", card_id, resource, USER_ID,
+                justification="The execution record does not change architecture or mockups.",
+                source_channel="test",
+            )
+        await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
+            board_id=board_id, entity_type=PolicyEntityType.CARD, subject_id=card_id,
+            actor_id=USER_ID, idempotency_key="execution-policy-fixture",
+            request_digest=canonical_sha256({"fixture": card_id}), changed_at=captured_at,
+        )
+
+    actor = ActorContext(
+        agent_id, "mcp", actor_kind="agent", board_id=board_id,
+        realm_scope=RealmScope.local(), permissions=registered_permission_flags(),
+    )
+
+    async def resolve_actor(requested_board):
+        return actor if requested_board == board_id else None
+
+    def open_uow(resolved_actor):
+        return uow_factory(actor=resolved_actor)
+
+    move_path = f"/cards/{card_id}/move"
+    missing = "target_execution_disposition_required"
+    insufficient = "code_investigation_trust_insufficient"
+    policy = {
+        "mode": "blocking", "target_resolution": "required_current_receipt",
+        "minimum_trust": "single_attestation", "receipt_content": "metadata_only",
+    }
+    async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp:
+        async def compare_outcome(saved_policy, diagnostic=None, *, blocked=False):
+            await _save_traceability_policy(client, db_factory, board_id, **saved_policy)
+            async with db_factory() as db:
+                board, card = await db.get(Board, board_id), await db.get(Card, card_id)
+                assert card.status is CardStatus.IN_PROGRESS
+                evaluation = await evaluate_code_traceability_transition(
+                    db, board=board, subject=card, subject_type=CodeTraceabilitySubjectType.CARD,
+                    from_status="in_progress", to_status="done",
+                )
+                assert evaluation.allowed is not blocked
+                assert [(item.code, item.blocking) for item in evaluation.blockers] == (
+                    [(diagnostic, blocked)] if diagnostic else []
+                )
+            preview = await client.get(f"/boards/{board_id}/allowed-transitions", params={
+                "entity_type": "card", "entity_id": card_id,
+            })
+            assert preview.status_code == 200, preview.text
+            edge = next(row for row in preview.json()["allowed_transitions"] if row["to_status"] == "done")
+            result = await mcp.call_tool_mcp("pulse_next", {
+                "board_id": board_id, "target_type": "task", "target_id": card_id,
+            })
+            assert not result.isError, result.content
+            guide = result.structuredContent
+            assert saved_policy.items() <= guide["policy"]["code_traceability"].items()
+            gate = next(item for item in guide["gates"] if item["id"] == f"card.done.{edge['gate']}")
+            assert gate["scope"] == {"type": "task", "id": card_id}
+            assert gate["revision"] == guide["revision"]
+            assert bool(edge["blocked_reason"]) is blocked, edge
+            assert ("transition:done" in guide["next_actions"]) is not blocked
+            assert gate["result"] == ("fail" if blocked else "pass")
+            if blocked:
+                assert gate["evaluation_reason"] == edge["blocked_reason"]
+                assert edge["blocked_reason"].startswith(f"{diagnostic}:")
+            return guide
+
+        async def complete(guide, key):
+            return await mcp.call_tool_mcp("pulse_transition", {
+                "board_id": board_id, "entity_ref": {"type": "task", "id": card_id},
+                "action": "complete", "request_id": key, "expected_revision": guide["transition_revision"],
+            })
+
+        async def assert_denied(guide, code):
+            rejected = await complete(guide, code)
+            assert rejected.isError
+            assert rejected.structuredContent["error"]["details"]["reason"] == code
+            response = await client.post(move_path, json={"status": "done"})
+            assert response.status_code == 409, response.text
+            assert response.json()["detail"]["code"] == code
+            async with db_factory() as db:
+                assert (await db.get(Card, card_id)).status is CardStatus.IN_PROGRESS
+
+        await compare_outcome(policy | {"mode": "advisory"}, missing)
+        await assert_denied(await compare_outcome(policy, missing, blocked=True), missing)
+
+        receipt = await _capture_policy_receipt(
+            client, board_id, subject_type="card", subject_id=card_id,
+            subject_version=1, mode="metadata_only", revision="execution-result",
+            source_ref="source-opaque-1",
+        )
+        recorded = await client.post(
+            f"/boards/{board_id}/cards/{card_id}/implementation-targets/target-1/execution-receipts",
+            json={
+                "result_investigation_receipt_id": receipt["id"], "disposition": "touched",
+                "actual_relative_path": "src/module.py", "justification": "Recorded the target result.",
+                "idempotency_key": "execution-policy-result",
+            },
+            headers={"X-Test-Traceability-Actor": agent_id},
+        )
+        assert recorded.status_code == 200, recorded.text
+        execution_id = recorded.json()["record"]["id"]
+        stricter = policy | {"minimum_trust": "corroborated"}
+        await assert_denied(await compare_outcome(stricter, insufficient, blocked=True), insufficient)
+
+        ready = await compare_outcome(policy)
+        if completion_surface == "rest":
+            moved = await client.post(move_path, json={"status": "done"})
+            assert moved.status_code == 200, moved.text
+            assert moved.json()["status"] == "done"
+        else:
+            completed = await complete(ready, "current-execution")
+            assert not completed.isError, completed.content
+            assert completed.structuredContent["state"] == "done"
+
+    async with db_factory() as db:
+        assert (await db.get(Card, card_id)).status is CardStatus.DONE
+        execution = await db.get(ImplementationTargetExecutionRecordRow, execution_id)
+        assert (execution.target_id, execution.target_revision) == ("target-1", 1)
+        assert execution.result_investigation_receipt_id == receipt["id"]
+        assert execution.submitted_by == agent_id
 
 
 @pytest.mark.asyncio

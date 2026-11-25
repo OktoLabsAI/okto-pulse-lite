@@ -2840,7 +2840,7 @@ FILE_DELTAS = {
     ),
     ("community", "tests/test_code_traceability_rest.py"): (
         "M08/M14/R08/K15/K17/A1-01",
-        "Verify native Code Evidence writes with Board membership, saved receipt-content policies and typed Refinement completion conflicts.",
+        "Verify native Code Evidence and execution writes with Board membership, saved receipt policies and typed completion conflicts on Cards and Refinements.",
     ),
     ("community", "tests/test_community_cold_start_atomic_publication.py"): (
         "M01/M02/R08/K17",
@@ -4333,7 +4333,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_card_execution_blockers",
             "test": "test_card_execution_requires_current_agent_result_receipt",
             "changed": False,
-            "evidence": ("upstream/core/tests/test_code_traceability_gate.py",),
+            "evidence": ("upstream/core/tests/test_code_traceability_gate.py", TRACEABILITY_MODE_BOARD_EVIDENCE),
         },
     }
     if contracts.keys() != phase_lines.keys():

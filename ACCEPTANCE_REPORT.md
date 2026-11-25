@@ -2435,6 +2435,18 @@ baseline objects and matched the 15 authorized additions. A92 remains pending
 for the complete render, runtime and test evidence.
 [Current wheel evidence](inventory/r5-board-traceability-mode-verification.json#installed_wheel_verification).
 
+The Card execution gate consumed the saved Code Traceability policy in
+both completion paths. A missing execution record was advisory under
+advisory mode and blocked under blocking mode. After the native REST
+submission recorded a current target result, the corroborated trust policy
+still blocked that single-attestor receipt. REST preview and the public MCP
+guide agreed on each reason. Both rejected writes left the Card in Progress.
+The original single-attestation threshold then allowed REST and MCP to
+complete the Card on separate fixtures, with the execution record preserved.
+All 49 combined transport cases, 17 retained Core evaluator cases and both
+installed-wheel completion cases passed. Aggregate A16 remains partial.
+[Card execution policy evidence](inventory/r5-board-traceability-mode-verification.json#card_execution_policy_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across
