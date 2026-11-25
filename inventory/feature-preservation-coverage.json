@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26415,
-    "MODIFY": 4142,
+    "KEEP": 26414,
+    "MODIFY": 4143,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34596,7 +34596,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/final_clean_core_focused_suites.py": {
       "disposition": "MODIFY",
@@ -34652,7 +34654,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py": {
       "disposition": "MODIFY",
@@ -39172,7 +39176,9 @@
     },
     "files:core:tests/test_boundary_wheel_metadata_input.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_bug01_a2_confirm_consumability.py": {
       "disposition": "MODIFY",
@@ -87560,8 +87566,10 @@
       ]
     },
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_cli_commands_accept_the_same_wheel_archive": {
       "disposition": "KEEP",

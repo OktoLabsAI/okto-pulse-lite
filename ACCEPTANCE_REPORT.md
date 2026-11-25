@@ -2882,6 +2882,16 @@ gate and verified the canonical rejection code and finding keys. All 11
 cases in the retained propagation enforcement file passed.
 [Propagation enforcement retest](inventory/r5-retained-pytest-execution.json).
 
+The merged dependency audit now reads wheel metadata through the retained
+validator. The MCP ownership gate reports the same blocking diagnostic and
+source descriptor as the other consumers when metadata is ambiguous. The
+corrected group passed 29 cases, skipped two and reported one wheel build
+setup error. The F14 case passed on the isolated retry and produced the same
+wheel hash as the direct build. The gate accepted that archive, its extracted
+metadata file and the metadata directory. The separate checkout activation
+case passed on an unchanged retest.
+[Wheel boundary and checkout results](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

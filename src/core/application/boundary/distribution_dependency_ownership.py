@@ -14,11 +14,12 @@ import tomllib
 import zipfile
 from dataclasses import dataclass, field, replace
 from email.message import Message
-from email.parser import BytesParser
+from email.parser import Parser
 from pathlib import Path
 from typing import Literal
 
 from .repository_checkout import repository_package_path
+from .wheel_metadata import read_distribution_metadata
 
 CORE_DISTRIBUTION = "okto-pulse-core"
 COMMUNITY_DISTRIBUTION = "okto-pulse"
@@ -421,17 +422,16 @@ def _lock_dependencies(path: Path, package_name: str) -> dict[str, tuple[str, ..
     return rows
 
 
-def _wheel_metadata(path: Path) -> Message:
-    with zipfile.ZipFile(path) as archive:
-        metadata_name = next(
-            name for name in archive.namelist() if name.endswith(".dist-info/METADATA")
-        )
-        return BytesParser().parsebytes(archive.read(metadata_name))
-
-
-def _wheel_dependencies(path: Path) -> dict[str, tuple[str, ...]]:
+def _wheel_dependencies(
+    path: Path, *, metadata: Message | None = None
+) -> dict[str, tuple[str, ...]]:
+    if metadata is None:
+        text, source = read_distribution_metadata(path)
+        if text is None:
+            raise ValueError(f"Wheel metadata unavailable: {source}")
+        metadata = Parser().parsestr(text)
     rows: dict[str, tuple[str, ...]] = {}
-    for requirement in _wheel_metadata(path).get_all("Requires-Dist", []):
+    for requirement in metadata.get_all("Requires-Dist", []):
         # Optional dependency groups are serialized into wheel metadata with an
         # ``extra == ...`` marker.  They are install-time development/features
         # surfaces, not unconditional runtime dependencies of the distribution.
@@ -687,11 +687,19 @@ def audit_distribution_dependencies(
         if wheel is not None:
             if not wheel.exists():
                 findings.append(DependencyFinding("wheel_missing", distribution, "wheel", distribution, wheel.as_posix()))
+                continue
+            text, metadata_source = read_distribution_metadata(wheel)
+            if text is None:
+                findings.append(DependencyFinding(
+                    "wheel_metadata_unavailable", distribution, "wheel", "wheel_metadata", metadata_source,
+                ))
             else:
-                wheel_dependencies = _wheel_dependencies(wheel)
+                metadata = Parser().parsestr(text)
+                is_archive = metadata_source.startswith("wheel:")
+                wheel_dependencies = _wheel_dependencies(wheel, metadata=metadata)
                 observed[distribution]["wheel"] = tuple(sorted(wheel_dependencies))
                 _compare_surface(owner=distribution, surface="wheel", expected=expected, actual=wheel_dependencies, findings=findings)
-                if distribution == CORE_DISTRIBUTION:
+                if distribution == CORE_DISTRIBUTION and is_archive:
                     forbidden_paths = _wheel_forbidden_package_paths(
                         wheel,
                         forbidden_prefixes=("okto_pulse/community",),
@@ -729,11 +737,11 @@ def audit_distribution_dependencies(
                                 )
                             )
                 if lite:
-                    metadata = _wheel_metadata(wheel)
                     project = tomllib.loads((repo / "pyproject.toml").read_text(encoding="utf-8"))["project"]
                     identity = (normalize_distribution(metadata.get("Name", "")), metadata["Version"])
                     if identity != (distribution, project["version"]):
                         findings.append(DependencyFinding("wheel_identity_mismatch", distribution, "wheel", distribution, "Wheel must identify the Lite project at its declared version."))
+                if lite and is_archive:
                     with zipfile.ZipFile(wheel) as archive:
                         members = set(archive.namelist())
                     for owner, package in (("core", "core"), ("community", "pulse_lite")):

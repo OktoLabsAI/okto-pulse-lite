@@ -161,7 +161,12 @@ def test_all_boundary_consumers_fail_closed_on_ambiguous_wheel(
         for row in packaging.blocking
     )
     assert mcp_runtime.ok is False
-    assert mcp_runtime.findings[-1].diagnostic_code == "wheel_metadata_unavailable"
+    assert any(
+        finding.surface == "wheel"
+        and finding.diagnostic_code == "wheel_metadata_unavailable"
+        and finding.location.startswith("wheel_metadata_ambiguous:")
+        for finding in mcp_runtime.findings
+    )
 
 
 def test_explicit_wheel_is_authoritative_for_removed_dependency(

@@ -1054,5 +1054,25 @@
     "corrected_junit_sha256": "aa0579d64de3628978ab7e294838d912afd9131443bcab5a34593c948154576a",
     "corrected_passed": 11,
     "scope": "The retained MCP copy case reached the architecture gate and verified its canonical code and finding keys. All cases in the retained enforcement file passed."
+  },
+  "core_wheel_metadata_retest": {
+    "source_commit_before_correction": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_boundary_wheel_metadata_input.py::test_all_boundary_consumers_fail_closed_on_ambiguous_wheel",
+    "reproduction_junit_sha256": "d768e39f1b00f5d0139feed1ef8592d843e8f4972d01592984e4aae5a505e93f",
+    "cause": "The merged ownership audit selected the first metadata member and omitted the original ambiguity diagnostic.",
+    "corrected_junit_sha256": "11f854b9c3bf688e23331bb47a2bff60a290462421da9bf69822c7f9df2da5c8",
+    "corrected_outcomes": {"passed": 29, "skipped": 2, "errors": 1},
+    "corrected_f14_setup_error": "The uv wheel build subprocess exited 2 on the first run.",
+    "f14_isolated_retest_junit_sha256": "3be5f8d2c041738d04b6ca97c02e91c712de79ae2f3f20680bbabf028d9fbed7",
+    "f14_isolated_retest_passed": 1,
+    "wheel_sha256": "f7eb8ce138a1b661f5aa3c49e2d3bb5f52ba5f29c9b2a9fa707a4edc94277eb2",
+    "wheel_payload_sha256": "982322d11aa5d3f4b96be4315d61b6bf4923c66521ed12bd501a753cd9a99046",
+    "raw_wheel_proof_sha256": "3bdb337695e40a6c2daf8192196a86ee2e2eaf8c8cd12e7787cc369ca770d42d",
+    "valid_gate_inputs": ["built_archive", "metadata_file", "metadata_directory"],
+    "unmodified_checkout_activation_retest": {
+      "case": "upstream/core/tests/test_c11_repository_checkout_resolution.py::test_c11_activation_removes_legacy_roots_from_parent_and_child_paths",
+      "passed": true,
+      "junit_sha256": "d768e39f1b00f5d0139feed1ef8592d843e8f4972d01592984e4aae5a505e93f"
+    }
   }
 }

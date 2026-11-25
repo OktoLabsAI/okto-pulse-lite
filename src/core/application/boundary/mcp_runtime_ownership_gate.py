@@ -262,8 +262,11 @@ def _audit_lite_runtime_ownership(repo: Path, wheel: Path | None) -> McpRuntimeO
                 surface=finding.surface,
                 dependency=finding.dependency,
                 diagnostic_code=finding.code,
-                location=finding.owner,
-                remediation=finding.detail,
+                location=finding.detail if finding.code == "wheel_metadata_unavailable" else finding.owner,
+                remediation=(
+                    "Provide a readable wheel or dist-info METADATA path."
+                    if finding.code == "wheel_metadata_unavailable" else finding.detail
+                ),
             )
             for finding in distribution.findings
         ),

@@ -87,6 +87,28 @@
       "candidate_mode": "100644"
     },
     {
+      "id": "files:core:src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py",
+      "candidate_path": "src/core/application/boundary/distribution_dependency_ownership.py",
+      "authority": "M01/R07/A1-10/R08",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "49fa53408a07cd03b16bcceda0e4da28cf55f8e0",
+      "candidate_blob": "360a7713fb0322affbdbdce2f4ceedaa5caa8123",
+      "review": "Audit the merged distribution and the owners of the Mermaid parser and Lite host validator. Use the retained metadata reader before comparing wheel identity or dependencies.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py",
+      "candidate_path": "src/core/application/boundary/mcp_runtime_ownership_gate.py",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "bd65e9a5c3f990f6e9c2701f9ce41cca9f806ad2",
+      "candidate_blob": "684c20e32d47c851c49cc32af8bcc46196301189",
+      "review": "Apply the single-distribution ownership ledger and retain the blocking wheel diagnostic and source descriptor for the MCP runtime gate.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:tests/test_add_test_scenario_structured.py",
       "candidate_path": "upstream/core/tests/test_add_test_scenario_structured.py",
       "authority": "M01",
@@ -116,6 +138,17 @@
       "baseline_blob": "4fe6aa2c72cb436f2017037a532ac97d3af3e937",
       "candidate_blob": "d750969019a92b0f370485fc989eb23bae970645",
       "review": "Give the retained internal MCP copy fixture the permission required by the tagged Core handler so the original architecture gate assertions run.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_boundary_wheel_metadata_input.py",
+      "candidate_path": "upstream/core/tests/test_boundary_wheel_metadata_input.py",
+      "authority": "M01/R07",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "cb2c55d5d5cacb7f6b87413663ac6ba451f2a210",
+      "candidate_blob": "06da6462c5789eaf46b17559c5d499e7d9de562f",
+      "review": "Verify removed dependencies in Lite metadata and keep the paired archive CLI probes. Locate the blocking wheel finding by its identifier and source descriptor.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
