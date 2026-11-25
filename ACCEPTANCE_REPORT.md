@@ -68,6 +68,20 @@ The evidence covers relational definitions and leaves the broader
 domain, gate and UI review open under A02.
 [Relational inventory verification](inventory/r5-relational-domain-verification.json).
 
+All 54 tagged MCP documentation URIs remained readable in the installed
+internal catalog. Forty-one bodies matched the tagged digests, and thirteen
+carry changes traced to their source-file matrix rows. Two references now
+retain the tagged instructions for external Requirement Lint analysis and
+reloading Board policy under the Task validation fence.
+
+The installed public host listed 19 tools and eight guides with zero guide
+body reads during listing. All eight native reads matched their
+schema-validated `pulse_read` fallback responses, versions, digests and
+declared budgets. The public list contains no legacy documentation URI.
+Twenty focused MCP and catalog tests passed. These results link evidence
+to all 54 documentation exposure rows under M02.
+[Installed documentation catalog audit](inventory/r5-mcp-operational-catalog-verification.json).
+
 The [R5-A1 crosswalk](inventory/r5-addendum-crosswalk.csv) ties the 15
 addendum entries to pinned symbols, consumers and test targets. The first
 pinned run passed 78 Core and 50 Community tests for code traceability,

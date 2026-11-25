@@ -1,0 +1,644 @@
+{
+  "authority": [
+    "M02",
+    "R08",
+    "A02",
+    "A03",
+    "A42",
+    "A68",
+    "A92"
+  ],
+  "scope": "Paired frozen internal resource catalogs and the installed public MCP host over in-process FastMCP transport. The guide fallback uses a scoped Board test double. The previously qualified listener and app startup are separate evidence.",
+  "baseline": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "resource_inventory_sha256": "c1fde8d43151a64e1bed5122a53fc9edcb7a2226e16ed9d58671769153d2b9c7",
+    "raw_catalog_sha256": "1dd9e474b7689146ea5c03bd2247557f4b36c1c0bea12fb965568cd3bba1e651"
+  },
+  "candidate": {
+    "source_commit": "0c0d316f0abaca0c5e4bb027951ab9b2fd5cf658",
+    "wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+    "prior_wheel_sha256": "76d3d280fedcfa484f1518f0961e13327111b325e89dd18715669500689fec24",
+    "payload_sha256": "20fd637c5e474a39258d970634a5eb8f628dba244e086d29efe53d7512a01b0e",
+    "verified_installed_members": 1486,
+    "changed_members_since_prior_wheel": [
+      "core/mcp/resources/reference/errors.md",
+      "core/mcp/resources/reference/tool-docs/quality.md"
+    ],
+    "raw_catalog_sha256": "47dd5021ba124ec4970d151528fcbfb469b598d88eafa8cc96bc436b14dd8d7d"
+  },
+  "counts": {
+    "legacy_internal_uris": 54,
+    "identical_body_digests": 41,
+    "declared_body_deltas": 13,
+    "legacy_uris_on_public_host": 0,
+    "public_tools": 19,
+    "public_guides": 8
+  },
+  "retained_guidance": {
+    "okto-pulse://reference/errors": "Refresh the Board policy under the existing fence before evaluating Task validation.",
+    "okto-pulse://reference/tool-docs/quality": "The external agent inspects the repository and performs Requirement Lint. Pulse validates and records the assessment in Review or Approved."
+  },
+  "legacy_resources": {
+    "okto-pulse://reference/card_types": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/card_types",
+      "source_identity": "core:reference/card_types.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "58161cefc1c3f392f6b32791f89deb072d606cd8098cb3f41652cf3fb152081f",
+      "lite_body_sha256": "58161cefc1c3f392f6b32791f89deb072d606cd8098cb3f41652cf3fb152081f"
+    },
+    "okto-pulse://reference/code-traceability": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/code-traceability",
+      "source_identity": "core:reference/code_traceability.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "a0e0b45e69015627e84490b6bc82fa818164b7d349e061962b104a07653eee1d",
+      "lite_body_sha256": "a0e0b45e69015627e84490b6bc82fa818164b7d349e061962b104a07653eee1d"
+    },
+    "okto-pulse://reference/destructive_ops": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/destructive_ops",
+      "source_identity": "core:reference/destructive_ops.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "c62e0d063b4f50dc53b7fab57a9add5a246540fa8f80f38edeae83a93cf58821",
+      "lite_body_sha256": "c62e0d063b4f50dc53b7fab57a9add5a246540fa8f80f38edeae83a93cf58821"
+    },
+    "okto-pulse://reference/errors": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/errors",
+      "source_identity": "core:reference/errors.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "dcd61bc148adb64309e141099aa5b490d14edc58f5caa9bbff8a44f4522f191b",
+      "lite_body_sha256": "41237986699d3f1d3d2e3c83e65181d92544cd0b3ef4da56e464afccb4fb45e5",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/errors.md",
+        "authority": "M08/R02",
+        "rule": "Document current attribution integrity errors."
+      }
+    },
+    "okto-pulse://reference/kg-health": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/kg-health",
+      "source_identity": "core:reference/kg-health.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "a7a164dee86a00dbdcfccb7e261c3d52e137cd6d7f83f5dba0c32de634d70797",
+      "lite_body_sha256": "a7a164dee86a00dbdcfccb7e261c3d52e137cd6d7f83f5dba0c32de634d70797"
+    },
+    "okto-pulse://reference/knowledge-governance": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/knowledge-governance",
+      "source_identity": "core:reference/knowledge-governance.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "6efa1b6d6e9836082468d730d9892439b306b760b8383e3c8e1f11fd31e00535",
+      "lite_body_sha256": "6efa1b6d6e9836082468d730d9892439b306b760b8383e3c8e1f11fd31e00535"
+    },
+    "okto-pulse://reference/list_tools": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/list_tools",
+      "source_identity": "core:reference/list_tools.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "3010bb858da05a27b908bb2d778759d6e41fcd8573b198a3682322d4e810b6c4",
+      "lite_body_sha256": "3010bb858da05a27b908bb2d778759d6e41fcd8573b198a3682322d4e810b6c4"
+    },
+    "okto-pulse://reference/multivalue": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/multivalue",
+      "source_identity": "core:reference/multivalue.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "06cdfe5d3ed6d35a1b65fc44066f1f5d3880c074e48af6184a45b68d7d73557a",
+      "lite_body_sha256": "06cdfe5d3ed6d35a1b65fc44066f1f5d3880c074e48af6184a45b68d7d73557a"
+    },
+    "okto-pulse://reference/policy-compliance": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/policy-compliance",
+      "source_identity": "core:reference/policy-compliance.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "0adf268c3b99de914097ffb0cd4735caa4796fde99245ddad326989b451c7096",
+      "lite_body_sha256": "ead4acb1b052c3125130de505eff1186eafb0386eb7484b706cdddc9af584e5f",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md",
+        "authority": "M03/M08/R02",
+        "rule": "Describe same-editor assessment and the continuing confidence gate."
+      }
+    },
+    "okto-pulse://reference/project-structure": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/project-structure",
+      "source_identity": "core:reference/project_structure.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "6fd1a04b5dadd02c97c1ee62556ff62e2b5806f0af7a2e3ee14559f38c44a145",
+      "lite_body_sha256": "6fd1a04b5dadd02c97c1ee62556ff62e2b5806f0af7a2e3ee14559f38c44a145"
+    },
+    "okto-pulse://reference/projection-profiles": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/projection-profiles",
+      "source_identity": "core:reference/projection_profiles.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "a77f63e230e31e53b36bc8884c323196da0523a9391dc0d801a212e096681944",
+      "lite_body_sha256": "58b6ccf87743b9a4c9bb9a025828c471d7aff61fa09091a80c392f5a096b93f2",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md",
+        "authority": "M08/R02",
+        "rule": "Describe how to handle the remaining domain blockers."
+      }
+    },
+    "okto-pulse://reference/quality-assessments": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/quality-assessments",
+      "source_identity": "core:reference/quality-assessments.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "011e465186964ef74907efb77ead12ef795e8664f27f9b7e982f464ecd8e4d3b",
+      "lite_body_sha256": "c93d572ad00e40cb499060565fd27682b4e1165d11034cc5800a4b96a7e243e2",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md",
+        "authority": "M03/M04/M08/R01/A1-06",
+        "rule": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate."
+      }
+    },
+    "okto-pulse://reference/spec_gates": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/spec_gates",
+      "source_identity": "core:reference/spec_gates.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "3767772029ddd86254e7ecab3b140b8166acb7771ea9a162b4ba441345d64a7e",
+      "lite_body_sha256": "4b481dd1e676d75f869432cc02c16a64fe6d3d8f794ddd4083f7daccfb9886ed",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md",
+        "authority": "M08/R02",
+        "rule": "Document task validation gates and advisory attribution."
+      }
+    },
+    "okto-pulse://reference/tool-docs/activity": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/activity",
+      "source_identity": "core:reference/tool-docs/activity.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "950c2773603aeb57345f7b66be4086664464647c1f5792bd5939620605ecf621",
+      "lite_body_sha256": "950c2773603aeb57345f7b66be4086664464647c1f5792bd5939620605ecf621"
+    },
+    "okto-pulse://reference/tool-docs/agent": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/agent",
+      "source_identity": "core:reference/tool-docs/agent.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "ce1266e97000b0f99470bff529766d4eaf526e71017288b3fc709f50b2cef607",
+      "lite_body_sha256": "ce1266e97000b0f99470bff529766d4eaf526e71017288b3fc709f50b2cef607"
+    },
+    "okto-pulse://reference/tool-docs/analytics": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/analytics",
+      "source_identity": "core:reference/tool-docs/analytics.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "ea90431d21f5a7409fbeeae0c16de56ddc92b2df67f83e5f7f442057adf5a9d1",
+      "lite_body_sha256": "ea90431d21f5a7409fbeeae0c16de56ddc92b2df67f83e5f7f442057adf5a9d1"
+    },
+    "okto-pulse://reference/tool-docs/api-contract": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/api-contract",
+      "source_identity": "core:reference/tool-docs/api-contract.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "cd40ee66c6bb6ca472623956ba3145d09ef1021a25fd5225506910832e284904",
+      "lite_body_sha256": "cd40ee66c6bb6ca472623956ba3145d09ef1021a25fd5225506910832e284904"
+    },
+    "okto-pulse://reference/tool-docs/architecture": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/architecture",
+      "source_identity": "core:reference/tool-docs/architecture.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "0ae3a66e21df94926efa34c856f099bd3cf8f763ce7c83525045e98313909025",
+      "lite_body_sha256": "0ae3a66e21df94926efa34c856f099bd3cf8f763ce7c83525045e98313909025"
+    },
+    "okto-pulse://reference/tool-docs/attachment": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/attachment",
+      "source_identity": "core:reference/tool-docs/attachment.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "f6d2da9122b5590047c896bf142f7c9e2d4dfc08c4f4c42c0fe8be5de118a19a",
+      "lite_body_sha256": "f6d2da9122b5590047c896bf142f7c9e2d4dfc08c4f4c42c0fe8be5de118a19a"
+    },
+    "okto-pulse://reference/tool-docs/board": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/board",
+      "source_identity": "core:reference/tool-docs/board.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "1f401aa22179d65c2561a2778eb797064f8a12251773f4465a9a3813b246912d",
+      "lite_body_sha256": "d23bfbea7f9fe546d30fea1bc608b6aba3df205f7fa2e0a2827f27d7ba5bb82b",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md",
+        "authority": "M08/R02",
+        "rule": "Document advisory defaults for boards and templates."
+      }
+    },
+    "okto-pulse://reference/tool-docs/business-rule": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/business-rule",
+      "source_identity": "core:reference/tool-docs/business-rule.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "e66d855ef3ebe1ff9dc5c2d47a31079cbdb3f6881cca6e4283f66685f1af96a6",
+      "lite_body_sha256": "e66d855ef3ebe1ff9dc5c2d47a31079cbdb3f6881cca6e4283f66685f1af96a6"
+    },
+    "okto-pulse://reference/tool-docs/card": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/card",
+      "source_identity": "core:reference/tool-docs/card.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "fbf1deeac983fef4637c225110c0ec026c2a2ff4f09be224b928f4ad566d7f63",
+      "lite_body_sha256": "fbf1deeac983fef4637c225110c0ec026c2a2ff4f09be224b928f4ad566d7f63"
+    },
+    "okto-pulse://reference/tool-docs/code-traceability": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/code-traceability",
+      "source_identity": "core:reference/tool-docs/code-traceability.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "ce56a1e1f4a6be31af375abc96d2b425391a1a169dca2a99f674edfcc4632535",
+      "lite_body_sha256": "7a07e39e0727f19b8c868555743d11dfaacee7aed366600233df6eb6905718c0",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md",
+        "authority": "M08/R02",
+        "rule": "Document Decision attribution and unchanged inspection and coverage checks."
+      }
+    },
+    "okto-pulse://reference/tool-docs/comment": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/comment",
+      "source_identity": "core:reference/tool-docs/comment.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "4aa757d478c1f7c19053fbf5af8c968ec953c31c2fa20c5f10e99f619cfe7090",
+      "lite_body_sha256": "4aa757d478c1f7c19053fbf5af8c968ec953c31c2fa20c5f10e99f619cfe7090"
+    },
+    "okto-pulse://reference/tool-docs/decision": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/decision",
+      "source_identity": "core:reference/tool-docs/decision.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "12ff29b84b5e2b02272285427bb50701bbc29f445ff9b905327d1e9afff1b099",
+      "lite_body_sha256": "12ff29b84b5e2b02272285427bb50701bbc29f445ff9b905327d1e9afff1b099"
+    },
+    "okto-pulse://reference/tool-docs/guideline": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/guideline",
+      "source_identity": "core:reference/tool-docs/guideline.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "f01c7220d79fe470093f8fe5ec2d03de475b443a46715140a333982fba6a3f23",
+      "lite_body_sha256": "f01c7220d79fe470093f8fe5ec2d03de475b443a46715140a333982fba6a3f23"
+    },
+    "okto-pulse://reference/tool-docs/ideation": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/ideation",
+      "source_identity": "core:reference/tool-docs/ideation.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "05ae382fc432bd3494adfa37a3847abea81267a3523d912b1d30f10e3a728473",
+      "lite_body_sha256": "05ae382fc432bd3494adfa37a3847abea81267a3523d912b1d30f10e3a728473"
+    },
+    "okto-pulse://reference/tool-docs/integration-requirement": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/integration-requirement",
+      "source_identity": "core:reference/tool-docs/integration-requirement.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "6a7f74937e06523b811f51946f83ba0a8bef0d69552c64e23081a1a418900f05",
+      "lite_body_sha256": "6a7f74937e06523b811f51946f83ba0a8bef0d69552c64e23081a1a418900f05"
+    },
+    "okto-pulse://reference/tool-docs/kg": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/kg",
+      "source_identity": "core:reference/tool-docs/kg.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "b4d92a7671a72bd8b33763931ccda81283b0c9f917cbe5869c53e731f4078143",
+      "lite_body_sha256": "b4d92a7671a72bd8b33763931ccda81283b0c9f917cbe5869c53e731f4078143"
+    },
+    "okto-pulse://reference/tool-docs/knowledge": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/knowledge",
+      "source_identity": "core:reference/tool-docs/knowledge.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "b2775ba19ef036154274b996bb2bb2e48cbefac7c133413734534d2d253fe9bf",
+      "lite_body_sha256": "b2775ba19ef036154274b996bb2bb2e48cbefac7c133413734534d2d253fe9bf"
+    },
+    "okto-pulse://reference/tool-docs/misc": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/misc",
+      "source_identity": "core:reference/tool-docs/misc.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "e2daaa88717e3e894a8874c41db8038eeb0bf3da955b9ec6624ac326d1edb6ee",
+      "lite_body_sha256": "c451796fc4db67f9de430562b09fbc38c01ae2efe238f1de36267b076724ba5f",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md",
+        "authority": "M08/R02",
+        "rule": "Document the retained task validation response and recorded attribution."
+      }
+    },
+    "okto-pulse://reference/tool-docs/mockup": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/mockup",
+      "source_identity": "core:reference/tool-docs/mockup.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "e23f1c1ac19eb17ba2d3f07e819d0bf3659dabb9510d38a9fdbfa2c4c2466901",
+      "lite_body_sha256": "e23f1c1ac19eb17ba2d3f07e819d0bf3659dabb9510d38a9fdbfa2c4c2466901"
+    },
+    "okto-pulse://reference/tool-docs/observability-requirement": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/observability-requirement",
+      "source_identity": "core:reference/tool-docs/observability-requirement.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "7549511fe22cd136ea0b72f3efa7e75cfc1ddea5d18f1fcfa73d032101a88cca",
+      "lite_body_sha256": "7549511fe22cd136ea0b72f3efa7e75cfc1ddea5d18f1fcfa73d032101a88cca"
+    },
+    "okto-pulse://reference/tool-docs/qa": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/qa",
+      "source_identity": "core:reference/tool-docs/qa.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "b96585051d2ecf0a99416be171dff2e963e167ee766064f635e285016312d733",
+      "lite_body_sha256": "b96585051d2ecf0a99416be171dff2e963e167ee766064f635e285016312d733"
+    },
+    "okto-pulse://reference/tool-docs/quality": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/quality",
+      "source_identity": "core:reference/tool-docs/quality.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "489cbfea40c2a98da55a0e4f3ae15f04250e27f46a2de79f48685d3dae2e3798",
+      "lite_body_sha256": "68f24b2d2795d4184f27b350620e791107dbcdef214346e8726c8a2bb9e0dfab",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md",
+        "authority": "M03/M04/M08/R01/A1-06",
+        "rule": "Accept native Spec validation and Refinement ambiguity assessment from Review. Retain Approved as an optional path."
+      }
+    },
+    "okto-pulse://reference/tool-docs/refinement": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/refinement",
+      "source_identity": "core:reference/tool-docs/refinement.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "8ea6ac660acb49e9f55089715da763193719cee4c7059e382a2ca1118eaf0d8a",
+      "lite_body_sha256": "8ea6ac660acb49e9f55089715da763193719cee4c7059e382a2ca1118eaf0d8a"
+    },
+    "okto-pulse://reference/tool-docs/snapshot": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/snapshot",
+      "source_identity": "core:reference/tool-docs/snapshot.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "3e9638c1e38088809e71fa3f8a86cf6c3a414992e0b7d692b8be27fe7c6c7567",
+      "lite_body_sha256": "3e9638c1e38088809e71fa3f8a86cf6c3a414992e0b7d692b8be27fe7c6c7567"
+    },
+    "okto-pulse://reference/tool-docs/spec": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/spec",
+      "source_identity": "core:reference/tool-docs/spec.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "202bb2f598148dbe89ed814fd2b63fc35e88b3a4f34d03b0c97bda2ba054f291",
+      "lite_body_sha256": "202bb2f598148dbe89ed814fd2b63fc35e88b3a4f34d03b0c97bda2ba054f291"
+    },
+    "okto-pulse://reference/tool-docs/story": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/story",
+      "source_identity": "core:reference/tool-docs/story.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "2118dd52fc3e16b6ab261231b15f1292abc73d7c4fe12fbcf4a1414e7f74f6fa",
+      "lite_body_sha256": "2118dd52fc3e16b6ab261231b15f1292abc73d7c4fe12fbcf4a1414e7f74f6fa"
+    },
+    "okto-pulse://reference/tool-docs/test-scenario": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/test-scenario",
+      "source_identity": "core:reference/tool-docs/test-scenario.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "e66da2197c1213948cc14de88284f52e8d3978425af2925b76b10c345ea2df12",
+      "lite_body_sha256": "e66da2197c1213948cc14de88284f52e8d3978425af2925b76b10c345ea2df12"
+    },
+    "okto-pulse://reference/tool-docs/topic": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/topic",
+      "source_identity": "core:reference/tool-docs/topic.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "e8c988954808b5adba8f029a0c00d4d1c1c1a127e01906ae526356ecf7723810",
+      "lite_body_sha256": "e8c988954808b5adba8f029a0c00d4d1c1c1a127e01906ae526356ecf7723810"
+    },
+    "okto-pulse://reference/tool-docs/traceability": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-docs/traceability",
+      "source_identity": "core:reference/tool-docs/traceability.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "bd4f6da9ee97134ae3a6b30e6d00ba9bbeeacd1739753214d02034c0a93eb7e1",
+      "lite_body_sha256": "bd4f6da9ee97134ae3a6b30e6d00ba9bbeeacd1739753214d02034c0a93eb7e1"
+    },
+    "okto-pulse://reference/tool-families/qa_ask": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-families/qa_ask",
+      "source_identity": "core:reference/tool-families/qa_ask.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "2e351de10a00cf2993678b562c07cfa8243b0a5a0b48c0e2ac3f98afb477298b",
+      "lite_body_sha256": "2e351de10a00cf2993678b562c07cfa8243b0a5a0b48c0e2ac3f98afb477298b"
+    },
+    "okto-pulse://reference/tool-families/spec_entity_remove": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tool-families/spec_entity_remove",
+      "source_identity": "core:reference/tool-families/spec_entity_remove.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "b9d8dc88ebf683259aea31c3d315dd0dda27827eed9bb032614c7ddbbd3bcc2f",
+      "lite_body_sha256": "b9d8dc88ebf683259aea31c3d315dd0dda27827eed9bb032614c7ddbbd3bcc2f"
+    },
+    "okto-pulse://reference/tools_catalog": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/tools_catalog",
+      "source_identity": "core:reference/tools_catalog.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "d0863fd68bb975c6ff8cae3af2b8995e4b03dce0b4e32df45d249ce627409c98",
+      "lite_body_sha256": "b807f4265250564e912ae8ec4f77a75c2f397b167e70ea59e04a83a58ad29247",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md",
+        "authority": "M01",
+        "rule": "Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+      }
+    },
+    "okto-pulse://reference/transitions": {
+      "matrix_id": "mcp_resource:community:okto-pulse://reference/transitions",
+      "source_identity": "core:reference/transitions.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "2ea46625cc8888d921ee9e3398ca427c7e183d47066c059491e0d8ed92ee4100",
+      "lite_body_sha256": "2ea46625cc8888d921ee9e3398ca427c7e183d47066c059491e0d8ed92ee4100"
+    },
+    "okto-pulse://server-manifest": {
+      "matrix_id": "mcp_resource:community:okto-pulse://server-manifest",
+      "source_identity": "core:okto-pulse://server-manifest",
+      "internal_mime_type": "application/json",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "c8551e22ef1b304c39b6569d5e207c6e8d13e45e6aff358e0e1e5157cb5782d9",
+      "lite_body_sha256": "c8551e22ef1b304c39b6569d5e207c6e8d13e45e6aff358e0e1e5157cb5782d9",
+      "internal_manifest_tool_inventory": {
+        "aliases": {},
+        "canonicalization": "json-sort-keys-v1",
+        "count": 290,
+        "sha256": "3bcaac044f088f67412fb41d1e9303c5c216425ab46b06866471ef9698bae899"
+      }
+    },
+    "okto-pulse://workflows/cards": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/cards",
+      "source_identity": "core:workflows/cards.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "4a5d963eb6169c5de68da38d68819e2c25e61ef9cd16084bd84d4e032181f704",
+      "lite_body_sha256": "86fcc36bdaded5f8e20c5e03983e781c5f0821ab3446c3365e3e2b6d5a767656",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/workflows/cards.md",
+        "authority": "M08/R02",
+        "rule": "Document task validation and legacy reviewer policy resolution."
+      }
+    },
+    "okto-pulse://workflows/ideations": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/ideations",
+      "source_identity": "core:workflows/ideations.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "063ebec1aa977cbf9867943f22b1bb8028b0872f8dc37b38125178cde9d5507f",
+      "lite_body_sha256": "063ebec1aa977cbf9867943f22b1bb8028b0872f8dc37b38125178cde9d5507f"
+    },
+    "okto-pulse://workflows/kg": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/kg",
+      "source_identity": "community:workflows/kg.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "680c2400f1d7cdb62daad78b3a9aca45b77b534acaab6727b6caf5f696857a2d",
+      "lite_body_sha256": "680c2400f1d7cdb62daad78b3a9aca45b77b534acaab6727b6caf5f696857a2d"
+    },
+    "okto-pulse://workflows/preflight": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/preflight",
+      "source_identity": "core:workflows/preflight.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "5089fc956d3d05d8391b58498349ee30ff4eaa7ee151bd375410a1fa7bb69ddb",
+      "lite_body_sha256": "ee62b1368669aa9cc79b355e63c78cc51b9a6e7a72a6e9fdbb54e11d71f2de83",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md",
+        "authority": "M08/R02",
+        "rule": "Describe the validation preflight with reviewer attribution."
+      }
+    },
+    "okto-pulse://workflows/refinements": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/refinements",
+      "source_identity": "core:workflows/refinements.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": false,
+      "tagged_body_sha256": "ec48e9eb2cec660c3247324999620f83ab71da12c1e9a8103cc85f5f7cbaed24",
+      "lite_body_sha256": "f3062862ede203e9a6aebb1eecae071e3acd7d2dc65d0076a4925af122cb6b2f",
+      "content_delta": {
+        "matrix_id": "files:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md",
+        "authority": "M03/M04/M08/R01/A1-06",
+        "rule": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate."
+      }
+    },
+    "okto-pulse://workflows/specs": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/specs",
+      "source_identity": "core:workflows/specs.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "4471f526b97737ecfe72a5f1449d05b00c7c18d3eeb8adb907222bd4702f3742",
+      "lite_body_sha256": "4471f526b97737ecfe72a5f1449d05b00c7c18d3eeb8adb907222bd4702f3742"
+    },
+    "okto-pulse://workflows/stories": {
+      "matrix_id": "mcp_resource:community:okto-pulse://workflows/stories",
+      "source_identity": "core:workflows/stories.md",
+      "internal_mime_type": "text/markdown",
+      "same_runtime_body": true,
+      "tagged_body_sha256": "14d1e13d605ed30bbbebfd1a63bf62d3643ca5f7f13e6cca83f8924661384c0b",
+      "lite_body_sha256": "14d1e13d605ed30bbbebfd1a63bf62d3643ca5f7f13e6cca83f8924661384c0b"
+    }
+  },
+  "public_native_mcp": {
+    "registered_tools": [
+      "pulse_card_save",
+      "pulse_criterion_save",
+      "pulse_decision_save",
+      "pulse_discovery_save",
+      "pulse_knowledge_propose",
+      "pulse_knowledge_search",
+      "pulse_list",
+      "pulse_message_post",
+      "pulse_next",
+      "pulse_project_save",
+      "pulse_read",
+      "pulse_relation_save",
+      "pulse_report_progress",
+      "pulse_requirement_save",
+      "pulse_resource_save",
+      "pulse_retire",
+      "pulse_scenario_save",
+      "pulse_spec_save",
+      "pulse_transition"
+    ],
+    "guide_reads": {
+      "pulse-lite://guides/bootstrap": {
+        "bytes": 693,
+        "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
+        "version": 2,
+        "token_budget": 768
+      },
+      "pulse-lite://guides/discovery": {
+        "bytes": 1283,
+        "sha256": "a77f2084aa7bbf929888777d82ea8a9527cd3a344980199fdecd68ab5b2fd07c",
+        "version": 9,
+        "token_budget": 1283
+      },
+      "pulse-lite://guides/specification": {
+        "bytes": 2727,
+        "sha256": "1912feb5f83d589c7f90e46f2ea913186170dcbcb8c30b18532f69f3ea5d99c2",
+        "version": 9,
+        "token_budget": 2727
+      },
+      "pulse-lite://guides/execution": {
+        "bytes": 1525,
+        "sha256": "73d5ad8f9f0b128b4076a74962dcefe8aad72bc2eebd7a3c5f388da4a390a30a",
+        "version": 9,
+        "token_budget": 1525
+      },
+      "pulse-lite://guides/progress": {
+        "bytes": 631,
+        "sha256": "181ebf7b5f0bef26749bcece6345300615e106b454b5dab726aefcbffb3bfe7b",
+        "version": 1,
+        "token_budget": 768
+      },
+      "pulse-lite://guides/project-resources": {
+        "bytes": 3286,
+        "sha256": "653beae984ff9929a51e74a35e6d463f2cb7e72e5b6b95ad008d9a051d41d73a",
+        "version": 9,
+        "token_budget": 3286
+      },
+      "pulse-lite://guides/knowledge": {
+        "bytes": 951,
+        "sha256": "00cc324325475d463ace136ca4b7c4c2a85f8075c7ac97a54938e1006e556080",
+        "version": 5,
+        "token_budget": 951
+      },
+      "pulse-lite://guides/recovery": {
+        "bytes": 665,
+        "sha256": "99e95f189e1cf5ff78520540170118a6010a75cf30cd8bd49fab54dfeb23cb7f",
+        "version": 3,
+        "token_budget": 768
+      }
+    },
+    "body_reads_at_listing": 0,
+    "fallback_scopes": 8,
+    "disjoint_from_legacy_uris": true
+  },
+  "source_tests": {
+    "junit_sha256": "76bf71801d1ce6de80add153ab7e111fa2d4a9cf8c703262a2c865873549e3a5",
+    "results": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cases_by_module": {
+      "tests.test_lite_mcp_host": 5,
+      "tests.test_lite_operational_resources": 4,
+      "tests.test_r11b_content_split": 9,
+      "tests.test_r11c_catalog_replay": 2
+    },
+    "sources_sha256_lf": {
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9",
+      "tests/test_lite_operational_resources.py": "cc17a4e903e7368841dee34a5704cdbd2e13032db99ffca2ca07a90e81e76a19",
+      "tests/test_r11b_content_split.py": "4c43ac6661cbea57db7b9c957df698e58da7b89497ab846c78049728b99e5a48",
+      "tests/test_r11c_catalog_replay.py": "dfd2d99a1565cbcc101c688d8baacff27fe8c98ea183b32b49f282998285fb3f"
+    }
+  }
+}

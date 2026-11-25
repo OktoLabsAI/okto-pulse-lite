@@ -625,6 +625,7 @@ The retained Requirement Lint reference describes Review and Approved as
 valid input states and assigns repository inspection and lint analysis to the
 external agent. The retained errors reference describes the refresh under the
 Board fence before Task validation.
+[Tagged and installed MCP catalog comparison](../inventory/r5-mcp-operational-catalog-verification.json).
 
 ## Starter Knowledge Graph
 

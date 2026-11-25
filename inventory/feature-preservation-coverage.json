@@ -50970,219 +50970,327 @@
     },
     "mcp_resource:community:okto-pulse://reference/card_types": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/code-traceability": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/destructive_ops": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/errors": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/kg-health": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/knowledge-governance": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/list_tools": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/multivalue": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/policy-compliance": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/project-structure": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/projection-profiles": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/quality-assessments": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/spec_gates": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/activity": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/agent": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/analytics": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/api-contract": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/architecture": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/attachment": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/board": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/business-rule": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/card": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/code-traceability": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/comment": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/decision": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/guideline": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/ideation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/integration-requirement": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/kg": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/knowledge": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/misc": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/mockup": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/observability-requirement": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/qa": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/quality": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/refinement": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/snapshot": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/spec": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/story": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/test-scenario": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/topic": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-docs/traceability": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-families/qa_ask": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tool-families/spec_entity_remove": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/tools_catalog": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://reference/transitions": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://server-manifest": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/cards": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/ideations": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/kg": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/preflight": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/refinements": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/specs": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_resource:community:okto-pulse://workflows/stories": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mcp-operational-catalog-verification.json"
+      ]
     },
     "mcp_tools:core:okto_pulse_acknowledge_implementation_overlap": {
       "disposition": "MODIFY",
