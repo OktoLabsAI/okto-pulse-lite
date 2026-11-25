@@ -3,6 +3,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
+import core
 from core.application.boundary.service_ownership import (
     F05_FILE_TO_SLICE,
     F05_SERVICE_SLICES,
@@ -13,7 +14,7 @@ from core.application.boundary.service_ownership import (
 )
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_ROOT = Path(core.__file__).resolve().parent
 
 
 def test_f05_core_relational_service_gate_reaches_zero() -> None:

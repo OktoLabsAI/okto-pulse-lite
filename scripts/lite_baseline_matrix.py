@@ -2678,6 +2678,11 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_f05_service_ownership.py"): ("M01", "Run the pinned F05 AST inventory and boundary checks against the loaded Core package."),
+    ("core", "tests/test_skm_read_snapshot_closure.py"): ("M01", "Verify the Spec snapshot starts before dependencies and the missing-link projection."),
+    ("core", "tests/test_spec_lineage_graph_reconciliation.py"): ("M01/M11", "Provide the empty architecture source for the real KG lineage worker replay."),
+    ("core", "tests/test_spec_takedown_ts17_ts27.py"): ("M01/M11", "Supply an empty Spec architecture projection within the pinned takedown race fixture."),
+    ("core", "tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py"): ("M01", "Verify the canonical revision stamp and package boundary against the loaded Core source."),
     ("community", "src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py"): ("M01/M11", "Materialize private Global Discovery Board summaries in bounded Grafx transactions with the existing writer fence and full generation validation."),
     ("community", "src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py"): ("M01/M11", "Materialize private Global Discovery Board summaries in bounded Grafx transactions with the existing writer fence and full generation validation."),
     ("community", "src/okto_pulse/community/adapters/grafx_global_recovery_batch.py"): ("M01/M11", "Materialize private Global Discovery Board summaries in bounded Grafx transactions with the existing writer fence and full generation validation."),
@@ -4663,6 +4668,12 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_core_relational_service_gate_reaches_zero": ("M01", "Run the pinned F05 AST inventory and boundary checks against the loaded Core package."),
+    "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_classifies_every_function_in_mixed_files_before_migration": ("M01", "Run the pinned F05 AST inventory and boundary checks against the loaded Core package."),
+    "test_baseline:core:tests/test_skm_read_snapshot_closure.py#test_get_spec_starts_snapshot_before_every_composite_projection_read": ("M01", "Verify the Spec snapshot starts before dependencies and the missing-link projection."),
+    "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent": ("M01/M11", "Provide the empty architecture source for the real KG lineage worker replay."),
+    "test_baseline:core:tests/test_spec_takedown_ts17_ts27.py#test_ts24_post_recheck_stale_publication_is_observable_then_converges": ("M01/M11", "Supply an empty Spec architecture projection within the pinned takedown race fixture."),
+    "test_baseline:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py#test_ts_1aebc702_b8_reuses_resource_lineage_v2_and_keeps_core_pure": ("M01", "Verify the canonical revision stamp and package boundary against the loaded Core source."),
     **dict.fromkeys((
         "files:core:tests/test_open_qa_count_badges.py",
         "test_baseline:core:tests/test_open_qa_count_badges.py#test_inherited_answered_qa_does_not_inflate_open_qa_count",

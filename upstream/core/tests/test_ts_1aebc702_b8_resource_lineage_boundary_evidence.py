@@ -20,6 +20,7 @@ from pathlib import Path
 
 import pytest
 
+import core
 from core.domain.knowledge_selection import (
     KnowledgeAssignment,
     KnowledgePropagationContractError,
@@ -38,7 +39,7 @@ from core.services.resource_lineage import (
 )
 
 
-CORE_SOURCE = Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+CORE_SOURCE = Path(core.__file__).resolve().parent
 COMMUNITY_OWNED_IMPORTS = {
     "aiosqlite",
     "fastapi",

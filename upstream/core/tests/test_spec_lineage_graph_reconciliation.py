@@ -1178,7 +1178,9 @@ async def test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent(
         configure_real_graph_and_data_test_kg_registry,
     )
     import kg_schema_testing as graph_testing
-    from core.application.processors import consolidation
+    from unittest.mock import AsyncMock
+
+    from core.application.processors import architecture_association_projection, consolidation
     from core.application.processors.consolidation import (
         ConsolidationProcessor,
     )
@@ -1187,7 +1189,9 @@ async def test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent(
         RefinementStatus,
         SpecStatus,
     )
+    from core.domain.architecture_candidates import ArchitectureCandidatePopulation
     from core.kg.interfaces import get_kg_registry
+    from core.ports.structured_spec import get_structured_spec_store
     from sqlalchemy_test_models import (
         Board,
         ConsolidationQueue,
@@ -1202,6 +1206,18 @@ async def test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent(
     spec_id = str(uuid.uuid4())
     graph_testing.reset_bootstrap_cache_for_tests()
     configure_real_graph_and_data_test_kg_registry(db_factory)
+    # This Spec has no adopted architecture. Keep the real worker and graph
+    # projection while supplying the empty source for its architecture read.
+    monkeypatch.setattr(
+        architecture_association_projection, "load_spec_architecture_candidates",
+        AsyncMock(return_value=ArchitectureCandidatePopulation(
+            candidates=(), issues=(), source_complete=True,
+        )),
+    )
+    monkeypatch.setattr(
+        get_structured_spec_store(), "list_architecture_decisions",
+        AsyncMock(return_value=()), raising=False,
+    )
     lifecycle_mutations: list[str] = []
     original_lifecycle = consolidation._apply_board_graph_lifecycle_after_commit
 

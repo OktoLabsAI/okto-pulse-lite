@@ -354,6 +354,11 @@ async def test_ts24_post_recheck_stale_publication_is_observable_then_converges(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """TS24: delete after the final fence may publish once, then intent wins."""
+    from unittest.mock import AsyncMock
+
+    from core.application.processors import architecture_association_projection
+    from core.application.processors.deterministic_kg import EmittedNode
+    from core.domain.architecture_candidates import ArchitectureCandidatePopulation
 
     legacy = _queue_entry(
         entry_id="legacy-claim",
@@ -375,11 +380,29 @@ async def test_ts24_post_recheck_stale_publication_is_observable_then_converges(
     commit_entered = asyncio.Event()
     allow_commit = asyncio.Event()
 
+    architecture_store = SimpleNamespace(
+        get=AsyncMock(return_value=SimpleNamespace(
+            id=ARTIFACT_ID, board_id=BOARD_ID, edition=1, version=1,
+            integration_requirements=(),
+        )),
+        list_architecture_decisions=AsyncMock(return_value=()),
+    )
+    monkeypatch.setattr(architecture_association_projection, "get_structured_spec_store", lambda: architecture_store)
+    monkeypatch.setattr(
+        architecture_association_projection, "load_spec_architecture_candidates",
+        AsyncMock(return_value=ArchitectureCandidatePopulation(
+            candidates=(), issues=(), source_complete=True,
+        )),
+    )
     monkeypatch.setattr(
         consolidation,
         "_run_deterministic_worker",
         lambda *_args, **_kwargs: consolidation.WorkerResult(
-            nodes=[object()], edges=[], missing_link_candidates=[], raw_content="x"
+            nodes=[EmittedNode(
+                candidate_id="n", node_type="Requirement", title="stale",
+                content="x", source_artifact_ref="requirement:n",
+            )],
+            raw_content="x",
         ),
     )
 

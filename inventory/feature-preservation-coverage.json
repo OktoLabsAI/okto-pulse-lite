@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26226,
-    "MODIFY": 4344,
+    "KEEP": 26215,
+    "MODIFY": 4355,
     "REMOVE": 3
   },
   "surfaces": {
@@ -54831,9 +54831,9 @@
       ]
     },
     "files:core:tests/test_f05_service_ownership.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_f05_service_ownership.py"
       ]
     },
     "files:core:tests/test_f06_rebuild_processor.py": {
@@ -58816,9 +58816,9 @@
       ]
     },
     "files:core:tests/test_skm_read_snapshot_closure.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_skm_read_snapshot_closure.py"
       ]
     },
     "files:core:tests/test_skm_spec_dependency_error_projector.py": {
@@ -58930,9 +58930,9 @@
       ]
     },
     "files:core:tests/test_spec_lineage_graph_reconciliation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_spec_lineage_graph_reconciliation.py"
       ]
     },
     "files:core:tests/test_spec_planning_readiness.py": {
@@ -58982,9 +58982,9 @@
       "evidence": []
     },
     "files:core:tests/test_spec_takedown_ts17_ts27.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_spec_takedown_ts17_ts27.py"
       ]
     },
     "files:core:tests/test_spec_takedown_ts1_ts8.py": {
@@ -59266,9 +59266,9 @@
       ]
     },
     "files:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py"
       ]
     },
     "files:core:tests/test_ts_1c481902_mcp_architecture_lineage.py": {
@@ -120459,11 +120459,11 @@
       ]
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_classifies_every_function_in_mixed_files_before_migration": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_core_relational_service_gate_reaches_zero": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -158723,7 +158723,7 @@
       ]
     },
     "test_baseline:core:tests/test_skm_read_snapshot_closure.py#test_get_spec_starts_snapshot_before_every_composite_projection_read": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_skm_read_snapshot_closure.py#test_mutation_use_case_enforces_transport_board_fence_before_authorization": {
@@ -160032,7 +160032,7 @@
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_relink_creates_new_before_delete_and_compensation_restores_old": {
@@ -160733,7 +160733,7 @@
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts17_ts27.py#test_ts24_post_recheck_stale_publication_is_observable_then_converges": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_spec_delete_mints_only_spec_takedown_without_sprint_lookup": {
@@ -162869,7 +162869,7 @@
       ]
     },
     "test_baseline:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py#test_ts_1aebc702_b8_reuses_resource_lineage_v2_and_keeps_core_pure": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_ts_1c481902_mcp_architecture_lineage.py#test_ts_1c481902_mcp_multihop_and_atomic_mixed_selection": {

@@ -32,6 +32,8 @@ async def test_get_spec_starts_snapshot_before_every_composite_projection_read(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     from core.application.use_cases import spec_crud as module
+    from core.application.use_cases.missing_link_context import GetMissingLinkContextUseCase
+    from core.models.reference_context import MissingLinkContext
 
     events: list[str] = []
     spec = SimpleNamespace(
@@ -57,7 +59,14 @@ async def test_get_spec_starts_snapshot_before_every_composite_projection_read(
 
     async def project(*_: object, **__: object) -> object:
         events.append("project_effective_knowledge")
-        return SimpleNamespace(id="source")
+        return SimpleNamespace(id=spec.id, board_id=spec.board_id)
+
+    async def missing_links(_use_case, *, board_id, entity_type, entity_id, actor, uow):
+        assert (board_id, entity_type, entity_id) == (spec.board_id, "spec", spec.id)
+        assert actor.actor_id == "user-1"
+        assert isinstance(uow, Uow)
+        events.append("get_missing_link_context")
+        return MissingLinkContext(status="unavailable")
 
     class DependencyReader:
         async def get_readiness(self, **_: object) -> SpecDependencyReadiness:
@@ -72,6 +81,7 @@ async def test_get_spec_starts_snapshot_before_every_composite_projection_read(
 
     monkeypatch.setattr(module, "_require_actor_board_spec", load_spec)
     monkeypatch.setattr(module, "project_effective_knowledge", project)
+    monkeypatch.setattr(GetMissingLinkContextUseCase, "execute", missing_links)
 
     result = await GetSpecUseCase().execute(
         GetSpecCommand("source"),
@@ -82,11 +92,13 @@ async def test_get_spec_starts_snapshot_before_every_composite_projection_read(
     assert result.spec.dependency_readiness == spec_dependency_readiness_projection(
         readiness
     )
+    assert result.spec.missing_link_context.status == "unavailable"
     assert events == [
         "begin_consistent_read",
         "load_spec",
         "project_effective_knowledge",
         "get_readiness",
+        "get_missing_link_context",
     ]
 
 
