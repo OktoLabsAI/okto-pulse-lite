@@ -576,6 +576,10 @@ TEST_DELTA_SYMBOLS = {
         "test_status_path_does_not_call_update_spec",
         "test_status_path_preserves_non_target_scenarios",
     },
+    "tests/test_evidence_v2_gate_integration.py": {
+        "test_failed_test_execution_can_finish_without_claiming_product_passed",
+        "test_status_and_whole_spec_paths_reject_same_runtime_false",
+    },
     "tests/test_delivery_readiness_rejections.py": {
         "test_selected_test_preserves_unresolved_or_ambiguous_scenario",
     },
@@ -1284,6 +1288,10 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "src/core/application/lite_scope_progress.py": (
+        "evaluate_completion", "M05/M08/K15/A1-05/A1-07",
+        "Let advisory delivery accept completion of a Test Card with a current failed result while keeping that result pending in validation progress.",
+    ),
     "src/core/mcp/entity_context.py": (
         "read_native_card_context, read_native_ideation_context, read_native_refinement_context, read_native_spec_context",
         "M01/M02/M09/K11/K12/K17",
@@ -3160,6 +3168,10 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_test_scenario_lifecycle.py"): (
         "M01/M05/M08/K15/A1-05/A1-07", "Exercise native scenario publication and scoped Lite progress with authenticated evidence.",
+    ),
+    ("core", "tests/test_evidence_v2_gate_integration.py"): (
+        "M01/M05/M08/K15/A1-05/A1-07",
+        "Publish authenticated scenario results and verify that failed Test Card execution follows the delivery policy without adding validation credit.",
     ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py"): (
         "M01/M05/M06/M07/M08/K15/A1-05/A1-07",

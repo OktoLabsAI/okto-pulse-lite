@@ -7,6 +7,7 @@ from datetime import datetime, UTC
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.verification_currentness import VerificationScope, canonical_scenario_sha256
 from native_subject_testing import record_native_subject_authority
 
 import pytest
@@ -21,10 +22,16 @@ from sqlalchemy_test_models import (
     SpecStatus,
 )
 from core.models.schemas import CardMove, SpecUpdate
+from core.ports.relational_application import require_relational_application_adapter
 from core.ports.test_evidence import (
     TestEvidenceWriteVerification as EvidenceWriteVerification,
     register_test_evidence_write_verifier,
     reset_test_evidence_write_verifier_for_tests,
+)
+from core.ports.verification_currentness import (
+    VerificationReservationRequest,
+    register_verification_currentness_store_factory,
+    reset_verification_currentness_store_factory_for_tests,
 )
 from core.services.gate_contracts import GateContractError
 from core.services.main import CardService, SpecService
@@ -32,6 +39,20 @@ from core.services.resource_gate import ResourceGateService
 from core.services.test_scenario_lifecycle import (
     compute_execution_attestation_sha256,
     compute_test_scenario_semantic_sha256,
+)
+from pulse_lite.adapters.external_test_runner import SCHEMA
+from pulse_lite.adapters.sqlalchemy_lite_progress import CommunityLiteProgressStore
+from pulse_lite.adapters.sqlalchemy_models import VerificationScenarioStateRow
+from pulse_lite.adapters.sqlalchemy_verification_currentness import (
+    CommunityVerificationCurrentnessStore,
+    CommunityVerificationReservationPort,
+)
+from pulse_lite.adapters.test_evidence import (
+    CommunityEvidenceLedger,
+    CommunityTestEvidenceWriteVerifier,
+    ProductExecutionObservation,
+    _execute_validated_manifest_and_build_evidence_v2,
+    _persist_inline_manifest,
 )
 
 
@@ -66,6 +87,62 @@ def _trusted_edition_verifier():
     register_test_evidence_write_verifier(verifier)
     yield verifier
     reset_test_evidence_write_verifier_for_tests()
+
+
+@pytest.fixture
+def issue_current_evidence(db_factory, tmp_path, _trusted_edition_verifier):
+    ledger = CommunityEvidenceLedger(evidence_root=tmp_path / "evidence")
+    register_verification_currentness_store_factory(CommunityVerificationCurrentnessStore)
+
+    async def issue(spec_id, scenario_id, *, outcome):
+        async with db_factory() as db:
+            spec = await db.get(Spec, spec_id)
+            scenario = next(item for item in spec.test_scenarios if item["id"] == scenario_id)
+            scope = VerificationScope(board_id=spec.board_id, spec_id=spec_id,
+                                      spec_edition=spec.edition, scenario_id=scenario_id)
+            digest = compute_test_scenario_semantic_sha256(
+                board_id=spec.board_id, spec_id=spec_id, scenario=scenario,
+                acceptance_criteria=spec.acceptance_criteria,
+            )
+            scenario_sha256 = canonical_scenario_sha256(digest)
+            # The Core fixture seeds Specs through ORM metadata without the
+            # runtime trigger that initializes scenario currentness state.
+            db.add(VerificationScenarioStateRow(
+                **scope.model_dump(), generation=1, scenario_sha256=scenario_sha256,
+                verification_method="automated_test",
+            ))
+            request = VerificationReservationRequest(
+                scope, scenario_sha256, "automated_test", ACTOR, "user", spec.version,
+            )
+            await db.commit()
+        reservation = await CommunityVerificationReservationPort(db_factory).reserve(request)
+
+        scope_fields = dict(board_id=scope.board_id, spec_id=spec_id,
+                            scenario_id=scenario_id, scenario_sha256=digest)
+        basis = dict(source_ref="fixture://evidence-v2-gates", revision="a" * 40,
+                     runner_ref="pytest-evidence-v2-gates", test_ids=["evidence-v2.runtime-output"])
+        manifest = dict(schema_version=SCHEMA, purpose="test_scenario_evidence",
+                        **scope_fields, execution_basis=basis)
+        raw, reference = _persist_inline_manifest(manifest, ledger=ledger)
+
+        def observe(*_):
+            return ProductExecutionObservation(
+                f"run-{scenario_id}", outcome,
+                (dict(name="runtime-output", expected="v0.3.0",
+                      observed="v0.3.0" if outcome == "passed" else "unexpected", status=outcome),),
+                "2026-07-14T15:00:00Z",
+            )
+
+        evidence = await _execute_validated_manifest_and_build_evidence_v2(
+            manifest=raw, canonical_ref=reference, normalized_manifest=manifest,
+            **scope_fields, status=outcome, actor_id=ACTOR, executor=observe, ledger=ledger,
+            environment="pytest", execution_basis=basis, verification_context=reservation.context,
+        )
+        register_test_evidence_write_verifier(CommunityTestEvidenceWriteVerifier(ledger=ledger))
+        return evidence
+
+    yield issue
+    reset_verification_currentness_store_factory_for_tests()
 
 
 def _evidence(
@@ -156,7 +233,7 @@ async def _seed(db_factory, *, scenario_status: str = "ready", evidence=None):
 
 
 @pytest.mark.asyncio
-async def test_status_and_whole_spec_paths_reject_same_runtime_false(db_factory):
+async def test_status_and_whole_spec_paths_reject_same_runtime_false(db_factory, issue_current_evidence):
     board_id, spec_id, scenario_id = await _seed(db_factory)
     bad = _evidence(scenario_id, runtime=False)
     async with db_factory() as db:
@@ -203,12 +280,13 @@ async def test_status_and_whole_spec_paths_reject_same_runtime_false(db_factory)
         await record_native_subject_authority(db, rows=[spec], revision="execution")
         await db.commit()
 
-    good = _evidence(scenario_id)
+    good = await issue_current_evidence(spec_id, scenario_id, outcome="passed")
     async with db_factory() as db:
         result = await SpecService(db).set_test_scenario_status(
-            spec_id, ACTOR, scenario_id, "passed", good
+            spec_id, ACTOR, scenario_id, "passed", good, actor_kind="user",
         )
         assert result["new_status"] == "passed"
+        assert result["verification_current"] is True
     async with db_factory() as db:
         spec = await db.get(Spec, spec_id)
         assert spec.test_scenarios[0]["evidence"] == good
@@ -334,8 +412,12 @@ async def test_card_done_reauthenticates_persisted_v2(
 
 @pytest.mark.asyncio
 async def test_failed_test_execution_can_finish_without_claiming_product_passed(
-    db_factory, _trusted_edition_verifier
+    db_factory, issue_current_evidence, monkeypatch,
 ):
+    monkeypatch.setattr(
+        type(require_relational_application_adapter()), "lite_progress_completion",
+        lambda _adapter, session: CommunityLiteProgressStore(session), raising=False,
+    )
     board_id, spec_id, scenario_id = await _seed(db_factory)
     card_id = f"card-failed-{uuid.uuid4().hex}"
     async with db_factory() as db:
@@ -353,24 +435,44 @@ async def test_failed_test_execution_can_finish_without_claiming_product_passed(
                 justification="Isolated test of result reporting, no UI/design work.",
                 source_channel="ui",
             )
-        await SpecService(db).set_test_scenario_status(
-            spec_id, ACTOR, scenario_id, "failed",
-            _evidence(scenario_id, outcome="failed"),
+        await db.commit()
+    failed_evidence = await issue_current_evidence(spec_id, scenario_id, outcome="failed")
+    async with db_factory() as db:
+        result = await SpecService(db).set_test_scenario_status(
+            spec_id, ACTOR, scenario_id, "failed", failed_evidence, actor_kind="user",
         )
-        await CardService(db).move_card(
-            card_id, ACTOR, CardMove(
-                status=CardStatus.DONE,
-                conclusion="Execution finished; observed failure remains unresolved.",
-                completeness=100, completeness_justification="Test execution/report complete.",
-                drift=0, drift_justification="No change to the planned test scope.",
-            ),
+        assert result["new_status"] == "failed"
+        assert result["verification_current"] is True
+        move = CardMove(
+            status=CardStatus.DONE,
+            conclusion="Execution finished; observed failure remains unresolved.",
+            completeness=100, completeness_justification="Test execution/report complete.",
+            drift=0, drift_justification="No change to the planned test scope.",
         )
+        with pytest.raises(GateContractError) as blocked:
+            await CardService(db).move_card(card_id, ACTOR, move)
+        assert blocked.value.code == "scope_progress_incomplete"
+        assert [item["kind"] for item in blocked.value.details["pending"]] == ["scenario_failed"]
+        await db.rollback()
+
+    async with db_factory() as db:
+        board = await db.get(Board, board_id)
+        assert (await db.get(Card, card_id)).status == CardStatus.IN_PROGRESS
+        board.settings = {**board.settings, "delivery_evidence_gate": "advisory"}
+        await db.commit()
+        await CardService(db).move_card(card_id, ACTOR, move)
         await record_native_subject_authority(db)
         await db.commit()
     async with db_factory() as db:
         assert (await db.get(Card, card_id)).status == CardStatus.DONE
         spec = await db.get(Spec, spec_id)
         assert spec.status == SpecStatus.IN_PROGRESS
+        store = CommunityLiteProgressStore(db)
+        scope = await store.authored_scope(board_id=board_id, spec_id=spec_id)
+        for target in (None, card_id):
+            progress = await store.project(scope, board_id=board_id, spec_id=spec_id, card_id=target)
+            assert (progress.validation.completed, progress.validation.total) == (0, 1)
+            assert [item.kind for item in progress.pending if item.source_type == "scenario"] == ["scenario_failed"]
         assert spec.test_scenarios[0]["status"] == "failed"
-        assert spec.test_scenarios[0]["evidence"]["execution_attestation"]["outcome"] == "failed"
-    assert any(call["status"] == "failed" for call in _trusted_edition_verifier.calls)
+        assert spec.test_scenarios[0]["evidence"] == failed_evidence
+        assert failed_evidence["execution_attestation"]["outcome"] == "failed"

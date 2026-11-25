@@ -108,9 +108,12 @@ def evaluate_completion(
     )
 
     pending = list(progress.pending)
+    # With advisory delivery, a Test Card can report a current failure and
+    # finish its execution. The failure remains pending in validation progress.
+    execution_only = test_card and not delivery
     blockers = [
         item for item in pending
-        if (
+        if not (execution_only and item.kind == "scenario_failed") and (
             requirements.scenario_results_required if item.source_type == "scenario" else
             requirements.criterion_links_required if item.kind in _STRUCTURAL_PENDING else
             requirements.implementation_results_required

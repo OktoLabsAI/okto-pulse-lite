@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30571,
+  "total_inventory": 30572,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26237,
-    "MODIFY": 4331,
+    "KEEP": 26234,
+    "MODIFY": 4335,
     "REMOVE": 3
   },
   "surfaces": {
@@ -54735,9 +54735,9 @@
       ]
     },
     "files:core:tests/test_evidence_v2_gate_integration.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_evidence_v2_gate_integration.py"
       ]
     },
     "files:core:tests/test_evidence_v2_mcp_boundary.py": {
@@ -59515,6 +59515,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-ui-declaration-review.json"
+      ]
+    },
+    "files:lite:src/core/application/lite_scope_progress.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "upstream/core/tests/test_evidence_v2_gate_integration.py"
       ]
     },
     "files:lite:src/core/kg/cognitive_pending_list.py": {
@@ -119950,11 +119956,11 @@
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_gate_integration.py#test_failed_test_execution_can_finish_without_claiming_product_passed": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_evidence_v2_gate_integration.py#test_status_and_whole_spec_paths_reject_same_runtime_false": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_evidence_v2_gate_integration.py#test_whole_spec_semantic_edit_cannot_replay_old_receipt": {
