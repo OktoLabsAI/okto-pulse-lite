@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26392,
-    "MODIFY": 4165,
+    "KEEP": 26390,
+    "MODIFY": 4167,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2360,11 +2360,12 @@
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/move": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-bug-regression-severity-verification.json",
-        "inventory/r5-cognitive-closeout-board-verification.json"
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks": {
@@ -4293,7 +4294,8 @@
     "architecture:community:src/okto_pulse/community/api/cards.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-execution-and-quality-field-parity.json"
+        "inventory/r5-execution-and-quality-field-parity.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/cards_pagination.py": {
@@ -28331,7 +28333,8 @@
     "files:community:src/okto_pulse/community/api/cards.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-execution-and-quality-field-parity.json"
+        "inventory/r5-execution-and-quality-field-parity.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/cards_pagination.py": {
@@ -32225,7 +32228,9 @@
     },
     "files:community:tests/test_spec_planning_lint_parity.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "files:community:tests/test_spec_planning_manifest.py": {
       "disposition": "KEEP",
@@ -41050,8 +41055,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_memory_pressure_proxy.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_kg_metrics_endpoint.py": {
       "disposition": "KEEP",
@@ -111843,66 +111850,78 @@
     "test_baseline:core:tests/test_kg_memory_pressure_collector.py#test_confirmed_correlation_id_and_recent_events": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_collector.py#test_confirmed_primary_cause_from_real_samples": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_collector.py#test_record_and_get_failures_round_trip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_collector.py#test_samples_ring_buffer_maxlen": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_collector.py#test_unconfirmed_when_buffers_empty": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_hwm_pct_from_runtime_footprint": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_hwm_pct_none_on_runtime_error": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_hwm_pct_none_when_graph_absent": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_lifecycle_error_records_wal_fail": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_mark_failed_dlq_records_commit_fail": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_proxy_drives_correlation_e2e": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_metrics_endpoint.py#test_metrics_empty_board": {
       "disposition": "KEEP",
@@ -146678,7 +146697,9 @@
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModalProps::94": {
       "disposition": "KEEP",
@@ -146686,7 +146707,9 @@
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#KnowledgeTab::303": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ModalTab::102": {
       "disposition": "KEEP",
@@ -152952,7 +152975,9 @@
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModal:StoryModal:92": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalProps::42": {
       "disposition": "KEEP",

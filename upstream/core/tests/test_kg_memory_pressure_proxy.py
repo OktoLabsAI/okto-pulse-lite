@@ -16,7 +16,7 @@ Coverage map (NC-9 evidence):
 from __future__ import annotations
 
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
@@ -390,6 +390,7 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
     - We assert each pct ≈ _EXPECTED_PCT (from sizes, not hardcoded).
     - We assert 3 samples in the ring with pct > 90 before calling get_kg_health.
     """
+    from core.services import kg_health_service
     from core.services.kg_health_service import (
         _compute_board_graph_high_water_mark_pct,
         _record_board_hwm_sample,
@@ -407,21 +408,22 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
     # Step 2: call the proxy 3 times, feeding the ring-buffer each time.
     # This mirrors exactly what _probe_board_graph_telemetry does internally.
     # The pct values come FROM file sizes (stat), not from a hardcoded number.
-    proxy_pcts: list[float] = []
-    for _ in range(3):
-        pct = _compute_board_graph_high_water_mark_pct(board_id)
-        assert pct is not None, "Proxy returned None with valid mocked files"
-        assert pct > 90.0, (
-            f"Proxy pct must be >90 (derived from file sizes) but got {pct}"
-        )
-        proxy_pcts.append(pct)
-        _record_board_hwm_sample(board_id, pct)  # mirrors _probe_board_graph_telemetry
+    failure_at = datetime.now(timezone.utc)
+    sample_times = tuple(failure_at - timedelta(seconds=offset) for offset in (3, 2, 1))
+    clock = iter(sample_times)
+    with monkeypatch.context() as sample_clock:
+        sample_clock.setattr(kg_health_service, "datetime", SimpleNamespace(now=lambda _: next(clock)))
+        for _ in sample_times:
+            pct = _compute_board_graph_high_water_mark_pct(board_id)
+            assert pct == pytest.approx(_EXPECTED_PCT)
+            _record_board_hwm_sample(board_id, pct)
 
     # PROOF: ring-buffer has exactly 3 samples, all derived from file sizes
     samples_in_ring = get_samples(board_id)
     assert len(samples_in_ring) == 3, (
         f"Expected 3 proxy-recorded samples, got {len(samples_in_ring)}"
     )
+    assert tuple(sample.timestamp for sample in samples_in_ring) == sample_times
     for s in samples_in_ring:
         assert s.high_water_mark_pct > 90.0, (
             f"All proxy samples must be >90% (from file sizes), got {s.high_water_mark_pct}"
@@ -433,7 +435,7 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
 
     # Step 3: record a FailureEvent (simulates the worker's _mark_failed DLQ path)
     fe = FailureEvent(
-        timestamp=datetime.now(timezone.utc),
+        timestamp=failure_at,
         event_kind="kg.commit.failed",
         graph_type="board",
         correlation_id=uuid.uuid4().hex,

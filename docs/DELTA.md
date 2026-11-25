@@ -244,6 +244,15 @@ scope checks and existing Test Card flows.
 
 ## Transition gate diagnostics
 
+The Card move route uses the native Code Traceability error envelope on
+HTTP 409. The previous response exposed the human message as a string.
+The response now carries `detail.code`, `detail.message`, `detail.details`
+and `detail.remediation`, in the same shape as Spec transitions. The
+existing frontend client reads the message and preserves the code and
+details. The gate can report an expired receipt or insufficient trust,
+and the rejected request leaves the Card in its original state.
+[Installed Card move evidence](../inventory/r5-board-traceability-mode-verification.json).
+
 The Bug preview and write path use the same regression eligibility service.
 For a Bug with a current passed direct regression scenario, the preview
 reports remaining configured completion blockers from the recorded scope.

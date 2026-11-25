@@ -2665,7 +2665,8 @@ FILE_DELTAS = {
         "Accept the evaluated rule count on Requirement Lint writes and the native cursor on optional subject quality pages.",
     ),
     ("community", "src/okto_pulse/community/api/cards.py"): (
-        "M02/M07/R08/K17", "Apply native regression candidate selection semantics in the retained Card route.",
+        "M02/M07/M08/R08/K17",
+        "Apply native regression candidate selection and preserve the Code Traceability gate diagnosis on Card moves.",
     ),
     ("core", "tests/test_r4_imp4_gate_readiness.py"): (
         "M03/M08", "Assert the authorized Spec Validation gate admission from Review and Approved.",
@@ -4389,6 +4390,10 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "api_routes:community:POST:/api/v1/cards/{card_id}/move": (
+        "M08/A1-07",
+        "Return the native Code Traceability conflict envelope with the gate reason and remediation.",
+    ),
     "architecture:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py": (
         "M01",
         "Resolve both Core layouts and block persistence conformance when no contracts can be scanned.",
@@ -4465,6 +4470,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Read the retained Global Discovery guide from the packaged Core resources.",
     ),
+    "files:core:tests/test_kg_memory_pressure_proxy.py": (
+        "M01/K17",
+        "Record three distinct footprint samples before the failure on a deterministic clock.",
+    ),
     "test_baseline:core:tests/test_kg_decisions.py#test_ts9_process_spec_emits_formalized_decisions": (
         "M01/K17",
         "Verify that the tagged projection retains the revoked Decision with its authored reference.",
@@ -4491,7 +4500,11 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "files:community:tests/test_spec_planning_code_evidence_parity.py": (
         "M01/M08",
-        "Preserve the Code Evidence parity cases and verify Board mode and receipt settings through the native Card-start gate.",
+        "Exercise Board receipt settings through the native Card gate and the persisted REST transition.",
+    ),
+    "files:community:tests/test_spec_planning_lint_parity.py": (
+        "M03/M04/M08/R01/A1-06",
+        "Keep both native Spec validation paths and make the real Card transition available in the shared REST fixture.",
     ),
     "files:community:tests/test_code_traceability_kg_rebuild_e2e.py": (
         "M01/K17",

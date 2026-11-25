@@ -58,7 +58,7 @@ def _validation_payload():
 
 @pytest_asyncio.fixture
 async def composition_client(db_factory, monkeypatch, request):
-    from pulse_lite.api import specs, allowed_transitions, auth_deps, boards
+    from pulse_lite.api import specs, allowed_transitions, auth_deps, boards, cards
     from core.ports.authentication import Principal
     from core.ports.permission_policy import registered_permission_flags
     # The reusable fixture bypasses lint for unrelated gate cases. This suite
@@ -96,6 +96,7 @@ async def composition_client(db_factory, monkeypatch, request):
     app.include_router(specs.router, prefix='/api/v1')
     app.include_router(allowed_transitions.router, prefix='/api/v1')
     app.include_router(boards.router, prefix='/api/v1/boards')
+    app.include_router(cards.router, prefix='/api/v1/cards')
     app.dependency_overrides[auth_deps.require_principal] = lambda: Principal(
         subject=USER_ID, realm_id='local', actor_kind='human',
         claims={"permissions": registered_permission_flags()},

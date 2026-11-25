@@ -94,6 +94,16 @@ and previews still loaded through their native endpoints.
 [Tagged entity detail captures](output/playwright/r5-entity-detail-resources/baseline)
 and [Lite entity detail captures](output/playwright/r5-entity-detail-resources/lite).
 
+The pinned inventory binds the Story modal to the 390 px Mockups capture
+and the Ideation modal and Knowledge tab to the 1365 px Resources capture.
+The four retained pairs were compared pixel by pixel. The Story desktop
+and mobile differences occupy the lower 122 and 116 pixels respectively.
+The Ideation pairs include the Evaluating action, disposable resource IDs
+and differences in background queue state. The rendered previews and
+the original modal controls are visible on both editions.
+[Capture bindings](inventory/ui-baseline-captures.json) and
+[paired pixel measurements](inventory/r5-knowledge-resources-verification.json).
+
 The first R02 candidate passed the same 16 desktop and mobile cases.
 [Candidate captures](output/playwright/r5-candidate) and the
 [pixel measurements](inventory/visual-comparison.json) compare 28 viewport

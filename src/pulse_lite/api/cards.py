@@ -74,6 +74,7 @@ from core.application.use_cases import (
     UpdateCardUseCase,
 )
 from core.domain.spec_dependency import SpecDependencyOperationError
+from core.domain.code_traceability import CodeTraceabilityContractError
 from core.application.use_cases.knowledge_propagation import (
     DropCardKnowledgeAssignmentsCommand,
     DropCardKnowledgeAssignmentsUseCase,
@@ -300,6 +301,11 @@ async def move_card(
         raise RESTAdapterContract.http_error(e) from e
     except SpecDependencyOperationError as exc:
         raise spec_dependency_http_error(exc) from exc
+    except CodeTraceabilityContractError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=exc.to_error_dict(),
+        ) from exc
     except LearningCaptureTargetConflict as exc:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=exc.to_dict()) from exc
     except ValueError as e:

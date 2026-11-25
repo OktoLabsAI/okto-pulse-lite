@@ -1257,8 +1257,8 @@
       "authority": "M01/M08",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "1b263778a77b327adf7fdbfae1f2a43464e80ed0",
-      "candidate_blob": "93106dba77591e53127d70e366a30166b34921a2",
-      "review": "Preserve the Code Evidence parity cases and verify Board mode and receipt settings through the native Card-start gate.",
+      "candidate_blob": "d3db51dc36d578e543dd869695d7736f41655025",
+      "review": "Exercise Board receipt settings through the native Card gate and the persisted REST transition.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1435,6 +1435,39 @@
       "baseline_blob": "c831c28d72abeac56b01fa59dd7149492721e968",
       "candidate_blob": "d2fcd263e7741331208a1381e86165c6b4a750e4",
       "review": "Read the retained Global Discovery guide from the packaged Core resources.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/cards.py",
+      "candidate_path": "src/pulse_lite/api/cards.py",
+      "authority": "M02/M07/M08/R08/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "192bc39e3c5d79eca71a42428e580563c1a505cb",
+      "candidate_blob": "66467afdf698ed0e60c7f067db5bd8753647c57e",
+      "review": "Apply native regression candidate selection and preserve the Code Traceability gate diagnosis on Card moves.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:tests/test_spec_planning_lint_parity.py",
+      "candidate_path": "tests/test_spec_planning_lint_parity.py",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "a57ff459556ad6de6f0718165b2631bde8532b10",
+      "candidate_blob": "52db61cfea28b0d3298f8980304d5c068eb2abda",
+      "review": "Keep both native Spec validation paths and make the real Card transition available in the shared REST fixture.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_memory_pressure_proxy.py",
+      "candidate_path": "upstream/core/tests/test_kg_memory_pressure_proxy.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "dadb280ce17ad748b141a328ff4cedf445a3f030",
+      "candidate_blob": "4fa95a25df83d4c0009dd8220a53aab11d898e72",
+      "review": "Record three distinct footprint samples before the failure on a deterministic clock.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     }

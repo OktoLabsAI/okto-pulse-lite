@@ -12,6 +12,7 @@ from core.domain.code_traceability import (
     CodeInvestigationCurrentnessUnknown, CodeTraceabilityContractError,
     CodeTraceabilityOmittedContent, CodeTraceabilitySubjectType, DeliveryContext,
 )
+from core.domain.enums import SpecStatus
 from core.domain.realm import RealmScope
 from core.services import main as main_services
 from core.services.code_traceability_gate import (
@@ -97,6 +98,12 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
     async with db_factory.begin() as db:
         spec = await db.get(Spec, spec_id)
         board_id = spec.board_id
+        spec.status = SpecStatus.IN_PROGRESS
+        spec.functional_requirements = [{
+            'id': 'fr-1', 'title': 'Use the accepted implementation target',
+            'text': 'The Task has an agent-resolved implementation target.',
+            'linked_task_ids': [card_id],
+        }]
         db.add(Card(
             id=card_id, board_id=board_id, spec_id=spec_id,
             title='Task with a resolved implementation target', created_by=USER_ID,
@@ -111,6 +118,7 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
         spec.version += 1
 
     route = f'/api/v1/boards/{board_id}'
+    move = f'/api/v1/cards/{card_id}/move'
     policies = (
         ('required_current_receipt', 1800, 'single_attestation', 'current', None, False),
         ('required_current_receipt', 300, 'single_attestation', 'expired',
@@ -155,12 +163,30 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
                 assert denied.value.code == code
             else:
                 assert (await evaluate_code_traceability_transition(db, enforce=True, **arguments)).allowed
+        if blocking:
+            rejected = client.post(move, json={'status': 'in_progress'})
+            assert rejected.status_code == 409, rejected.text
+            assert rejected.json()['detail'] == denied.value.to_error_dict()
+            async with db_factory() as db:
+                persisted = await db.get(Card, card_id)
+                assert persisted.status.value == 'not_started'
 
     invalid = client.patch(route, json={'settings': {
         'code_traceability': {'preflight_freshness_seconds': 59},
     }})
     assert invalid.status_code == 422, invalid.text
     assert client.get(route).json()['settings']['code_traceability'] == saved
+    allowed = client.patch(route, json={'settings': {'code_traceability': {
+        'mode': 'blocking', 'target_resolution': 'required',
+        'preflight_freshness_seconds': 300, 'minimum_trust': 'single_attestation',
+    }}})
+    assert allowed.status_code == 200, allowed.text
+    moved = client.post(move, json={'status': 'in_progress'})
+    assert moved.status_code == 200, moved.text
+    assert moved.json()['status'] == 'in_progress'
+    async with db_factory() as db:
+        persisted = await db.get(Card, card_id)
+        assert persisted.status.value == 'in_progress'
 
 
 @pytest.mark.asyncio

@@ -381,6 +381,67 @@
       "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.yml": "2f8914ba09b747ff7a5bd1275635bd47ae0d2c146993a87c1f2f29b7f0979982"
     },
     "original_stores_used": false,
-    "yaml_line_endings_normalized_for_hash": true
+    "yaml_line_endings_normalized_for_hash": true,
+    "pixel_comparison": {
+      "method": "Unmasked RGB equality at each pixel. Bounds use the image coordinates of the recorded viewport.",
+      "pairs": {
+        "story-mockup-desktop": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-desktop.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/story-mockup-desktop.png",
+          "width": 1365,
+          "height": 900,
+          "changed_pixels": 35460,
+          "changed_percent": 2.8864,
+          "difference_bounds_px": [
+            4,
+            778,
+            1352,
+            900
+          ]
+        },
+        "story-mockup-mobile": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/story-mockup-mobile.png",
+          "width": 390,
+          "height": 844,
+          "changed_pixels": 12233,
+          "changed_percent": 3.7164,
+          "difference_bounds_px": [
+            4,
+            728,
+            377,
+            844
+          ]
+        },
+        "ideation-knowledge-desktop": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-desktop.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-desktop.png",
+          "width": 1365,
+          "height": 900,
+          "changed_pixels": 48715,
+          "changed_percent": 3.9654,
+          "difference_bounds_px": [
+            4,
+            116,
+            1352,
+            900
+          ]
+        },
+        "ideation-knowledge-mobile": {
+          "baseline": "output/playwright/r5-entity-detail-resources/baseline/ideation-knowledge-mobile.png",
+          "lite": "output/playwright/r5-entity-detail-resources/lite/ideation-knowledge-mobile.png",
+          "width": 390,
+          "height": 844,
+          "changed_pixels": 30069,
+          "changed_percent": 9.1351,
+          "difference_bounds_px": [
+            4,
+            113,
+            377,
+            844
+          ]
+        }
+      }
+    }
   }
 }

@@ -358,7 +358,7 @@ api_routes:community:POST:/api/v1/cards/{card_id}/copy-architecture-from-spec/{s
 api_routes:community:POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id},community,src/okto_pulse/community/api/cards.py,add_dependency,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:community:POST:/api/v1/cards/{card_id}/knowledge-assignments/drop,community,src/okto_pulse/community/api/cards.py,drop_card_knowledge_assignments,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:community:POST:/api/v1/cards/{card_id}/knowledge-assignments/refresh,community,src/okto_pulse/community/api/cards.py,refresh_card_knowledge_assignments,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
-api_routes:community:POST:/api/v1/cards/{card_id}/move,community,src/okto_pulse/community/api/cards.py,move_card,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
+api_routes:community:POST:/api/v1/cards/{card_id}/move,community,src/okto_pulse/community/api/cards.py,move_card,MODIFY,M08/A1-07,Return the native Code Traceability conflict envelope with the gate reason and remediation.
 api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks,community,src/okto_pulse/community/api/cards.py,link_test_task_to_bug,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:community:POST:/api/v1/cards/{card_id}/validate,community,src/okto_pulse/community/api/cards.py,submit_task_validation,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
 api_routes:community:POST:/api/v1/comments/card/{card_id},community,src/okto_pulse/community/api/comments.py,create_comment,KEEP,DEFAULT KEEP,Preserve the HTTP operation and its original consumers.
@@ -758,7 +758,7 @@ architecture:community:src/okto_pulse/community/api/auth_deps.py,community,src/o
 architecture:community:src/okto_pulse/community/api/boards.py,community,src/okto_pulse/community/api/boards.py,,MODIFY,M01/M02/M14/R08/K15/K17,Preserve native Card dependency readiness for an assigned Board agent.
 architecture:community:src/okto_pulse/community/api/bug_clusters.py,community,src/okto_pulse/community/api/bug_clusters.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/api/bug_cognitive_closure.py,community,src/okto_pulse/community/api/bug_cognitive_closure.py,,MODIFY,M01/M02/M11/M14/R08/K17,Bind the optional native Board selector to the Bug's actual Board and accept nullable evidence before native validation.
-architecture:community:src/okto_pulse/community/api/cards.py,community,src/okto_pulse/community/api/cards.py,,MODIFY,M02/M07/R08/K17,Apply native regression candidate selection semantics in the retained Card route.
+architecture:community:src/okto_pulse/community/api/cards.py,community,src/okto_pulse/community/api/cards.py,,MODIFY,M02/M07/M08/R08/K17,Apply native regression candidate selection and preserve the Code Traceability gate diagnosis on Card moves.
 architecture:community:src/okto_pulse/community/api/cards_pagination.py,community,src/okto_pulse/community/api/cards_pagination.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/api/checklists.py,community,src/okto_pulse/community/api/checklists.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:community:src/okto_pulse/community/api/code_traceability.py,community,src/okto_pulse/community/api/code_traceability.py,,MODIFY,M02/M14/A1-01/A1-02,Authenticate active local agent keys for Code Evidence REST operations on assigned boards.
@@ -6131,7 +6131,7 @@ files:community:src/okto_pulse/community/api/auth_deps.py,community,src/okto_pul
 files:community:src/okto_pulse/community/api/boards.py,community,src/okto_pulse/community/api/boards.py,,MODIFY,M01/M02/M14/R08/K15/K17,Preserve native Card dependency readiness for an assigned Board agent.
 files:community:src/okto_pulse/community/api/bug_clusters.py,community,src/okto_pulse/community/api/bug_clusters.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/api/bug_cognitive_closure.py,community,src/okto_pulse/community/api/bug_cognitive_closure.py,,MODIFY,M01/M02/M11/M14/R08/K17,Bind the optional native Board selector to the Bug's actual Board and accept nullable evidence before native validation.
-files:community:src/okto_pulse/community/api/cards.py,community,src/okto_pulse/community/api/cards.py,,MODIFY,M02/M07/R08/K17,Apply native regression candidate selection semantics in the retained Card route.
+files:community:src/okto_pulse/community/api/cards.py,community,src/okto_pulse/community/api/cards.py,,MODIFY,M02/M07/M08/R08/K17,Apply native regression candidate selection and preserve the Code Traceability gate diagnosis on Card moves.
 files:community:src/okto_pulse/community/api/cards_pagination.py,community,src/okto_pulse/community/api/cards_pagination.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/api/checklists.py,community,src/okto_pulse/community/api/checklists.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:community:src/okto_pulse/community/api/code_traceability.py,community,src/okto_pulse/community/api/code_traceability.py,,MODIFY,M02/M14/A1-01/A1-02,Authenticate active local agent keys for Code Evidence REST operations on assigned boards.
@@ -6997,10 +6997,10 @@ files:community:tests/test_spec_coverage_transport.py,community,tests/test_spec_
 files:community:tests/test_spec_evaluation_reopen_characterization.py,community,tests/test_spec_evaluation_reopen_characterization.py,,MODIFY,M03/M05/M08/K15,Exercise resuming a completed Spec while retaining its own review evidence.
 files:community:tests/test_spec_lineage_design_system_conformance.py,community,tests/test_spec_lineage_design_system_conformance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_lineage_error_contract.py,community,tests/test_spec_lineage_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Preserve the Code Evidence parity cases and verify Board mode and receipt settings through the native Card-start gate.
+files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Exercise Board receipt settings through the native Card gate and the persisted REST transition.
 files:community:tests/test_spec_planning_critical_context_parity.py,community,tests/test_spec_planning_critical_context_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_dependency_parity.py,community,tests/test_spec_planning_dependency_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.
+files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Keep both native Spec validation paths and make the real Card transition available in the shared REST fixture.
 files:community:tests/test_spec_planning_manifest.py,community,tests/test_spec_planning_manifest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_policy_parity.py,community,tests/test_spec_planning_policy_parity.py,,MODIFY,M03/M08/K07/K15,Verify the optional Review transition freezes and enforces the native guideline scope.
 files:community:tests/test_spec_planning_resource_parity.py,community,tests/test_spec_planning_resource_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9144,7 +9144,7 @@ files:core:tests/test_kg_mcp_acl_safe_write.py,core,tests/test_kg_mcp_acl_safe_w
 files:core:tests/test_kg_mcp_list_cognitive_pending_items.py,core,tests/test_kg_mcp_list_cognitive_pending_items.py,,MODIFY,M01/M02/R08/K17,Gate access before opening storage through the shared cognitive pending page reader.
 files:core:tests/test_kg_mcp_update_cognitive_pending_item.py,core,tests/test_kg_mcp_update_cognitive_pending_item.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_memory_pressure_collector.py,core,tests/test_kg_memory_pressure_collector.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_memory_pressure_proxy.py,core,tests/test_kg_memory_pressure_proxy.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_memory_pressure_proxy.py,core,tests/test_kg_memory_pressure_proxy.py,,MODIFY,M01/K17,Record three distinct footprint samples before the failure on a deterministic clock.
 files:core:tests/test_kg_metrics_endpoint.py,core,tests/test_kg_metrics_endpoint.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_native_child_identity.py,core,tests/test_kg_native_child_identity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_native_generation.py,core,tests/test_kg_native_generation.py,,KEEP,DEFAULT KEEP,Baseline preservation
