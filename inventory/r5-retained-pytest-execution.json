@@ -1295,6 +1295,18 @@
       "upstream/core/tests/test_explicit_decision_projection.py",
       "upstream/core/tests/test_kg_decisions.py"
     ],
+    "tagged_dedup_reproduction": {
+      "tagged_junit_sha256": "95464a9be239d85ca650a66c9aafecaa430ccda25f1c497c588a073b080375da",
+      "verified_tagged_source_normalized_sha256": {
+        "tests/test_kg_dedup_nc8.py": "c137c621118ed58ccda8cbce5e5b8403df47bb851b30da17ce59d05ec2a4a1c5",
+        "src/okto_pulse/core/kg/primitives.py": "e2cb890cfa1c330b15c3e01b3eead799f2c1749f3f8463394ea538cbce4cced7"
+      },
+      "matching_failure_diagnostics": {
+        "test_decision_same_title_semantic_change_creates_supersedence_trail": "cognitive_source_replay_conflict",
+        "test_kgdet_multi_item_refs_preserve_siblings_on_reprocess": "KG node connectivity guard rejected the commit before graph mutation."
+      },
+      "status": "open"
+    },
     "scope": "The tagged and installed deterministic workers project the same explicit author references and content, including revoked Decision history. The worker emits no Decision node for narrative context alone. The corrected tests cover only this projection behavior and the explicit supersedence contract. The separate graph commit failures remain open."
   }
 }

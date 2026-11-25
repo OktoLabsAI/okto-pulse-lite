@@ -2967,7 +2967,9 @@ Decision references and contents, including the revoked Decision. Adding a
 Markdown section did not change the set, and Markdown alone emitted zero
 Decisions. The retained projection tests now check these authored
 references. All 11 projection and explicit supersedence tests passed.
-Two separate graph commit cases remain under reconciliation.
+The separate graph commit reproductions yielded the same durable replay
+conflict and connectivity rejection on the pinned Core and the candidate.
+Both graph commit cases remain open.
 [Paired Decision projection evidence](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
