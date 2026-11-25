@@ -31,7 +31,7 @@ import {
 import type { FlowHealthRouteFilters } from './flowHealthQueryState';
 import { useDashboardApi } from '@/services/api';
 
-type AnalyticsLevel =
+type AnalyticsLevel = /* comment only */
   | 'overview'
   | 'board'
   | 'entity'
