@@ -2944,6 +2944,24 @@ coverage. The Knowledge tests retained their commit-first and missing-refetch
 assertions. All 15 selected Core cases passed.
 [Decision, Bug and Knowledge retest evidence](inventory/r5-retained-pytest-execution.json).
 
+Forty Core architecture and packaging cases passed after the tests and the
+persistence gate were bound to the actual package layout. The gate checked
+311 files in the offline wheel installation and blocked an explicit missing
+source tree. The wheel verifier matched all 1,486 installed members and the
+worker processor's resource. The Core MCP scan found 213 calls to the public
+unit-of-work factory. The installed public MCP host listed 19 tools and
+eight resources without opening a database.
+
+The admission, worker and inbound groups passed 109 cases. The Card
+execution tests exercise the direct start and keep the existing resume and
+reopen checks. The collaboration test verifies both same-author and
+independent replies on a completed Spec. The worker fixture preserves the
+tagged Sprint membership distinction and blocks graph publishing when a
+claim is lost after projection. The native Spec validation fixture verifies
+the existing missing-Spec error with the required planning inputs. The
+broad Core run and aggregate A68 qualification remain open.
+[Core packaging, admission and installed wheel evidence](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
