@@ -110,6 +110,15 @@ source-context projection, Project Structure persistence and revision
 checks, and immutable research decision replay and supersession.
 [Current installed code intelligence results](../inventory/r5-current-installed-code-intelligence.json).
 
+The Board's `receipt_content` policy controls new Code Evidence writes.
+`metadata_only` rejects excerpt-bearing submissions and supersessions.
+Evidence without an excerpt can use the existing receipt. A new declared
+revision of the same source can use a receipt with the reduced capability
+set. Previously saved excerpts remain available in the detail projection.
+The retained Core reports a conflict when the capability declaration changes
+for the same source revision and selector scope.
+[REST and SQLite evidence](../inventory/r5-board-traceability-mode-verification.json#receipt_content_policy_verification).
+
 | Runtime | Project structure | Research history | Spec decision |
 | --- | --- | --- | --- |
 | 0.4.3 | [Structure with references](../output/playwright/r5-brownfield/baseline/brownfield-project-structure.png) | [Immutable revisions](../output/playwright/r5-brownfield/baseline/research-decision-history.png) | [Predecessor and rationale](../output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png) |

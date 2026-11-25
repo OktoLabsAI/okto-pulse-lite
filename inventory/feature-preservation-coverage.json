@@ -29942,7 +29942,9 @@
     },
     "files:community:tests/test_code_traceability_rest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "files:community:tests/test_code_traceability_transport_parity.py": {
       "disposition": "MODIFY",

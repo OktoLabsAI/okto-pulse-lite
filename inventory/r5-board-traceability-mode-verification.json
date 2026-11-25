@@ -739,5 +739,89 @@
         }
       }
     }
+  },
+  "receipt_content_policy_verification": {
+    "test_parent_commit": "0dddb1ff8d9aa5d328ca6dcf895d67bf995598bb",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "cb55253097384578a5feb95bdf6b9288df68a72311420c2abcae0092be8afa3b",
+    "test_case": "test_saved_board_receipt_content_controls_real_evidence_writes",
+    "scope": "Board Settings and native Code Traceability REST with real request transaction, SQLite and Board assignment. The test supplies the authenticated owner and agent principals.",
+    "safe_excerpt": {
+      "persisted_setting": "safe_excerpt",
+      "preflight_requires_safe_excerpt": true,
+      "evidence_submission_status": 201,
+      "excerpt_and_digest_read_back": true
+    },
+    "metadata_only": {
+      "persisted_setting": "metadata_only",
+      "preflight_requires_safe_excerpt": false,
+      "refused_operations": [
+        "same idempotency key replay",
+        "new evidence",
+        "supersession"
+      ],
+      "refused_excerpt_status": 409,
+      "refused_excerpt_code": "code_evidence_submission_failed",
+      "refused_excerpt_reason": "excerpt_forbidden_by_receipt_content",
+      "accepts_metadata_with_existing_receipt": true,
+      "accepts_metadata_with_reduced_capabilities_for_new_revision": true,
+      "metadata_persistence": "Both new evidence rows had null excerpt and excerpt digest.",
+      "historical_evidence": "The original evidence remained active with its original excerpt, digest and REST detail."
+    },
+    "same_revision_capability_change": {
+      "observed_reason": "code_investigation_receipt_conflicted",
+      "scope": "Initial check with the same declared revision, source and selector scope and a reduced capability set at the successor receipt.",
+      "tagged_core_sha": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "matching_core_ast_sha256": {
+        "src/core/services/code_investigation.py": "9da4ac1217e905956054748258d5668c2389a1e04a24ba942a0eca594fab7a64",
+        "src/core/services/code_evidence.py": "60adfc41138d45eeca265c58666c9365abc9faaf8e07459da63eaa6715fb262a"
+      },
+      "normalization": "Core package namespace relocation",
+      "initial_reproduction": {
+        "tests": 1,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0,
+        "passed": 0,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-transport-repro/junit.xml",
+          "sha256": "74ab2fbd8dda7e3bb1403f1ba4067588bb07834754fa17fd101db1d340d9cb49"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-transport-repro/pytest.log",
+          "sha256": "a9e23d74f51f0a4d7a3e62f6a2bda6f0383fc63ed78e2ae7f88155f926ed7e89"
+        }
+      }
+    },
+    "rest_and_transport_source": {
+      "tests": 44,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 44,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-native-rest-verified/junit.xml",
+        "sha256": "d24dae4eb1ed7ae0b92be6cd0ac11d015b912ea0c514be1fb1dfd64665be5093"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-native-rest-verified/pytest.log",
+        "sha256": "4c0770d3cdb0c642e73af951a59ec0a58b5b5f7f5be4e00c9b45a7355ca84fc7"
+      }
+    },
+    "retained_core_source": {
+      "tests": 32,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 32,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-core-verified/junit.xml",
+        "sha256": "07c7bbee58d45718f5361e252005db3250045e02a6642ce2388ec4046f45cc72"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-core-verified/pytest.log",
+        "sha256": "db9c78d5e1ac2da67e4cc49be457c8fecbee946377c8d90d2980c55dad8766d4"
+      }
+    }
   }
 }

@@ -6450,7 +6450,7 @@ files:community:tests/test_code_traceability_kg_operational_security.py,communit
 files:community:tests/test_code_traceability_kg_rebuild_e2e.py,community,tests/test_code_traceability_kg_rebuild_e2e.py,,MODIFY,M01/K17,"Seed committed and worktree traceability receipts with native capabilities, canonical profiles and content digests."
 files:community:tests/test_code_traceability_kg_rest_authorization.py,community,tests/test_code_traceability_kg_rest_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_persistence.py,community,tests/test_code_traceability_persistence.py,,MODIFY,M01/K09/K17/A1-01,Scan the installed Code Traceability adapter for the unchanged local-acquisition boundary.
-files:community:tests/test_code_traceability_rest.py,community,tests/test_code_traceability_rest.py,,MODIFY,M14/R08/K15/K17/A1-01,Verify native Code Evidence writes with agent credentials and Board membership.
+files:community:tests/test_code_traceability_rest.py,community,tests/test_code_traceability_rest.py,,MODIFY,M08/M14/R08/K15/K17/A1-01,Verify native Code Evidence writes with Board membership and enforce saved receipt-content policies.
 files:community:tests/test_code_traceability_transport_parity.py,community,tests/test_code_traceability_transport_parity.py,,MODIFY,M01/R07/A1-02,"Use the retained REST dependencies, writer admission and the sealed Refinement snapshot for transport parity."
 files:community:tests/test_cognitive_closeout_source_observation.py,community,tests/test_cognitive_closeout_source_observation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_cognitive_fingerprint_reader.py,community,tests/test_cognitive_fingerprint_reader.py,,KEEP,DEFAULT KEEP,Baseline preservation

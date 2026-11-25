@@ -2837,8 +2837,8 @@ FILE_DELTAS = {
         "Scan the installed Code Traceability adapter for the unchanged local-acquisition boundary.",
     ),
     ("community", "tests/test_code_traceability_rest.py"): (
-        "M14/R08/K15/K17/A1-01",
-        "Verify native Code Evidence writes with agent credentials and Board membership.",
+        "M08/M14/R08/K15/K17/A1-01",
+        "Verify native Code Evidence writes with Board membership and enforce saved receipt-content policies.",
     ),
     ("community", "tests/test_community_cold_start_atomic_publication.py"): (
         "M01/M02/R08/K17",

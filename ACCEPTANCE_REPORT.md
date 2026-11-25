@@ -2363,6 +2363,20 @@ case passed in isolation. The final combined run passed all 20 selected
 runtime, persistence and graph cases. Aggregate A16 remains partial.
 [Overlap policy runtime evidence](inventory/r5-board-traceability-mode-verification.json#overlap_policy_gate_verification).
 
+The Board receipt-content policy was checked through the native REST
+investigation and evidence routes. `safe_excerpt` required the capability
+and persisted the submitted excerpt and digest. After saving `metadata_only`,
+the same excerpt was refused on replay, creation and supersession with
+`excerpt_forbidden_by_receipt_content`. Metadata-only writes succeeded
+using the existing receipt and a reduced-capability receipt at a new
+declared revision of the same source. Both writes stored null excerpt
+fields and the original evidence remained readable with its excerpt.
+The retained Core treats a changed capability declaration for the same
+revision and selector scope as a conflict. Both policy services match
+the tagged Core after namespace relocation. All 44 REST and transport
+cases and 32 retained Core cases passed. Aggregate A16 remains partial.
+[Receipt-content policy evidence](inventory/r5-board-traceability-mode-verification.json#receipt_content_policy_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across

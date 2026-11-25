@@ -6,6 +6,7 @@ import ast
 import base64
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -13,8 +14,14 @@ from fastapi import FastAPI, HTTPException
 import httpx
 from pydantic import SecretStr
 import pytest
+from sqlalchemy import select
 
+from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
+from pulse_lite.adapters.sqlalchemy_models import Agent, AgentBoard, Board, CodeEvidenceRow
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWorkFactory
+from pulse_lite.api import boards as boards_api
 from pulse_lite.api import code_traceability as api
+from pulse_lite.config import CommunitySettings
 from core.domain.code_traceability import (
     CodeInvestigationSubmissionLimitExceeded,
     CodeInvestigationUnavailable,
@@ -26,6 +33,11 @@ from core.ports.code_traceability import (
 )
 from core.ports.authentication import Principal
 from core.ports.mcp_auth import AgentAuthSession
+from core.ports.permission_policy import registered_permission_flags
+from core.ports.relational_application import register_relational_application_adapter
+from core.infra.config import configure_settings
+from test_spec_validation_lifecycle_gate import _new_spec
+from test_spec_validation_native_gate import USER_ID, db_factory  # noqa: F401
 
 
 def test_transport_bodies_exclude_every_path_owned_identifier() -> None:
@@ -403,6 +415,155 @@ def _contextual_evidence_payload() -> dict[str, object]:
             "workspace_state_id": "workspace-1",
         },
     }
+
+
+@pytest.mark.asyncio
+async def test_saved_board_receipt_content_controls_real_evidence_writes(db_factory):
+    board_id, spec_id, agent_id = "board-1", "spec-1", "agent-1"
+    configure_settings(CommunitySettings(
+        guideline_policy_cursor_signing_key="traceability-policy-fixture-key-000000",
+    ))
+    register_relational_application_adapter(CommunityRelationalApplicationAdapter())
+    async with db_factory.begin() as db:
+        db.add(Board(id=board_id, name="Receipt policy", owner_id=USER_ID, realm_id="local"))
+        await db.flush()
+        db.add_all([
+            _new_spec(id=spec_id, board_id=board_id, title="Evidence subject", created_by=USER_ID),
+            Agent(id=agent_id, name="Fixture attestor", api_key="fixture-marker",
+                  api_key_hash="a" * 64, created_by=USER_ID),
+        ])
+        await db.flush()
+        db.add(AgentBoard(agent_id=agent_id, board_id=board_id, granted_by=USER_ID))
+
+    app = FastAPI()
+    app.include_router(boards_api.router, prefix="/boards")
+    app.include_router(api.router)
+    app.state.runtime_composition = SimpleNamespace(uow_factory=CommunityUnitOfWorkFactory(db_factory))
+    claims = {"permissions": registered_permission_flags()}
+    app.dependency_overrides[boards_api.require_principal] = lambda: Principal(
+        subject=USER_ID, realm_id="local", actor_kind="human", claims=claims,
+    )
+    app.dependency_overrides[api.require_code_traceability_principal] = lambda: Principal(
+        subject=agent_id, realm_id="local", actor_kind="agent", claims=claims,
+    )
+    board_route = f"/boards/{board_id}"
+    requests_route = f"{board_route}/code-investigations"
+    evidence_route = f"{board_route}/code-evidence"
+    excerpt = "return value"
+    excerpt_digest = sha256(excerpt.encode("utf-8")).hexdigest()
+
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        async def save_policy(mode):
+            patched = await client.patch(board_route, json={"settings": {"code_traceability": {
+                "receipt_content": mode,
+            }}})
+            assert patched.status_code == 200, patched.text
+            assert patched.json()["settings"]["code_traceability"]["receipt_content"] == mode
+            async with db_factory() as db:
+                board = await db.get(Board, board_id)
+                assert board.settings["code_traceability"]["receipt_content"] == mode
+
+        async def capture(mode, *, revision, source_ref=None):
+            started = await client.post(requests_route, json={
+                "subject_type": "spec", "subject_id": spec_id, "expected_subject_version": 1,
+                "idempotency_key": f"start-{mode}", "source_ref": source_ref,
+            })
+            assert started.status_code == 201, started.text
+            request = started.json()["request"]
+            capabilities = request["required_capabilities"]
+            assert ("safe_excerpt" in capabilities) is (mode == "safe_excerpt")
+            submitted = await client.post(f"{requests_route}/{request['id']}/receipts", json={
+                "contract_version": 2,
+                "challenge_token": started.json()["challenge_token"],
+                "outcome": "evidence_applicable",
+                "capabilities": capabilities,
+                "declared_revision": revision,
+                "source_identity_digest": "a" * 64,
+                "workspace_state": {
+                    "workspace_state_id": f"workspace-{revision}", "declared_dirty": False,
+                    "reproducibility_claim": "committed", "fingerprint_algorithm": "sha256",
+                    "manifest_digest": sha256(revision.encode("utf-8")).hexdigest(),
+                    "manifest_entry_count": 1,
+                },
+                "tooling": {"tool_id": "fixture-agent", "tool_version": "1", "method_id": "fixture"},
+                "observed_at": datetime.now(timezone.utc).isoformat(),
+                "idempotency_key": f"capture-{mode}",
+            })
+            assert submitted.status_code == 201, submitted.text
+            return submitted.json()["receipt"]
+
+        await save_policy("safe_excerpt")
+        receipt = await capture("safe_excerpt", revision="revision-1")
+        payload = {
+            **_contextual_evidence_payload(), "investigation_receipt_id": receipt["id"],
+            "excerpt": excerpt, "excerpt_sha256": excerpt_digest,
+            "baseline_provenance": {
+                "presence": "committed_snapshot", "workspace_state_id": "workspace-revision-1",
+            },
+        }
+        saved = await client.post(evidence_route, json=payload)
+        assert saved.status_code == 201, saved.text
+        evidence_id = saved.json()["evidence"]["id"]
+        detail_route = f"{evidence_route}/{evidence_id}"
+        before = await client.get(detail_route)
+        assert before.status_code == 200, before.text
+        assert before.json()["excerpt"] == excerpt
+        assert before.json()["excerpt_sha256"] == excerpt_digest
+
+        await save_policy("metadata_only")
+        for route, body in (
+            (evidence_route, payload),
+            (evidence_route, {**payload, "idempotency_key": "new-excerpt"}),
+            (f"{detail_route}/supersede", {**payload, "idempotency_key": "replace-excerpt",
+                                          "supersession_reason": "Update the evidence."}),
+        ):
+            refused = await client.post(route, json=body)
+            assert refused.status_code == 409, refused.text
+            detail = refused.json()["detail"]
+            assert detail["code"] == "code_evidence_submission_failed"
+            assert detail["details"] == {
+                "reason": "excerpt_forbidden_by_receipt_content", "receipt_content": "metadata_only",
+            }
+        async with db_factory() as db:
+            rows = (await db.scalars(select(CodeEvidenceRow).where(CodeEvidenceRow.board_id == board_id))).all()
+            assert [(row.id, row.excerpt, row.lifecycle_status) for row in rows] == [
+                (evidence_id, excerpt, "active"),
+            ]
+
+        async def save_metadata(receipt, key):
+            metadata_body = {
+                **_contextual_evidence_payload(), "investigation_receipt_id": receipt["id"],
+                "idempotency_key": key,
+                "baseline_provenance": {
+                    "presence": "committed_snapshot",
+                    "workspace_state_id": receipt["workspace_state"]["workspace_state_id"],
+                },
+            }
+            accepted = await client.post(evidence_route, json=metadata_body)
+            assert accepted.status_code == 201, accepted.text
+            evidence_id = accepted.json()["evidence"]["id"]
+            readback = await client.get(f"{evidence_route}/{evidence_id}")
+            assert readback.status_code == 200, readback.text
+            assert readback.json().get("excerpt") is None
+            assert readback.json()["excerpt_omitted_reason"] == "not_submitted"
+            return evidence_id
+
+        reused_receipt_evidence = await save_metadata(receipt, "new-excerpt")
+        metadata_receipt = await capture("metadata_only", revision="revision-2", source_ref=receipt["source_ref"])
+        assert metadata_receipt["source_ref"] == receipt["source_ref"]
+        assert metadata_receipt["generation"] == receipt["generation"] + 1
+        assert set(metadata_receipt["capabilities"]) == set(receipt["capabilities"]) - {"safe_excerpt"}
+        new_receipt_evidence = await save_metadata(metadata_receipt, "new-revision-metadata")
+        historical = await client.get(detail_route)
+        assert historical.status_code == 200, historical.text
+        assert historical.json() == before.json()
+        async with db_factory() as db:
+            rows = (await db.scalars(select(CodeEvidenceRow).where(CodeEvidenceRow.board_id == board_id))).all()
+            assert {row.id: (row.excerpt, row.excerpt_sha256) for row in rows} == {
+                evidence_id: (excerpt, excerpt_digest),
+                reused_receipt_evidence: (None, None),
+                new_receipt_evidence: (None, None),
+            }
 
 
 @pytest.mark.parametrize(
