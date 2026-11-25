@@ -1,0 +1,458 @@
+{
+  "scope": "Paired recovery deadline diagnosis, retained Guideline authorization, PostgreSQL repeatable-read proof, and installed resource route-to-source bindings.",
+  "source_commit": "ce333b4e06f72abb728670c330790e38ffad9006",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "recovery": {
+    "observed_windows_clock": {
+      "type": "GetTickCount64()",
+      "resolution_seconds": 0.015625
+    },
+    "tagged_failed_sample": {
+      "case": "test_recovery_still_discards_observation_after_its_original_deadline",
+      "board_id": "expired-recovery",
+      "requested_seconds": 0.05,
+      "request_before": 45417.734,
+      "deadline_at": 45417.784,
+      "request_after": 45417.734,
+      "budget_seconds": [
+        0.05000000000291038,
+        0.05000000000291038
+      ]
+    },
+    "tagged_evidence": {
+      "capture.py": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/tagged/capture.py",
+        "sha256": "4153cd64ab4c825fa4eb7ac791c8ea518ba4db068ab60aafc699c5a9c586dea3"
+      },
+      "observation.json": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/tagged/observation.json",
+        "sha256": "91b862b74deaa0b9ef3fcb71d3f4fdbc18d858d70f8f6858944979720956a7a1"
+      },
+      "junit.xml": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/tagged/junit.xml",
+        "sha256": "4a6d5bbd594b3927d1e55638bc0cd77141212344c67129b645d651a1f3fb2339"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/tagged/pytest.log",
+        "sha256": "d0c22d25300dc77a0f5f3e71add759be8eb9c9fcbe929cc55dc4113f39a05616"
+      }
+    },
+    "lite_before_fixture_change": {
+      "observation.json": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/lite/observation.json",
+        "sha256": "1f0baa42392fb3e958401dc9dd0578152e47dbe0510419ba89a2a261957a8d81"
+      },
+      "junit.xml": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/lite/junit.xml",
+        "sha256": "aec69a559e018afd0a9fd84d38554cd00659503454315d0965586bbd0a818ca2"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-recovery-deadline-paired/lite/pytest.log",
+        "sha256": "1c2ed210bf251db753ce93e5054061424fd0dd63b693a796d7bc1385f05a3fe9"
+      }
+    },
+    "lite_uninstrumented_failure": {
+      "junit.xml": {
+        "path": "D:/tmp/r5-recovery-deadline-b927e2a8/junit.xml",
+        "sha256": "b7e1909bb332e1577f5ad47f5b542ca7bbdf3d0f95e2349ec0fdaae865e0ea1b"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-recovery-deadline-b927e2a8/pytest.log",
+        "sha256": "ea59cff1dc0ecafc8da3ceda76e0831db60885126e82bb0d00dce73203b56d3c"
+      }
+    },
+    "correction": "Use the exact interval between the captured monotonic origin and the request's absolute deadline.",
+    "runtime_code_changed": false
+  },
+  "focused_regressions": {
+    "source_commit": "a2ddb3652fe073679daa0f449ffc6f7585f5459b",
+    "cases_by_module": {
+      "tests.test_materialization_health_observability": 12,
+      "tests.test_skb_b12_guideline_import_export_persistence": 1,
+      "upstream.core.tests.test_skb_b12_guideline_import_export_use_case": 4
+    },
+    "artifacts": {
+      "junit.xml": {
+        "path": "D:/tmp/r5-retained-health-and-guideline-a2ddb365/junit.xml",
+        "sha256": "a5b850942760b8e7b3c5e7de3bc501c4f5dc9665faa8cd8b83d1f90fe07c5e07"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-retained-health-and-guideline-a2ddb365/pytest.log",
+        "sha256": "cc7ddd8838d4e155e561e692faa2a487466c5d97ed88e3ef7f671bfbd735d752"
+      },
+      "exit.txt": {
+        "path": "D:/tmp/r5-retained-health-and-guideline-a2ddb365/exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
+  },
+  "guideline_authorization": {
+    "baseline_expectation_at_lite_before_fixture_correction": {
+      "junit.xml": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-b927e2a8-retained-conformance-and-policy/junit.xml",
+        "sha256": "84cebbc5ed1619d4b7170160179b9fad3040b1daa9e8a257dbd576917686ab76"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-b927e2a8-retained-conformance-and-policy/pytest.log",
+        "sha256": "82aff94e41ae77ba21b5d5e1b469697de232961c34eb0e1093dac18df48d46bb"
+      }
+    },
+    "assertions": [
+      "Unauthorized import denied",
+      "Unauthorized export denied",
+      "Authorized custom metric import rejected before any access to the unit of work"
+    ],
+    "normative_scope": "A1-13/K07"
+  },
+  "conformance": {
+    "result": "passed",
+    "test_git_blob": "4dd593d20422841b406466c034c88a613ee2e9d5",
+    "source_commit": "a2ddb3652fe073679daa0f449ffc6f7585f5459b",
+    "separate_failed_case_in_same_run": "The Guideline fixture was missing its historical write authority. The subsequent recheck supplied that authority.",
+    "artifacts": {
+      "selection.json": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-a2ddb365-conformance-and-guideline-authorization/selection.json",
+        "sha256": "dcdaedc3f23523a1b29b6b6198e4e6d74f90fbb7938ca3591f4eb620b5bc04f6"
+      },
+      "collected.json": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-a2ddb365-conformance-and-guideline-authorization/collected.json",
+        "sha256": "a2fdcd40e617e3a7b63f855f5c9bd22266a41995a622f1d636a34b58c5859f66"
+      },
+      "exit.json": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-a2ddb365-conformance-and-guideline-authorization/exit.json",
+        "sha256": "5adcd5d3a744b458eef9212e6e9c981d301cbec0ea1b22f04a167366fd10a7a9"
+      },
+      "junit.xml": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-a2ddb365-conformance-and-guideline-authorization/junit.xml",
+        "sha256": "9ac2650a99564f02417673f3251b7eac459debcd8c6d8fe5ae0372a3f9a0c88b"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-a2ddb365-conformance-and-guideline-authorization/pytest.log",
+        "sha256": "76e0ef6c0b835bec50a8273f73cda7d9ede3163a43f6cdef370ef651827f3196"
+      }
+    }
+  },
+  "postgresql": {
+    "store": "ephemeral PostgreSQL tmpfs",
+    "binding": "loopback",
+    "image": "postgres:16-alpine",
+    "asyncpg": "0.32.0",
+    "original_stores_used": false,
+    "server": "postgres (PostgreSQL) 16.16",
+    "image_id": "sha256:a3c40a6a77a9a545ed6d766860c45f82ab8bc254148266e56c4139f91beec635",
+    "verified": "CommunityUnitOfWork starts REPEATABLE READ before the first query.",
+    "fixture_removed": true,
+    "artifacts": {
+      "environment.json": {
+        "path": "D:/tmp/r5-postgresql-option/environment.json",
+        "sha256": "b89b551a91955bb6c49e24621a8c16b06da735fcb76554b1f1c8b3d38d94f545"
+      },
+      "cleanup.txt": {
+        "path": "D:/tmp/r5-postgresql-option/cleanup.txt",
+        "sha256": "ec85fc5ce7c16d03f0458e12e0809e6d52a058e2e1c34149d74216b934640d3d"
+      },
+      "dependency-install.log": {
+        "path": "D:/tmp/r5-postgresql-option/dependency-install.log",
+        "sha256": "bc6069e2464a4332749487affe04cd77a2dff2fc9f7dadbb89bf495768482c03"
+      }
+    }
+  },
+  "retained_rechecks": {
+    "index": "inventory/r5-retained-pytest-rechecks.json",
+    "runs": {
+      "community-b927e2a8-retained-static-and-release": {
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "community-a2ddb365-recovery-deadline": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "core-ce333b4e-guideline-authorization": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "community-ce333b4e-postgresql-repeatable-read": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "native_catalog": {
+    "prior_replay": "inventory/r5-mcp-operational-catalog-verification.json",
+    "wheel_build_source_commit": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+    "installed_wheel": {
+      "path": "D:/tmp/r5-review-validation-offline-wheel-03b944ee/built/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f838a08b89f4862ee38a4f72046fabb41128d013940fb0a8ac3d41d1f94d5d84"
+    },
+    "probe": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/mcp-operational-catalog-audit/audit.py",
+      "sha256": "f6ba83f8ca810d7685337ab43cae48d6ef7c9c56cd286b0824a136b081661af3"
+    },
+    "artifacts": {
+      "tagged.json": {
+        "path": "D:/tmp/r5-catalog-replay-b927e2a8/tagged.json",
+        "sha256": "3d58dc9a767e15b87ca30ccd602cbda44c3ed97ba44013a74525978c6942dec3"
+      },
+      "lite.json": {
+        "path": "D:/tmp/r5-catalog-replay-b927e2a8/lite.json",
+        "sha256": "2fdd7b13ef3b3d475ef3dad89df4ffbf71859031512e3d017f6fbe471d71dc68"
+      },
+      "tagged.log": {
+        "path": "D:/tmp/r5-catalog-replay-b927e2a8/tagged.log",
+        "sha256": "a6b2fbde98d78b356a15d54f365fea0028a248993fe6817e4f7fccc60d3c89bf"
+      },
+      "lite.log": {
+        "path": "D:/tmp/r5-catalog-replay-b927e2a8/lite.log",
+        "sha256": "3587ffcba374ead04a89521cf27ef3f38b6028d820e814ded0f2e032eee7d66b"
+      },
+      "catalog-source.json": {
+        "path": "D:/tmp/r5-catalog-replay-b927e2a8/catalog-source.json",
+        "sha256": "d42fc156a227911d08ea96872882e0d9790e58b0e4f23f7c96cbd1442b4d6a9d"
+      },
+      "match_source.py": {
+        "path": "D:/tmp/r5-catalog-replay-b927e2a8/match_source.py",
+        "sha256": "133af689a2882b18bac8eb1fc7716f6e8c0dc6acc2853d0c809118870ee487ef"
+      }
+    },
+    "internal_uris_in_each_edition": 54,
+    "same_internal_body": 41,
+    "internal_body_deltas_with_file_authority": 13,
+    "resource_sources_bound_to_observed_body_digests": 52,
+    "additional_source_bindings": {
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/errors.md": {
+        "runtime_uri": "okto-pulse://reference/errors",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/errors.md",
+          "body_sha256": "dcd61bc148adb64309e141099aa5b490d14edc58f5caa9bbff8a44f4522f191b"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/errors.md",
+          "body_sha256": "41237986699d3f1d3d2e3c83e65181d92544cd0b3ef4da56e464afccb4fb45e5"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/errors.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Document current attribution integrity errors."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md": {
+        "runtime_uri": "okto-pulse://reference/policy-compliance",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/policy-compliance.md",
+          "body_sha256": "0adf268c3b99de914097ffb0cd4735caa4796fde99245ddad326989b451c7096"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/policy-compliance.md",
+          "body_sha256": "ead4acb1b052c3125130de505eff1186eafb0386eb7484b706cdddc9af584e5f"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md",
+          "disposition": "MODIFY",
+          "authority": "M03/M08/R02",
+          "justification": "Describe same-editor assessment and the continuing confidence gate."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md": {
+        "runtime_uri": "okto-pulse://reference/projection-profiles",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/projection_profiles.md",
+          "body_sha256": "a77f63e230e31e53b36bc8884c323196da0523a9391dc0d801a212e096681944"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/projection_profiles.md",
+          "body_sha256": "58b6ccf87743b9a4c9bb9a025828c471d7aff61fa09091a80c392f5a096b93f2"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Describe how to handle the remaining domain blockers."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md": {
+        "runtime_uri": "okto-pulse://reference/spec_gates",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/spec_gates.md",
+          "body_sha256": "3767772029ddd86254e7ecab3b140b8166acb7771ea9a162b4ba441345d64a7e"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/spec_gates.md",
+          "body_sha256": "4b481dd1e676d75f869432cc02c16a64fe6d3d8f794ddd4083f7daccfb9886ed"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Document task validation gates and advisory attribution."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md": {
+        "runtime_uri": "okto-pulse://reference/tool-docs/board",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md",
+          "body_sha256": "1f401aa22179d65c2561a2778eb797064f8a12251773f4465a9a3813b246912d"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/tool-docs/board.md",
+          "body_sha256": "d23bfbea7f9fe546d30fea1bc608b6aba3df205f7fa2e0a2827f27d7ba5bb82b"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Document advisory defaults for boards and templates."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md": {
+        "runtime_uri": "okto-pulse://reference/tool-docs/code-traceability",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md",
+          "body_sha256": "ce56a1e1f4a6be31af375abc96d2b425391a1a169dca2a99f674edfcc4632535"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/tool-docs/code-traceability.md",
+          "body_sha256": "7a07e39e0727f19b8c868555743d11dfaacee7aed366600233df6eb6905718c0"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Document Decision attribution and unchanged inspection and coverage checks."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md": {
+        "runtime_uri": "okto-pulse://reference/tool-docs/misc",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md",
+          "body_sha256": "e2daaa88717e3e894a8874c41db8038eeb0bf3da955b9ec6624ac326d1edb6ee"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/tool-docs/misc.md",
+          "body_sha256": "c451796fc4db67f9de430562b09fbc38c01ae2efe238f1de36267b076724ba5f"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Document the retained task validation response and recorded attribution."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md": {
+        "runtime_uri": "okto-pulse://reference/tools_catalog",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/reference/tools_catalog.md",
+          "body_sha256": "d0863fd68bb975c6ff8cae3af2b8995e4b03dce0b4e32df45d249ce627409c98"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/reference/tools_catalog.md",
+          "body_sha256": "b807f4265250564e912ae8ec4f77a75c2f397b167e70ea59e04a83a58ad29247"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md",
+          "disposition": "MODIFY",
+          "authority": "M01",
+          "justification": "Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/cards.md": {
+        "runtime_uri": "okto-pulse://workflows/cards",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/workflows/cards.md",
+          "body_sha256": "4a5d963eb6169c5de68da38d68819e2c25e61ef9cd16084bd84d4e032181f704"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/workflows/cards.md",
+          "body_sha256": "86fcc36bdaded5f8e20c5e03983e781c5f0821ab3446c3365e3e2b6d5a767656"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/workflows/cards.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Document task validation and legacy reviewer policy resolution."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md": {
+        "runtime_uri": "okto-pulse://workflows/preflight",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/workflows/preflight.md",
+          "body_sha256": "5089fc956d3d05d8391b58498349ee30ff4eaa7ee151bd375410a1fa7bb69ddb"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/workflows/preflight.md",
+          "body_sha256": "ee62b1368669aa9cc79b355e63c78cc51b9a6e7a72a6e9fdbb54e11d71f2de83"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md",
+          "disposition": "MODIFY",
+          "authority": "M08/R02",
+          "justification": "Describe the validation preflight with reviewer attribution."
+        },
+        "previously_unlinked": true
+      },
+      "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md": {
+        "runtime_uri": "okto-pulse://workflows/refinements",
+        "mime_type": "text/markdown",
+        "tagged": {
+          "path": "src/okto_pulse/core/mcp/resources/workflows/refinements.md",
+          "body_sha256": "ec48e9eb2cec660c3247324999620f83ab71da12c1e9a8103cc85f5f7cbaed24"
+        },
+        "lite": {
+          "path": "src/core/mcp/resources/workflows/refinements.md",
+          "body_sha256": "f3062862ede203e9a6aebb1eecae071e3acd7d2dc65d0076a4925af122cb6b2f"
+        },
+        "source_matrix": {
+          "id": "files:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md",
+          "disposition": "MODIFY",
+          "authority": "M03/M04/M08/R01/A1-06",
+          "justification": "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate."
+        },
+        "previously_unlinked": true
+      }
+    },
+    "lite_public_tools": 19,
+    "lite_public_resources": 8
+  },
+  "verified_surfaces": {
+    "files:community:tests/test_recovery_materialization_observation.py": "Both recovery observation cases passed with the real deadline interval.",
+    "files:core:tests/test_skb_b13_policy_governance_use_cases.py": "Rechecked the changed authorization case. Unauthorized import and export stop before persistence, and an authorized import cannot create custom metrics.",
+    "files:community:src/okto_pulse/community/adapters/materialization_health_observability.py": "Preserve native mutation-guard timeouts on equal Windows clock reads and discard late observation.",
+    "architecture:community:src/okto_pulse/community/adapters/materialization_health_observability.py": "The bounded adapter refuses oversize output and does not attribute stale, late or unrelated metadata to the current request.",
+    "files:community:tests/test_materialization_health_observability.py": "The complete mutation-guard and materialization observation suite passed.",
+    "files:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py": "Preserve the native import/export capability checks, read-only custom metrics and same-identity text revision import.",
+    "architecture:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py": "The native guideline use case rejects metrics before accessing the adapter and retains stored definitions during a context-only import.",
+    "resource_candidates:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py": "The context-only import retained stored metric history for the existing Guideline identity.",
+    "test_baseline:core:tests/test_conformance_suite_15.py#test_conformance_suite_reports_per_axis": "The exact retained test passed. The recorded test file blob matches this candidate."
+  }
+}

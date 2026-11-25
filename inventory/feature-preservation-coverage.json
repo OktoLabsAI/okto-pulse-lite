@@ -3918,7 +3918,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/materialization_health_observability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/mcp_admission.py": {
       "disposition": "MODIFY",
@@ -6180,7 +6182,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
       "disposition": "MODIFY",
@@ -37168,7 +37172,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/materialization_health_observability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/mcp_admission.py": {
       "disposition": "MODIFY",
@@ -42022,7 +42028,9 @@
     },
     "files:community:tests/test_materialization_health_observability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "files:community:tests/test_mcp_admission_control.py": {
       "disposition": "KEEP",
@@ -42841,7 +42849,9 @@
     },
     "files:community:tests/test_recovery_materialization_observation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "files:community:tests/test_recovery_storage_references.py": {
       "disposition": "MODIFY",
@@ -47704,7 +47714,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
       "disposition": "MODIFY",
@@ -58721,7 +58733,9 @@
     },
     "files:core:tests/test_skb_b13_policy_governance_use_cases.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "files:core:tests/test_skb_b14_policy_constraint_projection.py": {
       "disposition": "KEEP",
@@ -72924,7 +72938,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/guideline_import_export.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
       "disposition": "KEEP",
@@ -73092,7 +73108,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/errors.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/examples/semantic-guideline-assessment-v2.json": {
       "disposition": "KEEP",
@@ -73126,7 +73144,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/project_structure.md": {
       "disposition": "KEEP",
@@ -73136,7 +73156,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": {
       "disposition": "MODIFY",
@@ -73146,7 +73168,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/activity.md": {
       "disposition": "KEEP",
@@ -73186,7 +73210,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/business-rule.md": {
       "disposition": "KEEP",
@@ -73202,7 +73228,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/comment.md": {
       "disposition": "KEEP",
@@ -73248,7 +73276,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/mockup.md": {
       "disposition": "KEEP",
@@ -73330,7 +73360,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tools_catalog.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/transitions.md": {
       "disposition": "KEEP",
@@ -73356,7 +73388,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/cards.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/ideations.md": {
       "disposition": "KEEP",
@@ -73372,11 +73406,15 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/specs.md": {
       "disposition": "KEEP",
@@ -88292,7 +88330,9 @@
     },
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_credential_surface_gate_blocks_marker_mcp_json_interpolation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_credential_surface_gate_blocks_printing_agent_api_key": {
       "disposition": "MODIFY",
@@ -89788,7 +89828,9 @@
     },
     "test_baseline:community:tests/test_kgd01_wal_only_recovery.py#test_s6_static_scanner_detects_synthetic_regression": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_knowledge_propagation_adapter.py#test_card_selects_only_effective_transitive_spec_v2_knowledge": {
       "disposition": "KEEP",
@@ -95161,13 +95203,15 @@
     "test_baseline:community:tests/test_recovery_materialization_observation.py#test_recovery_can_observe_slow_metadata_without_extending_health_or_reusing_its_cache": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_recovery_materialization_observation.py#test_recovery_still_discards_observation_after_its_original_deadline": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_recovery_storage_references.py#test_absolute_path_scope_is_checked_lexically": {
@@ -95536,7 +95580,9 @@
     },
     "test_baseline:community:tests/test_release_projection_oracle.py#test_release_projection_oracle_runs_with_current_worker_contract": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_requirement_verification_read.py#test_all_body_read_permissions_are_required_before_query": {
       "disposition": "KEEP",
@@ -98318,7 +98364,9 @@
     },
     "test_baseline:community:tests/test_skm_spec_dependency_postgresql.py#test_skm_postgresql_uow_starts_repeatable_read_before_query": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_skm_spec_dependency_rest.py#test_add_remove_and_list_project_closed_dependency_contract": {
       "disposition": "MODIFY",
@@ -113756,7 +113804,9 @@
     },
     "test_baseline:core:tests/test_conformance_suite_15.py#test_conformance_suite_reports_per_axis": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-recovery-policy-and-catalog.json"
+      ]
     },
     "test_baseline:core:tests/test_conformance_suite_15.py#test_conformance_suite_singleton_axis_honours_source_root": {
       "disposition": "KEEP",
@@ -158078,7 +158128,9 @@
     },
     "test_baseline:core:tests/test_skb_b13_policy_governance_use_cases.py#test_import_export_capabilities_fail_before_uow_access": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_skb_b13_policy_governance_use_cases.py#test_mutation_command_durable_text_bounds_are_closed_before_uow": {
       "disposition": "KEEP",

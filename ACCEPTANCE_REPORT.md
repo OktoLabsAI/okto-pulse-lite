@@ -3350,6 +3350,28 @@ checkout with an explicit path. The inventory has 52 pinned test declarations
 and 662 total entries awaiting evidence links.
 [Review, validation and settings evidence](inventory/r5-review-validation-and-settings-verification.json).
 
+The recovery deadline test reproduced on the tagged Community release.
+Windows returned the same clock value at two consecutive reads, so the
+representable request interval was fractionally greater than 0.05 seconds.
+Both recovery cases passed when the assertion used the request's absolute
+deadline. All 12 materialization guard variants passed.
+
+Guideline import and export still require authority before accessing
+persistence. A caller with write authority receives a typed denial for
+custom metric definitions. Five focused Guideline cases passed, including
+preservation of stored definitions when importing text under the same
+identity. The opt-in PostgreSQL case verified repeatable read before the
+first query against a temporary server, which was removed afterward.
+
+The installed catalog replay read all 54 internal resources in each edition
+and bound 52 resource bodies to their Git files. Eleven of those bindings
+fill previously open resource inventory rows. The Lite public host listed
+19 tools and eight guides and served each guide through both read paths.
+Seven retained test rechecks and the per-axis Core conformance case passed.
+The inventory has 46 pinned test declarations and 639 total entries
+awaiting evidence links.
+[Recovery, policy and catalog evidence](inventory/r5-retained-recovery-policy-and-catalog.json).
+
 
 
 
