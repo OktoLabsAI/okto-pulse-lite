@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26206,
-    "MODIFY": 4364,
+    "KEEP": 26204,
+    "MODIFY": 4366,
     "REMOVE": 3
   },
   "surfaces": {
@@ -57045,9 +57045,9 @@
       ]
     },
     "files:core:tests/test_mcp_permission_registry.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_mcp_permission_registry.py"
       ]
     },
     "files:core:tests/test_mcp_projection_envelope.py": {
@@ -142987,7 +142987,7 @@
       ]
     },
     "test_baseline:core:tests/test_mcp_permission_registry.py#test_conditional_and_dynamic_tools_match_reviewed_semantic_contract": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_mcp_permission_registry.py#test_learning_capture_manifest_preserves_complete_use_case_authority": {
