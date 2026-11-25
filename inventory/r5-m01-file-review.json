@@ -76,6 +76,39 @@
   },
   "files": [
     {
+      "id": "files:core:tests/test_f05_service_ownership.py",
+      "candidate_path": "upstream/core/tests/test_f05_service_ownership.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "39e540e3da1b935d55a17193c72153bd859e5097",
+      "candidate_blob": "2dc503d764d57c5741534f618196139a33176b3b",
+      "review": "Resolve the loaded Core source package for the two F05 inventory and relational ownership scans. The pinned assertions and their thresholds are unchanged.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_skm_read_snapshot_closure.py",
+      "candidate_path": "upstream/core/tests/test_skm_read_snapshot_closure.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "e8a757ff0d8880d138a5fecfd75445887ea025e8",
+      "candidate_blob": "76488b3eb5a0f9e8b3cf61a1840ebdf31466cb1f",
+      "review": "Preserve the read-snapshot ordering check and include the existing missing-link projection. Stub its result at its use-case boundary while exercising the native attachment path.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py",
+      "candidate_path": "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "c5662e2914ec5000f4add6ca488bb6eb54b99b67",
+      "candidate_blob": "c03f5ea3d2948140e2ae64a722a39057a653452a",
+      "review": "Resolve the loaded Core source for the singleton ResourceRevisionStamp, forbidden import and UI suffix scans. Preserve the pinned canonicality and rejection assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py",
       "candidate_path": "src/core/application/boundary/adapter_readiness_inventory.py",
       "authority": "M01",

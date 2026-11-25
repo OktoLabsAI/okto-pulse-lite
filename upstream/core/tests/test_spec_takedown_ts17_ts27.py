@@ -359,6 +359,7 @@ async def test_ts24_post_recheck_stale_publication_is_observable_then_converges(
     from core.application.processors import architecture_association_projection
     from core.application.processors.deterministic_kg import EmittedNode
     from core.domain.architecture_candidates import ArchitectureCandidatePopulation
+    from core.kg.schemas import CommitConsolidationResponse
 
     legacy = _queue_entry(
         entry_id="legacy-claim",
@@ -443,7 +444,11 @@ async def test_ts24_post_recheck_stale_publication_is_observable_then_converges(
         await allow_commit.wait()
         publication.update(graph="canonical", digest="canonical")
         timeline.append(("stale_published", T0 + timedelta(seconds=1)))
-        return SimpleNamespace(nodes_added=1, edges_added=0)
+        return CommitConsolidationResponse(
+            session_id="race-session", status="committed",
+            nodes_added=1, nodes_updated=0, nodes_superseded=0, edges_added=0,
+            processed_candidates=1, committed_at=timeline[-1][1],
+        )
 
     monkeypatch.setattr(consolidation, "commit_consolidation", _commit)
     monkeypatch.setattr(

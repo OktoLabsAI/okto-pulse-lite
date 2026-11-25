@@ -54833,7 +54833,8 @@
     "files:core:tests/test_f05_service_ownership.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "upstream/core/tests/test_f05_service_ownership.py"
+        "upstream/core/tests/test_f05_service_ownership.py",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_f06_rebuild_processor.py": {
@@ -58818,7 +58819,8 @@
     "files:core:tests/test_skm_read_snapshot_closure.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "upstream/core/tests/test_skm_read_snapshot_closure.py"
+        "upstream/core/tests/test_skm_read_snapshot_closure.py",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_skm_spec_dependency_error_projector.py": {
@@ -59268,7 +59270,8 @@
     "files:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py"
+        "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_ts_1c481902_mcp_architecture_lineage.py": {
@@ -74025,7 +74028,7 @@
     "resource_candidates:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py"
       ]
     },
     "resource_candidates:core:tests/test_ts_3ab9c08b_resource_gate_authority.py": {
