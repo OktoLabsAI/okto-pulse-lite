@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26399,
-    "MODIFY": 4158,
+    "KEEP": 26396,
+    "MODIFY": 4161,
     "REMOVE": 3
   },
   "surfaces": {
@@ -40842,8 +40842,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_decisions.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_kg_dedup_nc8.py": {
       "disposition": "KEEP",
@@ -107920,8 +107922,10 @@
       ]
     },
     "test_baseline:core:tests/test_kg_decisions.py#test_context_markdown_is_not_converted_into_decisions": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_decisions.py#test_ts5_decision_defaults": {
       "disposition": "KEEP",
@@ -107954,8 +107958,10 @@
       ]
     },
     "test_baseline:core:tests/test_kg_decisions.py#test_ts9_process_spec_emits_formalized_decisions": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_dedup_nc8.py#test_automatic_confidence_one_is_not_a_human_curated_override": {
       "disposition": "KEEP",

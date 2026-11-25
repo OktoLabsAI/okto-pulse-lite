@@ -4443,6 +4443,18 @@ REVIEWED_SURFACE_DELTAS = {
         "M01",
         "Supply current native validation identity and planning inputs to exercise the preserved missing-Spec envelope.",
     ),
+    "files:core:tests/test_kg_decisions.py": (
+        "M01/K17",
+        "Assert the tagged cold-rebuild output for authored Decision history and the absence of narrative Decision sources.",
+    ),
+    "test_baseline:core:tests/test_kg_decisions.py#test_ts9_process_spec_emits_formalized_decisions": (
+        "M01/K17",
+        "Verify that the tagged projection retains the revoked Decision with its authored reference.",
+    ),
+    "test_baseline:core:tests/test_kg_decisions.py#test_context_markdown_is_not_converted_into_decisions": (
+        "M01/K17",
+        "Verify exact authored references with mixed narrative and no nodes for narrative alone.",
+    ),
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": (
         "M01/R08",
         "Require the tagged Decision verification plan on legacy data with and without historical coverage overrides.",

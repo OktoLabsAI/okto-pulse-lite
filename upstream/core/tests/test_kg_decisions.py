@@ -92,16 +92,14 @@ def _spec_with_formalized_decisions() -> dict:
 def test_ts9_process_spec_emits_formalized_decisions():
     result = DeterministicWorker().process_spec(_spec_with_formalized_decisions())
     decision_nodes = [n for n in result.nodes if n.node_type == "Decision"]
-    titles = {n.title for n in decision_nodes}
-    assert "Use Grafx" in titles
-    assert "Cache em Redis" in titles
-    # Revoked decisions are NOT emitted (superseded/revoked are excluded).
-    assert "Use DuckDB" not in titles
+    # A rebuild preserves authored Decision history, including revoked entries.
     refs = {n.title: n.source_artifact_ref for n in decision_nodes}
     spec_ref = "spec:11111111-aaaa-4444-bbbb-222222222222"
+    assert len(decision_nodes) == 3
     assert refs == {
         "Use Grafx": f"{spec_ref}:decision:dec_ts9_one",
         "Cache em Redis": f"{spec_ref}:decision:dec_ts9_two",
+        "Use DuckDB": f"{spec_ref}:decision:dec_ts9_revoked",
     }
     for n in decision_nodes:
         assert n.source_confidence == 1.0
@@ -144,7 +142,9 @@ def test_context_markdown_is_not_converted_into_decisions(structured):
     context = "## Decisions\n- Use Grafx\n- Markdown only\n"
     spec["context"] = context
     result = DeterministicWorker().process_spec(spec)
-    titles = {n.title for n in result.nodes if n.node_type == "Decision"}
-    assert titles == ({"Use Grafx", "Cache em Redis"} if structured else set())
+    decision_nodes = [n for n in result.nodes if n.node_type == "Decision"]
+    assert len(decision_nodes) == len(spec["decisions"])
+    expected = {f"spec:{spec['id']}:decision:{item['id']}" for item in spec["decisions"]}
+    assert {n.source_artifact_ref for n in decision_nodes} == expected
     assert spec["context"] == context
     assert not any(":decision_legacy:" in n.source_artifact_ref for n in result.nodes)

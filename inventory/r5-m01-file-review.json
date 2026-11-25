@@ -1371,6 +1371,17 @@
       "review": "Supply current native validation identity and planning inputs to exercise the preserved missing-Spec envelope.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_decisions.py",
+      "candidate_path": "upstream/core/tests/test_kg_decisions.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "4f9f5a74290eb7e98850b42e830c7847fdbdf51c",
+      "candidate_blob": "5082bc895c0bf7c0e333648b5c3ce4a53520a216",
+      "review": "Assert the tagged cold-rebuild output for authored Decision history and the absence of narrative Decision sources.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

@@ -1276,5 +1276,25 @@
       "public_mcp_resource_count": 8
     },
     "scope": "The architecture group checks the single package, Core MCP boundary, persistence scan, graph ownership report and edition adapter placement. The Card tests exercise direct start, same-author and independent Q&A on Done content, and the Sprint-free native start. The worker tests cover the tagged membership distinction and verify a lost claim after deterministic and architecture preparation prevents publishing. The native validation fixture supplies both required inputs and preserves the missing-Spec error. The installed inbound scan covers Core MCP; Community REST is exercised separately."
+  },
+  "decision_projection_history_retests": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_worker_normalized_sha256": "1689fff2ef641def86eecacfe02f90c0d452b5628fed4fb5d6d350558faaa41e",
+    "candidate_runtime_commit": "33572a3aeb595c61d6968c381625f877ed333850",
+    "candidate_wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65",
+    "paired_projection_sha256": "3ea261b382f46331d5bb152cdbd420bc40a6dd28aa8d93d589869f773eddfb31",
+    "observed": {
+      "authored_decision_ids": ["dec_ts9_one", "dec_ts9_revoked", "dec_ts9_two"],
+      "same_with_mixed_narrative_context": true,
+      "narrative_only_decisions": 0
+    },
+    "reproduction_junit_sha256": "406e5a8bc4f3f8da739796bae1830fcbaeb4eba76c555b26dbf90c4b8626a5b4",
+    "corrected_junit_sha256": "30491796e7a5820fdc4402c0c61de119985bfbe7d69c100b3e74c9a17692f09b",
+    "corrected_passed": 11,
+    "tested_files": [
+      "upstream/core/tests/test_explicit_decision_projection.py",
+      "upstream/core/tests/test_kg_decisions.py"
+    ],
+    "scope": "The tagged and installed deterministic workers project the same explicit author references and content, including revoked Decision history. The worker emits no Decision node for narrative context alone. The corrected tests cover only this projection behavior and the explicit supersedence contract. The separate graph commit failures remain open."
   }
 }

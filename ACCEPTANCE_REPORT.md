@@ -2962,6 +2962,14 @@ the existing missing-Spec error with the required planning inputs. The
 broad Core run and aggregate A68 qualification remain open.
 [Core packaging, admission and installed wheel evidence](inventory/r5-retained-pytest-execution.json).
 
+The tagged Core and installed Lite worker emitted the same three authored
+Decision references and contents, including the revoked Decision. Adding a
+Markdown section did not change the set, and Markdown alone emitted zero
+Decisions. The retained projection tests now check these authored
+references. All 11 projection and explicit supersedence tests passed.
+Two separate graph commit cases remain under reconciliation.
+[Paired Decision projection evidence](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
