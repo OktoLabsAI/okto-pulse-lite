@@ -3022,5 +3022,53 @@
       "sha256": "c20269f036b771bcdffe1c14e20c6d53564fc959e5da769980de2032c8eb8746"
     },
     "scope": "An independently frozen Community run on the replacement commit with separate data and temp roots. The interrupted log is retained as partial evidence."
+  },
+  "distribution_dependency_and_clean_core_retest": {
+    "wheel": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/pytest/f14-current-wheel0/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "28bc565db165166d15456bf45c28ade03af57fc7161393cbab247a5f574cbeb0"
+    },
+    "source_objects": {
+      "src": "63fa5bcdae7633e6b5aab30e716aa105fd094b08",
+      "pyproject.toml": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+      "uv.lock": "3c5c943d8e65f9c0741f94661d2bd02031658e92"
+    },
+    "source_revisions": [
+      "07ab7c11",
+      "d16a9a48"
+    ],
+    "focused_pytest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "passed": 13,
+      "skipped_case": "test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/junit.xml",
+        "sha256": "536f074e769546edf72476cc87b7385ed528b9f0284022556c7ad33d22511e5d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/pytest.log",
+        "sha256": "249f05a06b2238325c9a7e98198c86761d7241f33a55f4af9888efc018f67e0a"
+      }
+    },
+    "isolated_smoke": {
+      "wheel": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-current-packaging-retest/pytest/f14-current-wheel0/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "28bc565db165166d15456bf45c28ade03af57fc7161393cbab247a5f574cbeb0",
+      "passed": true,
+      "test": "test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+      "offline": true,
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-reuse-built-wheel-smoke/result.json",
+        "sha256": "a473f393411fb892b58cb6fe5d4b0330b04d65924822ea5bf2c288ac91efa95e"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/f14-reuse-built-wheel-smoke/smoke.log",
+        "sha256": "332fde85cc568ee0ef020264ed5e94d5b51ffbde995618b0ed6da505524c9203"
+      },
+      "scope": "The existing F14 smoke body ran directly on the same wheel. A clean environment installed the Core dependencies offline. Edition packages were absent and the import hook refused any Lite adapter import."
+    },
+    "scope": "Focused wheel ownership rerun and clean wheel Core import smoke."
   }
 }

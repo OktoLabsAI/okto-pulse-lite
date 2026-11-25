@@ -3181,6 +3181,12 @@ updated frontend source comparison retains all 736 original paths.
 [Screenshot index](inventory/ui-screenshot-artifacts.json) and
 [frontend source audit](inventory/ui-preservation-source.json).
 
+The focused F14 run passed 13 dependency and wheel cases. The separate
+clean environment ran the skipped smoke body against that same wheel.
+All packaged Core modules imported with the edition packages absent and
+the Lite adapter import forbidden.
+[Distribution and clean Core evidence](inventory/r5-retained-pytest-execution.json#distribution_dependency_and_clean_core_retest).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
