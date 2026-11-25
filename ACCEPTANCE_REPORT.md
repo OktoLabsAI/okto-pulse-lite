@@ -2869,6 +2869,13 @@ permission passed all 12 structured cases and 20 scenario type cases through
 the existing handler, with the original assertions.
 [Structured scenario fixture evidence](inventory/r5-retained-pytest-execution.json).
 
+The retained REST/MCP link fixture now supplies `card.link_to.scenario`,
+the permission required by the original and transplanted internal handler.
+The parity file passed all eight cases. Its assertions cover bidirectional
+persistence and non-mutating errors for missing cards, missing scenarios,
+wrong boards and saturated links.
+[Scenario link transport evidence](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

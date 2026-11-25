@@ -8609,7 +8609,7 @@ files:core:tests/test_af21_public_facades.py,core,tests/test_af21_public_facades
 files:core:tests/test_af22_actor_query_scope.py,core,tests/test_af22_actor_query_scope.py,,MODIFY,M01/R07,Inspect the actual checked-out package while preserving the original boundary assertions.
 files:core:tests/test_af23_allowed_transitions.py,core,tests/test_af23_allowed_transitions.py,,MODIFY,M03/M04/M08/R01/A1-06,Verify the ordered Review transitions for an authorized board agent.
 files:core:tests/test_af23_guidelines_scope.py,core,tests/test_af23_guidelines_scope.py,,MODIFY,M01/R07,Inspect the actual checked-out package while preserving the original boundary assertions.
-files:core:tests/test_af24_rest_mcp_parity.py,core,tests/test_af24_rest_mcp_parity.py,,MODIFY,M01/R07,Inspect the actual checked-out package while preserving the original boundary assertions.
+files:core:tests/test_af24_rest_mcp_parity.py,core,tests/test_af24_rest_mcp_parity.py,,MODIFY,M01/R07,Keep the boundary inspection bound to the checked-out packages and give the legacy internal MCP link fixture its canonical permission. The parity assertions remain intact.
 files:core:tests/test_af25_docs_truthfulness.py,core,tests/test_af25_docs_truthfulness.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_af25_operational_metrics_buffers.py,core,tests/test_af25_operational_metrics_buffers.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_af27_rebuild_audit_storage.py,core,tests/test_af27_rebuild_audit_storage.py,,KEEP,DEFAULT KEEP,Baseline preservation

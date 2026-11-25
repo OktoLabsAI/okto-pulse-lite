@@ -1034,5 +1034,15 @@
       "upstream/core/tests/test_add_test_scenario_structured.py": 12,
       "upstream/core/tests/test_scenario_type_fail_closed.py": 20
     }
+  },
+  "rest_mcp_scenario_link_fixture_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_af24_rest_mcp_parity.py::test_rest_and_mcp_link_task_to_scenario_persist_same_bidirectional_shape",
+    "reproduction_junit_sha256": "ad26afce36a27bc0bce601a0e8df5de81276da924cdca3c7494b34b8946caeac",
+    "cause": "The test stub used a permission list that omitted card.link_to.scenario, checked by both the tagged and transplanted internal MCP handlers.",
+    "fixture_git_blob": "4803509738dfb6b9f869f10f601df32b463b250f",
+    "corrected_junit_sha256": "be76a95627650db929042f09ca9b5a83e2bc08e25eb52c8efa0dbfc80ed9c751",
+    "corrected_passed": 8,
+    "scope": "All cases in the retained parity file passed, including bidirectional persistence and the four non-mutating error cases."
   }
 }

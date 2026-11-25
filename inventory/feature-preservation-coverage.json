@@ -38784,7 +38784,9 @@
     },
     "files:core:tests/test_af24_rest_mcp_parity.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_af25_docs_truthfulness.py": {
       "disposition": "KEEP",

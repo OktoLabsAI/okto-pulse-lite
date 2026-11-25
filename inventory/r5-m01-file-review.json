@@ -98,6 +98,17 @@
       "candidate_mode": "100644"
     },
     {
+      "id": "files:core:tests/test_af24_rest_mcp_parity.py",
+      "candidate_path": "upstream/core/tests/test_af24_rest_mcp_parity.py",
+      "authority": "M01/R07",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "6376a8872b7f84edae0dc3446b822055274aea63",
+      "candidate_blob": "4803509738dfb6b9f869f10f601df32b463b250f",
+      "review": "Keep the boundary inspection bound to the checked-out packages and give the legacy internal MCP link fixture its canonical permission. The parity assertions remain intact.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:tests/test_r05a_adapter_readiness_inventory.py",
       "candidate_path": "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
       "authority": "M01",

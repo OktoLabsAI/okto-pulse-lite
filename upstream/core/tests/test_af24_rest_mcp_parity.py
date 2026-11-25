@@ -63,7 +63,7 @@ def _ctx(board_id: str):
             "agent_id": USER,
             "agent_name": USER,
             "board_id": board_id,
-            "permissions": ["board:read", "cards:update", "specs:update"],
+            "permissions": ["board.read", "card.link_to.scenario"],
         },
     )()
 
@@ -248,8 +248,8 @@ async def _call_mcp_link(
     card_id: str,
 ) -> dict:
     register_mcp_test_runtime(get_session_factory())
-    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_ctx(board_id))), patch.object(
-        mcp_server, "check_permission", return_value=None
+    with patch.object(
+        mcp_server, "_get_agent_ctx", AsyncMock(return_value=_ctx(board_id))
     ):
         tool = await mcp_server.mcp.get_tool("okto_pulse_link_task")
         raw = await tool.fn(
