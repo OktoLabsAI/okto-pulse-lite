@@ -3387,13 +3387,15 @@ source comparison preserved the three registry declarations outside the tour
 configuration, and all 27 packaged diagram modules passed the asset comparison.
 [Tasks guide and installed bundle evidence](inventory/r5-guided-help-policy-correction.json).
 
-The retained rich Refinement creation test passed on Core. Two retained
-Evidence V2 tests failed with `verification_currentness_unavailable` during
-scenario status updates. Their fixtures register the evidence write verifier
-and lack the currentness store required by that path. The inventory now has
-45 pinned test declarations and 634 total entries awaiting evidence links.
-The acceptance count remains 82 of 92.
-[Retained test rechecks](inventory/r5-retained-pytest-rechecks.json).
+All five retained Evidence V2 integration tests passed with the native
+reservation, receipt and currentness store. The rich Refinement creation
+recheck also passed. A current failed result blocks Test Card completion in
+blocking delivery mode. Advisory delivery permits completion after resource
+checks and keeps the failure pending, with zero passed scenarios on the Card
+and Spec. The Community test of scope completion over REST and MCP passed.
+The inventory now has 43 pinned test declarations and 632 total entries
+awaiting evidence links. The acceptance count remains 82 of 92.
+[Evidence V2 and delivery policy](inventory/r5-evidence-v2-currentness-verification.json).
 
 
 

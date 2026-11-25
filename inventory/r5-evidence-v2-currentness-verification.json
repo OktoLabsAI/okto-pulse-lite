@@ -1,0 +1,113 @@
+{
+  "scope": "Native Evidence V2 publication and Test Card completion under both Board delivery policies.",
+  "candidate_source_commit": "9d7491e69dcaf1f470406a3be1cd90394c6c369f",
+  "authority": [
+    "M05",
+    "M08",
+    "K15",
+    "A1-05",
+    "A1-07",
+    "A50",
+    "A54"
+  ],
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "tagged_policy": [
+    "The native Test Card lifecycle accepts a failed execution outcome when the required evidence is authentic and the remaining gates allow completion.",
+    "The separate delivery gate blocks under the blocking Board policy and is advisory under the advisory Board policy."
+  ],
+  "original_recheck": {
+    "run_id": "core-1a85059b-retained-evidence-and-refinement",
+    "edition": "core",
+    "source_commit": "1a85059bdb54a2698cf9993f429ad49d48f1a530",
+    "source_test_files": {
+      "upstream/core/tests/test_evidence_v2_gate_integration.py": {
+        "sha256_lf": "1553a55a7de2b856e2520a72e1ed22c783c4a72fb6be1c9ba5567d6f4105f63d",
+        "git_blob": "83e86244fc3c642c32d4ffe1587230b3c8e55c81"
+      },
+      "upstream/core/tests/test_story_refinement_rest_regressions.py": {
+        "sha256_lf": "eaf2e1258fb0713820532286808a8684e0db43d9eed7eef5a43c99a0b58b08d3",
+        "git_blob": "0861241a96e07e2c404d5db331c660de3a59e694"
+      }
+    },
+    "junit_records": 3,
+    "outcomes": {
+      "passed": 1,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "outside_pinned_declarations": {
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/selection.json",
+        "sha256": "6bcd33a95b8a08831b2d42e420b7eed11396a950030318a40d432e33fe362151"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/collected.json",
+        "sha256": "64a978dfa6d19678ba1ac8df7dd8fcd98dffc3e1cc2c16fb5ef262837013afcc"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/exit.json",
+        "sha256": "45dd3eb6046b4c01b24d90f66200c98f3f966128f9baea6bb00f7ebae95b5b99"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/junit.xml",
+        "sha256": "37cdcb7ed6d7383c19fb3205de1250fe5f076a36534b964fe994cb4a03bba882"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/pytest.log",
+        "sha256": "653b6af53360f5514a46bdd07550da4eeb5a123e24d19862659054c07f805627"
+      }
+    }
+  },
+  "before_fix": {
+    "scoped_fixture": {
+      "path": "D:/tmp/r5-evidence-v2-currentness/iteration1.xml",
+      "sha256": "505da55b5a4749bbe54d9fb2be479357c194e904f0b44f835338b0a1bd5ee950"
+    },
+    "delivery_policy_regression": {
+      "path": "D:/tmp/r5-evidence-v2-currentness/red.xml",
+      "sha256": "d8b592c28e49a66133778be21911c012d285bfa642780fee2d47d14063beb034"
+    },
+    "delivery_policy_regression_log": {
+      "path": "D:/tmp/r5-evidence-v2-currentness/red.log",
+      "sha256": "38cc9d1d694627feb65f54162fa2b8ff4ef435a3ea2f15ac0c69db985121823a"
+    },
+    "observation": "Native publication rejected an issuance fixture without a currentness store. After composing the real store and issuing signed results, the Lite gate still blocked advisory Card completion on an authenticated current failure."
+  },
+  "candidate_recheck": {
+    "run_id": "core-9d7491e6-evidence-v2-and-refinement",
+    "indexed_result": "inventory/r5-retained-pytest-rechecks.json",
+    "outcomes": {
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "checks": [
+      "Scoped status rejects a result that did not exercise the product. Whole-Spec mutation still rejects a scoped result update.",
+      "Native reservation and persisted ledger authentication bind the passing result to the scenario revision and preserve the result payload.",
+      "A missing verifier rejects the write. A semantic edit cannot replay the old receipt. Card completion reauthenticates persisted evidence.",
+      "A signed current failed result prevents Test Card completion under blocking delivery and permits it under advisory delivery after resource gates are met.",
+      "The current failed scenario remains pending and contributes zero to the Card and Spec validation totals. The Spec remains in progress."
+    ]
+  },
+  "community_rest_and_mcp": {
+    "test": "tests.test_lite_completion::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+    "test_source": "tests/test_lite_completion.py",
+    "execution": "Source tree with the final application and Evidence V2 fixture changes. REST and MCP share the current-scope completion gate.",
+    "junit": {
+      "path": "D:/tmp/r5-evidence-v2-currentness/community-progress/junit.xml",
+      "sha256": "a7a4e43d24ff17ed0803f78a2e93e99120f03aee2443bc063eeac88ca3f096c4"
+    },
+    "log": {
+      "path": "D:/tmp/r5-evidence-v2-currentness/community-progress/pytest.log",
+      "sha256": "18b0ab1f0c34407caf550e352c3b01bbdb2950660aa09284035f952b3d9025b0"
+    }
+  }
+}

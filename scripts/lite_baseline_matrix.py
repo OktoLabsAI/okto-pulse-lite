@@ -110,6 +110,7 @@ PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.
 TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verification.json"
 TRACEABILITY_PHASE_INVENTORY_EVIDENCE = "inventory/r5-code-traceability-phase-inventory.json"
 BOARD_QA_POLICY_EVIDENCE = "inventory/r5-board-qa-policy-verification.json"
+EVIDENCE_V2_CURRENTNESS = "inventory/r5-evidence-v2-currentness-verification.json"
 GATE_TEST_EVIDENCE = {
     "board_setting:allow_agent_self_answering": BOARD_QA_POLICY_EVIDENCE,
     "board_setting:reviewer_separation_mode": BOARD_QA_POLICY_EVIDENCE,
@@ -170,7 +171,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {EVIDENCE_V2_CURRENTNESS}"
     ),
     "board_setting:require_task_validation": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}; "
