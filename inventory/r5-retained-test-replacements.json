@@ -571,6 +571,101 @@
           "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
         }
       }
+    },
+    "test_baseline:core:tests/test_open_qa_count_badges.py#test_inherited_answered_qa_does_not_inflate_open_qa_count": {
+      "authority": "M01/K05/K15",
+      "candidate_parent_commit": "cce13eca642baa385d360dfb8bad1dd889421b09",
+      "baseline_commits": {
+        "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+        "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+      },
+      "baseline_node": "tests/test_open_qa_count_badges.py::test_inherited_answered_qa_does_not_inflate_open_qa_count",
+      "replacement_node": "upstream/core/tests/test_open_qa_count_badges.py::test_inherited_answered_qa_does_not_inflate_open_qa_count",
+      "tested_git_blob": "60ce36f99329cb2ca531866231c36bfe61c89f2a",
+      "tested_sha256_lf": "19ceba2428dd895e4b79d71705e22762e493fe604ce5ed556dced30f351802ee",
+      "verified_behavior": [
+        "The retained propagation copies the full question set.",
+        "The pending row keeps an empty answer timestamp. The answered text and choice rows keep non-null timestamps and their original answer values."
+      ],
+      "native_propagation": {
+        "baseline_blob": "da5cc0f84b9aa3de697f8143c954eb0796ca505a",
+        "candidate_blob": "c4e4c82a5d717af21c086380778cf12ed86fa198",
+        "namespace_only": true
+      },
+      "tagged_original_assertion": {
+        "counts": {
+          "passed": 4,
+          "failure": 1
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-inheritance-control/junit.xml",
+          "sha256": "b9bafd35c07d6667de1461caa1c6adca6a3a34a8573f025b99ecac411fdae3d1"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-inheritance-control/pytest.log",
+          "sha256": "606815202f57d33efd608a517e93b159afac1826a56983f024faa8435914424e"
+        },
+        "test_cases": {
+          "test_ideation_open_qa_count_counts_only_unanswered_and_exposes_scope": "passed",
+          "test_ideation_summary_scope_absent_and_zero_count_when_clean": "passed",
+          "test_spec_open_qa_count": "passed",
+          "test_card_columns_open_qa_count": "passed",
+          "test_inherited_answered_qa_does_not_inflate_open_qa_count": "failure"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-inheritance-control/exit.json",
+          "sha256": "7650ed14b0dcbbbf9305de3e756e12b62382acb5d8341b832d0bca22654422b4"
+        }
+      },
+      "tagged_characterization": {
+        "counts": {
+          "passed": 5
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-characterization/junit.xml",
+          "sha256": "0f5582a68a16b447087fbff60cdd9bcad12a4a03d2940c786c67abb8490f66cf"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-characterization/pytest.log",
+          "sha256": "32097cfd6abc1634e71256b524341073c9d8be7c872d24a3e858dd778474da55"
+        },
+        "test_cases": {
+          "test_ideation_open_qa_count_counts_only_unanswered_and_exposes_scope": "passed",
+          "test_ideation_summary_scope_absent_and_zero_count_when_clean": "passed",
+          "test_spec_open_qa_count": "passed",
+          "test_card_columns_open_qa_count": "passed",
+          "test_inherited_answered_qa_does_not_inflate_open_qa_count": "passed"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-core-qa-characterization/exit.json",
+          "sha256": "5728c4f22907eb61cc676cc4ac025ae6f19fcaa93231ec9edba00aec366fe22c"
+        },
+        "scope": "Use the replacement method with the pinned namespace in the untouched tagged module."
+      },
+      "r5_characterization": {
+        "counts": {
+          "passed": 5
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/r5-core-qa-characterization/junit.xml",
+          "sha256": "ca764d63e9db8816028641b2bd9eb2b863f1289b4bbab0585803fce8f40f8008"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/r5-core-qa-characterization/pytest.log",
+          "sha256": "8d85b3292ebc8fe689ce552c60899b0b9b282d92581018d90b5d3798cd39fd22"
+        },
+        "test_cases": {
+          "test_ideation_open_qa_count_counts_only_unanswered_and_exposes_scope": "passed",
+          "test_ideation_summary_scope_absent_and_zero_count_when_clean": "passed",
+          "test_spec_open_qa_count": "passed",
+          "test_card_columns_open_qa_count": "passed",
+          "test_inherited_answered_qa_does_not_inflate_open_qa_count": "passed"
+        },
+        "source_hash": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/r5-core-qa-characterization/source-sha256-lf.txt",
+          "sha256": "06254a7d9cac1a7f80a772a24e63082f21c17949b09e75783c256dba55d5f736"
+        }
+      }
     }
   },
   "pinned_contract_fixture_recheck": {

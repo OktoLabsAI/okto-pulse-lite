@@ -318,10 +318,7 @@ async def test_card_columns_open_qa_count():
 
 @pytest.mark.asyncio
 async def test_inherited_answered_qa_does_not_inflate_open_qa_count():
-    """Campo 2026-06-10: a herança de Q&A copiava resposta/seleção sem
-    ``answered_at`` — e o badge define "aberta" como ``answered_at IS NULL``,
-    então TODA Q&A respondida herdada virava falso-aberta no derivado (100%
-    dos badges de refinements/specs do board 0.2.3 eram falsos)."""
+    """Copy the full 0.4.3 question set and keep answered rows out of the badge."""
     from sqlalchemy_test_models import (
         Refinement,
         RefinementQAItem,
@@ -375,7 +372,7 @@ async def test_inherited_answered_qa_does_not_inflate_open_qa_count():
         )
         open_qa = IdeationQAItem(
             ideation_id=ideation_id,
-            question="Never answered — must NOT be copied.",
+            question="Which question remains open on the parent?",
             question_type="text",
             asked_by=USER,
         )
@@ -421,10 +418,10 @@ async def test_inherited_answered_qa_does_not_inflate_open_qa_count():
             .all()
         )
 
-    # Só as respondidas são copiadas, e TODAS chegam com answered_at.
-    assert len(copied) == 2
-    for qa in copied:
-        assert qa.answered_at is not None, (
-            f"Q&A herdada respondida sem answered_at: {qa.question!r} — "
-            "volta a inflar o badge open_qa_count"
-        )
+    assert len(copied) == 3
+    assert [qa.question for qa in copied if qa.answered_at is None] == [
+        "Which question remains open on the parent?",
+    ]
+    answered = {qa.question: qa for qa in copied if qa.answered_at is not None}
+    assert answered["Text answered on parent?"].answer == "Yes — decided on the parent."
+    assert answered["Choice answered on parent?"].selected == ["a"]

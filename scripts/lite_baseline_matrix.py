@@ -4603,6 +4603,12 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    **dict.fromkeys((
+        "files:core:tests/test_open_qa_count_badges.py",
+        "test_baseline:core:tests/test_open_qa_count_badges.py#test_inherited_answered_qa_does_not_inflate_open_qa_count",
+    ), (
+        "M01/K05/K15", "Check that the pinned propagation preserves the open question and both answered rows with their answer timestamps.",
+    )),
     **{
         "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#"
         f"TestArtifactDistributionContract.{name}": ("M01/R07", reason)

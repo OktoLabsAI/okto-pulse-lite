@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "566950cd08850f7265928aff23397a56d62021e5",
+  "candidate_for_test_source_comparison": "cce13eca642baa385d360dfb8bad1dd889421b09",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "71fbafde5160c275311447b778206ce80af379f3ec4610d2e1087caffcd4356e",
+  "results_sha256": "e83cbed5ed96c792e452e3dc4ac9aa25566d666906be24c818166d0995ec36cc",
   "runs": {
     "core": {
       "edition": "core",
@@ -839,6 +839,128 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-rebuild-boundary/pytest.log",
           "sha256": "6351ac06bd5dea9a24babe23622938a5a518d16864340ecc733ff182f47bc5fe"
+        }
+      }
+    },
+    "core-retained-native-followup": {
+      "edition": "core",
+      "source_commit": "cce13eca642baa385d360dfb8bad1dd889421b09",
+      "source_test_files": {
+        "upstream/core/tests/test_kg_global_discovery_recovery.py": {
+          "git_blob": "d2fcd263e7741331208a1381e86165c6b4a750e4",
+          "sha256_lf": "cc9e7365da76a21d2e4028f0c8a367fc13baba139e920a13e369baaf47079113"
+        },
+        "upstream/core/tests/test_r5_imp2_skip_overrides.py": {
+          "git_blob": "5106bb8481cdf4fd07dcaadbf4e5c60ee44528fc",
+          "sha256_lf": "7ffd3cdcadc2b7d21005e6c6ca279c87c30e55f88182285fe98869158d9ce806"
+        },
+        "upstream/core/tests/test_open_qa_count_badges.py": {
+          "git_blob": "c6d7a652f42a5466991b0f872a5a05b7cb894fd1",
+          "sha256_lf": "fff1aac94d8c7e22f0a1269957d4d4807c1f15de951db17e6929068170be7f88"
+        },
+        "upstream/core/tests/test_r10a_board_source_reader.py": {
+          "git_blob": "e33f1bbeae6e321e956f65e6c203dcf1125419c1",
+          "sha256_lf": "825d5e27a5daf4d5507949f6f05f29b7fc873cb77e774ab72f6544fc1952081d"
+        },
+        "upstream/core/tests/test_kg_global_discovery.py": {
+          "git_blob": "cb8372ae2c2879066e7a11b2279d23e87b3061ad",
+          "sha256_lf": "8dd8eaee2b54c5d2128ed7b596a0a0b5e5ce776874e052e1d23858f88e86a4a7"
+        }
+      },
+      "junit_records": 6,
+      "outcomes": {
+        "passed": 4,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 1
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-native-followup/selection.json",
+          "sha256": "8d7d2c210bd89015c8a8599e2a59f0becb233c76e37f3b04207bf61f165ae515"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-native-followup/collected.json",
+          "sha256": "0c189c8ee9844662da9e4879d19059ff3a3a9f2e98ef8ef6f08f051028c93e2b"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-native-followup/exit.json",
+          "sha256": "27e88fdd80da59f78fc25c3fa3a1f8797a4b2fcf17cdbb09edcb6e3b944c0a50"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-native-followup/junit.xml",
+          "sha256": "bc2b02d66d28032587e62c6365608d784d843448049872bf2978214d24280733"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-native-followup/pytest.log",
+          "sha256": "0ac877fab1cb257be9303e1ca593c31275e02b6b385f8645c7d6be1c30a24684"
+        }
+      }
+    },
+    "community-retained-native-default-cleanup": {
+      "edition": "community",
+      "source_commit": "cce13eca642baa385d360dfb8bad1dd889421b09",
+      "source_test_files": {
+        "tests/test_grafx_composed_store_reads.py": {
+          "git_blob": "a9fa5dc7552ef658be20ca4da595ec3f889358a4",
+          "sha256_lf": "51665642daabf42aee96900264650a60da513497d4ceb3783c1437719d2809a9"
+        },
+        "tests/test_scenario_verification_method.py": {
+          "git_blob": "888d346880af7cbbe83722365138148a7512af15",
+          "sha256_lf": "225c1480ad6f9d7d9ea23a7d7ecabf52236b2f05661f8013f207d6bdde80b4d8"
+        },
+        "tests/test_f09_graph_adapters.py": {
+          "git_blob": "1b2aef49142ff0ac706e0fefef9a1228ccd45a64",
+          "sha256_lf": "7a06a326df274c0c364f6aa563af75d77b4f0439b57525c51034b85f650acbf1"
+        },
+        "tests/test_r05d_data_adapters.py": {
+          "git_blob": "f340efb6dea1e1d8d29fa6a79f6c59265caa9e43",
+          "sha256_lf": "d6ff9c077d4a327d815041d2be838a0387ec4150e61ad16bef1376c7f6e377aa"
+        },
+        "tests/test_spec_planning_lint_parity.py": {
+          "git_blob": "d550b4f2548e255a554b0a44a65f53060ec69c69",
+          "sha256_lf": "b0fd18f1a94c992e5e0f03ba595fcecb03f66b776c6ecc90c07e75ae06167810"
+        }
+      },
+      "junit_records": 47,
+      "outcomes": {
+        "passed": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-native-default-cleanup/selection.json",
+          "sha256": "8f718e3bd0449f39962e7919712bb125a23d41025a8f33783274bf5c1a8ed1a2"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-native-default-cleanup/collected.json",
+          "sha256": "477226ffffd9b9c20904779536152eeca62542adf73e5cd514f15597884956c1"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-native-default-cleanup/exit.json",
+          "sha256": "0d4b12c3134dc00e9849a99a697f223635eaee54ffd69b92c3e89360e521d5ba"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-native-default-cleanup/junit.xml",
+          "sha256": "287b20a1193c08abb0e089f1f9f9e28b0a3689ca224d5d7ee18d98ea3386c4b0"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-native-default-cleanup/pytest.log",
+          "sha256": "c81e6bdf143365fc35f3b151630abed39b3dbee5d31a0158259d9104dc5a7984"
         }
       }
     }

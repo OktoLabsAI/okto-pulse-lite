@@ -3227,7 +3227,11 @@ batches exercised the remaining 21 pinned source methods. Twenty passed.
 The verified-copy and format-admission scenario reached its 300-second
 process limit during the native storage selection. The runner allows 600
 seconds for that complete selection. So far, 57 of 58 pinned source methods
+have passing evidence at that checkpoint. The bounded retry then passed all
+70 storage and schema-admission cases. All 58 pinned source methods now
 have passing evidence. The installed My Board journey remains separate.
+The existing operator fixture refers to the November 7 Community runtime.
+That process has ended and its run directory already exists.
 [Pinned acceptance execution](inventory/r5-pinned-acceptance-execution.json).
 
 The unified 0.4.3 wheel installed in a fresh Windows environment from 122
@@ -3240,6 +3244,19 @@ already excluded the retired reset command. The M01/R07 matrix records
 all eight artifact replays. The inventory has 96 pinned test declarations
 without passing evidence.
 [Offline installation and artifact qualification](inventory/r5-unified-offline-install-verification.json).
+
+The follow-up Community run passed 47 cases after restoring the default
+cleanup policy in its disposable fixture. The Core selection passed four
+cases and reported the pinned skip for corrupt global storage. The
+inherited Q&A assertion also failed on the two exact tags. Both runtimes
+copy the open question and the two answered questions. The corrected
+characterization checks all three rows and distinguishes the two answer
+timestamps from the pending row. The five cases in that module passed on
+both editions. The product propagation is unchanged and its Git module
+matches the pinned source after namespace relocation. The inventory has
+80 pinned test declarations without passing evidence.
+[Native test results](inventory/r5-retained-pytest-rechecks.json) and
+[paired Q&A characterization](inventory/r5-retained-test-replacements.json).
 
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes

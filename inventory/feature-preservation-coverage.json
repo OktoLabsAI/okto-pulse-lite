@@ -2,8 +2,8 @@
   "total_inventory": 30570,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26245,
-    "MODIFY": 4322,
+    "KEEP": 26243,
+    "MODIFY": 4324,
     "REMOVE": 3
   },
   "surfaces": {
@@ -57151,9 +57151,9 @@
       ]
     },
     "files:core:tests/test_open_qa_count_badges.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-retained-test-replacements.json"
       ]
     },
     "files:core:tests/test_open_qa_page_item_contract.py": {
@@ -74104,7 +74104,9 @@
     },
     "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_verified_copy_preservation_and_format_admission": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-pinned-acceptance-execution.json"
+      ]
     },
     "test_baseline:community:tests/local_readiness_previous_binary.py#test_previous_community_binary_refuses_upgraded_copy": {
       "disposition": "MODIFY",
@@ -82619,11 +82621,15 @@
     },
     "test_baseline:community:tests/test_f09_graph_adapters.py#test_f09_global_runtime_exposes_typed_contract_without_native_openers": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_f09_graph_adapters.py#test_f09_local_storage_locator_round_trips_only_inside_adapter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_f11_community_telemetry_vertical.py#test_f11_community_router_owns_local_summary_and_publish_health": {
       "disposition": "KEEP",
@@ -84775,7 +84781,9 @@
     },
     "test_baseline:community:tests/test_grafx_composed_store_reads.py#test_exact_serial_adjacency_equivalence_and_bounded_calls": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_grafx_composed_store_reads.py#test_rest_supersedence_uses_real_core_routed_store_and_native_engine": {
       "disposition": "MODIFY",
@@ -84785,11 +84793,15 @@
     },
     "test_baseline:community:tests/test_grafx_composed_store_reads.py#test_supersedence_exact_bfs_order_depth_dedup_and_active_filter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_grafx_composed_store_reads.py#test_warm_adjacency_cost_observation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_grafx_cypher_executor.py#TestTheBatchedReadSharesOneSnapshot.test_all_statements_use_one_snapshot": {
       "disposition": "KEEP",
@@ -93788,7 +93800,9 @@
     },
     "test_baseline:community:tests/test_r05d_data_adapters.py#test_ts5_kg_config_effective_values_match": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_r05d_data_adapters.py#test_ts6_configure_is_idempotent_and_equivalent": {
       "disposition": "KEEP",
@@ -96602,15 +96616,21 @@
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_rest_edit_authority_and_board_scope_are_preserved": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_rest_mcp_same_body_writer_version_conflict_and_closed_method": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_rest_method_edit_cannot_change_non_draft_content": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_schema_lifecycle_reentry.py#test_all_production_lifecycle_paths_keep_the_mutex_through_schema_and_seeds": {
       "disposition": "KEEP",
@@ -98740,7 +98760,9 @@
     },
     "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_spec_planning_manifest.py#test_all_native_revision_triggers_compile_for_every_writer_operation": {
       "disposition": "KEEP",
@@ -129307,7 +129329,9 @@
     },
     "test_baseline:core:tests/test_kg_global_discovery_recovery.py#test_core_recovery_fake_satisfies_unified_protocol_and_delegates": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_kg_global_discovery_recovery.py#test_current_snapshot_fingerprint_fails_closed_without_authoritative_reader": {
       "disposition": "KEEP",
@@ -144000,8 +144024,10 @@
       ]
     },
     "test_baseline:core:tests/test_open_qa_count_badges.py#test_inherited_answered_qa_does_not_inflate_open_qa_count": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:core:tests/test_open_qa_count_badges.py#test_spec_open_qa_count": {
       "disposition": "KEEP",
@@ -150789,7 +150815,9 @@
     },
     "test_baseline:core:tests/test_r10a_board_source_reader.py#test_source_read_gate_passes_real_core_and_blocks_direct_consumer": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r10a_telemetry_ports.py#test_ts_16fde17c_contracts_import_without_runtime": {
       "disposition": "KEEP",
@@ -152797,11 +152825,15 @@
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_ideation_ambiguity_skip_override_via_real_service": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_ideation_skip_overrides_empty_when_not_skipped": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_spec_cognitive_skip_expired_when_revisit_past": {
       "disposition": "KEEP",

@@ -198,6 +198,29 @@
         "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-coverage-requirement-verification/results.json",
         "sha256": "992b4942cbe3370df2e72fdc80df9e186bce5c62d1b175846ec376510248ea44"
       }
+    },
+    "pinned-verification-copy-retry": {
+      "execution_commit": "a87a1fb608fe40eb979b608c328bb944f4837827",
+      "runner_sha256": "76b653cfe79663b5f7ae20aaae2feec6de05b46ba085e1fb1f71875f3ed317a8",
+      "scenarios": [
+        "VerificationAuthorityAcceptance.test_verified_copy_preservation_and_format_admission"
+      ],
+      "source_outcomes": {
+        "passed": 1
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_verified_copy_preservation_and_format_admission"
+      ],
+      "nonpassing_declarations": {},
+      "community_timeout_seconds": 600,
+      "community_case_counts": {
+        "passed": 70,
+        "other": 0
+      },
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-verification-copy-retry/results.json",
+        "sha256": "6d45c800b6acc08688fd85a911af135064e608142331ab3e66aa72fe748de45a"
+      }
     }
   },
   "inventory_verifier_recheck": {
