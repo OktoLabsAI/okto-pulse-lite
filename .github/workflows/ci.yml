@@ -76,6 +76,7 @@ jobs:
           python -m pip install uv
           bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"
           node scripts/verify_lite_ui_declarations.mjs HEAD
+          node scripts/verify_lite_frontend_resources.mjs HEAD
           npm --prefix frontend test
 
       - name: Install and exercise the wheel outside the checkout

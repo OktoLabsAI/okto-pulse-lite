@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30570,
+  "total_inventory": 30571,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26243,
-    "MODIFY": 4324,
+    "MODIFY": 4325,
     "REMOVE": 3
   },
   "surfaces": {
@@ -43531,7 +43531,9 @@
     },
     "files:community:tests/test_task_review_currentness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "files:community:tests/test_technical_report_delivery.py": {
       "disposition": "KEEP",
@@ -59467,6 +59469,12 @@
         "inventory/r5-pinned-file-delta.json"
       ]
     },
+    "files:lite:scripts/verify_lite_frontend_resources.mjs": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
+    },
     "files:lite:scripts/verify_lite_inventory.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -72477,80 +72485,109 @@
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/blockDiagram-GPEHLZMM-DifYBjJQ.js": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-packaged-diagram-resources.json"
       ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/c4Diagram-AAUBKEIU-4QMm07YH.js": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-packaged-diagram-resources.json"
       ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/diagram-2AECGRRQ-B7pSu2uE.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/diagram-5GNKFQAL-Cvc0c4B-.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/diagram-KO2AKTUF-BEdSJKRk.js": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-packaged-diagram-resources.json"
       ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/diagram-LMA3HP47-DKEbqzxF.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/diagram-OG6HWLK6-CmRWw41p.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/erDiagram-TEJ5UH35-C1b2U52y.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/gitGraphDiagram-PVQCEYII-BDm0amhk.js": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-packaged-diagram-resources.json"
       ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/infoDiagram-5YYISTIA-ClE0BmGw.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-packaged-diagram-resources.json"
       ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/logo-dark-tDHaTGaZ.png": {
@@ -72573,7 +72610,9 @@
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/pieDiagram-4H26LBE5-Btc0uSMk.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/pulse-icon-DpkC5foU.svg": {
       "disposition": "KEEP",
@@ -72583,39 +72622,57 @@
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-AJRCARHV-CWrvkdZA.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/frontend_dist/assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-packaged-diagram-resources.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/resources/contracts/semantic-guideline-assessment-v2.openapi.json": {
       "disposition": "KEEP",
@@ -92394,7 +92451,9 @@
     },
     "test_baseline:community:tests/test_native_continuous_cost.py#test_continuous_native_classification_through_done": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_native_crash_diagnostics.py#test_native_crash_diagnostics_are_best_effort": {
       "disposition": "KEEP",
@@ -92639,11 +92698,15 @@
     },
     "test_baseline:community:tests/test_native_mixed_verification.py#test_mixed_authenticated_report_current_credit": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_native_operational_partial_failure.py#test_operational_partial_failure_never_becomes_coverage": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_native_operational_remediation.py#test_pending_operational_remediation_is_authorized_domain_work": {
       "disposition": "KEEP",
@@ -92677,7 +92740,9 @@
     },
     "test_baseline:community:tests/test_native_projection_endpoint_generation.py#test_card_consumer_follows_decision_generation_without_orphan_or_placeholder": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_native_projection_event_order.py#test_delayed_old_version_event_cannot_restore_previous_spec_relations": {
       "disposition": "KEEP",
@@ -93126,7 +93191,9 @@
     },
     "test_baseline:community:tests/test_projection_materialized_parity.py#test_spec_without_links_preserves_owned_decision_in_clean_rebuild": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_projection_materialized_parity.py#test_typed_card_dependencies_converge_through_normal_queue": {
       "disposition": "KEEP",
@@ -96929,7 +96996,9 @@
     },
     "test_baseline:community:tests/test_single_agent_spec_execution.py#test_one_agent_preserves_assessments_and_evidence_through_spec_done": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_clone_stores_lineage_delta_and_inherits_future_base_leaves": {
       "disposition": "KEEP",
@@ -100445,7 +100514,9 @@
     },
     "test_baseline:community:tests/test_task_review_currentness.py#test_review_rechecks_human_policy_changed_after_board_read": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:community:tests/test_technical_report_delivery.py#test_signed_specialized_report_delivers_technical_requirement_and_failure_removes_credit": {
       "disposition": "KEEP",

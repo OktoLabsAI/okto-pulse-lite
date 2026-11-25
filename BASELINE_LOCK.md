@@ -94,6 +94,7 @@ python -B scripts/verify_lite_inventory.py
 python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
 python -B scripts/audit_lite_declarations.py --candidate HEAD --check
 node scripts/verify_lite_ui_declarations.mjs HEAD
+node scripts/verify_lite_frontend_resources.mjs HEAD
 ```
 
 The matrix generator derives the REST dispositions from the reviewed rules

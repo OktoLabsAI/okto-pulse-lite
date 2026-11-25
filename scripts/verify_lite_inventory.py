@@ -61,6 +61,8 @@ PINNED_ACCEPTANCE_SOURCE_FILES = {"tests/acceptance_v043.py", "tests/task_delive
 PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
 UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
+PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
+BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
 def indexed_csv(root: Path, path: Path) -> dict[str, dict]:
@@ -253,6 +255,45 @@ def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
     linked = {identity for identity, entry in entries.items() if UI_DECLARATION_EVIDENCE.as_posix() in entry["evidence"]}
     same_ids("UI declaration source evidence links", identities, linked)
     return {"checked_files": len(files), "checked_declarations": len(identities)}
+
+
+def verify_packaged_diagram_resources(root: Path, candidates: dict, entries: dict) -> dict:
+    report = json.loads((root / PACKAGED_DIAGRAM_EVIDENCE).read_bytes())
+    source = report["source"]
+    require_fields("Pinned diagram bundle", source, {"baseline_commit": BASELINES["community"][1]})
+    resources = source["resources"]
+    expected = {
+        identity for identity, row in candidates.items() if row["repository"] == "community"
+        and row["path"].startswith(BASELINE_FRONTEND_DIST + "assets/") and row["path"].endswith(".js")
+    }
+    same_ids("Packaged diagram declarations", expected, resources)
+    same_ids("Packaged frontend editions", ("baseline", "lite"), report["served"])
+    for edition, payload in report["served"].items():
+        files = payload["served_files"]
+        if len(files) != source["manifest_entries"][edition]:
+            raise ValueError(f"Incomplete HTTP bundle evidence for {edition}")
+        for name, record in files.items():
+            if record["status"] != 200 or record["size"] < 1 or (
+                name != "index.html" and record["manifest_sha256"] != record["served_sha256"]
+            ):
+                raise ValueError(f"Invalid HTTP bundle response for {edition} {name}")
+    for identity, row in resources.items():
+        require_fields(identity, entries[identity], {"disposition": "KEEP"})
+        require_fields(identity, row["baseline"], {
+            "path": candidates[identity]["path"].removeprefix(BASELINE_FRONTEND_DIST),
+            "git_blob": candidates[identity]["git_blob"],
+        })
+        for edition, side in (("baseline", "baseline"), ("lite", "candidate")):
+            asset = row[side]
+            require_fields(identity, report["served"][edition]["served_files"][asset["path"]], {
+                "served_sha256": asset["sha256"],
+            })
+    linked = {
+        identity for identity, entry in entries.items() if identity.startswith("resource_candidates:")
+        and PACKAGED_DIAGRAM_EVIDENCE.as_posix() in entry["evidence"]
+    }
+    same_ids("Packaged diagram resource evidence links", expected, linked)
+    return {"linked_modules": len(linked), "served_manifest_entries": source["manifest_entries"]}
 
 
 def verify_ui_report_screenshots(root: Path, catalog: dict) -> dict:
@@ -689,6 +730,7 @@ def verify(root: Path) -> dict:
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
     ui_declaration_sources = verify_ui_declaration_sources(root, ui, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
+    packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -718,6 +760,7 @@ def verify(root: Path) -> dict:
         "pinned_source_results": source_results,
         "pinned_declaration_results": declaration_results,
         "pinned_ui_declaration_sources": ui_declaration_sources,
+        "packaged_diagram_resources": packaged_diagrams,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

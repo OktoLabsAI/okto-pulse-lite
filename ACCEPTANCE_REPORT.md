@@ -3307,6 +3307,31 @@ evidence to every registered REST method. Across all inventories, 707
 entries still lack an evidence link.
 [Installed REST contract](inventory/r5-a92-installed-rest-contract.json).
 
+The packaged diagram audit followed the JavaScript import graph from the
+HTML entrypoint in both editions. All 27 inventoried diagram modules
+were reachable. Five matched byte for byte, and the other 22 matched
+after substituting only their regenerated import paths. Each installed
+ASGI app served the expected frontend payload for every entry in its
+manifest, 78 on the tagged Community release and 79 on Lite.
+[Packaged diagram evidence](inventory/r5-packaged-diagram-resources.json).
+
+The paired reviewer-currentness suites each passed six cases. The retained
+race fixture reloads a policy committed after the initial Board read and
+uses it for the persisted decision. The tagged fixture enforces reviewer
+separation. The authorized Lite replay persists the advisory warning
+and rejection together. Stale subject versions and required Task validation
+still have passing cases in both editions. The inventory has 63
+pinned test declarations and 683 total entries awaiting evidence links.
+[Paired reviewer replay](inventory/r5-retained-test-replacements.json).
+
+The Community lifecycle and projection recheck passed all 16 variants
+under the six retained declarations. The run covered decision projection,
+rebuild ownership, Spec execution, partial failures and authenticated
+verification. The inventory has 57 pinned test declarations and 677
+total entries awaiting evidence links.
+[Lifecycle and projection recheck](inventory/r5-retained-pytest-rechecks.json).
+
+
 
 
 

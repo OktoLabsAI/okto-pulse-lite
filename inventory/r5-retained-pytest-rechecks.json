@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "dc85d6f59c753bb6d114c52a7ddac866b3d6961e",
+  "candidate_for_test_source_comparison": "320d49a0e063c15383983b23b2f4780149f42997",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "159ecc5c63f84ee5c9579a1b340007ca44e2a83ababef492c0d14e053b97de9d",
+  "results_sha256": "f4db10c1fa614fd9f14d7de379010192989763f59b6c857686e0f909403c1e3a",
   "runs": {
     "core": {
       "edition": "core",
@@ -1063,6 +1063,71 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-architecture-and-knowledge/pytest.log",
           "sha256": "8086422fbce46fe338602006366a6c05fb5f1536ead17ff1081c3881b881a932"
+        }
+      }
+    },
+    "community-retained-lifecycle-projection-current": {
+      "edition": "community",
+      "source_commit": "320d49a0e063c15383983b23b2f4780149f42997",
+      "source_test_files": {
+        "tests/test_native_projection_endpoint_generation.py": {
+          "git_blob": "56c50d7b0489167e41323d970aa58f8b1df5dd54",
+          "sha256_lf": "6ca9ac59267f8bb7d43eb08eead69126861ce608f220a6a1af75cd7fad4f6cb3"
+        },
+        "tests/test_projection_materialized_parity.py": {
+          "git_blob": "189f457b460dafe95599347865b570dac7c7d6bf",
+          "sha256_lf": "79f3c9c2c02977782fb0939a5db390b05f33caf45177d9b14374cb00a89ea056"
+        },
+        "tests/test_single_agent_spec_execution.py": {
+          "git_blob": "23b99be61d89e2aa98fd34a49eab2cb9ee8ee0fd",
+          "sha256_lf": "be06d71361d1f115ba1f7361bfef972e92e3c52ff35e7effd3f927d074f0a384"
+        },
+        "tests/test_native_operational_partial_failure.py": {
+          "git_blob": "17eabd047f07616de2286b2f7456fcfbbf901558",
+          "sha256_lf": "67de965151fcb779ea3bd9cdc102bf171eac196db887aaf947279ea76fefbefe"
+        },
+        "tests/test_native_mixed_verification.py": {
+          "git_blob": "83f2880d451f5833d1fea28cb8e828acf4642288",
+          "sha256_lf": "fcdc215527fc2c47e5b658f5c60c8e734206e7fe9a98fe0750c483c8f412cf07"
+        },
+        "tests/test_native_continuous_cost.py": {
+          "git_blob": "8a535af0a1d00a12f8793c28c01e662112ea96c9",
+          "sha256_lf": "e7f6e67eb32fd024edc44cd0f3cbb12f221c69f1dd737b1852730db5fbca89e6"
+        }
+      },
+      "junit_records": 16,
+      "outcomes": {
+        "passed": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-lifecycle-projection-current/selection.json",
+          "sha256": "dcd37371798e5e41553debd753ebc18ff3740021a9a424d1ff57a6e2174e6298"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-lifecycle-projection-current/collected.json",
+          "sha256": "f54b24c375eb360c83642f5fce46bcc1f86dc6d2145a759a76ee02c9166d6ea1"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-lifecycle-projection-current/exit.json",
+          "sha256": "186cb1674847477155e3a7e6b1cd304e711fb884bff1f9112562dafc73d12d27"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-lifecycle-projection-current/junit.xml",
+          "sha256": "60dbb666ee6d116112503f632fa228ff542826159daa7fde370451d114d03eea"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-lifecycle-projection-current/pytest.log",
+          "sha256": "aaf3e01f04d9e51096828b92ce864070008c4893c19eff56f61b23d6797fdb3e"
         }
       }
     }

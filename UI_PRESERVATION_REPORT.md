@@ -564,3 +564,9 @@ at 1440 by 960 and both mobile captures match pixel for pixel.
 [Tagged captures](output/playwright/r5-flow-health-policy/baseline) and
 [Lite captures](output/playwright/r5-flow-health-policy/lite).
 [Installed policy evidence](inventory/r5-flow-health-policy-verification.json).
+
+The packaged diagram comparison follows module imports from each HTML
+entrypoint. All 27 inventoried diagram modules match after resolving
+the generated asset names. The installed HTTP check matched the bundled
+module bytes in both editions.
+[Packaged resources](inventory/r5-packaged-diagram-resources.json).

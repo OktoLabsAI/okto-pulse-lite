@@ -666,6 +666,74 @@
           "sha256": "06254a7d9cac1a7f80a772a24e63082f21c17949b09e75783c256dba55d5f736"
         }
       }
+    },
+    "test_baseline:community:tests/test_task_review_currentness.py#test_review_rechecks_human_policy_changed_after_board_read": {
+      "authority": "M04/M08/R02",
+      "source_commit": "320d49a0e063c15383983b23b2f4780149f42997",
+      "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "baseline_node": "tests/test_task_review_currentness.py::test_review_rechecks_human_policy_changed_after_board_read",
+      "replacement_node": "tests/test_task_review_currentness.py::test_review_rechecks_board_policy_changed_after_initial_read",
+      "tested_git_blob": "fdff4adfe93e65ab56944d3ae21caa73b2272ec2",
+      "passed": [
+        "test_review_rechecks_board_policy_changed_after_initial_read"
+      ],
+      "observed_behavior": [
+        "Both editions reload the committed board policy after the first read under the review write boundary.",
+        "The Community baseline enforces actor separation. Lite persists the newly effective advisory warning and the real rejection.",
+        "Both suites preserve stale-subject rejection and required Task validation for direct completion."
+      ],
+      "baseline": {
+        "passed": [
+          "test_direct_done_preserves_required_task_validation[in_progress-bug]",
+          "test_direct_done_preserves_required_task_validation[in_progress-normal]",
+          "test_direct_done_preserves_required_task_validation[validation-bug]",
+          "test_direct_done_preserves_required_task_validation[validation-normal]",
+          "test_review_cannot_approve_subject_edited_in_another_semantic_session",
+          "test_review_rechecks_human_policy_changed_after_board_read"
+        ],
+        "file_sha256": "a3a31b3c3973c6c5dc99490a3af8fecea92b6821fb6a6c285440282d2ada6a98",
+        "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "artifacts": {
+          "exit.json": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-task-review-currentness/exit.json",
+            "sha256": "3b8256b80f7a4df6a985070b612ae4c51e87432ab67aa37174520f4b584fcdcd"
+          },
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-task-review-currentness/junit.xml",
+            "sha256": "7d8e078d686744ef776bb13e327a96e070e4a6ddc9000eb298385b6b52679f65"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/baseline-task-review-currentness/pytest.log",
+            "sha256": "1ea1a2126097aefcfaf3d0ccc2388e4d7a0392a64cf3319e22be8af27ff24c5a"
+          }
+        }
+      },
+      "lite": {
+        "passed": [
+          "test_direct_done_preserves_required_task_validation[in_progress-bug]",
+          "test_direct_done_preserves_required_task_validation[in_progress-normal]",
+          "test_direct_done_preserves_required_task_validation[validation-bug]",
+          "test_direct_done_preserves_required_task_validation[validation-normal]",
+          "test_review_cannot_approve_subject_edited_in_another_semantic_session",
+          "test_review_rechecks_board_policy_changed_after_initial_read"
+        ],
+        "file_sha256": "982874fd3cbab02b963777357450735a393fadf567d428200f5d0146049e9dee",
+        "source_commit": "320d49a0e063c15383983b23b2f4780149f42997",
+        "artifacts": {
+          "exit.json": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/lite-task-review-currentness/exit.json",
+            "sha256": "809c73a0f145cad4ce437dcf6e2c33c954162a119b0df128f4f4b07e2ed69eab"
+          },
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/lite-task-review-currentness/junit.xml",
+            "sha256": "01549a088144279198c7ef509162de69147947d71955b3b8a19b7b4ce6aac341"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/lite-task-review-currentness/pytest.log",
+            "sha256": "74b741c2b5bd608756e3642e90d5333383d83b9c5449d80c3910ce8c734d6e99"
+          }
+        }
+      }
     }
   },
   "pinned_contract_fixture_recheck": {

@@ -1347,6 +1347,10 @@ LITE_FILE_DELTAS = {
         "", "M01/A03/A04/A68/A92",
         "Reject changes to named KEEP declarations in changed pinned frontend modules.",
     ),
+    "scripts/verify_lite_frontend_resources.mjs": (
+        "", "M01/A03/A04/A68/A92",
+        "Verify packaged KEEP diagram modules after resolving generated chunk names and compare the committed evidence.",
+    ),
     "scripts/run_lite_pinned_acceptance.py": (
         "main, ScenarioRuns", "M01/A03/A68/A92",
         "Run the pinned acceptance selectors against the monorepo and retain per-scenario test reports.",
