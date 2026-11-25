@@ -48,7 +48,10 @@ The paired installed Chromium test opened the original Project Structure,
 Research decisions and Spec Decisions panels after restarting both runtimes.
 The structure view showed the linked Task and Code Evidence. The decision
 views showed the persisted predecessor, rationale and alternatives.
-[Paired captures](docs/CODE_INTELLIGENCE_PRESERVATION.md).
+The baseline UI inventory links seven declarations to the three tagged
+captures. The capture index verifies the original PNG digests.
+[Paired captures](docs/CODE_INTELLIGENCE_PRESERVATION.md) and
+[tagged UI bindings](inventory/ui-baseline-captures.json).
 
 The installed Chromium test verified separate recorded percentages and
 denominators alongside the existing Delivery views. It checked the reason

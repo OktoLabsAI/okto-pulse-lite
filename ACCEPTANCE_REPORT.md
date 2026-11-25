@@ -67,6 +67,15 @@ keyboard route and the REST readback of the same fixture content.
 A02 and A62 remain partial. A59 and A60 remain checkpoints.
 [Refinement detail evidence](inventory/r5-refinement-detail-visual-verification.json).
 
+The tagged UI census now binds 48 declarations to 32 screenshots. The
+seven added bindings cover the Spec Project Structure panel and its Task
+and Code Evidence references, the Refinement research decision ledger, and
+the Spec Decisions tab with a visible predecessor and rationale. All six
+images in the three installed Community and Lite pairs matched the digests
+recorded by the restart and readback check. A02 remains partial.
+[Tagged UI bindings](inventory/ui-baseline-captures.json) and
+[Brownfield and decision evidence](inventory/r5-brownfield-decision-verification.json).
+
 The pinned Community registry binds 168 models and 168 SQLite tables
 to source declarations. The domain inventory now includes the 166
 previously omitted declarations and records 2,250 columns, 276 foreign
@@ -3038,10 +3047,23 @@ and idempotency key in the cross-board rejection fixture. The two checklist
 projection cases granted the native read permission, and the omission case
 verified the projection with that permission absent. The index matched each
 collected parameter variant to its JUnit record and verified the executed test
-source against Git. A03 and A68 remain partial, and A92 remains pending. The
-inventory still has 519 test declarations without an evidence link.
+source against Git. This checkpoint left 519 test declarations without an
+evidence link.
 [Recheck provenance](inventory/r5-retained-pytest-rechecks.json) and
 [declaration results](inventory/r5-retained-pytest-rechecks.csv).
+
+Three further rechecks passed 245 cases across 177 declarations. They covered
+cognitive readiness, Core lifecycle and Bug evaluation, Grafx projection
+reconciliation, semantic Guidelines persistence, delivery evidence and
+currentness, batch delivery, and MCP hosting and transport. The R02
+semantic assessment replacement passed all four combinations of assessor
+identity and confidence. At the configured minimum, both identities retain
+attribution and idempotent replay. Below the minimum, both were refused
+without a persisted assessment, metric, finding or event. The inventory
+now has 341 test declarations without an evidence link. A03 and A68 remain
+partial, and A92 remains pending.
+[Recheck results](inventory/r5-retained-pytest-rechecks.csv) and
+[authorized replacement](inventory/r5-retained-test-replacements.json).
 
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes

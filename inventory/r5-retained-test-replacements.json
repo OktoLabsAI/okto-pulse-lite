@@ -380,5 +380,33 @@
         "reason": "R06/M08 preserve the active-scope check and include linked Task and Bug Cards alongside Test Cards."
       }
     }
+  },
+  "current_authorized_replays": {
+    "test_baseline:community:tests/test_native_semantic_admission.py#test_native_admission_refuses_invalid_assessment_before_evidence": {
+      "authority": "M03/M08/R02",
+      "source_commit": "63d045f1aafd9f21d0e6011a7c368306c75e269b",
+      "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "baseline_node": "tests/test_native_semantic_admission.py::test_native_admission_refuses_invalid_assessment_before_evidence",
+      "replacement_node": "tests/test_native_semantic_admission.py::test_native_admission_checks_confidence_and_preserves_assessor",
+      "tested_git_blob": "ccfa6854432cd875204c4920f0c4f3d53e10b716",
+      "tested_source_sha256_lf": "d330b2ad07e4f970295ba6e680373cb8f159cee0d6bbe08c8f75c0a3a4ef26d0",
+      "reason": "R02 removes mandatory assessor separation. At the configured minimum both assessor identities are admitted, attributed and replayable. Below that minimum both identities receive the typed rejection with the assessment, metrics, findings and event tables unchanged through commit.",
+      "passed": [
+        "test_native_admission_checks_confidence_and_preserves_assessor[at-minimum-different-assessor]",
+        "test_native_admission_checks_confidence_and_preserves_assessor[at-minimum-same-assessor]",
+        "test_native_admission_checks_confidence_and_preserves_assessor[below-minimum-different-assessor]",
+        "test_native_admission_checks_confidence_and_preserves_assessor[below-minimum-same-assessor]"
+      ],
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-semantic-admission-replacement/junit.xml",
+          "sha256": "5d1434892306c2b9d3a0c125c4ee9c9e2b1dfb01423eab6b3fca27c4a09f08c3"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-semantic-admission-replacement/pytest.log",
+          "sha256": "54057defa444730ef70ccfb70cdee1f5da2fb70c1b8236c8ffbcb9ac75c96441"
+        }
+      }
+    }
   }
 }

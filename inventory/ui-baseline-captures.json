@@ -45,6 +45,10 @@
     "refinement_detail_pair": {
       "report": "inventory/r5-refinement-detail-visual-verification.json",
       "commit_pointer": "/baseline/community_commit"
+    },
+    "brownfield_decisions": {
+      "report": "inventory/r5-brownfield-decision-verification.json",
+      "commit_pointer": "/baseline_community_commit"
     }
   },
   "entries": {
@@ -263,6 +267,41 @@
       "source": "refinement_detail_pair",
       "sha256_pointer": "/screenshots/baseline/mobile-preview-scrolled/sha256",
       "path_pointer": "/screenshots/baseline/mobile-preview-scrolled/path"
+    },
+    "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#ResearchDecisionPanel:ResearchDecisionPanel:525": {
+      "path": "output/playwright/r5-brownfield/baseline/research-decision-history.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1research-decision-history.png"
+    },
+    "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#ResearchDecisionTab:ResearchDecisionTab:1113": {
+      "path": "output/playwright/r5-brownfield/baseline/research-decision-history.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1research-decision-history.png"
+    },
+    "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTab:DecisionsTab:52": {
+      "path": "output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1spec-decision-supersedence.png"
+    },
+    "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56": {
+      "path": "output/playwright/r5-brownfield/baseline/spec-decision-supersedence.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1spec-decision-supersedence.png"
+    },
+    "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#NodeReferences::228": {
+      "path": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1brownfield-project-structure.png"
+    },
+    "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureTab:ProjectStructureTab:393": {
+      "path": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1brownfield-project-structure.png"
+    },
+    "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#ProjectStructureWorkspace::397": {
+      "path": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
+      "source": "brownfield_decisions",
+      "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1brownfield-project-structure.png"
     }
   }
 }
