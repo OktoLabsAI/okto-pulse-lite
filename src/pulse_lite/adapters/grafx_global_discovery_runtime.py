@@ -34,6 +34,7 @@ from pulse_lite.adapters.global_discovery_layout import (
 from pulse_lite.adapters.grafx_error_mapping import map_grafx_error
 from pulse_lite.adapters.grafx_global_recovery_batch import (
     UncommittedRecoveryBatchBudget,
+    create_recovery_board_batch,
     create_recovery_digest_batch,
 )
 from pulse_lite.adapters.grafx_global_discovery import (
@@ -502,6 +503,24 @@ class CommunityGrafxGlobalDiscoveryRuntime:
                 raise
             except Exception as exc:
                 mapped = map_grafx_error(exc, operation="upsert_decision_digest")
+                raise mapped from exc
+
+    def create_recovery_board_batch(self, rows: Sequence[Mapping[str, Any]]) -> None:
+        """Insert Board summaries only into an unpublished recovery generation."""
+        with self._lock:
+            try:
+                create_recovery_board_batch(self._database(), rows=rows, fence=self._fence)
+            except UncommittedRecoveryBatchBudget:
+                if len(rows) == 1:
+                    self.upsert_board_summary(**dict(rows[0]))
+                else:
+                    middle = len(rows) // 2
+                    self.create_recovery_board_batch(rows[:middle])
+                    self.create_recovery_board_batch(rows[middle:])
+            except GraphError:
+                raise
+            except Exception as exc:
+                mapped = map_grafx_error(exc, operation="global_recovery_batch")
                 raise mapped from exc
 
     def create_recovery_digest_batch(

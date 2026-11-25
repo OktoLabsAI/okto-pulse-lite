@@ -7,6 +7,7 @@ import pytest
 from test_grafx_global_discovery_providers import _DatabaseSlot, _runtime, _board_seed
 from core.kg.interfaces.graph_errors import GraphError
 from pulse_lite.adapters.grafx_global_recovery_batch import (
+    create_recovery_board_batch,
     create_recovery_digest_batch,
     RECOVERY_DIGEST_BATCH_SIZE,
 )
@@ -176,13 +177,14 @@ def test_materializer_uses_bounded_batches_instead_of_per_digest_commits(
     import pulse_lite.adapters.grafx_global_discovery_recovery as module
 
     runtime, database = candidate
-    seed = _board_seed("board", "s0")
+    seed = _board_seed("candidate-board", "s0")
     seed = replace(
         seed,
         digests=tuple(
             replace(seed.digests[0], original_node_id=f"s{i}") for i in range(5)
         ),
     )
+    monkeypatch.setattr(module, "RECOVERY_BOARD_BATCH_SIZE", 2)
     monkeypatch.setattr(module, "RECOVERY_DIGEST_BATCH_SIZE", 2)
     cls = transaction_type(database)
     original = cls.commit
@@ -198,10 +200,49 @@ def test_materializer_uses_bounded_batches_instead_of_per_digest_commits(
     recovery = CommunityGrafxGlobalDiscoveryRecovery(
         lambda: database.path, lambda _: database, lambda: None, lambda _: None
     )
-    recovery._materialize(runtime, (seed,), lambda: None)
+    boards = (seed, replace(seed, board_id="second", digests=()),
+              replace(seed, board_id="third", digests=()))
+    recovery._materialize(runtime, boards, lambda: None)
     assert counts(database) == (5, 5)
-    assert len(commits) == 4  # Board + ceil(5/2); formerly Board + 2*5 = 11.
+    observed = database.execute(
+        "MATCH (b:Board) RETURN b.board_id, b.decision_count ORDER BY b.board_id"
+    ).rows
+    assert observed == (("board", 0), ("candidate-board", 5), ("second", 0), ("third", 0))
+    assert len(commits) == 5  # Two Board batches and three digest batches.
     assert all(report.durable for report in commits)
+
+
+def _board_rows():
+    return tuple(
+        dict(board_id=identity, name=f"Name {identity}", summary=f"Summary {identity}",
+             summary_embedding=[1.0] + [0.0] * 383, decision_count=0,
+             synced_at="1970-01-01T00:00:00Z")
+        for identity in ("new-1", "new-2")
+    )
+
+
+def test_board_batch_rolls_back_when_the_commit_fence_is_lost(candidate):
+    _, database = candidate
+    rows = _board_rows()
+
+    def fence(phase):
+        if phase == "commit":
+            raise RuntimeError("lost board batch fence")
+
+    with pytest.raises(RuntimeError, match="lost board batch fence"):
+        create_recovery_board_batch(database, rows=rows, fence=fence)
+    assert database.execute("MATCH (b:Board) RETURN b.board_id").rows == (("board",),)
+
+
+def test_board_batch_refuses_existing_identity_and_leaves_no_prefix(candidate):
+    _, database = candidate
+    new, other = _board_rows()
+    with pytest.raises(GraphError) as error:
+        create_recovery_board_batch(
+            database, rows=(new, {**other, "board_id": "board"}), fence=lambda _: None,
+        )
+    assert error.value.details["reason"] == "existing_board_identity"
+    assert database.execute("MATCH (b:Board) RETURN b.board_id, b.name").rows == (("board", "Board"),)
 
 
 def test_failure_after_durable_prefix_never_promotes_or_changes_live(

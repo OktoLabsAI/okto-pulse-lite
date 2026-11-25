@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26228,
-    "MODIFY": 4342,
+    "KEEP": 26226,
+    "MODIFY": 4344,
     "REMOVE": 3
   },
   "surfaces": {
@@ -3585,13 +3585,13 @@
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_indexes.py": {
@@ -3609,7 +3609,7 @@
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_recovery_batch.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_graph_lifecycle.py": {
@@ -36840,13 +36840,13 @@
     "files:community:src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_global_indexes.py": {
@@ -36864,7 +36864,7 @@
     "files:community:src/okto_pulse/community/adapters/grafx_global_recovery_batch.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_graph_lifecycle.py": {
@@ -41111,9 +41111,9 @@
       ]
     },
     "files:community:tests/test_grafx_global_recovery_batch.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "files:community:tests/test_grafx_global_visibility_batching.py": {
@@ -85971,9 +85971,10 @@
       ]
     },
     "test_baseline:community:tests/test_grafx_global_recovery_batch.py#test_materializer_uses_bounded_batches_instead_of_per_digest_commits": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "tests/test_grafx_global_recovery_batch.py"
       ]
     },
     "test_baseline:community:tests/test_grafx_global_recovery_batch.py#test_native_many_groups_digests_and_links_in_one_commit": {

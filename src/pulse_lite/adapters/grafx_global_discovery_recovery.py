@@ -67,7 +67,10 @@ from pulse_lite.adapters.grafx_global_operational import (
     validate_plain_global_artifact,
 )
 from pulse_lite.adapters.grafx_schema_manifest import EMBEDDING_DIMENSION
-from pulse_lite.adapters.grafx_global_recovery_batch import RECOVERY_DIGEST_BATCH_SIZE
+from pulse_lite.adapters.grafx_global_recovery_batch import (
+    RECOVERY_BOARD_BATCH_SIZE,
+    RECOVERY_DIGEST_BATCH_SIZE,
+)
 
 CandidateDatabaseFactory = Callable[[Path], Database]
 SnapshotFingerprintProvider = Callable[[], str]
@@ -2269,34 +2272,36 @@ class CommunityGrafxGlobalDiscoveryRecovery:
         boards: tuple[GlobalDiscoveryBoardSeed, ...],
         call_fence: Callable[[], None],
     ) -> None:
-        for board in boards:
+        for start in range(0, len(boards), RECOVERY_BOARD_BATCH_SIZE):
+            chunk = boards[start:start + RECOVERY_BOARD_BATCH_SIZE]
             self._fence("recovery_materialize", call_fence)
-            runtime.upsert_board_summary(
-                board_id=board.board_id,
-                name=board.board_name or board.board_id,
-                summary=board.summary,
-                summary_embedding=_vector(board.summary_embedding),
-                decision_count=len(board.digests),
-                synced_at=_FIXED_TIMESTAMP,
-            )
-            ordered_digests = sorted(board.digests, key=lambda item: item.original_node_id)
-            for offset in range(0, len(ordered_digests), RECOVERY_DIGEST_BATCH_SIZE):
-                self._fence("recovery_materialize", call_fence)
-                rows = tuple({
-                    "digest_id": _digest_id(board.board_id, digest.original_node_id),
-                    "board_id": board.board_id,
-                    "original_node_id": digest.original_node_id,
-                    "title": digest.title,
-                    "summary": digest.summary,
-                    "node_type": digest.node_type,
-                    "graph_layer": digest.graph_layer,
-                    "embedding": _vector(digest.embedding),
-                    "created_at": _FIXED_TIMESTAMP,
-                } for digest in ordered_digests[offset:offset + RECOVERY_DIGEST_BATCH_SIZE])
-                runtime.create_recovery_digest_batch(
-                    board_id=board.board_id,
-                    rows=rows,
-                )
+            runtime.create_recovery_board_batch(tuple({
+                "board_id": board.board_id,
+                "name": board.board_name or board.board_id,
+                "summary": board.summary,
+                "summary_embedding": _vector(board.summary_embedding),
+                "decision_count": len(board.digests),
+                "synced_at": _FIXED_TIMESTAMP,
+            } for board in chunk))
+            for board in chunk:
+                ordered_digests = sorted(board.digests, key=lambda item: item.original_node_id)
+                for offset in range(0, len(ordered_digests), RECOVERY_DIGEST_BATCH_SIZE):
+                    self._fence("recovery_materialize", call_fence)
+                    rows = tuple({
+                        "digest_id": _digest_id(board.board_id, digest.original_node_id),
+                        "board_id": board.board_id,
+                        "original_node_id": digest.original_node_id,
+                        "title": digest.title,
+                        "summary": digest.summary,
+                        "node_type": digest.node_type,
+                        "graph_layer": digest.graph_layer,
+                        "embedding": _vector(digest.embedding),
+                        "created_at": _FIXED_TIMESTAMP,
+                    } for digest in ordered_digests[offset:offset + RECOVERY_DIGEST_BATCH_SIZE])
+                    runtime.create_recovery_digest_batch(
+                        board_id=board.board_id,
+                        rows=rows,
+                    )
 
     @staticmethod
     def _manifest_document(path: Path) -> dict[str, object]:

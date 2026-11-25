@@ -5,6 +5,7 @@ by the recovery coordinator; ordinary live outbox mutations retain their protoco
 """
 
 from collections.abc import Callable, Mapping, Sequence
+from contextlib import contextmanager
 from typing import Any
 
 from okto_grafx import Database
@@ -13,6 +14,7 @@ from core.kg.interfaces.graph_errors import GraphCapabilityUnavailable
 
 from pulse_lite.adapters.grafx_global_discovery import _validated_vector
 
+RECOVERY_BOARD_BATCH_SIZE = 128
 RECOVERY_DIGEST_BATCH_SIZE = 128
 
 
@@ -20,6 +22,11 @@ class UncommittedRecoveryBatchBudget(RuntimeError):
     """Internal signal: budget refusal before commit, with rollback completed."""
 
 
+_CREATE_BOARD = (
+    "CREATE (:Board {board_id: $board_id, name: $name, summary: $summary, "
+    "summary_embedding: $summary_embedding, topic_count: 0, entity_count: 0, "
+    "decision_count: $decision_count, last_sync_at: timestamp($synced_at)})"
+)
 _CREATE_DIGEST = (
     "CREATE (:DecisionDigest {id: $digest_id, board_id: $board_id, "
     "original_node_id: $original_node_id, title: $title, "
@@ -37,6 +44,79 @@ def _refuse(reason: str) -> GraphCapabilityUnavailable:
         "Global recovery candidate batch could not be verified.",
         details={"operation": "global_recovery_batch", "reason": reason},
     )
+
+
+@contextmanager
+def _recovery_transaction(database: Database, fence: Callable[[str], None]):
+    fence("recovery_materialize")
+    transaction = database.begin("write")
+    commit_started = False
+    try:
+        yield transaction
+        fence("commit")
+        commit_started = True
+        report = transaction.commit()
+        if report.durable is not True or report.wrote is not True:
+            raise _refuse("batch_commit_not_published")
+    except BaseException as failure:
+        rollback_completed = False
+        try:
+            if transaction.active:
+                transaction.rollback()
+            rollback_completed = True
+        except BaseException as cleanup_failure:
+            failure.add_note(
+                f"Recovery batch rollback also failed: {type(cleanup_failure).__name__}"
+            )
+        if (
+            not commit_started
+            and rollback_completed
+            and isinstance(
+                failure, (GrafxQueryBudgetExceeded, GrafxTransactionBudgetExceeded)
+            )
+        ):
+            raise UncommittedRecoveryBatchBudget(
+                "Recovery batch rolled back before commit"
+            ) from failure
+        raise
+
+
+def create_recovery_board_batch(
+    database: Database,
+    *,
+    rows: Sequence[Mapping[str, Any]],
+    fence: Callable[[str], None],
+) -> None:
+    """Insert one bounded group of Board summaries into the private candidate."""
+    if not rows:
+        return
+    if len(rows) > RECOVERY_BOARD_BATCH_SIZE:
+        raise _refuse("batch_size_exceeded")
+    ids = [row["board_id"] for row in rows]
+    if len(set(ids)) != len(ids):
+        raise _refuse("batch_identity_collision")
+
+    def admitted_rows():
+        for row in rows:
+            fence("recovery_materialize")
+            yield {
+                **row,
+                "summary_embedding": _validated_vector(
+                    database, row["summary_embedding"], space="board_summary_idx",
+                    operation="global_recovery_batch",
+                ),
+            }
+
+    match = "MATCH (b:Board) WHERE b.board_id IN $ids RETURN b.board_id"
+    with _recovery_transaction(database, fence) as transaction:
+        if transaction.execute(match, {"ids": ids}).rows:
+            raise _refuse("existing_board_identity")
+        result = transaction.executemany(_CREATE_BOARD, admitted_rows())
+        if result.statements != len(rows):
+            raise _refuse("batch_statement_count_mismatch")
+        written = transaction.execute(match, {"ids": ids}).rows
+        if len(written) != len(ids) or {row[0] for row in written} != set(ids):
+            raise _refuse("batch_board_count_mismatch")
 
 
 def create_recovery_digest_batch(
@@ -87,10 +167,7 @@ def create_recovery_digest_batch(
                 {"board_id": board_id, "digest_id": row["digest_id"]} if links else row
             )
 
-    fence("recovery_materialize")
-    transaction = database.begin("write")
-    commit_started = False
-    try:
+    with _recovery_transaction(database, fence) as transaction:
         if transaction.execute(
             "MATCH (b:Board {board_id: $board_id}) RETURN b.board_id",
             {"board_id": board_id},
@@ -113,29 +190,3 @@ def create_recovery_digest_batch(
         ).rows
         if len(observed) != len(ids) or {row[0] for row in observed} != set(ids):
             raise _refuse("batch_endpoint_count_mismatch")
-        fence("commit")
-        commit_started = True
-        report = transaction.commit()
-        if report.durable is not True or report.wrote is not True:
-            raise _refuse("batch_commit_not_published")
-    except BaseException as failure:
-        rollback_completed = False
-        try:
-            if transaction.active:
-                transaction.rollback()
-            rollback_completed = True
-        except BaseException as cleanup_failure:
-            failure.add_note(
-                f"Recovery batch rollback also failed: {type(cleanup_failure).__name__}"
-            )
-        if (
-            not commit_started
-            and rollback_completed
-            and isinstance(
-                failure, (GrafxQueryBudgetExceeded, GrafxTransactionBudgetExceeded)
-            )
-        ):
-            raise UncommittedRecoveryBatchBudget(
-                "Recovery batch rolled back before commit"
-            ) from failure
-        raise

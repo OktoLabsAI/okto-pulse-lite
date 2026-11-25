@@ -332,6 +332,7 @@ CORE_RELOCATED_SOURCE_TESTS = {
 
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_grafx_global_recovery_batch.py": {"test_materializer_uses_bounded_batches_instead_of_per_digest_commits"},
     "tests/test_global_discovery_recovery_installed_e2e.py": {
         "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
         "test_installed_grafx_candidate_materializes_board_and_global_routes",
@@ -2677,6 +2678,10 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py"): ("M01/M11", "Materialize private Global Discovery Board summaries in bounded Grafx transactions with the existing writer fence and full generation validation."),
+    ("community", "src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py"): ("M01/M11", "Materialize private Global Discovery Board summaries in bounded Grafx transactions with the existing writer fence and full generation validation."),
+    ("community", "src/okto_pulse/community/adapters/grafx_global_recovery_batch.py"): ("M01/M11", "Materialize private Global Discovery Board summaries in bounded Grafx transactions with the existing writer fence and full generation validation."),
+    ("community", "tests/test_grafx_global_recovery_batch.py"): ("M01/M11", "Verify Board and digest batching, stable projections and failure atomicity on the native Grafx candidate."),
     ("core", "scripts/run_kg_tick_once.py"): (
         "M01/M11/M12/A66", "Run the native graph tick against initialized Lite storage and hold the serving lock through cleanup.",
     ),
