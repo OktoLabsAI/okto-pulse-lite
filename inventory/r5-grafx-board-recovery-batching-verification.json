@@ -21,6 +21,20 @@
     "artifact": {
       "path": "D:/tmp/r5-igr/timed-out-generation-readback.json",
       "sha256": "4a6633aa24aff3f930f2dc861915154aaeea343f9b9c3548aed84c525029efad"
+    },
+    "completed_suite": {
+      "outcomes": {
+        "passed": 6,
+        "failed": 2
+      },
+      "failed_cases": {
+        "test_installed_internal_recovery_and_public_dlq_retirement": "The attempt hit its 600-second budget before publishing.",
+        "test_installed_hard_kill_at_building_is_adopted_charged_and_completes": "The preceding wheel did not reach the test gate before its observation deadline."
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/community-d2b0f953-global-recovery/junit.xml",
+        "sha256": "d686db60854971d76111bc9dbd514f19c41551401937dc43e19ae7d6337c2baf"
+      }
     }
   },
   "after": {
@@ -77,6 +91,40 @@
   "installed_retry": {
     "source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
     "scope": "All eight retained variants on the single rebuilt Lite wheel",
-    "results": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery"
+    "results": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery",
+    "first_cutover": {
+      "source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+      "installed_wheel_sha256": "cfe31c271eca29a04467aa02b975918681769c46e7120254b5a2a19dcaea91b7",
+      "boards": 1500,
+      "digests": 0,
+      "active_elapsed_ms": 197077,
+      "attempt_budget_ms": 600000,
+      "fence_loss_injected": true,
+      "terminal_state": "partial",
+      "terminal_reason": "recovery_physical_reconciliation_pending",
+      "artifacts": {
+        "fence": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/first-cutover-snapshot/fence.json",
+          "sha256": "987418c36d987718632bc48d0b654440e459bc232d8026c9600bb53eef205ed0"
+        },
+        "pointer": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/first-cutover-snapshot/pointer.json",
+          "sha256": "dbc36261343210990c540780b2410fbe3ea36ca0c1df64dde9af727fd88b7706"
+        },
+        "manifest": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/first-cutover-snapshot/manifest.json",
+          "sha256": "317df4c5d24b94af63865fbed35ffb77bfd397f9f18f30387cd65c57628b18c2"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/first-cutover-snapshot/terminal.json",
+          "sha256": "d523f746c0313b0dd9b249ae1d038f8ed6cc5f84ad858b3acdb64bc4a968fb98"
+        }
+      },
+      "checkpoint": {
+        "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/first-cutover-checkpoint.json",
+        "sha256": "533d13282ade09fee2c16c7b5a5225236c49e58e81b867a776be714e51c4be4b"
+      },
+      "scope": "The first 1,500-board installed cutover and the expected partial outcome after the test released the writer lease."
+    }
   }
 }
