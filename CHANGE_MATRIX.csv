@@ -8518,7 +8518,7 @@ files:core:src/okto_pulse/core/testing/__init__.py,core,src/okto_pulse/core/test
 files:core:src/okto_pulse/core/testing/fake_saas_relational.py,core,src/okto_pulse/core/testing/fake_saas_relational.py,,MODIFY,M01/K17,Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.
 files:core:src/okto_pulse/core/testing/fake_saas_uow.py,core,src/okto_pulse/core/testing/fake_saas_uow.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:tests/analytics_native_cases.py,core,tests/analytics_native_cases.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/conftest.py,core,tests/conftest.py,,MODIFY,M01/K17,Resolve the Core suite source directory from its retained upstream/core harness.
+files:core:tests/conftest.py,core,tests/conftest.py,,MODIFY,M01/K17,Resolve the retained Core harness and reset its Resource Gate adapter before and after every case.
 files:core:tests/coordination_fakes.py,core,tests/coordination_fakes.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/delivery_contribution_cases.py,core,tests/delivery_contribution_cases.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/delivery_evidence_testing.py,core,tests/delivery_evidence_testing.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -8730,7 +8730,7 @@ files:core:tests/test_bug_workflow_remediation.py,core,tests/test_bug_workflow_r
 files:core:tests/test_business_rule_inherited_coverage.py,core,tests/test_business_rule_inherited_coverage.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_c10_topic_group_count_contract.py,core,tests/test_c10_topic_group_count_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_c11_mcp_pagination_goldens.py,core,tests/test_c11_mcp_pagination_goldens.py,,MODIFY,M03/M08,Exercise active Card filters and retain explicit access to archived history.
-files:core:tests/test_c11_repository_checkout_resolution.py,core,tests/test_c11_repository_checkout_resolution.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_c11_repository_checkout_resolution.py,core,tests/test_c11_repository_checkout_resolution.py,,MODIFY,M01/K17,Drain the spawned child result before joining its process and preserve paired-checkout path assertions.
 files:core:tests/test_c7_card_page_item_schema.py,core,tests/test_c7_card_page_item_schema.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_c8_graph_transaction_before_images.py,core,tests/test_c8_graph_transaction_before_images.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_c8_relational_projection_worker.py,core,tests/test_c8_relational_projection_worker.py,,KEEP,DEFAULT KEEP,Baseline preservation

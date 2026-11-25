@@ -1833,6 +1833,28 @@
       "review": "Inspect the relocated authentication source and require the child import to come from that source tree.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/conftest.py",
+      "candidate_path": "upstream/core/tests/conftest.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "89ac16d7e878000a63ce72eb0761239351b7b0a1",
+      "candidate_blob": "205fac4559eff716d794aa2e23eb4a0419e2897a",
+      "review": "Resolve the retained Core harness and reset its Resource Gate adapter before and after every case.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_c11_repository_checkout_resolution.py",
+      "candidate_path": "upstream/core/tests/test_c11_repository_checkout_resolution.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "f40b2ffa628305e5e0b7661b1914b289dac7153f",
+      "candidate_blob": "eb0be84f2700091ba48b5ad6282143c5a1f25c5b",
+      "review": "Drain the spawned child result before joining its process and preserve paired-checkout path assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

@@ -3136,7 +3136,7 @@ controls confirming that the reader refuses incomplete persisted items.
 
 Five lineage and resource coverage cases failed during the frozen Core suite.
 Their three modules passed all 28 cases in isolation at both the frozen and
-current revisions. The full-suite interaction remains open.
+current revisions. The ordered reproduction below identifies the interaction.
 [Lineage and resource coverage countercheck](inventory/r5-retained-pytest-execution.json#resource_lineage_isolated_countercheck).
 
 The distribution README now lists 19 public MCP tools and eight resources.
@@ -3147,6 +3147,17 @@ relocated source, and the SaaS test double rejects three unsupported
 operations through the existing port. Seventeen Core tests and four
 Community documentation tests passed.
 [MCP catalog and architecture evidence](inventory/r5-retained-pytest-execution.json#readme_public_mcp_and_saas_boundary_retest).
+
+The frozen Core run recorded 15,649 passes, 151 failures, one error and
+18 skips. Its launcher exited after the child identified by the checkout
+test was stopped. The retest now reads the large result before joining that
+child and passed all 17 selected checkout and boundary cases.
+
+A Card REST case left its Resource Gate adapter registered for later tests.
+Running it before the lineage group reproduced all five full-suite
+failures. Resetting the test adapter around each case yielded 29 passes
+in the same order and 109 passes in the expanded group.
+[Frozen Core and harness retests](inventory/r5-retained-pytest-execution.json#frozen_core_full_suite_and_harness_retests).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

@@ -2742,5 +2742,122 @@
       "upstream/core/tests/test_s03_auth_boundary.py": "d80ba1aacb7dfb16b3f0f5928c724f0d6237af65be625a4f8c3ab30e156edf47"
     },
     "scope": "The relocated static guards now read the active package. The candidate host catalog is listed over the MCP protocol without opening a transaction. The SaaS test double conforms to the existing interface and refuses operations it does not implement."
+  },
+  "frozen_core_full_suite_and_harness_retests": {
+    "full_frozen_core": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "runner_exit": 1,
+      "tests": 15819,
+      "failures": 151,
+      "errors": 1,
+      "skipped": 18,
+      "passed": 15649,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/junit.xml",
+        "sha256": "4cb9d689c0b853da8e8a12c3de90c81395e80bc287642b2e6d47fb4e74ee596f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/pytest.log",
+        "sha256": "4722046e7935d136b3fe58f5d69f3e68e87e60388a273a1546a85ee0b3f72273"
+      },
+      "runner_result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/core-layout-corrected-full/result.json",
+        "sha256": "98c4cdc562328590836f565e6d490ead0fc9afa8bbe532c4d24d23eb20f17ddd"
+      },
+      "scope": "Core tests selected by the full runner, excluding the e2e and stress markers. Two cases were deselected.",
+      "top_failure_modules": {
+        "upstream.core.tests.test_r3_imp1_create_spec_effective": 12,
+        "upstream.core.tests.test_add_test_scenario_structured": 8,
+        "upstream.core.tests.test_af24_rest_mcp_parity": 5,
+        "upstream.core.tests.test_kg_r1_imp1": 5,
+        "upstream.core.tests.test_learning_closeout_characterization": 4,
+        "upstream.core.tests.test_link_task_dispatcher": 4,
+        "upstream.core.tests.test_card_knowledge_mcp": 3,
+        "upstream.core.tests.test_f3_done_spec_admission": 3,
+        "upstream.core.tests.test_r5_imp5_technical_blockers_and_metric": 3,
+        "upstream.core.tests.test_task_rejected_lifecycle_core": 3,
+        "upstream.core.tests.test_effective_knowledge_write_projection_order": 2,
+        "upstream.core.tests.test_evidence_v2_gate_integration": 2
+      },
+      "runner_cleanup": {
+        "orphan_pid": 15024,
+        "pytest_pid": 28768,
+        "test_case": "test_c11_activation_removes_legacy_roots_from_parent_and_child_paths",
+        "operation": "The JUnit failure identified the unjoined child. It was stopped after pytest had emitted its terminal report so the launcher could exit and attest both hashes."
+      }
+    },
+    "replay_source_parent": "0b148276e4054d5b87596ceefb30ce5d33ec9b77",
+    "provider_leak_reproduction": {
+      "tests": 29,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 24,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-repro/junit.xml",
+        "sha256": "8620018380a5dadc894183ea4e332ff84772bbe0e9dee4fd32edb71ff4989fd8"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-repro/pytest.log",
+        "sha256": "2e966d2d7ea15c28a8803bb9ed3e82e046fdf9c5f558e0ca4ed0bcf2e5911bb7"
+      },
+      "failed_cases": [
+        "test_lineage_counts_label_raw_vs_effective",
+        "test_ts_0143209c_spec_context_kb_single_prefix_after_two_hops",
+        "test_ts_3c459332_spec_context_lineage_counts_unambiguous",
+        "test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks",
+        "test_resource_gate_copied_card_kb_source_covers_spec_kb_by_origin"
+      ]
+    },
+    "same_order_after_isolation": {
+      "tests": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 29,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-verified/junit.xml",
+        "sha256": "326f6026cd7a0d55e5aa77c610fa39ce4919ff1009e7533d8fc1d3d96cfc4c09"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-leak-verified/pytest.log",
+        "sha256": "fcfbdbe7e7542dac9dd94c74f5598b44f2a3bd6a12bf43446a81c33090419d12"
+      }
+    },
+    "expanded_isolation": {
+      "tests": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 109,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-isolation-expanded/junit.xml",
+        "sha256": "38d65c1feb89b429f85681916d1c23d624942c51cecbc4f20c02ea9dbf71a46c"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/resource-gate-adapter-isolation-expanded/pytest.log",
+        "sha256": "6a3c7519b43b1c22b86014b616381501119894b016da655f57c16fa4778d3010"
+      }
+    },
+    "large_spawn_result_retest": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 17,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/checkout-spawn-queue-retest/junit.xml",
+        "sha256": "c0688df64ad78d085e1a39b4461e3d1ee4d44ddf334173d9fa3c48a94f4b0801"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/checkout-spawn-queue-retest/pytest.log",
+        "sha256": "4528e04bf640c33f8ee33357eb4d4df4baa20a72284152bd96311fcc762edefa"
+      }
+    },
+    "tested_sources_normalized_sha256": {
+      "upstream/core/tests/conftest.py": "47d101f16e4a68bf863d2bc028fb6a36ebabc0f3c4c940d7e700963bc138eedd",
+      "upstream/core/tests/test_c11_repository_checkout_resolution.py": "eec2da07f934e81d908ff9a24015d45214b94d34572b6c071fa4444cfca1295d"
+    },
+    "scope": "Fixture and harness tests only. The full frozen Core proof does not certify the current candidate."
   }
 }

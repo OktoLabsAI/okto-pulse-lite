@@ -2574,6 +2574,15 @@ def _register_test_unit_of_work_factory():
 
 
 @pytest.fixture(autouse=True)
+def _isolate_test_resource_gate_adapter():
+    """Provide the Core test adapter before each case installs any override."""
+    register_resource_gate_adapter_factory(TestSqlAlchemyResourceGateAdapter)
+    try:
+        yield
+    finally:
+        register_resource_gate_adapter_factory(TestSqlAlchemyResourceGateAdapter)
+
+@pytest.fixture(autouse=True)
 def _register_test_relational_application_adapter():
     """Compose the test-only relational application adapter explicitly."""
 

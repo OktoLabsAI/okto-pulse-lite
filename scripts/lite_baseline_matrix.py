@@ -4586,6 +4586,14 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.",
     ),
+    "files:core:tests/conftest.py": (
+        "M01/K17",
+        "Resolve the retained Core harness and reset its Resource Gate adapter before and after every case.",
+    ),
+    "files:core:tests/test_c11_repository_checkout_resolution.py": (
+        "M01/K17",
+        "Drain the spawned child result before joining its process and preserve paired-checkout path assertions.",
+    ),
     "files:core:tests/test_f02_uow_session_boundary.py": (
         "M01/K17",
         "Require a complete real scan and verify refusal of missing sources and forbidden session references.",

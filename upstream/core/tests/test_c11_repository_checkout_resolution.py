@@ -216,12 +216,17 @@ def test_c11_activation_removes_legacy_roots_from_parent_and_child_paths(
         "community",
     )
 
+    retained_paths = [
+        str(workspace / f"extra-{index:02d}-{'path-' * 14}")
+        for index in range(64)
+    ]
     monkeypatch.setattr(
         sys,
         "path",
         [
             str(legacy_core / "src"),
             str(legacy_community / "src"),
+            *retained_paths,
             *sys.path,
         ],
     )
@@ -252,16 +257,25 @@ def test_c11_activation_removes_legacy_roots_from_parent_and_child_paths(
     context = multiprocessing.get_context("spawn")
     queue = context.Queue()
     process = context.Process(target=probe.capture, args=(queue,))
-    process.start()
-    process.join(timeout=20)
-    assert process.exitcode == 0
-    child = queue.get(timeout=5)
-    queue.close()
+    try:
+        process.start()
+        # Drain the result before waiting for the child's Queue feeder to
+        # finish. A full-suite sys.path can exceed the Windows pipe buffer.
+        child = queue.get(timeout=20)
+        process.join(timeout=5)
+        assert process.exitcode == 0
+    finally:
+        if process.is_alive():
+            process.terminate()
+            process.join(timeout=5)
+        queue.close()
+        process.close()
+        sys.modules.pop(probe_module, None)
 
     assert tuple(child["sys_path"][:2]) == expected
+    assert all(path in child["sys_path"] for path in retained_paths)
     assert "okto_labs_pulse_" not in os.pathsep.join(child["sys_path"])
     assert "okto_labs_pulse_" not in child["pythonpath"]
-    sys.modules.pop(probe_module, None)
 
 
 def test_c11_labs_activation_removes_stale_hyphenated_roots(
