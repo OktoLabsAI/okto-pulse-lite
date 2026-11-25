@@ -243,6 +243,18 @@ remain partial. A92 remains pending.
 [Declaration comparison](inventory/r5-pinned-declaration-results.csv) and
 [verification scope](inventory/r5-source-preservation-verification.json).
 
+The lifecycle review reconciled 26 more declaration differences with the
+approved deltas. It covers native Spec Validation from Review, the frozen
+Checklist, lint and Guidelines scope, advisory reviewer separation, and
+completion previews. The original readiness test assumed that Review
+preceded validation. Its updated cases verify that Review can be ready to
+conclude, and that the projection gives the submit action only to authorized
+callers. The corrected Core selection passed 263 cases and the Community
+selection passed 115. The OpenAPI comparison verified the three affected
+schema declarations and preserved their required fields. The declaration
+audit still has 43 KEEP differences to review.
+[Lifecycle declaration review](inventory/r5-lifecycle-declaration-review.json).
+
 The CI job now fetches both pinned upstream tags and runs the Git file
 audit in strict mode. A clean shallow checkout fetched both tags and passed
 the inventory and file checks on the committed candidate. Three isolated

@@ -1,0 +1,497 @@
+{
+  "product_source_commit": "7823f37a2b820d4190d90c54ddbce7990f757b44",
+  "pinned_core_and_community": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "reviewed_declarations": {
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+      "baseline_blob": "2ffbd50d74a74394c11156f5ce986e7e7004c6ac",
+      "baseline_line": "104",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+      "candidate_blob": "39fe71174c749bcf5841d4284ba0369572ef482a",
+      "candidate_line": "105"
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_lifecycle_plan": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+      "baseline_blob": "2ffbd50d74a74394c11156f5ce986e7e7004c6ac",
+      "baseline_line": "182",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+      "candidate_blob": "39fe71174c749bcf5841d4284ba0369572ef482a",
+      "candidate_line": "183"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase": {
+      "authority": "M03/M05/M07/M08/R05/R06",
+      "justification": "Preview native admission for direct Spec starts and apply current-scope completion and Bug regression evidence.",
+      "baseline_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+      "baseline_line": "440",
+      "candidate_path": "src/core/application/use_cases/allowed_transitions.py",
+      "candidate_blob": "a6c0fc5d3381083db9f130f36bce723a2d5460e4",
+      "candidate_line": "440"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._bug_regression_blocked_reason": {
+      "authority": "M07/M08/R06",
+      "justification": "Preview severity-scoped Bug regression from current scenario results and retain the linked Test Card and amendment paths.",
+      "baseline_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+      "baseline_line": "915",
+      "candidate_path": "src/core/application/use_cases/allowed_transitions.py",
+      "candidate_blob": "a6c0fc5d3381083db9f130f36bce723a2d5460e4",
+      "candidate_line": "917"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._card_blocked_reason": {
+      "authority": "M05/M07/M08/R05/R06",
+      "justification": "Preview Lite scope completion with the saved Board policy and preserve dependency, regression and Resource gates.",
+      "baseline_blob": "d900b71747f999ecdab2e9a71bee49b6443440d1",
+      "baseline_line": "1122",
+      "candidate_path": "src/core/application/use_cases/allowed_transitions.py",
+      "candidate_blob": "a6c0fc5d3381083db9f130f36bce723a2d5460e4",
+      "candidate_line": "1125"
+    },
+    "domain:core:src/okto_pulse/core/domain/permissions.py#_VALIDATOR_TRANSITION_GRANTS@902": {
+      "authority": "M03/M08/R01/R04",
+      "justification": "Add Review to Validated to the retained Validator profile for the new native validation entry state.",
+      "baseline_blob": "79b0a6c6a7e6c36af6cb6b5d5d29e36819c3c100",
+      "baseline_line": "902",
+      "candidate_path": "src/core/domain/permissions.py",
+      "candidate_blob": "20756d563aef6657b0f4d6e7ce175adb40db5157",
+      "candidate_line": "902"
+    },
+    "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+      "baseline_blob": "7d66218f3166ae0b4d8f9eaec32ba958686b23fd",
+      "baseline_line": "190",
+      "candidate_path": "src/core/domain/quality_assessment_lifecycle.py",
+      "candidate_blob": "0b1d0cf4d51e62fdb55581ea5305facfee9b1c2e",
+      "candidate_line": "190"
+    },
+    "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition.__post_init__": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+      "baseline_blob": "7d66218f3166ae0b4d8f9eaec32ba958686b23fd",
+      "baseline_line": "198",
+      "candidate_path": "src/core/domain/quality_assessment_lifecycle.py",
+      "candidate_blob": "0b1d0cf4d51e62fdb55581ea5305facfee9b1c2e",
+      "candidate_line": "198"
+    },
+    "domain:core:src/okto_pulse/core/domain/spec_dependency.py#transition_starts_spec_execution": {
+      "authority": "M03/M08/K05",
+      "justification": "Treat direct Review starts and Done reopens as execution starts for the native dependency fence.",
+      "baseline_blob": "f2efc1da652a815810b9dcae39ee841f8045d1f8",
+      "baseline_line": "432",
+      "candidate_path": "src/core/domain/spec_dependency.py",
+      "candidate_blob": "cd5d0d1eef231f59925d93653c2784ef3cd0620c",
+      "candidate_line": "480"
+    },
+    "domain:core:src/okto_pulse/core/domain/validation_cycle.py#RequirementLintPreflight": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Admit Requirement Lint preflight in Review while preserving the ruleset, edition and digest constraints.",
+      "baseline_blob": "b6a6dc462c21de1eb7fe70acc3642ffb0da47cd6",
+      "baseline_line": "801",
+      "candidate_path": "src/core/domain/validation_cycle.py",
+      "candidate_blob": "e48becd1092fa594411d7d73b897ca99543f254f",
+      "candidate_line": "802"
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#BoardSettings": {
+      "authority": "M03/M04/M14/R02",
+      "justification": "Default to same-author answers and advisory reviewer separation. Preserve the settings fields and the legacy stored values.",
+      "baseline_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "baseline_line": "4429",
+      "candidate_path": "src/core/models/schemas.py",
+      "candidate_blob": "ef551e7d1da160296e43aff65dd7cdbd5a512aa1",
+      "candidate_line": "4429"
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#CardMove": {
+      "authority": "M05/M08/R05",
+      "justification": "Document optional execution-report fields while preserving their types and native completion policies.",
+      "baseline_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "baseline_line": "3404",
+      "candidate_path": "src/core/models/schemas.py",
+      "candidate_blob": "ef551e7d1da160296e43aff65dd7cdbd5a512aa1",
+      "candidate_line": "3404"
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#SpecValidationConclusionResponse": {
+      "authority": "M03/M08/R01",
+      "justification": "Return Review for an unpromoted validation result while preserving the Approved and Validated status values.",
+      "baseline_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "baseline_line": "4157",
+      "candidate_path": "src/core/models/schemas.py",
+      "candidate_blob": "ef551e7d1da160296e43aff65dd7cdbd5a512aa1",
+      "candidate_line": "4157"
+    },
+    "domain:core:src/okto_pulse/core/services/code_traceability_gate.py#phases_for_transition": {
+      "authority": "M03/M08/A1-07",
+      "justification": "Run the original evidence phases on direct Refinement completion and Spec start. Preserve both Card phases.",
+      "baseline_blob": "1cf3b25bb951ab8522ffe04a8d5adf00a8678221",
+      "baseline_line": "965",
+      "candidate_path": "src/core/services/code_traceability_gate.py",
+      "candidate_blob": "e7696722d1480398d70062eeed5b589692d9e0db",
+      "candidate_line": "965"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._get_validation_cycles_in_session": {
+      "authority": "M02/M03/M08/R01",
+      "justification": "Read validation progress and remaining actions from Review using the same persisted checks and fences as Approved.",
+      "baseline_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+      "baseline_line": "1629",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+      "candidate_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+      "candidate_line": "1689"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._spec_checks": {
+      "authority": "M01/M02",
+      "justification": "Reuse the same persisted check projection in the authorized REST and Lite context reads.",
+      "baseline_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+      "baseline_line": "2412",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+      "candidate_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+      "candidate_line": "2452"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._spec_cycle": {
+      "authority": "M02/M03/M08/R01",
+      "justification": "Read validation progress and remaining actions from Review using the same persisted checks and fences as Approved.",
+      "baseline_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+      "baseline_line": "2032",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+      "candidate_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+      "candidate_line": "2093"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.has": {
+      "authority": "M02/M14",
+      "justification": "Honor the caller's native permission predicate when projecting planning and validation fields.",
+      "baseline_blob": "ed75a2e14a3941270bad065c0b7725a089a01c87",
+      "baseline_line": "127",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+      "candidate_blob": "c6879b100eff96673eb4309fda737ab98cabda7e",
+      "candidate_line": "128"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationUseCase.execute": {
+      "authority": "M02/K15",
+      "justification": "Let the Lite transition writer commit validation and its replay outcome together. Preserve the default native commit.",
+      "baseline_blob": "4b036c0ac504dae33b070ecaae3e9842a93467ed",
+      "baseline_line": "258",
+      "candidate_path": "src/core/application/use_cases/submit_spec_validation.py",
+      "candidate_blob": "494a4aef1b780b0f76895e92416de79a3de1aabc",
+      "candidate_line": "258"
+    },
+    "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#build_spec_validation_summary": {
+      "authority": "M03/M08/R01",
+      "justification": "Project Review as eligible for conclusion after the native prerequisites pass. Keep conclusion authorization explicit.",
+      "baseline_blob": "990104c2c7031b40e6d0310d05ef355b11ce709e",
+      "baseline_line": "117",
+      "candidate_path": "src/core/domain/spec_planning_readiness.py",
+      "candidate_blob": "b8260ca2d0381a01df58f1718f9f44bfcd079399",
+      "candidate_line": "117"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_gate_readiness": {
+      "authority": "M03/M08/R01",
+      "justification": "Apply configured validation and Checklist readiness in Review and preserve the typed gate diagnosis for the requested transition.",
+      "baseline_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+      "baseline_line": "615",
+      "candidate_path": "src/core/services/gate_contracts.py",
+      "candidate_blob": "3ce24d5a0a8a9f245fdad2847a8fb41d1dcf3a02",
+      "candidate_line": "623"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_validation_gate_error": {
+      "authority": "M03/M08/R01",
+      "justification": "Apply configured validation and Checklist readiness in Review and preserve the typed gate diagnosis for the requested transition.",
+      "baseline_blob": "2574df34558bf81fe20e82ee619d9f9daba0a421",
+      "baseline_line": "128",
+      "candidate_path": "src/core/services/gate_contracts.py",
+      "candidate_blob": "3ce24d5a0a8a9f245fdad2847a8fb41d1dcf3a02",
+      "candidate_line": "128"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.submit_spec_validation": {
+      "authority": "M03/M08/R01",
+      "justification": "Admit native Spec Validation directly from Review with the existing revision checks and deterministic gates.",
+      "baseline_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+      "baseline_line": "12297",
+      "candidate_path": "src/core/services/main.py",
+      "candidate_blob": "1e909ced5b701ed47f7a0e43a06b22284682d4e9",
+      "candidate_line": "12464"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/reviewer_separation.py#evaluate_decision_reviewer_separation": {
+      "authority": "M03/M04/R02",
+      "justification": "Interpret legacy enforcement as advisory and retain conflict attribution, policy source and the off mode.",
+      "baseline_blob": "b9301ddba3760a9450cfb804e0e36948f10ef62b",
+      "baseline_line": "104",
+      "candidate_path": "src/core/services/reviewer_separation.py",
+      "candidate_blob": "7d6cdf580fe276487fa8122671e2d75410e99477",
+      "candidate_line": "106"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/reviewer_separation.py#evaluate_reviewer_separation": {
+      "authority": "M03/M04/R02",
+      "justification": "Interpret legacy enforcement as advisory and retain conflict attribution, policy source and the off mode.",
+      "baseline_blob": "b9301ddba3760a9450cfb804e0e36948f10ef62b",
+      "baseline_line": "44",
+      "candidate_path": "src/core/services/reviewer_separation.py",
+      "candidate_blob": "7d6cdf580fe276487fa8122671e2d75410e99477",
+      "candidate_line": "46"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/reviewer_separation.py#resolve_reviewer_separation_mode": {
+      "authority": "M03/M04/R02",
+      "justification": "Interpret legacy enforcement as advisory and retain conflict attribution, policy source and the off mode.",
+      "baseline_blob": "b9301ddba3760a9450cfb804e0e36948f10ef62b",
+      "baseline_line": "30",
+      "candidate_path": "src/core/services/reviewer_separation.py",
+      "candidate_blob": "7d6cdf580fe276487fa8122671e2d75410e99477",
+      "candidate_line": "30"
+    }
+  },
+  "revision_of_retained_test": {
+    "path": "upstream/core/tests/test_spec_planning_readiness.py",
+    "source_sha256_lf": "38acf91572bff8faf0e01a979b2bfdd14389fbdd3a00260c933a91cc9afa14a4",
+    "source_git_blob": "a4a32e05666110ade7665eb71d41fc381c078691",
+    "reason": "Review may be ready to conclude without being validated. The read projection supplies a submission action only when the caller is authorized.",
+    "matrix_authority": "M03/M08/R01"
+  },
+  "pytest": {
+    "core_baseline_fixture_reproduction": {
+      "passed": 261,
+      "failed": 1,
+      "failing_case": "upstream.core.tests.test_spec_planning_readiness::test_prevalidation_status_never_becomes_validated_from_green_components[review]",
+      "artifacts": {
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-native-gate-lifecycle-core/junit.xml",
+          "sha256": "787107a0cdf7a458cf04ae4f12e3369f5db103451d6be51d9d8d6e816c6c3a22"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-native-gate-lifecycle-core/pytest.log",
+          "sha256": "15933e34609410d297e410978a65f809aac4cf54e69f115d0b5865c000767bb2"
+        }
+      }
+    },
+    "core_corrected_fixture": {
+      "passed": 69,
+      "artifacts": {
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-spec-planning-readiness-retested/junit.xml",
+          "sha256": "3627290c79a5b5fbfba4aa9cba1de7c40a374f141907664a5e2c5de237161238"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-spec-planning-readiness-retested/pytest.log",
+          "sha256": "d87180199b7840f3fc30859d84cc030af31cfc05502121a5edd945c427a02cfb"
+        }
+      }
+    },
+    "core_unique_current_cases_by_module": {
+      "upstream.core.tests.test_quality_assessment_lifecycle": 19,
+      "upstream.core.tests.test_spec_validation_composition": 83,
+      "upstream.core.tests.test_code_traceability_gate": 17,
+      "upstream.core.tests.test_task_reviewer_separation": 46,
+      "upstream.core.tests.test_allowed_transitions_mutation_parity_regressions": 29,
+      "upstream.core.tests.test_spec_planning_readiness": 69
+    },
+    "core_unique_passed": 263,
+    "community": {
+      "passed": 115,
+      "cases_by_module": {
+        "tests.test_single_agent_spec_execution": 4,
+        "tests.test_spec_planning_policy_parity": 31,
+        "tests.test_spec_planning_lint_parity": 26,
+        "tests.test_lite_mcp_allowed_transitions": 1,
+        "tests.test_validation_cycle_native_schema": 1,
+        "tests.test_sqlalchemy_validation_cycle": 52
+      },
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-native-gate-lifecycle-community/junit.xml",
+          "sha256": "697b1e6fbc5beb49a4975cadf4fecd9c5f6d4e767cdcd456422bbe5b20a4617b"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-native-gate-lifecycle-community/pytest.log",
+          "sha256": "9c645ce6e203e9b7433a6d327eac0f8c43827e1654f027a850e9c0ac2c3288e6"
+        }
+      }
+    },
+    "current_unique_passed": 378
+  },
+  "schema_diff": {
+    "baseline_openapi_sha256": "9f4ee0ee0e9ca9fc53c14dec93e74e73185908f5913a8c6473a70765ef451856",
+    "schemas": {
+      "BoardSettings": {
+        "property_count": 43,
+        "required_fields": [],
+        "changes": {
+          "allow_agent_self_answering": {
+            "baseline": {
+              "type": "boolean",
+              "title": "Allow Agent Self Answering",
+              "default": false
+            },
+            "candidate": {
+              "type": "boolean",
+              "title": "Allow Agent Self Answering",
+              "default": true
+            }
+          },
+          "reviewer_separation_mode": {
+            "baseline": {
+              "type": "string",
+              "enum": [
+                "off",
+                "warn",
+                "enforce"
+              ],
+              "title": "Reviewer Separation Mode",
+              "default": "enforce"
+            },
+            "candidate": {
+              "type": "string",
+              "enum": [
+                "off",
+                "warn",
+                "enforce"
+              ],
+              "title": "Reviewer Separation Mode",
+              "default": "warn"
+            }
+          }
+        }
+      },
+      "CardMove": {
+        "property_count": 14,
+        "required_fields": [
+          "status"
+        ],
+        "changes": {
+          "completeness": {
+            "baseline": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness",
+              "description": "0-100: quanto do trabalho planejado foi implementado (obrigatorio em validation/done)."
+            },
+            "candidate": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness",
+              "description": "0-100: quanto do trabalho planejado foi implementado, quando houver relatorio de execucao."
+            }
+          },
+          "completeness_justification": {
+            "baseline": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness Justification",
+              "description": "Justificativa para o score de completeness (obrigatorio em validation/done)."
+            },
+            "candidate": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Completeness Justification",
+              "description": "Justificativa para a pontuacao de completude do relatorio de execucao."
+            }
+          },
+          "conclusion": {
+            "baseline": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Conclusion",
+              "description": "Resumo obrigatorio ao mover para 'validation' ou 'done': o que foi feito, arquivos, decisoes e testes."
+            },
+            "candidate": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Conclusion",
+              "description": "Resumo do relatorio de execucao ao mover para 'validation' ou 'done'."
+            }
+          }
+        }
+      },
+      "SpecValidationConclusionResponse": {
+        "property_count": 8,
+        "required_fields": [
+          "validation_id",
+          "validation_edition",
+          "is_current",
+          "outcome",
+          "spec_status",
+          "planning_result",
+          "decomposition_ids",
+          "planning_blockers"
+        ],
+        "changes": {
+          "spec_status": {
+            "baseline": {
+              "type": "string",
+              "enum": [
+                "approved",
+                "validated"
+              ],
+              "title": "Spec Status"
+            },
+            "candidate": {
+              "type": "string",
+              "enum": [
+                "review",
+                "approved",
+                "validated"
+              ],
+              "title": "Spec Status"
+            }
+          }
+        }
+      }
+    }
+  },
+  "execution_start_native_statuses": [
+    "review",
+    "validated",
+    "done"
+  ],
+  "legacy_reviewer_mode_resolution": {
+    "enforce": [
+      "warn",
+      "legacy_board_settings"
+    ],
+    "off": [
+      "off",
+      "board_settings"
+    ],
+    "unspecified": [
+      "warn",
+      "board_default"
+    ]
+  },
+  "unreviewed_keep_domain_and_gate_deltas": 43,
+  "preservation_scope": "Native Spec validation entry and currentness, board-configured lint and Guideline policy, read and write isolation, authorized same-actor review, constrained Bug regression, and schema fields inspected in the named assertions and test suites."
+}

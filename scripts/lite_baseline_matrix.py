@@ -4526,6 +4526,86 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    **dict.fromkeys((
+        "files:core:tests/test_spec_planning_readiness.py",
+        "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components",
+        "test_baseline:core:tests/test_spec_planning_readiness.py#test_ready_to_conclude_does_not_grant_action_permission",
+    ), (
+        "M03/M08/R01",
+        "Check readiness and separate submission authorization from Review and Approved while preserving the prevalidation invariant.",
+    )),
+    "domain:core:src/okto_pulse/core/domain/spec_dependency.py#transition_starts_spec_execution": (
+        "M03/M08/K05", "Treat direct Review starts and Done reopens as execution starts for the native dependency fence.",
+    ),
+    "domain:core:src/okto_pulse/core/models/schemas.py#SpecValidationConclusionResponse": (
+        "M03/M08/R01", "Return Review for an unpromoted validation result while preserving the Approved and Validated status values.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationUseCase.execute": (
+        "M02/K15", "Let the Lite transition writer commit validation and its replay outcome together. Preserve the default native commit.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#build_spec_validation_summary": (
+        "M03/M08/R01", "Project Review as eligible for conclusion after the native prerequisites pass. Keep conclusion authorization explicit.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_gate_readiness",
+        "gate_candidates:core:src/okto_pulse/core/services/gate_contracts.py#spec_validation_gate_error",
+    ), (
+        "M03/M08/R01", "Apply configured validation and Checklist readiness in Review and preserve the typed gate diagnosis for the requested transition.",
+    )),
+    "gate_candidates:core:src/okto_pulse/core/services/main.py#SpecService.submit_spec_validation": (
+        "M03/M08/R01", "Admit native Spec Validation directly from Review with the existing revision checks and deterministic gates.",
+    ),
+    **dict.fromkeys((
+        "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition",
+        "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition.__post_init__",
+        "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle",
+        "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_lifecycle_plan",
+    ), (
+        "M03/M08/R01/A1-06", "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+    )),
+    "domain:core:src/okto_pulse/core/domain/permissions.py#_VALIDATOR_TRANSITION_GRANTS@902": (
+        "M03/M08/R01/R04", "Add Review to Validated to the retained Validator profile for the new native validation entry state.",
+    ),
+    "domain:core:src/okto_pulse/core/models/schemas.py#BoardSettings": (
+        "M03/M04/M14/R02", "Default to same-author answers and advisory reviewer separation. Preserve the settings fields and the legacy stored values.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:core:src/okto_pulse/core/services/reviewer_separation.py#evaluate_decision_reviewer_separation",
+        "gate_candidates:core:src/okto_pulse/core/services/reviewer_separation.py#evaluate_reviewer_separation",
+        "gate_candidates:core:src/okto_pulse/core/services/reviewer_separation.py#resolve_reviewer_separation_mode",
+    ), (
+        "M03/M04/R02", "Interpret legacy enforcement as advisory and retain conflict attribution, policy source and the off mode.",
+    )),
+    "domain:core:src/okto_pulse/core/models/schemas.py#CardMove": (
+        "M05/M08/R05", "Document optional execution-report fields while preserving their types and native completion policies.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase": (
+        "M03/M05/M07/M08/R05/R06", "Preview native admission for direct Spec starts and apply current-scope completion and Bug regression evidence.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._bug_regression_blocked_reason": (
+        "M07/M08/R06", "Preview severity-scoped Bug regression from current scenario results and retain the linked Test Card and amendment paths.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/allowed_transitions.py#ListAllowedTransitionsUseCase._card_blocked_reason": (
+        "M05/M07/M08/R05/R06", "Preview Lite scope completion with the saved Board policy and preserve dependency, regression and Resource gates.",
+    ),
+    "domain:core:src/okto_pulse/core/services/code_traceability_gate.py#phases_for_transition": (
+        "M03/M08/A1-07", "Run the original evidence phases on direct Refinement completion and Spec start. Preserve both Card phases.",
+    ),
+    "domain:core:src/okto_pulse/core/domain/validation_cycle.py#RequirementLintPreflight": (
+        "M03/M08/R01/A1-06", "Admit Requirement Lint preflight in Review while preserving the ruleset, edition and digest constraints.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._get_validation_cycles_in_session",
+        "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._spec_cycle",
+    ), (
+        "M02/M03/M08/R01", "Read validation progress and remaining actions from Review using the same persisted checks and fences as Approved.",
+    )),
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#CommunitySqlAlchemyValidationCycleReader._spec_checks": (
+        "M01/M02", "Reuse the same persisted check projection in the authorized REST and Lite context reads.",
+    ),
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.has": (
+        "M02/M14", "Honor the caller's native permission predicate when projecting planning and validation fields.",
+    ),
     "domain:core:src/okto_pulse/core/services/story_permissions.py#status_value": (
         "M01",
         "Move the status serializer to Core domain and retain the original service import.",

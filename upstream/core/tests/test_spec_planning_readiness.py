@@ -357,17 +357,26 @@ async def test_previous_missing_or_failed_result_cannot_validate(outcome, editio
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("status", ["draft", "review", "cancelled"])
-async def test_prevalidation_status_never_becomes_validated_from_green_components(status):
+@pytest.mark.parametrize(
+    ("status", "verdict"),
+    [
+        pytest.param("draft", "not_validated", id="draft"),
+        pytest.param("review", "ready_to_conclude", id="review"),
+        pytest.param("cancelled", "not_validated", id="cancelled"),
+    ],
+)
+async def test_prevalidation_status_never_becomes_validated_from_green_components(status, verdict):
     summary = summary_for(await read_spec_planning_readiness(**rig()), subject_status=status)
-    assert summary.verdict == "not_validated" and summary.next_action is None
+    assert summary.verdict == verdict
+    assert summary.next_action is None
 
 
 @pytest.mark.asyncio
-async def test_ready_to_conclude_does_not_grant_action_permission():
+@pytest.mark.parametrize("status", ["review", "approved"])
+async def test_ready_to_conclude_does_not_grant_action_permission(status):
     planning = await read_spec_planning_readiness(**rig())
-    denied = summary_for(planning, subject_status="approved")
-    allowed = summary_for(planning, subject_status="approved", can_conclude=True)
+    denied = summary_for(planning, subject_status=status)
+    allowed = summary_for(planning, subject_status=status, can_conclude=True)
     assert denied.verdict == allowed.verdict == "ready_to_conclude"
     assert denied.next_action is None
     assert allowed.next_action == "submit_spec_validation"
