@@ -1395,6 +1395,17 @@
       "candidate_mode": "100644"
     },
     {
+      "id": "files:community:tests/test_native_target_overlap_projection.py",
+      "candidate_path": "tests/test_native_target_overlap_projection.py",
+      "authority": "M01/M08",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "c7c12cd1f725f7c9130df3f81d46e09e15e9faa2",
+      "candidate_blob": "46a782bec9c1aa16ad6cd13a5a693ad3d44f54d6",
+      "review": "Verify the saved Board overlap policy across native Card-start evaluation and REST and public MCP transports.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:community:tests/test_code_traceability_kg_rebuild_e2e.py",
       "candidate_path": "tests/test_code_traceability_kg_rebuild_e2e.py",
       "authority": "M01/K17",

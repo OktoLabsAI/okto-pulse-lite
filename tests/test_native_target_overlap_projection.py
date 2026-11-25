@@ -1,29 +1,50 @@
-"""KG-16/24: current overlap must disappear when its attested basis disappears."""
+"""Qualify current overlap projection and the Board's Card-start policy."""
+from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 
+from fastmcp import Client
 import pytest
 from sqlalchemy import insert, select, update
 
 from core.application.processors.consolidation import ConsolidationProcessor
+from core.application.use_cases.base import ActorContext
+from core.domain.code_traceability import CodeTraceabilitySubjectType, DeliveryContext
+from core.domain.enums import CardStatus, SpecStatus
+from core.domain.guideline_policy import PolicyEntityType
+from core.domain.quality_canonicalization import canonical_sha256
+from core.domain.realm import RealmScope
 from core.ports.code_traceability import TargetOverlapQuery
+from core.ports.permission_policy import registered_permission_flags
+from core.services.main import evaluate_code_traceability_transition
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from pulse_lite.adapters.sqlalchemy_models import Base, Card, Spec, ConsolidationQueue
+from pulse_lite.adapters.sqlalchemy_models import Base, Board, Card, Spec, ConsolidationQueue
+from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
+from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 from test_projection_materialized_parity import materialize, relationship_set
 from test_skb3_semantic_guideline_persistence import semantic_relational_application_adapter  # noqa: F401
+from test_spec_planning_lint_parity import composition_client, db_factory  # noqa: F401
+from test_spec_validation_native_gate import USER_ID
 
 
-async def seed_overlapping_targets(factory, *, now=None):
+async def seed_overlapping_targets(
+    factory, *, now=None, board_id="board", spec_id="spec", peer_status="done",
+    delivery_context=DeliveryContext.BROWNFIELD,
+):
     now = now or datetime.now(timezone.utc)
     tables = Base.metadata.tables
     async with factory() as session:
-        await seed_complete_traceability_source(session, board_id="board",
-            spec_id="spec", card_id="card", requirement_id="fr_one",
-            include_parents=False, now=now, link_spec_version=2)
-        (await session.get(Spec, "spec")).version = 2
-        session.add(Card(id="card-2", board_id="board", spec_id="spec", title="Other Card",
-            status="done", card_type="normal", created_by="owner",
-            test_scenario_ids=[], conclusions=[{"summary": "Completed"}]))
+        spec = await session.get(Spec, spec_id)
+        await seed_complete_traceability_source(session, board_id=board_id,
+            spec_id=spec_id, card_id="card", requirement_id="fr_one",
+            include_parents=False, now=now, link_spec_version=spec.version + 1,
+            delivery_context=delivery_context)
+        spec.version += 1
+        source_card = await session.get(Card, "card")
+        session.add(Card(id="card-2", board_id=board_id, spec_id=spec_id, title="Other Card",
+            status=peer_status, card_type="normal", created_by=source_card.created_by,
+            test_scenario_ids=[], conclusions=[{"summary": "Completed"}] if peer_status == "done" else []))
         await session.flush()
 
         async def one(name):
@@ -58,6 +79,145 @@ async def seed_overlapping_targets(factory, *, now=None):
             .where(tables["implementation_targets"].c.id == "target-2")
             .values(current_resolution_id="resolution-2"))
         await session.commit()
+
+
+@pytest.mark.asyncio
+async def test_board_overlap_policy_blocks_only_while_the_other_card_is_active(
+    composition_client, db_factory,
+):
+    client, spec_id, _ = composition_client
+    now = datetime.now(timezone.utc)
+    async with db_factory.begin() as db:
+        spec = await db.get(Spec, spec_id)
+        board_id = spec.board_id
+        delivery_context = DeliveryContext(spec.delivery_context)
+        spec.status = SpecStatus.IN_PROGRESS
+        spec.functional_requirements = [{
+            "id": "fr_one", "title": "Update the shared module",
+            "text": "The same module is the declared target of the two Cards.",
+            "linked_task_ids": ["card", "card-2"],
+        }]
+        db.add(Card(
+            id="card", board_id=board_id, spec_id=spec_id, title="Active Card",
+            status=CardStatus.IN_PROGRESS, created_by=USER_ID,
+        ))
+    await seed_overlapping_targets(
+        db_factory, now=now, board_id=board_id, spec_id=spec_id, peer_status="not_started",
+        delivery_context=delivery_context,
+    )
+    card_id = "card-2"
+    async with db_factory.begin() as db:
+        await db.execute(insert(Base.metadata.tables["implementation_target_spec_links"]).values(
+            id="target-spec-link-2", target_id="target-2", spec_id=spec_id,
+            entity_type="functional_requirement", entity_id="fr_one", created_by=USER_ID,
+            created_at=now + timedelta(seconds=4),
+        ))
+        await CommunitySqlAlchemySemanticGuidelineAssessment(db).record_semantic_subject_mutation(
+            board_id=board_id, entity_type=PolicyEntityType.CARD, subject_id=card_id,
+            actor_id=USER_ID, idempotency_key="overlap-fixture",
+            request_digest=canonical_sha256({"fixture": "overlap-fixture"}), changed_at=now,
+        )
+
+    board_route = f"/api/v1/boards/{board_id}"
+    move_route = f"/api/v1/cards/{card_id}/move"
+    gate_code = "implementation_overlap_blocking"
+    actor = ActorContext(
+        USER_ID, "mcp", actor_kind="agent", board_id=board_id,
+        realm_scope=RealmScope.local(), permissions=registered_permission_flags(),
+    )
+
+    async def resolve_actor(requested_board):
+        return actor if requested_board == board_id else None
+
+    @asynccontextmanager
+    async def open_uow(actor):
+        async with db_factory() as db, CommunityUnitOfWork(
+            db, actor=actor, realm_scope=RealmScope.local(),
+        ) as uow:
+            yield uow
+
+    def rest_preview():
+        response = client.get(f"{board_route}/allowed-transitions", params={
+            "entity_type": "card", "entity_id": card_id,
+        })
+        assert response.status_code == 200, response.text
+        return next(edge for edge in response.json()["allowed_transitions"]
+                    if edge["to_status"] == "in_progress")
+
+    async with Client(build_lite_mcp_host(resolve_actor, open_uow)) as mcp:
+        async def current_gate():
+            response = await mcp.call_tool_mcp("pulse_next", {
+                "board_id": board_id, "target_type": "task", "target_id": card_id,
+            })
+            assert not response.isError, response.content
+            guide = response.structuredContent
+            gate = next(gate for gate in guide["gates"] if gate["id"].startswith("card.in_progress."))
+            assert gate["scope"] == {"type": "task", "id": card_id}
+            assert gate["revision"] == guide["revision"]
+            return guide, gate
+
+        async def start(guide, request_id):
+            return await mcp.call_tool_mcp("pulse_transition", {
+                "board_id": board_id, "entity_ref": {"type": "task", "id": card_id},
+                "action": "start", "request_id": request_id,
+                "expected_revision": guide["transition_revision"],
+            })
+
+        for mode in ("off", "warn", "block_parallel"):
+            blocking = mode == "block_parallel"
+            policy = {"mode": "blocking", "target_resolution": "required_current_receipt",
+                      "overlap_policy": mode}
+            patched = client.patch(board_route, json={"settings": {"code_traceability": policy}})
+            assert patched.status_code == 200, patched.text
+            async with db_factory() as db:
+                board, card = await db.get(Board, board_id), await db.get(Card, card_id)
+                assert policy.items() <= board.settings["code_traceability"].items()
+                assert card.status is CardStatus.NOT_STARTED
+                overlaps = await CommunitySqlAlchemyCodeTraceabilityStore(db).overlap_report(
+                    TargetOverlapQuery(board_id=board_id, card_id=card_id),
+                )
+                overlap, = overlaps
+                assert overlap.severity.value == "high"
+                assert (overlap.target_a_id, overlap.target_b_id) == ("target-1", "target-2")
+                assert overlap.acknowledgement is None
+                result = await evaluate_code_traceability_transition(
+                    db, board=board, subject=card, subject_type=CodeTraceabilitySubjectType.CARD,
+                    from_status="not_started", to_status="in_progress",
+                )
+                assert result.receipt_currentness == {"receipt-2": "current"}
+                assert result.allowed is not blocking
+                assert [blocker.code for blocker in result.blockers] == ([gate_code] if blocking else [])
+                if blocking:
+                    assert result.blockers[0].details["other_card_id"] == "card"
+                    assert result.blockers[0].details["target_ids"] == ["target-1", "target-2"]
+
+            guide, gate = await current_gate()
+            assert policy.items() <= guide["policy"]["code_traceability"].items()
+            assert gate["result"] == ("fail" if blocking else "pass")
+            assert bool(rest_preview()["blocked_reason"]) is blocking
+
+        assert gate["evaluation_reason"] == rest_preview()["blocked_reason"]
+        assert gate["evaluation_reason"].startswith(f"{gate_code}:")
+        assert "transition:in_progress" not in guide["next_actions"]
+        rejection = await start(guide, "overlap-blocked")
+        assert rejection.isError
+        assert rejection.structuredContent["error"]["details"]["reason"] == gate_code
+        rest_rejection = client.post(move_route, json={"status": "in_progress"})
+        assert rest_rejection.status_code == 409, rest_rejection.text
+        assert rest_rejection.json()["detail"]["code"] == gate_code, rest_rejection.text
+
+        async with db_factory.begin() as db:
+            assert (await db.get(Card, card_id)).status is CardStatus.NOT_STARTED
+            (await db.get(Card, "card")).status = CardStatus.DONE
+        guide, gate = await current_gate()
+        assert guide["policy"]["code_traceability"]["overlap_policy"] == "block_parallel"
+        assert gate["result"] == "pass"
+        assert not rest_preview()["blocked_reason"]
+        moved = await start(guide, "overlap-peer-done")
+        assert not moved.isError, moved.content
+        assert moved.structuredContent["state"] == "in_progress"
+        async with db_factory() as db:
+            assert (await db.get(Card, card_id)).status is CardStatus.IN_PROGRESS
 
 
 @pytest.mark.asyncio

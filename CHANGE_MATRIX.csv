@@ -6844,7 +6844,7 @@ files:community:tests/test_native_shared_checkout_resume.py,community,tests/test
 files:community:tests/test_native_spec_relationship_parity.py,community,tests/test_native_spec_relationship_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_target_evidence_projection.py,community,tests/test_native_target_evidence_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_target_overlap_parity.py,community,tests/test_native_target_overlap_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_native_target_overlap_projection.py,community,tests/test_native_target_overlap_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_native_target_overlap_projection.py,community,tests/test_native_target_overlap_projection.py,,MODIFY,M01/M08,Verify the saved Board overlap policy across native Card-start evaluation and REST and public MCP transports.
 files:community:tests/test_native_traceability_rebuild_parity.py,community,tests/test_native_traceability_rebuild_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_native_verification_applicability.py,community,tests/test_native_verification_applicability.py,,MODIFY,K15/K17/A1-05,Reserve and publish native current proof while verifying that a fresh signature for an older scenario cannot satisfy the revised scope.
 files:community:tests/test_native_verification_context.py,community,tests/test_native_verification_context.py,,MODIFY,K15/K17/A1-04/A1-05,Reserve and publish native verification before checking inherited and promoted obligations. Publish the native readiness generation for the browser and verify association replay and partial coverage across REST and MCP.

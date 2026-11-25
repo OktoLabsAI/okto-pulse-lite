@@ -4699,6 +4699,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M03/M04/M08/R01/A1-06",
         "Use the registered relational adapter in the shared REST fixture that exercises both native Spec validation paths and Card moves.",
     ),
+    "files:community:tests/test_native_target_overlap_projection.py": (
+        "M01/M08",
+        "Verify the saved Board overlap policy across native Card-start evaluation and REST and public MCP transports.",
+    ),
     "files:community:tests/test_code_traceability_kg_rebuild_e2e.py": (
         "M01/K17",
         "Seed committed and worktree traceability receipts with native capabilities, canonical profiles and content digests.",

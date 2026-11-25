@@ -603,5 +603,121 @@
         "sha256": "6dbebd26363343a9a36ee9f3d834391468cf30a2cdb9f36cd6316ceeab3257b6"
       }
     }
+  },
+  "overlap_policy_gate_verification": {
+    "test_parent_commit": "4db997a0",
+    "test_source": "tests/test_native_target_overlap_projection.py",
+    "test_source_sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d",
+    "test_case": "test_board_overlap_policy_blocks_only_while_the_other_card_is_active",
+    "scope": "Board Settings and Card transition REST routes, native Code Traceability evaluation and public Lite MCP over SQLite.",
+    "fixture": {
+      "card_to_start": "card-2",
+      "other_card": "card",
+      "target_ids": [
+        "target-1",
+        "target-2"
+      ],
+      "overlap_severity": "high",
+      "shared_path": "src/module.py",
+      "acknowledged": false,
+      "target_resolution": "required_current_receipt",
+      "receipt_currentness": "current"
+    },
+    "trials": [
+      {
+        "overlap_policy": "off",
+        "other_card_state": "in_progress",
+        "public_gate_result": "pass"
+      },
+      {
+        "overlap_policy": "warn",
+        "other_card_state": "in_progress",
+        "public_gate_result": "pass"
+      },
+      {
+        "overlap_policy": "block_parallel",
+        "other_card_state": "in_progress",
+        "public_gate_result": "fail",
+        "typed_reason": "implementation_overlap_blocking",
+        "rest_status": 409
+      },
+      {
+        "overlap_policy": "block_parallel",
+        "other_card_state": "done",
+        "public_gate_result": "pass",
+        "persisted_card_state_after_mcp_start": "in_progress"
+      }
+    ],
+    "checks": [
+      "Each policy was read from a fresh SQLite session and shown by pulse_next.",
+      "The native overlap report retained the same high-severity pair under every policy while the other Card was active.",
+      "Native evaluation named the overlapping peer and pair of targets. The REST preview and public guide showed the same blocking explanation.",
+      "The blocked guide omitted the start action. Both mutation transports returned the same typed reason and SQLite retained not_started.",
+      "The fixture set the other Card to done. The saved policy stayed block_parallel, both previews allowed the start and pulse_transition persisted in_progress."
+    ],
+    "focused_source": {
+      "tests": 1,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-focused-final/junit.xml",
+        "sha256": "5c15e1b7d0c02b0f2757fe46b0625cd97fd069c770876230915890d5ac73a01e"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-focused-final/pytest.log",
+        "sha256": "fff2ab49ad1a93a07a4a8f767fe14fb84a774eaaad2da5c5ad22c7f759ef36e1"
+      }
+    },
+    "overlap_persistence_source": {
+      "tests": 14,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 14,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-relational-coverage/junit.xml",
+        "sha256": "3467c66bbfb7b02021a2ffcd476fc64f9851cb9977e64700f07037d5aff6eaaf"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-relational-coverage/pytest.log",
+        "sha256": "f41db757746207134be7aea6891cbe54f32251d053e29b23cf4ea936d03f88a1"
+      }
+    },
+    "retained_graph_check": {
+      "initial_run": {
+        "tests": 6,
+        "errors": 0,
+        "failures": 2,
+        "skipped": 0,
+        "passed": 4,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-runtime-cas/junit.xml",
+          "sha256": "cf00573393810f986f9075ae7de7b8e034f3796470b7f6eb59fa8ba09da9a9f2"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-runtime-cas/pytest.log",
+          "sha256": "777dfb050aca5afb518a0d3cdfac574ac54bd6d14e5e459829389a0f1b67b76b"
+        }
+      },
+      "initial_run_scope": "The new case initially failed on a missing fixture timestamp. A separate retained case failed closed at the graph health deadline.",
+      "isolation_control_source_commit": "4db997a0",
+      "original_retained_case_in_isolation": {
+        "tests": 1,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-retained-control-isolated/junit.xml",
+          "sha256": "891184ee64c8e61d16c4ddf8791cb601c0197e3393aafc56d013b5d90a2a24c2"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-retained-control-isolated/pytest.log",
+          "sha256": "519bf3f77edba83ac460aedc4cd6af3989f0f6d6c3d0a2b92a8c8910c3cc302d"
+        }
+      }
+    }
   }
 }

@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26356,
-    "MODIFY": 4201,
+    "KEEP": 26355,
+    "MODIFY": 4202,
     "REMOVE": 3
   },
   "surfaces": {
@@ -31606,8 +31606,10 @@
       "evidence": []
     },
     "files:community:tests/test_native_target_overlap_projection.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "files:community:tests/test_native_traceability_rebuild_parity.py": {
       "disposition": "KEEP",

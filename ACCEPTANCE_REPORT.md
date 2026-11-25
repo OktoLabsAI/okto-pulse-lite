@@ -2349,6 +2349,19 @@ start with `code_investigation_unavailable`. The Task stayed in
 Aggregate A16 remains partial.
 [Observed workspace state policy evidence](inventory/r5-board-traceability-mode-verification.json#observed_state_gate_verification).
 
+The Board overlap policy was checked with two Cards targeting the same
+file. `off` and `warn` allowed the second Card to start. With
+`block_parallel` saved, native evaluation identified both targets, the
+public guide and REST preview gave the same reason, and both mutation
+transports returned `implementation_overlap_blocking`. SQLite retained
+`not_started`. After the fixture set the first Card to Done, REST and
+MCP reported the start was available under the same saved policy, and
+`pulse_transition` persisted `in_progress`. The focused source case
+and 14 overlap persistence cases passed. An initial combined run also
+hit a graph health deadline in a retained projection case. The original
+case passed in isolation. Aggregate A16 remains partial.
+[Overlap policy runtime evidence](inventory/r5-board-traceability-mode-verification.json#overlap_policy_gate_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across
