@@ -37,6 +37,7 @@ from sqlalchemy_test_unit_of_work import SQLAlchemyUnitOfWork
 from core.runtime_registry import resolve_unit_of_work_factory
 from core.models import BoardCreate, IdeationMove
 from core.domain.realm import LOCAL_REALM_ID
+from core.domain.spec_planning import SpecPlanningManifest
 from core.domain.human_validation_cycle import (
     LifecycleTransitionConflictError,
 )
@@ -46,6 +47,7 @@ from core.services import BoardService
 from core.services.board_governance import BoardGovernanceService
 from core.services.main import AmbiguityGateError
 from core.services.resource_gate import ResourceGateError
+from spec_planning_fixtures import manifest_payload
 
 from fastapi import HTTPException
 
@@ -430,6 +432,7 @@ async def test_mcp_move_ideation_preserves_resource_gate_code(db_factory, _stub_
 @pytest.mark.asyncio
 async def test_mcp_submit_spec_validation_missing_spec_envelope(db_factory, _stub_auth):
     board_id = _id("board")
+    spec_id = "missing-spec-09"
     async with db_factory() as db:
         db.add(Board(id=board_id, name="Inbound09", owner_id=USER_ID, settings={}))
         await db.commit()
@@ -437,10 +440,14 @@ async def test_mcp_submit_spec_validation_missing_spec_envelope(db_factory, _stu
     result = await _call_tool(
         "okto_pulse_submit_spec_validation",
         board_id=board_id,
-        spec_id="missing-spec-09",
+        spec_id=spec_id,
+        idempotency_key="missing-spec-09",
         expected_validation_edition=1,
         expected_spec_version=1,
         expected_head_revision=0,
+        expected_planning_manifest=SpecPlanningManifest.model_validate(
+            manifest_payload(spec_id, board_id)
+        ),
         confidence=95,
         confidence_justification="high evaluator confidence",
         clarity=95,

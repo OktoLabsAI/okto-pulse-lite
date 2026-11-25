@@ -157,7 +157,7 @@ async def test_done_spec_blocks_normal_content_without_writes(operation, monkeyp
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("old_status,target", (
-    (CardStatus.NOT_STARTED, CardStatus.STARTED), (CardStatus.STARTED, CardStatus.IN_PROGRESS),
+    (CardStatus.NOT_STARTED, CardStatus.IN_PROGRESS),
     (CardStatus.ON_HOLD, CardStatus.IN_PROGRESS), (CardStatus.DONE, CardStatus.IN_PROGRESS),
 ))
 async def test_done_spec_execution_preview_matches_mutation(old_status, target):
@@ -199,7 +199,6 @@ async def test_done_spec_normal_card_keeps_collaboration_and_reads():
     from core.models.schemas import QACreate, QAAnswer, CommentCreate
     from core.ports.application_persistence import get_application_persistence_port
     from core.services.main import QAService, CommentService
-    from core.services.board_governance import QASelfAnsweringNotAllowedError
 
     suffix = uuid4().hex[:8]
     board_id, spec_id, card_id, owner = f"board-{suffix}", f"spec-{suffix}", f"card-{suffix}", "f3-owner"
@@ -210,12 +209,15 @@ async def test_done_spec_normal_card_keeps_collaboration_and_reads():
         await db.commit()
         qa, comments = QAService(db), CommentService(db)
         question = await qa.create_question(card_id, owner, QACreate(question="Historical clarification?"))
+        followup = await qa.create_question(card_id, owner, QACreate(question="Independent clarification?"))
         comment = await comments.create_comment(card_id, owner, CommentCreate(content="Preserved collaboration"))
         await get_application_persistence_port().flush(db)
-        with pytest.raises(QASelfAnsweringNotAllowedError):
-            await qa.answer_question(question.id, owner, QAAnswer(answer="Self answer"))
-        answered = await qa.answer_question(question.id, "f3-reviewer", QAAnswer(answer="Clarified"))
+        self_answered = await qa.answer_question(question.id, owner, QAAnswer(answer="Self answer"))
+        assert self_answered.answer == "Self answer"
+        assert self_answered.answered_by == owner
+        answered = await qa.answer_question(followup.id, "f3-reviewer", QAAnswer(answer="Clarified"))
         assert answered.answer == "Clarified"
+        assert answered.answered_by == "f3-reviewer"
         assert (await comments.get_comment(comment.id)).content == "Preserved collaboration"
         card = await CardService(db).get_card(card_id)
         assert card.status is CardStatus.DONE and card.title == "Historical"

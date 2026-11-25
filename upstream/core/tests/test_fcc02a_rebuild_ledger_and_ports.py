@@ -10,13 +10,12 @@ from core.application.boundary.adapter_readiness_inventory import (
     REQUIRED_EVIDENCE,
     build_adapter_inventory,
 )
-from repository_checkout_testing import community_repo_for
+from repository_checkout_testing import community_source_for
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1]
-SRC_ROOT = CORE_ROOT / "src"
-COMMUNITY_ROOT = community_repo_for(CORE_ROOT)
-COMMUNITY_SRC_ROOT = COMMUNITY_ROOT / "src"
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+CORE_PACKAGE = REPOSITORY_ROOT / "src/core"
+COMMUNITY_PACKAGE = community_source_for(REPOSITORY_ROOT)
 CONTRACT_MODULE = "core.application.rebuild_ports"
 
 _TARGET_KEYS = {
@@ -64,7 +63,7 @@ def test_fcc02a_rebuild_ledger_entries_are_unique_and_reconciled() -> None:
 
 
 def test_fcc02a_rebuild_contract_module_is_pure_and_importable() -> None:
-    module_path = SRC_ROOT / "okto_pulse/core/application/rebuild_ports.py"
+    module_path = CORE_PACKAGE / "application/rebuild_ports.py"
     tree = ast.parse(module_path.read_text(encoding="utf-8"))
     imported_names = _imported_names(tree)
     source = module_path.read_text(encoding="utf-8")
@@ -88,13 +87,8 @@ def test_fcc02a_rebuild_contract_module_is_pure_and_importable() -> None:
 
 
 def test_fcc02a_preserves_current_raw_adapter_placement() -> None:
-    source_path = (
-        COMMUNITY_SRC_ROOT / "okto_pulse/community/adapters/board_source_reader.py"
-    )
-    ingestion_path = (
-        COMMUNITY_SRC_ROOT
-        / "okto_pulse/community/adapters/board_rebuild_ingestion.py"
-    )
+    source_path = COMMUNITY_PACKAGE / "adapters/board_source_reader.py"
+    ingestion_path = COMMUNITY_PACKAGE / "adapters/board_rebuild_ingestion.py"
     assert source_path.exists()
     assert ingestion_path.exists()
 
@@ -106,7 +100,7 @@ def test_fcc02a_preserves_current_raw_adapter_placement() -> None:
     assert "sqlite3.connect" in ingestion
 
     core_rebuild_contract = (
-        SRC_ROOT / "okto_pulse/core/kg/board_rebuild_adapter.py"
+        CORE_PACKAGE / "kg/board_rebuild_adapter.py"
     ).read_text(encoding="utf-8")
     assert "sqlite3.connect" not in core_rebuild_contract
     assert "class BoardRebuildIngestionAdapter" not in core_rebuild_contract

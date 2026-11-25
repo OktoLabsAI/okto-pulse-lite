@@ -7,16 +7,17 @@ from pathlib import Path
 from core.domain.worker_policy import RetryPolicy, WorkState
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1]
-PROCESSOR_ROOT = (
-    CORE_ROOT / "src" / "okto_pulse" / "core" / "application" / "processors"
-)
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
+CORE_ROOT = REPOSITORY_ROOT / "src/core"
+PROCESSOR_ROOT = CORE_ROOT / "application/processors"
 
 
 def test_core_worker_processors_create_no_asyncio_tasks() -> None:
     offenders: list[str] = []
     forbidden_classes = {"EventDispatcher", "ConsolidationWorker", "OutboxWorker"}
-    for path in PROCESSOR_ROOT.glob("*.py"):
+    processor_files = sorted(PROCESSOR_ROOT.glob("*.py"))
+    assert processor_files
+    for path in processor_files:
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for node in ast.walk(tree):
             if isinstance(node, ast.ClassDef) and node.name in forbidden_classes:
@@ -30,28 +31,30 @@ def test_core_worker_processors_create_no_asyncio_tasks() -> None:
 
 def test_legacy_worker_implementation_modules_are_absent() -> None:
     legacy = (
-        CORE_ROOT / "src/core/events/dispatcher.py",
-        CORE_ROOT / "src/core/kg/workers/consolidation.py",
-        CORE_ROOT / "src/core/kg/workers/cleanup.py",
-        CORE_ROOT / "src/core/kg/global_discovery/outbox_worker.py",
+        CORE_ROOT / "events/dispatcher.py",
+        CORE_ROOT / "kg/workers/consolidation.py",
+        CORE_ROOT / "kg/workers/cleanup.py",
+        CORE_ROOT / "kg/global_discovery/outbox_worker.py",
     )
     assert [str(path) for path in legacy if path.exists()] == []
 
 
 def test_processor_resource_packaging_paths_exist() -> None:
-    manifest = tomllib.loads((CORE_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    force_includes = manifest["tool"]["hatch"]["build"]["targets"]["wheel"][
-        "force-include"
-    ]
+    manifest = tomllib.loads(
+        (REPOSITORY_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    )
+    wheel = manifest["tool"]["hatch"]["build"]["targets"]["wheel"]
 
     missing = [
-        source for source in force_includes if not (CORE_ROOT / source).is_file()
+        source
+        for source in wheel["force-include"]
+        if not (REPOSITORY_ROOT / source).exists()
     ]
     assert missing == []
-    assert (
-        force_includes["src/core/application/processors/tech_entities.yml"]
-        == "okto_pulse/core/application/processors/tech_entities.yml"
-    )
+    resource = PROCESSOR_ROOT / "tech_entities.yml"
+    assert resource.is_file()
+    assert "src/core" in wheel["packages"]
+    assert resource.relative_to(REPOSITORY_ROOT).as_posix() in wheel["artifacts"]
 
 
 def test_retry_policy_is_deterministic_and_fail_closed() -> None:

@@ -156,10 +156,9 @@ def test_f16_zero_compatibility_budget_cannot_hide_backend_surface_violation(tmp
     assert observed.status == "blocking"
     assert observed.evidence["compatibility_ledger"] == []
     monkeypatch.setattr(GraphRuntimeSurfaceGate, "run", lambda self, data: observed)
-    core = Path(__file__).resolve().parents[1]
-    # Also runs in Core's isolated-wheel CI, where no edition checkout exists.
-    # Other missing ownership findings are expected in this negative fixture;
-    # the assertions specifically require propagation of the graph violation.
+    core = Path(__file__).resolve().parents[3]
+    # Keep Community metadata synthetic so this negative fixture exercises
+    # propagation of the graph violation independently of edition ownership.
     community = tmp_path / "community-metadata"
     community.mkdir()
     (community / "pyproject.toml").write_text('[project]\nname="okto-pulse"\nversion="0.3.4"\ndependencies=[]\n', encoding="utf-8")

@@ -4383,6 +4383,14 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "architecture:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py": (
+        "M01",
+        "Resolve both Core layouts and block persistence conformance when no contracts can be scanned.",
+    ),
+    "files:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py": (
+        "M01",
+        "Resolve both Core layouts and block persistence conformance when no contracts can be scanned.",
+    ),
     "files:core:tests/test_add_test_scenario_structured.py": (
         "M01",
         "Use the canonical Core permission in the retained structured scenario test fixture.",
@@ -4398,6 +4406,42 @@ REVIEWED_SURFACE_DELTAS = {
     "files:core:tests/test_effective_knowledge_write_projection_order.py": (
         "M01/M03",
         "Use the current Card start edge and its authorization seam while preserving commit and read ordering.",
+    ),
+    "files:core:tests/test_f10_worker_processor_boundary.py": (
+        "M01/R07",
+        "Inspect the transplanted processors and verify their data file is included by the single wheel manifest.",
+    ),
+    "files:core:tests/test_f12_thin_inbound_boundaries.py": (
+        "M01",
+        "Scan the transplanted inbound modules and require at least one real file in the clean-scan oracle.",
+    ),
+    "files:core:tests/test_f15_persistence_edition_gate.py": (
+        "M01",
+        "Exercise the persistence gate against the real monorepo, both installed layouts and a missing source tree.",
+    ),
+    "files:core:tests/test_f16_saas_closure_report.py": (
+        "M01/R07",
+        "Use the single Core project root for the retained zero-budget graph violation oracle.",
+    ),
+    "files:core:tests/test_f3_done_spec_admission.py": (
+        "M03/R02",
+        "Verify Done Spec restrictions on current execution edges and retain independent and same-author collaboration.",
+    ),
+    "files:core:tests/test_f3_native_execution_admission.py": (
+        "M03",
+        "Exercise the native Card start without a Sprint on the direct execution edge under a supported Board policy.",
+    ),
+    "files:core:tests/test_fcc02a_rebuild_ledger_and_ports.py": (
+        "M01",
+        "Inspect the relocated pure Core rebuild ports and the edition-owned raw SQLite adapters.",
+    ),
+    "files:core:tests/test_governed_queue_worker_card4.py": (
+        "M01",
+        "Check the tagged Sprint distinction in exact membership and include architecture projection in the fence fixture.",
+    ),
+    "files:core:tests/test_inbound_adapters_09.py": (
+        "M01",
+        "Supply current native validation identity and planning inputs to exercise the preserved missing-Spec envelope.",
     ),
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": (
         "M01/R08",

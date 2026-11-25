@@ -1261,6 +1261,116 @@
       "review": "Preserve the Code Evidence parity cases and exercise Board policy edits through the native Card-start gate.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py",
+      "candidate_path": "src/core/application/boundary/persistence_edition_gate.py",
+      "authority": "M01",
+      "observed": "changed",
+      "baseline_blob": "18aa44dc7db6b1fb6391b63acefd6034d8f26814",
+      "candidate_blob": "5bd912e8c947871aa18c30b95940344cd704df34",
+      "review": "Resolve both Core layouts and block persistence conformance when no contracts can be scanned.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f10_worker_processor_boundary.py",
+      "candidate_path": "upstream/core/tests/test_f10_worker_processor_boundary.py",
+      "authority": "M01/R07",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "23e62f92dd57d51dd9d5cd23274cd65fdb52b8c7",
+      "candidate_blob": "ba94b2bd4a9561e21b0683ed275b2b84ec998cda",
+      "review": "Inspect the transplanted processors and verify their data file is included by the single wheel manifest.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f12_thin_inbound_boundaries.py",
+      "candidate_path": "upstream/core/tests/test_f12_thin_inbound_boundaries.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "eb258659a8f9beb473f67b4bf2d35c710942cdc9",
+      "candidate_blob": "e18d6fe53ee0e799cd8846abf4c26afccb3ee8ae",
+      "review": "Scan the transplanted inbound modules and require at least one real file in the clean-scan oracle.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f15_persistence_edition_gate.py",
+      "candidate_path": "upstream/core/tests/test_f15_persistence_edition_gate.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "42cd90416acc0867b7f5c20a7eb56fc80cd8a9eb",
+      "candidate_blob": "af63630227f76547e526fa7eb3d0c6afa4474a65",
+      "review": "Exercise the persistence gate against the real monorepo, both installed layouts and a missing source tree.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f16_saas_closure_report.py",
+      "candidate_path": "upstream/core/tests/test_f16_saas_closure_report.py",
+      "authority": "M01/R07",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "919bcd36ec0afd69c166485e6a53823f04ee09ed",
+      "candidate_blob": "f2d44ebb7b68acdcac1fe202784b1f6d206b95c8",
+      "review": "Use the single Core project root for the retained zero-budget graph violation oracle.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f3_done_spec_admission.py",
+      "candidate_path": "upstream/core/tests/test_f3_done_spec_admission.py",
+      "authority": "M03/R02",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "11c66ea7a8b8881a6b67cb2a2044b2acc8569c5f",
+      "candidate_blob": "5f68f715ba96806bad8638166d3d725540f196fd",
+      "review": "Verify Done Spec restrictions on current execution edges and retain independent and same-author collaboration.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f3_native_execution_admission.py",
+      "candidate_path": "upstream/core/tests/test_f3_native_execution_admission.py",
+      "authority": "M03",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "9c7e00ebe12cf102f7109cccc588480b0b4f1e8e",
+      "candidate_blob": "48812f8f2d671514fd2f9e9f3149437f84e59b4c",
+      "review": "Exercise the native Card start without a Sprint on the direct execution edge under a supported Board policy.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_fcc02a_rebuild_ledger_and_ports.py",
+      "candidate_path": "upstream/core/tests/test_fcc02a_rebuild_ledger_and_ports.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "b3fa8d6b827eea92e585b937c5421de3fa8e1e55",
+      "candidate_blob": "61a37728dcc1a8f966cd801d6bb42cb4bd94357e",
+      "review": "Inspect the relocated pure Core rebuild ports and the edition-owned raw SQLite adapters.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_governed_queue_worker_card4.py",
+      "candidate_path": "upstream/core/tests/test_governed_queue_worker_card4.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "a2777cc480d25602e0a33629b05e9919fa6ef5b1",
+      "candidate_blob": "bbd0981e8773040d364ecaef77e84f3c2270ea00",
+      "review": "Check the tagged Sprint distinction in exact membership and include architecture projection in the fence fixture.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_inbound_adapters_09.py",
+      "candidate_path": "upstream/core/tests/test_inbound_adapters_09.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "81b9bb2d2325e371e97ee72f2c1588f087839890",
+      "candidate_blob": "41335da865f2c66f268471cacb31d275503778da",
+      "review": "Supply current native validation identity and planning inputs to exercise the preserved missing-Spec envelope.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

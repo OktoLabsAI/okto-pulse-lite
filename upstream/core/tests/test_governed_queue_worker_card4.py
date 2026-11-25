@@ -300,7 +300,7 @@ def test_exact_post_commit_error_is_part_of_public_port_contract() -> None:
         "build_exact_consolidation_compensation_binding" in consolidation_ports.__all__
     )
     assert consolidation_ports._EXACT_REBUILD_SOURCE_ARTIFACT_TYPES == (
-        DETERMINISTIC_SOURCE_ARTIFACT_TYPES
+        DETERMINISTIC_SOURCE_ARTIFACT_TYPES | {"sprint"}
     )
 
 
@@ -1206,6 +1206,8 @@ async def test_stale_reconcile_claim_cas_runs_after_graph_writer(monkeypatch):
 
 @pytest.mark.asyncio
 async def test_delete_between_extraction_and_publish_blocks_commit(monkeypatch):
+    from core.application.processors import architecture_association_projection
+
     """AC6/TS3: a tombstone winning at the final re-check publishes nothing."""
 
     entry = _entry(status="claimed", claim_token="claim-before-delete")
@@ -1225,6 +1227,12 @@ async def test_delete_between_extraction_and_publish_blocks_commit(monkeypatch):
     def _extract(*_args, **_kwargs):
         observed.append("extract")
         return worker_result
+
+    async def _add_architecture(_db, *, board_id, spec_id, result):
+        assert (board_id, spec_id) == (entry.board_id, entry.artifact_id)
+        assert result is worker_result
+        observed.append("architecture")
+        return result
 
     async def _passthrough(_db, _entry, _artifact, result, *, persistence=None):
         assert persistence is store
@@ -1253,6 +1261,11 @@ async def test_delete_between_extraction_and_publish_blocks_commit(monkeypatch):
         return False
 
     monkeypatch.setattr(consolidation, "_run_deterministic_worker", _extract)
+    monkeypatch.setattr(
+        architecture_association_projection,
+        "prepare_architecture_association_projection",
+        _add_architecture,
+    )
     monkeypatch.setattr(
         consolidation,
         "_materialize_lineage_endpoint_nodes",
@@ -1288,7 +1301,7 @@ async def test_delete_between_extraction_and_publish_blocks_commit(monkeypatch):
             await _process_queue_entry(object(), entry)
 
     assert store.load_calls == [("spec", entry.artifact_id)]
-    assert observed == ["extract", "graph-writer", "claim-cas", "abort"]
+    assert observed == ["extract", "architecture", "graph-writer", "claim-cas", "abort"]
 
 
 @pytest.mark.asyncio

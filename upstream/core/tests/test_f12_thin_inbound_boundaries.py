@@ -8,13 +8,14 @@ from core.application.boundary.inbound_adapter_gate import (
 )
 
 
-CORE_ROOT = Path(__file__).resolve().parents[1] / "src/core"
+CORE_ROOT = Path(__file__).resolve().parents[3] / "src/core"
 
 
 def test_f12_rest_and_mcp_have_zero_relational_access() -> None:
     report = scan_inbound_boundaries(CORE_ROOT)
 
     assert report.ok, report.as_dict()
+    assert report.scanned_files > 0, report.as_dict()
     assert report.findings == ()
     assert report.as_dict()["allowances"] == []
 

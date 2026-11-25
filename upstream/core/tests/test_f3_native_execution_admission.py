@@ -43,15 +43,15 @@ async def test_native_normal_start_preview_and_mutation_need_no_sprint():
     suffix = uuid4().hex[:8]
     board_id, spec_id, card_id = (f"{kind}-{suffix}" for kind in ("board", "spec", "card"))
     async with get_session_factory()() as db:
-        db.add(Board(id=board_id, name="F3", owner_id="owner"))
+        db.add(Board(
+            id=board_id, name="F3", owner_id="owner",
+            settings={"code_traceability": {"mode": "advisory"}},
+        ))
         db.add(Spec(id=spec_id, board_id=board_id, title="Executing", status=SpecStatus.IN_PROGRESS,
                     created_by="owner", functional_requirements=[{"id": "FR-1", "title": "Work", "linked_task_ids": [card_id]}]))
         db.add(Card(id=card_id, board_id=board_id, spec_id=spec_id,
                     title="Normal work", status=CardStatus.NOT_STARTED, created_by="owner"))
         await db.commit()
-        edge = await _preview(db, board_id, "card", card_id, CardStatus.STARTED.value)
-        assert edge.blocked_reason is None
-        await CardService(db).move_card(card_id, "owner", CardMove(status=CardStatus.STARTED))
         edge = await _preview(db, board_id, "card", card_id, CardStatus.IN_PROGRESS.value)
         assert edge.blocked_reason is None
         moved = await CardService(db).move_card(card_id, "owner", CardMove(status=CardStatus.IN_PROGRESS))

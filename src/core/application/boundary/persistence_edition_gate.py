@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .report import GateReport
+from .repository_checkout import core_source_package
 
 FORBIDDEN_PERSISTENCE_EDITION_TOKENS: tuple[str, ...] = (
     "post" + "gres",
@@ -31,10 +32,12 @@ class PersistenceEditionNeutralityGate:
     gate_id = "persistence_edition_neutrality"
 
     def run(self, *, source_root: Path | None = None) -> GateReport:
-        root = source_root or Path(__file__).resolve().parents[5]
-        core_root = root / "src" / "okto_pulse" / "core"
-        if not core_root.exists():
-            core_root = root / "okto_pulse" / "core"
+        core_root = core_source_package(source_root)
+        root = source_root
+        if root is None:
+            root = core_root.parent
+            if root.name == "src":
+                root = root.parent
         targets = (
             core_root / "ports",
             core_root / "domain",
@@ -64,6 +67,17 @@ class PersistenceEditionNeutralityGate:
             "scanned_files": scanned,
             "offenders": [finding.as_dict() for finding in findings],
         }
+        if not scanned:
+            return GateReport(
+                gate_id=self.gate_id,
+                subject="Core persistence contracts",
+                status="blocking",
+                severity="high",
+                owner="okto-pulse-core/architecture",
+                evidence={**evidence, "error": "persistence_sources_unavailable"},
+                observed_value=0,
+                remediation_hint="Point the gate at a Core source tree or installed Core package.",
+            )
         if findings:
             return GateReport(
                 gate_id=self.gate_id,

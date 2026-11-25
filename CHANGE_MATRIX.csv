@@ -873,7 +873,7 @@ architecture:core:src/okto_pulse/core/application/boundary/lifespan_replay.py,co
 architecture:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py,core,src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py,core,src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py,,MODIFY,M01/R07,Apply the single-distribution ownership ledger without granting server imports to Core.
 architecture:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py,core,src/okto_pulse/core/application/boundary/packaging_ownership_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py,core,src/okto_pulse/core/application/boundary/persistence_edition_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py,core,src/okto_pulse/core/application/boundary/persistence_edition_gate.py,,MODIFY,M01,Resolve both Core layouts and block persistence conformance when no contracts can be scanned.
 architecture:core:src/okto_pulse/core/application/boundary/port_conformance.py,core,src/okto_pulse/core/application/boundary/port_conformance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/boundary/provider_backstop_matrix.py,core,src/okto_pulse/core/application/boundary/provider_backstop_matrix.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/application/boundary/public_contract_manifest.py,core,src/okto_pulse/core/application/boundary/public_contract_manifest.py,,MODIFY,M01/M02/R07/R08/K17,"Declare individual native graph, validation, Knowledge and Card contracts used by retained REST and Lite workflows."
@@ -7609,7 +7609,7 @@ files:core:src/okto_pulse/core/application/boundary/lifespan_replay.py,core,src/
 files:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py,core,src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py,core,src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py,,MODIFY,M01/R07,Apply the single-distribution ownership ledger and retain the blocking wheel diagnostic and source descriptor for the MCP runtime gate.
 files:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py,core,src/okto_pulse/core/application/boundary/packaging_ownership_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py,core,src/okto_pulse/core/application/boundary/persistence_edition_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py,core,src/okto_pulse/core/application/boundary/persistence_edition_gate.py,,MODIFY,M01,Resolve both Core layouts and block persistence conformance when no contracts can be scanned.
 files:core:src/okto_pulse/core/application/boundary/port_conformance.py,core,src/okto_pulse/core/application/boundary/port_conformance.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/boundary/provider_backstop_matrix.py,core,src/okto_pulse/core/application/boundary/provider_backstop_matrix.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/boundary/public_contract_manifest.py,core,src/okto_pulse/core/application/boundary/public_contract_manifest.py,,MODIFY,M01/M02/R07/R08/K17,"Declare individual native graph, validation, Knowledge and Card contracts used by retained REST and Lite workflows."
@@ -8955,25 +8955,25 @@ files:core:tests/test_f05_queue_health_policy.py,core,tests/test_f05_queue_healt
 files:core:tests/test_f05_service_ownership.py,core,tests/test_f05_service_ownership.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_f06_rebuild_processor.py,core,tests/test_f06_rebuild_processor.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
 files:core:tests/test_f09_graph_neutral_ports.py,core,tests/test_f09_graph_neutral_ports.py,,MODIFY,M01/R07,Inspect the actual checked-out package while preserving the original boundary assertions.
-files:core:tests/test_f10_worker_processor_boundary.py,core,tests/test_f10_worker_processor_boundary.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_f10_worker_processor_boundary.py,core,tests/test_f10_worker_processor_boundary.py,,MODIFY,M01/R07,Inspect the transplanted processors and verify their data file is included by the single wheel manifest.
 files:core:tests/test_f11_telemetry_edition_boundary.py,core,tests/test_f11_telemetry_edition_boundary.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_f12_thin_inbound_boundaries.py,core,tests/test_f12_thin_inbound_boundaries.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_f12_thin_inbound_boundaries.py,core,tests/test_f12_thin_inbound_boundaries.py,,MODIFY,M01,Scan the transplanted inbound modules and require at least one real file in the clean-scan oracle.
 files:core:tests/test_f13_adapter_provenance.py,core,tests/test_f13_adapter_provenance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_f14_distribution_dependency_ownership.py,core,tests/test_f14_distribution_dependency_ownership.py,,MODIFY,M01/R07,Run ownership and isolated Core import checks on the Lite wheel and preserve paired-wheel rejection probes.
-files:core:tests/test_f15_persistence_edition_gate.py,core,tests/test_f15_persistence_edition_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_f15_persistence_edition_gate.py,core,tests/test_f15_persistence_edition_gate.py,,MODIFY,M01,"Exercise the persistence gate against the real monorepo, both installed layouts and a missing source tree."
 files:core:tests/test_f16_f17_health_aware_gates.py,core,tests/test_f16_f17_health_aware_gates.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_f16_saas_closure_report.py,core,tests/test_f16_saas_closure_report.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_f16_saas_closure_report.py,core,tests/test_f16_saas_closure_report.py,,MODIFY,M01/R07,Use the single Core project root for the retained zero-budget graph violation oracle.
 files:core:tests/test_f3_critical_context_retirement.py,core,tests/test_f3_critical_context_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_f3_done_spec_admission.py,core,tests/test_f3_done_spec_admission.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_f3_done_spec_admission.py,core,tests/test_f3_done_spec_admission.py,,MODIFY,M03/R02,Verify Done Spec restrictions on current execution edges and retain independent and same-author collaboration.
 files:core:tests/test_f3_guideline_authoring_retirement.py,core,tests/test_f3_guideline_authoring_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_f3_native_execution_admission.py,core,tests/test_f3_native_execution_admission.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_f3_native_execution_admission.py,core,tests/test_f3_native_execution_admission.py,,MODIFY,M03,Exercise the native Card start without a Sprint on the direct execution edge under a supported Board policy.
 files:core:tests/test_f3_policy_write_retirement.py,core,tests/test_f3_policy_write_retirement.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_f3_restore_admission.py,core,tests/test_f3_restore_admission.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_f3_retired_sprint_enums.py,core,tests/test_f3_retired_sprint_enums.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_fcc01b2_amendment_revision_api_port.py,core,tests/test_fcc01b2_amendment_revision_api_port.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
 files:core:tests/test_fcc01c_me_presets_rest_uow.py,core,tests/test_fcc01c_me_presets_rest_uow.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_fcc01d_mcp_auth_bootstrap.py,core,tests/test_fcc01d_mcp_auth_bootstrap.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_fcc02a_rebuild_ledger_and_ports.py,core,tests/test_fcc02a_rebuild_ledger_and_ports.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_fcc02a_rebuild_ledger_and_ports.py,core,tests/test_fcc02a_rebuild_ledger_and_ports.py,,MODIFY,M01,Inspect the relocated pure Core rebuild ports and the edition-owned raw SQLite adapters.
 files:core:tests/test_fcc07a_conformance_matrix.py,core,tests/test_fcc07a_conformance_matrix.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_fcc07b_readiness_aggregator.py,core,tests/test_fcc07b_readiness_aggregator.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_fcc07b_removal_binding.py,core,tests/test_fcc07b_removal_binding.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9011,7 +9011,7 @@ files:core:tests/test_global_outbox_visibility_batches.py,core,tests/test_global
 files:core:tests/test_global_projection.py,core,tests/test_global_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_global_projection_inventory.py,core,tests/test_global_projection_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_global_recovery_debt_capture.py,core,tests/test_global_recovery_debt_capture.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_governed_queue_worker_card4.py,core,tests/test_governed_queue_worker_card4.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_governed_queue_worker_card4.py,core,tests/test_governed_queue_worker_card4.py,,MODIFY,M01,Check the tagged Sprint distinction in exact membership and include architecture projection in the fence fixture.
 files:core:tests/test_graph_health_observation_port.py,core,tests/test_graph_health_observation_port.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_graph_memory_pressure_worker_retry.py,core,tests/test_graph_memory_pressure_worker_retry.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_graph_unavailable.py,core,tests/test_graph_unavailable.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9038,7 +9038,7 @@ files:core:tests/test_impact_evidence_shape.py,core,tests/test_impact_evidence_s
 files:core:tests/test_impl4_fr4_fr5.py,core,tests/test_impl4_fr4_fr5.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_implementation_responsibility.py,core,tests/test_implementation_responsibility.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_import_export_api.py,core,tests/test_import_export_api.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_inbound_adapters_09.py,core,tests/test_inbound_adapters_09.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_inbound_adapters_09.py,core,tests/test_inbound_adapters_09.py,,MODIFY,M01,Supply current native validation identity and planning inputs to exercise the preserved missing-Spec envelope.
 files:core:tests/test_ir_or_contract_not_applicable.py,core,tests/test_ir_or_contract_not_applicable.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
 files:core:tests/test_ir_or_requirements.py,core,tests/test_ir_or_requirements.py,,MODIFY,M02/M03,Use the shared Spec update permission helper in the original requirement tests.
 files:core:tests/test_issue_92_sequential_receipts.py,core,tests/test_issue_92_sequential_receipts.py,,KEEP,DEFAULT KEEP,Baseline preservation
