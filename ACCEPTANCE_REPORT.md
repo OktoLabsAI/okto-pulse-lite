@@ -284,6 +284,14 @@ Git. The negative control reproduced that case for `LineagePathStep`.
 A04 remains partial pending the wider delta review.
 [Resource and graph declaration review](inventory/r5-resource-declaration-review.json).
 
+The frontend comparison matched 740 of 743 named declarations previously
+classified KEEP in 28 changed TypeScript files. The three reviewed deltas
+concern the Guidelines custom metric link, progress in the Spec coverage
+panel, and the validation response status. The matrix now records their
+authorized scope. All 68 cases passed across the five focused Vitest files.
+The wider A04 acceptance remains partial.
+[Frontend declaration review](inventory/r5-ui-declaration-review.json).
+
 The CI job now fetches both pinned upstream tags and runs the Git file
 audit in strict mode. A clean shallow checkout fetched both tags and passed
 the inventory and file checks on the committed candidate. Three isolated

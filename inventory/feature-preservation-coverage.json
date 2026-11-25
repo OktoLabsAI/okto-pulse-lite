@@ -2,8 +2,8 @@
   "total_inventory": 30565,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26267,
-    "MODIFY": 4295,
+    "KEEP": 26264,
+    "MODIFY": 4298,
     "REMOVE": 3
   },
   "surfaces": {
@@ -167612,8 +167612,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditorProps:GuidelineRevisionEditorProps:73": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ui-declaration-review.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineSuccessorOption:GuidelineSuccessorOption:67": {
       "disposition": "KEEP",
@@ -175972,8 +175974,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageContent::117": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ui-declaration-review.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageProps::102": {
       "disposition": "KEEP",
@@ -182365,8 +182369,10 @@
       "evidence": []
     },
     "ui_components:community:frontend/src/types/index.ts#SpecValidationSubmitResponse:SpecValidationSubmitResponse:3439": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ui-declaration-review.json"
+      ]
     },
     "ui_components:community:frontend/src/types/index.ts#SpecValidationSummary:SpecValidationSummary:919": {
       "disposition": "KEEP",

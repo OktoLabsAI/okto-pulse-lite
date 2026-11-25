@@ -1,0 +1,79 @@
+{
+  "community_baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "product_source_commit": "944a3ff4a437a41302bb7b46b9758a296db849fd",
+  "scope": "Named declarations previously classified KEEP in changed frontend/src TypeScript files, matched by pinned path, symbol, export alias and census line.",
+  "method": "Compare git blobs with the TypeScript compiler printer, excluding comments. Include declaration and export modifiers and const/let binding flags. Review each changed declaration against the authorized scope.",
+  "typescript": "5.6.3",
+  "comparison": {
+    "files": 28,
+    "named_declarations": 743,
+    "unchanged": 740,
+    "changed": 3
+  },
+  "reviewed_declarations": {
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditorProps:GuidelineRevisionEditorProps:73": {
+      "state": "changed",
+      "path": "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+      "symbol": "GuidelineRevisionEditorProps",
+      "baseline_line": "73",
+      "candidate_lines": [
+        50
+      ],
+      "baseline_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "candidate_blob": "4b891b782dfc7e770a67ee64e041497439b39135",
+      "authority": "A1-13",
+      "justification": "Remove the deep link to the custom metric authoring section. The editor retains ordinary guideline revision authoring and the legacy metric history."
+    },
+    "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageContent::117": {
+      "state": "changed",
+      "path": "frontend/src/components/specs/SpecCoveragePanel.tsx",
+      "symbol": "CoverageContent",
+      "baseline_line": "117",
+      "candidate_lines": [
+        118
+      ],
+      "baseline_blob": "c0aa6d8f26af254fcd0ce60ff7f5a67aeae8f61d",
+      "candidate_blob": "6fddbc62a3adc903670f31b5f1829b747beadbdf",
+      "authority": "M05/A1-05",
+      "justification": "Insert ScopeProgressPanel in the existing implementation coverage area. Pass the board, spec and active read revision, and keep DeliveryEvidenceDetails in that area."
+    },
+    "ui_components:community:frontend/src/types/index.ts#SpecValidationSubmitResponse:SpecValidationSubmitResponse:3439": {
+      "state": "changed",
+      "path": "frontend/src/types/index.ts",
+      "symbol": "SpecValidationSubmitResponse",
+      "baseline_line": "3439",
+      "candidate_lines": [
+        3439
+      ],
+      "baseline_blob": "704f9df37151581b1a76ad163c828fcb4e2a990e",
+      "candidate_blob": "6b0378908ddc3cacda22424fc70124a7e2191747",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "justification": "Extend the response status union with review for the approved lifecycle semantics. Preserve approved, validated and the rest of the response shape."
+    }
+  },
+  "vitest": {
+    "passed": 68,
+    "per_file_passed": {
+      "src/components/specs/SpecCoveragePanel.test.tsx": 23,
+      "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+      "src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": 4,
+      "src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+      "src/components/specs/__tests__/SpecValidationSummary.test.tsx": 14
+    },
+    "report": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-ui-declaration-vitest.json",
+      "sha256": "859d416c13ac6e16646f5c71acd0c6d3b54a1a08f83ebfb9587e59e717a47a42"
+    }
+  },
+  "comparison_artifacts": [
+    {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-ui-keep-input.json",
+      "sha256": "e7a12e47745d3231bd945b4ff2b790298e83374c94f90d824f3d8550899a367f"
+    },
+    {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-ui-keep-diagnostics.json",
+      "sha256": "068cac142e02b327439e07c7b3426728e36e9ba7b71eafd2635d27eede89d1c1"
+    }
+  ],
+  "remaining": "The comparison is scoped to the inventoried named TypeScript declarations. Wider run-time frontend, REST and persistence acceptance remains open."
+}

@@ -228,9 +228,11 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
     "frontend/src/components/analytics/DateFilter.tsx": {"<module>", "DateFilter"},
-    "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel"},
+    "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel", "CoverageContent"},
     "frontend/src/components/specs/SpecValidationPanel.tsx": {"<module>", "SpecValidationPanel"},
-    "frontend/src/types/index.ts": {"<module>", "SpecValidationConclusionResponse", "RequirementLintPreflight"},
+    "frontend/src/types/index.ts": {
+        "<module>", "SpecValidationConclusionResponse", "SpecValidationSubmitResponse", "RequirementLintPreflight",
+    },
     "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
     "frontend/src/components/board/DesignSystemPanel.tsx": {
         "<module>", "DesignSystemPanel",
@@ -252,7 +254,8 @@ UI_DELTA_SYMBOLS = {
         "<module>", "RevisionEditorSelection", "GuidelinesPanel",
     },
     "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
-        "<module>", "GuidelineRevisionEditor", "PolicyTargetIcon", "SemanticMetricCard", "SystemConfidenceCard",
+        "<module>", "GuidelineRevisionEditor", "GuidelineRevisionEditorProps",
+        "PolicyTargetIcon", "SemanticMetricCard", "SystemConfidenceCard",
     },
     "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx": {
         "<module>", "parseEnvelope", "GuidelinePolicyTransfer",
