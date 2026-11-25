@@ -72852,7 +72852,9 @@
     },
     "resource_candidates:community:tests/test_skb3_semantic_guideline_persistence.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:community:tests/test_skb_b03_guideline_policy_persistence.py": {
       "disposition": "KEEP",
@@ -72862,7 +72864,9 @@
     },
     "resource_candidates:community:tests/test_skb_b04_guideline_lifecycle_persistence.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:community:tests/test_skb_b08_guideline_impact_listing.py": {
       "disposition": "KEEP",
@@ -72878,11 +72882,15 @@
     },
     "resource_candidates:community:tests/test_skb_b11_default_guideline_community.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:community:tests/test_skb_b12_guideline_import_export_persistence.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:community:tests/test_spec_b_knowledge_propagation_e2e.py": {
       "disposition": "KEEP",
@@ -74004,7 +74012,9 @@
     },
     "resource_candidates:core:tests/test_skb_b12_guideline_import_export_use_case.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:core:tests/test_skb_b13_guideline_policy_error_projector.py": {
       "disposition": "KEEP",
@@ -74020,11 +74030,15 @@
     },
     "resource_candidates:core:tests/test_skb_guideline_domain_contract.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:core:tests/test_skb_guideline_policy_port_contract.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "resource_candidates:core:tests/test_spec_resource_auto_propagation.py": {
       "disposition": "KEEP",
@@ -81764,15 +81778,21 @@
     },
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8PopulationAcceptance.test_real_population_boundaries_and_invariance": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-digest-native-acceptance-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-digest-native-acceptance-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R9AcknowledgementAcceptance.test_real_provider_acknowledgement_boundaries": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-digest-native-acceptance-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#test_fifty_real_events_preserve_each_inventory_effect_and_durable_ack": {
       "disposition": "KEEP",
@@ -106414,7 +106434,9 @@
     },
     "test_baseline:core:tests/test_architecture_repository.py#test_create_rejects_non_excalidraw_diagram_format": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_architecture_repository.py#test_raw_writes_reject_invalid_boundaries_without_version_change": {
       "disposition": "KEEP",
@@ -106532,7 +106554,9 @@
     },
     "test_baseline:core:tests/test_architecture_rest.py#test_rest_rejects_non_excalidraw_diagram_format": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_architecture_rest.py#test_rest_save_requires_acknowledgement_for_structured_topology_warnings": {
       "disposition": "KEEP",
@@ -115282,7 +115306,9 @@
     },
     "test_baseline:core:tests/test_decision_review.py#test_scope_executor_cannot_review_with_enforced_separation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_decision_verification.py#test_closed_contract_rejects_bypass_and_ambiguous_paths": {
       "disposition": "KEEP",
@@ -140756,7 +140782,9 @@
     },
     "test_baseline:core:tests/test_logging.py#test_log_filename": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_logical_transfer_boundary.py#test_no_module_imports_a_backend_or_the_filesystem": {
       "disposition": "KEEP",
@@ -144197,7 +144225,9 @@
     },
     "test_baseline:core:tests/test_native_semantic_admission.py#test_native_admissibility_preserves_confidence_and_blocking_separation": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_native_semantic_history_application.py#test_native_filtered_history_scans_beyond_200_and_binds_cursor_to_query": {
       "disposition": "KEEP",
@@ -153432,7 +153462,9 @@
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_evaluate_bug_evaluate_and_create_learning_not_refused": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged": {
       "disposition": "KEEP",
@@ -153454,7 +153486,9 @@
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_c9d10fb7_ambiguity_skip_mcp_fails_closed_no_state_change": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r5_test2_context_skip_overrides_readonly.py#test_ts_62759ca4_contexts_skip_overrides_empty_when_none": {
       "disposition": "KEEP",
@@ -153500,7 +153534,9 @@
     },
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_9455d0bf_human_ambiguity_apply_and_remove_audited": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_9455d0bf_human_cognitive_apply_and_remove_audited": {
       "disposition": "KEEP",
@@ -157489,7 +157525,9 @@
     },
     "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-policy-test-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_stale_blocking_receipt_is_fail_closed_with_specific_reasons": {
       "disposition": "KEEP",

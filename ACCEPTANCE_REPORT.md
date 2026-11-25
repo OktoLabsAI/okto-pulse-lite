@@ -3775,6 +3775,20 @@ six authorized Ideation, Refinement and Spec transitions.
 The ledger has 611 evidence gaps, including 22 pinned test declarations.
 [Permission catalog recheck](inventory/r5-retained-pytest-rechecks.json).
 
+The native digest replay passed the three pinned acceptance entry points
+and all 35 underlying cases. All 50 events reached durable acknowledgement.
+The 16 fault cases, eight commit-fence cases and nine operational-log
+cases passed within the aggregate 1,800-second budget.
+[Native digest acceptance](inventory/r5-digest-native-acceptance-verification.json).
+
+The seven retained guideline modules passed all 119 cases. Five renamed
+policy and authoring checks passed all eleven variants under their matrix
+authorities. Three exact MCP and human-control cases passed. The Reporter
+preset remains open. The pinned filename helper is disabled for collection
+and its Windows portability regression passed again.
+The ledger has 592 remaining gaps, including 10 pinned test declarations.
+[Retained resource and policy checks](inventory/r5-retained-resource-policy-test-verification.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate

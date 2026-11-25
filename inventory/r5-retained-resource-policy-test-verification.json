@@ -1,0 +1,174 @@
+{
+  "authority": [
+    "M01",
+    "M08",
+    "R02",
+    "K09",
+    "K12",
+    "A1-06",
+    "A1-10",
+    "A68"
+  ],
+  "source_commit": "cb9f99e40e09e15acdee1483dbed9f1c2a24513a",
+  "guideline_cases": {
+    "declarations": [
+      {
+        "path": "tests/test_skb3_semantic_guideline_persistence.py",
+        "git_blob": "9ec106bb7a828394446d85f25e30e7b329798281",
+        "resource_id": "resource_candidates:community:tests/test_skb3_semantic_guideline_persistence.py",
+        "passed": 24
+      },
+      {
+        "path": "tests/test_skb_b04_guideline_lifecycle_persistence.py",
+        "git_blob": "63fd6ef69505b40d6f4038d5adef52aefba420ba",
+        "resource_id": "resource_candidates:community:tests/test_skb_b04_guideline_lifecycle_persistence.py",
+        "passed": 10
+      },
+      {
+        "path": "tests/test_skb_b11_default_guideline_community.py",
+        "git_blob": "afc62ba5d44c1f4bcc948d1a436b77ee038c26a7",
+        "resource_id": "resource_candidates:community:tests/test_skb_b11_default_guideline_community.py",
+        "passed": 9
+      },
+      {
+        "path": "tests/test_skb_b12_guideline_import_export_persistence.py",
+        "git_blob": "82cdd6c33b0850ed6a39493d136e379aa4a5cdfd",
+        "resource_id": "resource_candidates:community:tests/test_skb_b12_guideline_import_export_persistence.py",
+        "passed": 10
+      },
+      {
+        "path": "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py",
+        "git_blob": "b2fb069833e671b15665f2c006422dd4a14738c2",
+        "resource_id": "resource_candidates:core:tests/test_skb_b12_guideline_import_export_use_case.py",
+        "passed": 33
+      },
+      {
+        "path": "upstream/core/tests/test_skb_guideline_domain_contract.py",
+        "git_blob": "e2346bb2922620d3f9ecc8eda90aaa4e58ca485e",
+        "resource_id": "resource_candidates:core:tests/test_skb_guideline_domain_contract.py",
+        "passed": 24
+      },
+      {
+        "path": "upstream/core/tests/test_skb_guideline_policy_port_contract.py",
+        "git_blob": "688692d69d372d85d65d9a5c055b60935ca57ae1",
+        "resource_id": "resource_candidates:core:tests/test_skb_guideline_policy_port_contract.py",
+        "passed": 9
+      }
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-igr/cb9f99e4-resource-candidates/junit.xml",
+      "sha256": "a268bde2fe63687795b19013c66b8cade2f43024ce392d75a4add9e837f49dc8"
+    },
+    "log": {
+      "path": "D:/tmp/r5-igr/cb9f99e4-resource-candidates/pytest.log",
+      "sha256": "bbd637f43a9ba77178a3e9c98ee41ca05fc33d616007b47219b2122edef82fba"
+    }
+  },
+  "renamed_cases": {
+    "declarations": [
+      {
+        "path": "upstream/core/tests/test_architecture_repository.py",
+        "git_blob": "dfe4a3feb92070081f960ee6a8f6b0843d034a37",
+        "pinned_id": "test_baseline:core:tests/test_architecture_repository.py#test_create_rejects_non_excalidraw_diagram_format",
+        "current_symbol": "test_create_rejects_unsupported_architecture_authoring_format",
+        "passed": 1,
+        "authority": "A1-10"
+      },
+      {
+        "path": "upstream/core/tests/test_architecture_rest.py",
+        "git_blob": "45e6cf9367879039ff4bf009dceae85b5ecb3099",
+        "pinned_id": "test_baseline:core:tests/test_architecture_rest.py#test_rest_rejects_non_excalidraw_diagram_format",
+        "current_symbol": "test_rest_rejects_unsupported_architecture_authoring_format",
+        "passed": 1,
+        "authority": "A1-10"
+      },
+      {
+        "path": "upstream/core/tests/test_decision_review.py",
+        "git_blob": "8370e50e56ea66140b0b1bde54275acd9aa016bd",
+        "pinned_id": "test_baseline:core:tests/test_decision_review.py#test_scope_executor_cannot_review_with_enforced_separation",
+        "current_symbol": "test_scope_executor_can_review_with_an_attribution_warning",
+        "passed": 1,
+        "authority": "M04/M08/R02"
+      },
+      {
+        "path": "upstream/core/tests/test_native_semantic_admission.py",
+        "git_blob": "904a7c2ec9b053fc1d7920ee5791f3cdb18cb7dd",
+        "pinned_id": "test_baseline:core:tests/test_native_semantic_admission.py#test_native_admissibility_preserves_confidence_and_blocking_separation",
+        "current_symbol": "test_native_admissibility_requires_confidence_regardless_of_assessor",
+        "passed": 7,
+        "authority": "M03/M08/R02"
+      },
+      {
+        "path": "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py",
+        "git_blob": "518e152aa14fe4301972e3edc48c9435a474d4c2",
+        "pinned_id": "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement",
+        "current_symbol": "test_registry_keeps_semantic_gates_on_live_lite_edges",
+        "passed": 1,
+        "authority": "M03/M04/M08/R01/A1-06"
+      }
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-igr/cb9f99e4-renamed-resource-policy-cases/junit.xml",
+      "sha256": "0a4c974a2780aa0aa6514fa42ce9ef6f8f81e92c4705540d08abc73c1f7a498a"
+    },
+    "log": {
+      "path": "D:/tmp/r5-igr/cb9f99e4-renamed-resource-policy-cases/pytest.log",
+      "sha256": "bf99f6b2f35e02fa98b190d944346e87268b7da27f9ecf90385e0bba36b85262"
+    }
+  },
+  "retained_mcp_policy_cases": {
+    "declarations": [
+      {
+        "path": "upstream/core/tests/test_presets.py",
+        "git_blob": "415c5a002ad39c8571d8f8b85679e6c6263fb6a7",
+        "pinned_id": "test_baseline:core:tests/test_presets.py#test_reporter_preset_exists",
+        "passed": false
+      },
+      {
+        "path": "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py",
+        "git_blob": "ec40bbcd7f293057dfff68fca8006caf1bc97e91",
+        "pinned_id": "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_c9d10fb7_ambiguity_skip_mcp_fails_closed_no_state_change",
+        "passed": true
+      },
+      {
+        "path": "upstream/core/tests/test_r5_test1_mcp_skip_fails_closed.py",
+        "git_blob": "ec40bbcd7f293057dfff68fca8006caf1bc97e91",
+        "pinned_id": "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_evaluate_bug_evaluate_and_create_learning_not_refused",
+        "passed": true
+      },
+      {
+        "path": "upstream/core/tests/test_r5_test3_human_controls_and_blocker_visibility.py",
+        "git_blob": "fc4c4c0359e45fe78a2264f6981cb5cf2879a593",
+        "pinned_id": "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_9455d0bf_human_ambiguity_apply_and_remove_audited",
+        "passed": true
+      }
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-igr/core-cb9f99e4-retained-resource-policy-contracts/junit.xml",
+      "sha256": "7730461de4c0772d8392df93dd2236d71441b3f2a7763a363cf214d72dea4f57"
+    },
+    "selection": {
+      "path": "D:/tmp/r5-igr/core-cb9f99e4-retained-resource-policy-contracts/selection.json",
+      "sha256": "15aacb7b0ee5743faa9f4789b257540fefde7aadfc789269a8d540261d6f7ee3"
+    }
+  },
+  "log_filename_helper": {
+    "pinned_declaration": "test_baseline:core:tests/test_logging.py#test_log_filename",
+    "collection": "disabled in the pinned and candidate files",
+    "helper_ast_matches": true,
+    "path": "upstream/core/tests/test_logging.py",
+    "git_blob": "774ab18ba32f2c8a24c85061c292c27698dfcd61",
+    "exercised_by": {
+      "path": "upstream/core/tests/test_log_filename_portability.py",
+      "git_blob": "18e0b8d5d5d61a9ec441e915ac134cdee4847025"
+    },
+    "collection_log": {
+      "path": "D:/tmp/r5-igr/cb9f99e4-log-filename/helper-collection.log",
+      "sha256": "d922a6afe5e0df53a8a8e99cd5fe98863f5f722d46c427a015f1047396ffe766"
+    },
+    "regression_junit": {
+      "path": "D:/tmp/r5-igr/cb9f99e4-log-filename/junit.xml",
+      "sha256": "c7717d35a5da1b10ed2796181bfe757e066e1739b2d1fe617d51c834a978513c"
+    }
+  }
+}
