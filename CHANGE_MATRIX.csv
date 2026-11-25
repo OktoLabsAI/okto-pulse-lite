@@ -9491,7 +9491,7 @@ files:core:tests/test_r1_budget_gate.py,core,tests/test_r1_budget_gate.py,,MODIF
 files:core:tests/test_r1_degraded_kg_fallback_gate.py,core,tests/test_r1_degraded_kg_fallback_gate.py,,MODIFY,M01,Resolve relocated native docs and use the current domain evaluator with a known-empty scenario population.
 files:core:tests/test_r1_tool_compaction.py,core,tests/test_r1_tool_compaction.py,,MODIFY,M01/K17,Check the measured v0.4.3 native tool count and the exact retained versions of its lazy tool documents.
 files:core:tests/test_r3_bug_architecture_warning_ack.py,core,tests/test_r3_bug_architecture_warning_ack.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r3_imp1_create_spec_effective.py,core,tests/test_r3_imp1_create_spec_effective.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r3_imp1_create_spec_effective.py,core,tests/test_r3_imp1_create_spec_effective.py,,MODIFY,M01/K17,Give the retained native MCP fixture the exact Spec creation and editing grants and exercise the original checker.
 files:core:tests/test_r3_imp2_copy_effective_fallback.py,core,tests/test_r3_imp2_copy_effective_fallback.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r3_scenarios.py,core,tests/test_r3_scenarios.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r3a_schema_honesty.py,core,tests/test_r3a_schema_honesty.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.

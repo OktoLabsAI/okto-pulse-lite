@@ -2859,5 +2859,168 @@
       "upstream/core/tests/test_c11_repository_checkout_resolution.py": "eec2da07f934e81d908ff9a24015d45214b94d34572b6c071fa4444cfca1295d"
     },
     "scope": "Fixture and harness tests only. The full frozen Core proof does not certify the current candidate."
+  },
+  "spec_creation_and_requirement_authoring_retest": {
+    "source_parent": "07ab7c11e3a21a1bf28155611450260115917fe4",
+    "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "pinned_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "pinned_pair": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 33,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-tagged-control/junit.xml",
+        "sha256": "2e012a982680bd251d8c96ac47cc1375d0d67f4aead75eb98f059af9854f8f3f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-tagged-control/pytest.log",
+        "sha256": "bdff389c39c12491a35dc8a9dee91a292cc68cab74e493df0dfeadfe7c4743cb"
+      }
+    },
+    "initial_candidate": {
+      "tests": 33,
+      "failures": 13,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 20,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-candidate-repro/junit.xml",
+        "sha256": "cd8fa98f9a29302af0603e8125925a682d8e2e98041d282af73c8e56a0d3ff61"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-candidate-repro/pytest.log",
+        "sha256": "e5d92c4dd0e5703f136375cc98203baa332d74bd1250b1ac59f886d10b705564"
+      },
+      "failed_cases": [
+        "test_create_spec_inherits_direct_refinement_resources",
+        "test_create_spec_effective_fallback_from_ideation",
+        "test_create_spec_without_resources_reports_without_required",
+        "test_create_spec_without_refinement_has_no_propagation_field",
+        "test_create_spec_with_valid_ideation_only",
+        "test_create_spec_lifecycle_preflight_has_stable_mcp_error_and_no_write[draft-small-spec_ideation_not_done]",
+        "test_create_spec_lifecycle_preflight_has_stable_mcp_error_and_no_write[done-large-spec_refinement_required]",
+        "test_create_spec_with_valid_ideation_and_refinement",
+        "test_create_spec_rejects_incompatible_ideation_and_refinement",
+        "test_lineage_resolution_failure_persists_no_spec",
+        "test_ideation_lineage_resolution_failure_persists_no_spec",
+        "test_propagation_failure_is_structured_and_rolls_back",
+        "test_mcp_authors_objects_updates_ids_and_clears_collection"
+      ]
+    },
+    "corrected_core": {
+      "tests": 45,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 45,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-post-reboot/junit.xml",
+        "sha256": "2662766c85204b1b6e42756b413d3345983bf38e2c0a1762987e79ab3918875f"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-authoring-post-reboot/pytest.log",
+        "sha256": "9d9a6b102e7427c2cbd3534f7f418ffb6671a131f5fd231c94b76ef384d30723"
+      }
+    },
+    "public_lite_mcp": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 3,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-public-transport/junit.xml",
+        "sha256": "2bed51b46da0820f4bc0762f84220aadfbb618bc2364e95586db5b29b2358dbc"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/spec-creation-public-transport/pytest.log",
+        "sha256": "deee7cd18fa583f3dd842796728f68a5a7a4d40661aec101def61f41c94817b1"
+      }
+    },
+    "fixture_sha256_lf": "e831a8757d9d0c4e9bef99d49b301ba6aee7cb271f7eb3b2b66c7201b760964b",
+    "scope": "The first 33 cases cover the same test identities and the corrected run includes 12 additional structured scenario checks. The fixture now supplies the two native grants to the real permission checker. The public run verifies Spec snapshot checks and typed requirement persistence and replay through the Lite transport."
+  },
+  "native_task_link_parity_retest": {
+    "tests": 56,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 56,
+    "junit": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/link-and-native-parity-repro/junit.xml",
+      "sha256": "511293dbe40403dd6e558d7045e520e42bffaca0b12d677a75f8480ce5359db5"
+    },
+    "log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/link-and-native-parity-repro/pytest.log",
+      "sha256": "ab28b2b860e8d5d4bf1a90278ee174551fc1ee2b34d6563a5606a2873e41f096"
+    },
+    "scope": "Current R5 whole-module rerun. Six frozen failed node IDs matched exactly and three matched the same locked-Spec inputs with an added permission parameter.",
+    "matched_frozen_failures": [
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_link_task_to_scenario_persist_same_bidirectional_shape",
+        "current_case": "test_rest_and_mcp_link_task_to_scenario_persist_same_bidirectional_shape"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_missing_card_errors_do_not_leave_orphan_scenario_links",
+        "current_case": "test_rest_and_mcp_missing_card_errors_do_not_leave_orphan_scenario_links"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_missing_scenario_errors_are_equivalent_and_non_mutating",
+        "current_case": "test_rest_and_mcp_missing_scenario_errors_are_equivalent_and_non_mutating"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating",
+        "current_case": "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"
+      },
+      {
+        "module": "upstream.core.tests.test_af24_rest_mcp_parity",
+        "frozen_case": "test_rest_and_mcp_wrong_board_errors_are_equivalent_and_non_mutating",
+        "current_case": "test_rest_and_mcp_wrong_board_errors_are_equivalent_and_non_mutating"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_fr_target_persists_direct_traceability_without_closing_fr_coverage",
+        "current_case": "test_fr_target_persists_direct_traceability_without_closing_fr_coverage"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[decision-dec_locked-decisions]",
+        "current_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[decision-dec_locked-decisions-spec.structured_entity.decision.link_task]"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[fr-fr_locked-functional_requirements]",
+        "current_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[fr-fr_locked-functional_requirements-spec.structured_entity.functional_requirement.link_task]"
+      },
+      {
+        "module": "upstream.core.tests.test_link_task_dispatcher",
+        "frozen_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[tr-tr_locked-technical_requirements]",
+        "current_case": "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[tr-tr_locked-technical_requirements-card.link_to.tr]"
+      }
+    ],
+    "source_parent": "07ab7c11e3a21a1bf28155611450260115917fe4"
+  },
+  "community_full_suite_windows_restart": {
+    "interrupted_source": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
+    "interrupted_log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-layout-corrected-full/pytest.log",
+      "sha256": "b1b3d9c03a41630d234381e5fb3e5788fff49c18df7e99d6b9ba7c48b4f48744"
+    },
+    "interrupted_observed_case_lines": 2263,
+    "interruption": "Windows boot time 2026-11-25 02:31:10 America/Sao_Paulo, after the last log entry. Launcher and pytest process were absent and the launcher had left no terminal result.",
+    "replacement_source": "07ab7c11e3a21a1bf28155611450260115917fe4",
+    "replacement_worktree": "D:/tmp/r5-board-reference-closeout/reference-gate/community-after-restart-source",
+    "replacement_artifacts": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart",
+    "launcher": {
+      "path": "D:/tmp/r5-board-reference-closeout/run_community_after_restart.py",
+      "sha256": "c20269f036b771bcdffe1c14e20c6d53564fc959e5da769980de2032c8eb8746"
+    },
+    "scope": "An independently frozen Community run on the replacement commit with separate data and temp roots. The interrupted log is retained as partial evidence."
   }
 }

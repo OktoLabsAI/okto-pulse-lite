@@ -1855,6 +1855,17 @@
       "review": "Drain the spawned child result before joining its process and preserve paired-checkout path assertions.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r3_imp1_create_spec_effective.py",
+      "candidate_path": "upstream/core/tests/test_r3_imp1_create_spec_effective.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "6e333c0f0340c496fba215554cbd41bcd794e959",
+      "candidate_blob": "3eafbcf36cc452cb0d10945dfd7c85af627179c6",
+      "review": "Give the retained native MCP fixture the exact Spec creation and editing grants and exercise the original checker.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

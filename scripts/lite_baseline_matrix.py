@@ -4594,6 +4594,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Drain the spawned child result before joining its process and preserve paired-checkout path assertions.",
     ),
+    "files:core:tests/test_r3_imp1_create_spec_effective.py": (
+        "M01/K17",
+        "Give the retained native MCP fixture the exact Spec creation and editing grants and exercise the original checker.",
+    ),
     "files:core:tests/test_f02_uow_session_boundary.py": (
         "M01/K17",
         "Require a complete real scan and verify refusal of missing sources and forbidden session references.",

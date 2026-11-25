@@ -86,7 +86,7 @@ class _Ctx:
     def __init__(self):
         self.agent_id = USER_ID
         self.agent_name = "r3 tester"
-        self.permissions = object()
+        self.permissions = ("spec.entity.create", "spec.entity.edit_fields")
 
 
 async def _call(name: str, **kwargs) -> dict:
@@ -95,8 +95,7 @@ async def _call(name: str, **kwargs) -> dict:
     if name == "okto_pulse_create_spec":
         kwargs.setdefault("delivery_context", DeliveryContext.BROWNFIELD.value)
     register_mcp_test_runtime(get_session_factory())
-    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
-         patch.object(mcp_server, "check_permission", return_value=None):
+    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())):
         tool = await mcp_server.mcp.get_tool(name)
         raw = await tool.fn(**kwargs)
     return json.loads(raw)

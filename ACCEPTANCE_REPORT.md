@@ -3159,6 +3159,22 @@ failures. Resetting the test adapter around each case yielded 29 passes
 in the same order and 109 passes in the expanded group.
 [Frozen Core and harness retests](inventory/r5-retained-pytest-execution.json#frozen_core_full_suite_and_harness_retests).
 
+The paired v0.4.3 releases passed 33 Spec creation and requirement authoring
+cases. Thirteen failed in the initial R5 comparison because a fixture supplied
+an object to the permission checker. Explicit creation and editing grants
+restored all 33 cases. Twelve additional structured scenario checks passed.
+Three public Lite transport cases passed for Spec snapshots, typed requirement
+persistence, replay and Decision lineage.
+[Spec creation and authoring evidence](inventory/r5-retained-pytest-execution.json#spec_creation_and_requirement_authoring_retest).
+
+The 56 native task-link and REST/MCP parity cases also passed on this
+candidate, covering the nine failures recorded in the frozen Core run.
+[Native task-link retest](inventory/r5-retained-pytest-execution.json#native_task_link_parity_retest).
+
+A Windows restart interrupted the Community suite. Its partial log is retained.
+A new full run uses the frozen R5 commit `07ab7c11`.
+[Community restart evidence](inventory/r5-retained-pytest-execution.json#community_full_suite_windows_restart).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
