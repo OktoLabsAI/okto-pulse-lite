@@ -144,6 +144,87 @@
         "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/installed-resume-checkpoint.json",
         "sha256": "50518e76a46512d1b2ea2af8452307860495bf170aa617fa29978c971657e9b0"
       }
+    },
+    "completed_suite": {
+      "variant_count": 8,
+      "retained_declarations": 7,
+      "retained_declarations_passed": 6,
+      "outcomes": {
+        "passed": 7,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "tests": [
+        {
+          "name": "test_installed_runtime_paths_override_parent_campaign",
+          "seconds": 7.35,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+          "seconds": 0.189,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_installed_grafx_candidate_materializes_board_and_global_routes",
+          "seconds": 343.549,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+          "seconds": 218.768,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_installed_internal_recovery_and_public_dlq_retirement",
+          "seconds": 1200.642,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_installed_z2_unusable_worker_inputs_terminalize_failed[missing-recovery_worker_inputs_missing]",
+          "seconds": 304.723,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_installed_z2_unusable_worker_inputs_terminalize_failed[corrupt-recovery_worker_inputs_invalid]",
+          "seconds": 281.654,
+          "outcome": "passed"
+        },
+        {
+          "name": "test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+          "seconds": 407.984,
+          "outcome": "failed"
+        }
+      ],
+      "hard_kill_gate": {
+        "gate_reached": true,
+        "owned_server_killed": false,
+        "adoption_verified": false,
+        "failure": "The custom pytest base directory omitted the required global-recovery-installed-e2e name, so the ownership assertion stopped the case before the kill."
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/selection.json",
+          "sha256": "f058910d7bf7af0fe0630a2771c4c165892fe17b0f87187f0c39df14408f4098"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/collected.json",
+          "sha256": "c887d5e0021c1f8d3888ed9930b9ba5410bff0e15ef7744678cda8772eddd36c"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/exit.json",
+          "sha256": "6887d15709ee6950a94f06c8a6036356ff86381438b0b0c8e0a7635aba1151d3"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/junit.xml",
+          "sha256": "8f0f88a93845ae26e187e4e6cc60ea459c8c7d6c261760440932d6e6ded7afb4"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/pytest.log",
+          "sha256": "99116f316ae4959b384b49137b912c5491c489bf70b0a775e63238ce7b1f8354"
+        }
+      }
     }
   }
 }

@@ -83137,11 +83137,15 @@
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_hard_kill_at_building_is_adopted_charged_and_completes": {
       "disposition": "KEEP",
@@ -83149,19 +83153,27 @@
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_lifespan.py#test_combined_lifespan_orders_recovery_before_graph_and_database_close": {
       "disposition": "MODIFY",

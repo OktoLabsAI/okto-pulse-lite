@@ -3733,8 +3733,13 @@ passed all 35 cases. The rebuilt wheel published all 1,500 boards with
 197.1 seconds of active work against the 600-second attempt budget. The
 injected writer-lease loss produced the expected partial outcome. Its
 successor completed in 125.4 seconds of active work, and the full installed
-recovery and DLQ refusal scenario passed. The remaining installed variants
-are tracked separately.
+recovery and DLQ refusal scenario passed. The full installed run passed
+seven of eight variants. Both invalid worker-input variants terminalized
+as expected. The hard-kill case reached and read back the durable
+generation pointer. Its ownership assertion rejected the supplied test
+directory before the server kill, so installed adoption is still open.
+The exact recheck links six pinned declarations. The ledger contains
+618 entries without evidence, including 29 pinned test declarations.
 Two retained Code Traceability rebuild cases passed on the preceding source
 and are indexed for their unchanged test file.
 [Board batching evidence](inventory/r5-grafx-board-recovery-batching-verification.json).
