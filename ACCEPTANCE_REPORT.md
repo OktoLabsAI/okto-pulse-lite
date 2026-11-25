@@ -2390,6 +2390,18 @@ MCP cases, 49 retained Core cases and 52 frontend consumer cases passed.
 Aggregate A16 remains partial.
 [Refinement evidence admission](inventory/r5-board-traceability-mode-verification.json#refinement_evidence_attestation_verification).
 
+The wheel built from `3dfccf45` passed both policy regressions outside the
+checkout and five public MCP contract and resource tests. It exposes exactly
+19 tools and eight guides. The 290 names in the crosswalk come from the
+pinned Core catalog. The installed registry kept all 425 baseline REST
+registrations and recorded 39 classified additions. Its measured OpenAPI
+and tool contracts match the previous installed audit. The pinned frontend
+source comparison found 673 identical paths, 63 modified paths, six
+additions and zero removals. The in-memory SQLite check preserved 1,043
+baseline objects and matched the 15 authorized additions. A92 remains pending
+for the complete render, runtime and test evidence.
+[Current wheel evidence](inventory/r5-board-traceability-mode-verification.json#installed_wheel_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across

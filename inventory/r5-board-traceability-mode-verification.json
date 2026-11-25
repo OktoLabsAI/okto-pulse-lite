@@ -941,6 +941,119 @@
         "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/router-openapi-comparison.json",
         "sha256": "bdf9acb8f7a969de4c0905ec3c235352497281da8bf751da25d09480b76af055"
       }
+    },
+    "installed_wheel_verification": {
+      "candidate_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a",
+      "scope": "Wheel installed outside the checkout using the existing dependency environment. The frontend audit compares pinned Git source and the archive includes the committed frontend bundle.",
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee"
+      },
+      "archive": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "48ad164e9b6ad9f6b560cafbd2c1523437108f38af84f3d4c87d276bbac0a13f",
+        "record_path": "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/verified-wheel-archive.json",
+          "sha256": "0efdd549ce9bd776a38c03733874acac57a2ab57d33c08b90dc177b5748dce10"
+        }
+      },
+      "policy_tests": {
+        "passed": 2,
+        "cases": [
+          "test_required_refinement_evidence_gates_completion",
+          "test_saved_board_receipt_content_controls_real_evidence_writes"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/junit.xml",
+          "sha256": "847143e3d767c166cd5d4311fba918a256dd92186505350f20e44a050add12e4"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/pytest.log",
+          "sha256": "5917af6e86fe12947d9606303b000614d5aa22f08610c32cf5a4932473f39869"
+        }
+      },
+      "catalog_and_resource_tests": {
+        "passed": 5,
+        "cases": [
+          "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "test_catalog_lists_eight_metadata_entries_without_reading_markdown",
+          "test_each_guide_matches_its_contract_and_metadata",
+          "test_unknown_guide_is_not_resolved_as_a_file",
+          "test_mcp_resource_projection_matches_fallback_reads_without_eager_bodies"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/catalog-junit.xml",
+          "sha256": "e0e7de86af6685f2e60fda5dbd4d7e88a78c788f32015e6830f644c4e39640af"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-validation/catalog-pytest.log",
+          "sha256": "743757b9f79058cc3deb719bb682c3a4d7c7f6d469d07d29873cb3c4dca53c7f"
+        },
+        "public_tool_schemas_verified": 38,
+        "public_operational_resources": 8,
+        "scope": "Public catalog, matching native and pulse_read guide content, and lazy resource enumeration."
+      },
+      "mcp_crosswalk": {
+        "baseline_tool_count": 290,
+        "native_tool_count": 290,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-mcp-crosswalk.json",
+          "sha256": "6903ab17980bdf088a7a467dab6f583c50096cdd628270cb61e1e14831022725"
+        },
+        "public_tool_count": 19,
+        "previous_report_with_equal_contract_measurements": "inventory/r5-installed-mcp-crosswalk.json"
+      },
+      "rest_contract": {
+        "baseline_route_registrations": 425,
+        "installed_route_registrations": 464,
+        "installed_openapi_canonical_sha256": "f47b4ae45eb7d36f24808f33e155dc2dda2fdc7c09e766c69b8f9f5c7f722528",
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-rest-contract.json",
+          "sha256": "f9390a62b887707745d944f325b5f900586b93f77f826e4fc95d8235e757e75a"
+        },
+        "removed_operations": 0,
+        "classified_additions": 39,
+        "changed_operation_declarations": 18,
+        "previous_report_with_equal_contract_measurements": "inventory/r5-a92-installed-rest-contract.json"
+      },
+      "frontend_source": {
+        "original_paths": 736,
+        "unchanged_paths": 673,
+        "modified_paths": 63,
+        "added_paths": 6,
+        "removed_paths": 0,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/ui-source-audit.json",
+          "sha256": "3fe216ed37a0002343e830561001077275ebb6669fc53b35806dfb089231e1ce"
+        }
+      },
+      "sqlite": {
+        "scope": "Installed relational metadata and in-memory SQLite schema. Existing database files were not opened.",
+        "format": 411,
+        "preserved_models": 168,
+        "preserved_tables": 168,
+        "preserved_sqlite_objects": 1043,
+        "added_authorized_sqlite_objects": 15,
+        "schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+        "baseline_schema_sha256": "98670b29176ce40a5584708f96b382eb924b6606718326b05b5df844abc6f0d6",
+        "source_files": {
+          "pulse_lite.adapters.current_relational_schema": {
+            "path": "pulse_lite/adapters/current_relational_schema.py",
+            "sha256": "d0150ead93ec92216e7ac972aabb5d6480e19e6449fbe301c9f2e487d2eb3097"
+          },
+          "pulse_lite.adapters.sqlalchemy_models": {
+            "path": "pulse_lite/adapters/sqlalchemy_models.py",
+            "sha256": "ace797fe7feb11438a74474fae4de93029283d3da11dd07678c0b02a2251717d"
+          }
+        },
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/installed-relational-comparison.json",
+          "sha256": "a6f603c3d65681f587e43a8a3ca4ecde6e1981ea971b11e9284846d51d8c7d63"
+        }
+      }
     }
   }
 }
