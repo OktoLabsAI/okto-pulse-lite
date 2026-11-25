@@ -2,8 +2,8 @@
   "total_inventory": 30569,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26254,
-    "MODIFY": 4312,
+    "KEEP": 26253,
+    "MODIFY": 4313,
     "REMOVE": 3
   },
   "surfaces": {
@@ -73869,7 +73869,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_help_is_central_contextual_and_keeps_focus": {

@@ -113,8 +113,9 @@ some generated f-string expressions across Python versions.
 From the R5 development environment with frontend dependencies installed, use
 `python -B scripts/run_lite_pinned_acceptance.py --list` to list the pinned
 unittest scenarios. Run them with `--output-dir <new-directory>` and select a
-class with `--suite TaskDeliveryScenarios`. The source runner exercises the
-monorepo and records the selected commands and reports. The installed My Board
+class with `--suite TaskDeliveryScenarios` or a method with
+`--scenario Class.method`. The source runner exercises the monorepo and
+records the selected commands and reports. The installed My Board
 scenario retains its separate opt-in fixture and runtime verification.
 
 The inventory records declarations and registrations. Runtime test outcomes,

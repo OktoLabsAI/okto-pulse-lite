@@ -16,6 +16,11 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_FILES = ("tests/acceptance_v043.py", "tests/task_delivery_scenario_runner.py")
 COMMUNITY_TAG = "refs/tags/upstream/community/v0.4.3"
+# M01/R07 mapping recorded in inventory/r5-retained-test-replacements.json.
+SELECTOR_REPLACEMENTS = {
+    ("community", "tests/test_f14_distribution_packaging.py::test_community_declares_every_runtime_dependency_directly"):
+        "tests/test_f14_distribution_packaging.py::test_lite_declares_every_runtime_dependency_directly",
+}
 
 
 def git(*args: str) -> str:
@@ -76,10 +81,13 @@ class ScenarioRuns:
             TEMP=str(run / "temp"), TMP=str(run / "temp"), TMPDIR=str(run / "temp"),
             KG_EMBEDDING_MODE="stub", KG_CLEANUP_ENABLED="false", PYTHONDONTWRITEBYTECODE="1",
         )
+        replacements = {value: SELECTOR_REPLACEMENTS[(role, value)]
+                        for value in selectors if (role, value) in SELECTOR_REPLACEMENTS}
         if kind == "pytest":
             report = run / "junit.xml"
             prefix = "upstream/core/" if role == "core" else ""
-            resolved = [prefix + value if value.startswith("tests/") else value for value in selectors]
+            resolved = [replacements.get(value, value) for value in selectors]
+            resolved = [prefix + value if value.startswith("tests/") else value for value in resolved]
             argv = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--tb=short",
                     f"--basetemp={run / 'pytest'}", f"--junitxml={report}", *resolved]
             cwd = ROOT
@@ -103,6 +111,8 @@ class ScenarioRuns:
         valid, counts = self.report_outcome(kind, report, "-t" in options)
         return {
             "id": run_id, "role": role, "kind": kind, "selectors": list(selectors), "args": argv,
+            "authorized_selector_replacements": replacements,
+            "timeout_seconds": timeout,
             "status": "passed" if exit_code == 0 and valid else status, "exit_code": exit_code,
             "counts": counts, "log": report_artifact(log),
             "report": report_artifact(report) if report.is_file() else None,
@@ -131,6 +141,11 @@ class ScenarioRuns:
 
         class LiteScenario(cls):
             def _pytest(self, role, *selectors, timeout=default_pytest_timeout):
+                # The combined native planning census exceeded five minutes
+                # locally. Retain one process and its complete selection.
+                if (role == "community" and cls.__name__ == "ValidationAcceptance"
+                        and method == "test_canonical_census_matches_native_gates_and_authority"):
+                    timeout = max(timeout, 600)
                 runner.execute("pytest", role, selectors, (), timeout)
 
             def _react(self, *selectors, suite_timeout=300, case_timeout_ms=5000):
@@ -145,14 +160,20 @@ class ScenarioRuns:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--suite", action="append", help="Run one or more unittest class names.")
+    parser.add_argument("--scenario", action="append", help="Run one or more exact Class.method selectors.")
     parser.add_argument("--output-dir", type=Path, help="New directory for isolated runs and their evidence.")
     parser.add_argument("--list", action="store_true")
     args = parser.parse_args()
     scenarios, opt_in = declared_scenarios()
     if args.suite and set(args.suite) - {cls.__name__ for _, cls, _ in scenarios.values()}:
         parser.error("Unknown scenario suite")
+    if args.scenario and set(args.scenario) - scenarios.keys():
+        parser.error("Unknown source scenario")
     chosen = {key: value for key, value in scenarios.items()
-              if not args.suite or value[1].__name__ in args.suite}
+              if (not args.suite or value[1].__name__ in args.suite)
+              and (not args.scenario or key in args.scenario)}
+    if not chosen:
+        parser.error("No matching source scenarios")
     if args.list:
         print(json.dumps({"scenarios": list(chosen), "installed_opt_in": opt_in}, indent=2))
         return

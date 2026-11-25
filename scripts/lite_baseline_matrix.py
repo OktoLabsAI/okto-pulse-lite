@@ -4576,6 +4576,10 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade": (
+        "M01/R07",
+        "Run the single-distribution dependency check within the pinned delivery authority and storage scenario.",
+    ),
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal": (
         "M11", "Document Board-scoped Lite proposals on the retained table with its existing historical records and schema.",
     ),

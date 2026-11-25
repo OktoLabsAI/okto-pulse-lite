@@ -3176,6 +3176,15 @@ now has 174 pinned test declarations without a passing evidence link.
 [reviewer evidence](inventory/r5-retained-test-replacements.json) and
 [pinned acceptance execution](inventory/r5-pinned-acceptance-execution.json).
 
+The first delivery authority replay could not collect the retired
+Community-only dependency test. Its registered M01/R07 replacement and
+both subsequent worker upgrade and restart cases passed in a separate
+selection. The runner now records the explicit single-distribution
+selector and retains the rest of the scenario. The combined Community
+planning census reached 96 cases before its 300-second process timeout.
+The runner allows 600 seconds for that same selection. Full scenario
+results for both retries remain open.
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's
