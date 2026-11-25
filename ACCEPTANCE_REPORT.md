@@ -58,6 +58,15 @@ Lite Evaluating action along with differences in the resource ID and queue
 state. A02 remains partial.
 [Entity detail comparison](inventory/r5-knowledge-resources-verification.json).
 
+The paired Refinement check exercised populated Details, answered Q&A and
+Knowledge in the retained Resources panel. It matched all four mobile
+screenshot pairs and measured the three desktop pairs without masks.
+The two panel bindings bring the tagged UI census to 41 declarations
+and 29 directly bound captures. Both editions passed the mobile
+keyboard route and the REST readback of the same fixture content.
+A02 and A62 remain partial. A59 and A60 remain checkpoints.
+[Refinement detail evidence](inventory/r5-refinement-detail-visual-verification.json).
+
 The pinned Community registry binds 168 models and 168 SQLite tables
 to source declarations. The domain inventory now includes the 166
 previously omitted declarations and records 2,250 columns, 276 foreign

@@ -587,6 +587,24 @@
     ],
     "output/playwright/r5-spec-modal-coverage/lite/spec-coverage-mobile.png": [
       "output/playwright/r5-spec-modal-coverage/lite/spec-coverage-mobile.png"
+    ],
+    "output/playwright/r5-refinement-detail/baseline": [
+      "output/playwright/r5-refinement-detail/baseline/desktop-details.png",
+      "output/playwright/r5-refinement-detail/baseline/desktop-preview.png",
+      "output/playwright/r5-refinement-detail/baseline/desktop-qa.png",
+      "output/playwright/r5-refinement-detail/baseline/mobile-details.png",
+      "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png",
+      "output/playwright/r5-refinement-detail/baseline/mobile-preview.png",
+      "output/playwright/r5-refinement-detail/baseline/mobile-qa.png"
+    ],
+    "output/playwright/r5-refinement-detail/lite": [
+      "output/playwright/r5-refinement-detail/lite/desktop-details.png",
+      "output/playwright/r5-refinement-detail/lite/desktop-preview.png",
+      "output/playwright/r5-refinement-detail/lite/desktop-qa.png",
+      "output/playwright/r5-refinement-detail/lite/mobile-details.png",
+      "output/playwright/r5-refinement-detail/lite/mobile-preview-scrolled.png",
+      "output/playwright/r5-refinement-detail/lite/mobile-preview.png",
+      "output/playwright/r5-refinement-detail/lite/mobile-qa.png"
     ]
   },
   "screenshots": {
@@ -2749,6 +2767,76 @@
       "sha256": "6e98770b16e8feef4d3b2d87277eff2f4c015d5307a9d830c703c3ade7f8e62a",
       "width": 358,
       "height": 760
+    },
+    "output/playwright/r5-refinement-detail/baseline/desktop-details.png": {
+      "sha256": "3bebd92177cdcec63d6b18099503ca0b67ed226f90d847863c54f52eb648b1d3",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-refinement-detail/baseline/desktop-preview.png": {
+      "sha256": "595ea2e367878e1e026f28186173a4db038b6c4a3c7cbc24965633d1e64c254a",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-refinement-detail/baseline/desktop-qa.png": {
+      "sha256": "4e6fb4bb68a9a61eec65e41c5ab67a5f2d96846c4a7f3355b4c7582d0973404a",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-refinement-detail/baseline/mobile-details.png": {
+      "sha256": "1ef4f66cd4846e7d5773ef570b900031ca16002d7536a56e3d66e4629ed9f2ab",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png": {
+      "sha256": "c892f0b9db7b2ed00ce0b650e84f59fc6a031ebafe25bdefc609b6753f0283cd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/baseline/mobile-preview.png": {
+      "sha256": "81c26b3f49c91f2a5fb278e0741536258461e818569934862b8b4ac4806413dd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/baseline/mobile-qa.png": {
+      "sha256": "5121f91eb9ddbcb9c6fd89bc70c8c6b736f7d5e935147202440f2133ef8a8c88",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/lite/desktop-details.png": {
+      "sha256": "6af523f36d3e2a18a863935ac4d0a57ab56ca328327bddff3cf8a73660c48d30",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-refinement-detail/lite/desktop-preview.png": {
+      "sha256": "50b44ce0cdbd86c5e64db0b57ea9567b7037ef09bc5a7861881abb4a37eae7bc",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-refinement-detail/lite/desktop-qa.png": {
+      "sha256": "eb9ee1720b11c7b97ecf41d38c27656ba8b75c2d430df8e79ae6f0a6f11df5e3",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-refinement-detail/lite/mobile-details.png": {
+      "sha256": "1ef4f66cd4846e7d5773ef570b900031ca16002d7536a56e3d66e4629ed9f2ab",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/lite/mobile-preview-scrolled.png": {
+      "sha256": "c892f0b9db7b2ed00ce0b650e84f59fc6a031ebafe25bdefc609b6753f0283cd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/lite/mobile-preview.png": {
+      "sha256": "81c26b3f49c91f2a5fb278e0741536258461e818569934862b8b4ac4806413dd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-refinement-detail/lite/mobile-qa.png": {
+      "sha256": "5121f91eb9ddbcb9c6fd89bc70c8c6b736f7d5e935147202440f2133ef8a8c88",
+      "width": 390,
+      "height": 844
     }
   }
 }

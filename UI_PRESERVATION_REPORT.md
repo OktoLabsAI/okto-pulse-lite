@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 432 PNGs referenced by the 77 screenshot links in
+The Git tree contains all 446 PNGs referenced by the 79 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -536,3 +536,14 @@ paired screenshots have matching modal dimensions in each viewport.
 [Tagged mobile](output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-mobile.png) ·
 [Lite mobile](output/playwright/r5-spec-modal-coverage/lite/spec-coverage-mobile.png) ·
 [Packaged UI and fixture evidence](inventory/r5-spec-modal-coverage-verification.json).
+
+Chromium opened populated Refinement Details, answered Q&A and the Knowledge
+preview under Resources on both installed editions. Both rendered all nine
+Refinement tabs in the same order. On mobile, End and Home moved focus while
+Enter selected the focused tab. Scrolling brought the Knowledge body above
+the fixed footer. All four 390 × 844 pairs match pixel for pixel. At 1440 ×
+960, Details and Q&A differ by 12 background pixels each. The Knowledge
+preview differs by 1,069 pixels, including the generated resource ID.
+[Tagged captures](output/playwright/r5-refinement-detail/baseline) ·
+[Lite captures](output/playwright/r5-refinement-detail/lite) ·
+[Refinement detail verification](inventory/r5-refinement-detail-visual-verification.json).

@@ -41,6 +41,10 @@
     "entity_detail_resources": {
       "report": "inventory/r5-knowledge-resources-verification.json",
       "commit_pointer": "/upstream/community_commit"
+    },
+    "refinement_detail_pair": {
+      "report": "inventory/r5-refinement-detail-visual-verification.json",
+      "commit_pointer": "/baseline/community_commit"
     }
   },
   "entries": {
@@ -247,6 +251,18 @@
       "path": "output/playwright/r5-entity-detail-resources/baseline/story-mockup-mobile.png",
       "source": "entity_detail_resources",
       "sha256_pointer": "/entity_detail_acceptance/captures/output~1playwright~1r5-entity-detail-resources~1baseline~1story-mockup-mobile.png"
+    },
+    "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967": {
+      "path": "output/playwright/r5-refinement-detail/baseline/desktop-details.png",
+      "source": "refinement_detail_pair",
+      "sha256_pointer": "/screenshots/baseline/desktop-details/sha256",
+      "path_pointer": "/screenshots/baseline/desktop-details/path"
+    },
+    "ui_components:community:frontend/src/components/refinements/RefinementResourcesPanel.tsx#RefinementResourcesPanel:RefinementResourcesPanel:162": {
+      "path": "output/playwright/r5-refinement-detail/baseline/mobile-preview-scrolled.png",
+      "source": "refinement_detail_pair",
+      "sha256_pointer": "/screenshots/baseline/mobile-preview-scrolled/sha256",
+      "path_pointer": "/screenshots/baseline/mobile-preview-scrolled/path"
     }
   }
 }
