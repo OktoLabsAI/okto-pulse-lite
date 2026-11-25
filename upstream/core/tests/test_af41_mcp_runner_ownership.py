@@ -63,7 +63,7 @@ def test_af41_core_dist_wheel_metadata_does_not_require_server_runtime() -> None
         run_mcp_runtime_ownership_gate,
     )
 
-    core_checkout = Path(os.environ.get("OKTO_PULSE_CORE_REPO") or CORE_ROOT)
+    core_checkout = Path(os.environ.get("OKTO_AF41_CORE_CHECKOUT") or CORE_ROOT)
     configured_wheel = os.environ.get("OKTO_AF41_CORE_WHEEL")
     wheels = (
         [Path(configured_wheel)]
