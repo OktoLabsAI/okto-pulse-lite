@@ -64,8 +64,9 @@ async def composition_client(db_factory, monkeypatch, request):
     # The reusable fixture bypasses lint for unrelated gate cases. This suite
     # restores the actual requirement-lint predicate before doing any work.
     monkeypatch.setattr(SpecService, '_enforce_spec_requirement_lint_gate', _NATIVE_LINT_GATE)
-    monkeypatch.setattr(relational_application, 'require_relational_application_adapter',
-                        lambda: CommunityRelationalApplicationAdapter())
+    relational_application.register_relational_application_adapter(
+        CommunityRelationalApplicationAdapter(),
+    )
     board_id, spec_id = 'planning-native-board', 'planning-native-spec'
     source_status = getattr(request, 'param', 'approved')
     async with db_factory() as db:

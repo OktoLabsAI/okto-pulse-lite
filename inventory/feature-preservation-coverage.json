@@ -8351,6 +8351,7 @@
     "board_setting:code_traceability": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },

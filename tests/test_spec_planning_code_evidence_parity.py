@@ -1,12 +1,16 @@
 """U2/UV09/22: native projection integrity survives skips and public writers."""
+from contextlib import asynccontextmanager
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
+from fastmcp import Client
 import pytest
 
+from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
 from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
+from core.application.use_cases.base import ActorContext
 from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
     CodeInvestigationCurrentnessUnknown, CodeTraceabilityContractError,
@@ -14,6 +18,7 @@ from core.domain.code_traceability import (
 )
 from core.domain.enums import SpecStatus
 from core.domain.realm import RealmScope
+from core.ports.permission_policy import registered_permission_flags
 from core.services import main as main_services
 from core.services.code_traceability_gate import (
     CodeTraceabilityGateEvaluator,
@@ -119,6 +124,23 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
 
     route = f'/api/v1/boards/{board_id}'
     move = f'/api/v1/cards/{card_id}/move'
+    actor = ActorContext(
+        USER_ID, 'mcp', actor_kind='agent', board_id=board_id,
+        realm_scope=RealmScope.local(), permissions=registered_permission_flags(),
+    )
+
+    async def resolve_actor(requested_board):
+        return actor if requested_board == board_id else None
+
+    @asynccontextmanager
+    async def open_uow(actor):
+        async with db_factory() as db, CommunityUnitOfWork(
+            db, actor=actor, realm_scope=RealmScope.local(),
+        ) as uow:
+            yield uow
+
+    host = build_lite_mcp_host(resolve_actor, open_uow)
+    policy_revisions = set()
     policies = (
         ('required_current_receipt', 1800, 'single_attestation', 'current', None, False),
         ('required_current_receipt', 300, 'single_attestation', 'expired',
@@ -163,6 +185,42 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
                 assert denied.value.code == code
             else:
                 assert (await evaluate_code_traceability_transition(db, enforce=True, **arguments)).allowed
+        preview = client.get(f'{route}/allowed-transitions', params={
+            'entity_type': 'card', 'entity_id': card_id,
+        })
+        assert preview.status_code == 200, preview.text
+        rest_edge = next(
+            edge for edge in preview.json()['allowed_transitions']
+            if edge['to_status'] == 'in_progress'
+        )
+
+        async with Client(host) as mcp:
+            response = await mcp.call_tool_mcp('pulse_next', {
+                'board_id': board_id, 'target_type': 'task', 'target_id': card_id,
+            })
+            assert not response.isError, response.content
+            guide = response.structuredContent
+            gate = next(gate for gate in guide['gates'] if gate['id'].startswith('card.in_progress.'))
+            assert gate['scope'] == {'type': 'task', 'id': card_id}
+            assert gate['revision'] == guide['revision']
+            assert selected.items() <= guide['policy']['code_traceability'].items()
+            assert guide['policy_revision'] not in policy_revisions
+            policy_revisions.add(guide['policy_revision'])
+            assert gate['result'] == ('fail' if blocking else 'pass')
+            assert bool(rest_edge['blocked_reason']) is blocking
+            if blocking:
+                assert gate['enabled'] and gate['severity'] == 'blocking'
+                assert gate['evaluation_reason'] == rest_edge['blocked_reason']
+                assert gate['evaluation_reason'].startswith(f'{code}:')
+                assert 'transition:in_progress' not in guide['next_actions']
+                denied_move = await mcp.call_tool_mcp('pulse_transition', {
+                    'board_id': board_id, 'entity_ref': {'type': 'task', 'id': card_id},
+                    'action': 'start', 'request_id': f'start-{currentness}',
+                    'expected_revision': guide['transition_revision'],
+                })
+                assert denied_move.isError
+                assert denied_move.structuredContent['error']['details']['reason'] == code
+
         if blocking:
             rejected = client.post(move, json={'status': 'in_progress'})
             assert rejected.status_code == 409, rejected.text

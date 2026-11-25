@@ -2313,6 +2313,20 @@ installed wheel. The two wheels published identical OpenAPI and route
 registrations. Aggregate A16 remains partial.
 [Installed Card Move evidence](inventory/r5-board-traceability-mode-verification.json#native_card_move_verification).
 
+The public Lite guide was checked against the REST transition preview for
+four saved Board policies applied to the same Task and technical receipt.
+The guide reported the matching start gate result and the current policy
+revision in each case. Both transports rejected the start with the same
+typed reason when the policy required a fresh or corroborated receipt and
+the existing receipt fell short. A fresh SQLite session confirmed both
+rejections left the Task in `not_started`. The resolved-target policy
+permitted the start, and REST persisted `in_progress`. The first combined
+run found that a mocked adapter resolver survived fixture teardown through
+a deferred module import. The fixture now registers its adapter in the
+test runtime registry. The ordered follow-up passed both the public guide
+case and the REST/MCP completion case. Aggregate A16 remains partial.
+[Public guide and Card-start evidence](inventory/r5-board-traceability-mode-verification.json#public_receipt_gate_transport_verification).
+
 Five further Code Traceability selectors match the tagged JSX and typed
 fields. The form tests change the attestor policy, evidence receipt
 requirement, overlap handling, source state and receipt content, verify

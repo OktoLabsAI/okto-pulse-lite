@@ -406,5 +406,121 @@
       "path": "inventory/r5-board-settings-runtime-verification.json",
       "source_commit": "3c70be7dee2b5f50eb357070a6677c45e420a9d9"
     }
+  },
+  "public_receipt_gate_transport_verification": {
+    "test_parent_commit": "e1db30ecc3275bfc7f0edf05cc9caad939d549a9",
+    "test_source": "tests/test_spec_planning_code_evidence_parity.py",
+    "test_source_sha256_lf": "3d7dd7e0be5e46e018e172ba765463bccb45e5cadf1f213952965848e64824de",
+    "test_case": "test_board_receipt_policy_patch_reaches_the_card_start_gate",
+    "scope": "Board Settings REST and fresh SQLite sessions with a fixed clock and one Task, resolution and accepted technical receipt. FastMCP Client exercises the public Lite host in process.",
+    "mode": "blocking",
+    "policy_trials": [
+      {
+        "target_resolution": "required_current_receipt",
+        "preflight_freshness_seconds": 1800,
+        "minimum_trust": "single_attestation",
+        "native_receipt_currentness": "current",
+        "public_gate_result": "pass",
+        "blocked_reason_code": null
+      },
+      {
+        "target_resolution": "required_current_receipt",
+        "preflight_freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "native_receipt_currentness": "expired",
+        "public_gate_result": "fail",
+        "blocked_reason_code": "code_investigation_receipt_expired"
+      },
+      {
+        "target_resolution": "required",
+        "preflight_freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "native_receipt_currentness": "expired",
+        "public_gate_result": "pass",
+        "blocked_reason_code": null
+      },
+      {
+        "target_resolution": "required_current_receipt",
+        "preflight_freshness_seconds": 1800,
+        "minimum_trust": "corroborated",
+        "native_receipt_currentness": "trust_insufficient",
+        "public_gate_result": "fail",
+        "blocked_reason_code": "code_investigation_trust_insufficient"
+      }
+    ],
+    "transport_checks": [
+      "pulse_next shows the saved settings and distinct policy revisions for the four configurations.",
+      "The Task start gate identifies the target Task and carries the guide's subject revision.",
+      "The REST preview and pulse_next give the same start eligibility and identical blocking explanations.",
+      "Both blocked configurations omit the start recommendation. pulse_transition and the Card Move route return the corresponding typed reason. A fresh SQLite read after both attempts confirms the Task remains not_started.",
+      "The native evaluator retains the expiry diagnostic under the resolved-target policy. The guide reports pass, and a final REST move under that policy persists in_progress."
+    ],
+    "focused_source": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-outcome-repro/junit.xml",
+        "sha256": "ee2c08a5f410b5d6ccca7ee8fcdeb128faeead3331c085edd044bf4ca57948ee"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-outcome-repro/pytest.log",
+        "sha256": "4e67325d7fa9f1ec4a67fdb5412e7635de6f11eabe3ac86d0c372e4f7cd54cdc"
+      }
+    },
+    "fixture_isolation": {
+      "symptom": "Completion returned the legacy task_validation_required after the planning fixture. Completion passed when executed alone.",
+      "cause": "The first deferred import of the Lite completion service bound a mocked resolver from the planning fixture.",
+      "change": "Register the fixture adapter in the runtime registry. The existing test isolation restores its baseline between cases.",
+      "fixture_source": "tests/test_spec_planning_lint_parity.py",
+      "fixture_source_sha256_lf": "b0fd18f1a94c992e5e0f03ba595fcecb03f66b776c6ecc90c07e75ae06167810",
+      "first_combined_run": {
+        "tests": 41,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 40,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified/junit.xml",
+          "sha256": "a50ec6d20a8d13feeb047617ed15da1bc9cf1cacaef34144063288a2f5e6a64b"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified/pytest.log",
+          "sha256": "418a61fa9e46ff5d25d6b6119f5c5c31e6bf35b040cca68b80aca0920599a9f1"
+        }
+      },
+      "completion_in_isolation": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/completion-qualifier-isolation-repro/junit.xml",
+          "sha256": "d6bdd43878b8a571081650d2e93237803da6809c009c91b3ede1089c1aac83b7"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/completion-qualifier-isolation-repro/pytest.log",
+          "sha256": "a350059b9b908216f7b0f6a7f5127b98b407e7def252282065f518a038c10e09"
+        }
+      },
+      "ordered_retest": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 2,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-ordered-retest/junit.xml",
+          "sha256": "bb14cfaae10b3f82d6066b1b155d48cde28c1f1050399dcc3e462ef03dd54141"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-ordered-retest/pytest.log",
+          "sha256": "d401a23da0e27514b7ebe2ace58c0a22ef3b9885b26cf354e1303ce4b72a2737"
+        }
+      }
+    }
   }
 }

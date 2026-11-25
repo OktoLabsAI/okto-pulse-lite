@@ -1257,8 +1257,8 @@
       "authority": "M01/M08",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "1b263778a77b327adf7fdbfae1f2a43464e80ed0",
-      "candidate_blob": "d3db51dc36d578e543dd869695d7736f41655025",
-      "review": "Exercise Board receipt settings through the native Card gate and the persisted REST transition.",
+      "candidate_blob": "4dda5f85130e48f6f64eab1644ae957036df5bb6",
+      "review": "Exercise persisted Board receipt settings through the native Card gate, REST preview and move, and public Lite guide and transition.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1455,8 +1455,8 @@
       "authority": "M03/M04/M08/R01/A1-06",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "a57ff459556ad6de6f0718165b2631bde8532b10",
-      "candidate_blob": "52db61cfea28b0d3298f8980304d5c068eb2abda",
-      "review": "Keep both native Spec validation paths and make the real Card transition available in the shared REST fixture.",
+      "candidate_blob": "d550b4f2548e255a554b0a44a65f53060ec69c69",
+      "review": "Use the registered relational adapter in the shared REST fixture that exercises both native Spec validation paths and Card moves.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },

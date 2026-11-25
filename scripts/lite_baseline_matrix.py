@@ -125,6 +125,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:skip_decisions_coverage_global": (
         f"{DECISION_COVERAGE_TRANSPORT_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"
     ),
+    "board_setting:code_traceability": TRACEABILITY_MODE_BOARD_EVIDENCE,
     "board_setting:code_traceability.mode": TRACEABILITY_MODE_BOARD_EVIDENCE,
     **{
         f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
@@ -2546,7 +2547,7 @@ POLICY_DELTAS = {
         "M08/R03", "Remove the mandatory signed receipt condition. Preserve evidence and provenance.",
     ),
     "code_traceability.target_resolution": (
-        "M08/R03", "Preserve target resolution. Remove mandatory receipt and receipt currentness conditions.",
+        "M08/R03", "Preserve configured target resolution and technical receipt currentness. Remove mandatory formal receipts from the Lite workflow.",
     ),
 }
 
@@ -4692,11 +4693,11 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "files:community:tests/test_spec_planning_code_evidence_parity.py": (
         "M01/M08",
-        "Exercise Board receipt settings through the native Card gate and the persisted REST transition.",
+        "Exercise persisted Board receipt settings through the native Card gate, REST preview and move, and public Lite guide and transition.",
     ),
     "files:community:tests/test_spec_planning_lint_parity.py": (
         "M03/M04/M08/R01/A1-06",
-        "Keep both native Spec validation paths and make the real Card transition available in the shared REST fixture.",
+        "Use the registered relational adapter in the shared REST fixture that exercises both native Spec validation paths and Card moves.",
     ),
     "files:community:tests/test_code_traceability_kg_rebuild_e2e.py": (
         "M01/K17",

@@ -6997,10 +6997,10 @@ files:community:tests/test_spec_coverage_transport.py,community,tests/test_spec_
 files:community:tests/test_spec_evaluation_reopen_characterization.py,community,tests/test_spec_evaluation_reopen_characterization.py,,MODIFY,M03/M05/M08/K15,Exercise resuming a completed Spec while retaining its own review evidence.
 files:community:tests/test_spec_lineage_design_system_conformance.py,community,tests/test_spec_lineage_design_system_conformance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_lineage_error_contract.py,community,tests/test_spec_lineage_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Exercise Board receipt settings through the native Card gate and the persisted REST transition.
+files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,"Exercise persisted Board receipt settings through the native Card gate, REST preview and move, and public Lite guide and transition."
 files:community:tests/test_spec_planning_critical_context_parity.py,community,tests/test_spec_planning_critical_context_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_dependency_parity.py,community,tests/test_spec_planning_dependency_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Keep both native Spec validation paths and make the real Card transition available in the shared REST fixture.
+files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Use the registered relational adapter in the shared REST fixture that exercises both native Spec validation paths and Card moves.
 files:community:tests/test_spec_planning_manifest.py,community,tests/test_spec_planning_manifest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_policy_parity.py,community,tests/test_spec_planning_policy_parity.py,,MODIFY,M03/M08/K07/K15,Verify the optional Review transition freezes and enforces the native guideline scope.
 files:community:tests/test_spec_planning_resource_parity.py,community,tests/test_spec_planning_resource_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
