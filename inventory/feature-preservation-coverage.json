@@ -2,8 +2,8 @@
   "total_inventory": 30565,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26286,
-    "MODIFY": 4276,
+    "KEEP": 26267,
+    "MODIFY": 4295,
     "REMOVE": 3
   },
   "surfaces": {
@@ -12187,9 +12187,10 @@
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-relational-domain-verification.json"
+        "inventory/r5-relational-domain-verification.json",
+        "inventory/r5-resource-declaration-review.json"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGEquivalenceLedger": {
@@ -19085,8 +19086,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessVerdict": {
       "disposition": "KEEP",
@@ -20481,8 +20484,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py#GraphQueryExecution": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/kg/interfaces/graph_recovery.py#GraphRecovery": {
       "disposition": "KEEP",
@@ -20917,8 +20922,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/kg/kg_service.py#KGService": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/kg/kg_service.py#KGService.explain_constraint": {
       "disposition": "KEEP",
@@ -21851,8 +21858,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#ConfirmationAuditErrorCode": {
       "disposition": "KEEP",
@@ -23055,8 +23064,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/mcp/server.py#okto_pulse_list_cards_by_status": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/mcp/server.py#okto_pulse_transition_amendment_revision": {
       "disposition": "KEEP",
@@ -23857,8 +23868,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#DeriveSpecKnowledgeRequest": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#KnowledgeAssignmentDropRequest": {
       "disposition": "KEEP",
@@ -23957,8 +23970,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/models/lineage_query.py#LineagePathStep": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/models/lineage_query.py#LineageRequest": {
       "disposition": "KEEP",
@@ -24087,8 +24102,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/models/research_decision_ledger.py#ResearchDecisionWriteRequest": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/models/research_decision_ledger.py#ResearchDecisionWriteResponse": {
       "disposition": "KEEP",
@@ -59377,7 +59394,8 @@
     "files:lite:scripts/audit_lite_declarations.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-source-preservation-verification.json"
+        "inventory/r5-source-preservation-verification.json",
+        "inventory/r5-resource-declaration-review.json"
       ]
     },
     "files:lite:scripts/lite_baseline_matrix.py": {
@@ -63649,8 +63667,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_code_investigation_receipt": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_delivery_readiness_summary": {
       "disposition": "KEEP",
@@ -63665,8 +63685,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#list_code_investigation_receipts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#requeue_persisted_delivery_readiness": {
       "disposition": "KEEP",
@@ -63681,8 +63703,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#submit_code_investigation_receipt": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#build_default_readiness_service": {
       "disposition": "KEEP",
@@ -63697,8 +63721,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#list_cognitive_readiness_items": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/columns_pagination.py#_aggregate_dimensions": {
       "disposition": "KEEP",
@@ -64619,8 +64645,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.resource_gate": {
       "disposition": "KEEP",
@@ -65842,8 +65870,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_artifact": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_completion": {
       "disposition": "KEEP",
@@ -66332,8 +66362,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/mcp/server.py#okto_pulse_submit_task_validation": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/models/code_traceability.py#CodeInvestigationReceiptSubmission._coherent_outcome": {
       "disposition": "KEEP",
@@ -66588,8 +66620,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.propagate_effective_resources_to_spec": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.resource_gate": {
       "disposition": "KEEP",
@@ -67456,8 +67490,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._diagrams_for_validation": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._propagate_spec_architecture_change": {
       "disposition": "KEEP",
@@ -67916,8 +67952,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py#propagate_effective_resources_to_spec": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-resource-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/flow_health.py#FlowHealthPolicyResolver.threshold": {
       "disposition": "KEEP",

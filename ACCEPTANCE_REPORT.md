@@ -270,6 +270,20 @@ its freshly built wheel. The declaration audit still has 19 KEEP
 differences to review.
 [Boundary and authorization review](inventory/r5-boundary-declaration-review.json).
 
+The resource review reconciled the remaining 19 differences in the pinned
+Python domain and gate declarations. The 161 passing cases cover direct and
+inherited Knowledge snapshots, scoped graph reads and cache filters,
+Decision history, native Card lists, Code Evidence receipts, and legacy and
+Mermaid diagram storage. The OpenAPI comparison kept all previously required
+fields and lineage relations. It verified the optional derivation and
+Decision fields and the added `corrects` relation.
+
+The declaration audit now finds zero changed KEEP entries in its scope.
+CI also rejects a changed KEEP declaration when the saved comparison matches
+Git. The negative control reproduced that case for `LineagePathStep`.
+A04 remains partial pending the wider delta review.
+[Resource and graph declaration review](inventory/r5-resource-declaration-review.json).
+
 The CI job now fetches both pinned upstream tags and runs the Git file
 audit in strict mode. A clean shallow checkout fetched both tags and passed
 the inventory and file checks on the committed candidate. Three isolated

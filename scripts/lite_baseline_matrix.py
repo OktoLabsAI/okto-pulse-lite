@@ -1314,7 +1314,7 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/audit_lite_declarations.py": (
         "audit, main", "M01/A03/A04/A68/A92",
-        "Replay pinned domain and gate declarations inside files with a source delta.",
+        "Replay pinned domain and gate declarations and reject changes on KEEP entries.",
     ),
     "scripts/verify_lite_inventory.py": (
         "verify", "M01/A03/A04/A68/A92",
@@ -4532,6 +4532,59 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal": (
+        "M11", "Document Board-scoped Lite proposals on the retained table with its existing historical records and schema.",
+    ),
+    **dict.fromkeys((
+        "domain:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService",
+        "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_artifact",
+    ), (
+        "M02/M11/K15", "Return a typed unavailable result when a readiness provider fails before composing the existing verdict.",
+    )),
+    "domain:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py#GraphQueryExecution": (
+        "M02/M11/K15", "Support reads of existing graph storage without initialization and retain the authorized Board and query deadline.",
+    ),
+    "domain:core:src/okto_pulse/core/kg/kg_service.py#KGService": (
+        "M02/M11/K15", "Separate cached results by the request filters, confidence and result limits while preserving native projections.",
+    ),
+    "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface": (
+        "M02/M11/R08", "Record the REST update surface in the retained unsafe-payload diagnostic.",
+    ),
+    "domain:core:src/okto_pulse/core/mcp/server.py#okto_pulse_list_cards_by_status": (
+        "M02/R08/K11", "Reuse the native Card page projection for the retained status list, including its filters, totals and archived flag.",
+    ),
+    "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#DeriveSpecKnowledgeRequest": (
+        "M02/K09/K12/A1-08/A1-09", "Expose native optional Mockup and Architecture selection alongside the preserved Knowledge envelope.",
+    ),
+    "domain:core:src/okto_pulse/core/models/lineage_query.py#LineagePathStep": (
+        "M07/K04/A1-11", "Include corrects through the shared relation type while retaining all pinned lineage relation values.",
+    ),
+    "domain:core:src/okto_pulse/core/models/research_decision_ledger.py#ResearchDecisionWriteRequest": (
+        "M02/K15/A1-04", "Accept an optional expected Refinement revision for optimistic Decision writes with the retained head fence.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_code_investigation_receipt",
+        "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#list_code_investigation_receipts",
+        "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#submit_code_investigation_receipt",
+    ), (
+        "M02/M14/R08/A1-01/A1-02", "Route optional investigation receipt reads and submissions through authenticated, Board-scoped REST dependencies.",
+    )),
+    "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#list_cognitive_readiness_items": (
+        "M02/M11/R08", "Resolve an empty generation selector as the native implicit generation while preserving explicit filters and Board scope.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec",
+        "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.propagate_effective_resources_to_spec",
+        "gate_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py#propagate_effective_resources_to_spec",
+    ), (
+        "M02/M11/K09/A1-08", "Snapshot direct or inherited effective Knowledge through the native assignment store during Lite Spec creation.",
+    )),
+    "gate_candidates:core:src/okto_pulse/core/mcp/server.py#okto_pulse_submit_task_validation": (
+        "M03/M04/R02", "Document advisory reviewer attribution and the preserved validation thresholds on the internal submission operation.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._diagrams_for_validation": (
+        "A1-10", "Keep the structured topology loader for legacy diagrams and use the separate Mermaid text contract.",
+    ),
     **dict.fromkeys((
         "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate",
         "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run",

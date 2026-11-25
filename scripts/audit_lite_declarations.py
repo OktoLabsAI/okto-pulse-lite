@@ -132,7 +132,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--check", action="store_true", help="Replay the committed comparison against Git.")
+    parser.add_argument("--check", action="store_true", help="Replay the comparison and reject unreviewed KEEP differences.")
     args = parser.parse_args()
     commit = git("rev-parse", "--verify", "--end-of-options", f"{args.candidate}^{{commit}}").decode().strip()
     matrix = {row["id"]: row for row in committed_csv(commit, "CHANGE_MATRIX.csv")}
@@ -143,15 +143,18 @@ def main() -> None:
         write_csv(args.output, " ".join(DECLARATION_FIELDS), results)
     if args.check and committed_csv(commit, DECLARATION_RESULTS) != results:
         raise SystemExit("The committed declaration comparison differs from the Git replay.")
+    keep_deltas = [
+        row["id"] for row in results
+        if row["observed"] != "unchanged_declaration" and matrix[row["id"]]["disposition"] == "KEEP"
+    ]
     print(json.dumps({
         "checked": len(results),
         "outcomes": dict(Counter(row["observed"] for row in results)),
         "source_evidence_eligible": len(declaration_evidence_ids(results, matrix)),
-        "keep_deltas_requiring_semantic_review": sum(
-            row["observed"] != "unchanged_declaration" and matrix[row["id"]]["disposition"] == "KEEP"
-            for row in results
-        ),
+        "keep_deltas_requiring_semantic_review": len(keep_deltas),
     }))
+    if args.check and keep_deltas:
+        raise SystemExit(f"Unreviewed KEEP declaration changes: {', '.join(keep_deltas)}")
 
 
 if __name__ == "__main__":

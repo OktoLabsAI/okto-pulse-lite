@@ -1,0 +1,422 @@
+{
+  "product_source_commit": "995dbda27ca50b17830996e540ce7caf6c637b13",
+  "reviewed_declarations": {
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal": {
+      "id": "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal",
+      "baseline_blob": "6385ccc54b233bda827b27ff6ada3c9429513576",
+      "baseline_line": "6992",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_models.py",
+      "candidate_blob": "d83b2b150ebd9be85d0cad076ba893c26e0d3a0c",
+      "candidate_line": "6992",
+      "observed": "changed_declaration",
+      "authority": "M11",
+      "justification": "Document Board-scoped Lite proposals on the retained table with its existing historical records and schema."
+    },
+    "domain:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService": {
+      "id": "domain:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService",
+      "baseline_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+      "baseline_line": "454",
+      "candidate_path": "src/core/kg/cognitive_readiness.py",
+      "candidate_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+      "candidate_line": "454",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K15",
+      "justification": "Return a typed unavailable result when a readiness provider fails before composing the existing verdict."
+    },
+    "domain:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py#GraphQueryExecution": {
+      "id": "domain:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py#GraphQueryExecution",
+      "baseline_blob": "18793a24c5f28d052b1adfcade9ea348e434b8f5",
+      "baseline_line": "6",
+      "candidate_path": "src/core/kg/interfaces/graph_query_execution.py",
+      "candidate_blob": "1ad3d533f78959c496d2304e2f69a043f0121109",
+      "candidate_line": "6",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K15",
+      "justification": "Support reads of existing graph storage without initialization and retain the authorized Board and query deadline."
+    },
+    "domain:core:src/okto_pulse/core/kg/kg_service.py#KGService": {
+      "id": "domain:core:src/okto_pulse/core/kg/kg_service.py#KGService",
+      "baseline_blob": "525be7136eb8ac1b33fe36cd6e5f071433962442",
+      "baseline_line": "491",
+      "candidate_path": "src/core/kg/kg_service.py",
+      "candidate_blob": "cf0cc90572836b9a793dcc038f693c91a93f99e9",
+      "candidate_line": "491",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K15",
+      "justification": "Separate cached results by the request filters, confidence and result limits while preserving native projections."
+    },
+    "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface": {
+      "id": "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface",
+      "baseline_blob": "594995ae05bb720b526c695bb8fe92e06623918e",
+      "baseline_line": "1475",
+      "candidate_path": "src/core/kg/rebuild_audit.py",
+      "candidate_blob": "cfb5110ba8e3ed2a66c37bcc75a64e7b9d839e29",
+      "candidate_line": "1475",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/R08",
+      "justification": "Record the REST update surface in the retained unsafe-payload diagnostic."
+    },
+    "domain:core:src/okto_pulse/core/mcp/server.py#okto_pulse_list_cards_by_status": {
+      "id": "domain:core:src/okto_pulse/core/mcp/server.py#okto_pulse_list_cards_by_status",
+      "baseline_blob": "ca4db9217032f7fc73834c2d25ce542dbf933d0b",
+      "baseline_line": "5420",
+      "candidate_path": "src/core/mcp/server.py",
+      "candidate_blob": "8a1484082d8ad61ab5a2f2fd0719cd7492d38ca6",
+      "candidate_line": "4102",
+      "observed": "changed_declaration",
+      "authority": "M02/R08/K11",
+      "justification": "Reuse the native Card page projection for the retained status list, including its filters, totals and archived flag."
+    },
+    "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#DeriveSpecKnowledgeRequest": {
+      "id": "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#DeriveSpecKnowledgeRequest",
+      "baseline_blob": "81cb180aa778996c2868ea615507a517797b165d",
+      "baseline_line": "149",
+      "candidate_path": "src/core/models/knowledge_propagation.py",
+      "candidate_blob": "10f7ba7c1b410109bebeba356a7f289cf22dfb41",
+      "candidate_line": "149",
+      "observed": "changed_declaration",
+      "authority": "M02/K09/K12/A1-08/A1-09",
+      "justification": "Expose native optional Mockup and Architecture selection alongside the preserved Knowledge envelope."
+    },
+    "domain:core:src/okto_pulse/core/models/lineage_query.py#LineagePathStep": {
+      "id": "domain:core:src/okto_pulse/core/models/lineage_query.py#LineagePathStep",
+      "baseline_blob": "e17b46112aa457d2c6f94c017a94f3c878f63728",
+      "baseline_line": "16",
+      "candidate_path": "src/core/models/lineage_query.py",
+      "candidate_blob": "d35fc87c563cd1ad8bf5dfac63fdccde93ff4c73",
+      "candidate_line": "17",
+      "observed": "changed_declaration",
+      "authority": "M07/K04/A1-11",
+      "justification": "Include corrects through the shared relation type while retaining all pinned lineage relation values."
+    },
+    "domain:core:src/okto_pulse/core/models/research_decision_ledger.py#ResearchDecisionWriteRequest": {
+      "id": "domain:core:src/okto_pulse/core/models/research_decision_ledger.py#ResearchDecisionWriteRequest",
+      "baseline_blob": "f634950cb4576e1e943dacb1d95f0f5d276f712a",
+      "baseline_line": "70",
+      "candidate_path": "src/core/models/research_decision_ledger.py",
+      "candidate_blob": "9b645c879a6b99fd69906f5342811473b19ddbbc",
+      "candidate_line": "70",
+      "observed": "changed_declaration",
+      "authority": "M02/K15/A1-04",
+      "justification": "Accept an optional expected Refinement revision for optimistic Decision writes with the retained head fence."
+    },
+    "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_code_investigation_receipt": {
+      "id": "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_code_investigation_receipt",
+      "baseline_blob": "29c73578dd8114c1ceff38f38b7724ca9bf03f26",
+      "baseline_line": "655",
+      "candidate_path": "src/pulse_lite/api/code_traceability.py",
+      "candidate_blob": "ce31a2251ebb394cfd0652c75d3ff490223224bf",
+      "candidate_line": "659",
+      "observed": "changed_declaration",
+      "authority": "M02/M14/R08/A1-01/A1-02",
+      "justification": "Route optional investigation receipt reads and submissions through authenticated, Board-scoped REST dependencies."
+    },
+    "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#list_code_investigation_receipts": {
+      "id": "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#list_code_investigation_receipts",
+      "baseline_blob": "29c73578dd8114c1ceff38f38b7724ca9bf03f26",
+      "baseline_line": "617",
+      "candidate_path": "src/pulse_lite/api/code_traceability.py",
+      "candidate_blob": "ce31a2251ebb394cfd0652c75d3ff490223224bf",
+      "candidate_line": "621",
+      "observed": "changed_declaration",
+      "authority": "M02/M14/R08/A1-01/A1-02",
+      "justification": "Route optional investigation receipt reads and submissions through authenticated, Board-scoped REST dependencies."
+    },
+    "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#submit_code_investigation_receipt": {
+      "id": "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#submit_code_investigation_receipt",
+      "baseline_blob": "29c73578dd8114c1ceff38f38b7724ca9bf03f26",
+      "baseline_line": "594",
+      "candidate_path": "src/pulse_lite/api/code_traceability.py",
+      "candidate_blob": "ce31a2251ebb394cfd0652c75d3ff490223224bf",
+      "candidate_line": "598",
+      "observed": "changed_declaration",
+      "authority": "M02/M14/R08/A1-01/A1-02",
+      "justification": "Route optional investigation receipt reads and submissions through authenticated, Board-scoped REST dependencies."
+    },
+    "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#list_cognitive_readiness_items": {
+      "id": "gate_candidates:community:src/okto_pulse/community/api/cognitive_action_center.py#list_cognitive_readiness_items",
+      "baseline_blob": "573153ba9a51c2d718c1abcafb4e0c7068861f61",
+      "baseline_line": "95",
+      "candidate_path": "src/pulse_lite/api/cognitive_action_center.py",
+      "candidate_blob": "7e240594aed8996e4a50dcc0a430fdcac551e40b",
+      "candidate_line": "95",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/R08",
+      "justification": "Resolve an empty generation selector as the native implicit generation while preserving explicit filters and Board scope."
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec": {
+      "id": "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec",
+      "baseline_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+      "baseline_line": "1130",
+      "candidate_path": "src/core/application/service_catalog.py",
+      "candidate_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+      "candidate_line": "1130",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K09/A1-08",
+      "justification": "Snapshot direct or inherited effective Knowledge through the native assignment store during Lite Spec creation."
+    },
+    "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_artifact": {
+      "id": "gate_candidates:core:src/okto_pulse/core/kg/cognitive_readiness.py#CognitiveReadinessService.evaluate_artifact",
+      "baseline_blob": "9f41cf60f80631f4c3fde858c455d28e36349225",
+      "baseline_line": "507",
+      "candidate_path": "src/core/kg/cognitive_readiness.py",
+      "candidate_blob": "532290a960c52a04c4a259b07a4acc27cd7ebb35",
+      "candidate_line": "507",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K15",
+      "justification": "Return a typed unavailable result when a readiness provider fails before composing the existing verdict."
+    },
+    "gate_candidates:core:src/okto_pulse/core/mcp/server.py#okto_pulse_submit_task_validation": {
+      "id": "gate_candidates:core:src/okto_pulse/core/mcp/server.py#okto_pulse_submit_task_validation",
+      "baseline_blob": "ca4db9217032f7fc73834c2d25ce542dbf933d0b",
+      "baseline_line": "17297",
+      "candidate_path": "src/core/mcp/server.py",
+      "candidate_blob": "8a1484082d8ad61ab5a2f2fd0719cd7492d38ca6",
+      "candidate_line": "14918",
+      "observed": "changed_declaration",
+      "authority": "M03/M04/R02",
+      "justification": "Document advisory reviewer attribution and the preserved validation thresholds on the internal submission operation."
+    },
+    "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.propagate_effective_resources_to_spec": {
+      "id": "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.propagate_effective_resources_to_spec",
+      "baseline_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb",
+      "baseline_line": "296",
+      "candidate_path": "src/core/ports/application_services.py",
+      "candidate_blob": "ab9ac921ffe336542d85c1d5e7ad73083dd7ff1c",
+      "candidate_line": "296",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K09/A1-08",
+      "justification": "Snapshot direct or inherited effective Knowledge through the native assignment store during Lite Spec creation."
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._diagrams_for_validation": {
+      "id": "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._diagrams_for_validation",
+      "baseline_blob": "23a4a4b610cc75fb241883abdc572c75598fd176",
+      "baseline_line": "2713",
+      "candidate_path": "src/core/services/architecture.py",
+      "candidate_blob": "90286248f8de0cac5a6416715f290200a0e9ed80",
+      "candidate_line": "2752",
+      "observed": "changed_declaration",
+      "authority": "A1-10",
+      "justification": "Keep the structured topology loader for legacy diagrams and use the separate Mermaid text contract."
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py#propagate_effective_resources_to_spec": {
+      "id": "gate_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py#propagate_effective_resources_to_spec",
+      "baseline_blob": "26dbf805b44b8863e9740ed1966edde0dadee32c",
+      "baseline_line": "428",
+      "candidate_path": "src/core/services/effective_resource_propagation.py",
+      "candidate_blob": "040676655373d0b9b22fcf8be9cf5e7e88e6ec05",
+      "candidate_line": "448",
+      "observed": "changed_declaration",
+      "authority": "M02/M11/K09/A1-08",
+      "justification": "Snapshot direct or inherited effective Knowledge through the native assignment store during Lite Spec creation."
+    }
+  },
+  "source_changes_limited_to_docstrings": [
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_models.py#KGCurationProposal",
+    "gate_candidates:core:src/okto_pulse/core/mcp/server.py#okto_pulse_submit_task_validation"
+  ],
+  "openapi_comparison": {
+    "baseline_openapi_sha256_lf": "9f4ee0ee0e9ca9fc53c14dec93e74e73185908f5913a8c6473a70765ef451856",
+    "schemas": {
+      "DeriveSpecKnowledgeRequest": {
+        "required_fields": [],
+        "added_optional_properties": {
+          "architecture_design_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Architecture Design Ids"
+          },
+          "architecture_propagation_mode": {
+            "type": "string",
+            "title": "Architecture Propagation Mode",
+            "default": "copy"
+          },
+          "mockup_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mockup Ids"
+          }
+        },
+        "updated_properties": {}
+      },
+      "ResearchDecisionWriteRequest": {
+        "required_fields": [
+          "idempotency_key",
+          "entry"
+        ],
+        "added_optional_properties": {
+          "expected_refinement_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Refinement Version"
+          }
+        },
+        "updated_properties": {}
+      },
+      "LineagePathStep": {
+        "required_fields": [
+          "source_ref",
+          "target_ref",
+          "relation",
+          "provenance_ref",
+          "direction"
+        ],
+        "added_optional_properties": {},
+        "updated_properties": {
+          "relation": {
+            "baseline": {
+              "type": "string",
+              "enum": [
+                "precedes",
+                "derived_from",
+                "belongs_to",
+                "originates_bug",
+                "feeds_ideation",
+                "amendment_of",
+                "affects",
+                "regression_test"
+              ],
+              "title": "Relation"
+            },
+            "candidate": {
+              "type": "string",
+              "enum": [
+                "precedes",
+                "derived_from",
+                "belongs_to",
+                "originates_bug",
+                "feeds_ideation",
+                "amendment_of",
+                "affects",
+                "regression_test",
+                "corrects"
+              ],
+              "title": "Relation"
+            }
+          }
+        }
+      }
+    }
+  },
+  "pytest": {
+    "unique_passed": 161,
+    "runs": {
+      "a04-retained-resource-core": {
+        "passed": 39,
+        "by_module": {
+          "upstream.core.tests.test_cognitive_readiness_s1_2": 19,
+          "upstream.core.tests.test_r01a_mcp_cognitive_readiness_uow": 5,
+          "upstream.core.tests.test_kg_curation_policy": 6,
+          "upstream.core.tests.test_architecture_propagation_report_and_gate": 9
+        },
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-retained-resource-core/junit.xml",
+            "sha256": "6da45dd8413452ed8dd3e9afb7395aaf24f6cfba8e1b1ac4874807372d7c9c9d"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-retained-resource-core/pytest.log",
+            "sha256": "ac245a09d697563ba5c8b98769fbf9275582d4bf99ba7a5202268b62b4f80220"
+          }
+        }
+      },
+      "a04-retained-resource-community": {
+        "passed": 87,
+        "by_module": {
+          "tests.test_lite_mcp_specs": 1,
+          "tests.test_lite_mcp_card_reads": 1,
+          "tests.test_knowledge_propagation_rest_routes": 11,
+          "tests.test_research_decision_ledger_route": 10,
+          "tests.test_code_traceability_rest": 17,
+          "tests.test_code_traceability_kg_rest_authorization": 15,
+          "tests.test_lineage_query_transport": 22,
+          "tests.test_grafx_query_execution_scope": 10
+        },
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-retained-resource-community/junit.xml",
+            "sha256": "9d43153475b218844f8b80194fd8b5239cbb1e0e7285479232fee079a5226556"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-retained-resource-community/pytest.log",
+            "sha256": "7a2074b085415b3f13e4b778256364f38b2db2e776997870f860a711df836f2b"
+          }
+        }
+      },
+      "a04-kg-read-and-readiness": {
+        "passed": 31,
+        "by_module": {
+          "upstream.core.tests.test_kg_decision_history_provenance": 5,
+          "upstream.core.tests.test_kg_decision_history_semantic.TestSignatureContract": 2,
+          "upstream.core.tests.test_kg_decision_history_semantic.TestStoreFindByTopicSemantic": 1,
+          "upstream.core.tests.test_kg_decision_history_semantic.TestMergePreservesTextOrderWhenSemanticFails": 2,
+          "upstream.core.tests.test_kg_decision_history_semantic.TestUseSemanticFalseDisablesPath": 2,
+          "upstream.core.tests.test_kg_decision_history_semantic.TestSemanticSkippedWhenMaxRowsReached": 1,
+          "upstream.core.tests.test_kg_decision_history_semantic": 1,
+          "upstream.core.tests.test_cognitive_action_center_rest_s3_3": 13,
+          "tests.test_kg_agent_workflows_rest": 4
+        },
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-kg-read-and-readiness/junit.xml",
+            "sha256": "4e893644c4a739671ac0756b85a1c1428dd445611ded9fd287c38a4be606c96b"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-kg-read-and-readiness/pytest.log",
+            "sha256": "ad168e9fd8b9e1d4ce89e9dc0bdd0745172ba7c2752ff5447768158978094be7"
+          }
+        }
+      },
+      "a04-proposals-and-diagram-storage": {
+        "passed": 4,
+        "by_module": {
+          "tests.test_lite_mcp_knowledge": 2,
+          "upstream.core.tests.test_architecture_diagram_store": 2
+        },
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-proposals-and-diagram-storage/junit.xml",
+            "sha256": "d61337065be0921803e770ebc7361f1fd7d77a51847753c7c761ea00a9ef88b9"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-proposals-and-diagram-storage/pytest.log",
+            "sha256": "69ad665e4a1d41ec55ad22c0becbba172690956fda55343778eefa445a2999ab"
+          }
+        }
+      }
+    }
+  },
+  "strict_gate_negative_control": {
+    "matrix_identity": "domain:core:src/okto_pulse/core/models/lineage_query.py#LineagePathStep",
+    "comparison_csv_replay": "matched",
+    "reason": "The actual altered declaration was marked KEEP in the in-memory matrix.",
+    "rejected": true
+  },
+  "keep_domain_and_gate_deltas_remaining": 0,
+  "scope": "Pinned Python domain and gate declarations covered by the declaration audit. Wider acceptance continues through the separate UI, REST, storage and functional checks."
+}
