@@ -2200,7 +2200,29 @@ persisted one receipt and one Spec revision increment. The MCP listener
 also rejected stale removals of Card and Spec predecessors. Of the 196
 failed writer calls in these fixtures, 14 returned a framework error
 without the public envelope.
-[Installed writer regression](inventory/r5-mcp-write-contract-coverage.json#installed_reference_gate_writer_regression).
+
+The common MCP adapter now returns a typed `VALIDATION_ERROR` when a
+response fails schema validation. The installed 21-case regression resolved
+13 of the 14 failures. A separate Spec save retest on the following wheel
+confirmed that an invalid validation summary reaches the same check. The
+latest result for each selected case includes 452 writer calls and 196
+errors. Every observed error validated against the published schema. The
+rollback fixtures confirmed that failed writes left no new mutation
+receipt and could be submitted again after the projection was restored.
+The final wheel publishes 19 tools and eight resources. Its 464 application
+REST registrations and full OpenAPI document match the reference-gate
+wheel. A46 and A47 remain partial across other paths.
+[Installed writer regression](inventory/r5-mcp-write-contract-coverage.json).
+
+The new wheel passed 47 Code Evidence policy tests. The 36 planning cases
+cross the Board and Spec skip settings with the quality gate, projection
+availability, and retained REST and native MCP execution. Both skip scopes
+turned off coverage enforcement when the projection was complete. An
+incomplete or unavailable projection blocked validation and preserved the
+stored Spec. The remaining cases cover the published settings contract and
+SQLite persistence of the Board and default template configuration. These
+results qualify the tested Code Evidence policy paths under A16.
+[Code Evidence policy regression](inventory/r5-board-coverage-override-verification.json).
 
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
@@ -2784,6 +2806,13 @@ remains pending.
 [Run provenance](inventory/r5-retained-pytest-execution.json),
 [declaration results](inventory/r5-retained-pytest-results.csv) and
 [index generator](scripts/index_retained_pytest_results.py).
+
+On the current candidate, collection selected 7,945 Community cases and
+15,819 Core cases under the CI marker filter. The CI command now invokes
+pytest as a Python module so packaging tests can import the repository's
+scripts. Collection also used the locked versions of `psutil` and `tiktoken`
+from the existing development extra.
+[Candidate collection evidence](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

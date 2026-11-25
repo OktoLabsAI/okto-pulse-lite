@@ -1705,5 +1705,225 @@
       "scenario": "A changed edit body reused its committed request ID and received a non-retryable conflict."
     },
     "remaining": "The selected cases do not qualify every branch and transport. Some deliberately invalid writer result projections returned FastMCP errors without the typed public envelope."
+  },
+  "typed_response_failure_regression": {
+    "scope": "The common host correction passed the 21 installed MCP cases with one remaining generic Spec failure. The subsequent Spec projection correction changed one wheel file and passed the targeted installed Spec case.",
+    "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+    "wheel_source_commit": "531baf5b5df0b6a83729b17654988df3c9852ff4",
+    "prior_wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+    "installed_wheel_entries_checked_byte_for_byte": 1486,
+    "non_line_ending_payload_changes_from_prior_wheel": [
+      "pulse_lite/adapters/lite_mcp_host.py",
+      "pulse_lite/inbound/lite_mcp_specs.py"
+    ],
+    "public_writer_schemas_match_prior_wheel": true,
+    "installed_registries": {
+      "scope": "Installed protocol registration and OpenAPI declarations without request dispatch or application lifespan.",
+      "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+      "prior_registry_wheel_sha256": "d76003a01fdb9d1b01ac0824cb006a7308187049718b4d70976407b03c4fdfbf",
+      "prior_registry_sha256": "2f8465ac6a941be7fbacb81c28af4ce4420f1a0a71ad1ab6dd70cbebf19b4865",
+      "native_tool_count": 290,
+      "public_tool_count": 19,
+      "public_resource_uris": [
+        "pulse-lite://guides/bootstrap",
+        "pulse-lite://guides/discovery",
+        "pulse-lite://guides/execution",
+        "pulse-lite://guides/knowledge",
+        "pulse-lite://guides/progress",
+        "pulse-lite://guides/project-resources",
+        "pulse-lite://guides/recovery",
+        "pulse-lite://guides/specification"
+      ],
+      "rest_route_registrations": 464,
+      "native_and_public_tool_registries_match_prior_wheel": true,
+      "rest_registrations_and_full_openapi_match_prior_wheel": true
+    },
+    "distinct_passed_cases": 21,
+    "calls": 452,
+    "typed_errors": 196,
+    "errors_without_typed_envelope": 0,
+    "response_contract_mismatch": 14,
+    "selected_test_source_sha256_lf": {
+      "tests/test_lite_mcp_cards.py": "8a3041e665f4d7bdb47f1363f4369870efc0bde5dfcce7f7cc860c3890dfd3bd",
+      "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064",
+      "tests/test_lite_mcp_projects.py": "53cc954edc60da00f2e81adc34f506f7db7d5104752f2829eb8cc179762162c3",
+      "tests/test_lite_mcp_spec_evaluations.py": "6013074a78f12640e0cf2cf63ec9252b8cec3587fe13d2b02dd1a74d0146d57b",
+      "tests/test_lite_completion.py": "4c3bb5341c94fbec71cd76ed0a3a06d5e1fbfee91dd2e1c6f95bbd52d5b6a4ea",
+      "tests/test_lite_mcp_corrections.py": "9ea3d0934809d0c070920e1dcac44153b42ad5815f3bbf354621a700bae97861",
+      "tests/test_lite_mcp_discovery.py": "36e0c880988480d2187009a871a1db73ff0e2e20c62380dbe6636dc24e7d02bf",
+      "tests/test_lite_mcp_messages.py": "2d1aecc8d09eb906cd029a1c2732339706b19da7025977bb37477490858ec461",
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9",
+      "tests/test_lite_mcp_knowledge.py": "b0213d72494b2c3a74050cda96727899c41a59fb087017c31c3ec73139170d90",
+      "tests/test_lite_mcp_resources.py": "36fdc751ff2387c57e21b4961cf71d9391516e970d779cce2d6e656c2ece944a",
+      "tests/test_lite_mcp_retire.py": "423351bb944fad303f5e84062475b372f517a2f95b61af7dcb6cda45a61adca9",
+      "tests/test_lite_mcp_spec_children.py": "9bc84c730ae98644c6505f0179f745f718f780e2a1518b89f5b9009820774cda",
+      "tests/test_lite_mcp_specs.py": "024b97959ecf206f96a1b51bcbfebd0167a6159bfefc0d9e2b39427f6359020b"
+    },
+    "executions": [
+      {
+        "group": 1,
+        "cases": [
+          "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions",
+          "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope",
+          "tests/test_lite_mcp_projects.py::test_project_save_is_atomic_and_shares_native_board_state",
+          "tests/test_lite_mcp_spec_evaluations.py::test_public_spec_evaluations_preserve_authorship_and_native_history"
+        ],
+        "junit_sha256": "500455bc52080c6fdc0650e39c32ea0fa77e701574afffc60f26d63454908b57",
+        "measurement_sha256": "11b2d883e50088f139b04b54898e604a6d6652e438c31609e47021366170ea17",
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5"
+      },
+      {
+        "group": 2,
+        "cases": [
+          "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+          "tests/test_lite_mcp_corrections.py::test_corrective_bug_handles_explicit_pending_work_without_reopening_origin",
+          "tests/test_lite_mcp_discovery.py::test_discovery_authoring_uses_native_records_scope_and_revisions",
+          "tests/test_lite_mcp_messages.py::test_native_message_threads_across_rest_and_lite_mcp"
+        ],
+        "junit_sha256": "92c04bc2d67620c73a00682bfd2e40227f5600fdead9445b7e71792fcb5ab0bb",
+        "measurement_sha256": "4e59a2b1b9704f5e2b916034716821cdb88b581b782792ed94ea0da6f4dcbb7b",
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5"
+      },
+      {
+        "group": 3,
+        "cases": [
+          "tests/test_lite_mcp_host.py::test_lite_admission_saturation_uses_the_public_error_contract",
+          "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "tests/test_lite_mcp_host.py::test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "tests/test_lite_mcp_host.py::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "tests/test_lite_mcp_host.py::test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources",
+          "tests/test_lite_mcp_knowledge.py::test_missing_graph_query_port_keeps_typed_lite_error",
+          "tests/test_lite_mcp_resources.py::test_lite_resource_saves_use_native_storage_and_revisions",
+          "tests/test_lite_mcp_resources.py::test_native_lite_and_rest_preserve_entity_knowledge_and_governance",
+          "tests/test_lite_mcp_retire.py::test_retire_uses_native_archives_revisions_and_move_gates",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_authors_spec_children_with_revision_and_atomic_replay",
+          "tests/test_lite_mcp_spec_children.py::test_mcp_saves_typed_requirements_and_preserves_the_decision_chain",
+          "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences"
+        ],
+        "junit_sha256": "f078d75902db964fca0e812cd35a12bc9a70a1948245607fc9ce3b80c67ebbfc",
+        "measurement_sha256": "99cdbb9057e48bfde4069cd5ecfa30e9d6928a5c69130daad6ac3069109bd86b",
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5"
+      }
+    ],
+    "spec_response_retest": {
+      "case": "tests/test_lite_mcp_specs.py::test_spec_save_preserves_native_authoring_and_snapshot_fences",
+      "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+      "fixture_commit": "531baf5b5df0b6a83729b17654988df3c9852ff4",
+      "junit_sha256": "8813406cd518cb553387bdea9b19551dc6c154a76368c935a076a02685d481b0",
+      "measurement_sha256": "c6453cc7a532860fbd2ad4a8b2584b6d7d3cfede9b4e57c7c542adc35418ef62"
+    },
+    "writers": {
+      "pulse_card_save": {
+        "calls": 31,
+        "successful_calls": 18,
+        "typed_errors": 13,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 5
+      },
+      "pulse_criterion_save": {
+        "calls": 10,
+        "successful_calls": 6,
+        "typed_errors": 4,
+        "response_contract_mismatch": 0,
+        "identical_success_replay": 2
+      },
+      "pulse_decision_save": {
+        "calls": 13,
+        "successful_calls": 5,
+        "typed_errors": 8,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 2
+      },
+      "pulse_discovery_save": {
+        "calls": 32,
+        "successful_calls": 22,
+        "typed_errors": 10,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 5
+      },
+      "pulse_knowledge_propose": {
+        "calls": 16,
+        "successful_calls": 6,
+        "typed_errors": 10,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 3
+      },
+      "pulse_message_post": {
+        "calls": 49,
+        "successful_calls": 28,
+        "typed_errors": 21,
+        "response_contract_mismatch": 2,
+        "identical_success_replay": 6
+      },
+      "pulse_project_save": {
+        "calls": 18,
+        "successful_calls": 9,
+        "typed_errors": 9,
+        "response_contract_mismatch": 0,
+        "identical_success_replay": 4
+      },
+      "pulse_relation_save": {
+        "calls": 43,
+        "successful_calls": 24,
+        "typed_errors": 19,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 12
+      },
+      "pulse_report_progress": {
+        "calls": 28,
+        "successful_calls": 14,
+        "typed_errors": 14,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 6
+      },
+      "pulse_requirement_save": {
+        "calls": 34,
+        "successful_calls": 19,
+        "typed_errors": 15,
+        "response_contract_mismatch": 0,
+        "identical_success_replay": 7
+      },
+      "pulse_resource_save": {
+        "calls": 39,
+        "successful_calls": 24,
+        "typed_errors": 15,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 8
+      },
+      "pulse_retire": {
+        "calls": 28,
+        "successful_calls": 17,
+        "typed_errors": 11,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 3
+      },
+      "pulse_scenario_save": {
+        "calls": 10,
+        "successful_calls": 5,
+        "typed_errors": 5,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 2
+      },
+      "pulse_spec_save": {
+        "calls": 31,
+        "successful_calls": 15,
+        "typed_errors": 16,
+        "response_contract_mismatch": 1,
+        "identical_success_replay": 6
+      },
+      "pulse_transition": {
+        "calls": 70,
+        "successful_calls": 44,
+        "typed_errors": 26,
+        "response_contract_mismatch": 2,
+        "identical_success_replay": 8
+      }
+    },
+    "rollback": "The fixtures check that invalid projected outputs leave the relevant entity, dependencies and mutation receipts untouched. The same request succeeds after the projection is restored.",
+    "remaining": "A46 and A47 remain partial across paths outside these selected writer fixtures."
   }
 }

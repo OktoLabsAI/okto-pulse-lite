@@ -863,5 +863,24 @@
     "upstream/core/tests/test_scenario_type_rest_contract.py": "582c5a57abdab5f5a1181ac1e5060fad52271370",
     "upstream/core/tests/test_scenario_verification_method.py": "d08872304e0cf2c8afabef8e4b9c4275ca93357f",
     "upstream/core/tests/test_board_governance_critical_context_wiring.py": "7f5c71f6c040a607f0acab00fdd1e9b54011fd07"
+  },
+  "current_candidate_collection": {
+    "commit": "5adaad186ceb7267f5249c26c382e2628f168549",
+    "scope": "Collection of both Python CI suites using the repository root import path. The restored psutil and tiktoken versions are pinned in uv.lock. It does not execute the collected cases.",
+    "marker_selection": "not e2e and not stress",
+    "suites": {
+      "community": {
+        "suite": "tests",
+        "selected": 7945,
+        "nodeids_sha256": "4dfa1e07271b53c102b6e3ebd0913f38e23f5c8962f43646bfbce2a075563511",
+        "collection_log_sha256": "a37e1f696056496eccf0186e0b868401876c0c93838f993703f2a919a26b4549"
+      },
+      "core": {
+        "suite": "upstream/core/tests",
+        "selected": 15819,
+        "nodeids_sha256": "6c0a3a44c2af5cf1f67226987012664cd53308bf73892cd9ccbbd05a8030da6a",
+        "collection_log_sha256": "6a77b14a779b36669b98392e1f8b83046217856afe3c447eeb32771962a5c8a3"
+      }
+    }
   }
 }
