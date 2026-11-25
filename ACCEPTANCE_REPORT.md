@@ -2912,7 +2912,10 @@ The original composition scan produced no findings or owner, the lifecycle,
 Global Discovery and settings scans missed their sources, and the source-read
 scan reported 27 adapter occurrences as Core findings. The corrected gates
 use the relocated package and retain the tagged diagnostic paths. All 54
-selected conformance, lifecycle and board source-reader cases passed.
+selected conformance, lifecycle and board source-reader cases passed. The
+installed suite reported zero blocking axes and retained 25 deferred KG
+findings under the original composition owner. The Global Discovery and
+source-read scans each checked 900 Core files.
 [Conformance source layout and focused results](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were

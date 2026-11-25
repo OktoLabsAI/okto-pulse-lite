@@ -1102,7 +1102,17 @@
       "upstream/core/tests/test_r10a_board_source_reader.py": 8
     },
     "wheel_sha256": "1d205fa261a4b303a78d95b6c077849164d04f9fb8066a451829dfd53e7bea38",
-    "wheel_archive_proof_sha256": "158a73bd281c88240bf3c6870eb108a6dae0b1c17e0ac8402d7211b41571c031",
-    "wheel_source_payload_sha256": "664c128798614d267fdba97d8b382e7595bdd62a38696c93b0a7ab142360c75d"
+    "wheel_archive_proof_sha256": "158a73bd281c88240bf3d57afad53e583e40b1c17e0ac8402d7211b41571c031",
+    "wheel_source_payload_sha256": "664c128798614d267fdba97d8b382e7595bdd62a38696c93b0a7ab142360c75d",
+    "wheel_source_commit": "4d297ff69b88a572153d7b3814e73af6edc6528f",
+    "installed_axes_report_sha256": "c731a00f32b99b5add87542f15c08479859e396ed9dabdac9b4f10c823eb9c6f",
+    "installed_axes": {
+      "blocking_axes": [],
+      "provider_registration": {"owner": "okto-pulse-core/architecture", "advisory_findings": 25},
+      "lifecycle_fallback": {"status": "passed", "scanned_files": ["okto_pulse/core/composition.py"]},
+      "global_discovery_consumer": {"status": "passed", "scanned_core_files": 900, "offenders": 0},
+      "source_read_consumer": {"status": "passed", "scanned_core_files": 900, "offenders": 0},
+      "runtime_settings_effect_split": {"status": "baseline"}
+    }
   }
 }
