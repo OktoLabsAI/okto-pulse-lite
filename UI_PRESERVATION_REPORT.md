@@ -594,3 +594,8 @@ verification states were read through the Spec and scoped Card REST projections.
 [Payment after the independent failure](output/playwright/r5-installed-two-basis/auth-failed-task.png) ·
 [Authorization failure](output/playwright/r5-installed-two-basis/auth-failed-authorization.png) ·
 [Installed two-basis evidence](inventory/r5-installed-two-basis-readback.json).
+
+Chromium submitted a progress update from the Card Delivery panel. The form
+asked for the change and the optional remaining work. The installed service
+returned HTTP 201 and the panel displayed both strings in the saved history.
+[Saved progress](output/playwright/r5-installed-two-basis/human-progress.png).

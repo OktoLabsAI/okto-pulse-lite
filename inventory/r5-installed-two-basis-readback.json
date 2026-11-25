@@ -608,5 +608,51 @@
       "sha256": "8acc7341c15899dd879d8643cc988298d07a1f8748c1f93538ea3c750ece6488"
     }
   },
-  "pinned_operator_journey": "pending"
+  "pinned_operator_journey": "pending",
+  "human_progress": {
+    "artifact": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-contract/serve-auth-restored/human-progress-readback.json",
+      "sha256": "0ca1885b2a06e1fe3e2121c86ee6593833eca6a9c31c54399188cfa6873d568d"
+    },
+    "observation": {
+      "HTTPStatus": 201,
+      "Path": "/api/v1/boards/board-evidence/cards/task/human-submissions",
+      "Projection": {
+        "projection_version": 1,
+        "generation_id": "3a6e2d39b8cf4294bc3b62805e9c0e7a",
+        "snapshot_id": "8323176a0bca6f0f8e4cb166f4130a9fc86a49e7b27b2e921d4df4aadc4ab58b",
+        "source_revision": 39,
+        "target_revision": 39,
+        "evaluated_at": "2026-11-25T20:41:31.858271-03:00",
+        "evaluator_version": "delivery-readiness-evaluator/v13",
+        "freshness": "current",
+        "error_code": null
+      },
+      "LastUpdate": {
+        "record_id": "human_submission_8edadd2267bd47fe83c6ea422a624d2c",
+        "content": "Payment display updated in the isolated two-basis check.",
+        "remaining": "Restore and bind fresh verification before completion.",
+        "submitted_at": "2026-11-25T20:41:31.46569-03:00",
+        "origin": "human_submission",
+        "text_truncated": false
+      },
+      "NextAction": {
+        "kind": "open_details",
+        "label": "View details",
+        "owner": "technical_owner",
+        "mutation_reauthorization_required": true
+      },
+      "ServerLogLine": 869
+    },
+    "snapshot": {
+      "path": "output/playwright/r5-installed-two-basis/human-progress.yml",
+      "sha256": "66a53f9cf0a36c814bd353cbd99f011951fdf6fda4060761e7a40569f8d685d4"
+    },
+    "screenshot": {
+      "path": "output/playwright/r5-installed-two-basis/human-progress.png",
+      "sha256": "325159b9387ff3846bcc7b1c1a4277d5dd38afb21268eff5330c494df1106a04",
+      "width": 1280,
+      "height": 720
+    }
+  }
 }

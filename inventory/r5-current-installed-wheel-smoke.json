@@ -394,6 +394,27 @@
           "installed_member_count": 1486
         }
       }
+    },
+    "neighboring_cases": {
+      "source_commit": "356017276177dd5319602128a6a448c57e0e8100",
+      "test_git_blob": "ccb17b33acb1828f852dd7b086b9ecafbbe2c029",
+      "declarations": [
+        "test_installed_recovery_e2e_inventory_matches_live_release_catalog",
+        "test_release_gate_prefers_the_anchor_checkout_family",
+        "test_release_gate_rejects_invalid_explicit_workspace_root",
+        "test_release_gate_rejects_unproved_bytes_before_product_probes",
+        "test_release_gate_resolves_core_from_explicit_workspace_root",
+        "test_ts24_historical_release_probe_keeps_its_paired_contract"
+      ],
+      "passed": 6,
+      "junit": {
+        "path": "D:/tmp/r5-igr/release-artifact-gate-file-neighbors/junit.xml",
+        "sha256": "50b022e96d0fd45d4297e41c43ece3f8394bce64ed90b7a765b1b0a740f3dc0d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/release-artifact-gate-file-neighbors/pytest.log",
+        "sha256": "dde8e4d04ff011d3b2e91851f201ce40950d0ac3670b6604e5c4f19388710e5e"
+      }
     }
   }
 }

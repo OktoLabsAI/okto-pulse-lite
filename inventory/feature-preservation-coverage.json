@@ -42926,7 +42926,9 @@
     },
     "files:community:tests/test_release_artifact_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-installed-wheel-smoke.json"
+      ]
     },
     "files:community:tests/test_release_credential_handoff.py": {
       "disposition": "MODIFY",
