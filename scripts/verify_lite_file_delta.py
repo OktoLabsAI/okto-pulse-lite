@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Iterable
 import csv
 from hashlib import sha256
 from io import StringIO
@@ -11,7 +12,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_json
+from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_csv, write_json
 from lite_relocate_sources import transform
 
 
@@ -19,6 +20,26 @@ PACKAGE_PATHS = {"core": "src/core/", "community": "src/pulse_lite/"}
 CONSOLIDATED_CORE_FILES = {"pyproject.toml", "uv.lock"}
 FILE_REVIEW = "inventory/r5-m01-file-review.json"
 FRONTEND_DIST = "src/pulse_lite/frontend_dist"
+SOURCE_PROOFS = "inventory/r5-pinned-source-results.csv"
+SOURCE_PROOF_FIELDS = (
+    "id", "candidate_path", "authority", "observed", "baseline_blob", "candidate_blob",
+    "baseline_mode", "candidate_mode",
+)
+SOURCE_SURFACES = {"files", "architecture", "domain", "gate_candidates", "resource_candidates", "ui_components"}
+
+
+def source_preservation_scope(row: dict) -> bool:
+    return row["disposition"] == "KEEP" or (row["disposition"] == "MODIFY" and row["authority"] == "M01")
+
+
+def source_evidence_ids(rows: Iterable[dict], qualified_files: set[str]) -> set[str]:
+    return {
+        row["id"]
+        for row in rows
+        if row["id"].partition(":")[0] in SOURCE_SURFACES
+        and source_preservation_scope(row)
+        and f"files:{row['repository']}:{row['path']}" in qualified_files
+    }
 
 
 def destination(edition: str, path: str) -> str:
@@ -66,7 +87,7 @@ def committed_csv(commit: str, path: str) -> list[dict]:
     return list(csv.DictReader(StringIO(git("show", f"{commit}:{path}").decode())))
 
 
-def verify(candidate: str) -> dict:
+def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
     commit = git("rev-parse", "--verify", "--end-of-options", f"{candidate}^{{commit}}").decode().strip()
     original = {edition: tree_files(baseline) for edition, (_, baseline, _) in BASELINES.items()}
     current = tree_files(commit)
@@ -124,9 +145,15 @@ def verify(candidate: str) -> dict:
             "id": row["id"], "candidate_path": target, "authority": row["authority"],
             "observed": change, "baseline_blob": old[1], "candidate_blob": new[1] if new else None,
         }
+        modes = {"baseline_mode": old[0], "candidate_mode": new[0] if new else None}
+        if (
+            source_proofs is not None
+            and source_preservation_scope(row)
+            and change in {"identical", "recorded_namespace_rewrite"}
+        ):
+            source_proofs.append({**record, **modes})
         file_review = reviewed.get(row["id"])
         if file_review:
-            modes = {"baseline_mode": old[0], "candidate_mode": new[0] if new else None}
             expected = {**record, **modes}
             if target.startswith(f"{FRONTEND_DIST}/"):
                 expected["generated_dist_git_tree"] = dist_tree
@@ -161,11 +188,21 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--source-proofs-output", type=Path, help="Write the verified file source results as CSV.")
     parser.add_argument(
         "--check", action="store_true", help="Fail on unreviewed KEEP or namespace changes and stale file reviews.",
     )
     args = parser.parse_args()
-    result = verify(args.candidate)
+    source_proofs = [] if args.check or args.source_proofs_output else None
+    result = verify(args.candidate, source_proofs=source_proofs)
+    if source_proofs is not None:
+        source_proofs.sort(key=lambda row: row["id"])
+        if args.source_proofs_output:
+            write_csv(args.source_proofs_output, " ".join(SOURCE_PROOF_FIELDS), source_proofs)
+        if args.check:
+            commit = result["candidate_commit"]
+            if git("ls-tree", commit, "--", SOURCE_PROOFS) and committed_csv(commit, SOURCE_PROOFS) != source_proofs:
+                raise SystemExit("The committed source results differ from the pinned-file verification.")
     if args.output:
         write_json(args.output, result)
     print(json.dumps({

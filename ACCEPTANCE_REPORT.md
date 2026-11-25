@@ -201,6 +201,19 @@ scene in both editions and the packaged Mermaid preview in Lite. All 60
 focused architecture tests passed. A03, A04, A68 and A92 remain open for
 the behavioral and cross-surface evidence.
 [Pinned file delta audit](inventory/r5-pinned-file-delta.json).
+
+The coverage index now links 11,294 entries to an individual Git
+file comparison. The source results contain 4,639 files, including
+2,232 identical blobs and 2,407 recorded namespace rewrites.
+Every result carries the pinned blob, candidate blob, both Git modes and
+the destination path. The matrix generator reproduced all of the links, and
+CI compares the committed results to a fresh verification. The inventory
+verifier rejected a missing source link, a link on a runtime test declaration
+and an incorrect pinned blob. This gives 10,562 entries their first
+evidence link. The links establish source preservation. A03, A04 and A68
+remain partial, and A92 remains pending for the behavioral evidence.
+[Source results](inventory/r5-pinned-source-results.csv) and
+[verification scope](inventory/r5-source-preservation-verification.json).
 [File review and targeted verification](inventory/r5-m01-file-review.json).
 [Current embedded frontend evidence](inventory/r5-current-embedded-frontend-verification.json).
 

@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 from lite_baseline_inventory import ROOT, write_csv, write_json
+from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 
 
 INVENTORY = ROOT / "inventory"
@@ -5091,11 +5092,18 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         for row in read_csv(INVENTORY / "r5-addendum-crosswalk.csv")
     }
     gate_evidence = {row["id"]: row["test_evidence"].split("; ") for row in settings if row["test_evidence"]}
+    source_proof_path = INVENTORY / Path(SOURCE_PROOFS).name
+    source_links = source_evidence_ids(order, {
+        row["id"] for row in read_csv(source_proof_path)
+    }) if source_proof_path.is_file() else set()
     coverage = {}
     for row in order:
         identity, disposition = row["id"], row["disposition"]
         previous = recorded.get(identity, {})
         evidence = previous.get("evidence", []) if previous.get("disposition") == disposition else []
+        evidence = [path for path in evidence if path != SOURCE_PROOFS]
+        if identity in source_links:
+            evidence.append(SOURCE_PROOFS)
         evidence = list(dict.fromkeys([*evidence, *addendum_evidence.get(identity, ()), *gate_evidence.get(identity, ())]))
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {

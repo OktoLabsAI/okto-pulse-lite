@@ -19,6 +19,13 @@ from lite_baseline_matrix import (
     build_matrix,
 )
 from lite_relational_domain_inventory import verify_relational_domain
+from verify_lite_file_delta import (
+    SOURCE_PROOF_FIELDS,
+    SOURCE_PROOFS,
+    destination,
+    source_evidence_ids,
+    source_preservation_scope,
+)
 
 
 INVENTORY = Path("inventory")
@@ -251,6 +258,44 @@ def verify_retained_pytest_results(root: Path, declarations: dict, entries: dict
     return {"recorded_declarations": len(rows), "linked_declarations": len(linked)}
 
 
+def verify_source_results(root: Path, files: dict, matrix: dict, entries: dict) -> dict:
+    results = indexed_csv(root, Path(SOURCE_PROOFS))
+    if not results:
+        raise ValueError("Missing pinned source results")
+    kinds = Counter()
+    for identity, row in results.items():
+        baseline = files.get(identity)
+        if not baseline or not source_preservation_scope(matrix[identity]):
+            raise ValueError(f"Source result outside the pinned preservation scope: {identity}")
+        if row.keys() != set(SOURCE_PROOF_FIELDS):
+            raise ValueError(f"Unexpected source result fields for {identity}")
+        require_fields(identity, row, {
+            "authority": matrix[identity]["authority"],
+            "candidate_path": destination(baseline["repository"], baseline["path"]),
+            "baseline_blob": baseline["git_blob"],
+            "baseline_mode": baseline["mode"],
+            "candidate_mode": baseline["mode"],
+        })
+        observed = row["observed"]
+        candidate_blob = row["candidate_blob"] or ""
+        identical = candidate_blob == row["baseline_blob"]
+        if (
+            observed not in {"identical", "recorded_namespace_rewrite"}
+            or identical != (observed == "identical")
+            or not re.fullmatch(r"[0-9a-f]{40}", candidate_blob)
+        ):
+            raise ValueError(f"Invalid pinned source comparison for {identity}")
+        kinds[observed] += 1
+
+    eligible = source_evidence_ids(matrix.values(), set(results))
+    linked = {identity for identity, entry in entries.items() if SOURCE_PROOFS in entry["evidence"]}
+    same_ids("Pinned source preservation links", eligible, linked)
+    return {
+        "qualified_files_by_kind": dict(kinds),
+        "linked_surfaces_by_inventory": dict(Counter(identity.partition(":")[0] for identity in linked)),
+    }
+
+
 def verify(root: Path) -> dict:
     def document(name: str) -> dict:
         return json.loads((root / INVENTORY / name).read_bytes())
@@ -454,6 +499,7 @@ def verify(root: Path) -> dict:
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing preservation evidence: {name}")
     retained_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)
+    source_results = verify_source_results(root, files, matrix, entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -479,6 +525,7 @@ def verify(root: Path) -> dict:
         },
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),
+        "pinned_source_results": source_results,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

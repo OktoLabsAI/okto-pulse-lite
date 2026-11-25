@@ -1,0 +1,62 @@
+{
+  "scope": "Content and Git mode preservation for KEEP and M01-only files and the source declarations bound to them. Runtime acceptance uses the separately recorded functional checks.",
+  "pinned": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "79bfa12ff5dc8ed8f9f070064fca9532eb0a4c6a",
+  "source_witness_path": "inventory/r5-pinned-source-results.csv",
+  "source_witness_sha256": "0d6afed3064398b4d4721e58d3fe8ea8268e954a4c886766a453dd136ad031a7",
+  "qualified_files": 4639,
+  "proof_kind": {
+    "identical": 2232,
+    "recorded_namespace_rewrite": 2407
+  },
+  "linked_declarations": 11294,
+  "linked_by_category": {
+    "architecture": 1045,
+    "domain": 1767,
+    "files": 4639,
+    "gate_candidates": 718,
+    "resource_candidates": 326,
+    "ui_components": 2799
+  },
+  "first_evidence_by_category": {
+    "architecture": 1045,
+    "domain": 1767,
+    "files": 3940,
+    "gate_candidates": 717,
+    "resource_candidates": 326,
+    "ui_components": 2767
+  },
+  "first_evidence": 10562,
+  "qualified_by_matrix_generator_replay": 11294,
+  "inventory_entries_without_any_link": {
+    "api_routes": 8,
+    "architecture": 125,
+    "domain": 655,
+    "files": 264,
+    "gate_candidates": 444,
+    "resource_candidates": 81,
+    "test_baseline": 766,
+    "ui_components": 916
+  },
+  "inventory_entries_without_any_link_total": 3259,
+  "verifier_rejected": {
+    "missing link for qualified source": "Pinned source preservation links: missing ['architecture:community:src/okto_pulse/community/__init__.py'], extra []",
+    "source link attached to runtime declaration": "Pinned source preservation links: missing [], extra ['test_baseline:community:tests/acceptance_v043.py#CoverageAcceptance.test_coverage_modal_refresh_scope_and_help']",
+    "wrong pinned blob": "files:community:.github/CODEOWNERS disagrees with {'authority': 'DEFAULT KEEP', 'candidate_path': '.github/CODEOWNERS', 'baseline_blob': '8cb98a571808f8ddf396a64c14d224b431a3a9a4', 'baseline_mode': '100644', 'candidate_mode': '100644'}"
+  },
+  "verifier_negative_probes_artifact": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/pinned-source-preservation/negative-probes.json",
+    "sha256": "59d19cb1896457f64550e8f751a9325a37e3bc464b5e13999152f2dd8ecc6dc6"
+  },
+  "inventory_audit": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/pinned-source-preservation/inventory-audit.json",
+    "sha256": "0d9c526511836127f319dc76da7a04d4c2c76eaa71f5bd3ab25e593f57feb59d"
+  },
+  "pinned_file_audit": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/pinned-source-preservation/file-audit.json",
+    "sha256": "ec58050f64cb99b059bec78ddb799d1b27ba260260c46e5da083c86632d435f6"
+  }
+}
