@@ -76,6 +76,28 @@
   },
   "files": [
     {
+      "id": "files:community:tests/test_digest_reconciliation_acceptance.py",
+      "candidate_path": "tests/test_digest_reconciliation_acceptance.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "e59d69a17a7079ab1d6d0c846d904e260ed49802",
+      "candidate_blob": "224ddfa710c11327f62285bbd5679afef9e1c073",
+      "review": "Select the relocated Core observability test from the same Lite checkout. The population, acknowledgement and log checks retain their cases and deadlines.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_skb_b14_policy_governance_mcp.py",
+      "candidate_path": "upstream/core/tests/test_skb_b14_policy_governance_mcp.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "a094ade6f3032546755909efd0ae55a99ea18a4a",
+      "candidate_blob": "bc05624e34be50ef85651876afde4e5551987396",
+      "review": "Resolve the actual Core resource tree. The pinned guideline document already describes tombstoning active projections when unlinking, retiring, superseding, or closing exceptions. Assert the complete pinned wording and retain the journey and pointer checks.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:tests/test_f05_service_ownership.py",
       "candidate_path": "upstream/core/tests/test_f05_service_ownership.py",
       "authority": "M01",

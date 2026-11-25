@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26214,
-    "MODIFY": 4356,
+    "KEEP": 26206,
+    "MODIFY": 4364,
     "REMOVE": 3
   },
   "surfaces": {
@@ -40532,9 +40532,10 @@
       ]
     },
     "files:community:tests/test_digest_reconciliation_acceptance.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_digest_reconciliation_acceptance.py",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:community:tests/test_discovery_archived_card_reader.py": {
@@ -57014,9 +57015,9 @@
       ]
     },
     "files:core:tests/test_mcp_mutation_granular_permissions.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_mcp_mutation_granular_permissions.py"
       ]
     },
     "files:core:tests/test_mcp_native_booleans.py": {
@@ -58574,9 +58575,9 @@
       ]
     },
     "files:core:tests/test_sdlc_sprint_authority_v2.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_sdlc_sprint_authority_v2.py"
       ]
     },
     "files:core:tests/test_sdlc_transition_permissions.py": {
@@ -58770,9 +58771,10 @@
       ]
     },
     "files:core:tests/test_skb_b14_policy_governance_mcp.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_skb_b14_policy_governance_mcp.py",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_skb_b20_test_scenario_transition_preview.py": {
@@ -81757,7 +81759,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R9AcknowledgementAcceptance.test_real_provider_acknowledgement_boundaries": {
@@ -142738,7 +142740,7 @@
       ]
     },
     "test_baseline:core:tests/test_mcp_mutation_granular_permissions.py#test_submit_spec_validation_precheck_accepts_canonical_permission": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_mcp_mutation_granular_permissions.py#test_update_card_defers_permission_decision_until_after_lookup": {
@@ -156618,7 +156620,7 @@
       ]
     },
     "test_baseline:core:tests/test_sdlc_sprint_authority_v2.py#test_reviewer_separation_modes_are_explicit": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_sdlc_sprint_authority_v2.py#test_reviewer_separation_refuses_removed_sprint_input": {
@@ -158476,7 +158478,7 @@
       ]
     },
     "test_baseline:core:tests/test_skb_b14_policy_governance_mcp.py#test_policy_resource_contract_and_pointer_cardinality": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_skb_b14_policy_governance_mcp.py#test_policy_v1_python_names_and_evaluator_modules_are_removed": {

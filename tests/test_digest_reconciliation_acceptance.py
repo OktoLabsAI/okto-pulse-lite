@@ -912,8 +912,9 @@ class R8ReproducibilityAcceptance(unittest.TestCase):
                 case = case_type(method)
                 case._acceptance_run = run
                 getattr(case, method)()
-            core = Path(os.environ['OKTO_PULSE_CORE_REPO']).resolve(strict=True)
-            run.stage('logs', [str(core / 'tests/test_e2e043_outbox_observability.py')], core,
+            repo = Path(__file__).resolve().parents[1]
+            core_observability = repo / 'upstream/core/tests/test_e2e043_outbox_observability.py'
+            run.stage('logs', [core_observability], repo,
                 timeout=120, required_names=(
                     'test_observations_correlate_phases_only_ack_after_commit',
                     'test_failed_or_cancelled_ack_never_logs_delivered',

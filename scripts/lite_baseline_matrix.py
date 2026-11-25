@@ -2678,6 +2678,10 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("community", "tests/test_digest_reconciliation_acceptance.py"): ("M01", "Run the pinned bounded operational-log stage from the single Lite checkout."),
+    ("core", "tests/test_mcp_mutation_granular_permissions.py"): ("M01/A03/A68", "Supply the pinned planning manifest and idempotency key for the existing permission precheck."),
+    ("core", "tests/test_skb_b14_policy_governance_mcp.py"): ("M01", "Read internal resources from the loaded Core package and verify the pinned termination and tombstone wording."),
+    ("core", "tests/test_sdlc_sprint_authority_v2.py"): ("M08/R02", "Verify same-reviewer access, warning compatibility and retained authorship evidence per Board setting."),
     ("core", "tests/test_f05_service_ownership.py"): ("M01", "Run the pinned F05 AST inventory and boundary checks against the loaded Core package."),
     ("core", "tests/test_skm_read_snapshot_closure.py"): ("M01", "Verify the Spec snapshot starts before dependencies and the missing-link projection."),
     ("core", "tests/test_spec_lineage_graph_reconciliation.py"): ("M01/M11", "Provide the empty architecture source for the real KG lineage worker replay."),
@@ -4668,6 +4672,10 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs": ("M01", "Run the pinned bounded operational-log stage from the single Lite checkout."),
+    "test_baseline:core:tests/test_mcp_mutation_granular_permissions.py#test_submit_spec_validation_precheck_accepts_canonical_permission": ("M01/A03/A68", "Supply the pinned planning manifest and idempotency key for the existing permission precheck."),
+    "test_baseline:core:tests/test_skb_b14_policy_governance_mcp.py#test_policy_resource_contract_and_pointer_cardinality": ("M01", "Read internal resources from the loaded Core package and verify the pinned termination and tombstone wording."),
+    "test_baseline:core:tests/test_sdlc_sprint_authority_v2.py#test_reviewer_separation_modes_are_explicit": ("M08/R02", "Verify same-reviewer access, warning compatibility and retained authorship evidence per Board setting."),
     "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog": ("M01/M02/R08", "Run the shared installed-recovery inventory assertions against the live public Lite host before its opt-in release replay."),
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_core_relational_service_gate_reaches_zero": ("M01", "Run the pinned F05 AST inventory and boundary checks against the loaded Core package."),
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_classifies_every_function_in_mixed_files_before_migration": ("M01", "Run the pinned F05 AST inventory and boundary checks against the loaded Core package."),

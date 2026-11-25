@@ -1223,13 +1223,9 @@ async def test_mcp_execute_returns_closed_internal_outcome_for_unknown_error(
 
 
 def test_policy_resource_contract_and_pointer_cardinality() -> None:
-    mcp_root = (
-        Path(__file__).parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "mcp"
-    )
+    from core.mcp import server
+
+    mcp_root = Path(server.__file__).resolve().parent
     resource_root = mcp_root / "resources"
     all_resources = "\n".join(
         path.read_text(encoding="utf-8")
@@ -1252,7 +1248,10 @@ def test_policy_resource_contract_and_pointer_cardinality() -> None:
     assert "durable idempotent events project" in policy_resource
     assert "semantic `Entity` projections" in policy_resource
     assert "deterministic `Constraint` nodes" in policy_resource
-    assert "explicitly terminate legacy rule nodes" in policy_resource
+    assert (
+        "Unlink, retirement, supersedence and exception closure terminate the "
+        "corresponding active projection with a tombstone"
+    ) in " ".join(policy_resource.split())
     journey_tokens = (
         "### Canonical agent journey",
         "full context tool named by its workflow",

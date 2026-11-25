@@ -6,7 +6,10 @@ from types import SimpleNamespace
 import pytest
 
 from core.domain.permissions import PermissionSet
+from core.domain.spec_planning import SpecPlanningManifest
 from core.mcp import server
+
+from spec_planning_fixtures import manifest_payload
 
 
 BOARD_ID = "board-mcp-granular-mutations"
@@ -232,9 +235,13 @@ async def test_submit_spec_validation_precheck_accepts_canonical_permission(
         await server.okto_pulse_submit_spec_validation.fn(
             board_id=BOARD_ID,
             spec_id="spec-1",
+            idempotency_key="submit-validation-precheck",
             expected_validation_edition=1,
             expected_spec_version=1,
             expected_head_revision=0,
+            expected_planning_manifest=SpecPlanningManifest.model_validate(
+                manifest_payload("spec-1", board_id=BOARD_ID)
+            ),
             confidence=90,
             confidence_justification="Evaluator inspected the complete Spec",
             clarity=90,

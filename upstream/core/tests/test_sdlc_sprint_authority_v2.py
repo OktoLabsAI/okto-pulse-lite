@@ -292,16 +292,16 @@ async def test_locked_traceability_narrow_writer_persists_links_without_version_
 
 
 @pytest.mark.parametrize(
-    ("mode", "allowed", "warning", "source"),
+    ("mode", "effective_mode", "warning", "source"),
     [
-        (None, False, False, "board_default"),
-        ("off", True, False, "board_settings"),
-        ("warn", True, True, "board_settings"),
-        ("enforce", False, False, "board_settings"),
+        (None, "warn", True, "board_default"),
+        ("off", "off", False, "board_settings"),
+        ("warn", "warn", True, "board_settings"),
+        ("enforce", "warn", True, "legacy_board_settings"),
     ],
 )
 def test_reviewer_separation_modes_are_explicit(
-    mode: str | None, allowed: bool, warning: bool, source: str
+    mode: str | None, effective_mode: str, warning: bool, source: str
 ) -> None:
     settings = {} if mode is None else {"reviewer_separation_mode": mode}
     decision = evaluate_reviewer_separation(
@@ -309,8 +309,10 @@ def test_reviewer_separation_modes_are_explicit(
         reviewer_id="same-user",
         cards=(SimpleNamespace(id="card-1", created_by="same-user"),),
     )
-    assert decision.allowed is allowed
+    assert decision.mode == effective_mode
+    assert decision.allowed is True
     assert decision.warning is warning
+    assert decision.conflicts == ("card_creator:card-1",)
     assert decision.source == source
 
 
