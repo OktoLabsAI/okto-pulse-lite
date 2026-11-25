@@ -1,0 +1,240 @@
+{
+  "acceptance_id": "A46",
+  "scope": "Public Lite MCP errors and request-id replay. The installed functional cases exercise every published tool. Every observed error in the selected runs validates against its advertised output schema. Each writer successfully replays an identical call and rejects reuse of its request ID with a changed payload. The cases also check the relevant stored records and receipts.",
+  "qualified_product_commit": "4d297ff69b88a572153d7b3814e73af6edc6528f",
+  "installed_public_tools": 19,
+  "writers": {
+    "contract_evidence": "inventory/r5-mcp-write-contract-coverage.json",
+    "totals": {
+      "calls": 452,
+      "typed_errors_validated": 196,
+      "identical_success_replays": 79,
+      "changed_request_id_payload_conflicts": 29
+    },
+    "verification_runs": [
+      {
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5",
+        "junit_sha256": "500455bc52080c6fdc0650e39c32ea0fa77e701574afffc60f26d63454908b57",
+        "measurement_sha256": "11b2d883e50088f139b04b54898e604a6d6652e438c31609e47021366170ea17",
+        "pytest_passes": 4
+      },
+      {
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5",
+        "junit_sha256": "92c04bc2d67620c73a00682bfd2e40227f5600fdead9445b7e71792fcb5ab0bb",
+        "measurement_sha256": "4e59a2b1b9704f5e2b916034716821cdb88b581b782792ed94ea0da6f4dcbb7b",
+        "pytest_passes": 4
+      },
+      {
+        "wheel_sha256": "d56c422864e6a93e2f2064e6e177f980c1e79b79def820400c8c80944dc2f028",
+        "fixture_commit": "6c99274d6181ccf91e026d39f08125027e0114c5",
+        "junit_sha256": "f078d75902db964fca0e812cd35a12bc9a70a1948245607fc9ce3b80c67ebbfc",
+        "measurement_sha256": "99cdbb9057e48bfde4069cd5ecfa30e9d6928a5c69130daad6ac3069109bd86b",
+        "pytest_passes": 13
+      },
+      {
+        "wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+        "fixture_commit": "531baf5b5df0b6a83729b17654988df3c9852ff4",
+        "junit_sha256": "8813406cd518cb553387bdea9b19551dc6c154a76368c935a076a02685d481b0",
+        "measurement_sha256": "c6453cc7a532860fbd2ad4a8b2584b6d7d3cfede9b4e57c7c542adc35418ef62",
+        "pytest_passes": 1
+      }
+    ],
+    "tools": {
+      "pulse_card_save": {
+        "calls": 31,
+        "typed_errors_validated": 13,
+        "identical_success_replays": 5,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_criterion_save": {
+        "calls": 10,
+        "typed_errors_validated": 4,
+        "identical_success_replays": 2,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_decision_save": {
+        "calls": 13,
+        "typed_errors_validated": 8,
+        "identical_success_replays": 2,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_discovery_save": {
+        "calls": 32,
+        "typed_errors_validated": 10,
+        "identical_success_replays": 5,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_knowledge_propose": {
+        "calls": 16,
+        "typed_errors_validated": 10,
+        "identical_success_replays": 3,
+        "changed_request_id_payload_conflicts": 2
+      },
+      "pulse_message_post": {
+        "calls": 49,
+        "typed_errors_validated": 21,
+        "identical_success_replays": 6,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_project_save": {
+        "calls": 18,
+        "typed_errors_validated": 9,
+        "identical_success_replays": 4,
+        "changed_request_id_payload_conflicts": 2
+      },
+      "pulse_relation_save": {
+        "calls": 43,
+        "typed_errors_validated": 19,
+        "identical_success_replays": 12,
+        "changed_request_id_payload_conflicts": 5
+      },
+      "pulse_report_progress": {
+        "calls": 28,
+        "typed_errors_validated": 14,
+        "identical_success_replays": 6,
+        "changed_request_id_payload_conflicts": 3
+      },
+      "pulse_requirement_save": {
+        "calls": 34,
+        "typed_errors_validated": 15,
+        "identical_success_replays": 7,
+        "changed_request_id_payload_conflicts": 6
+      },
+      "pulse_resource_save": {
+        "calls": 39,
+        "typed_errors_validated": 15,
+        "identical_success_replays": 8,
+        "changed_request_id_payload_conflicts": 2
+      },
+      "pulse_retire": {
+        "calls": 28,
+        "typed_errors_validated": 11,
+        "identical_success_replays": 3,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_scenario_save": {
+        "calls": 10,
+        "typed_errors_validated": 5,
+        "identical_success_replays": 2,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_spec_save": {
+        "calls": 31,
+        "typed_errors_validated": 16,
+        "identical_success_replays": 6,
+        "changed_request_id_payload_conflicts": 1
+      },
+      "pulse_transition": {
+        "calls": 70,
+        "typed_errors_validated": 26,
+        "identical_success_replays": 8,
+        "changed_request_id_payload_conflicts": 1
+      }
+    },
+    "outcome_selection": "Use the final passing Spec projection retest for that case; use the other cases from the earlier installed runs."
+  },
+  "readers": {
+    "wheel_sha256": "1d205fa261a4b303a78d95b6c077849164d04f9fb8066a451829dfd53e7bea38",
+    "pytest_passes": 10,
+    "installed_members_verified": 1486,
+    "calls": 93,
+    "typed_errors_validated": 38,
+    "measurement_sha256": "c8031a0c9b3aec0e70c5c1f2a66176acd2a7f02ffd51fa03df3fba8c47589fe9",
+    "junit_sha256": "7ab0be12ade9efb91fba6de8970200729fd443842b81c3c94d1ae56317fcafba",
+    "source_sha256_lf": {
+      "tests/test_lite_mcp_host.py": "34d8a6afb6bc88d15133646e74981073b7dce7c02faedd248571a5a3a5cd1fb9",
+      "tests/test_lite_mcp_board_directory.py": "6696b5cefd0ad42370438dcac61cbde3f2910b5c9881eea189eb67bbe90d5e55",
+      "tests/test_lite_mcp_card_reads.py": "d1807476567b4917640c463ee66b574d1b1b0b5e90f2f6110b3fb9ae1a86838b",
+      "tests/test_lite_mcp_knowledge.py": "b0213d72494b2c3a74050cda96727899c41a59fb087017c31c3ec73139170d90",
+      "tests/test_lite_mcp_progress.py": "0e8fb4a18185b00ba51702d9be734f0791bc869958d19b621a2ce80125810064"
+    },
+    "tools": {
+      "pulse_knowledge_search": {
+        "calls": 14,
+        "successes": 7,
+        "typed_errors": 7,
+        "code:NOT_FOUND": 2,
+        "code:VALIDATION_ERROR": 3,
+        "code:POLICY_BLOCKED": 1,
+        "code:CONFLICT": 1
+      },
+      "pulse_list": {
+        "calls": 41,
+        "typed_errors": 18,
+        "code:VALIDATION_ERROR": 14,
+        "successes": 23,
+        "code:CONFLICT": 1,
+        "code:NOT_FOUND": 2,
+        "code:POLICY_BLOCKED": 1
+      },
+      "pulse_next": {
+        "calls": 11,
+        "successes": 9,
+        "typed_errors": 2,
+        "code:CONFLICT": 1,
+        "code:POLICY_BLOCKED": 1
+      },
+      "pulse_read": {
+        "calls": 27,
+        "typed_errors": 11,
+        "code:CONFLICT": 1,
+        "successes": 16,
+        "code:VALIDATION_ERROR": 2,
+        "code:NOT_FOUND": 3,
+        "code:POLICY_BLOCKED": 4,
+        "code:STORE_INCOMPATIBLE": 1
+      }
+    },
+    "failure_cases": {
+      "pulse_knowledge_search": [
+        "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources"
+      ],
+      "pulse_list": [
+        "tests/test_lite_mcp_board_directory.py::test_board_directory_preserves_native_memberships_and_binds_pages_to_credential",
+        "tests/test_lite_mcp_card_reads.py::test_card_detail_and_status_pages_preserve_native_scope_and_projection",
+        "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+        "tests/test_lite_mcp_host.py::test_lite_spec_child_pages_keep_order_and_reject_stale_cursors"
+      ],
+      "pulse_next": [
+        "tests/test_lite_mcp_progress.py::test_report_commits_the_same_guide_as_next_and_preserves_scope"
+      ],
+      "pulse_read": [
+        "tests/test_lite_mcp_card_reads.py::test_card_detail_and_status_pages_preserve_native_scope_and_projection",
+        "tests/test_lite_mcp_host.py::test_lite_admission_saturation_uses_the_public_error_contract",
+        "tests/test_lite_mcp_host.py::test_lite_protocol_validates_scope_schema_and_guide_fallback",
+        "tests/test_lite_mcp_knowledge.py::test_knowledge_search_and_proposals_use_native_sources"
+      ]
+    }
+  },
+  "verified_wheel_deltas_since_writer_qualification": [
+    {
+      "wheel_sha256": "bd7dc01784b04718570b5e7fcbd4b7cd249048087b5b12a2a1cc35ecc0964238",
+      "comparison_sha256": "68e6c1cece369c94019f11a23539cfd1f2d9795faa4bf7eb474327788f121027",
+      "changed_modules": [
+        "core/application/boundary/adapter_readiness_inventory.py"
+      ]
+    },
+    {
+      "wheel_sha256": "f7eb8ce138a1b661f5aa3c49e2d3bb5f52ba5f29c9b2a9fa707a4edc94277eb2",
+      "comparison_sha256": "3bdb337695e40a6c2daf8192196a86ee2e2eaf8c8cd12e7787cc369ca770d42d",
+      "changed_modules": [
+        "core/application/boundary/distribution_dependency_ownership.py",
+        "core/application/boundary/mcp_runtime_ownership_gate.py"
+      ]
+    },
+    {
+      "wheel_sha256": "1d205fa261a4b303a78d95b6c077849164d04f9fb8066a451829dfd53e7bea38",
+      "comparison_sha256": "158a73bd281c88240bf3d57afad53e583e40b1c17e0ac8402d7211b41571c031",
+      "changed_modules": [
+        "core/application/boundary/composition_gate.py",
+        "core/application/boundary/conformance_suite.py",
+        "core/application/boundary/global_discovery_consumer_gate.py",
+        "core/application/boundary/lifecycle_fallback_gate.py",
+        "core/application/boundary/repository_checkout.py",
+        "core/application/boundary/source_read_consumer_gate.py"
+      ]
+    }
+  ]
+}

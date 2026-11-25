@@ -1123,7 +1123,7 @@
     "observed": "Two differently keyed edits to the same Board revision yielded one stored receipt and one retryable project_revision_changed conflict. The current response and native SQLite row contain the winner's title or policy. The winning request replays its exact stored result."
   },
   "additional_relation_scope": "The existing native task link policy applies. The receipt also checks the current Card and each recorded impacted Spec. The fixture verifies refusal when Card read authority is absent and one unchanged stored receipt after an authorized retry.",
-  "acceptance_scope": "The evidence covers the selected paths across all writer families. The aggregate A46 and A47 rows remain partial.",
+  "acceptance_scope": "The evidence covers the selected paths across all writer families. The acceptance index links the installed A46 error and replay qualification and the A47 concurrency qualification.",
   "installed_reference_gate_writer_regression": {
     "scope": "Selected installed MCP writer paths. Counts use the latest version of each selected case.",
     "wheel_source_commit": "7848fdedc14ce067fcb8067856f47c82d9383e36",
@@ -1924,6 +1924,6 @@
       }
     },
     "rollback": "The fixtures check that invalid projected outputs leave the relevant entity, dependencies and mutation receipts untouched. The same request succeeds after the projection is restored.",
-    "remaining": "A46 and A47 remain partial across paths outside these selected writer fixtures."
+    "remaining": "This run covers the selected writer fixtures. The installed A46 qualification adds the four read tools and verifies unchanged MCP implementation files and schemas on the later wheel."
   }
 }

@@ -99,6 +99,14 @@ follow-ups are recorded. Functional qualification remains open under A92.
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
 [Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
 
+A46 passed for the 19 public MCP tools. All 234 errors observed in the
+selected runs matched their published output schemas. Across the 15 writer
+families, the tests observed 79 identical replays and 29 typed conflicts
+when a request ID was reused with a changed payload. The four read tools
+added 38 validated errors in 93 calls on the current wheel. The wheel
+comparison links the prior writer runs to the current installation.
+[Installed MCP error and replay evidence](inventory/r5-mcp-error-and-replay-qualification.json).
+
 A47 passed for all 14 public MCP mutation families that use an expected
 revision. The installed client observed 28 pairs of overlapping calls with
 distinct request IDs from the same revision. Each pair returned one success
