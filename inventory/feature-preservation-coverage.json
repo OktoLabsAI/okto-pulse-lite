@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26388,
-    "MODIFY": 4169,
+    "KEEP": 26387,
+    "MODIFY": 4170,
     "REMOVE": 3
   },
   "surfaces": {
@@ -41238,8 +41238,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_r2_imp3.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_kg_r2_imp4.py": {
       "disposition": "KEEP",
@@ -113711,7 +113713,9 @@
     },
     "test_baseline:core:tests/test_kg_r2_imp3.py#test_worker_post_commit_chain_triggers_replay": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_r2_imp4.py#test_board_graph_stale_exposed_read_only": {
       "disposition": "KEEP",

@@ -1481,6 +1481,17 @@
       "review": "Align graph fixtures with the tagged inbound inventory and distinguish repairable source duplicates from ambiguous primary keys.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_r2_imp3.py",
+      "candidate_path": "upstream/core/tests/test_kg_r2_imp3.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "89f026704b78ff7a3937c927562ea3dbd51265af",
+      "candidate_blob": "ca002d9ab837536e8e31446e3a71a42bf48403e9",
+      "review": "Give the real worker structured Spec children and the edition adapter, and verify queue acknowledgement and canonical debt replay.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

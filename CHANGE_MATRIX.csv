@@ -9187,7 +9187,7 @@ files:core:tests/test_kg_r1_imp1.py,core,tests/test_kg_r1_imp1.py,,MODIFY,M01/K1
 files:core:tests/test_kg_r1_imp2.py,core,tests/test_kg_r1_imp2.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp1.py,core,tests/test_kg_r2_imp1.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp2.py,core,tests/test_kg_r2_imp2.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_r2_imp3.py,core,tests/test_kg_r2_imp3.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_r2_imp3.py,core,tests/test_kg_r2_imp3.py,,MODIFY,M01/K17,"Give the real worker structured Spec children and the edition adapter, and verify queue acknowledgement and canonical debt replay."
 files:core:tests/test_kg_r2_imp4.py,core,tests/test_kg_r2_imp4.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp5.py,core,tests/test_kg_r2_imp5.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_test1.py,core,tests/test_kg_r2_test1.py,,KEEP,DEFAULT KEEP,Baseline preservation

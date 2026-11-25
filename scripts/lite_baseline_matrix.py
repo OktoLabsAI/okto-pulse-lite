@@ -4482,6 +4482,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Align graph fixtures with the tagged inbound inventory and distinguish repairable source duplicates from ambiguous primary keys.",
     ),
+    "files:core:tests/test_kg_r2_imp3.py": (
+        "M01/K17",
+        "Give the real worker structured Spec children and the edition adapter, and verify queue acknowledgement and canonical debt replay.",
+    ),
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback": (
         "M01/K17",
         "Verify repair and replay for distinct digest keys plus refusal before replacement for a duplicate physical primary key.",

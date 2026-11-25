@@ -1536,5 +1536,86 @@
       }
     },
     "scope": "Retained fixture, scalar edge inventory, reconciliation and pressure tests. Production Core digest reconciliation has only the recorded namespace rewrite."
+  },
+  "kg_post_commit_debt_replay_retest": {
+    "tagged_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "relocated_reproduction_commit": "64025f0b045f804c9102f7b7c03e27839c28f605",
+    "tagged_test_sha256_lf": "4b369dd9e07a5b682157778b72f22240783a1d5b3fe4dd3a058d27ae250687f3",
+    "relocated_original_test_sha256_lf": "7132d5d3882ea31fe97a7c97fc212e38562bb86dcf39725a23473474cd54f396",
+    "test_module": "upstream/core/tests/test_kg_r2_imp3.py",
+    "corrected_test_sha256_lf": "77c3a70759bb2cf9febe80a8c8598e39717c9f0ba2943e343a3b42086ca75c28",
+    "initial_tag_and_candidate": {
+      "tagged": {
+        "junit_sha256": "55f36c602bfac6e9ad04b8adc5504cb582b4fb4cf494dee94abf5e14b65b42de",
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "selected": [
+          "test_worker_post_commit_chain_triggers_replay"
+        ],
+        "failed": {
+          "test_worker_post_commit_chain_triggers_replay": "assert 0 == 1"
+        }
+      },
+      "candidate": {
+        "junit_sha256": "52b3d91e0c9eea4391bdbfbf352eb952ec20863bc47fce7cfe98e592eafd6f8e",
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "selected": [
+          "test_worker_post_commit_chain_triggers_replay"
+        ],
+        "failed": {
+          "test_worker_post_commit_chain_triggers_replay": "assert 0 == 1"
+        }
+      },
+      "worker_log_error": "spec_child_identity_required"
+    },
+    "seed_with_ids_only": {
+      "junit_sha256": "4939627289610f713aa75e059403a04ae71071474494a5fb7507539d086556d3",
+      "results": {
+        "tests": 4,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected": [
+        "test_replay_closes_debt_only_after_source_matures_canonical",
+        "test_replay_does_not_close_on_hash_mismatch",
+        "test_replay_does_not_touch_cognitive_pending",
+        "test_worker_post_commit_chain_triggers_replay"
+      ],
+      "failed": {
+        "test_worker_post_commit_chain_triggers_replay": "assert 0 == 1"
+      },
+      "worker_log_error": "TestSqlAlchemyStructuredSpecStore has no attribute list_architecture_decisions"
+    },
+    "r5_retest": {
+      "junit_sha256": "4f431cb7ad2058f69ef0d83ccfbed919a1a3b4a733805948b75a441ace575673",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "selected": [
+        "test_replay_closes_debt_only_after_source_matures_canonical",
+        "test_replay_does_not_close_on_hash_mismatch",
+        "test_replay_does_not_touch_cognitive_pending",
+        "test_worker_post_commit_chain_triggers_replay"
+      ],
+      "failed": {}
+    },
+    "assertions": [
+      "The production batch processes one queue entry, removes it from the queue and closes the matching canonical debt.",
+      "Replay keeps immature sources open, refuses changed content hashes and preserves independent cognitive pending work."
+    ],
+    "scope": "Corrected test fixture against the production processor and edition structured store. The application processor is unchanged by this retest."
   }
 }

@@ -20,6 +20,7 @@ import pytest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 os.environ.setdefault("KG_BASE_DIR", tempfile.mkdtemp(prefix="okto_kg_r2i3_"))
 
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.kg.canonical_debt_replay import (
     replay_canonical_debt_by_maturity,
 )
@@ -56,8 +57,15 @@ async def _insert_spec(db_factory, board_id, spec_id, *, status):
         db.add(Spec(
             id=spec_id, board_id=board_id, title="replay spec", status=status,
             created_by=USER_ID,
-            functional_requirements=["FR alpha replay", "FR beta replay"],
-            acceptance_criteria=["AC alpha replay"],
+            functional_requirements=[
+                {"id": "fr_alpha", "text": "FR alpha replay"},
+                {"id": "fr_beta", "text": "FR beta replay"},
+            ],
+            acceptance_criteria=[{"id": "ac_alpha", "text": "AC alpha replay"}],
+            architecture_adoption=ArchitectureAdoptionScope(
+                board_id=board_id, spec_id=spec_id, adopted_in_edition=1,
+                actor_id=USER_ID, inherited_resource_ids=(),
+            ).model_dump(mode="json"),
         ))
         await db.commit()
 
@@ -207,8 +215,11 @@ async def test_worker_post_commit_chain_triggers_replay(db_factory):
     from core.application.processors.consolidation import (
         ConsolidationProcessor,
     )
+    from core.ports.structured_spec import register_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
     from sqlalchemy_test_models import ConsolidationQueue
 
+    register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     board_id = await _new_board(db_factory)
     spec_id = f"spec-{uuid.uuid4().hex[:10]}"
     await _insert_spec(db_factory, board_id, spec_id, status="done")  # canonical
@@ -228,8 +239,11 @@ async def test_worker_post_commit_chain_triggers_replay(db_factory):
         )
         db.add(entry)
         await db.commit()
+        entry_id = entry.id
 
     assert await ConsolidationProcessor(db_factory, batch_size=1).process_batch() == 1
+    async with db_factory() as db:
+        assert await db.get(ConsolidationQueue, entry_id) is None
 
     # The post-commit replay closed the now-canonical debt via the real chain.
     assert await _open_debt_count(db_factory, board_id) == 0

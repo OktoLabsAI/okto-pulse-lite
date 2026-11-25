@@ -3039,6 +3039,15 @@ before replacement when physical rows share a key. All 80 selected Core
 cases passed across reconciliation, edge inventory and pressure.
 [Inbound digest and pressure evidence](inventory/r5-retained-pytest-execution.json#kg_inbound_digest_inventory_retest).
 
+The same post-commit replay test failed on tagged Core and relocated R5
+because the seeded Spec lacked persisted child IDs. After the IDs were
+supplied, the test seam lacked the structured store's architecture query.
+The corrected test uses the edition adapter and an explicit adoption scope.
+The real worker processed and deleted the queue entry and closed the
+canonical debt. All four replay cases passed, including hash-drift refusal
+and preservation of the pending cognitive hold.
+[Post-commit replay evidence](inventory/r5-retained-pytest-execution.json#kg_post_commit_debt_replay_retest).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
