@@ -109,7 +109,10 @@ DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport
 PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
 TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verification.json"
 TRACEABILITY_PHASE_INVENTORY_EVIDENCE = "inventory/r5-code-traceability-phase-inventory.json"
+BOARD_QA_POLICY_EVIDENCE = "inventory/r5-board-qa-policy-verification.json"
 GATE_TEST_EVIDENCE = {
+    "board_setting:allow_agent_self_answering": BOARD_QA_POLICY_EVIDENCE,
+    "board_setting:reviewer_separation_mode": BOARD_QA_POLICY_EVIDENCE,
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
         for field in ("min_confidence", "min_completeness", "max_drift")

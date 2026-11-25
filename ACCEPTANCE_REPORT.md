@@ -3183,7 +3183,33 @@ selection. The runner now records the explicit single-distribution
 selector and retains the rest of the scenario. The combined Community
 planning census reached 96 cases before its 300-second process timeout.
 The runner allows 600 seconds for that same selection. Full scenario
-results for both retries remain open.
+results are linked in the execution report. On the bounded retries, delivery authority passed and planning census passed.
+The delivery replay selected the existing M01/R07 dependency test and ran
+both worker upgrade and restart cases. The planning replay used the full
+original selection with the documented 600-second process limit.
+
+The latest delivery, relational ownership, worker and credential
+handoff selection passed 37 cases. The retained Q&A recheck passed four
+cases. Together the selections added direct evidence for 35 pinned
+declarations. The inventory has 137 pinned test declarations without
+passing evidence.
+[Execution results](inventory/r5-pinned-acceptance-execution.json) and
+[direct recheck results](inventory/r5-retained-pytest-rechecks.csv).
+
+The inventory verifier now replays scenario selections and requires a
+passing run for every corresponding coverage link. Five negative
+controls rejected a missing outcome, an inflated count, a link without
+its passing run and two attempts to treat the installed opt-in method as
+source acceptance.
+
+The Board policy tests verified same-actor Q&A on the four native entity
+surfaces and on the public MCP path. REST retained Board isolation. The
+reviewer tests retained the historical setting and actor attribution
+while applying advisory conflict notices. All 24 Core governance cases,
+two public authoring cases and 46 reviewer cases passed. The two Board
+settings link to these effects and to the saved-value restart evidence.
+Aggregate A16 remains partial.
+[Board Q&A and reviewer policy evidence](inventory/r5-board-qa-policy-verification.json).
 
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes

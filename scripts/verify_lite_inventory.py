@@ -56,6 +56,9 @@ FRAMEWORK_HTTP_HANDLERS = {
     "/redoc": "redoc_html",
 }
 HIDDEN_APPLICATION_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
+PINNED_ACCEPTANCE_EVIDENCE = INVENTORY / "r5-pinned-acceptance-execution.json"
+PINNED_ACCEPTANCE_SOURCE_FILES = {"tests/acceptance_v043.py", "tests/task_delivery_scenario_runner.py"}
+PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
 
 
 def indexed_csv(root: Path, path: Path) -> dict[str, dict]:
@@ -282,6 +285,54 @@ def verify_retained_pytest_results(
             if observed[run_id][outcome] + run["outside_pinned_declarations"][outcome] != run["outcomes"][outcome]:
                 raise ValueError(f"Retained Pytest outcomes disagree in {run_id}")
     return {"recorded_declarations": len(rows), "linked_declarations": len(linked)}
+
+
+def verify_pinned_acceptance(root: Path, declarations: dict, entries: dict) -> dict:
+    report = json.loads((root / PINNED_ACCEPTANCE_EVIDENCE).read_bytes())
+    _, pinned, _ = BASELINES["community"]
+    require_fields("Pinned acceptance baseline", report, {"baseline_community_commit": pinned})
+    named = {
+        identity.partition("#")[2]: identity for identity, declaration in declarations.items()
+        if declaration["repository"] == "community"
+        and declaration["path"] in PINNED_ACCEPTANCE_SOURCE_FILES
+    }
+    method_inventory = report["method_inventory"]
+    opt_in = method_inventory["installed_opt_in"]
+    if opt_in != [PINNED_INSTALLED_ACCEPTANCE] or PINNED_INSTALLED_ACCEPTANCE not in named:
+        raise ValueError("Installed acceptance method disagrees with the pinned declaration")
+    source = {name: identity for name, identity in named.items() if name not in opt_in}
+    require_fields("Source acceptance inventory", method_inventory, {"source": len(source)})
+    known_suites = {name.partition(".")[0] for name in source}
+    observed = set()
+    passed = set()
+    for run, record in report["runs"].items():
+        suites = set(record.get("suites", ()))
+        methods = set(record.get("scenarios", ()))
+        if suites - known_suites or methods - source.keys():
+            raise ValueError(f"Unknown pinned acceptance selector in {run}")
+        selection = {
+            identity for name, identity in source.items()
+            if (not suites or name.partition(".")[0] in suites)
+            and (not methods or name in methods)
+        }
+        success = record["passing_declarations"]
+        failed = record["nonpassing_declarations"]
+        if not selection or len(success) != len(set(success)) or set(success) & failed.keys():
+            raise ValueError(f"Invalid pinned acceptance outcome in {run}")
+        same_ids(f"Pinned acceptance selection in {run}", selection, [*success, *failed])
+        counts = {name: count for name, count in (("passed", len(success)), ("failed", len(failed))) if count}
+        require_fields(run, record, {"source_outcomes": counts})
+        path = record["result"]
+        if not path["path"] or not re.fullmatch(r"[0-9a-f]{64}", path["sha256"]):
+            raise ValueError(f"Malformed pinned acceptance report reference in {run}")
+        observed.update(selection)
+        passed.update(success)
+    linked = {
+        identity for identity, entry in entries.items()
+        if identity.startswith("test_baseline:") and PINNED_ACCEPTANCE_EVIDENCE.as_posix() in entry["evidence"]
+    }
+    same_ids("Passing pinned acceptance evidence links", passed, linked)
+    return {"observed": len(observed), "passed": len(passed), "installed_opt_in": len(opt_in)}
 
 
 def verify_source_results(root: Path, files: dict, matrix: dict, entries: dict) -> dict:
@@ -570,6 +621,7 @@ def verify(root: Path) -> dict:
         root, snapshots["test_baseline"], entries,
         results_file=RECHECK_RESULTS_FILE, summary_file=RECHECK_SUMMARY_FILE,
     )
+    pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
 
@@ -604,6 +656,7 @@ def verify(root: Path) -> dict:
         "board_settings_persistence_evidence": len(runtime_paths),
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
         **({"retained_pytest_rechecks": retained_rechecks} if retained_rechecks else {}),
+        "pinned_acceptance_methods": pinned_acceptance,
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }
 

@@ -1,0 +1,149 @@
+{
+  "candidate_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+  "reviewer_source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+  "scope": "Verify the effects of the two authorized identity-policy changes in native and public test fixtures.",
+  "stored_field_readback": "inventory/r5-board-settings-runtime-verification.json",
+  "settings": {
+    "allow_agent_self_answering": {
+      "authority": [
+        "M03",
+        "R02"
+      ],
+      "observations": [
+        "With the historical False value, the same local actor can answer and keeps both author fields.",
+        "Card, Spec, Refinement and Ideation Q&A retain their native services.",
+        "REST preserves Board isolation and the public MCP path preserves author attribution and exact replay."
+      ]
+    },
+    "reviewer_separation_mode": {
+      "authority": [
+        "M04",
+        "M08",
+        "R02"
+      ],
+      "observations": [
+        "The legacy Enforce setting remains stored while evaluation applies the approved advisory warning.",
+        "Conflicts preserve actor attribution and invalid execution history still refuses writes."
+      ]
+    }
+  },
+  "runs": {
+    "core_governance": {
+      "passed": 24,
+      "test_cases": [
+        "test_ac10_qa_service_flag_on_different_principal_accepted",
+        "test_ac10_spec_qa_service_flag_on_different_principal_accepted",
+        "test_all_active_qa_services_record_same_actor_on_one_board",
+        "test_board_settings_no_longer_expose_retired_cognitive_inference_config",
+        "test_board_settings_refuses_retired_role_separation[False]",
+        "test_board_settings_refuses_retired_role_separation[True]",
+        "test_board_update_merges_partial_governance_settings_and_logs_safe_event",
+        "test_card_qa_accepts_same_actor_with_legacy_false_flag",
+        "test_card_qa_preserves_legacy_setting_and_records_same_actor",
+        "test_defaults_resolve_without_mutating_stored_settings",
+        "test_ideation_qa_accepts_same_actor_with_legacy_false_flag",
+        "test_legacy_self_answer_setting_remains_readable_without_blocking_authorship",
+        "test_mcp_card_qa_answer_records_same_actor_and_audit",
+        "test_null_settings_resolve_to_safe_defaults",
+        "test_refinement_qa_accepts_same_actor_with_legacy_false_flag",
+        "test_removed_cognitive_inference_settings_are_refused_without_conversion[None]",
+        "test_removed_cognitive_inference_settings_are_refused_without_conversion[retired_value1]",
+        "test_removed_cognitive_inference_settings_are_refused_without_conversion[retired_value2]",
+        "test_rest_card_qa_answer_records_same_actor_and_audit",
+        "test_rest_card_qa_hides_questions_on_an_inaccessible_board",
+        "test_retired_role_separation_is_refused_without_mutating_settings[False]",
+        "test_retired_role_separation_is_refused_without_mutating_settings[True]",
+        "test_spec_qa_accepts_same_actor_with_legacy_false_flag",
+        "test_spec_qa_accepts_same_actor_with_stored_allow_flag"
+      ],
+      "artifacts": {
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-board-qa-governance-current/junit.xml",
+          "sha256": "1dffc17ed0dcce191ed70b9f5fecdfe96b79e4735bfe68ad0e2d3c4dfbcdb984"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-board-qa-governance-current/pytest.log",
+          "sha256": "24a620b7ea1df74084d0c3db2104487f2f5c3005bf02893c2e67b8e837991aff"
+        }
+      }
+    },
+    "public_authoring": {
+      "passed": 2,
+      "test_cases": [
+        "test_local_user_can_resolve_own_qa_and_revise_an_evaluating_ideation",
+        "test_native_message_threads_across_rest_and_lite_mcp"
+      ],
+      "artifacts": {
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-board-qa-authoring-current/junit.xml",
+          "sha256": "9bfe97bd983c9f48102d81b6877b5c5ca530d4056287780f60754372debc180c"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-board-qa-authoring-current/pytest.log",
+          "sha256": "096936c4083b6f465fd59662648a9a3e89e432143a28099bf90c719bb4fbc16e"
+        }
+      }
+    },
+    "reviewer_advisory": {
+      "passed": 46,
+      "test_cases": [
+        "test_full_task_context_projects_current_default_decision",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-invalid]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record0]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record1]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record2]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record3]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record4]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record5]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record6]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record7]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[enforce-record8]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-invalid]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record0]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record1]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record2]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record3]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record4]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record5]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record6]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record7]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[off-record8]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-invalid]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record0]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record1]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record2]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record3]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record4]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record5]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record6]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record7]",
+        "test_incompatible_conclusion_is_refused_without_inventing_independence[warn-record8]",
+        "test_invalid_reviewer_policy_is_refused_without_relaxation[ OFF ]",
+        "test_invalid_reviewer_policy_is_refused_without_relaxation[False]",
+        "test_invalid_reviewer_policy_is_refused_without_relaxation[None]",
+        "test_invalid_reviewer_policy_is_refused_without_relaxation[invalid]",
+        "test_legacy_enforce_admits_validation_and_preserves_attribution",
+        "test_legacy_enforce_does_not_warn_for_an_independent_reviewer",
+        "test_mcp_resources_describe_task_reviewer_separation_contract",
+        "test_native_executor_review_refuses_invalid_history_and_preserves_attribution[approve]",
+        "test_native_executor_review_refuses_invalid_history_and_preserves_attribution[reject]",
+        "test_native_mcp_projects_advisory_conflicts_on_admitted_validation",
+        "test_new_boards_and_default_template_versions_use_advisory_default",
+        "test_off_and_warn_modes_persist_transparent_decision[off-board_settings-False]",
+        "test_off_and_warn_modes_persist_transparent_decision[warn-board_settings-True]",
+        "test_settings_patch_uses_current_creation_default",
+        "test_task_decision_evaluates_creator_assignee_and_executor_conflicts"
+      ],
+      "artifacts": {
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/junit.xml",
+          "sha256": "151ad929ed5f4fc21ec6db0faeb30aa467a61dc8b165b4fe6b330cf64de3ac73"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-reviewer-advisory-pinned-replacements/pytest.log",
+          "sha256": "60c8639dd9fcdb427181a2c067ba4a9052f878c8405020c93be16f5efa62f703"
+        }
+      }
+    }
+  }
+}

@@ -93,6 +93,64 @@
         "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-requirements-delivery-validation/results.json",
         "sha256": "9f909a5f37e88ccd5da84e350f2ae54f940954c5c273b3850fdd22ac205a2191"
       }
+    },
+    "pinned-delivery-authority-retry": {
+      "execution_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+      "runner_sha256": "5e0fe60563726f6603f261e1d8d7a6523a96769e12f6806b61a3aa0a1d8a780d",
+      "scenarios": [
+        "DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade"
+      ],
+      "source_outcomes": {
+        "passed": 1
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade"
+      ],
+      "nonpassing_declarations": {},
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-delivery-authority-retry/results.json",
+        "sha256": "e9f664b1550fde97655f7968fa146b5d75ea85f6c04a521cb38b206dae0f9ada"
+      },
+      "selector_replacements": {
+        "tests/test_f14_distribution_packaging.py::test_community_declares_every_runtime_dependency_directly": "tests/test_f14_distribution_packaging.py::test_lite_declares_every_runtime_dependency_directly"
+      }
+    },
+    "pinned-planning-census-retry": {
+      "execution_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+      "runner_sha256": "5e0fe60563726f6603f261e1d8d7a6523a96769e12f6806b61a3aa0a1d8a780d",
+      "scenarios": [
+        "ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority"
+      ],
+      "source_outcomes": {
+        "passed": 1
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority"
+      ],
+      "nonpassing_declarations": {},
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-planning-census-retry/results.json",
+        "sha256": "bcb9fa0c290694fef96017da4f0bce4f4b7c3f8666e692b321028bed0e3c4f1b"
+      },
+      "community_timeout_seconds": 600,
+      "community_case_counts": {
+        "passed": 129,
+        "other": 0
+      }
+    }
+  },
+  "inventory_verifier_recheck": {
+    "verified": {
+      "observed": 37,
+      "passed": 37,
+      "installed_opt_in": 1
+    },
+    "negative_controls": {
+      "missing selected result": "Pinned acceptance selection in pinned-task-delivery: missing ['test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s18_agent_composed_handoff'], extra []",
+      "inflated passing count": "pinned-task-delivery disagrees with {'source_outcomes': {'passed': 18}}",
+      "installed method promoted to source": "Installed acceptance method disagrees with the pinned declaration",
+      "positive link without a passing run": "Passing pinned acceptance evidence links: missing [], extra ['test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade']",
+      "installed method linked to a source run": "Passing pinned acceptance evidence links: missing [], extra ['test_baseline:community:tests/acceptance_v043.py#InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle']"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+  "candidate_for_test_source_comparison": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "0a1f947b6157c523a1f345606b060193d2135f5b6d1489e39adf49cfee542eba",
+  "results_sha256": "4e4428aba519ed881451295d4d2e6f780b30776c5030f3448fcf45cc69147630",
   "runs": {
     "core": {
       "edition": "core",
@@ -635,6 +635,120 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-adapters-and-lifespan/pytest.log",
           "sha256": "d14f650617ea742a227e40516ae90c59a68aee115f150e99272bb275fccaebbb"
+        }
+      }
+    },
+    "community-retained-delivery-ownership-and-handoff": {
+      "edition": "community",
+      "source_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+      "source_test_files": {
+        "tests/test_delivery_contributions.py": {
+          "git_blob": "bc3dbf37388fad7855c9903c32e945e9624b1a5d",
+          "sha256_lf": "10b14919932cae629ee5306bf969faf5909f21d374d2266654ecd5571aa26e61"
+        },
+        "tests/test_delivery_execution_sets.py": {
+          "git_blob": "01689bf438909042a634bc3e089797d7c8b2221f",
+          "sha256_lf": "a904e065ba15e3c3d46777d29f39dda76bd2c33e0827ca243351f1753d4a8587"
+        },
+        "tests/test_delivery_selection.py": {
+          "git_blob": "383e15f3fb9ae4cb7202b7fafff23dbce24aafdd",
+          "sha256_lf": "dc1570857e4ecf0aa3aac0d7c700eac8b5d47383705f05964be43773737d75f2"
+        },
+        "tests/test_execution_contract_integration.py": {
+          "git_blob": "76fe90b0fac3f4c4d332c5ad7e8f9ae620784c5b",
+          "sha256_lf": "2392a9ce6120f78437ab5a1c62ebbd12f29efd30fe25e924b4ca01537459af85"
+        },
+        "tests/test_f01_community_orm_ownership.py": {
+          "git_blob": "be96003e8aa224245f48c1c6949669974e0f0e13",
+          "sha256_lf": "87fae28af585349c957af7f6b4b620655c94c82def34855b2f2b5377f6e805f0"
+        },
+        "tests/test_r08c_worker_registry.py": {
+          "git_blob": "ba81038cea5c0382e11a16ee14e52e1c5c48d029",
+          "sha256_lf": "15bc8415e9ec9d369c20829116f5c8b7241c918bd1263b023774a41d8fcb8dad"
+        },
+        "tests/test_release_credential_handoff.py": {
+          "git_blob": "2b3716163a4a96abf431a4510b98f033fcd6c404",
+          "sha256_lf": "373375b69f3a5064ff84a869c3d32bb397359312521f065faf6fbb43f09326d8"
+        }
+      },
+      "junit_records": 37,
+      "outcomes": {
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-delivery-ownership-and-handoff/selection.json",
+          "sha256": "59b11e559fb73f19dfcc63e3c0eb4f892a024f48ba6fefd801f9e7c040169191"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-delivery-ownership-and-handoff/collected.json",
+          "sha256": "a915e9640447955a8e22d9dec9b899a318a4af6ef9eced5dae25d571b2ecdb6a"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-delivery-ownership-and-handoff/exit.json",
+          "sha256": "077a72160fa479625f7f199ae32316a6b54511a2b99125327d8ef88cfa8e51ee"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-delivery-ownership-and-handoff/junit.xml",
+          "sha256": "205dbbd626d2a678e8a4eaefff96fcd362c22f4dcde64ea35b83270c9bb1ea16"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-delivery-ownership-and-handoff/pytest.log",
+          "sha256": "1d03ef2b48a4060c86762cedd434a610b55ebb488fa463928764d68c512f95ff"
+        }
+      }
+    },
+    "core-retained-qa-scope-and-settings": {
+      "edition": "core",
+      "source_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+      "source_test_files": {
+        "upstream/core/tests/test_r5_impl3_qa_role_separation.py": {
+          "git_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9",
+          "sha256_lf": "6909cfa0183b4b6bbb4102036a41595876534fefa9c3fd122f3f4f4c1dcb1be9"
+        }
+      },
+      "junit_records": 4,
+      "outcomes": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-qa-scope-and-settings/selection.json",
+          "sha256": "223654edda2b07dcc2a09600f317ffc484797aba03d3613b30c70174ebcc6b19"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-qa-scope-and-settings/collected.json",
+          "sha256": "9d112b34053c8582947ea197554144a6863d278d00e2783e1c67a90c626a8722"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-qa-scope-and-settings/exit.json",
+          "sha256": "077a72160fa479625f7f199ae32316a6b54511a2b99125327d8ef88cfa8e51ee"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-qa-scope-and-settings/junit.xml",
+          "sha256": "946a8a7ebd340e5710fbdd8d58730da316acb9791a9ebe40060d3fed5104855e"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-qa-scope-and-settings/pytest.log",
+          "sha256": "96bd8a67b4d436819a6b12e6cde37cdd505e4647f3cc033b0e2dc5a4aa168d6f"
         }
       }
     }
