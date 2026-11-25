@@ -3723,6 +3723,17 @@ The recheck linked six pinned declarations and closed one evidence gap.
 The remaining gaps cover 631 surfaces, including 42 pinned declarations.
 [Manual tick verification](inventory/r5-manual-kg-tick-verification.json).
 
+The installed Global Discovery run on the preceding wheel exhausted the
+600-second attempt budget during the 1,500-board cutover. A readback of a
+copied candidate found 1,261 durable boards before the deadline. The revised
+Grafx candidate materializes Board summaries in bounded transactions and
+still verifies the published projection. The direct 1,500-board run published
+and read back all rows in 80.6 seconds. The focused recovery and provider suite
+passed all 35 cases. The full installed retry is tracked separately.
+Two retained Code Traceability rebuild cases passed on the preceding source
+and are indexed for their unchanged test file.
+[Board batching evidence](inventory/r5-grafx-board-recovery-batching-verification.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

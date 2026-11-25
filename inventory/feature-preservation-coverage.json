@@ -3585,13 +3585,15 @@
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_indexes.py": {
@@ -3609,7 +3611,8 @@
     "architecture:community:src/okto_pulse/community/adapters/grafx_global_recovery_batch.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_graph_lifecycle.py": {
@@ -10973,13 +10976,13 @@
     "domain:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py#CommunityGrafxGlobalDiscoveryRuntime._derived_relationship_count": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py#_DERIVED_RELATIONSHIPS@72": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/grafx_graph_lifecycle.py#CommunityGrafxGraphLifecycle": {
@@ -36840,13 +36843,15 @@
     "files:community:src/okto_pulse/community/adapters/grafx_global_discovery_recovery.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_global_indexes.py": {
@@ -36864,7 +36869,8 @@
     "files:community:src/okto_pulse/community/adapters/grafx_global_recovery_batch.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_graph_lifecycle.py": {
@@ -41113,7 +41119,8 @@
     "files:community:tests/test_grafx_global_recovery_batch.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "files:community:tests/test_grafx_global_visibility_batching.py": {
@@ -79315,11 +79322,15 @@
     },
     "test_baseline:community:tests/test_code_traceability_kg_rebuild_e2e.py#test_full_rebuild_materializes_traceability_with_zero_orphan_endpoints": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_code_traceability_kg_rebuild_e2e.py#test_rebuild_closes_historical_evidence_chain_without_counting_it_as_canonical": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_code_traceability_kg_rest_authorization.py#test_cypher_complete_ct_grant_bypasses_materialization_guard": {
       "disposition": "KEEP",
@@ -85974,7 +85985,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "tests/test_grafx_global_recovery_batch.py"
+        "tests/test_grafx_global_recovery_batch.py",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_grafx_global_recovery_batch.py#test_native_many_groups_digests_and_links_in_one_commit": {

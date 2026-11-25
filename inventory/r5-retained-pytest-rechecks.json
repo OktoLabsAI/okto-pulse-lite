@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "59754d64a1020ae8e550cf2031220a2c2bc2be5d",
+  "candidate_for_test_source_comparison": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "6ef99053e7b4cd8a8265dbe698fcbdec7b666401fcf48b40a19a6a6feebec40f",
+  "results_sha256": "23871e5c97ecd727d508c3039bf7f3f69fc8b7594316bfe48f35f75862fa3efc",
   "runs": {
     "core": {
       "edition": "core",
@@ -1553,6 +1553,51 @@
         "pytest": {
           "path": "D:/tmp/r5-manual-kg-tick/community-59754d64-kg-manual-tick/pytest.log",
           "sha256": "f69d3d1e7364103dac2190e806a64aa73c0a32e16823c7725d532887e834acc1"
+        }
+      }
+    },
+    "community-d2b0f953-remaining-projections": {
+      "edition": "community",
+      "source_commit": "d2b0f953f2bb3e2a23f75a137cd762e1bf371647",
+      "source_test_files": {
+        "tests/test_code_traceability_kg_rebuild_e2e.py": {
+          "git_blob": "17b81605f7cb3416667b61ca0f358ac42ea8c7a1",
+          "sha256_lf": "4116047ff5f1090ddf898842b43696b4a08b41f852c37214884a512463473535"
+        }
+      },
+      "junit_records": 2,
+      "outcomes": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr/community-d2b0f953-remaining-projections/selection.json",
+          "sha256": "ba133a59bc1072d98a84be916810be7a4d6392830ae0dbf45cd0a48969bf5e32"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr/community-d2b0f953-remaining-projections/collected.json",
+          "sha256": "ba7792ebbe9fdcc938f67f23a5c255209697279f8f0c6153229214ef5281e95b"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr/community-d2b0f953-remaining-projections/exit.json",
+          "sha256": "28790109a662a1cc4f0260053c9c71c848d0bd65e83aeec5aaaaf58354e853f4"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/community-d2b0f953-remaining-projections/junit.xml",
+          "sha256": "a641de78b12be608c8293c0aa3b720905dd582129507d138e79f39ce2664d9bc"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr/community-d2b0f953-remaining-projections/pytest.log",
+          "sha256": "dae8ee8c7e6615ee3cb35ad9fb4a73ccc5c7acbca3d53d4e460c1b697f4c86c4"
         }
       }
     }

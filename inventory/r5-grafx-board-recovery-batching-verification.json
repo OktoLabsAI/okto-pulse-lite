@@ -1,0 +1,82 @@
+{
+  "authority": [
+    "M01",
+    "M11",
+    "A39",
+    "A68"
+  ],
+  "candidate": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+  "preceding_installed_commit": "d2b0f953f2bb3e2a23f75a137cd762e1bf371647",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "before": {
+    "installed_attempt_budget_seconds": 600,
+    "terminal_reason": "recovery_attempt_budget_exhausted",
+    "candidate_readback": {
+      "source": "D:/tmp/r5-igr/community-d2b0f953-global-recovery/run/global-recovery-runtime0/global-discovery-total-loss-z2-missing/grafx/discovery.generations/gdr_7e292289513d7098da5a8509a8d82f3e/generation-1",
+      "source_unchanged": true,
+      "boards_durable_at_timeout": 1261,
+      "digests_durable_at_timeout": 0,
+      "prepared_board_census": 1500
+    },
+    "artifact": {
+      "path": "D:/tmp/r5-igr/timed-out-generation-readback.json",
+      "sha256": "4a6633aa24aff3f930f2dc861915154aaeea343f9b9c3548aed84c525029efad"
+    }
+  },
+  "after": {
+    "scope": "Direct source cutover of 1,500 isolated Boards using the native Grafx engine, with durable pointer readback and exact board identities.",
+    "cutover_observation": {
+      "variant": "batched",
+      "expected_boards": 1500,
+      "published_boards": 1500,
+      "cutover": {
+        "outcome": "completed",
+        "candidate_sha256": "60cb358f0bc0780193e9c37f689340e0142c1fec3d3a8109c9449e19e64e137a",
+        "quarantine_ref": null,
+        "schema_object_count": 11,
+        "rollback_performed": false,
+        "failure_code": null,
+        "directory_fsync_supported": false,
+        "cutover_atomicity": "atomic_pointer_replace",
+        "recovery_journal_ref": "generation-manifest:gdr_0981979cdd13755d6e8e7b1daabd2fc7"
+      },
+      "elapsed_seconds": 80.609
+    },
+    "artifact": {
+      "path": "D:/tmp/r5-igr/boards-batched-1500/result.json",
+      "sha256": "6a8a688b0eaa37e0ffa8ac7825b2697aaba5141fab95f0ec493070d7fd121ef3"
+    }
+  },
+  "focused_source_suite": {
+    "outcomes": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "junit": {
+      "path": "D:/tmp/r5-igr/board-batch-source-tests/junit.xml",
+      "sha256": "a3c337611ba68a909880ffb16e8d9ce5bc1b714f71342fb17fd0b7ed58510516"
+    },
+    "log": {
+      "path": "D:/tmp/r5-igr/board-batch-source-tests/pytest.log",
+      "sha256": "dca02fa0ce5bad5d6897a12cf1b3c6533901b94799018a4810cd62febf18d7bd"
+    }
+  },
+  "authority_preserved": [
+    "Per-statement and commit fences",
+    "Candidate readback before publication",
+    "Rollback before native budget fallback",
+    "Separate existing live upsert protocol"
+  ],
+  "declarations": [
+    "domain:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py#CommunityGrafxGlobalDiscoveryRuntime._derived_relationship_count",
+    "domain:community:src/okto_pulse/community/adapters/grafx_global_discovery_runtime.py#_DERIVED_RELATIONSHIPS@72"
+  ],
+  "traceability_exact_run": "community-d2b0f953-remaining-projections",
+  "installed_retry": {
+    "source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+    "scope": "All eight retained variants on the single rebuilt Lite wheel",
+    "results": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery"
+  }
+}
