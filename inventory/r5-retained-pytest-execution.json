@@ -3070,5 +3070,88 @@
       "scope": "The existing F14 smoke body ran directly on the same wheel. A clean environment installed the Core dependencies offline. Edition packages were absent and the import hook refused any Lite adapter import."
     },
     "scope": "Focused wheel ownership rerun and clean wheel Core import smoke."
+  },
+  "current_f14_f16_candidate_reconciliation": {
+    "source_base_commit": "56dd43020ea2e6bad78df1b48b42480bb028674a",
+    "scope": "Reproduce three failures observed in the ongoing detached Community run and confirm their corrections on the current source tree.",
+    "f14": {
+      "candidate_test_source": "tests/test_f14_distribution_packaging.py",
+      "candidate_test_source_sha256_lf": "390f580a528536b7ad539cf6efdb68d28ba4933442903503b533207e7c588544",
+      "original_failure": "The synthetic wheel omitted Metadata-Version, so the strict metadata reader stopped before the import ownership assertions.",
+      "correction": "Give the synthetic artifact valid 2.3 metadata. The two tests verify source and wheel enforcement after passing the metadata boundary.",
+      "before": {
+        "tests": 2,
+        "passed": 0,
+        "failures": 2,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-repro/junit.xml",
+          "sha256": "ac41094da48674a410e38265fb3bbde6a4d700bce89f5443f018fe82a401e67e"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-repro/pytest.log",
+          "sha256": "60c3ce50169ea7df527518d0593f3387007539a47b2bb2e67284f574713acfb9"
+        }
+      },
+      "after": {
+        "tests": 9,
+        "passed": 9,
+        "failures": 0,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-verified/junit.xml",
+          "sha256": "c1fd406e00707118b0a6e02c20b6ba6b44f7423e86cdc812c1d8fbdc7d59dd66"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f14-import-boundary-verified/pytest.log",
+          "sha256": "220eb7042a6114ce4248e5dacb4acc3f1df5ae01be7f0250f434dcf1c59693a9"
+        }
+      },
+      "clean_install_wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "75d281f91f85741c0670ada4655852c3e279ae146752d198d2f3ea0342687cee",
+        "source_commit": "3dfccf45baa83b7f57d0b3850e15beccc2ef8f2a"
+      },
+      "clean_install_scope": "Offline locked dependency installation in a new virtual environment. The test verified installed archive members, composed the application from the installed package, checked disposable home paths and read OpenAPI outside the source checkout."
+    },
+    "f16": {
+      "candidate_readme_sha256_lf": "10221f8fbf71ae6285e183684e184ff08bb9dbf9ca0f329a4ea4bf92dad5b269",
+      "original_failure": "The runtime closure passed its boundary checks. Exact README verification found stale import counts in the single monorepo README projection.",
+      "before": {
+        "tests": 1,
+        "passed": 0,
+        "failures": 1,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-repro/junit.xml",
+          "sha256": "25f0d88d17a11bf8dccb19a57af305b60465ae0300f4501b4734cff19c7de7f4"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-repro/pytest.log",
+          "sha256": "92969020c207e7a3612db8b17e91ff3dc790d461d27912e57c80f99e8ed8e8f7"
+        }
+      },
+      "after": {
+        "tests": 1,
+        "passed": 1,
+        "failures": 0,
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-verified/junit.xml",
+          "sha256": "b4dea9105ef1b136712016d1cc8b0b53cf7e725412bf0cdbb10bd40b162f6998"
+        },
+        "log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-verified/pytest.log",
+          "sha256": "4098c7b2f2069c81cf5b697e4a965f2545724d7ee6acf6f8b50746656374b9e8"
+        }
+      },
+      "projection": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-f16-closure-repro/generated-readme-block.md",
+        "sha256": "93c332fa1c045546ed173e70c3b7d3a6ea50835e00c6a8e877c3cca8f479e78d"
+      },
+      "measured_rows": {
+        "Core import rows": 8232,
+        "Community-to-Core import rows": 1615,
+        "Direct dependency rows": 30
+      },
+      "budgets_at_zero": 8
+    },
+    "ongoing_full_suite_source_commit": "07ab7c11"
   }
 }

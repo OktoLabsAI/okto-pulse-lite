@@ -177,7 +177,7 @@ def test_lite_audit_keeps_core_to_adapter_imports_forbidden(tmp_path: Path, surf
         with ZipFile(wheel, "w") as archive:
             archive.writestr(
                 "okto_pulse_lite-0.4.3.dist-info/METADATA",
-                "Name: okto-pulse-lite\nVersion: 0.4.3\n"
+                "Metadata-Version: 2.3\nName: okto-pulse-lite\nVersion: 0.4.3\n"
                 "Requires-Dist: anyio\nRequires-Dist: okto-grafx[accel]\n",
             )
             for package, source in sources.items():

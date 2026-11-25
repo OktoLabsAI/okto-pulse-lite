@@ -3277,6 +3277,16 @@ All packaged Core modules imported with the edition packages absent and
 the Lite adapter import forbidden.
 [Distribution and clean Core evidence](inventory/r5-retained-pytest-execution.json#distribution_dependency_and_clean_core_retest).
 
+The current-source rerun reproduced three failures from the ongoing detached
+Community suite. F14 stopped at invalid synthetic wheel metadata. With the
+required metadata version supplied, both import boundary cases and the
+remaining seven F14 tests passed. The suite included a clean offline wheel
+install and app composition. F16 passed its boundary audit and failed the
+README comparison. Regenerating the README projection recorded 8,232 Core
+import rows and 1,615 Community-to-Core import rows. The F16 test then passed
+with exact README verification and all eight budgets at zero.
+[F14 and F16 reconciliation](inventory/r5-retained-pytest-execution.json#current_f14_f16_candidate_reconciliation).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
