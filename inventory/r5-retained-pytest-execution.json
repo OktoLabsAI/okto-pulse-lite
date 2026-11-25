@@ -939,5 +939,36 @@
         "tests/test_af25_docs_truthfulness.py::test_release_notes_document_implemented_terms_and_metric_guarantees"
       ]
     }
+  },
+  "second_current_community_execution": {
+    "suite": "tests",
+    "source_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "final_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "exit_code": 1,
+    "pytest_log_sha256": "bd2b842a432c663743b2778f6c8a123c039e13a43ea8444427ef71ec102101a2",
+    "junit_sha256": "0716f31eafc194a16eda2734ff2087d55ca85278150ddf93dad00d9625c51092",
+    "selected": 7945,
+    "passed_before_fail_fast_stop": 320,
+    "boundary_documentation_case_passed": true,
+    "first_failure": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex",
+    "first_failure_observation": "The parent stopped waiting for the child event after 20 seconds. The recovery marker was present in the disposable test directory after the failed run.",
+    "recovery_marker_delay_after_primary_lock_seconds": 27.522,
+    "startup_and_recovery_probe": {
+      "spawn_to_child_entry_seconds": 10.454,
+      "child_entry_to_marker_seconds": 0.004,
+      "child_exit_code": 0,
+      "stale_marker_recovered_under_mutex": true
+    },
+    "startup_and_recovery_measurement_sha256": "6047dce16883ea9eab90543197c3bb541a297286b9e4ce8af5ee9d19bb27c58a",
+    "unchanged_focused_retest": {
+      "passed": 3,
+      "junit_sha256": "3157e97d60295c31cde872f3032b2e180fe47fb415004f0c0d48807741acb59b",
+      "source_sha256_lf": "d5d380c18b1c890a9a334625fca7c7561a29fda7ba63edb58a8ab0313598ff57",
+      "cases": [
+        "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_kernel_mutex_allows_only_one_multiprocess_stale_recoverer",
+        "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_live_kernel_mutex_blocks_acquire_renew_and_release_without_mutation",
+        "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex"
+      ]
+    }
   }
 }

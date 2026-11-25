@@ -2831,6 +2831,15 @@ documentation and boundary cases passed after the correction. The full
 Community run was restarted from the corrected checkout. A68 remains partial.
 [Community execution and retest evidence](inventory/r5-retained-pytest-execution.json).
 
+The second Community run passed the corrected boundary assertion and
+reached 320 passes before a recovery child missed the 20-second event
+deadline. Its marker was present 27.522 seconds after the primary lock
+was written. A separate probe measured 10.454 seconds to enter the child
+target and 4 milliseconds from entry to the marker. The native recovery
+then cleared the marker under the kernel mutex. The same test and two
+adjacent mutex cases passed in a focused run with the original deadlines.
+[Recovery timing and focused results](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
