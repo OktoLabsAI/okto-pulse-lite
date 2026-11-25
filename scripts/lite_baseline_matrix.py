@@ -4693,7 +4693,7 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "files:community:tests/test_spec_planning_code_evidence_parity.py": (
         "M01/M08",
-        "Exercise persisted Board receipt settings through the native Card gate, REST preview and move, and public Lite guide and transition.",
+        "Exercise persisted Board receipt policy across committed and worktree attestations through the native Card gate and REST/MCP transports.",
     ),
     "files:community:tests/test_spec_planning_lint_parity.py": (
         "M03/M04/M08/R01/A1-06",
@@ -4701,7 +4701,7 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "files:community:tests/test_code_traceability_kg_rebuild_e2e.py": (
         "M01/K17",
-        "Seed the retained relational receipt with native capabilities, canonical profiles and content digests.",
+        "Seed committed and worktree traceability receipts with native capabilities, canonical profiles and content digests.",
     ),
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": (
         "M01/R07",

@@ -1257,8 +1257,8 @@
       "authority": "M01/M08",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "1b263778a77b327adf7fdbfae1f2a43464e80ed0",
-      "candidate_blob": "4dda5f85130e48f6f64eab1644ae957036df5bb6",
-      "review": "Exercise persisted Board receipt settings through the native Card gate, REST preview and move, and public Lite guide and transition.",
+      "candidate_blob": "f19efa5f2ad04cf17087360f2a33c25f06a20ab7",
+      "review": "Exercise persisted Board receipt policy across committed and worktree attestations through the native Card gate and REST/MCP transports.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1400,8 +1400,8 @@
       "authority": "M01/K17",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "a145fab51bb19db61b653a9aa37c08c2b6b0bac0",
-      "candidate_blob": "5779e8cd7c59511140d16f7276764871c7fe639e",
-      "review": "Seed the retained relational receipt with native capabilities, canonical profiles and content digests.",
+      "candidate_blob": "17b81605f7cb3416667b61ca0f358ac42ea8c7a1",
+      "review": "Seed committed and worktree traceability receipts with native capabilities, canonical profiles and content digests.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },

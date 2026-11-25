@@ -2324,7 +2324,8 @@ permitted the start, and REST persisted `in_progress`. The first combined
 run found that a mocked adapter resolver survived fixture teardown through
 a deferred module import. The fixture now registers its adapter in the
 test runtime registry. The ordered follow-up passed both the public guide
-case and the REST/MCP completion case. Aggregate A16 remains partial.
+case and the REST/MCP completion case. The subsequent run passed 120 cases
+across the nine affected modules. Aggregate A16 remains partial.
 [Public guide and Card-start evidence](inventory/r5-board-traceability-mode-verification.json#public_receipt_gate_transport_verification).
 
 Five further Code Traceability selectors match the tagged JSX and typed
@@ -2336,6 +2337,17 @@ The 39 form tests and 64 existing Core and Delivery evidence tests passed.
 Installed Board Settings persistence after restart is verified separately.
 Aggregate A16 remains partial.
 [Additional Code Traceability controls](inventory/r5-board-traceability-mode-verification.json#advanced_policy_controls_verification).
+
+The observed-state policy now has a separate runtime check with one
+technical receipt for a dirty worktree. The Board allowed the same Task
+under `allow_dirty_attestation` and blocked it under
+`require_committed_attestation`. Native evaluation reported
+`committed_attestation_required`, and REST and public MCP both rejected the
+start with `code_investigation_unavailable`. The Task stayed in
+`not_started`. Restoring the permissive policy allowed REST to persist
+`in_progress`. Both receipt variants and six retained graph cases passed.
+Aggregate A16 remains partial.
+[Observed workspace state policy evidence](inventory/r5-board-traceability-mode-verification.json#observed_state_gate_verification).
 
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the

@@ -88,8 +88,9 @@ async def test_board_traceability_mode_patch_reaches_the_card_start_gate(
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize('declared_dirty', [False, True], ids=['committed', 'dirty_worktree'])
 async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
-    composition_client, db_factory, monkeypatch,
+    composition_client, db_factory, monkeypatch, declared_dirty,
 ):
     client, spec_id, _ = composition_client
     card_id = 'traceability-receipt-card'
@@ -119,6 +120,7 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
             include_parents=False, now=captured_at,
             link_spec_version=spec.version + 1,
             delivery_context=DeliveryContext(spec.delivery_context),
+            declared_dirty=declared_dirty,
         )
         spec.version += 1
 
@@ -141,22 +143,33 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
 
     host = build_lite_mcp_host(resolve_actor, open_uow)
     policy_revisions = set()
+    base_policy = {
+        'mode': 'blocking',
+        'target_resolution': 'required_current_receipt',
+        'preflight_freshness_seconds': 1800,
+        'minimum_trust': 'single_attestation',
+        'observed_state_policy': 'allow_dirty_attestation',
+    }
+    resolved_target_policy = {'target_resolution': 'required', 'preflight_freshness_seconds': 300}
     policies = (
-        ('required_current_receipt', 1800, 'single_attestation', 'current', None, False),
-        ('required_current_receipt', 300, 'single_attestation', 'expired',
+        ({}, 'current', None, False),
+        ({'preflight_freshness_seconds': 300}, 'expired',
          'code_investigation_receipt_expired', True),
-        ('required', 300, 'single_attestation', 'expired',
+        (resolved_target_policy, 'expired',
          'code_investigation_receipt_expired', False),
-        ('required_current_receipt', 1800, 'corroborated', 'trust_insufficient',
+        ({'minimum_trust': 'corroborated'}, 'trust_insufficient',
          'code_investigation_trust_insufficient', True),
     )
-    for resolution, seconds, trust, currentness, code, blocking in policies:
-        selected = {
-            'mode': 'blocking',
-            'target_resolution': resolution,
-            'preflight_freshness_seconds': seconds,
-            'minimum_trust': trust,
-        }
+    passing_policy = base_policy | resolved_target_policy
+    if declared_dirty:
+        policies = (
+            ({}, 'current', None, False),
+            ({'observed_state_policy': 'require_committed_attestation'}, 'committed_attestation_required',
+             'code_investigation_unavailable', True),
+        )
+        passing_policy = base_policy
+    for overrides, currentness, code, blocking in policies:
+        selected = base_policy | overrides
         reply = client.patch(route, json={'settings': {'code_traceability': selected}})
         assert reply.status_code == 200, reply.text
         saved = reply.json()['settings']['code_traceability']
@@ -234,10 +247,7 @@ async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
     }})
     assert invalid.status_code == 422, invalid.text
     assert client.get(route).json()['settings']['code_traceability'] == saved
-    allowed = client.patch(route, json={'settings': {'code_traceability': {
-        'mode': 'blocking', 'target_resolution': 'required',
-        'preflight_freshness_seconds': 300, 'minimum_trust': 'single_attestation',
-    }}})
+    allowed = client.patch(route, json={'settings': {'code_traceability': passing_policy}})
     assert allowed.status_code == 200, allowed.text
     moved = client.post(move, json={'status': 'in_progress'})
     assert moved.status_code == 200, moved.text

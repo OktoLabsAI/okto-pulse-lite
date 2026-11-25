@@ -6447,7 +6447,7 @@ files:community:tests/test_code_evidence_coverage_gate_persistence.py,community,
 files:community:tests/test_code_traceability_diagnostics_cli.py,community,tests/test_code_traceability_diagnostics_cli.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_event_effects.py,community,tests/test_code_traceability_event_effects.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_kg_operational_security.py,community,tests/test_code_traceability_kg_operational_security.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_code_traceability_kg_rebuild_e2e.py,community,tests/test_code_traceability_kg_rebuild_e2e.py,,MODIFY,M01/K17,"Seed the retained relational receipt with native capabilities, canonical profiles and content digests."
+files:community:tests/test_code_traceability_kg_rebuild_e2e.py,community,tests/test_code_traceability_kg_rebuild_e2e.py,,MODIFY,M01/K17,"Seed committed and worktree traceability receipts with native capabilities, canonical profiles and content digests."
 files:community:tests/test_code_traceability_kg_rest_authorization.py,community,tests/test_code_traceability_kg_rest_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_persistence.py,community,tests/test_code_traceability_persistence.py,,MODIFY,M01/K09/K17/A1-01,Scan the installed Code Traceability adapter for the unchanged local-acquisition boundary.
 files:community:tests/test_code_traceability_rest.py,community,tests/test_code_traceability_rest.py,,MODIFY,M14/R08/K15/K17/A1-01,Verify native Code Evidence writes with agent credentials and Board membership.
@@ -6997,7 +6997,7 @@ files:community:tests/test_spec_coverage_transport.py,community,tests/test_spec_
 files:community:tests/test_spec_evaluation_reopen_characterization.py,community,tests/test_spec_evaluation_reopen_characterization.py,,MODIFY,M03/M05/M08/K15,Exercise resuming a completed Spec while retaining its own review evidence.
 files:community:tests/test_spec_lineage_design_system_conformance.py,community,tests/test_spec_lineage_design_system_conformance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_lineage_error_contract.py,community,tests/test_spec_lineage_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,"Exercise persisted Board receipt settings through the native Card gate, REST preview and move, and public Lite guide and transition."
+files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Exercise persisted Board receipt policy across committed and worktree attestations through the native Card gate and REST/MCP transports.
 files:community:tests/test_spec_planning_critical_context_parity.py,community,tests/test_spec_planning_critical_context_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_dependency_parity.py,community,tests/test_spec_planning_dependency_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Use the registered relational adapter in the shared REST fixture that exercises both native Spec validation paths and Card moves.

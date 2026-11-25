@@ -64,14 +64,17 @@ from core.domain.architecture_adoption import ArchitectureAdoptionScope
 async def seed_complete_traceability_source(
     connection, *, board_id="board-1", spec_id="spec-1", card_id="card-1",
     requirement_id="fr-1", include_parents=True, now=NOW, link_spec_version=1,
-    delivery_context=DeliveryContext.BROWNFIELD,
+    delivery_context=DeliveryContext.BROWNFIELD, declared_dirty=False,
 ) -> None:
     tables = Base.metadata.tables
     capabilities = required_capabilities_for_subject(CodeTraceabilitySubjectType.CARD)
     workspace = ObservedWorkspaceStateRef(
         declared_revision="revision-1", workspace_state_id="workspace-1",
-        declared_dirty=False, observed_at=now,
-        reproducibility_claim=WorkspaceReproducibilityClaim.COMMITTED,
+        declared_dirty=declared_dirty, observed_at=now,
+        reproducibility_claim=(
+            WorkspaceReproducibilityClaim.WORKTREE_SNAPSHOT if declared_dirty
+            else WorkspaceReproducibilityClaim.COMMITTED
+        ),
         fingerprint_algorithm="sha256", manifest_digest=SHA_A, manifest_entry_count=1,
     )
     observation_digest = code_investigation_observation_sha256_v2(
@@ -177,8 +180,8 @@ async def seed_complete_traceability_source(
             "selector_scope_digest": SHA_A,
             "declared_revision": "revision-1",
             "workspace_state_id": "workspace-1",
-            "declared_dirty": False,
-            "reproducibility_claim": "committed",
+            "declared_dirty": workspace.declared_dirty,
+            "reproducibility_claim": workspace.reproducibility_claim.value,
             "fingerprint_algorithm": "sha256",
             "manifest_digest": SHA_A,
             "manifest_entry_count": 1,
@@ -233,18 +236,21 @@ async def seed_complete_traceability_source(
             "relevance_summary": "Current implementation behavior.",
             "scope_relation": "same delivery scope",
             "source_origin": "repository baseline",
-            "baseline_presence": "committed_snapshot",
+            "baseline_presence": "preexisting_worktree" if declared_dirty else "committed_snapshot",
+            "baseline_provenance_note": (
+                "The module was present before this investigation." if declared_dirty else None
+            ),
             "baseline_workspace_state_id": "workspace-1",
             "declared_revision": "revision-1",
             "workspace_state_id": "workspace-1",
-            "declared_dirty": False,
-            "reproducibility_claim": "committed",
+            "declared_dirty": workspace.declared_dirty,
+            "reproducibility_claim": workspace.reproducibility_claim.value,
             "selector_kind": "file",
             "relative_path": "src/module.py",
             "language": "python",
             "declared_file_blob_sha256": SHA_A,
             "declared_source_content_sha256": SHA_A,
-            "attestation_state": "agent_attested",
+            "attestation_state": "agent_attested_worktree" if declared_dirty else "agent_attested",
             "attestation_basis": "authenticated_agent_receipt",
             "lifecycle_status": "active",
             "submitted_by": "agent-1",
@@ -329,7 +335,7 @@ async def seed_complete_traceability_source(
             "target_revision": 1,
             "declared_revision": "revision-1",
             "workspace_state_id": "workspace-1",
-            "declared_dirty": False,
+            "declared_dirty": workspace.declared_dirty,
             "state": "resolved",
             "resolved_relative_path": "src/module.py",
             "resolved_language": "python",

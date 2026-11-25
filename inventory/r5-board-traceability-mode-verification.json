@@ -470,6 +470,33 @@
         "sha256": "4e67325d7fa9f1ec4a67fdb5412e7635de6f11eabe3ac86d0c372e4f7cd54cdc"
       }
     },
+    "related_source": {
+      "verified_test_source_commit": "5a649c322498b54b876063bf662f0d661e606c37",
+      "tests": 120,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 120,
+      "modules": [
+        "tests/test_lite_completion.py",
+        "tests/test_lite_lifecycle_transition_transport.py",
+        "tests/test_native_operational_remediation.py",
+        "tests/test_spec_planning_code_evidence_parity.py",
+        "tests/test_spec_planning_critical_context_parity.py",
+        "tests/test_spec_planning_dependency_parity.py",
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_planning_policy_parity.py",
+        "tests/test_spec_planning_resource_parity.py"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified-retest/junit.xml",
+        "sha256": "97f4aed23513e95455326c7feedcec33d5c3596d9280069827b4c16093a1c2b6"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-qualified-retest/pytest.log",
+        "sha256": "d72b1ef87b82d10e616b22655172389cc36c328ad0229be96c15894d38d6fa97"
+      }
+    },
     "fixture_isolation": {
       "symptom": "Completion returned the legacy task_validation_required after the planning fixture. Completion passed when executed alone.",
       "cause": "The first deferred import of the Lite completion service bound a mocked resolver from the planning fixture.",
@@ -520,6 +547,60 @@
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/receipt-policy-guide-ordered-retest/pytest.log",
           "sha256": "d401a23da0e27514b7ebe2ace58c0a22ef3b9885b26cf354e1303ce4b72a2737"
         }
+      }
+    }
+  },
+  "observed_state_gate_verification": {
+    "test_parent_commit": "5a649c322498b54b876063bf662f0d661e606c37",
+    "test_case": "test_board_receipt_policy_patch_reaches_the_card_start_gate[dirty_worktree]",
+    "test_sources_sha256_lf": {
+      "tests/test_spec_planning_code_evidence_parity.py": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34",
+      "tests/test_code_traceability_kg_rebuild_e2e.py": "4116047ff5f1090ddf898842b43696b4a08b41f852c37214884a512463473535"
+    },
+    "scope": "Real Board Settings and allowed-transitions routes, SQLite, and the in-process public Lite MCP host.",
+    "fixture": {
+      "declared_dirty": true,
+      "reproducibility_claim": "worktree_snapshot",
+      "attestation_state": "agent_attested_worktree",
+      "baseline_presence": "preexisting_worktree",
+      "baseline_provenance_note": "The module was present before this investigation.",
+      "mode": "blocking",
+      "target_resolution": "required_current_receipt",
+      "preflight_freshness_seconds": 1800,
+      "minimum_trust": "single_attestation"
+    },
+    "policies": {
+      "allow_dirty_attestation": {
+        "native_currentness": "current",
+        "public_gate_result": "pass"
+      },
+      "require_committed_attestation": {
+        "native_currentness": "committed_attestation_required",
+        "public_gate_result": "fail",
+        "typed_reason": "code_investigation_unavailable",
+        "rest_status": 409
+      }
+    },
+    "checks": [
+      "Both saved policy versions were read back from SQLite and reflected in the public guide.",
+      "The same current receipt and target resolution were used for both policies.",
+      "The strict policy blocked the Task start in native evaluation, the REST preview and public pulse_next.",
+      "Both start transports rejected the strict policy with the same reason and left the Task not_started.",
+      "Restoring allow_dirty_attestation permitted the same Task start and REST persisted in_progress."
+    ],
+    "source": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8,
+      "passed": 8,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-observed-state-gate-verified/junit.xml",
+        "sha256": "fb0457b62aa1c9df02f85af5bf88c0727e47a98d7221b757a5bc1459b5593d91"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-observed-state-gate-verified/pytest.log",
+        "sha256": "6dbebd26363343a9a36ee9f3d834391468cf30a2cdb9f36cd6316ceeab3257b6"
       }
     }
   }
