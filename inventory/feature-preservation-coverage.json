@@ -2,8 +2,8 @@
   "total_inventory": 30571,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26243,
-    "MODIFY": 4325,
+    "KEEP": 26239,
+    "MODIFY": 4329,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42840,10 +42840,8 @@
       ]
     },
     "files:community:tests/test_recovery_materialization_observation.py": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:community:tests/test_recovery_storage_references.py": {
       "disposition": "MODIFY",
@@ -58722,10 +58720,8 @@
       ]
     },
     "files:core:tests/test_skb_b13_policy_governance_use_cases.py": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:core:tests/test_skb_b14_policy_constraint_projection.py": {
       "disposition": "KEEP",
@@ -95169,7 +95165,7 @@
       ]
     },
     "test_baseline:community:tests/test_recovery_materialization_observation.py#test_recovery_still_discards_observation_after_its_original_deadline": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -158081,7 +158077,7 @@
       ]
     },
     "test_baseline:core:tests/test_skb_b13_policy_governance_use_cases.py#test_import_export_capabilities_fail_before_uow_access": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_skb_b13_policy_governance_use_cases.py#test_mutation_command_durable_text_bounds_are_closed_before_uow": {

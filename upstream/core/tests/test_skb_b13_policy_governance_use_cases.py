@@ -10,6 +10,7 @@ import pytest
 
 from core.application.use_cases.base import (
     ActorContext,
+    CommandValidationError,
     EntityNotFoundError,
     PermissionDeniedError,
 )
@@ -1213,6 +1214,14 @@ async def test_import_export_capabilities_fail_before_uow_access(
         )
     assert uow.access_count == 0
 
+    with pytest.raises(PermissionDeniedError):
+        await ImportGuidelinePolicyUseCase().execute(
+            ImportGuidelinePolicyCommand(envelope={}),
+            actor=ActorContext("agent-1", "rest", permissions=()),
+            uow=uow,
+        )
+    assert uow.access_count == 0
+
     monkeypatch.setattr(
         guideline_import_export,
         "parse_guideline_export",
@@ -1224,24 +1233,22 @@ async def test_import_export_capabilities_fail_before_uow_access(
                         board_id=None,
                     ),
                     bindings=(),
-                        revisions=(
-                            SimpleNamespace(
-                                revision=SimpleNamespace(
-                                    metrics=(SimpleNamespace(),)
-                                ),
-                            ),
+                    revisions=(
+                        SimpleNamespace(
+                            revision=SimpleNamespace(metrics=(SimpleNamespace(),)),
+                        ),
                     ),
                 ),
             ),
         ),
     )
-    with pytest.raises(PermissionDeniedError):
+    with pytest.raises(CommandValidationError, match="^guideline_import_custom_metrics_read_only$"):
         await ImportGuidelinePolicyUseCase().execute(
             ImportGuidelinePolicyCommand(envelope={}),
             actor=ActorContext(
                 "agent-1",
                 "rest",
-                permissions=(REVISIONS_CREATE, "spec.entity.edit_fields"),
+                permissions=(REVISIONS_CREATE, METRICS_AUTHOR),
             ),
             uow=uow,
         )

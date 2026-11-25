@@ -509,6 +509,12 @@ TEST_DELTA_SYMBOLS = {
     "tests/test_native_br_verification_reuse.py": {
         "test_blocking_condition_reuses_one_test_card_and_authenticated_run",
     },
+    "tests/test_recovery_materialization_observation.py": {
+        "test_recovery_still_discards_observation_after_its_original_deadline",
+    },
+    "tests/test_skb_b13_policy_governance_use_cases.py": {
+        "test_import_export_capabilities_fail_before_uow_access",
+    },
     "tests/test_m4_non_public_vector_measurement_driver.py": {
         "test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
     },
@@ -3098,6 +3104,14 @@ FILE_DELTAS = {
     ("community", "tests/test_materialization_health_observability.py"): (
         "K09/K17",
         "Cover the mutation guard when consecutive monotonic readings return the same value.",
+    ),
+    ("community", "tests/test_recovery_materialization_observation.py"): (
+        "K09/K17",
+        "Verify the unchanged recovery deadline using the actual monotonic clock interval.",
+    ),
+    ("core", "tests/test_skb_b13_policy_governance_use_cases.py"): (
+        "A1-13/K07",
+        "Verify import and export authorization and the custom metric import denial before persistence access.",
     ),
     ("community", "tests/test_mcp_host_adapter.py"): (
         "M02/R08/K17",

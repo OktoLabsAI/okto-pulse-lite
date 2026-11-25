@@ -46,9 +46,11 @@ class SlowMetadata:
         return self.graph_state('_global', generation=generation)
 
 
-def request(board_id, seconds):
+def request(board_id, seconds, *, started_at=None):
+    if started_at is None:
+        started_at = time.monotonic()
     return MaterializationEvidenceRequest(board_id=board_id, generation='generation-1',
-        deadline=HealthProbeDeadline(time.monotonic() + seconds))
+        deadline=HealthProbeDeadline(started_at + seconds))
 
 
 def probes():
@@ -81,6 +83,9 @@ async def test_recovery_can_observe_slow_metadata_without_extending_health_or_re
 @pytest.mark.asyncio
 async def test_recovery_still_discards_observation_after_its_original_deadline():
     _, recovery, _, observation = probes()
-    result = await recovery.probe(request('expired-recovery', 0.05))
+    started_at = time.monotonic()
+    probe_request = request('expired-recovery', 0.05, started_at=started_at)
+    original_budget = probe_request.deadline.deadline_at - started_at
+    result = await recovery.probe(probe_request)
     assert result.board_store.normalized_state is not GraphRuntimeObservationState.CONFIRMED_ABSENT
-    assert all(0 < budget <= 0.05 for budget in observation.budgets)
+    assert all(0 < budget <= original_budget for budget in observation.budgets)
