@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import ast
 import importlib.util
 import json
 import os
@@ -18,31 +17,22 @@ REPO = Path(__file__).resolve().parents[1]
 GATE = REPO / "scripts" / "release_artifact_gate.py"
 
 
-def test_installed_recovery_e2e_inventory_matches_live_release_catalog() -> None:
-    """Catch inventory drift before the expensive opt-in recovery run starts."""
-    from core.mcp import server
-    from core.mcp.manifest import tool_inventory_document, tool_inventory_sha256
+@pytest.mark.asyncio
+async def test_installed_recovery_e2e_inventory_matches_live_release_catalog() -> None:
+    """Verify the shared release contract against the public Lite host in memory."""
+    from fastmcp import Client
 
-    source = REPO / "tests/test_global_discovery_recovery_installed_e2e.py"
-    pins = {
-        node.targets[0].id: ast.literal_eval(node.value)
-        for node in ast.parse(source.read_text(encoding="utf-8")).body
-        if isinstance(node, ast.Assign)
-        and isinstance(node.targets[0], ast.Name)
-        and node.targets[0].id in {
-            "EXPECTED_TOOL_COUNT", "EXPECTED_CANONICAL_TOOL_COUNT",
-            "EXPECTED_TOOL_INVENTORY_SHA256", "EXPECTED_TOOL_ALIASES",
-        }
-    }
-    inventory = tool_inventory_document(server.mcp)
-    assert Path(server.__file__).resolve().is_relative_to(REPO / "src/core")
-    assert pins["EXPECTED_TOOL_COUNT"] == len(inventory["tools"])
-    assert pins["EXPECTED_CANONICAL_TOOL_COUNT"] == (
-        len(inventory["tools"]) - len(inventory["aliases"])
-    )
-    assert pins["EXPECTED_TOOL_ALIASES"] == inventory["aliases"]
-    assert pins["EXPECTED_TOOL_INVENTORY_SHA256"] == tool_inventory_sha256(inventory)
-    assert len(server.resource_registry_projection()) == 54
+    from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+    from test_global_discovery_recovery_installed_e2e import _assert_mcp_inventory
+
+    def unexpected_workspace_access(*_args, **_kwargs):
+        pytest.fail("Listing the public release catalog accessed workspace data")
+
+    manifest_path = REPO / "src/pulse_lite/resources/lite/manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    host = build_lite_mcp_host(unexpected_workspace_access, unexpected_workspace_access)
+    async with Client(host) as client:
+        await _assert_mcp_inventory(client, manifest)
 
 
 @pytest.fixture

@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26215,
-    "MODIFY": 4355,
+    "KEEP": 26214,
+    "MODIFY": 4356,
     "REMOVE": 3
   },
   "surfaces": {
@@ -95512,7 +95512,7 @@
       "evidence": []
     },
     "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
