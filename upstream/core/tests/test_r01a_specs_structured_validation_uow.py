@@ -106,6 +106,7 @@ async def _validation_state(spec_id: str) -> dict:
             .where(ActivityLog.board_id == spec.board_id)
         )
         return {
+            "board_id": spec.board_id,
             "status": spec.status,
             "version": spec.version,
             "validations": deepcopy(spec.validations),
@@ -177,13 +178,24 @@ async def test_operate_requires_operation_422(client) -> None:
 # --- validation gate (hybrid fix + reader) ----------------------------------
 
 
-def _valid_submit_data() -> dict:
+def _valid_submit_data(spec_id: str, board_id: str = "missing-board") -> dict:
     # Justifications must clear the command's ≥20-char shape gate so the request
     # reaches the spec lookup (otherwise CommandValidationError → 400 fires first).
     return {
         "expected_validation_edition": 1,
         "expected_spec_version": 1,
         "expected_head_revision": 0,
+        "idempotency_key": f"submit-validation-{spec_id}",
+        "expected_planning_manifest": {
+            "board_id": board_id,
+            "spec_id": spec_id,
+            "edition": 1,
+            "spec_version": 1,
+            "subject_incarnation": "0" * 32,
+            "subject_revision": 1,
+            "authority_incarnation": "1" * 32,
+            "authority_revision": 1,
+        },
         "confidence": 90,
         "confidence_justification": "The evidence supports a confident decision",
         "clarity": 90,
@@ -202,9 +214,8 @@ def _valid_submit_data() -> dict:
 async def test_submit_validation_missing_spec_404(client) -> None:
     """Proves the hybrid fix: the gate now flows through the UoW and a missing
     spec surfaces as 404 (EntityNotFoundError) instead of a 500."""
-    resp = client.post(
-        f"{PREFIX}/specs/{_missing()}/validation", json=_valid_submit_data()
-    )
+    spec_id = _missing()
+    resp = client.post(f"{PREFIX}/specs/{spec_id}/validation", json=_valid_submit_data(spec_id))
     assert resp.status_code == 404, resp.text
     assert resp.json()["detail"] == "Spec not found"
 
@@ -259,7 +270,7 @@ async def test_validation_read_and_submit_foreign_board_fail_closed_without_audi
 
     listed = client.get(f"{PREFIX}/specs/{spec_id}/validations")
     submitted = client.post(
-        f"{PREFIX}/specs/{spec_id}/validation", json=_valid_submit_data()
+        f"{PREFIX}/specs/{spec_id}/validation", json=_valid_submit_data(spec_id, before["board_id"])
     )
 
     assert listed.status_code == 404, listed.text

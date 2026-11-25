@@ -327,6 +327,19 @@ CORE_RELOCATED_SOURCE_TESTS = {
 
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_r01a_specs_structured_validation_uow.py": {
+        "test_submit_validation_missing_spec_404",
+        "test_validation_read_and_submit_foreign_board_fail_closed_without_audit",
+    },
+    "tests/test_task_rejected_lifecycle_core.py": {
+        "test_bug_completion_rechecks_missing_regression_evidence",
+        "test_card_create_schema_exposes_only_lifecycle_entry_states",
+        "test_mcp_create_rejects_consequence_only_initial_status_before_uow",
+    },
+    "tests/test_transition_core_authorization.py": {
+        "test_canonical_permission_authorizes_same_status_scenario_evidence",
+        "test_test_scenario_same_status_evidence_uses_execute_permission",
+    },
     **CORE_RELOCATED_SOURCE_TESTS,
     "tests/test_kg_spec_draft_canonical_leak.py": {
         "test_done_spec_materializes_canonical_positive_control",
@@ -2624,6 +2637,18 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_r01a_specs_structured_validation_uow.py"): (
+        "M01/A03/A68",
+        "Send a valid pinned validation request to verify missing and foreign Spec lookups and the absence of audit writes.",
+    ),
+    ("core", "tests/test_task_rejected_lifecycle_core.py"): (
+        "M01/M07/A03/A68",
+        "Supply the optional Bug origin in the fixture and verify the pinned Card creation status and pre-write rejection.",
+    ),
+    ("core", "tests/test_transition_core_authorization.py"): (
+        "M01/A03/A68",
+        "Verify both pinned permissions for scenario evidence and reject either missing permission before the writer.",
+    ),
     **{
         ("core", path): (
             "M01/K17", "Resolve the relocated source through the paired checkout helper and retain the original assertions.",

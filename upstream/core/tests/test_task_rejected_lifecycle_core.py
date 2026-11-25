@@ -292,6 +292,7 @@ async def test_bug_completion_rechecks_missing_regression_evidence() -> None:
         card_type=CardType.BUG,
         spec_id="spec-1",
         severity="major",
+        origin_task_id=None,
         linked_test_task_ids=[],
     )
     board = SimpleNamespace(
@@ -761,10 +762,10 @@ def test_card_create_schema_exposes_only_lifecycle_entry_states() -> None:
         CardCreate.model_validate(
             {"title": "Cannot be born rejected", "status": "rejected"}
         )
-    assert CardCreate.model_json_schema()["properties"]["status"]["enum"] == [
-        "not_started",
-        "started",
-    ]
+    with pytest.raises(ValidationError):
+        CardCreate.model_validate({"title": "Cannot be born started", "status": "started"})
+    assert CardCreate.model_validate({"title": "New card"}).status.value == "not_started"
+    assert CardCreate.model_json_schema()["properties"]["status"]["const"] == "not_started"
 
 
 @pytest.mark.asyncio
@@ -787,6 +788,6 @@ async def test_mcp_create_rejects_consequence_only_initial_status_before_uow() -
         )
     assert payload == {
         "error": "card_initial_status_invalid",
-        "detail": "A card can only be created in not_started or started.",
-        "allowed_statuses": ["not_started", "started"],
+        "detail": "A card can only be created in not_started.",
+        "allowed_statuses": ["not_started"],
     }

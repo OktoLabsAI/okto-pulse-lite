@@ -414,11 +414,12 @@ async def test_test_scenario_same_status_evidence_uses_execute_permission(
 ) -> None:
     captured: list[Any] = []
 
-    async def deny(_actor: Any, requirement: Any, **_kwargs: Any) -> None:
+    async def deny_execution(_actor: Any, requirement: Any, **_kwargs: Any) -> None:
         captured.append(requirement)
-        raise PermissionDeniedError("denied")
+        if requirement.operation == "spec.tests.execute":
+            raise PermissionDeniedError("denied")
 
-    monkeypatch.setattr(spec_crud, "require_authorization", deny)
+    monkeypatch.setattr(spec_crud, "require_authorization", deny_execution)
     uow = _Uow()
 
     with pytest.raises(PermissionDeniedError):
@@ -434,10 +435,11 @@ async def test_test_scenario_same_status_evidence_uses_execute_permission(
         )
 
     assert uow.services.calls["set_test_scenario_status"] == 0
-    assert captured[0].operation == "spec.tests.execute"
-    assert not hasattr(captured[0], "legacy_operation")
-    assert captured[0].entity == "spec"
-    assert captured[0].state == "draft"
+    assert [requirement.operation for requirement in captured] == [
+        "test_scenario.interact_in.draft",
+        "spec.tests.execute",
+    ]
+    assert all(not hasattr(requirement, "legacy_operation") for requirement in captured)
 
 
 @pytest.mark.asyncio
@@ -482,16 +484,15 @@ async def test_canonical_card_move_authorizes_same_status_reorder() -> None:
 @pytest.mark.asyncio
 async def test_canonical_permission_authorizes_same_status_scenario_evidence() -> None:
     uow = _Uow()
-
-    await spec_crud.SetTestScenarioStatusUseCase().execute(
-        spec_crud.SetTestScenarioStatusCommand(
-            "spec-1",
-            "scenario-1",
-            "draft",
-            {"run_id": "run-1"},
-        ),
-        actor=_actor(["spec.tests.execute"]),
-        uow=uow,
+    use_case = spec_crud.SetTestScenarioStatusUseCase()
+    command = spec_crud.SetTestScenarioStatusCommand(
+        "spec-1", "scenario-1", "draft", {"run_id": "run-1"}
     )
+    required = ["test_scenario.interact_in.draft", "spec.tests.execute"]
+    for permission in required:
+        with pytest.raises(PermissionDeniedError):
+            await use_case.execute(command, actor=_actor([permission]), uow=uow)
+        assert uow.services.calls["set_test_scenario_status"] == 0
+    await use_case.execute(command, actor=_actor(required), uow=uow)
 
     assert uow.services.calls["set_test_scenario_status"] == 1

@@ -2,8 +2,8 @@
   "total_inventory": 30568,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26264,
-    "MODIFY": 4301,
+    "KEEP": 26254,
+    "MODIFY": 4311,
     "REMOVE": 3
   },
   "surfaces": {
@@ -57663,10 +57663,8 @@
       ]
     },
     "files:core:tests/test_r01a_specs_structured_validation_uow.py": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:core:tests/test_r01a_stories_uow.py": {
       "disposition": "MODIFY",
@@ -59075,10 +59073,8 @@
       ]
     },
     "files:core:tests/test_task_rejected_lifecycle_core.py": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:core:tests/test_task_requirement_decision.py": {
       "disposition": "KEEP",
@@ -59187,10 +59183,8 @@
       ]
     },
     "files:core:tests/test_transition_core_authorization.py": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py": {
       "disposition": "KEEP",
@@ -149041,11 +149035,11 @@
       ]
     },
     "test_baseline:core:tests/test_r01a_specs_structured_validation_uow.py#test_submit_validation_missing_spec_404": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_specs_structured_validation_uow.py#test_validation_read_and_submit_foreign_board_fail_closed_without_audit": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_stories_uow.py#test_archive_then_restore_story": {
@@ -160977,7 +160971,7 @@
       ]
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_card_and_board_activity_redact_task_validation_details": {
@@ -160987,7 +160981,7 @@
       ]
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_card_create_schema_exposes_only_lifecycle_entry_states": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_completion_decision_keeps_validation_and_completion_outcomes_distinct": {
@@ -161021,7 +161015,7 @@
       ]
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_mcp_create_rejects_consequence_only_initial_status_before_uow": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_nested_board_cards_require_validation_read": {
@@ -162156,7 +162150,7 @@
       ]
     },
     "test_baseline:core:tests/test_transition_core_authorization.py#test_canonical_permission_authorizes_same_status_scenario_evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_transition_core_authorization.py#test_card_same_status_reorder_uses_edit_fields_permission": {
@@ -162184,7 +162178,7 @@
       ]
     },
     "test_baseline:core:tests/test_transition_core_authorization.py#test_test_scenario_same_status_evidence_uses_execute_permission": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_transition_core_authorization.py#test_transition_denies_before_writer_with_exact_requirement": {
