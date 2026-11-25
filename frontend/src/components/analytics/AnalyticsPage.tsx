@@ -32,6 +32,7 @@ import type { FlowHealthRouteFilters } from './flowHealthQueryState';
 import { useDashboardApi } from '@/services/api';
 
 type AnalyticsLevel =
+  | 'unexpected-level'
   | 'overview'
   | 'board'
   | 'entity'
