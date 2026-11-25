@@ -2855,7 +2855,11 @@ package depth. Resolving the actual roots exposed the same layout assumption
 in the deferred provider marker scan. The scan now finds the relocated Core
 package and reports the original canonical marker paths. All 11 retained
 adapter readiness cases passed, including provider coverage, ledger
-self-exclusion and import isolation.
+self-exclusion and import isolation. The rebuilt wheel changed one runtime
+module. All 1,486 installed members matched the archive. The installed gate
+matched both explicit source layouts and refused approval for a missing
+source path. The corrected detached Core run collected 15,819 selected cases
+without collection errors and entered test execution.
 [Core collection and focused results](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were

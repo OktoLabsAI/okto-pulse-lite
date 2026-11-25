@@ -995,6 +995,32 @@
       "core_inventory_git_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
       "core_inventory_test_git_blob": "60a32d28405eb2e3900906f19333550c464291e5",
       "scope": "Source-tree execution with checkout overrides cleared. The original provider reconciliation, marker path and isolation checks passed."
+    },
+    "corrected_installed_retest": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "prior_wheel_sha256": "2cc4ea3a54d6a7ff6e6b91207458202464aceb771766bea7f54bebd4144791e6",
+      "wheel_sha256": "bd7dc01784b04718570b5e7fcbd4b7cd249048087b5b12a2a1cc35ecc0964238",
+      "installed_members_verified": 1486,
+      "changed_runtime_modules": [
+        "core/application/boundary/adapter_readiness_inventory.py"
+      ],
+      "raw_report_sha256": "68e6c1cece369c94019f11a23539cfd1f2d9795faa4bf7eb474327788f121027",
+      "passing_layouts": ["installed_default", "relocated_explicit", "tagged_explicit"],
+      "missing_source_fails_closed": true,
+      "marker_files": [
+        "okto_pulse/core/application/boundary/composition_gate.py",
+        "okto_pulse/core/composition.py"
+      ],
+      "reconciled_provider_keys": ["kg_registry", "kuzu_store"]
+    },
+    "corrected_detached_collection": {
+      "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+      "marker_expression": "not e2e and not stress",
+      "collected": 15821,
+      "deselected": 2,
+      "selected": 15819,
+      "collection_errors": 0,
+      "scope": "Collection succeeded and the broad run entered test execution. Its final result is tracked separately."
     }
   }
 }
