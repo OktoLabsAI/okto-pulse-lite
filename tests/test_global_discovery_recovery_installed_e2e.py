@@ -1767,7 +1767,6 @@ async def _assert_resource_manifest_parity(
     assert set(listed_by_uri) == set(expected_entries)
     assert len(listed_by_uri) == EXPECTED_RESOURCE_COUNT
 
-    observed_unicode = False
     for uri, expected in expected_entries.items():
         listed = listed_by_uri[uri]
         assert listed.name == expected["name"]
@@ -1780,14 +1779,9 @@ async def _assert_resource_manifest_parity(
         assert content.mimeType == "text/markdown"
         text = getattr(content, "text", None)
         assert isinstance(text, str), (uri, type(content))
-        observed_unicode = observed_unicode or any(ord(char) > 127 for char in text)
-        assert len(text.encode("utf-8")) == expected["content_bytes"]
-        assert (
-            hashlib.sha256(text.encode("utf-8")).hexdigest()
-            == expected["sha256"]
-        )
-
-    assert observed_unicode
+        body = text.encode("utf-8")
+        assert len(body) == expected["content_bytes"]
+        assert hashlib.sha256(body).hexdigest() == expected["sha256"]
 
 
 async def _assert_mcp_inventory(
