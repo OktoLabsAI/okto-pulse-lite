@@ -12,7 +12,7 @@ from core.application.use_cases.base import (
     ActorContext,
     EntityNotFoundError,
 )
-from core.domain.enums import CardStatus, SpecStatus
+from core.domain.enums import CardStatus, CardType, SpecStatus
 
 
 _CASES = (
@@ -89,9 +89,9 @@ async def test_commit_precedes_refetch_and_effective_knowledge_projection(
     current_status = (
         CardStatus.NOT_STARTED if target_type == "card" else SpecStatus.DRAFT
     )
-    target_status = CardStatus.STARTED if target_type == "card" else SpecStatus.REVIEW
+    target_status = CardStatus.IN_PROGRESS if target_type == "card" else SpecStatus.REVIEW
     entity = SimpleNamespace(
-        id="entity-1", board_id="board-1", status=current_status,
+        id="entity-1", board_id="board-1", status=current_status, card_type=CardType.NORMAL,
         title="Entity", description="", details="", subject_version=1,
         priority="none", position=0, assignee_id=None, created_by="actor-1",
         created_at=datetime(2026, 10, 7, tzinfo=UTC),
@@ -134,6 +134,8 @@ async def test_commit_precedes_refetch_and_effective_knowledge_projection(
 
     monkeypatch.setattr(module, "require_all", authorize, raising=False)
     monkeypatch.setattr(module, "require_authorization", authorize, raising=False)
+    if use_case_type is card_crud.MoveCardUseCase:
+        monkeypatch.setattr(module, "require_card_start_authorization", authorize)
 
     data = SimpleNamespace(model_fields_set=set(), status=target_status)
     result = await use_case_type().execute(
@@ -181,9 +183,9 @@ async def test_missing_post_commit_refetch_is_explicit_and_not_projected(
     current_status = (
         CardStatus.NOT_STARTED if target_type == "card" else SpecStatus.DRAFT
     )
-    target_status = CardStatus.STARTED if target_type == "card" else SpecStatus.REVIEW
+    target_status = CardStatus.IN_PROGRESS if target_type == "card" else SpecStatus.REVIEW
     entity = SimpleNamespace(
-        id="entity-1", board_id="board-1", status=current_status,
+        id="entity-1", board_id="board-1", status=current_status, card_type=CardType.NORMAL,
         title="Entity", description="", details="", subject_version=1,
         priority="none", position=0, assignee_id=None, created_by="actor-1",
         created_at=datetime(2026, 10, 7, tzinfo=UTC),
@@ -227,6 +229,8 @@ async def test_missing_post_commit_refetch_is_explicit_and_not_projected(
 
     monkeypatch.setattr(module, "require_all", authorize, raising=False)
     monkeypatch.setattr(module, "require_authorization", authorize, raising=False)
+    if use_case_type is card_crud.MoveCardUseCase:
+        monkeypatch.setattr(module, "require_card_start_authorization", authorize)
 
     with pytest.raises(EntityNotFoundError) as raised:
         await use_case_type().execute(

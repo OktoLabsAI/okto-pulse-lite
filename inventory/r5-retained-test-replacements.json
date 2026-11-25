@@ -27,6 +27,16 @@
   },
   "isolated_core_launcher_correction": "Clear the inherited Windows venv PYTHONHOME before uv builds and installs the probe wheel.",
   "reclassified_from_keep_to_modify": {
+    "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": {
+      "authority": "M01/R08",
+      "justification": "Require the tagged Decision verification plan on legacy data with and without historical coverage overrides.",
+      "replacement_tests": [
+        {
+          "source": "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan",
+          "passed": ["test_legacy_decision_gate_requires_a_verification_plan"]
+        }
+      ]
+    },
     "test_baseline:core:tests/test_bug_flow_doc_reconciliation.py#test_bug03_no_rest_twin_of_confirm_coverage": {
       "authority": "M01/M02/M07/R07/R08/K17",
       "justification": "Resolve native resources from the installed Core root and verify the closed REST confirmation contract.",

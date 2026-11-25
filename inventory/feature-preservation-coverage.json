@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26413,
-    "MODIFY": 4144,
+    "KEEP": 26409,
+    "MODIFY": 4148,
     "REMOVE": 3
   },
   "surfaces": {
@@ -8329,7 +8329,8 @@
     "board_setting:code_traceability.mode": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "board_setting:code_traceability.observed_state_policy": {
@@ -8578,7 +8579,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-decision-coverage-transport-verification.json"
+        "inventory/r5-decision-coverage-transport-verification.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "board_setting:skip_ir_coverage_global": {
@@ -40122,12 +40124,16 @@
       "evidence": []
     },
     "files:core:tests/test_e2e_contract_friction_repairs.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_e2e_regression_hardening.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_effective_delivery_coverage.py": {
       "disposition": "KEEP",
@@ -40142,8 +40148,10 @@
       "evidence": []
     },
     "files:core:tests/test_effective_knowledge_write_projection_order.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_entity_export_contract.py": {
       "disposition": "KEEP",
@@ -50836,7 +50844,8 @@
     "gate_contract:spec_planning_decision_verification": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-planning-structural-gate-verification.json"
+        "inventory/r5-spec-planning-structural-gate-verification.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "gate_contract:spec_planning_integration_coverage": {
@@ -99055,8 +99064,11 @@
       ]
     },
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-retained-test-replacements.json"
+      ]
     },
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_not_applicable_api_contract_does_not_block_spec_coverage": {
       "disposition": "KEEP",

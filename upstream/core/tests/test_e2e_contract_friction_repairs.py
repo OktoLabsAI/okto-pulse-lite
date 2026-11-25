@@ -56,24 +56,36 @@ async def test_active_api_contract_still_requires_a_task_and_names_public_tool()
 
 
 @pytest.mark.asyncio
-async def test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool() -> None:
-    # Deliberately omit skip_decisions_coverage to model a legacy object whose
-    # persisted row predates the field.
+async def test_legacy_decision_gate_requires_a_verification_plan() -> None:
+    decision = {
+        "id": "decision-active",
+        "title": "Verify the decision through its requirement",
+        "status": "active",
+        "linked_task_ids": ["legacy-task"],
+    }
     spec = SimpleNamespace(
+        id="legacy-spec",
         title="Legacy decision",
-        decisions=[
-            {
-                "id": "decision-active",
-                "title": "Use the consolidated MCP tool",
-                "status": "active",
-                "linked_task_ids": [],
-            }
-        ],
+        decisions=[decision],
+        functional_requirements=[{"id": "fr-verification", "status": "active"}],
+        technical_requirements=[],
+        business_rules=[],
+        integration_requirements=[],
+        observability_requirements=[],
+        acceptance_criteria=[],
+        api_contracts=[],
     )
+    board = _board()
+    service = CardService(None)  # type: ignore[arg-type]
+    error = "^decision_verification_plan_incomplete: decision-active: decision_verification_required$"
 
-    with pytest.raises(ValueError) as exc_info:
-        await CardService(None).check_decisions_coverage(spec, _board())  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match=error):
+        await service.check_decisions_coverage(spec, board)
 
-    message = str(exc_info.value)
-    assert "okto_pulse_link_task(target_type='decision'" in message
-    assert "okto_pulse_link_task_to_decision" not in message
+    spec.skip_decisions_coverage = True
+    board.settings["skip_decisions_coverage_global"] = True
+    with pytest.raises(ValueError, match=error):
+        await service.check_decisions_coverage(spec, board)
+
+    decision["verification"] = {"obligation_refs": ["fr:fr-verification"]}
+    await service.check_decisions_coverage(spec, board)

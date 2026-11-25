@@ -1114,5 +1114,19 @@
       "source_read_consumer": {"status": "passed", "scanned_core_files": 900, "offenders": 0},
       "runtime_settings_effect_split": {"status": "baseline"}
     }
+  },
+  "decision_bug_and_knowledge_projection_retests": {
+    "frozen_reproduction_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "frozen_reproduction_junit_sha256": "a25b76dc3bac4ac0e7e23af4e5f049784d45a22778b9efba9bbeb28e8372cc06",
+    "frozen_failures": 4,
+    "corrected_junit_sha256": "3ffc3d14c8db245c07d79bcd7b04edfd2efb9f03f3d0c9e3827aa2f306389da7",
+    "corrected_passed_by_file": {
+      "upstream/core/tests/test_e2e_contract_friction_repairs.py": 3,
+      "upstream/core/tests/test_e2e_regression_hardening.py": 4,
+      "upstream/core/tests/test_effective_knowledge_write_projection_order.py": 8
+    },
+    "legacy_decision_replacement": "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan",
+    "tagged_decision_gate_results_sha256": "270ca176fb1c0c0264a8a09815618d88ed03b827b6ccbe6efefbd1fa95ceb7ed",
+    "scope": "The tagged and Lite Decision gates require the same verification plan on the legacy shape and accept the same valid requirement reference. The Bug fixture exercises the valid In Progress to Validation transition with regression coverage missing. The Knowledge fixtures exercise commit and post-commit reads on the current Card start edge."
   }
 }

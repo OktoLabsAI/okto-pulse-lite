@@ -1217,6 +1217,39 @@
       "review": "Run the retained source-read boundary case against the imported Core package.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_e2e_contract_friction_repairs.py",
+      "candidate_path": "upstream/core/tests/test_e2e_contract_friction_repairs.py",
+      "authority": "M01/R08",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "d76760e32ab0fc257a4b40594bbfa1966d0b76f0",
+      "candidate_blob": "530e8a91d90cc9e1142af3a979b95b96178822d8",
+      "review": "Exercise the tagged Decision verification rule with complete legacy records in the transplanted test.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_e2e_regression_hardening.py",
+      "candidate_path": "upstream/core/tests/test_e2e_regression_hardening.py",
+      "authority": "M01/M03",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "a37370a471c118b9606c7974d9b188c23a438c22",
+      "candidate_blob": "d43db6883d470ea0112880717bac11204e9ed3c5",
+      "review": "Use the current Bug execution state when testing the retained regression guard.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_effective_knowledge_write_projection_order.py",
+      "candidate_path": "upstream/core/tests/test_effective_knowledge_write_projection_order.py",
+      "authority": "M01/M03",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "bf89147007a41ddc6439c652701d433d625e4123",
+      "candidate_blob": "28f9df3dfc968cd40f4f06d151e850abe3dbe162",
+      "review": "Use the current Card start edge and its authorization seam while preserving commit and read ordering.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

@@ -2259,6 +2259,15 @@ SQLite persistence of the Board and default template configuration. These
 results qualify the tested Code Evidence policy paths under A16.
 [Code Evidence policy regression](inventory/r5-board-coverage-override-verification.json).
 
+The installed Board REST route saved Code Traceability Blocking and Advisory.
+Fresh SQLite sessions and REST reads returned the saved mode. On the same
+Task, the native start gate kept the missing-target reason visible in both
+modes. Blocking raised the typed rejection. Advisory allowed the transition
+at this gate and retained the diagnostic. The route returned HTTP 422 for an attempt to
+author Off and preserved the Advisory setting. Both selected installed
+cases and 79 Board Settings frontend cases passed. Aggregate A16 remains partial.
+[Installed Code Traceability mode evidence](inventory/r5-board-traceability-mode-verification.json).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across
@@ -2925,6 +2934,15 @@ installed suite reported zero blocking axes and retained 25 deferred KG
 findings under the original composition owner. The Global Discovery and
 source-read scans each checked 900 Core files.
 [Conformance source layout and focused results](inventory/r5-retained-pytest-execution.json).
+
+The retained Decision fixture now exercises the verification rule implemented
+in the tagged Core. Both editions blocked the plan while it was missing,
+including with the legacy skip flags set, and accepted the same valid
+requirement reference. The Bug and Knowledge fixtures now use the current
+execution edges. The Bug guard blocked a Validation move with no regression
+coverage. The Knowledge tests retained their commit-first and missing-refetch
+assertions. All 15 selected Core cases passed.
+[Decision, Bug and Knowledge retest evidence](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

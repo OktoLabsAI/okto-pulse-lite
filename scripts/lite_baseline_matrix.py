@@ -105,6 +105,7 @@ MISSING_REFERENCE_CLOSEOUT_EVIDENCE = "inventory/r5-missing-reference-closeout-v
 RELATIONAL_REFERENCE_GATE_EVIDENCE = "inventory/r5-relational-reference-gate-verification.json"
 DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
 PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
+TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verification.json"
 GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": TASK_THRESHOLD_EVIDENCE
@@ -121,7 +122,10 @@ GATE_TEST_EVIDENCE = {
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}; "
         f"{PUBLIC_GATE_METADATA_EVIDENCE}; {RELATIONAL_REFERENCE_GATE_EVIDENCE}"
     ),
-    "board_setting:skip_decisions_coverage_global": DECISION_COVERAGE_TRANSPORT_EVIDENCE,
+    "board_setting:skip_decisions_coverage_global": (
+        f"{DECISION_COVERAGE_TRANSPORT_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"
+    ),
+    "board_setting:code_traceability.mode": TRACEABILITY_MODE_BOARD_EVIDENCE,
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
@@ -4192,7 +4196,9 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     }
     evidence = {
         "task_requirement_links": SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE,
-        "decision_verification": SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE,
+        "decision_verification": (
+            f"{SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"
+        ),
     }
     rows = []
     for entry in declaration.elts:
@@ -4380,6 +4386,22 @@ REVIEWED_SURFACE_DELTAS = {
     "files:core:tests/test_add_test_scenario_structured.py": (
         "M01",
         "Use the canonical Core permission in the retained structured scenario test fixture.",
+    ),
+    "files:core:tests/test_e2e_contract_friction_repairs.py": (
+        "M01/R08",
+        "Exercise the tagged Decision verification rule with complete legacy records in the transplanted test.",
+    ),
+    "files:core:tests/test_e2e_regression_hardening.py": (
+        "M01/M03",
+        "Use the current Bug execution state when testing the retained regression guard.",
+    ),
+    "files:core:tests/test_effective_knowledge_write_projection_order.py": (
+        "M01/M03",
+        "Use the current Card start edge and its authorization seam while preserving commit and read ordering.",
+    ),
+    "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": (
+        "M01/R08",
+        "Require the tagged Decision verification plan on legacy data with and without historical coverage overrides.",
     ),
     "files:core:tests/test_architecture_propagation_enforcement.py": (
         "M01",

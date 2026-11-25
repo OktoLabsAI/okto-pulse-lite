@@ -4,14 +4,15 @@ from dataclasses import replace
 import pytest
 
 from pulse_lite.adapters.sqlalchemy_code_traceability import CommunitySqlAlchemyCodeTraceabilityStore
-from pulse_lite.adapters.sqlalchemy_models import Board, Spec
+from pulse_lite.adapters.sqlalchemy_models import Board, Card, Spec
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
-    CodeInvestigationCurrentnessUnknown, CodeTraceabilityOmittedContent,
+    CodeInvestigationCurrentnessUnknown, CodeTraceabilityContractError,
+    CodeTraceabilityOmittedContent, CodeTraceabilitySubjectType,
 )
 from core.domain.realm import RealmScope
-from core.services.main import SpecService
+from core.services.main import SpecService, evaluate_code_traceability_transition
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,
 )
@@ -19,6 +20,58 @@ from test_spec_planning_resource_parity import _promote, _state
 from test_spec_validation_native_gate import ACTOR, USER_ID, _decomposition_submit_data
 
 __all__ = ['composition_client', 'db_factory']
+
+
+@pytest.mark.asyncio
+async def test_board_traceability_mode_patch_reaches_the_card_start_gate(
+    composition_client, db_factory,
+):
+    client, spec_id, _ = composition_client
+    card_id = 'traceability-policy-card'
+    async with db_factory.begin() as db:
+        spec = await db.get(Spec, spec_id)
+        board_id = spec.board_id
+        db.add(Card(
+            id=card_id, board_id=board_id, spec_id=spec_id,
+            title='Task with no implementation target', created_by=USER_ID,
+        ))
+
+    route = f'/api/v1/boards/{board_id}'
+    for mode in ('blocking', 'advisory'):
+        reply = client.patch(route, json={'settings': {'code_traceability': {'mode': mode}}})
+        assert reply.status_code == 200, reply.text
+        assert reply.json()['settings']['code_traceability']['mode'] == mode
+        readback = client.get(route)
+        assert readback.status_code == 200, readback.text
+        assert readback.json()['settings']['code_traceability']['mode'] == mode
+
+        async with db_factory() as db:
+            board = await db.get(Board, board_id)
+            card = await db.get(Card, card_id)
+            assert board.settings['code_traceability']['mode'] == mode
+            assert card.status.value == 'not_started'
+            arguments = {
+                'board': board, 'subject': card,
+                'subject_type': CodeTraceabilitySubjectType.CARD,
+                'from_status': 'not_started', 'to_status': 'in_progress',
+            }
+            result = await evaluate_code_traceability_transition(db, **arguments)
+            assert result.mode.value == mode
+            assert result.allowed is (mode == 'advisory')
+            blocker, = result.blockers
+            assert blocker.code == 'implementation_target_invalid'
+            assert blocker.details['reason'] == 'active_target_required'
+            assert blocker.blocking is (mode == 'blocking')
+            if blocker.blocking:
+                with pytest.raises(CodeTraceabilityContractError) as denied:
+                    await evaluate_code_traceability_transition(db, enforce=True, **arguments)
+                assert denied.value.code == 'implementation_target_invalid'
+            else:
+                assert (await evaluate_code_traceability_transition(db, enforce=True, **arguments)).allowed
+
+    rejected = client.patch(route, json={'settings': {'code_traceability': {'mode': 'off'}}})
+    assert rejected.status_code == 422, rejected.text
+    assert client.get(route).json()['settings']['code_traceability']['mode'] == 'advisory'
 
 
 @pytest.mark.asyncio

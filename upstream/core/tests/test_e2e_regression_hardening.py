@@ -216,7 +216,7 @@ async def test_bug_regression_gate_blocks_direct_jump_to_validation(db_factory):
             spec_id=spec_id,
             origin_task_id=origin.id,
             title="Regression bug",
-            status=CardStatus.STARTED,
+            status=CardStatus.IN_PROGRESS,
             card_type=CardType.BUG,
             severity=BugSeverity.MAJOR,
             expected_behavior="Request succeeds",
