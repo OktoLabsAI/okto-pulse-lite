@@ -3841,6 +3841,17 @@ successfully restarted from its restored backup. The preservation ledger
 has 549 evidence gaps, including one pinned test declaration.
 [Installed release result](inventory/r5-current-installed-wheel-smoke.json).
 
+The installed two-basis replay read four implemented obligations at the Spec
+and at each assigned Card. A later failure on the authorization basis removed
+verification credit for its two obligations. The two payment obligations
+remained verified. Chromium showed both states with the original requirement
+titles. In a third disposable home, a native REST reset moved the scenario
+to Ready and removed both credits in a new coherent projection generation.
+All obligation hashes and implementation states stayed the same. The pinned
+My Board journey still requires fresh live issuance, association, restoration
+and the two human submissions on its configured installed fixture.
+[Installed two-basis readback](inventory/r5-installed-two-basis-readback.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate

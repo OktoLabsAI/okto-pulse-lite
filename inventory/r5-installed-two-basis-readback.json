@@ -1,0 +1,612 @@
+{
+  "scope": "The installed Lite wheel, three independent disposable homes, two preloaded delivery bases, one genuine REST reset, and four real Chromium matrix observations.",
+  "wheel_source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+  "wheel": {
+    "path": "D:/tmp/r5-igr/board-batch-dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "cfe31c271eca29a04467aa02b975918681769c46e7120254b5a2a19dcaea91b7"
+  },
+  "fixture": {
+    "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-contract/source-fixture.json",
+    "sha256": "8485d36325cfe48b724339c307c8531a709122abb703d0266e25a3ae42ab4042"
+  },
+  "seeded_snapshots": {
+    "both-verified": {
+      "sha256": "8cf32da86d58d2486421a2e83f3b385a78b2ca09c386cf692f96b9d2d95bffee",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          true
+        ],
+        "ac:ac-ui": [
+          true,
+          true
+        ],
+        "fr:fr-auth": [
+          true,
+          true
+        ],
+        "fr:fr-ui": [
+          true,
+          true
+        ]
+      }
+    },
+    "auth-failed": {
+      "sha256": "d5b3f8fed5d7c763327bf6035cba3e219ddae0e1b02306c961f40fa3556fc314",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          false
+        ],
+        "ac:ac-ui": [
+          true,
+          true
+        ],
+        "fr:fr-auth": [
+          true,
+          false
+        ],
+        "fr:fr-ui": [
+          true,
+          true
+        ]
+      }
+    },
+    "fresh-unbound": {
+      "sha256": "042bacd870618cb223ccfc668d47254887d681f49c40c773945e7cfa9e97e828",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          false
+        ],
+        "ac:ac-ui": [
+          true,
+          true
+        ],
+        "fr:fr-auth": [
+          true,
+          false
+        ],
+        "fr:fr-ui": [
+          true,
+          true
+        ]
+      }
+    },
+    "auth-restored": {
+      "sha256": "a723c154c029f625b2132cd0cf973924c96802318804fe8ed08cf575e7a79125",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          true
+        ],
+        "ac:ac-ui": [
+          true,
+          true
+        ],
+        "fr:fr-auth": [
+          true,
+          true
+        ],
+        "fr:fr-ui": [
+          true,
+          true
+        ]
+      }
+    },
+    "reset": {
+      "sha256": "93c4dc4c96962ae4661757eca0b4361f40d13a5f28d5f1c1e0872060e2f30971",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          false
+        ],
+        "ac:ac-ui": [
+          true,
+          false
+        ],
+        "fr:fr-auth": [
+          true,
+          false
+        ],
+        "fr:fr-ui": [
+          true,
+          false
+        ]
+      }
+    },
+    "old-proof-not-revived": {
+      "sha256": "b2be7cc18cead301ac06ce5f1ef9957c7b8642ccf8e4410a15a15a8c43a7c105",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          false
+        ],
+        "ac:ac-ui": [
+          true,
+          false
+        ],
+        "fr:fr-auth": [
+          true,
+          false
+        ],
+        "fr:fr-ui": [
+          true,
+          false
+        ]
+      }
+    },
+    "first-restored": {
+      "sha256": "d673c60011a811cce47ab0c525327b62b0596e61eaa887446acad3b33af57c09",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          false
+        ],
+        "ac:ac-ui": [
+          true,
+          true
+        ],
+        "fr:fr-auth": [
+          true,
+          false
+        ],
+        "fr:fr-ui": [
+          true,
+          true
+        ]
+      }
+    },
+    "both-restored": {
+      "sha256": "93d312ed39e8ceae30d6020c09623201090b71dc978908f98912105be02abbf2",
+      "requirements": {
+        "ac:ac-auth": [
+          true,
+          true
+        ],
+        "ac:ac-ui": [
+          true,
+          true
+        ],
+        "fr:fr-auth": [
+          true,
+          true
+        ],
+        "fr:fr-ui": [
+          true,
+          true
+        ]
+      }
+    }
+  },
+  "preexisting_native_record_payloads_preserved_during_fixture_preparation": true,
+  "loopback_runtime_readbacks": {
+    "both-verified": {
+      "result": {
+        "state": "both-verified",
+        "scope": {
+          "board_id": "board-evidence",
+          "spec_id": "spec-evidence",
+          "spec_edition": 1,
+          "scenario_id": "ts-shared"
+        },
+        "graph_activation": {
+          "board_id": "board-evidence",
+          "state": "ready"
+        },
+        "native_scenario_title": "Payment display and authorization",
+        "criterion_labels": {
+          "ac-ui": "Payment form displays the amount",
+          "ac-auth": "Unauthorized payment is refused"
+        },
+        "requirement_labels": {
+          "fr-ui": "Payment form displays the amount",
+          "fr-auth": "Unauthorized payment is refused"
+        },
+        "before": {
+          "generation_id": "2141d79272da40458fbb9ecd23780152",
+          "source_revision": 29,
+          "target_revision": 29,
+          "verification": {
+            "spec": {
+              "ac:ac-auth": "satisfied",
+              "ac:ac-ui": "satisfied",
+              "fr:fr-auth": "satisfied",
+              "fr:fr-ui": "satisfied"
+            },
+            "task": {
+              "ac:ac-ui": "satisfied",
+              "fr:fr-ui": "satisfied"
+            },
+            "authorization": {
+              "ac:ac-auth": "satisfied",
+              "fr:fr-auth": "satisfied"
+            }
+          },
+          "semantic_sha256": {
+            "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+            "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+            "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+            "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+          }
+        },
+        "fixture_snapshot_sha256": "8cf32da86d58d2486421a2e83f3b385a78b2ca09c386cf692f96b9d2d95bffee",
+        "source_snapshot_unchanged": true,
+        "responses": {
+          "graph-activation": {
+            "method": "POST",
+            "path": "/api/v1/boards/board-evidence/runtime/activate",
+            "status": 200,
+            "body_sha256": "cd15975efb793386b6b3ff7f459faf5b40ae81974140d95b96316c7ffa1f2639"
+          },
+          "spec-details": {
+            "method": "GET",
+            "path": "/api/v1/specs/spec-evidence",
+            "status": 200,
+            "body_sha256": "b9c9dd1ce9bc5bbc736029369289b7bb4c9caedbde843983610ec461c34fa1ea"
+          },
+          "before-spec": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "60c7d4ad5623fe5b9cbc9a8664556beaa0c408795ac709f1ad4a72a447caeb22"
+          },
+          "before-task": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=task",
+            "status": 200,
+            "body_sha256": "a005c5fef041a8698e5687360c079b61af8bac98191b01cb619390d6021f735d"
+          },
+          "before-authorization": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=authorization",
+            "status": 200,
+            "body_sha256": "46a551cd860b187b73e11200a27ad7d739aaebc9f219468c27cf9ee38a56dfe5"
+          },
+          "before-spec-fence": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "60c7d4ad5623fe5b9cbc9a8664556beaa0c408795ac709f1ad4a72a447caeb22"
+          }
+        }
+      },
+      "artifact": {
+        "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-contract/serve-both-verified/native-contract-readback.json",
+        "sha256": "29700fd5f645a7fd4a37baf0deb35e1c0f9674db4e7af91345947982bab02cff"
+      }
+    },
+    "auth-failed": {
+      "result": {
+        "state": "auth-failed",
+        "scope": {
+          "board_id": "board-evidence",
+          "spec_id": "spec-evidence",
+          "spec_edition": 1,
+          "scenario_id": "ts-shared"
+        },
+        "graph_activation": {
+          "board_id": "board-evidence",
+          "state": "ready"
+        },
+        "native_scenario_title": "Payment display and authorization",
+        "criterion_labels": {
+          "ac-ui": "Payment form displays the amount",
+          "ac-auth": "Unauthorized payment is refused"
+        },
+        "requirement_labels": {
+          "fr-ui": "Payment form displays the amount",
+          "fr-auth": "Unauthorized payment is refused"
+        },
+        "before": {
+          "generation_id": "a5fef45bf6154cbe98f95339e6604310",
+          "source_revision": 31,
+          "target_revision": 31,
+          "verification": {
+            "spec": {
+              "ac:ac-auth": "failed",
+              "ac:ac-ui": "satisfied",
+              "fr:fr-auth": "failed",
+              "fr:fr-ui": "satisfied"
+            },
+            "task": {
+              "ac:ac-ui": "satisfied",
+              "fr:fr-ui": "satisfied"
+            },
+            "authorization": {
+              "ac:ac-auth": "failed",
+              "fr:fr-auth": "failed"
+            }
+          },
+          "semantic_sha256": {
+            "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+            "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+            "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+            "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+          }
+        },
+        "fixture_snapshot_sha256": "d5b3f8fed5d7c763327bf6035cba3e219ddae0e1b02306c961f40fa3556fc314",
+        "source_snapshot_unchanged": true,
+        "responses": {
+          "graph-activation": {
+            "method": "POST",
+            "path": "/api/v1/boards/board-evidence/runtime/activate",
+            "status": 200,
+            "body_sha256": "cd15975efb793386b6b3ff7f459faf5b40ae81974140d95b96316c7ffa1f2639"
+          },
+          "spec-details": {
+            "method": "GET",
+            "path": "/api/v1/specs/spec-evidence",
+            "status": 200,
+            "body_sha256": "8305762fbeaded257f491affc144a3330992f11be408b66a7f414c23459bb9e4"
+          },
+          "before-spec": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "eb072ea16545e9fc5a109f7c357bc6d806d74914bbe09c11cd4fbe8d1e94f791"
+          },
+          "before-task": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=task",
+            "status": 200,
+            "body_sha256": "437e58bfe0d8ef3f758390fe86a8bd4838b11695e0c397309f411aa1eaa13702"
+          },
+          "before-authorization": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=authorization",
+            "status": 200,
+            "body_sha256": "658b5114dde9062f608d5cbd1c08c2bb03708749812dc31172698fb1af7c4acc"
+          },
+          "before-spec-fence": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "eb072ea16545e9fc5a109f7c357bc6d806d74914bbe09c11cd4fbe8d1e94f791"
+          }
+        }
+      },
+      "artifact": {
+        "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-contract/serve-auth-failed/native-contract-readback.json",
+        "sha256": "330d9c6ded358a0cf11410d69291098b8ded5363ffaba777ccd27fb5d6198cbc"
+      }
+    },
+    "auth-restored": {
+      "result": {
+        "state": "auth-restored",
+        "scope": {
+          "board_id": "board-evidence",
+          "spec_id": "spec-evidence",
+          "spec_edition": 1,
+          "scenario_id": "ts-shared"
+        },
+        "graph_activation": {
+          "board_id": "board-evidence",
+          "state": "ready"
+        },
+        "native_scenario_title": "Payment display and authorization",
+        "criterion_labels": {
+          "ac-ui": "Payment form displays the amount",
+          "ac-auth": "Unauthorized payment is refused"
+        },
+        "requirement_labels": {
+          "fr-ui": "Payment form displays the amount",
+          "fr-auth": "Unauthorized payment is refused"
+        },
+        "before": {
+          "generation_id": "777cf51cbf4443a588969bdb91669949",
+          "source_revision": 34,
+          "target_revision": 34,
+          "verification": {
+            "spec": {
+              "ac:ac-auth": "satisfied",
+              "ac:ac-ui": "satisfied",
+              "fr:fr-auth": "satisfied",
+              "fr:fr-ui": "satisfied"
+            },
+            "task": {
+              "ac:ac-ui": "satisfied",
+              "fr:fr-ui": "satisfied"
+            },
+            "authorization": {
+              "ac:ac-auth": "satisfied",
+              "fr:fr-auth": "satisfied"
+            }
+          },
+          "semantic_sha256": {
+            "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+            "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+            "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+            "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+          }
+        },
+        "after": {
+          "generation_id": "4ccc887d1eca4e27a19171169c585a7b",
+          "source_revision": 35,
+          "target_revision": 35,
+          "verification": {
+            "spec": {
+              "ac:ac-auth": "missing",
+              "ac:ac-ui": "missing",
+              "fr:fr-auth": "missing",
+              "fr:fr-ui": "missing"
+            },
+            "task": {
+              "ac:ac-ui": "missing",
+              "fr:fr-ui": "missing"
+            },
+            "authorization": {
+              "ac:ac-auth": "missing",
+              "fr:fr-auth": "missing"
+            }
+          },
+          "semantic_sha256": {
+            "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+            "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+            "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+            "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+          }
+        },
+        "reset": {
+          "id": "ts-shared",
+          "status": "ready"
+        },
+        "fixture_snapshot_sha256": "a723c154c029f625b2132cd0cf973924c96802318804fe8ed08cf575e7a79125",
+        "source_snapshot_unchanged": true,
+        "responses": {
+          "graph-activation": {
+            "method": "POST",
+            "path": "/api/v1/boards/board-evidence/runtime/activate",
+            "status": 200,
+            "body_sha256": "cd15975efb793386b6b3ff7f459faf5b40ae81974140d95b96316c7ffa1f2639"
+          },
+          "spec-details": {
+            "method": "GET",
+            "path": "/api/v1/specs/spec-evidence",
+            "status": 200,
+            "body_sha256": "40a61f97eab6f9752eec668c34b632ba0ead24797d92f9867b6df5507dd7de06"
+          },
+          "before-spec": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "7c94f306eef99f943b21ccda83edfad6c1520117ec1bb9c49c1054bd2d1602d6"
+          },
+          "before-task": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=task",
+            "status": 200,
+            "body_sha256": "10b9f5ac44b384a88eee89dc061e45338f4fad16d49d30ac2239375d392af4fb"
+          },
+          "before-authorization": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=authorization",
+            "status": 200,
+            "body_sha256": "9a04f82b04cbc8d6175b606e248df089213a1c2bab7c6ae759535717c0a7ec73"
+          },
+          "before-spec-fence": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "7c94f306eef99f943b21ccda83edfad6c1520117ec1bb9c49c1054bd2d1602d6"
+          },
+          "reset": {
+            "method": "PATCH",
+            "path": "/api/v1/specs/spec-evidence/scenarios/ts-shared/status",
+            "status": 200,
+            "body_sha256": "121d626c3f81066a9a1332a97d2c11e49e8d42177851cb4c15a9799be090d534"
+          },
+          "spec-after-reset": {
+            "method": "GET",
+            "path": "/api/v1/specs/spec-evidence",
+            "status": 200,
+            "body_sha256": "aaca273ab7c92d38e08cc7d684c0eabbe7591587bf0d50d3f96a655f20a6a6e3"
+          },
+          "after-spec": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "0c1bdeb67be8fe5cad13fca3884f718d68351f9ec182f641bcb03d4ae5c69e2d"
+          },
+          "after-task": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=task",
+            "status": 200,
+            "body_sha256": "5b6642b8fb1dc7b2e22d0416b87a1d09cb3d09f61e6721cbf4d81982e017f4fb"
+          },
+          "after-authorization": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250&card_id=authorization",
+            "status": 200,
+            "body_sha256": "baee1ff678ca4bbfb234ff77707dce32117931c5bf038ae672cd6be53d721100"
+          },
+          "after-spec-fence": {
+            "method": "GET",
+            "path": "/api/v1/boards/board-evidence/specs/spec-evidence/delivery-readiness-projection?unit_limit=250",
+            "status": 200,
+            "body_sha256": "0c1bdeb67be8fe5cad13fca3884f718d68351f9ec182f641bcb03d4ae5c69e2d"
+          }
+        }
+      },
+      "artifact": {
+        "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-contract/serve-auth-restored/native-contract-readback.json",
+        "sha256": "0f566b490d49b11e7795e2cb3e34b87fc933b21689f3f8426f9ead370aa6ffa6"
+      }
+    }
+  },
+  "chromium_viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "chromium_tables": {
+    "both-verified-task": {
+      "title": "Payment form displays the amount",
+      "verification": "Verified",
+      "rows": 2,
+      "screen": {
+        "path": "output/playwright/r5-installed-two-basis/both-verified-task.png",
+        "sha256": "a2472479dbf8cdc2b97f6c2be330dc8bf53f092cbe530a35d7ea8840a546726a",
+        "width": 844,
+        "height": 173
+      },
+      "snapshot": {
+        "path": "output/playwright/r5-installed-two-basis/both-verified-task.yml",
+        "sha256": "59767f62865825db8ae42ddc72231df63b0ad8be6ff10676cdfba4208781e1da"
+      }
+    },
+    "both-verified-authorization": {
+      "title": "Unauthorized payment is refused",
+      "verification": "Verified",
+      "rows": 2,
+      "screen": {
+        "path": "output/playwright/r5-installed-two-basis/both-verified-authorization.png",
+        "sha256": "0d1fd6d0942758cfe6a603cc05431783066c802eba08b15a5967fd47ece75707",
+        "width": 844,
+        "height": 173
+      },
+      "snapshot": {
+        "path": "output/playwright/r5-installed-two-basis/both-verified-authorization.yml",
+        "sha256": "558685fccf86369e6a81ab88b7c9fd12b78bdec47b2dda6bc8b178fcb587552b"
+      }
+    },
+    "auth-failed-task": {
+      "title": "Payment form displays the amount",
+      "verification": "Verified",
+      "rows": 2,
+      "screen": {
+        "path": "output/playwright/r5-installed-two-basis/auth-failed-task.png",
+        "sha256": "a2472479dbf8cdc2b97f6c2be330dc8bf53f092cbe530a35d7ea8840a546726a",
+        "width": 844,
+        "height": 173
+      },
+      "snapshot": {
+        "path": "output/playwright/r5-installed-two-basis/auth-failed-task.yml",
+        "sha256": "496d9b83698cf477be25d05ab70e828a39233ddca77755261dd9798d37e5a7ac"
+      }
+    },
+    "auth-failed-authorization": {
+      "title": "Unauthorized payment is refused",
+      "verification": "Failed",
+      "rows": 2,
+      "screen": {
+        "path": "output/playwright/r5-installed-two-basis/auth-failed-authorization.png",
+        "sha256": "73ca67523d38c90d331af5daf363eb485064e76c536251a07ad99790025aa9be",
+        "width": 844,
+        "height": 220
+      },
+      "snapshot": {
+        "path": "output/playwright/r5-installed-two-basis/auth-failed-authorization.yml",
+        "sha256": "2c1623d23483126dee3d929080df9216108aa751d7ab22219a9c847fbb3804be"
+      }
+    }
+  },
+  "original_operator_store_used": false,
+  "initial_fixture_correction": {
+    "scope": "The original synthetic storage copy lacked required titles in test scenarios and a board graph binding. The corrected copies carry valid titles before evidence issuance and initialize the existing board with the installed CLI.",
+    "first_probe": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-two-basis/source-fixture.json",
+      "sha256": "8acc7341c15899dd879d8643cc988298d07a1f8748c1f93538ea3c750ece6488"
+    }
+  },
+  "pinned_operator_journey": "pending"
+}

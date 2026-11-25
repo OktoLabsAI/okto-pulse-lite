@@ -643,6 +643,18 @@
       "output/playwright/r5-card-collaboration/lite/mobile-dependencies.png",
       "output/playwright/r5-card-collaboration/lite/mobile-qa.png",
       "output/playwright/r5-card-collaboration/lite/mobile-references.png"
+    ],
+    "output/playwright/r5-installed-two-basis/auth-failed-authorization.png": [
+      "output/playwright/r5-installed-two-basis/auth-failed-authorization.png"
+    ],
+    "output/playwright/r5-installed-two-basis/auth-failed-task.png": [
+      "output/playwright/r5-installed-two-basis/auth-failed-task.png"
+    ],
+    "output/playwright/r5-installed-two-basis/both-verified-authorization.png": [
+      "output/playwright/r5-installed-two-basis/both-verified-authorization.png"
+    ],
+    "output/playwright/r5-installed-two-basis/both-verified-task.png": [
+      "output/playwright/r5-installed-two-basis/both-verified-task.png"
     ]
   },
   "screenshots": {
@@ -3025,6 +3037,26 @@
       "sha256": "c1e2e6a6fb3113de2d233d0b0ce66a1fcc0da84c156018005eed94b3ef0a1a83",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-installed-two-basis/auth-failed-authorization.png": {
+      "sha256": "73ca67523d38c90d331af5daf363eb485064e76c536251a07ad99790025aa9be",
+      "width": 844,
+      "height": 220
+    },
+    "output/playwright/r5-installed-two-basis/auth-failed-task.png": {
+      "sha256": "a2472479dbf8cdc2b97f6c2be330dc8bf53f092cbe530a35d7ea8840a546726a",
+      "width": 844,
+      "height": 173
+    },
+    "output/playwright/r5-installed-two-basis/both-verified-authorization.png": {
+      "sha256": "0d1fd6d0942758cfe6a603cc05431783066c802eba08b15a5967fd47ece75707",
+      "width": 844,
+      "height": 173
+    },
+    "output/playwright/r5-installed-two-basis/both-verified-task.png": {
+      "sha256": "a2472479dbf8cdc2b97f6c2be330dc8bf53f092cbe530a35d7ea8840a546726a",
+      "width": 844,
+      "height": 173
     }
   }
 }

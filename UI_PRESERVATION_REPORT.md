@@ -583,3 +583,14 @@ entrypoint. All 27 inventoried diagram modules match after resolving
 the generated asset names. The installed HTTP check matched the bundled
 module bytes in both editions.
 [Packaged resources](inventory/r5-packaged-diagram-resources.json).
+
+Chromium opened the same two Card requirement matrices in two copies of the
+installed Lite home. Both Cards showed two Verified rows in the first copy.
+In the second copy, both Authorization rows showed Failed with the recovery
+instruction. Both Payment rows stayed Verified. The same native titles and
+verification states were read through the Spec and scoped Card REST projections.
+[Payment verified](output/playwright/r5-installed-two-basis/both-verified-task.png) ·
+[Authorization verified](output/playwright/r5-installed-two-basis/both-verified-authorization.png) ·
+[Payment after the independent failure](output/playwright/r5-installed-two-basis/auth-failed-task.png) ·
+[Authorization failure](output/playwright/r5-installed-two-basis/auth-failed-authorization.png) ·
+[Installed two-basis evidence](inventory/r5-installed-two-basis-readback.json).
