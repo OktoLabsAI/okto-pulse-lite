@@ -1,0 +1,435 @@
+{
+  "scope": "Comments, Q&A, dependencies, references and activity in the installed Card modal on desktop and mobile.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_source_checked": "1a85059bdb54a2698cf9993f429ad49d48f1a530",
+  "lite_build_commit": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+  "source_equivalence": {
+    "command": "git diff --name-only 03b944ee8a62f633e8444f75e9a99a903565afd1..1a85059bdb54a2698cf9993f429ad49d48f1a530 -- src frontend pyproject.toml README.md",
+    "changed_paths": []
+  },
+  "wheels": {
+    "baseline": [
+      {
+        "filename": "okto_pulse-0.4.3-py3-none-any.whl",
+        "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+      },
+      {
+        "filename": "okto_pulse_core-0.4.3-py3-none-any.whl",
+        "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      }
+    ],
+    "lite": {
+      "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f838a08b89f4862ee38a4f72046fabb41128d013940fb0a8ac3d41d1f94d5d84"
+    },
+    "baseline_provenance": "inventory/r5-flow-health-policy-verification.json",
+    "lite_provenance": "inventory/r5-review-validation-and-settings-verification.json"
+  },
+  "runtime": "Windows, Chromium via Playwright CLI 0.1.25, separate loopback servers and disposable SQLite homes. The REST fixture checked each frontend asset against the corresponding installed file.",
+  "fixture_policy": "Self-answering was enabled on both fixture Boards. The tagged Board was explicitly enabled after its default denied an initial self-answer. The denial is present in its Activity.",
+  "fixture_code": [
+    {
+      "path": "D:/tmp/r5-card-collaboration-pair/seed.py",
+      "sha256": "4c5d5230f86a7362f712d036d49c2e27c1486452705ed21d6f5a7f61ae88a590"
+    },
+    {
+      "path": "D:/tmp/r5-card-collaboration-pair/complete_seed.py",
+      "sha256": "b6da573453ea892b7a624f6961bff7aa3b573c317c57396d1bda7175d6089392"
+    },
+    {
+      "path": "D:/tmp/r5-card-collaboration-pair/serve.py",
+      "sha256": "0c73899465bc5f58e1ad620923c1755ce100b55ae5f12403a1373128e39ff42e"
+    }
+  ],
+  "runs": {
+    "baseline": {
+      "fixture": {
+        "board_id": "2fce07f3-65e0-4507-8234-2235ad4d3dd0",
+        "card_id": "52954328-e01a-5eeb-96ac-94a2439f9b73",
+        "dependency_id": "802436f3-fae0-596c-858f-d73c2481c3d4",
+        "self_answering_enabled": true,
+        "packaged_entry_assets": [
+          "/assets/array-BifhSqXX.js",
+          "/assets/chunk-3OPIFGDE-BXDUXTe8.js",
+          "/assets/chunk-5ZQYHXKU-D0E2hIGz.js",
+          "/assets/chunk-BSJP7CBP-ixL7P0PJ.js",
+          "/assets/chunk-CSCIHK7Q-DlaI-3Hx.js",
+          "/assets/chunk-L5ZTLDWV-C9FD4JxW.js",
+          "/assets/chunk-NZK2D7GU-BEs8jJr4.js",
+          "/assets/chunk-O5CBEL6O-DJQds4QX.js",
+          "/assets/dist-Beqw4fXJ.js",
+          "/assets/index-ChlOiHX9.css",
+          "/assets/index-gtAlzE4A.js",
+          "/assets/line-CIOEpePV.js",
+          "/assets/path-BWPyau1x.js",
+          "/assets/pulse-icon-DpkC5foU.svg",
+          "/assets/rough.esm-CSKSodPl.js",
+          "/assets/src-BKR-Ap-5.js"
+        ]
+      },
+      "comments": [
+        "Use the published release note.",
+        "The wording is ready for review."
+      ],
+      "questions_and_answers": [
+        {
+          "question": "Which note should be reviewed?",
+          "answer": "Review the release note."
+        },
+        {
+          "question": "Who will check the last revision?",
+          "answer": "The release reviewer."
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "802436f3-fae0-596c-858f-d73c2481c3d4",
+          "title": "Prepare the release note",
+          "status": "not_started"
+        }
+      ],
+      "activity_actions": [
+        "question_answered",
+        "question_added",
+        "comment_added",
+        "question_answered",
+        "comment_added",
+        "question_added",
+        "qa_self_answer_denied",
+        "card_created"
+      ],
+      "mobile_keyboard": {
+        "arrow_right": "Focus moved from the selected Q&A tab to Comments.",
+        "enter": "Comments selected.",
+        "escape": "Card closed and its Kanban tile remained visible."
+      },
+      "snapshots_and_readback": [
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/fixture.json",
+          "sha256": "f02ed9d01c9a76ad56a443c66b9a940d46ea1fad4ebc8cff1a5f39a27d26abea"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/readback.json",
+          "sha256": "a97481ca52ba22026c8cef544ab3e966573e3a784038363bafac942b36951093"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/desktop-activity.txt",
+          "sha256": "f7d3cfb7399a377f1b0325e549d91377149a3ea7fc6aca4982f8034c3aa15e82"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/desktop-comments.txt",
+          "sha256": "faba84a1d7a5e0cff3494b3bc42cc6581a0f3613dcf0702600ecd922cd9e7ebf"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/desktop-dependencies.txt",
+          "sha256": "711ed17bc6cef5e435c0121c14eefd3f2897dffb593a19a3768afca6d41a91b1"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/desktop-qa.txt",
+          "sha256": "8313e0c93fd279fd2657cb0c5c6b6d9063c88036a998265797a8e0091276f32a"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/desktop-references.txt",
+          "sha256": "b3987e6b9a19d7e7c764016013a44d34fa202ce4ff96ae717979227b5295f16c"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-activity.txt",
+          "sha256": "12ff33f627af99278c84ab83754839e52567267c3fc33c88cd5d058f39d6432a"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-comments.txt",
+          "sha256": "f034c4e853002a58437b9c922955e9af6714c640c165bdb0bd58f01284e464a7"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-dependencies.txt",
+          "sha256": "6a513f21a6db2b9092cf7c96f3a9e9ab0dde40a0771c7db5d55854a436c4097e"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-qa.txt",
+          "sha256": "226dd7ef3df676cb118e95fdadf2b5210cb30a42c91ead87e080602a0cc0856b"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-references.txt",
+          "sha256": "ba94b5e174abffa4f5a2be497e6a1717116dd7fe26faaa72dfd7850ec26e6c49"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-keyboard.txt",
+          "sha256": "6ae175fac64e539a99dd99a03c60a6200fde1af943092731eddaabff59c42887"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/baseline/mobile-escape.txt",
+          "sha256": "dcd9f2303cc47253357d59126c1ff5a6621fa85a970d7dce8364dba5a0a8e296"
+        }
+      ]
+    },
+    "lite": {
+      "fixture": {
+        "board_id": "7dbb5368-dee4-41da-8b9c-503747eec941",
+        "card_id": "4b0cd307-511f-55fc-913c-14cfd6c9a7cd",
+        "dependency_id": "7062e386-2a4e-5768-884c-5786153f9b86",
+        "self_answering_enabled": true,
+        "packaged_entry_assets": [
+          "/assets/array-BifhSqXX.js",
+          "/assets/chunk-3OPIFGDE-BXDUXTe8.js",
+          "/assets/chunk-5ZQYHXKU-D0E2hIGz.js",
+          "/assets/chunk-BSJP7CBP-ixL7P0PJ.js",
+          "/assets/chunk-CSCIHK7Q-DlaI-3Hx.js",
+          "/assets/chunk-L5ZTLDWV-C9FD4JxW.js",
+          "/assets/chunk-NZK2D7GU-BEs8jJr4.js",
+          "/assets/chunk-O5CBEL6O-DJQds4QX.js",
+          "/assets/dist-Beqw4fXJ.js",
+          "/assets/index-DF3vOeLB.js",
+          "/assets/index-DeVqBc2b.css",
+          "/assets/line-CIOEpePV.js",
+          "/assets/path-BWPyau1x.js",
+          "/assets/pulse-icon-DpkC5foU.svg",
+          "/assets/rough.esm-CSKSodPl.js",
+          "/assets/src-BKR-Ap-5.js"
+        ]
+      },
+      "comments": [
+        "Use the published release note.",
+        "The wording is ready for review."
+      ],
+      "questions_and_answers": [
+        {
+          "question": "Which note should be reviewed?",
+          "answer": "Review the release note."
+        },
+        {
+          "question": "Who will check the last revision?",
+          "answer": "The release reviewer."
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "7062e386-2a4e-5768-884c-5786153f9b86",
+          "title": "Prepare the release note",
+          "status": "not_started"
+        }
+      ],
+      "activity_actions": [
+        "question_answered",
+        "question_added",
+        "comment_added",
+        "comment_added",
+        "question_added",
+        "question_answered",
+        "card_created"
+      ],
+      "mobile_keyboard": {
+        "arrow_right": "Focus moved from the selected Q&A tab to Comments.",
+        "enter": "Comments selected.",
+        "escape": "Card closed and its Kanban tile remained visible."
+      },
+      "snapshots_and_readback": [
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/fixture.json",
+          "sha256": "47cda90793dc747469d1dfca75ed57425e1a28b1d830d3646ba7a4b9b369ca71"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/readback.json",
+          "sha256": "aa23e6e5c8db492d75a13f6dfe22789cfaac8478b857722bf46d9a3b0daa80ab"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/desktop-activity.txt",
+          "sha256": "97c2f9283594cb1aba6c932cdd011a458be30c9f58bedae92913aa5fae9b4dac"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/desktop-comments.txt",
+          "sha256": "bb52330ebecb22d5522b54af909aa85bc1cd263895705bb681d44580722162a9"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/desktop-dependencies.txt",
+          "sha256": "4f24d8a33eb2d73599c7170c2e9d5f839471ed73c802ad26898d1d9f985da32f"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/desktop-qa.txt",
+          "sha256": "fb36e9b9b2d0fd77ff9703744dfdb0f24e85935a86fac11a81940f4b1543ee59"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/desktop-references.txt",
+          "sha256": "4ea2da0ee6ab5498e83a921eddb0d6c9e5e1aefa9123dc6c58c85672c5b2bd17"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-activity.txt",
+          "sha256": "d514006b601f2d43f6463527b13596a6c7def9996378679050519c0b469fa659"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-comments.txt",
+          "sha256": "c4ab2a1a8db156da7fc1c551a2602cb54dffae04f77a92a180966b6f09fd23b2"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-dependencies.txt",
+          "sha256": "77ea757ac6e9012ec24951e653d75fe9ab1a4c3ef21d1a7257c284d8d4db25df"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-qa.txt",
+          "sha256": "773a8d7c2ce4dbdfbffafa9fa16f6ccaddc8f4272663c879aff2fa3313cb64c4"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-references.txt",
+          "sha256": "d31b90845040fb1c23161cef1af8c07b18b6af6b7e1676de6d54a6bbdd6f6832"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-keyboard.txt",
+          "sha256": "a606957b0aade85fbcf3e88c941a3bf7094669c00d1a16c267417a911457deda"
+        },
+        {
+          "path": "D:/tmp/r5-card-collaboration-pair/lite/mobile-escape.txt",
+          "sha256": "1a117a4ea85fc14cf439a9298e12ea2cabdb0420efb8975a8c5c0b649c3cb734"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "pairs": [
+      {
+        "image": "desktop-activity.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 15444,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.011171875
+      },
+      {
+        "image": "desktop-comments.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 439,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.0003175636574074074
+      },
+      {
+        "image": "desktop-dependencies.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-qa.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "desktop-references.png",
+        "viewport": [
+          1440,
+          960
+        ],
+        "pixels_changed": 10035,
+        "pixels_total": 1382400,
+        "fraction_changed": 0.0072591145833333336
+      },
+      {
+        "image": "mobile-activity.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 8897,
+        "pixels_total": 329160,
+        "fraction_changed": 0.027029408190545633
+      },
+      {
+        "image": "mobile-comments.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 46,
+        "pixels_total": 329160,
+        "fraction_changed": 0.00013974966581601652
+      },
+      {
+        "image": "mobile-dependencies.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-qa.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 0,
+        "pixels_total": 329160,
+        "fraction_changed": 0.0
+      },
+      {
+        "image": "mobile-references.png",
+        "viewport": [
+          390,
+          844
+        ],
+        "pixels_changed": 9358,
+        "pixels_total": 329160,
+        "fraction_changed": 0.02842994288491919
+      }
+    ],
+    "unpaired_baseline": [],
+    "scope": "Raw screenshot differences, including data, transient notices and rendering variation."
+  },
+  "comparison_notes": [
+    "Pixels were compared without masking.",
+    "Comments contain edition-local timestamps. Activity contains edition-local timestamps and events, including the tagged fixture denial.",
+    "Both References panels show the parent Spec and Open graph. Lite also shows Reference gate and the resolved-reference explanation."
+  ],
+  "image_sha256": {
+    "output/playwright/r5-card-collaboration/baseline/desktop-activity.png": "3cc2514c9ae985accd2f489b978bda1593959dcbb4f652ed2b913e78cd8a890c",
+    "output/playwright/r5-card-collaboration/baseline/desktop-comments.png": "26aebc55c08b2343b6db7eda87e360d5e70b392739359def4356c9a6ccb2519b",
+    "output/playwright/r5-card-collaboration/baseline/desktop-dependencies.png": "10b7f081e7f59623aeb5a576d41c6522110f03cee22958c6eb17600910cf2af9",
+    "output/playwright/r5-card-collaboration/baseline/desktop-qa.png": "d8912eb8ca2b0f6219b957da6a15fd3bcfafb82244efa3a6bea9c67ad0f59d55",
+    "output/playwright/r5-card-collaboration/baseline/desktop-references.png": "cd111a90f9684030a4a718dc056632dfbda70e3e3da7928b8568ded657cdf3f9",
+    "output/playwright/r5-card-collaboration/baseline/mobile-activity.png": "3529708578c75bc0a01a6bdeb1a84edcbb711e8a1a88a1b9b2c6d8a00dc37f99",
+    "output/playwright/r5-card-collaboration/baseline/mobile-comments.png": "cf1b0619a4f0e6b34e10ff94bb533654bdbfafbb575a011ea42c9d341a90e5f2",
+    "output/playwright/r5-card-collaboration/baseline/mobile-dependencies.png": "8a513946b03a4c163e100f2a72d5834a84ec2a47d5660c131a01a9658efc219e",
+    "output/playwright/r5-card-collaboration/baseline/mobile-qa.png": "4639f5abd7abb9b618137b4f08b3adb6d34d0a2325b55a506835d3f5c6736029",
+    "output/playwright/r5-card-collaboration/baseline/mobile-references.png": "f127ffcc15b8970aff82f0a014c8434efbd8fec144367ffbe1aea60c7a46a854",
+    "output/playwright/r5-card-collaboration/lite/desktop-activity.png": "009856c4b8c5f6e73674b94875a5accc47f94ef819e50c8e0be91090ec18d772",
+    "output/playwright/r5-card-collaboration/lite/desktop-comments.png": "23a22249a1027e7ca7cf0d3fdc857d6432311d511bf7cabd02ec37c38e9b4cef",
+    "output/playwright/r5-card-collaboration/lite/desktop-dependencies.png": "10b7f081e7f59623aeb5a576d41c6522110f03cee22958c6eb17600910cf2af9",
+    "output/playwright/r5-card-collaboration/lite/desktop-qa.png": "d8912eb8ca2b0f6219b957da6a15fd3bcfafb82244efa3a6bea9c67ad0f59d55",
+    "output/playwright/r5-card-collaboration/lite/desktop-references.png": "5abd95a55c6f27b9527932f9627c31ab12061f33bd5e2d30ddddbe2a46dff257",
+    "output/playwright/r5-card-collaboration/lite/mobile-activity.png": "1fd30d0b318753f7c5098800a92d70553b36ac2c55acaf02d14f76815abcb74f",
+    "output/playwright/r5-card-collaboration/lite/mobile-comments.png": "9e8a9e8233f18a31b745e94090354bad34c08c086618a3e16f8fdea85a6fcab4",
+    "output/playwright/r5-card-collaboration/lite/mobile-dependencies.png": "8a513946b03a4c163e100f2a72d5834a84ec2a47d5660c131a01a9658efc219e",
+    "output/playwright/r5-card-collaboration/lite/mobile-qa.png": "4639f5abd7abb9b618137b4f08b3adb6d34d0a2325b55a506835d3f5c6736029",
+    "output/playwright/r5-card-collaboration/lite/mobile-references.png": "c1e2e6a6fb3113de2d233d0b0ce66a1fcc0da84c156018005eed94b3ef0a1a83"
+  },
+  "open_help_content_issue": {
+    "source": "frontend/src/components/guided-help/registry.ts",
+    "policy": [
+      "M13",
+      "R02",
+      "A49"
+    ],
+    "observed_copy": "Normal tasks move to validation with execution evidence before another reviewer approves them.",
+    "evidence": {
+      "path": "D:/tmp/r5-card-collaboration-pair/lite/tasks.txt",
+      "sha256": "0611a4dc5769ec56e5738e6659ad174429624beaa7621f44edc05af316b3d164"
+    },
+    "issue": "Lite allows the execution author to review under the active Board policy. The Tasks guide still describes a separate reviewer as mandatory."
+  }
+}

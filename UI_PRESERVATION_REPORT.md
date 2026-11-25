@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 456 PNGs referenced by the 81 screenshot links in
+The Git tree contains all 476 PNGs referenced by the 83 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -564,6 +564,19 @@ at 1440 by 960 and both mobile captures match pixel for pixel.
 [Tagged captures](output/playwright/r5-flow-health-policy/baseline) and
 [Lite captures](output/playwright/r5-flow-health-policy/lite).
 [Installed policy evidence](inventory/r5-flow-health-policy-verification.json).
+
+The installed Card modal opened Comments, Q&A, Dependencies, References and
+Activity in both editions. A comment, question and answer submitted through
+Chromium were read back through REST along with the linked Card and activity
+events. At 390 × 844, Arrow Right moved focus from Q&A to Comments, Enter
+selected Comments and Escape closed the Card in both editions. Q&A and
+Dependencies match pixel for pixel at 1440 × 960 and 390 × 844. Comments
+and Activity include capture-specific timestamps and events. Both References
+panels show the parent Spec and Open graph. Lite also shows the Reference gate.
+The pixel comparison used all pixels in each capture.
+[Tagged captures](output/playwright/r5-card-collaboration/baseline) ·
+[Lite captures](output/playwright/r5-card-collaboration/lite) ·
+[Card collaboration verification](inventory/r5-card-collaboration-visual-verification.json).
 
 The packaged diagram comparison follows module imports from each HTML
 entrypoint. All 27 inventoried diagram modules match after resolving

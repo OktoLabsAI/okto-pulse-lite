@@ -619,6 +619,30 @@
       "output/playwright/r5-flow-health-policy/lite/desktop-saved.png",
       "output/playwright/r5-flow-health-policy/lite/mobile-restarted.png",
       "output/playwright/r5-flow-health-policy/lite/mobile-restored.png"
+    ],
+    "output/playwright/r5-card-collaboration/baseline": [
+      "output/playwright/r5-card-collaboration/baseline/desktop-activity.png",
+      "output/playwright/r5-card-collaboration/baseline/desktop-comments.png",
+      "output/playwright/r5-card-collaboration/baseline/desktop-dependencies.png",
+      "output/playwright/r5-card-collaboration/baseline/desktop-qa.png",
+      "output/playwright/r5-card-collaboration/baseline/desktop-references.png",
+      "output/playwright/r5-card-collaboration/baseline/mobile-activity.png",
+      "output/playwright/r5-card-collaboration/baseline/mobile-comments.png",
+      "output/playwright/r5-card-collaboration/baseline/mobile-dependencies.png",
+      "output/playwright/r5-card-collaboration/baseline/mobile-qa.png",
+      "output/playwright/r5-card-collaboration/baseline/mobile-references.png"
+    ],
+    "output/playwright/r5-card-collaboration/lite": [
+      "output/playwright/r5-card-collaboration/lite/desktop-activity.png",
+      "output/playwright/r5-card-collaboration/lite/desktop-comments.png",
+      "output/playwright/r5-card-collaboration/lite/desktop-dependencies.png",
+      "output/playwright/r5-card-collaboration/lite/desktop-qa.png",
+      "output/playwright/r5-card-collaboration/lite/desktop-references.png",
+      "output/playwright/r5-card-collaboration/lite/mobile-activity.png",
+      "output/playwright/r5-card-collaboration/lite/mobile-comments.png",
+      "output/playwright/r5-card-collaboration/lite/mobile-dependencies.png",
+      "output/playwright/r5-card-collaboration/lite/mobile-qa.png",
+      "output/playwright/r5-card-collaboration/lite/mobile-references.png"
     ]
   },
   "screenshots": {
@@ -2899,6 +2923,106 @@
     },
     "output/playwright/r5-flow-health-policy/lite/mobile-restored.png": {
       "sha256": "f0e1eddaf2c95ff62aec277f08c13803bfc91d4f164cf13194a1a8898d6fc03e",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/baseline/desktop-activity.png": {
+      "sha256": "3cc2514c9ae985accd2f489b978bda1593959dcbb4f652ed2b913e78cd8a890c",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/baseline/desktop-comments.png": {
+      "sha256": "26aebc55c08b2343b6db7eda87e360d5e70b392739359def4356c9a6ccb2519b",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/baseline/desktop-dependencies.png": {
+      "sha256": "10b7f081e7f59623aeb5a576d41c6522110f03cee22958c6eb17600910cf2af9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/baseline/desktop-qa.png": {
+      "sha256": "d8912eb8ca2b0f6219b957da6a15fd3bcfafb82244efa3a6bea9c67ad0f59d55",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/baseline/desktop-references.png": {
+      "sha256": "cd111a90f9684030a4a718dc056632dfbda70e3e3da7928b8568ded657cdf3f9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/baseline/mobile-activity.png": {
+      "sha256": "3529708578c75bc0a01a6bdeb1a84edcbb711e8a1a88a1b9b2c6d8a00dc37f99",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/baseline/mobile-comments.png": {
+      "sha256": "cf1b0619a4f0e6b34e10ff94bb533654bdbfafbb575a011ea42c9d341a90e5f2",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/baseline/mobile-dependencies.png": {
+      "sha256": "8a513946b03a4c163e100f2a72d5834a84ec2a47d5660c131a01a9658efc219e",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/baseline/mobile-qa.png": {
+      "sha256": "4639f5abd7abb9b618137b4f08b3adb6d34d0a2325b55a506835d3f5c6736029",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/baseline/mobile-references.png": {
+      "sha256": "f127ffcc15b8970aff82f0a014c8434efbd8fec144367ffbe1aea60c7a46a854",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/lite/desktop-activity.png": {
+      "sha256": "009856c4b8c5f6e73674b94875a5accc47f94ef819e50c8e0be91090ec18d772",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/lite/desktop-comments.png": {
+      "sha256": "23a22249a1027e7ca7cf0d3fdc857d6432311d511bf7cabd02ec37c38e9b4cef",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/lite/desktop-dependencies.png": {
+      "sha256": "10b7f081e7f59623aeb5a576d41c6522110f03cee22958c6eb17600910cf2af9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/lite/desktop-qa.png": {
+      "sha256": "d8912eb8ca2b0f6219b957da6a15fd3bcfafb82244efa3a6bea9c67ad0f59d55",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/lite/desktop-references.png": {
+      "sha256": "5abd95a55c6f27b9527932f9627c31ab12061f33bd5e2d30ddddbe2a46dff257",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-card-collaboration/lite/mobile-activity.png": {
+      "sha256": "1fd30d0b318753f7c5098800a92d70553b36ac2c55acaf02d14f76815abcb74f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/lite/mobile-comments.png": {
+      "sha256": "9e8a9e8233f18a31b745e94090354bad34c08c086618a3e16f8fdea85a6fcab4",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/lite/mobile-dependencies.png": {
+      "sha256": "8a513946b03a4c163e100f2a72d5834a84ec2a47d5660c131a01a9658efc219e",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/lite/mobile-qa.png": {
+      "sha256": "4639f5abd7abb9b618137b4f08b3adb6d34d0a2325b55a506835d3f5c6736029",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-card-collaboration/lite/mobile-references.png": {
+      "sha256": "c1e2e6a6fb3113de2d233d0b0ce66a1fcc0da84c156018005eed94b3ef0a1a83",
       "width": 390,
       "height": 844
     }

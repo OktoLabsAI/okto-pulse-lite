@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "ce333b4e06f72abb728670c330790e38ffad9006",
+  "candidate_for_test_source_comparison": "1a85059bdb54a2698cf9993f429ad49d48f1a530",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "d2f700396cc7491c41f346c447179f9894e9ed76cd8355475366a1af412c2e4e",
+  "results_sha256": "725c78059fcebd8eff7d541a5552b21168af55a2a044f656f141fadde615b862",
   "runs": {
     "core": {
       "edition": "core",
@@ -1459,6 +1459,55 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-ce333b4e-postgresql-repeatable-read/pytest.log",
           "sha256": "2ae2a2cc36a589f3f38b98f28faf53270760d833786724cdf6bab0c9fec16ca3"
+        }
+      }
+    },
+    "core-1a85059b-retained-evidence-and-refinement": {
+      "edition": "core",
+      "source_commit": "1a85059bdb54a2698cf9993f429ad49d48f1a530",
+      "source_test_files": {
+        "upstream/core/tests/test_evidence_v2_gate_integration.py": {
+          "sha256_lf": "1553a55a7de2b856e2520a72e1ed22c783c4a72fb6be1c9ba5567d6f4105f63d",
+          "git_blob": "83e86244fc3c642c32d4ffe1587230b3c8e55c81"
+        },
+        "upstream/core/tests/test_story_refinement_rest_regressions.py": {
+          "sha256_lf": "eaf2e1258fb0713820532286808a8684e0db43d9eed7eef5a43c99a0b58b08d3",
+          "git_blob": "0861241a96e07e2c404d5db331c660de3a59e694"
+        }
+      },
+      "junit_records": 3,
+      "outcomes": {
+        "passed": 1,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/selection.json",
+          "sha256": "6bcd33a95b8a08831b2d42e420b7eed11396a950030318a40d432e33fe362151"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/collected.json",
+          "sha256": "64a978dfa6d19678ba1ac8df7dd8fcd98dffc3e1cc2c16fb5ef262837013afcc"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/exit.json",
+          "sha256": "45dd3eb6046b4c01b24d90f66200c98f3f966128f9baea6bb00f7ebae95b5b99"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/junit.xml",
+          "sha256": "37cdcb7ed6d7383c19fb3205de1250fe5f076a36534b964fe994cb4a03bba882"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-1a85059b-retained-evidence-and-refinement/pytest.log",
+          "sha256": "653b6af53360f5514a46bdd07550da4eeb5a123e24d19862659054c07f805627"
         }
       }
     }

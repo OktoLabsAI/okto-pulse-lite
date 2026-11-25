@@ -3372,6 +3372,22 @@ The inventory has 46 pinned test declarations and 639 total entries
 awaiting evidence links.
 [Recovery, policy and catalog evidence](inventory/r5-retained-recovery-policy-and-catalog.json).
 
+The installed Card comparison adds ten desktop and mobile screenshot pairs.
+Both editions saved a comment, question and answer, exposed the linked Card
+and Activity through REST, and supported keyboard tab selection and dismissal
+on mobile. Four capture pairs match pixel for pixel. The Lite Tasks guide in
+this package still describes a separate reviewer as mandatory, although the
+Lite review policy allows the execution author to review under the Board rules.
+[Card collaboration evidence](inventory/r5-card-collaboration-visual-verification.json).
+
+The retained rich Refinement creation test passed on Core. Two retained
+Evidence V2 tests failed with `verification_currentness_unavailable` during
+scenario status updates. Their fixtures register the evidence write verifier
+and lack the currentness store required by that path. The inventory now has
+45 pinned test declarations and 634 total entries awaiting evidence links.
+The acceptance count remains 82 of 92.
+[Retained test rechecks](inventory/r5-retained-pytest-rechecks.json).
+
 
 
 
