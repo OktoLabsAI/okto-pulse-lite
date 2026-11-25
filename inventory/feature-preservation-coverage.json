@@ -95592,7 +95592,10 @@
     },
     "test_baseline:community:tests/test_release_artifact_gate.py#test_fresh_wheels_install_and_serve_from_isolated_venv": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-current-installed-wheel-smoke.json"
+      ]
     },
     "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog": {
       "disposition": "MODIFY",

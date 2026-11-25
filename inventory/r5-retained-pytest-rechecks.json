@@ -1,7 +1,7 @@
 {
   "candidate_for_test_source_comparison": "8b99c079039144e865afba838ab83cbe0661fb3f",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "622c80950c71f37df6d2868c1445929a377d860f54b90b640e0db6836dffd7dc",
+  "results_sha256": "b3ecdc734d36e9db9c3b637f47c59b65ede278ab11495d11d0bf1cba30bd8ba6",
   "runs": {
     "core": {
       "edition": "core",
@@ -1902,6 +1902,52 @@
           "sha256": "2fc77dcc584d20cd6489da181a7e35e9e77a95739649d751ec62b81053ff1b28"
         }
       }
+    },
+    "community-39eb5284-unified-release-build-checkout": {
+      "edition": "community",
+      "source_commit": "39eb5284a99eba8366d17926ffa3d963a87b37b5",
+      "source_test_files": {
+        "tests/test_release_artifact_gate.py": {
+          "git_blob": "ccb17b33acb1828f852dd7b086b9ecafbbe2c029",
+          "sha256_lf": "eb4a5f18cfb56a45a38cf82b9c219a6d6350b3a20fe1ff3a5225d00c1f3d9c32"
+        }
+      },
+      "junit_records": 1,
+      "outcomes": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr/community-39eb5284-unified-release-build-checkout/selection.json",
+          "sha256": "8a3ff7ca3e880f413dbae795ec212e32768df7297dee13cac2d32f5dcc45d076"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr/community-39eb5284-unified-release-build-checkout/collected.json",
+          "sha256": "93b97e9943a752a29dbf75b36390d5132cd2f2d1845016ffa90aa3a28989c514"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr/community-39eb5284-unified-release-build-checkout/exit.json",
+          "sha256": "e9675114b2e72d82dc4753b703608b6c18917c4cb237f0ed937d628df062a57d"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/community-39eb5284-unified-release-build-checkout/junit.xml",
+          "sha256": "b50b9e700af4e61fdc8aef75c05d5a413f050fd516edfa2772593c79a2d36d8d"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr/community-39eb5284-unified-release-build-checkout/pytest.log",
+          "sha256": "847eb6b01a278e970893cf9316af7e23cfc308605a58e3e7e3b3d4522a62d4c1"
+        }
+      },
+      "candidate_for_test_source_comparison": "39eb5284a99eba8366d17926ffa3d963a87b37b5"
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source."

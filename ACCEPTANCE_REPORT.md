@@ -3832,6 +3832,15 @@ The frontend source audit accounted for all 736 pinned paths and checked
 743 retained declarations in changed modules. It found zero removed paths.
 [Current wheel and frontend source checks](inventory/r5-current-installed-wheel-smoke.json).
 
+The pinned installed release gate passed on a fresh Python 3.12 environment
+with the single Lite wheel. It checked wheel and installed bytes, Grafx
+provenance, the native manifests, SQLite startup and recovery, and KG parity
+across five logical families. The installed service passed the exact public
+catalog comparison for 19 MCP tools, 38 schemas and eight guides, and
+successfully restarted from its restored backup. The preservation ledger
+has 549 evidence gaps, including one pinned test declaration.
+[Installed release result](inventory/r5-current-installed-wheel-smoke.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate
