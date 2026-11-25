@@ -38,6 +38,7 @@ from .layer_resolver import (
     LayerResolver,
 )
 from .report import GateException, GateReport, GateStatus, enforce_exception_policy
+from .repository_checkout import core_source_package
 
 #: ``okto_pulse.tools`` is edition-owned and must not ship in the Core package.
 TOOLS_LOC_BASELINE = 0
@@ -160,18 +161,20 @@ class ImportBoundaryGate:
 
     def run(self, gate_input: ImportBoundaryGateInput | None = None) -> GateReport:
         gate_input = gate_input or ImportBoundaryGateInput()
-        root = Path(gate_input.source_root) if gate_input.source_root else Path(__file__).resolve().parents[3]
-        core_root = root / "core" if (root / "core").is_dir() else root / "okto_pulse"
+        core_root = core_source_package(gate_input.source_root)
+        scan_root = core_root.parent if core_root.parent.name == "okto_pulse" else core_root
         violations: list[ImportViolation] = []
         unclassified: set[str] = set()
+        unreadable: list[str] = []
         scanned = 0
-        for path in sorted(core_root.rglob("*.py")) if core_root.exists() else []:
+        for path in sorted(scan_root.rglob("*.py")) if core_root.is_dir() else []:
             if "__pycache__" in path.parts:
                 continue
+            rel = path.relative_to(scan_root.parent).as_posix()
             try:
-                rel = path.relative_to(root).as_posix()
                 tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
             except (OSError, SyntaxError, ValueError):
+                unreadable.append(rel)
                 continue
             scanned += 1
             resolution = self._resolver.resolve(rel)
@@ -185,7 +188,8 @@ class ImportBoundaryGate:
         if gate_input.mode == "bootstrap":
             violations = [self._bootstrap_downgrade(v) for v in violations]
         statuses = [v.status for v in violations]
-        if unclassified:
+        incomplete_scan = not scanned or bool(unreadable)
+        if unclassified or incomplete_scan:
             statuses.append("blocking")
         status = _worst(statuses)
         evidence = {
@@ -196,6 +200,17 @@ class ImportBoundaryGate:
             "scanned_files": scanned,
             "mode": gate_input.mode,
         }
+        if incomplete_scan:
+            evidence.update(
+                error="incomplete_source_scan",
+                source_root=core_root.as_posix(),
+                unreadable_files=unreadable,
+            )
+        remediation = (
+            "Provide a readable Core source tree and repair any files listed in unreadable_files."
+            if incomplete_scan
+            else "Move framework/persistence imports out of pure layers; depend on ports and wire concretes only in the composition root."
+        )
         return GateReport(
             gate_id=self.gate_id,
             subject="core import boundary matrix",
@@ -212,14 +227,10 @@ class ImportBoundaryGate:
             observed_value=(
                 len([v for v in violations if v.status == "blocking"])
                 + len(unclassified)
+                + max(len(unreadable), int(not scanned))
             ),
             expected_value=0,
-            remediation_hint=(
-                "Move framework/persistence imports out of pure layers; depend on "
-                "ports and wire concretes only in the composition root."
-            )
-            if status in ("blocking", "reject")
-            else None,
+            remediation_hint=remediation if status in ("blocking", "reject") else None,
         )
 
     def _scan_file(

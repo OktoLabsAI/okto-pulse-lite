@@ -2,8 +2,8 @@
   "total_inventory": 30565,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26311,
-    "MODIFY": 4251,
+    "KEEP": 26286,
+    "MODIFY": 4276,
     "REMOVE": 3
   },
   "surfaces": {
@@ -5374,7 +5374,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/gates.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py": {
       "disposition": "MODIFY",
@@ -13341,12 +13343,16 @@
       ]
     },
     "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/application/boundary/lifespan_replay.py#LifecycleDelta": {
       "disposition": "KEEP",
@@ -26053,8 +26059,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.__init__": {
       "disposition": "KEEP",
@@ -26063,8 +26071,10 @@
       ]
     },
     "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/design_system.py#_VALID_STATUSES@32": {
       "disposition": "KEEP",
@@ -46833,7 +46843,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/gates.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py": {
       "disposition": "MODIFY",
@@ -53274,7 +53286,8 @@
     "files:core:tests/test_boundary_audit_12.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-rest-boundary-verification.json"
+        "inventory/r5-retained-rest-boundary-verification.json",
+        "inventory/r5-boundary-declaration-review.json"
       ]
     },
     "files:core:tests/test_boundary_wheel_metadata_input.py": {
@@ -62352,8 +62365,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.authenticate_agent_by_api_key": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.list_accessible_board_ids_for_agent": {
       "disposition": "KEEP",
@@ -62392,8 +62407,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.get_effective_permissions": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.get_preset": {
       "disposition": "KEEP",
@@ -62618,12 +62635,16 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access_persisted": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._capacity_snapshot": {
       "disposition": "KEEP",
@@ -62710,8 +62731,10 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#_resolve_readiness_policy": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_design_system.py#CommunitySqlAlchemyDesignSystemStore.add_gate_audit": {
       "disposition": "KEEP",
@@ -63852,8 +63875,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#run_deferred_reconciliation_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/af35_s2_relational_residue_gate.py#AF35S2RelationalResidueReport.as_gate_report": {
       "disposition": "KEEP",
@@ -63982,8 +64007,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._scan": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._scan_tree": {
       "disposition": "KEEP",
@@ -63992,8 +64019,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py#CommunitySettingsParityReport.as_gate_report": {
       "disposition": "KEEP",
@@ -64110,8 +64139,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._is_forbidden_core_edition_import": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._is_type_checking_test": {
       "disposition": "KEEP",
@@ -64150,8 +64181,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportSideEffectSmokeGate._probe": {
       "disposition": "KEEP",
@@ -64178,16 +64211,22 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate._unexpected_runtime_files": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py#GlobalDiscoveryConsumerGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._record_identifier_fragment": {
       "disposition": "KEEP",
@@ -64226,8 +64265,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py#run_mcp_credential_usage_gate": {
       "disposition": "MODIFY",
@@ -64242,8 +64283,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py#run_mcp_runtime_ownership_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py#PackagingOwnershipGate.run": {
       "disposition": "KEEP",
@@ -64264,8 +64307,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py#PersistenceEditionNeutralityGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/port_conformance.py#PortConformanceGate.run": {
       "disposition": "KEEP",
@@ -64376,16 +64421,22 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py#SchedulerControlSymbolGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/singleton_gate.py#AntiSingletonGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py#SourceReadConsumerGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py#StorageBypassGateReport.as_dict": {
       "disposition": "KEEP",
@@ -67787,8 +67838,10 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.__init__": {
       "disposition": "KEEP",
@@ -102930,8 +102983,10 @@
       ]
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-boundary-declaration-review.json"
+      ]
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime": {
       "disposition": "MODIFY",

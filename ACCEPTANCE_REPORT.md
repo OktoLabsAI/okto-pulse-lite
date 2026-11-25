@@ -255,6 +255,21 @@ schema declarations and preserved their required fields. The declaration
 audit still has 43 KEEP differences to review.
 [Lifecycle declaration review](inventory/r5-lifecycle-declaration-review.json).
 
+The boundary review reconciled 24 declarations for packaging, ownership,
+source scanning and authorization. The import gate had accepted the checkout
+root with zero files scanned. It now resolves the Core package from the
+checkout, source directory and package path. All three scanned 900 files.
+The four added regression cases cover both checkout layouts and empty or
+malformed scans. The focused selection passed 251 Pytest cases.
+
+The separate Core wheel test was skipped because R5 builds one Lite
+distribution. The installed ownership command passed against the actual
+Lite wheel, and the manifest gate verified its 46 required resources
+against the wheel RECORD. CI runs the installed ownership command against
+its freshly built wheel. The declaration audit still has 19 KEEP
+differences to review.
+[Boundary and authorization review](inventory/r5-boundary-declaration-review.json).
+
 The CI job now fetches both pinned upstream tags and runs the Git file
 audit in strict mode. A clean shallow checkout fetched both tags and passed
 the inventory and file checks on the committed candidate. Three isolated

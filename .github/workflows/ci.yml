@@ -88,6 +88,8 @@ jobs:
           uv pip sync --require-hashes --python "$installed" "$RUNNER_TEMP/lite-runtime.txt"
           uv pip install --no-deps --python "$installed" "${wheels[0]}"
           uv pip check --python "$installed"
+          "$installed" -I -m core.application.boundary.cli mcp-runtime-ownership \
+            --repo-root "$PWD" --wheel-metadata "${wheels[0]}" --format json
           "$installed" -I -m core.mcp.ska_resource_manifest --check
           "$installed" -I -m core.mcp.ska_tool_manifest --check
           "$installed" -I -m pulse_lite.saas_closure --core-repo "$PWD" \

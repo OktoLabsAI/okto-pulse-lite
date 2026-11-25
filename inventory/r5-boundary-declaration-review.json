@@ -1,0 +1,369 @@
+{
+  "base_product_commit": "96cd9a0721ee0cb887c71266ddd2eaa9ebec2029",
+  "before_import_gate": {
+    "checkout": {
+      "status": "passed",
+      "scanned_source_files": 0
+    },
+    "source_directory": {
+      "status": "passed",
+      "scanned_source_files": 900
+    },
+    "empty": {
+      "status": "passed",
+      "scanned_source_files": 0
+    }
+  },
+  "replayed_gate_reports": {
+    "global_discovery": {
+      "status": "passed",
+      "scanned_source_files": 900,
+      "paths_sha256": "dedbfab8d8cd16d648c3161cd11ec9207e29162288da9406e895bf98205353bf"
+    },
+    "scheduler": {
+      "status": "passed",
+      "scanned_source_files": 900,
+      "paths_sha256": "dedbfab8d8cd16d648c3161cd11ec9207e29162288da9406e895bf98205353bf"
+    },
+    "checkout": {
+      "status": "passed",
+      "scanned_source_files": 900
+    },
+    "source_directory": {
+      "status": "passed",
+      "scanned_source_files": 900
+    },
+    "core_package": {
+      "status": "passed",
+      "scanned_source_files": 900
+    },
+    "empty": {
+      "status": "blocking",
+      "scanned_source_files": 0,
+      "error": "incomplete_source_scan"
+    }
+  },
+  "reviewed_declarations": {
+    "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate": {
+      "authority": "M01",
+      "justification": "Resolve the installed or relocated Core package and preserve the original lifecycle fallback scan paths and findings.",
+      "baseline_blob": "9ff7b4d8d2e4b864936529e9897e2b068bfbd89e",
+      "baseline_line": "60",
+      "candidate_path": "src/core/application/boundary/lifecycle_fallback_gate.py",
+      "candidate_blob": "bc1618eaefb78374d60d5d8537e325ee8b031c36",
+      "candidate_line": "49"
+    },
+    "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run": {
+      "authority": "M01",
+      "justification": "Resolve the installed or relocated Core package and preserve the original lifecycle fallback scan paths and findings.",
+      "baseline_blob": "9ff7b4d8d2e4b864936529e9897e2b068bfbd89e",
+      "baseline_line": "65",
+      "candidate_path": "src/core/application/boundary/lifecycle_fallback_gate.py",
+      "candidate_blob": "bc1618eaefb78374d60d5d8537e325ee8b031c36",
+      "candidate_line": "54"
+    },
+    "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService": {
+      "authority": "M05/M08",
+      "justification": "Add the current-scope completion check to the native readiness preview once the existing lifecycle checks pass.",
+      "baseline_blob": "24d69aecc51e7e6147ce1929bec204312e98f901",
+      "baseline_line": "23",
+      "candidate_path": "src/core/services/delivery_readiness_lifecycle.py",
+      "candidate_blob": "475c66bd4ff41177623b87f29ca40014379a2de0",
+      "candidate_line": "24"
+    },
+    "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate": {
+      "authority": "M05/M08",
+      "justification": "Add the current-scope completion check to the native readiness preview once the existing lifecycle checks pass.",
+      "baseline_blob": "24d69aecc51e7e6147ce1929bec204312e98f901",
+      "baseline_line": "30",
+      "candidate_path": "src/core/services/delivery_readiness_lifecycle.py",
+      "candidate_blob": "475c66bd4ff41177623b87f29ca40014379a2de0",
+      "candidate_line": "31"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.authenticate_agent_by_api_key": {
+      "authority": "M14/R04",
+      "justification": "Allow Lite to verify an active credential without loading legacy role facts. Preserve the default permission-bearing session.",
+      "baseline_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+      "baseline_line": "372",
+      "candidate_path": "src/pulse_lite/adapters/relational_application.py",
+      "candidate_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+      "candidate_line": "378"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.get_effective_permissions": {
+      "authority": "M14/R04",
+      "justification": "Resolve the local operator's explicit permission policy and retain the legacy agent and Board permission path.",
+      "baseline_blob": "00c308bee1af50c295e826dbd8c91740336bcc7a",
+      "baseline_line": "118",
+      "candidate_path": "src/pulse_lite/adapters/relational_application.py",
+      "candidate_blob": "29077e3d49f318c3433037aa0a3c2c03b70b3c17",
+      "candidate_line": "119"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access": {
+      "authority": "M14/R04/K15",
+      "justification": "Resolve local operator readiness permissions independently of agent presets and keep Board membership checks on both read paths.",
+      "baseline_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+      "baseline_line": "484",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_delivery_readiness.py",
+      "candidate_blob": "464d41e73268ff34d66672287d70fe03d650825e",
+      "candidate_line": "489"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access_persisted": {
+      "authority": "M14/R04/K15",
+      "justification": "Resolve local operator readiness permissions independently of agent presets and keep Board membership checks on both read paths.",
+      "baseline_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+      "baseline_line": "535",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_delivery_readiness.py",
+      "candidate_blob": "464d41e73268ff34d66672287d70fe03d650825e",
+      "candidate_line": "539"
+    },
+    "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#_resolve_readiness_policy": {
+      "authority": "M14/R04/K15",
+      "justification": "Resolve local operator readiness permissions independently of agent presets and keep Board membership checks on both read paths.",
+      "baseline_blob": "488f81d9122b09b9044b2d3ac395355babc24f18",
+      "baseline_line": "132",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_delivery_readiness.py",
+      "candidate_blob": "464d41e73268ff34d66672287d70fe03d650825e",
+      "candidate_line": "133"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#run_deferred_reconciliation_gate": {
+      "authority": "M01",
+      "justification": "Find deferred adapter markers beneath either package layout and retain their registered inventory paths.",
+      "baseline_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+      "baseline_line": "767",
+      "candidate_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+      "candidate_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+      "candidate_line": "762"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._scan": {
+      "authority": "M01",
+      "justification": "Scan composition in the installed or relocated package while preserving the owned-provider catalogue and finding keys.",
+      "baseline_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+      "baseline_line": "222",
+      "candidate_path": "src/core/application/boundary/composition_gate.py",
+      "candidate_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+      "candidate_line": "218"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate.run": {
+      "authority": "M01",
+      "justification": "Scan composition in the installed or relocated package while preserving the owned-provider catalogue and finding keys.",
+      "baseline_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+      "baseline_line": "151",
+      "candidate_path": "src/core/application/boundary/composition_gate.py",
+      "candidate_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+      "candidate_line": "148"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._is_forbidden_core_edition_import": {
+      "authority": "M01/R07",
+      "justification": "Use the shared dependency ownership prefixes for both adapter namespaces.",
+      "baseline_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+      "baseline_line": "296",
+      "candidate_path": "src/core/application/boundary/gates.py",
+      "candidate_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+      "candidate_line": "305"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate.run": {
+      "authority": "M01/R07",
+      "justification": "Resolve the Core package from a checkout, source directory or package path and block an empty or unreadable scan.",
+      "baseline_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+      "baseline_line": "163",
+      "candidate_path": "src/core/application/boundary/gates.py",
+      "candidate_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+      "candidate_line": "162"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate._unexpected_runtime_files": {
+      "authority": "M01/R07",
+      "justification": "Accept Core and Lite adapter packages within the unified wheel and retain rejection of unexpected Python files.",
+      "baseline_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+      "baseline_line": "731",
+      "candidate_path": "src/core/application/boundary/gates.py",
+      "candidate_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+      "candidate_line": "761"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate.run": {
+      "authority": "M01/R07",
+      "justification": "Expand declared resource directories and verify the unified wheel manifest and relocated edition-tool count.",
+      "baseline_blob": "1867f2882f1b78a66840d673ccb4348d8da98a89",
+      "baseline_line": "507",
+      "candidate_path": "src/core/application/boundary/gates.py",
+      "candidate_blob": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+      "candidate_line": "516"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py#GlobalDiscoveryConsumerGate.run": {
+      "authority": "M01",
+      "justification": "Resolve Global Discovery consumers from either Core layout and retain the existing audited path labels.",
+      "baseline_blob": "e78e232c77cffc9c0b41587ab52f91de65e26e27",
+      "baseline_line": "61",
+      "candidate_path": "src/core/application/boundary/global_discovery_consumer_gate.py",
+      "candidate_blob": "254aff83d3ac91bb2e6aa44ed64e589282720b74",
+      "candidate_line": "50"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run": {
+      "authority": "M01",
+      "justification": "Resolve the installed or relocated Core package and preserve the original lifecycle fallback scan paths and findings.",
+      "baseline_blob": "9ff7b4d8d2e4b864936529e9897e2b068bfbd89e",
+      "baseline_line": "65",
+      "candidate_path": "src/core/application/boundary/lifecycle_fallback_gate.py",
+      "candidate_blob": "bc1618eaefb78374d60d5d8537e325ee8b031c36",
+      "candidate_line": "54"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py#run_mcp_runtime_ownership_gate": {
+      "authority": "M01/R07",
+      "justification": "Verify the unified distribution's runtime ownership with the Lite ledger and preserve the explicit paired-edition checks.",
+      "baseline_blob": "bd65e9a5c3f990f6e9c2701f9ce41cca9f806ad2",
+      "baseline_line": "245",
+      "candidate_path": "src/core/application/boundary/mcp_runtime_ownership_gate.py",
+      "candidate_blob": "684c20e32d47c851c49cc32af8bcc46196301189",
+      "candidate_line": "277"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py#PersistenceEditionNeutralityGate.run": {
+      "authority": "M01",
+      "justification": "Resolve the Core contracts after relocation and reject a missing persistence scan.",
+      "baseline_blob": "18aa44dc7db6b1fb6391b63acefd6034d8f26814",
+      "baseline_line": "33",
+      "candidate_path": "src/core/application/boundary/persistence_edition_gate.py",
+      "candidate_blob": "5bd912e8c947871aa18c30b95940344cd704df34",
+      "candidate_line": "34"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py#SchedulerControlSymbolGate.run": {
+      "authority": "M01",
+      "justification": "Preserve stable path labels in the relocated scheduler control scan.",
+      "baseline_blob": "d210a666536fc740a1a0314319f9b7587644e51a",
+      "baseline_line": "52",
+      "candidate_path": "src/core/application/boundary/scheduler_control_symbol_gate.py",
+      "candidate_blob": "258d69b15d387780055ff96bf744db4f2b03c2bc",
+      "candidate_line": "53"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/singleton_gate.py#AntiSingletonGate.run": {
+      "authority": "M01/R07",
+      "justification": "Recognize both package layouts and stop on an empty, incomplete or unreadable singleton scan.",
+      "baseline_blob": "10e668be76b131b1f218948938f005dcfe19917e",
+      "baseline_line": "312",
+      "candidate_path": "src/core/application/boundary/singleton_gate.py",
+      "candidate_blob": "2bd6dd5431b0db3aa9dc0e723d5b7f5f555766dd",
+      "candidate_line": "312"
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py#SourceReadConsumerGate.run": {
+      "authority": "M01",
+      "justification": "Resolve the Core source-reader consumers in either layout and preserve their finding keys.",
+      "baseline_blob": "01b860df952fe82de62f29b56b4bda44470751dc",
+      "baseline_line": "94",
+      "candidate_path": "src/core/application/boundary/source_read_consumer_gate.py",
+      "candidate_blob": "392deef297908788e887f5791d3bbaf6f15b8b90",
+      "candidate_line": "70"
+    },
+    "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate": {
+      "authority": "M05/M08",
+      "justification": "Add the current-scope completion check to the native readiness preview once the existing lifecycle checks pass.",
+      "baseline_blob": "24d69aecc51e7e6147ce1929bec204312e98f901",
+      "baseline_line": "30",
+      "candidate_path": "src/core/services/delivery_readiness_lifecycle.py",
+      "candidate_blob": "475c66bd4ff41177623b87f29ca40014379a2de0",
+      "candidate_line": "31"
+    }
+  },
+  "verified_product_and_test_git_blobs": {
+    "src/core/application/boundary/gates.py": "3e463960c04c8ca98b388d3b1ca92bea4a0c3f22",
+    "upstream/core/tests/test_boundary_audit_12.py": "78cf10671959ec5892accab83e5e08c6c0f2cc12"
+  },
+  "new_boundary_cases": [
+    "test_import_boundary_blocks_an_incomplete_source_scan[empty]",
+    "test_import_boundary_blocks_an_incomplete_source_scan[malformed]",
+    "test_import_boundary_scans_both_checkout_layouts[src/core]",
+    "test_import_boundary_scans_both_checkout_layouts[src/okto_pulse/core]"
+  ],
+  "pytest": {
+    "unique_passed": 251,
+    "unique_skipped": 1,
+    "base_core_suite": {
+      "passed": 130,
+      "skipped": 1,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-packaging-boundary-core/junit.xml",
+          "sha256": "d6591f591eb3ff415dec435f7cab7da5191fd08ba0547917cd38b9f1560720ed"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-packaging-boundary-core/pytest.log",
+          "sha256": "f70159cbda28e0566c34dbabfb26d893097a659b92ec7ae42200e30f50a1eefb"
+        }
+      }
+    },
+    "corrected_boundary_and_governance_suite": {
+      "passed": 61,
+      "skipped": 0,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-import-boundary-retested/junit.xml",
+          "sha256": "5d0ffa8b8cd5daa3c92aa69ee1bfb75b3ee2439d94707fc16afcda2ac857bc7b"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-import-boundary-retested/pytest.log",
+          "sha256": "499c3a28ab4feba4adc0ebb84ed7d8c07bb890400dd960282030bae70e71a056"
+        }
+      }
+    },
+    "authorization_and_readiness_suite": {
+      "passed": 107,
+      "skipped": 0,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-authorization-readiness/junit.xml",
+          "sha256": "f19c7498ead45bd73ef5ad3b1241c5a8a39781388ab6b9c7879c8996eac6f11c"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-authorization-readiness/pytest.log",
+          "sha256": "54a7ac279bc1873c5aff03a0187f6fc373100ed0210caadce7a13c6fa6453e63"
+        }
+      }
+    },
+    "scheduler_and_singleton_suite": {
+      "passed": 9,
+      "skipped": 0,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-scheduler-singleton/junit.xml",
+          "sha256": "4bfa9ebf1a8d72badd042b4673f74bd09198001c5f6b9c785d7137387eeaa8a7"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-scheduler-singleton/pytest.log",
+          "sha256": "bfa3757c3992c46a736cdc2f5555b0b544ba36743ff2cbb4af6e37300744c0df"
+        }
+      }
+    },
+    "current_scope_completion": {
+      "passed": 1,
+      "skipped": 0,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-current-scope-completion/junit.xml",
+          "sha256": "4f9de8964233ce6702058eaaa203bfdb6285b7e98a232966dbbfe947edf8a714"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-current-scope-completion/pytest.log",
+          "sha256": "bf27ff7d816fba9366368001717b6557b6ba40d3439ed4605db4516d59bdc16a"
+        }
+      }
+    }
+  },
+  "authorized_replacement": {
+    "baseline_test": "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_dist_wheel_metadata_does_not_require_server_runtime",
+    "authority": "M01/R07",
+    "legacy_skip_reason": "Core wheel artifact not present",
+    "replacement": "Installed mcp-runtime-ownership command on the unified Lite wheel, also checked by the package manifest gate.",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/a04-verified-unified-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "734197659d5b8d86dec53a6ae27a8665070b7e7eff5b50994c69625d96291007"
+      },
+      "corrected_gate_source_sha256_lf": "bcc96db38090e2897cb0dd79a7add152ed4640d9e9e5defe4d8207481f9e49e1",
+      "record_sha256": "983ea9924be709db7fcf0b21a2346133193714e99c84038b2067fd8f9c2525ac",
+      "record_rows": 1487,
+      "required_resources_in_wheel": 46,
+      "manifest_gate": "passed",
+      "installed_cli_ownership_gate_exit": 0
+    }
+  },
+  "unreviewed_keep_domain_and_gate_deltas": 19
+}

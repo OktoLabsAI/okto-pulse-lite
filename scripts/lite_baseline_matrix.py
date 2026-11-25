@@ -3687,7 +3687,10 @@ FILE_DELTAS = {
     ("community", "tests/test_f14_distribution_packaging.py"): ("M01/R07", "Verify the merged manifest, lock, wheel, installed app and Core import restrictions."),
     ("core", "tests/test_f14_distribution_dependency_ownership.py"): ("M01/R07", "Run ownership and isolated Core import checks on the Lite wheel and preserve paired-wheel rejection probes."),
     ("core", "tests/test_boundary_wheel_metadata_input.py"): ("M01/R07", "Verify removed dependencies in Lite metadata and keep the paired archive CLI probes."),
-    ("core", "tests/test_boundary_audit_12.py"): ("M01/R07", "Check that the import gate reports the actual module name for both forbidden edition namespaces."),
+    ("core", "tests/test_boundary_audit_12.py"): (
+        "M01/R07",
+        "Verify both package layouts, accurate import findings and rejection of incomplete source scans.",
+    ),
     ("core", "tests/test_r05e_dependency_conformance.py"): ("M01/R07", "Verify the real Lite Core path and distribution metadata alongside legacy fixtures."),
     ("core", "src/okto_pulse/core/application/boundary/adapter_provenance.py"): ("M01/R07", "Audit the relocated adapter sources without scanning unrelated files."),
     ("core", "src/okto_pulse/core/application/boundary/public_contract_manifest.py"): (
@@ -3716,7 +3719,10 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py"): ("M01/R07/A1-10/R08", "Audit the merged distribution and verify the owning package for each dependency, including the Mermaid parser and Lite host validator."),
     ("core", "src/okto_pulse/core/application/boundary/dependency_conformance.py"): ("M01/R07", "Recognize the Lite manifest, lock and wheel while enforcing the same restrictions on Core imports."),
     ("core", "src/okto_pulse/core/application/boundary/conformance_matrix.py"): ("M01/R07", "Project the audited package ownership and the relocated Core layer findings."),
-    ("core", "src/okto_pulse/core/application/boundary/gates.py"): ("M01/R07", "Scan the relocated Core package and block both edition import namespaces."),
+    ("core", "src/okto_pulse/core/application/boundary/gates.py"): (
+        "M01/R07",
+        "Scan both Core layouts, reject incomplete source scans and preserve the edition-import fence and unified wheel manifest checks.",
+    ),
     ("core", "src/okto_pulse/core/application/kg_runtime_access.py"): ("M01/R08/A1-08", "Expose the typed discovery runtime and canonical bounded Knowledge search."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): ("M01/R08", "Share the board normalization policy with the application interface and preserve the service entry points."),
     ("core", "tests/test_board_governance_settings.py"): ("M04/R01/R02", "Verify repeat authorship and preserve the historical setting and audit of effective board changes."),
@@ -4526,6 +4532,75 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    **dict.fromkeys((
+        "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate",
+        "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run",
+        "gate_candidates:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run",
+    ), (
+        "M01", "Resolve the installed or relocated Core package and preserve the original lifecycle fallback scan paths and findings.",
+    )),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py#run_deferred_reconciliation_gate": (
+        "M01", "Find deferred adapter markers beneath either package layout and retain their registered inventory paths.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate._scan",
+        "gate_candidates:core:src/okto_pulse/core/application/boundary/composition_gate.py#CompositionBoundaryGate.run",
+    ), (
+        "M01", "Scan composition in the installed or relocated package while preserving the owned-provider catalogue and finding keys.",
+    )),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate._is_forbidden_core_edition_import": (
+        "M01/R07", "Use the shared dependency ownership prefixes for both adapter namespaces.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#ImportBoundaryGate.run": (
+        "M01/R07", "Resolve the Core package from a checkout, source directory or package path and block an empty or unreadable scan.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate._unexpected_runtime_files": (
+        "M01/R07", "Accept Core and Lite adapter packages within the unified wheel and retain rejection of unexpected Python files.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/gates.py#PackageManifestGate.run": (
+        "M01/R07", "Expand declared resource directories and verify the unified wheel manifest and relocated edition-tool count.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py#GlobalDiscoveryConsumerGate.run": (
+        "M01", "Resolve Global Discovery consumers from either Core layout and retain the existing audited path labels.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py#run_mcp_runtime_ownership_gate": (
+        "M01/R07", "Verify the unified distribution's runtime ownership with the Lite ledger and preserve the explicit paired-edition checks.",
+    ),
+    "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": (
+        "M01/R07", "Audit the installed Lite wheel against the unified ownership ledger in CI. Retain the Core-only wheel assertion for the separate upstream distribution.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py#PersistenceEditionNeutralityGate.run": (
+        "M01", "Resolve the Core contracts after relocation and reject a missing persistence scan.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py#SchedulerControlSymbolGate.run": (
+        "M01", "Preserve stable path labels in the relocated scheduler control scan.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/singleton_gate.py#AntiSingletonGate.run": (
+        "M01/R07", "Recognize both package layouts and stop on an empty, incomplete or unreadable singleton scan.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py#SourceReadConsumerGate.run": (
+        "M01", "Resolve the Core source-reader consumers in either layout and preserve their finding keys.",
+    ),
+    "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityAgentAuthenticationGateway.authenticate_agent_by_api_key": (
+        "M14/R04", "Allow Lite to verify an active credential without loading legacy role facts. Preserve the default permission-bearing session.",
+    ),
+    "gate_candidates:community:src/okto_pulse/community/adapters/relational_application.py#CommunityPermissionPresetGateway.get_effective_permissions": (
+        "M14/R04", "Resolve the local operator's explicit permission policy and retain the legacy agent and Board permission path.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access",
+        "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#CommunityDeliveryReadinessReader._access_persisted",
+        "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py#_resolve_readiness_policy",
+    ), (
+        "M14/R04/K15", "Resolve local operator readiness permissions independently of agent presets and keep Board membership checks on both read paths.",
+    )),
+    **dict.fromkeys((
+        "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService",
+        "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate",
+        "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.evaluate",
+    ), (
+        "M05/M08", "Add the current-scope completion check to the native readiness preview once the existing lifecycle checks pass.",
+    )),
     **dict.fromkeys((
         "files:core:tests/test_spec_planning_readiness.py",
         "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components",

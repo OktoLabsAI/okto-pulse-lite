@@ -136,6 +136,39 @@ def test_import_boundary_is_terminal_in_bootstrap_and_blocking_modes() -> None:
     assert enforced.evidence["unclassified_layers"] == []
 
 
+@pytest.mark.parametrize("package", ["src/core", "src/okto_pulse/core"])
+def test_import_boundary_scans_both_checkout_layouts(tmp_path: Path, package: str) -> None:
+    module = tmp_path / package / "domain" / "boundary_fixture.py"
+    module.parent.mkdir(parents=True)
+    module.write_text("import pulse_lite\n", encoding="utf-8")
+
+    report = ImportBoundaryGate().run(ImportBoundaryGateInput(source_root=tmp_path, mode="blocking"))
+
+    assert report.status == "blocking"
+    assert report.evidence["scanned_files"] == 1
+    violation, = report.evidence["violations"]
+    assert violation["imported"] == "pulse_lite"
+    assert violation["file"] == f"{package.removeprefix('src/')}/domain/boundary_fixture.py"
+
+
+@pytest.mark.parametrize("malformed", [False, True], ids=["empty", "malformed"])
+def test_import_boundary_blocks_an_incomplete_source_scan(tmp_path: Path, malformed: bool) -> None:
+    core = tmp_path / "src" / "core" / "domain"
+    core.mkdir(parents=True)
+    unreadable = []
+    if malformed:
+        (core / "valid.py").write_text("VALUE = 1\n", encoding="utf-8")
+        (core / "malformed.py").write_text("def invalid(", encoding="utf-8")
+        unreadable = ["core/domain/malformed.py"]
+
+    report = ImportBoundaryGate().run(ImportBoundaryGateInput(source_root=tmp_path))
+
+    assert report.status == "blocking"
+    assert report.evidence["error"] == "incomplete_source_scan"
+    assert report.evidence["scanned_files"] == int(malformed)
+    assert report.evidence["unreadable_files"] == unreadable
+
+
 def test_af11_application_import_ratchet_real_tree_stays_zero() -> None:
     report = ImportBoundaryGate().run(ImportBoundaryGateInput(mode="bootstrap"))
     blocking = [
