@@ -1424,11 +1424,14 @@ or bindings pending.
 
 The Guideline comparison covers 26 legacy operations across the catalogue,
 immutable revisions, impact and adoption, default templates, and semantic
-assessments and waivers. REST now accepts both native omission defaults and
-replays the same retirement or waiver through either transport. The installed
-OpenAPI comparison found two request schema changes. A44 remains partial
-with 78 field-level mappings or bindings pending.
+assessments and waivers. Guideline retirement can derive its ID from the
+Board and idempotency key. The waiver REST request requires `expires_at`
+and accepts explicit `null`, matching Community 0.4.3. Legacy MCP callers
+can omit expiry and replay the same waiver. Both the source and the offline
+wheel passed 47 focused tests. A44 remains partial with 78 field-level
+mappings or bindings pending.
 [Guideline field evidence](inventory/r5-guideline-field-parity.json).
+[Waiver contract recheck](inventory/r5-waiver-rest-contract-verification.json).
 
 The Card authoring comparison covers creation, editing and both dependency
 writes. The wheel preserves the native Knowledge selection result on creation

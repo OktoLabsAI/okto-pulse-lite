@@ -807,7 +807,7 @@ class RequestSemanticWaiverRequest(_ClosedModel):
     )
     justification: str = Field(min_length=1)
     evidence_refs: list[SemanticEvidenceRefRequest] = Field(min_length=1)
-    expires_at: datetime | None = None
+    expires_at: datetime | None
     idempotency_key: str = Field(
         min_length=1,
         max_length=POLICY_IDEMPOTENCY_KEY_MAX_LENGTH,

@@ -2,8 +2,8 @@
   "total_inventory": 30572,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26234,
-    "MODIFY": 4335,
+    "KEEP": 26235,
+    "MODIFY": 4334,
     "REMOVE": 3
   },
   "surfaces": {
@@ -97,7 +97,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-guidelines-parity-verification.json",
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-waiver-rest-contract-verification.json"
       ]
     },
     "A1-13": {
@@ -2161,10 +2162,11 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers": {
-      "disposition": "MODIFY",
+      "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-waiver-rest-contract-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revalidate": {
@@ -5007,7 +5009,8 @@
     "architecture:community:src/okto_pulse/community/api/policy_governance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-waiver-rest-contract-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/presets.py": {
@@ -38278,7 +38281,8 @@
     "files:community:src/okto_pulse/community/api/policy_governance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-waiver-rest-contract-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/presets.py": {
@@ -71309,7 +71313,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-waiver-rest-contract-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_requeue_persisted_delivery_readiness": {

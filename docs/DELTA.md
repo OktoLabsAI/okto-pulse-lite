@@ -286,9 +286,12 @@ apply.
 
 The retirement REST body accepts an omitted `retirement_id`. The REST and
 native MCP handlers resolve the same deterministic ID from the Board and
-idempotency key through the shared policy use-case module. The waiver
-request body treats omitted `expires_at` like explicit null. Both routes
-still accept explicit values. [Installed Guideline contract evidence](../inventory/r5-guideline-field-parity.json).
+idempotency key through the shared policy use-case module.
+[Installed Guideline contract evidence](../inventory/r5-guideline-field-parity.json).
+
+Waiver requests over REST require `expires_at`, as in Community 0.4.3.
+Send `null` when migrating a legacy internal MCP request that omits expiry.
+[Waiver REST contract evidence](../inventory/r5-waiver-rest-contract-verification.json).
 
 ## MCP preparation and progress
 

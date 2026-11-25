@@ -61,7 +61,7 @@ def _differences(left, right, path=()):
 
 
 @pytest.mark.asyncio
-async def test_legacy_guideline_retirement_and_optional_waiver_expiry_replay_over_rest(tmp_path):
+async def test_legacy_guideline_retirement_and_nullable_waiver_expiry_replay_over_rest(tmp_path):
     runtime = configure_community_database(f"sqlite+aiosqlite:///{tmp_path / 'guideline-migration.db'}")
     settings = CommunitySettings(
         data_dir=str(tmp_path / "data"), kg_base_dir=str(tmp_path / "kg"), kg_embedding_mode="stub",
@@ -163,8 +163,10 @@ async def test_legacy_guideline_retirement_and_optional_waiver_expiry_replay_ove
                 } for ref in finding.evidence_refs],
                 "idempotency_key": "waiver-default-expiry",
             }
-            created = await request("POST", waivers, 201, json=waiver)
-            assert await request("POST", waivers, 201, json={**waiver, "expires_at": None}) == created
+            await request("POST", waivers, 400, json=waiver)
+            rest_waiver = {**waiver, "expires_at": None}
+            created = await request("POST", waivers, 201, json=rest_waiver)
+            assert await request("POST", waivers, 201, json=rest_waiver) == created
             replayed = await legacy("request_semantic_guideline_waiver", **waiver)
             assert replayed["replayed"]
             assert {field: replayed["mutation"]["waiver"][field] for field in created} == created

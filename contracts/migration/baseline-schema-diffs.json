@@ -20491,7 +20491,7 @@
     "same_envelope_names": [],
     "old_envelope_names_requiring_field_mapping": [],
     "new_envelope_names": [],
-    "verification": "inventory/r5-guideline-field-parity.json",
+    "verification": "inventory/r5-waiver-rest-contract-verification.json",
     "rest_operations": [
       {
         "method": "POST",
@@ -20509,7 +20509,7 @@
       "expires_at": "body.expires_at"
     },
     "transport_rules": [
-      "Omission and null mean no requested expiry. Pass the exact finding, metric result and receipt IDs and native evidence references.",
+      "Send expires_at in the REST body. Use explicit null when the legacy MCP call omits expiry. Pass the exact finding, metric result and receipt IDs and native evidence references.",
       "REST returns the waiver ID, status and scope digest. Read the waiver and its events for the mutation records.",
       "The requested exception preserves its native identity on exact retry."
     ]

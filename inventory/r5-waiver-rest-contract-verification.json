@@ -1,0 +1,101 @@
+{
+  "scope": "Restore Community v0.4.3 waiver REST request validation and retain native MCP waiver replay.",
+  "authority": [
+    "DEFAULT KEEP",
+    "A1-12",
+    "M02",
+    "R08"
+  ],
+  "tagged_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "leading_candidate_commit": "7e6bc2e6daea2f5fde5080d2bcb606d2a698872c",
+  "source_file": "src/pulse_lite/api/policy_governance.py",
+  "tested_wheel": {
+    "wheel": {
+      "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "b2f120eefe2bac6faa258348c5a52f67d4a971944ed1af303266667f9c9652a5"
+    },
+    "installed_source_sha256": "3871c38120e53172f726d334990c7d634e063d55ecee8c3dc621e691c07827c8",
+    "packaged_mapping_sha256": "43f989d667d0457472242c9969edbb3f5a22649ebece16174d054eda49cb4bea",
+    "operation": {
+      "method": "POST",
+      "path": "/api/v1/boards/{board_id}/policy-waivers",
+      "fields_equal_to_tag": [
+        "operationId",
+        "parameters",
+        "requestBody",
+        "responses"
+      ]
+    },
+    "request_schemas_equal_to_tag": [
+      "RequestSemanticWaiverRequest",
+      "SemanticEvidenceRefRequest"
+    ],
+    "expires_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Expires At"
+    },
+    "required": true
+  },
+  "before_correction": {
+    "test_log": {
+      "path": "D:/tmp/r5-evidence-v2-currentness/semantic-current/pytest.log",
+      "sha256": "451560dc3db75b7ab7b57e0aaa9809ccea7930647baca786fcbcf9a6664053fb"
+    },
+    "status_on_missing_expiry_in_facade_test": 404,
+    "missing_from_openapi_required": true
+  },
+  "post_correction": [
+    "The same REST body with no expires_at is rejected with HTTP 400 before the facade is called.",
+    "A request with explicit null creates the native waiver and replays with the original idempotency key.",
+    "The legacy internal MCP call can omit expiry and returns the same waiver identity, stored expiry and events.",
+    "The live installed OpenAPI operation ID, path parameters, request envelope and response declarations match the tag. The request schema and the referenced evidence schema match recursively."
+  ],
+  "current_migration": {
+    "crosswalk": "MCP_TOOL_CROSSWALK.csv",
+    "field_diff": "contracts/migration/baseline-schema-diffs.json",
+    "field_mapping": "body.expires_at",
+    "legacy_omission": "Send expires_at as explicit null when moving the request to REST.",
+    "public_tool_schemas_byte_equal_to_preceding_candidate_after_eol_normalization": 38
+  },
+  "source_tests": {
+    "passed": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5-waiver-rest-contract/source/junit.xml",
+      "sha256": "4fb340bfc6a3a6be67e6a80c82796e704bee29564cb60dfa359faa43500505c2"
+    },
+    "log": {
+      "path": "D:/tmp/r5-waiver-rest-contract/source/pytest.log",
+      "sha256": "56ef100f2e9a73f046ab083d79d0f67f8e8d05965b356b9ee2829bbef367a9b9"
+    }
+  },
+  "installed_tests": {
+    "passed": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": {
+      "path": "D:/tmp/r5-waiver-rest-contract/outside/junit.xml",
+      "sha256": "a470d976a43760674b53b5449939d8254eebdcbd1c38f812397431b8c9da1aa9"
+    },
+    "log": {
+      "path": "D:/tmp/r5-waiver-rest-contract/installed.log",
+      "sha256": "9ee86c5e8c240d2fc2f892065dfb40584e3eefb83cd8f82f3f7d0453173bfc32"
+    },
+    "run_outside_source_checkout": true,
+    "probe": {
+      "path": "D:/tmp/r5-waiver-rest-contract/probe-installed.py",
+      "sha256": "08dc6cbea7be264383a9e27206a94e7d64edf1763cf528c4172d94782e92cc8f"
+    }
+  }
+}

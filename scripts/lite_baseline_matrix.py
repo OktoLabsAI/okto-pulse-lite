@@ -1241,6 +1241,7 @@ ARCHITECTURE_MOCKUP_FIELD_TOOLS = {
     "annotate_mockup", "copy_mockups_to_card",
 }
 GUIDELINE_FIELD_EVIDENCE = "inventory/r5-guideline-field-parity.json"
+WAIVER_REST_CONTRACT_EVIDENCE = "inventory/r5-waiver-rest-contract-verification.json"
 GUIDELINE_FIELD_TOOLS = {
     "create_guideline", "list_guidelines", "get_board_guidelines", "create_guideline_revision",
     "list_guideline_revisions", "get_guideline_revision", "preview_guideline_impact", "get_guideline_impact",
@@ -1283,9 +1284,6 @@ PLANNING_COMPAT_REST_DELTAS = {
 GUIDELINE_COMPAT_REST_DELTAS = {
     "api_routes:community:POST:/api/v1/boards/{board_id}/guidelines/{guideline_id}/retire": (
         "M02/R08/A1-12", "Allow omission of retirement_id and issue the original deterministic MCP identity.",
-    ),
-    "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers": (
-        "M02/R08/A1-12", "Treat omitted expires_at as the native nullable default on waiver requests.",
     ),
 }
 LITE_FILE_DELTAS = {
@@ -3869,7 +3867,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/policy_governance.py"): (
         "M02/R08/A1-12/A1-13",
         "Close revision, import and impact preview requests to metric authoring. Adopt inherited thresholds and retain "
-        "historical response fields. Accept the native omission defaults for retirement identity and waiver expiry.",
+        "historical response fields. Accept the native omission default for retirement identity and retain the required nullable waiver expiry.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/guideline_import_export.py"): ("A1-13", "Reject imports containing metric definitions and preserve local metrics on a same-identity text import."),
     ("core", "src/okto_pulse/core/application/use_cases/policy_governance.py"): (
@@ -4246,6 +4244,8 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
             verification += f"; {ARCHITECTURE_MOCKUP_FIELD_EVIDENCE}"
         if name in GUIDELINE_FIELD_TOOLS and GUIDELINE_FIELD_EVIDENCE not in verification:
             verification += f"; {GUIDELINE_FIELD_EVIDENCE}"
+        if name == "request_semantic_guideline_waiver":
+            verification += f"; {WAIVER_REST_CONTRACT_EVIDENCE}"
         if name in CARD_AUTHORING_TOOLS:
             verification += f"; {CARD_AUTHORING_EVIDENCE}"
         if name in EXECUTION_FIELD_TOOLS:

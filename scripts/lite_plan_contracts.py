@@ -54,6 +54,7 @@ from lite_baseline_matrix import (
     DESIGN_SYSTEM_TRANSPORT_TEST,
     GUIDELINE_FIELD_EVIDENCE,
     GUIDELINE_FIELD_TOOLS,
+    WAIVER_REST_CONTRACT_EVIDENCE,
     LIFECYCLE_MOVE_KINDS,
     LIFECYCLE_TRANSPORT_TEST,
     NATIVE_DELETION_TRANSPORT_TEST,
@@ -3455,7 +3456,7 @@ _GUIDELINE_HTTP_RULES = {
         "The REST history projection uses items[].validation_edition for the native subject_edition when present.",
     ],
     "request_semantic_guideline_waiver": [
-        "Omission and null mean no requested expiry. Pass the exact finding, metric result and receipt IDs and native evidence references.",
+        "Send expires_at in the REST body. Use explicit null when the legacy MCP call omits expiry. Pass the exact finding, metric result and receipt IDs and native evidence references.",
         "REST returns the waiver ID, status and scope digest. Read the waiver and its events for the mutation records.",
         "The requested exception preserves its native identity on exact retry.",
     ],
@@ -3514,7 +3515,8 @@ def guideline_field_mapping(name: str, before: set[str]) -> dict:
         "old_envelope_names_requiring_field_mapping": [],
         "rest_operations": [{"method": method, "path": path} for method, path in (route.split(":", 1) for route in routes)],
         "rest_field_mapping": fields, "transport_rules": rules,
-        "verification": GUIDELINE_FIELD_EVIDENCE, **lite,
+        "verification": WAIVER_REST_CONTRACT_EVIDENCE if name == "request_semantic_guideline_waiver" else GUIDELINE_FIELD_EVIDENCE,
+        **lite,
     }
 
 

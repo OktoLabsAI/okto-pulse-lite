@@ -192,5 +192,6 @@
     "An omitted waiver expiry and explicit null replay the same request through REST and MCP. The stored waiver, filtered page and event history preserve the native values.",
     "The historical REST assessment projection uses validation_edition for the legacy MCP subject_edition. The current v2 projection uses subject_edition. Legacy semantic pages echo the applied limit.",
     "The selected regressions cover pinned Board adoption and unlink, current assessments, native waivers, exact default pins and the A1-13 custom-metric authoring boundaries."
-  ]
+  ],
+  "waiver_rest_contract_recheck": "inventory/r5-waiver-rest-contract-verification.json"
 }
