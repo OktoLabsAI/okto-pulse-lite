@@ -3825,6 +3825,13 @@ limits and adapter inventory checks.
 The ledger has 550 evidence gaps, including 2 pinned test declarations.
 [Lineage and boundary verification](inventory/r5-retained-lineage-boundary-verification.json).
 
+The current wheel passed startup, restart and restored startup with 19
+MCP tools and eight guides. The backup contained 1,681 files. The installed
+provenance check matched 1,486 wheel members to their installed bytes.
+The frontend source audit accounted for all 736 pinned paths and checked
+743 retained declarations in changed modules. It found zero removed paths.
+[Current wheel and frontend source checks](inventory/r5-current-installed-wheel-smoke.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate

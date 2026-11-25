@@ -82,5 +82,66 @@
       "path": "D:/tmp/r5q/shard21-pkg/bundled-frontend-comparison.json",
       "sha256": "ad20c87384d3ee9e01e7f82f2c115893719db54ad28f45bf1ac6d29d9441d5c3"
     }
+  },
+  "rechecked_current_wheel": {
+    "source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+    "candidate": "52aca8baa6361bbb2f19e8dc55d05628a21d70fe",
+    "result": {
+      "version": "pulse-lite 0.4.3",
+      "runtime": {
+        "boards": [
+          "86dbebb4-9d0e-4bf3-9924-1a51216bf55e",
+          "cb02b18c-358f-515d-b5e0-2018a8ebcd0a"
+        ],
+        "html_sha256": "4babe670bf0a9dc172665a043ee1aeb102a872f20e222a47eac3c57245e43f0b",
+        "tools": 19,
+        "resources": 8,
+        "authenticated_project_read": true,
+        "board_graph_ready": true,
+        "created_project_id": "cb02b18c-358f-515d-b5e0-2018a8ebcd0a",
+        "created_project_graph_ready": true,
+        "local_operator_topic_persisted": true
+      },
+      "restart": true,
+      "init": true,
+      "preserved_unmarked_store": true,
+      "sqlite_backup_verified": true,
+      "full_backup_verified": true,
+      "full_backup_restored": true,
+      "backup_source_files": 1681,
+      "provenance": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "1169825c86aaa7d927117d9a627b139aeb21aa95fc457e4d5abd27e89c435380",
+        "wheel_sha256": "cfe31c271eca29a04467aa02b975918681769c46e7120254b5a2a19dcaea91b7",
+        "installed_member_count": 1486
+      }
+    },
+    "test_result": {
+      "path": "D:/tmp/r5-igr-installed/current-wheel-release-smoke/smoke.json",
+      "sha256": "10f9f0ac002e96a72f0fa66e68884ee69e58d055666d864de4663fecb4e39f4d"
+    },
+    "contract_verification": {
+      "path": "D:/tmp/r5-igr-installed/current-wheel-release-contracts/result.json",
+      "sha256": "fd75287e27712c259f1e47e75439259203fffc53dc83fa1df6c3d536b973deb7"
+    },
+    "scope": "Fresh Lite home, authenticated loopback reads, native local project, restart, original unmarked-store refusal, backup and restored service.",
+    "frontend_source_check": {
+      "original_paths": 736,
+      "unchanged_paths": 672,
+      "modified_paths": 64,
+      "added_paths": 6,
+      "removed_paths": 0,
+      "preserved_declarations_checked": 743,
+      "source_paths": {
+        "path": "D:/tmp/r5-igr/current-r5-frontend-source-verification.json",
+        "sha256": "b36868bf64565a73a80102608405476af3555ad999c7590d1619a9f58defc274"
+      },
+      "declarations": {
+        "path": "D:/tmp/r5-igr/current-r5-frontend-declarations-verification.json",
+        "sha256": "c0b27dbcb7b21fe3cb9c175aaa7475c79b85aac0ff33bb9e88102f7b955c4282"
+      }
+    }
   }
 }
