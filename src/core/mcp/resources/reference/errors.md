@@ -74,7 +74,7 @@ their separate lifecycle; see `okto-pulse://reference/transitions`.
 | `normal_card_spec_done` | Attempted normal-card authoring/start/reopen on a Done Spec | Preserve delivered history; use the governed revision path for new normal work. Collaboration and Bug/regression operations retain their own controls. |
 | `spec_status_too_early` | Tried to execute a Card while its Spec is still Draft | Keep planned Cards `not_started`; finish Spec planning/validation before execution. |
 | `task_validation_subject_version_conflict` | The card changed after the validation payload was prepared | Reload gate context and retry with the new `expected_subject_version` and a new idempotency key. |
-| `task_validation_policy_conflict` | The Board policy could not be fenced for the validation transaction | Reload gate context and retry after current Board access and policy are available. No validation or status change is admitted. |
+| `task_validation_policy_conflict` | The Board policy could not be fenced for the validation transaction | Reload gate context and retry after current Board access and policy are available. No validation or status change is admitted. Policy is reloaded under the Board fence. |
 | `card_dependency_conflict` | The Board could not be fenced for a dependency mutation | Reload the Cards and retry with current Board access. The dependency and its projection event are not admitted. |
 | `task_validation_idempotency_conflict` | One idempotency key was reused with a different validation payload | Preserve the original key only for an exact retry; otherwise use a new key. |
 | `reviewer_separation_policy_invalid` | The stored reviewer mode is outside the accepted contract | Review the board settings before submitting another validation. |

@@ -621,6 +621,11 @@ pre-flight sequences, the trust and cache rules, and the 24 resource links.
 The native resource manifest records the updated guide digest.
 [Installed bootstrap evidence](../inventory/r5-native-bootstrap-budget-verification.json).
 
+The retained Requirement Lint reference describes Review and Approved as
+valid input states and assigns repository inspection and lint analysis to the
+external agent. The retained errors reference describes the refresh under the
+Board fence before Task validation.
+
 ## Starter Knowledge Graph
 
 First boot records the starter Board and its pending graph initialization in
