@@ -197,5 +197,119 @@
         "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "714bda0fe4d6b387b6ccc386cf7b4766579ad536c728b293a80e1052ba07944a"
       }
     }
+  },
+  "native_card_move_verification": {
+    "source_commit": "162ad179c49273331bd21d5a9537bfa77febfbba",
+    "route": "POST /api/v1/cards/{card_id}/move",
+    "board_policy_route": "PATCH /api/v1/boards/{board_id}",
+    "scope": "Board policy write, REST readback, fresh SQLite readback and native Card move of the same stored Task. The test fixes the receipt evaluation clock and does not restart the process.",
+    "previous": {
+      "runtime_source_commit": "20afb7b7",
+      "http_status": 409,
+      "response": {
+        "detail": "The target resolution receipt is not current and compatible."
+      },
+      "reproduction": {
+        "junit_sha256": "73400ea8a20241ff7244082f5e59e6c80953831d290de2d4194e0021682ad05a",
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_module": {
+          "tests.test_spec_planning_code_evidence_parity": 1
+        }
+      },
+      "wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65"
+    },
+    "decisions": [
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "http_status": 409,
+        "code": "code_investigation_receipt_expired",
+        "stored_status": "not_started"
+      },
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 1800,
+        "minimum_trust": "corroborated",
+        "http_status": 409,
+        "code": "code_investigation_trust_insufficient",
+        "stored_status": "not_started"
+      },
+      {
+        "resolution": "required",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "http_status": 200,
+        "diagnostic": "code_investigation_receipt_expired",
+        "diagnostic_scope": "native evaluator, advisory for this policy",
+        "stored_status": "in_progress"
+      }
+    ],
+    "conflict_fields": [
+      "detail.code",
+      "detail.message",
+      "detail.details",
+      "detail.remediation"
+    ],
+    "invalid_freshness": {
+      "seconds": 59,
+      "http_status": 422,
+      "previous_policy_preserved": true
+    },
+    "wheel": {
+      "sha256": "76d3d280fedcfa484f1518f0961e13327111b325e89dd18715669500689fec24",
+      "source_payload_sha256": "488df89fda69fff45f9531d58ff17bbee7b83961c3aeb1ffb86d810a7e836f5b",
+      "verified_members": 1486,
+      "changed_runtime_members": [
+        "pulse_lite/api/cards.py"
+      ],
+      "registration_count": 464,
+      "identical_openapi_and_registrations_sha256": "925d9e4b7e0dec99c8fac23ba9b5b65610dd4bf0a38a203ead5870af06a0085e",
+      "proof_sha256": "3eed458fa7d05f91ea483bcb994514ef965ec8605affcda4fa516fc583062af5"
+    },
+    "test_sources_sha256_lf": {
+      "tests/test_card_move_route_contract.py": "418e0f94e0c34b176dc1b38e17c2e2ccd05ae9eea3ea8b7d1376b86db7e7a1e5",
+      "tests/test_lite_bug_regression.py": "fed21ff821f0395c2cb9b30c7096d45e775419f45e688c632cf3dd49386311e7",
+      "tests/test_spec_planning_code_evidence_parity.py": "a68c621a6e61f8759a52072c456aaecd94ecc578036ea29d8942100b335ca0be",
+      "tests/test_spec_planning_lint_parity.py": "1ba3ca9bbaadb1bd16c1e9559d180e25d82cdb10c386d9fc980676ac9d37c836"
+    },
+    "selectors": [
+      "tests/test_spec_planning_code_evidence_parity.py::test_board_receipt_policy_patch_reaches_the_card_start_gate",
+      "tests/test_card_move_route_contract.py",
+      "tests/test_lite_bug_regression.py"
+    ],
+    "source": {
+      "junit_sha256": "6cb82793d07f12dec58f728190e4d2e51150f0ec9dee8b88f48579311cbec124",
+      "results": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_card_move_route_contract": 19,
+        "tests.test_lite_bug_regression": 11,
+        "tests.test_spec_planning_code_evidence_parity": 1
+      }
+    },
+    "installed": {
+      "junit_sha256": "f37224ce6ebaefa7dafb2ebe31e18990c761f2b1881c6f074033c147ab94e230",
+      "results": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_card_move_route_contract": 19,
+        "tests.test_lite_bug_regression": 11,
+        "tests.test_spec_planning_code_evidence_parity": 1
+      }
+    }
   }
 }

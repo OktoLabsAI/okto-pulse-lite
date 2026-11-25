@@ -1466,8 +1466,19 @@
       "authority": "M01/K17",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "dadb280ce17ad748b141a328ff4cedf445a3f030",
-      "candidate_blob": "4fa95a25df83d4c0009dd8220a53aab11d898e72",
+      "candidate_blob": "ccf6fabb7d6bd56e09e4310d3ff64c1faef64d0e",
       "review": "Record three distinct footprint samples before the failure on a deterministic clock.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_r1_imp1.py",
+      "candidate_path": "upstream/core/tests/test_kg_r1_imp1.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "48f40363f7d79d0ee4493aec1018f8937dc58465",
+      "candidate_blob": "9c6f9f35737edd58775efdb2233d073ffcacffce",
+      "review": "Align graph fixtures with the tagged inbound inventory and distinguish repairable source duplicates from ambiguous primary keys.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     }

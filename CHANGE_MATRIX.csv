@@ -9183,7 +9183,7 @@ files:core:tests/test_kg_query_rewrite.py,core,tests/test_kg_query_rewrite.py,,K
 files:core:tests/test_kg_query_safety.py,core,tests/test_kg_query_safety.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_query_temporal_filter.py,core,tests/test_kg_query_temporal_filter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_query_temporal_source.py,core,tests/test_kg_query_temporal_source.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_r1_imp1.py,core,tests/test_kg_r1_imp1.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_r1_imp1.py,core,tests/test_kg_r1_imp1.py,,MODIFY,M01/K17,Align graph fixtures with the tagged inbound inventory and distinguish repairable source duplicates from ambiguous primary keys.
 files:core:tests/test_kg_r1_imp2.py,core,tests/test_kg_r1_imp2.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp1.py,core,tests/test_kg_r2_imp1.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp2.py,core,tests/test_kg_r2_imp2.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -21873,7 +21873,7 @@ test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_promotes_matured_lear
 test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_promotes_working_to_canonical_without_new_add,core,tests/test_kg_r1_imp1.py,test_reconcile_promotes_working_to_canonical_without_new_add,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_readback_failure_keeps_outbox_pending_for_retry,core,tests/test_kg_r1_imp1.py,test_reconcile_readback_failure_keeps_outbox_pending_for_retry,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest,core,tests/test_kg_r1_imp1.py,test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback,core,tests/test_kg_r1_imp1.py,test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback,core,tests/test_kg_r1_imp1.py,test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback,MODIFY,M01/K17,Verify repair and replay for distinct digest keys plus refusal before replacement for a duplicate physical primary key.
 test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_restores_missing_board_digest_edge_without_republish,core,tests/test_kg_r1_imp1.py,test_reconcile_restores_missing_board_digest_edge_without_republish,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp1.py#test_resolver_canonical_learning_uses_r7_rule,core,tests/test_kg_r1_imp1.py,test_resolver_canonical_learning_uses_r7_rule,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp1.py#test_resolver_non_learning_mirrors_raw_layer,core,tests/test_kg_r1_imp1.py,test_resolver_non_learning_mirrors_raw_layer,KEEP,DEFAULT KEEP,Baseline preservation

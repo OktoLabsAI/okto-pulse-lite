@@ -1390,5 +1390,151 @@
       ]
     },
     "scope": "Retained test composition and worker resource lookup. Application code is identical to the prior wheel."
+  },
+  "kg_memory_pressure_clock_retest": {
+    "initial_failure": {
+      "junit_sha256": "af123af4d3ebab33cd3e6cc0e5c0073c3c91031fe39258fb6ed824ee6d76b3b4",
+      "results": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_memory_pressure_proxy": 1
+      }
+    },
+    "instrumented_clock_sha256": "303036eb265c3e5effc2eb8d966b2de467c8f4cbce26f9b0a675c3f89c2a9982",
+    "instrumented_observation": {
+      "samples": [
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "pct": 92.5,
+          "graph": "board"
+        },
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "pct": 92.5,
+          "graph": "board"
+        },
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "pct": 92.5,
+          "graph": "board"
+        }
+      ],
+      "failures": [
+        {
+          "timestamp": "2026-11-25T03:12:47.086756+00:00",
+          "kind": "kg.commit.failed",
+          "graph": "board"
+        }
+      ],
+      "matched": 0,
+      "reason": "only_0_samples_over_90pct_need_3"
+    },
+    "corrected_fixture_sample_offsets_seconds": [
+      -3,
+      -2,
+      -1
+    ],
+    "corrected_fixture": {
+      "junit_sha256": "0d75a018aa0c548a13b0fc0e94880c843eb31b57c2890a9a5c388da72ddf6532",
+      "results": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_memory_pressure_collector": 5,
+        "upstream.core.tests.test_kg_memory_pressure_proxy": 6
+      }
+    },
+    "scope": "Production percentage proxy, recorder and correlator. The fixture supplies graph store footprint and failure event. This proof does not measure physical file reads."
+  },
+  "kg_inbound_digest_inventory_retest": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "relocated_reproduction_runtime_commit": "162ad179c49273331bd21d5a9537bfa77febfbba",
+    "tagged_snapshot_and_relocated_sources": {
+      "tests/test_kg_r1_imp1.py": {
+        "tagged_sha256_lf": "b2703e8f6c157634735f7a706768319a8859ddd6ea56e53781c697eed92fda7d",
+        "relocated_before_retest_sha256_lf": "52cb61cbaf9599eb0e4c31cdc11ce9739bdc6d8f67f1c3d070dc7fd667b7b1f9",
+        "relocated_path": "upstream/core/tests/test_kg_r1_imp1.py"
+      },
+      "src/okto_pulse/core/application/processors/global_outbox.py": {
+        "tagged_sha256_lf": "dbba25cab9b523c20182c155e96962a5c2b30107362fb069ad9e3c67a91e509b",
+        "relocated_before_retest_sha256_lf": "1b49526b6ee2a2f2b1aa51fcf8edf294741f85605f80a9e575cbaac2be7fbb28",
+        "relocated_path": "src/core/application/processors/global_outbox.py"
+      }
+    },
+    "pinned_reproduction": {
+      "junit_sha256": "443f83e54172a55bbb8d5feaf307e5ce21dc6b5c4a56458deccbba788daee311",
+      "results": {
+        "tests": 5,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_kg_r1_imp1": 5
+      }
+    },
+    "relocated_reproduction": {
+      "junit_sha256": "9fcdf27d564b95170f5ec7cae45079a18bac5287976b891a0cd42558bda28637",
+      "results": {
+        "tests": 5,
+        "failures": 5,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_r1_imp1": 5
+      }
+    },
+    "matching_failures": {
+      "outdated_inbound_query_stub": [
+        "test_digest_verifier_rejects_cross_board_or_unstable_contains_edge",
+        "test_reconcile_collapses_duplicate_contains_without_replacing_digest",
+        "test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest",
+        "test_reconcile_restores_missing_board_digest_edge_without_republish"
+      ],
+      "duplicate_primary_key_refusal": [
+        "test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback"
+      ]
+    },
+    "changes": [
+      "Port fixtures model the tagged inbound aggregate including a zero-count row for each unlinked target.",
+      "Distinct physical digest keys tied to the same source are repaired and verified on repeat reconciliation.",
+      "Repeated physical primary keys reject the ambiguous inventory before digest replacement and leave digest rows unchanged."
+    ],
+    "combined_retest": {
+      "junit_sha256": "54483272e63b7a5841c8462ec2440f8df8ae9c7b9404ede8a679fc995a3c3f36",
+      "results": {
+        "tests": 80,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_global_outbox_edge_inventory_cost": 44,
+        "upstream.core.tests.test_kg_memory_pressure_collector": 5,
+        "upstream.core.tests.test_kg_memory_pressure_proxy": 6,
+        "upstream.core.tests.test_kg_r1_imp1": 25
+      },
+      "selectors": [
+        "upstream/core/tests/test_kg_r1_imp1.py",
+        "upstream/core/tests/test_global_outbox_edge_inventory_cost.py",
+        "upstream/core/tests/test_kg_memory_pressure_proxy.py",
+        "upstream/core/tests/test_kg_memory_pressure_collector.py"
+      ],
+      "tested_source_sha256_lf": {
+        "upstream/core/tests/test_kg_r1_imp1.py": "b9876211a862e732876c0b51fa2feb63d0d947d34cf374bcbb0a9f26bd7dd196",
+        "upstream/core/tests/test_global_outbox_edge_inventory_cost.py": "806a4c5d01fd89a5ed998217af1baa934a046d5afbbdfbf6feb44eaf276f06d8",
+        "upstream/core/tests/test_kg_memory_pressure_proxy.py": "62c814a9fc9c7efb3cc1d97aefc33e6f36728f9ea39ac1f232cf262f83a77202",
+        "upstream/core/tests/test_kg_memory_pressure_collector.py": "2fddf61a51a126b1d413b2de5c90a99a5770ff8bdf17a5da6cef4d0d5c8fc841"
+      }
+    },
+    "scope": "Retained fixture, scalar edge inventory, reconciliation and pressure tests. Production Core digest reconciliation has only the recorded namespace rewrite."
   }
 }

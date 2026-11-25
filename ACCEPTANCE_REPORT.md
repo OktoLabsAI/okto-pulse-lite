@@ -49,6 +49,15 @@ details and unconfirmed delivery for this fixture. The Lite capture shows
 the reference gate and the keyboard focus indicator. A02 remains partial.
 [Paired Spec Coverage evidence](inventory/r5-spec-modal-coverage-verification.json).
 
+The rendered inventory now binds 39 pinned declarations to 27 tagged
+screenshots. The added bindings cover Story Mockups and the Ideation
+Knowledge modal and tab. All four Community and Lite pairs were compared
+without masking at 1365 × 900 and 390 × 844. Story differences are confined
+to the bottom 122 desktop pixels and 116 mobile pixels. Ideation shows the
+Lite Evaluating action along with differences in the resource ID and queue
+state. A02 remains partial.
+[Entity detail comparison](inventory/r5-knowledge-resources-verification.json).
+
 The pinned Community registry binds 168 models and 168 SQLite tables
 to source declarations. The domain inventory now includes the 166
 previously omitted declarations and records 2,250 columns, 276 foreign
@@ -2279,6 +2288,17 @@ returns HTTP 422 for a 59-second value and retains the saved policy. Both
 installed cases and 34 form tests passed. Aggregate A16 remains partial.
 [Receipt policy evidence](inventory/r5-board-traceability-mode-verification.json).
 
+The Card Move route now returns the same typed HTTP 409 envelope as Spec
+transitions. After the Board policy changed, the same Task returned
+`code_investigation_receipt_expired` under the freshness policy and
+`code_investigation_trust_insufficient` under the corroboration policy.
+Fresh SQLite sessions found the Task in `not_started` after each rejection.
+The resolved-target policy permitted the move with the expired receipt and
+persisted `in_progress`. The 31 selected cases passed in source and on the
+installed wheel. The two wheels published identical OpenAPI and route
+registrations. Aggregate A16 remains partial.
+[Installed Card Move evidence](inventory/r5-board-traceability-mode-verification.json#native_card_move_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across
@@ -2992,6 +3012,22 @@ explicit architecture scope and stable criterion ID. The Global Discovery
 guide test reads the packaged resource. Seven cases passed in the draft
 module and selected guide test.
 [Graph commit and workflow retest evidence](inventory/r5-retained-pytest-execution.json).
+
+The graph memory pressure reproduction put three 92.5% footprint samples
+and the commit failure on the same clock tick. The correlator found zero
+preceding samples. The corrected fixture records them three, two and one
+seconds before the failure and confirms pressure through the production
+proxy and recorder.
+
+The five inbound digest failures matched between tagged Core and relocated
+R5. Four stubs expected the former query. Fixtures with unlinked digests also
+omitted their zero-count rows. The duplicate-key fixture hit the tagged
+refusal for ambiguous primary keys.
+The corrected cases verify cross-board edge rejection, repair and replay
+for distinct digest keys with the same source, link repairs, and refusal
+before replacement when physical rows share a key. All 80 selected Core
+cases passed across reconciliation, edge inventory and pressure.
+[Inbound digest and pressure evidence](inventory/r5-retained-pytest-execution.json#kg_inbound_digest_inventory_retest).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

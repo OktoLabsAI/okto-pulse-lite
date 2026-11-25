@@ -4474,6 +4474,14 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Record three distinct footprint samples before the failure on a deterministic clock.",
     ),
+    "files:core:tests/test_kg_r1_imp1.py": (
+        "M01/K17",
+        "Align graph fixtures with the tagged inbound inventory and distinguish repairable source duplicates from ambiguous primary keys.",
+    ),
+    "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback": (
+        "M01/K17",
+        "Verify repair and replay for distinct digest keys plus refusal before replacement for a duplicate physical primary key.",
+    ),
     "test_baseline:core:tests/test_kg_decisions.py#test_ts9_process_spec_emits_formalized_decisions": (
         "M01/K17",
         "Verify that the tagged projection retains the revoked Decision with its authored reference.",

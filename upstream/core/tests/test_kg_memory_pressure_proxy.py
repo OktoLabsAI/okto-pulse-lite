@@ -368,27 +368,11 @@ def test_lifecycle_error_records_wal_fail():
 
 @pytest.mark.asyncio
 async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
-    """E2E: proxy reads real file sizes -> records samples -> correlator confirms.
+    """Confirm pressure from three samples derived from a graph store footprint.
 
-    This is the key end-to-end test demanded by the validator: it proves
-    that the PROXY (_compute_board_graph_high_water_mark_pct reading real
-    file byte counts via monkeypatched stat and converting to pct) — NOT
-    injected synthetic samples — drives the confirmed_primary_cause verdict
-    from get_kg_health.
-
-    The proxy chain exercised here is:
-      _compute_board_graph_high_water_mark_pct (reads Path.stat → size bytes)
-      -> pct = (size / max_bytes) * 100  (~92.5%, derived from mocked sizes)
-      -> _record_board_hwm_sample (calls record_sample into ring-buffer)
-      -> MemoryPressureCorrelator.evaluate (inside get_kg_health)
-      -> confirmed_primary_cause
-
-    PROOF this is the proxy (not synthetic injection):
-    - The ring-buffer starts empty (cleared by fixture).
-    - We call _compute_board_graph_high_water_mark_pct 3 times with mocked
-      file sizes and feed each result to _record_board_hwm_sample.
-    - We assert each pct ≈ _EXPECTED_PCT (from sizes, not hardcoded).
-    - We assert 3 samples in the ring with pct > 90 before calling get_kg_health.
+    The fixture supplies the reported footprint at the graph store boundary.
+    The production proxy converts it to a percentage, records each sample,
+    and correlates those samples with the failure in get_kg_health.
     """
     from core.services import kg_health_service
     from core.services.kg_health_service import (
@@ -405,9 +389,7 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
         lambda observed_board_id: _footprint(observed_board_id),
     )
 
-    # Step 2: call the proxy 3 times, feeding the ring-buffer each time.
-    # This mirrors exactly what _probe_board_graph_telemetry does internally.
-    # The pct values come FROM file sizes (stat), not from a hardcoded number.
+    # Record three samples before the failure with a deterministic clock.
     failure_at = datetime.now(timezone.utc)
     sample_times = tuple(failure_at - timedelta(seconds=offset) for offset in (3, 2, 1))
     clock = iter(sample_times)
@@ -418,7 +400,6 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
             assert pct == pytest.approx(_EXPECTED_PCT)
             _record_board_hwm_sample(board_id, pct)
 
-    # PROOF: ring-buffer has exactly 3 samples, all derived from file sizes
     samples_in_ring = get_samples(board_id)
     assert len(samples_in_ring) == 3, (
         f"Expected 3 proxy-recorded samples, got {len(samples_in_ring)}"
@@ -426,14 +407,14 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
     assert tuple(sample.timestamp for sample in samples_in_ring) == sample_times
     for s in samples_in_ring:
         assert s.high_water_mark_pct > 90.0, (
-            f"All proxy samples must be >90% (from file sizes), got {s.high_water_mark_pct}"
+            f"All proxy samples must be >90%, got {s.high_water_mark_pct}"
         )
         assert abs(s.high_water_mark_pct - _EXPECTED_PCT) < 0.1, (
             f"Sample pct {s.high_water_mark_pct} must match proxy-computed value "
-            f"~{_EXPECTED_PCT:.2f} (from mocked file sizes)"
+            f"~{_EXPECTED_PCT:.2f} (from the reported footprint)"
         )
 
-    # Step 3: record a FailureEvent (simulates the worker's _mark_failed DLQ path)
+    # Use the failure event recorded by the worker's failed commit path.
     fe = FailureEvent(
         timestamp=failure_at,
         event_kind="kg.commit.failed",
@@ -442,9 +423,6 @@ async def test_proxy_drives_correlation_e2e(db_factory, e2e_board, monkeypatch):
     )
     record_failure(board_id, fe)
 
-    # Step 4: call get_kg_health and assert confirmed_primary_cause.
-    # Note: get_kg_health may add an additional sample via _probe_board_graph_telemetry
-    # but the correlator only needs >= 3 samples above threshold in the 10-min window.
     async with db_factory() as session:
         result = await get_kg_health(board_id, session)
 

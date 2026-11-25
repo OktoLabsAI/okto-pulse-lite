@@ -723,6 +723,12 @@ def test_prune_delegates_complete_stale_set_to_guard_before_any_delete():
     ]
 
 
+_INBOUND_DIGEST_COUNTS_QUERY = (
+    "MATCH (d:DecisionDigest) WHERE d.board_id = $bid "
+    "OPTIONAL MATCH (d)<-[r:CONTAINS_DECISION]-(:Board) RETURN d.id, count(r)"
+)
+
+
 def test_digest_verifier_rejects_cross_board_or_unstable_contains_edge():
     from core.kg.interfaces.graph_transaction import GraphStatementResult
 
@@ -749,8 +755,8 @@ def test_digest_verifier_rejects_cross_board_or_unstable_contains_edge():
                         ]
                     ]
                 )
-            assert "WHERE d.board_id = $bid RETURN d.id" in statement
-            return GraphStatementResult.from_rows([])
+            assert statement == _INBOUND_DIGEST_COUNTS_QUERY
+            return GraphStatementResult.from_rows([[digest_id, 0]])
 
     with pytest.raises(RuntimeError, match="invalid_contains_edge"):
         GlobalOutboxProcessor()._verify_reconciled_digest_layers(
@@ -761,27 +767,27 @@ def test_digest_verifier_rejects_cross_board_or_unstable_contains_edge():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("duplicate_primary_key", [False, True], ids=["distinct-keys", "duplicate-key"])
 async def test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback(
-    monkeypatch,
+    monkeypatch, duplicate_primary_key,
 ):
-    """Model a legacy Grafx file that returns two physical rows for one PK.
+    """Exercise duplicate source identities with known and ambiguous ownership.
 
-    Fresh Grafx schemas reject a sequential duplicate primary key, so the
-    corrupt historical shape is represented at the port boundary here.  The
-    Community adapter's one-statement delete/recreate path is covered against a
-    real Grafx database in its edition test suite.
+    Two distinct digest keys can be reconciled from the authoritative source.
+    Two physical rows sharing a primary key make the inbound inventory ambiguous.
     """
     from core.kg.interfaces.graph_transaction import GraphStatementResult
 
     board_id = "board-duplicate-reconcile"
     node_id = "decision-duplicate"
     digest_id = f"dd_{board_id[:8]}_{node_id}"
+    stale_digest_id = digest_id if duplicate_primary_key else f"{digest_id}_legacy"
 
     class _DuplicateDigestRuntime:
         def __init__(self) -> None:
             self.rows = [
                 [digest_id, node_id, "Decision", "canonical"],
-                [digest_id, node_id, "Entity", "working"],
+                [stale_digest_id, node_id, "Entity", "working"],
             ]
             self.replace_calls: list[dict] = []
 
@@ -793,8 +799,11 @@ async def test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback
                 return GraphStatementResult.from_rows(
                     [[board_id, board_id, digest_id, node_id, 1]]
                 )
-            assert "WHERE d.board_id = $bid RETURN d.id" in statement
-            return GraphStatementResult.from_rows([[digest_id, 1]])
+            assert statement == _INBOUND_DIGEST_COUNTS_QUERY
+            assert not duplicate_primary_key
+            return GraphStatementResult.from_rows([
+                [row[0], int(row[0] == digest_id)] for row in self.rows
+            ])
 
         def delete_invalid_board_digest_links(self, **_values):
             return 0
@@ -848,11 +857,19 @@ async def test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback
         staticmethod(lambda _board_id, _types: None),
     )
 
-    corrected = await GlobalOutboxProcessor()._reconcile_board_digest_layers(
-        runtime,
-        board_id,
-        object(),
-        source_types_by_id={node_id: "Decision"},
+    processor = GlobalOutboxProcessor()
+    if duplicate_primary_key:
+        previous_rows = [row.copy() for row in runtime.rows]
+        with pytest.raises(RuntimeError, match="outbox.digest_inbound_inventory_invalid: duplicate_identity"):
+            await processor._reconcile_board_digest_layers(
+                runtime, board_id, object(), source_types_by_id={node_id: "Decision"},
+            )
+        assert runtime.rows == previous_rows
+        assert runtime.replace_calls == []
+        return
+
+    corrected = await processor._reconcile_board_digest_layers(
+        runtime, board_id, object(), source_types_by_id={node_id: "Decision"},
     )
 
     assert corrected == 1
@@ -901,9 +918,8 @@ async def test_reconcile_restores_missing_board_digest_edge_without_republish(
                     else []
                 )
                 return GraphStatementResult.from_rows(rows)
-            assert "WHERE d.board_id = $bid RETURN d.id" in statement
-            rows = [[digest_id, self.edge_count]] if self.edge_count else []
-            return GraphStatementResult.from_rows(rows)
+            assert statement == _INBOUND_DIGEST_COUNTS_QUERY
+            return GraphStatementResult.from_rows([[digest_id, self.edge_count]])
 
         def delete_invalid_board_digest_links(self, **_values):
             return 0
@@ -994,9 +1010,8 @@ async def test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_di
                 if self.correct_edge:
                     rows.append([board_id, board_id, digest_id, node_id, 1])
                 return GraphStatementResult.from_rows(rows)
-            assert "WHERE d.board_id = $bid RETURN d.id" in statement
-            rows = [[digest_id, 1]] if self.correct_edge else []
-            return GraphStatementResult.from_rows(rows)
+            assert statement == _INBOUND_DIGEST_COUNTS_QUERY
+            return GraphStatementResult.from_rows([[digest_id, int(self.correct_edge)]])
 
         def delete_invalid_board_digest_links(self, **_values):
             if not self.invalid_edge:
@@ -1089,7 +1104,7 @@ async def test_reconcile_collapses_duplicate_contains_without_replacing_digest(
                         ]
                     ]
                 )
-            assert "WHERE d.board_id = $bid RETURN d.id" in statement
+            assert statement == _INBOUND_DIGEST_COUNTS_QUERY
             return GraphStatementResult.from_rows([[digest_id, self.edge_count]])
 
         def delete_invalid_board_digest_links(self, **_values):

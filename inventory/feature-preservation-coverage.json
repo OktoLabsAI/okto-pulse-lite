@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26390,
-    "MODIFY": 4167,
+    "KEEP": 26388,
+    "MODIFY": 4169,
     "REMOVE": 3
   },
   "surfaces": {
@@ -41215,8 +41215,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_r1_imp1.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_kg_r1_imp2.py": {
       "disposition": "KEEP",
@@ -113434,7 +113436,9 @@
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_digest_verifier_rejects_cross_board_or_unstable_contains_edge": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_learning_evidence_aggregates_above_cap_and_keyset_paginates_relations": {
       "disposition": "KEEP",
@@ -113468,7 +113472,9 @@
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_collapses_duplicate_contains_without_replacing_digest": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_does_not_skip_existing_digest_present_in_add_refs": {
       "disposition": "KEEP",
@@ -113502,15 +113508,21 @@
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_restores_missing_board_digest_edge_without_republish": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_resolver_canonical_learning_uses_r7_rule": {
       "disposition": "KEEP",
