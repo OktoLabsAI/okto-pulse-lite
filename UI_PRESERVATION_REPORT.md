@@ -7,6 +7,11 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
+The Git tree contains all 432 PNGs referenced by the 77 screenshot links in
+this report. The screenshot index records each image's SHA-256 and
+dimensions. The inventory verifier checks both against the actual files.
+[Screenshot index](inventory/ui-screenshot-artifacts.json).
+
 The baseline passed `npm ci` and `npm run build` with Node 24.15.0. Vite
 produced 78 contract-listed assets. The packaged tree checksum reported by the
 upstream build was
@@ -315,11 +320,12 @@ attached the source mockup to an existing Task and satisfied the gate.
 [Enabled automation](output/playwright/r5-resource-coverage-gate/resource-coverage-automation.png) ·
 [Installed evidence](inventory/r5-resource-coverage-board-verification.json).
 
-The source verifier compared the pinned Community tag with the committed R5
-tree and its change matrix. All 736 original paths under `frontend/src` are
-present. It found 679 identical files, 57 modifications and 5 classified
-additions. The per-path evidence includes the governing matrix row. Paired
-visual and behavioral checks remain the evidence for functionality under A61.
+The source verifier compared the pinned Community tag with R5 commit
+`d16a9a48` and its change matrix. All 736 original paths under
+`frontend/src` are present. It found 673 identical files, 63 modifications and
+6 classified additions. The per-path evidence includes the governing matrix
+row. Paired visual and behavioral checks cover the exercised workflows under
+A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
 
 Paired browser tests cover negative canvas coordinates, resizing after a

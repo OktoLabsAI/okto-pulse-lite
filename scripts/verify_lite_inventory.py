@@ -9,6 +9,7 @@ from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 import re
+from struct import unpack
 
 from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
 from lite_baseline_inventory import BASELINES, ROOT, write_json
@@ -163,6 +164,51 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
     return {"ui_baseline_capture_bindings": len(entries), "ui_baseline_capture_files": len(hashes)}
 
 
+def verify_ui_report_screenshots(root: Path, catalog: dict) -> dict:
+    report = Path("UI_PRESERVATION_REPORT.md")
+    require_fields("UI screenshot index", catalog, {"report": report.as_posix()})
+    evidence_root = (root / "output/playwright").resolve()
+    if not evidence_root.is_relative_to(root):
+        raise ValueError("UI screenshots must be inside the repository")
+    report_links = set(re.findall(
+        r"\]\((output/playwright/[^#)\s]+)\)",
+        (root / report).read_text(encoding="utf-8"),
+    ))
+    links = catalog["links"]
+    same_ids("UI report screenshot links", report_links, links)
+
+    referenced_images = set()
+    for link, images in links.items():
+        relative = Path(link)
+        if ".." in relative.parts or not images or len(images) != len(set(images)):
+            raise ValueError(f"Invalid UI screenshot link entry: {link}")
+        if relative.suffix:
+            if images != [link]:
+                raise ValueError(f"UI screenshot link does not point to its recorded image: {link}")
+        elif any(not Path(image).is_relative_to(relative) for image in images):
+            raise ValueError(f"UI screenshot index contains images outside their linked folder: {link}")
+        referenced_images.update(images)
+
+    entries = catalog["screenshots"]
+    same_ids("UI report screenshot files", referenced_images, entries)
+    for name, expected in entries.items():
+        relative = Path(name)
+        path = (root / relative).resolve()
+        if (".." in relative.parts or relative.parts[:2] != ("output", "playwright")
+                or relative.suffix != ".png" or not path.is_relative_to(evidence_root)
+                or not path.is_file()):
+            raise ValueError(f"Missing or invalid UI report screenshot: {name}")
+        with path.open("rb") as stream:
+            header = stream.read(24)
+            if len(header) != 24 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+                raise ValueError(f"Invalid PNG header for UI report screenshot: {name}")
+            width, height = unpack(">II", header[16:])
+            stream.seek(0)
+            digest = file_digest(stream, "sha256").hexdigest()
+        require_fields(name, expected, {"sha256": digest, "width": width, "height": height})
+    return {"ui_report_links": len(links), "ui_report_screenshots": len(entries)}
+
+
 def verify_retained_pytest_results(root: Path, declarations: dict, entries: dict) -> dict:
     results_path = INVENTORY / RESULTS_FILE
     linked = {identity for identity, entry in entries.items() if results_path.as_posix() in entry["evidence"]}
@@ -284,6 +330,7 @@ def verify(root: Path) -> dict:
         file_id = f"files:community:{row['path']}"
         require_fields(row["id"], row, {"git_blob": files[file_id]["git_blob"]})
     ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
+    ui_screenshots = verify_ui_report_screenshots(root, document("ui-screenshot-artifacts.json"))
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
     additions = {key for key, row in matrix.items() if row["repository"] == "lite"}
     for identity in additions:
@@ -395,6 +442,7 @@ def verify(root: Path) -> dict:
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             **ui_captures,
+            **ui_screenshots,
             **relational_domain,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },

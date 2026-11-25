@@ -3175,6 +3175,12 @@ A Windows restart interrupted the Community suite. Its partial log is retained.
 A new full run uses the frozen R5 commit `07ab7c11`.
 [Community restart evidence](inventory/r5-retained-pytest-execution.json#community_full_suite_windows_restart).
 
+The visual report's 77 screenshot links now resolve to 432 versioned PNGs.
+The inventory verifier checks every image's digest and dimensions. The
+updated frontend source comparison retains all 736 original paths.
+[Screenshot index](inventory/ui-screenshot-artifacts.json) and
+[frontend source audit](inventory/ui-preservation-source.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
