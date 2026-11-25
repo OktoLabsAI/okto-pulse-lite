@@ -115,6 +115,7 @@ from core.application.knowledge_propagation_projection import (
 )
 from core.application.artifact_propagation import ArtifactResourceSelectionError
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from core.domain.code_traceability import CodeTraceabilityContractError
 from core.domain.guideline_semantic_transition import (
     PolicyTransitionRejected,
 )
@@ -556,6 +557,8 @@ async def move_refinement(
         raise RESTAdapterContract.http_error(e) from e
     except (PendingQuestionsError, ResourceGateError) as e:
         raise RESTAdapterContract.http_error(e) from e
+    except CodeTraceabilityContractError as e:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=e.to_error_dict()) from e
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
     except EntityNotFoundError as exc:

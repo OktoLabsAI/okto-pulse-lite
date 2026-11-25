@@ -2544,7 +2544,7 @@ POLICY_DELTAS = {
         "M08/R05", "Keep checks on explicit validation results and remove any requirement for a formal collector.",
     ),
     "code_traceability.evidence_attestation": (
-        "M08/R03", "Remove the mandatory signed receipt condition. Preserve evidence and provenance.",
+        "M08/R03", "Preserve configured technical evidence admission and provenance. Remove mandatory formal signed receipts from the Lite workflow.",
     ),
     "code_traceability.target_resolution": (
         "M08/R03", "Preserve configured target resolution and technical receipt currentness. Remove mandatory formal receipts from the Lite workflow.",
@@ -2838,7 +2838,7 @@ FILE_DELTAS = {
     ),
     ("community", "tests/test_code_traceability_rest.py"): (
         "M08/M14/R08/K15/K17/A1-01",
-        "Verify native Code Evidence writes with Board membership and enforce saved receipt-content policies.",
+        "Verify native Code Evidence writes with Board membership, saved receipt-content policies and typed Refinement completion conflicts.",
     ),
     ("community", "tests/test_community_cold_start_atomic_publication.py"): (
         "M01/M02/R08/K17",
@@ -3762,7 +3762,7 @@ FILE_DELTAS = {
     ),
     ("community", "src/okto_pulse/community/api/refinements.py"): (
         "M02/M08/R08/K09/K17/A1-04/A1-06/A1-10",
-        "Keep typed Resource Gate conflicts and expose native decision keyset, version fences and typed derivation selection.",
+        "Keep typed Resource and Code Traceability gate conflicts and expose native decision keyset, version fences and typed derivation selection.",
     ),
     ("community", "src/okto_pulse/community/api/policy_governance.py"): (
         "M02/R08/A1-12/A1-13",
@@ -4742,12 +4742,12 @@ REVIEWED_SURFACE_DELTAS = {
         "Close revision, import and impact preview requests to metric authoring. "
         "Adopt inherited thresholds and retain historical response fields.",
     )),
-    **{
-        f"api_routes:community:POST:/api/v1/{kind.lower()}s/{{{kind.lower()}_id}}/move": (
-            "M08/A1-06", f"Project native Resource Gate rejection as a typed conflict during {kind} transitions.",
-        )
-        for kind in ("Ideation", "Refinement")
-    },
+    "api_routes:community:POST:/api/v1/ideations/{ideation_id}/move": (
+        "M08/A1-06", "Project native Resource Gate rejection as a typed conflict during Ideation transitions.",
+    ),
+    "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move": (
+        "M08/A1-06", "Project native Resource and Code Traceability gate rejections as typed conflicts during Refinement transitions.",
+    ),
     **dict.fromkeys((
         "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
         "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",

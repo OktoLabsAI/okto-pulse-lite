@@ -2377,6 +2377,19 @@ the tagged Core after namespace relocation. All 44 REST and transport
 cases and 32 retained Core cases passed. Aggregate A16 remains partial.
 [Receipt-content policy evidence](inventory/r5-board-traceability-mode-verification.json#receipt_content_policy_verification).
 
+Refinement completion now returns HTTP 409 with the native Code Traceability
+reason when REST rejects the transition. The source reproduction returned
+HTTP 400 with only the human-readable message. Saving the Board policy as
+`none` or `preferred` made missing evidence advisory. With `required`, the
+REST preview and MCP guide agreed on the blocker and both mutation paths
+rejected completion without changing the Refinement or creating a snapshot.
+Uncited evidence also blocked completion. Citing current technical evidence
+satisfied the same policy and froze the successful transition with provenance.
+The generated 16-path router OpenAPI matched before and after. All 47 REST and
+MCP cases, 49 retained Core cases and 52 frontend consumer cases passed.
+Aggregate A16 remains partial.
+[Refinement evidence admission](inventory/r5-board-traceability-mode-verification.json#refinement_evidence_attestation_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across

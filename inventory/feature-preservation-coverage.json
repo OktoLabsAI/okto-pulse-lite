@@ -2662,7 +2662,8 @@
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/qa": {
@@ -4495,7 +4496,8 @@
     "architecture:community:src/okto_pulse/community/api/refinements.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-planning-derivation-field-parity.json"
+        "inventory/r5-planning-derivation-field-parity.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/refinements_pagination.py": {
@@ -28561,7 +28563,8 @@
     "files:community:src/okto_pulse/community/api/refinements.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-planning-derivation-field-parity.json"
+        "inventory/r5-planning-derivation-field-parity.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/refinements_pagination.py": {

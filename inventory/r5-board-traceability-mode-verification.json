@@ -742,6 +742,7 @@
   },
   "receipt_content_policy_verification": {
     "test_parent_commit": "0dddb1ff8d9aa5d328ca6dcf895d67bf995598bb",
+    "verified_test_source_commit": "0ee36659384f247bf8a27c0a4b11337a612efa43",
     "test_source": "tests/test_code_traceability_rest.py",
     "test_source_sha256_lf": "cb55253097384578a5feb95bdf6b9288df68a72311420c2abcae0092be8afa3b",
     "test_case": "test_saved_board_receipt_content_controls_real_evidence_writes",
@@ -821,6 +822,124 @@
       "log": {
         "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-receipt-content-core-verified/pytest.log",
         "sha256": "db9c78d5e1ac2da67e4cc49be457c8fecbee946377c8d90d2980c55dad8766d4"
+      }
+    }
+  },
+  "refinement_evidence_attestation_verification": {
+    "test_parent_commit": "0ee36659384f247bf8a27c0a4b11337a612efa43",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "2bc40f496864ec6e81b080a20191c2e99c275cc49acbb50aa822022ede970189",
+    "test_case": "test_required_refinement_evidence_gates_completion",
+    "rest_source": "src/pulse_lite/api/refinements.py",
+    "rest_source_sha256_lf": "d8f2e197fcc513ff66cede6dccc853002b676b81a84251e2fdc8732cfd01229e",
+    "scope": "Source runtime with real SQLite, Board Settings REST, relational and graph adapters, and public in-process MCP. The fixture supplies authenticated Board owner and agent principals.",
+    "policy": {
+      "mode": "blocking",
+      "receipt_content": "metadata_only",
+      "persisted_evidence_attestation": [
+        "none",
+        "preferred",
+        "required"
+      ]
+    },
+    "without_evidence": {
+      "none_and_preferred": "Native missing-evidence diagnostic is advisory and REST preview permits completion.",
+      "required": "Native evaluation blocks. The REST preview and public guide agree on the reason. The guide carries the Refinement scope and revision and omits transition:done.",
+      "reason": "code_evidence_attestation_required",
+      "before_rest_status": 400,
+      "before_rest_detail": "A current, materially compatible Code Evidence mapping is required.",
+      "after_rest_status": 409,
+      "after_rest_detail_fields": [
+        "code",
+        "details.refinement_id"
+      ],
+      "mcp": "pulse_transition rejects completion with the same typed reason.",
+      "persistence": "Both rejected mutations leave the Refinement in Review at version 1 without a snapshot."
+    },
+    "with_technical_evidence": {
+      "uncited_reason": "code_evidence_materiality_link_required",
+      "current_citation": "Review to Draft advances the subject version. A fresh receipt and evidence for that version use the same source. Adding evidence:<id> to the existing analysis preserves the current Draft version.",
+      "outcome": "Under the same required policy, REST preview allows completion, the public guide passes the gate, and MCP completes the Refinement.",
+      "snapshot": "The immutable snapshot retains both active evidence records and lists only the current receipt in its current receipts manifest."
+    },
+    "before_change_reproduction": {
+      "tests": 1,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "passed": 0,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-composed-envelope-repro/junit.xml",
+        "sha256": "e9be51be1c7c8fa512a5cb2e732355ad066b257372a883ea83a2b0ea53bb0dfa"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-composed-envelope-repro/pytest.log",
+        "sha256": "651d554ed412a9904108bfa7c06b1bb4a1ce84a786e3288a34678d7bf564e8c8"
+      }
+    },
+    "rest_and_transport_source": {
+      "tests": 47,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 47,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/junit.xml",
+        "sha256": "cb28d6c6408cfe774f349d3e56aeb0d9bd06f4ecff546aa9397c0938c36d16a3"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/pytest.log",
+        "sha256": "a27dc91ac14ea2bb69ac9ae6245659bb0c51eee5330250f69199bbd62011bb1c"
+      },
+      "files": [
+        "tests/test_code_traceability_rest.py",
+        "tests/test_code_traceability_transport_parity.py",
+        "tests/test_lite_lifecycle_transition_transport.py",
+        "tests/test_lite_completion.py"
+      ]
+    },
+    "retained_core_source": {
+      "tests": 49,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 49,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-core-policy/junit.xml",
+        "sha256": "c7c7ef40192f2a4620ff53459d39d3b1dd26e2c1336c5554b3e256df9c043b0a"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-core-policy/pytest.log",
+        "sha256": "fe65a2d54633687afedc74a462b79d9bfe3bbefc4f0550bba713a72d469f2323"
+      },
+      "files": [
+        "upstream/core/tests/test_code_traceability_gate.py",
+        "upstream/core/tests/test_code_traceability_application.py"
+      ]
+    },
+    "frontend_consumers": {
+      "tests": 52,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 52,
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-frontend-consumers/junit.xml",
+        "sha256": "47437dbb1173f2bd8e26aad0701b9b26fdd81429608a249f10a31970333c04d4"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-frontend-consumers/vitest.log",
+        "sha256": "b17793bf6e0f07f2207d6ac3939f03359b1820f60f26bd3826f313273cda82c6"
+      },
+      "scope": "Existing authFetch and RefinementModal suites covering response parsing, lifecycle, cancellation and ambiguity."
+    },
+    "generated_refinement_router_openapi": {
+      "paths": 16,
+      "openapi_sha256": "a87602809ff1a989abe835df7a614045b7fe11d13e3187948bef05e2f4123ae0",
+      "matches_previous_source_router": true,
+      "artifact": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/refinement-evidence-required-final/router-openapi-comparison.json",
+        "sha256": "bdf9acb8f7a969de4c0905ec3c235352497281da8bf751da25d09480b76af055"
       }
     }
   }

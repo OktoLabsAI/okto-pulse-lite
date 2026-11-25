@@ -253,6 +253,15 @@ details. The gate can report an expired receipt or insufficient trust,
 and the rejected request leaves the Card in its original state.
 [Installed Card move evidence](../inventory/r5-board-traceability-mode-verification.json).
 
+The Refinement move route now returns the native Code Traceability envelope
+with HTTP 409. It previously returned the diagnostic as a string in HTTP 400.
+The REST preview and public MCP guide still resolve the configured evidence
+requirement for the current Refinement version. The runtime check covers all
+three saved policy values and verifies completion after adding a current
+materiality link. The generated Refinement router OpenAPI matches the prior
+source router.
+[Refinement evidence admission](../inventory/r5-board-traceability-mode-verification.json#refinement_evidence_attestation_verification).
+
 The Bug preview and write path use the same regression eligibility service.
 For a Bug with a current passed direct regression scenario, the preview
 reports remaining configured completion blockers from the recorded scope.
