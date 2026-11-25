@@ -69,6 +69,7 @@ jobs:
           git fetch --no-tags --depth=1 https://github.com/OktoLabsAI/okto-pulse.git \
             refs/tags/v0.4.3:refs/tags/upstream/community/v0.4.3
           python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
+          python -B scripts/audit_lite_declarations.py --candidate HEAD --check
 
       - name: Build and test the frontend and wheel
         run: |

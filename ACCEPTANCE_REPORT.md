@@ -226,6 +226,23 @@ remain partial, and A92 remains pending for the behavioral evidence.
 [File review and targeted verification](inventory/r5-m01-file-review.json).
 [Current embedded frontend evidence](inventory/r5-current-embedded-frontend-verification.json).
 
+The declaration audit compared 1,277 pinned domain and gate entries inside
+files that need more than a whole-file comparison. It matched 1,191
+declarations after the recorded namespace rewrite and gave 1,024 entries
+their first source evidence. Each record binds the original declaration
+line and Git blob to the candidate destination. CI replays the comparison
+from the pinned tags.
+
+The matrix now records 13 reviewed deltas for moved Story and context
+helpers, Board-scoped Card dependencies, and the graph scan's relocated
+package paths. The focused suites passed 65 cases, including Card context
+with a foreign dependency. An empty Core scan
+returned the blocking source-unavailable diagnostic. The audit leaves
+69 differences on KEEP entries for individual review. A03, A04 and A68
+remain partial. A92 remains pending.
+[Declaration comparison](inventory/r5-pinned-declaration-results.csv) and
+[verification scope](inventory/r5-source-preservation-verification.json).
+
 The CI job now fetches both pinned upstream tags and runs the Git file
 audit in strict mode. A clean shallow checkout fetched both tags and passed
 the inventory and file checks on the committed candidate. Three isolated

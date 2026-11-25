@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 
 from lite_baseline_inventory import ROOT, write_csv, write_json
+from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 
 
@@ -1310,6 +1311,10 @@ LITE_FILE_DELTAS = {
     "scripts/verify_lite_file_delta.py": (
         "verify, main", "M01/A04/A92",
         "Audit pinned Git modes and blobs and fail CI on unreviewed KEEP and namespace changes or stale file reviews.",
+    ),
+    "scripts/audit_lite_declarations.py": (
+        "audit, main", "M01/A03/A04/A68/A92",
+        "Replay pinned domain and gate declarations inside files with a source delta.",
     ),
     "scripts/verify_lite_inventory.py": (
         "verify", "M01/A03/A04/A68/A92",
@@ -4521,6 +4526,37 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "domain:core:src/okto_pulse/core/services/story_permissions.py#status_value": (
+        "M01",
+        "Move the status serializer to Core domain and retain the original service import.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_build_cognitive_readiness_service",
+        "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_content_section_metadata",
+        "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_recent_validations",
+        "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_record_value",
+        "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_reviewer_executed_card",
+        "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_select_application_record",
+    ), (
+        "M01", "Move the unchanged context helper to the native Core context module.",
+    )),
+    "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_select_dependencies": (
+        "M01/M02/K15",
+        "Move the lean dependency projection to native Core context and scope the referenced cards to the selected Board.",
+    ),
+    **dict.fromkeys((
+        "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate.run",
+        "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._scan_file",
+        "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._scan_targets",
+    ), (
+        "M01/R07", "Scan the relocated Core package with the pinned rule set, paths and exclusions. Reject an empty production source scan.",
+    )),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._source_root": (
+        "M01/R07", "Resolve the installed Core package through _core_root for both layouts.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py#GraphRuntimeSurfaceGate._rel": (
+        "M01/R07", "Build the original graph audit path labels from the package root in _scan_targets.",
+    ),
     "api_routes:community:POST:/api/v1/cards/{card_id}/move": (
         "M08/A1-07",
         "Return the native Code Traceability conflict envelope with the gate reason and remediation.",
@@ -5102,14 +5138,20 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
     source_links = source_evidence_ids(order, {
         row["id"] for row in read_csv(source_proof_path)
     }) if source_proof_path.is_file() else set()
+    declaration_path = ROOT / DECLARATION_RESULTS
+    declaration_links = declaration_evidence_ids(
+        read_csv(declaration_path), {row["id"]: row for row in order},
+    ) if declaration_path.is_file() else set()
     coverage = {}
     for row in order:
         identity, disposition = row["id"], row["disposition"]
         previous = recorded.get(identity, {})
         evidence = previous.get("evidence", []) if previous.get("disposition") == disposition else []
-        evidence = [path for path in evidence if path != SOURCE_PROOFS]
+        evidence = [path for path in evidence if path not in {SOURCE_PROOFS, DECLARATION_RESULTS}]
         if identity in source_links:
             evidence.append(SOURCE_PROOFS)
+        if identity in declaration_links:
+            evidence.append(DECLARATION_RESULTS)
         evidence = list(dict.fromkeys([*evidence, *addendum_evidence.get(identity, ()), *gate_evidence.get(identity, ())]))
         coverage[identity] = {"disposition": disposition, "evidence": evidence}
     write_json(coverage_path, {

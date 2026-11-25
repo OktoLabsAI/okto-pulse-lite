@@ -11,6 +11,14 @@ from pathlib import Path
 import re
 from struct import unpack
 
+from audit_lite_declarations import (
+    DECLARATION_FIELDS,
+    DECLARATION_OUTCOMES,
+    DECLARATION_RESULTS,
+    DECLARATION_TABLES,
+    declaration_destination,
+    declaration_evidence_ids,
+)
 from index_retained_pytest_results import (
     OUTCOMES,
     RECHECK_RESULTS_FILE,
@@ -314,6 +322,47 @@ def verify_source_results(root: Path, files: dict, matrix: dict, entries: dict) 
     }
 
 
+def verify_declaration_results(root: Path, snapshots: dict, matrix: dict, entries: dict) -> dict:
+    declarations = {
+        identity: row for table in DECLARATION_TABLES for identity, row in snapshots[table].items()
+    }
+    whole_files = indexed_csv(root, Path(SOURCE_PROOFS))
+    files = snapshots["files"]
+    pending = {
+        identity: row for identity, row in declarations.items()
+        if f"files:{row['repository']}:{row['path']}" not in whole_files
+    }
+    results = indexed_csv(root, Path(DECLARATION_RESULTS))
+    same_ids("Declaration comparison scope", pending, results)
+    for identity, result in results.items():
+        source = pending[identity]
+        edition, path = source["repository"], source["path"]
+        require_fields(identity, result, {
+            "baseline_blob": files[f"files:{edition}:{path}"]["git_blob"],
+            "baseline_line": source["line"],
+            "candidate_path": declaration_destination(source),
+        })
+        observed = result["observed"]
+        if result.keys() != set(DECLARATION_FIELDS) or observed not in DECLARATION_OUTCOMES:
+            raise ValueError(f"Invalid declaration comparison for {identity}")
+        has_line = observed in {"unchanged_declaration", "changed_declaration"}
+        line_pattern = r"[1-9][0-9]*" if has_line else ""
+        blob_pattern = "" if observed == "missing_destination" else r"[0-9a-f]{40}"
+        if not re.fullmatch(line_pattern, result["candidate_line"]) or not re.fullmatch(blob_pattern, result["candidate_blob"]):
+            raise ValueError(f"Invalid declaration location for {identity}")
+    qualified = declaration_evidence_ids(results.values(), matrix)
+    linked = {identity for identity, entry in entries.items() if DECLARATION_RESULTS in entry["evidence"]}
+    same_ids("Pinned declaration source evidence", qualified, linked)
+    return {
+        "outcomes": dict(Counter(row["observed"] for row in results.values())),
+        "linked_declarations": len(linked),
+        "keep_deltas_requiring_semantic_review": sum(
+            row["observed"] != "unchanged_declaration" and matrix[identity]["disposition"] == "KEEP"
+            for identity, row in results.items()
+        ),
+    }
+
+
 def verify(root: Path) -> dict:
     def document(name: str) -> dict:
         return json.loads((root / INVENTORY / name).read_bytes())
@@ -522,6 +571,7 @@ def verify(root: Path) -> dict:
         results_file=RECHECK_RESULTS_FILE, summary_file=RECHECK_SUMMARY_FILE,
     )
     source_results = verify_source_results(root, files, matrix, entries)
+    declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -548,6 +598,7 @@ def verify(root: Path) -> dict:
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),
         "pinned_source_results": source_results,
+        "pinned_declaration_results": declaration_results,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

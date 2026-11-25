@@ -92,6 +92,7 @@ node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
 python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
 python -B scripts/verify_lite_inventory.py
 python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
+python -B scripts/audit_lite_declarations.py --candidate HEAD --check
 ```
 
 The matrix generator derives the REST dispositions from the reviewed rules
