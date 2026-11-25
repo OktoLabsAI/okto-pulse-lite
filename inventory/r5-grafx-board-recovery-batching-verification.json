@@ -273,6 +273,153 @@
           "sha256": "9736da9219d94fde1cab3496bf1b0aac1bdd5c7b57ce42983633676d19bb23d9"
         }
       }
+    },
+    "warmed_suite": {
+      "source_commit": "cb9f99e40e09e15acdee1483dbed9f1c2a24513a",
+      "wheel_build_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+      "wheel_sha256": "cfe31c271eca29a04467aa02b975918681769c46e7120254b5a2a19dcaea91b7",
+      "outcomes": {
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases": [
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "1",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        },
+        {
+          "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed",
+          "run_id": "wk-cb9f99e4",
+          "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "same_test_source_at_candidate": "true",
+          "passed": "2",
+          "failures": "0",
+          "errors": "0",
+          "skipped": "0"
+        }
+      ],
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/selection.json",
+          "sha256": "25ba04c828a7802bb61944b3e15b5ff3ef17fc6437b87a00a1fce46d0276c97b"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/collected.json",
+          "sha256": "c887d5e0021c1f8d3888ed9930b9ba5410bff0e15ef7744678cda8772eddd36c"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/exit.json",
+          "sha256": "0a45af74411c62f057e8d920990c593bf43a07826a554a09be67c16d0c7bb37e"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/junit.xml",
+          "sha256": "298ce4bf09d02db6121f7936499ea49a7e22a00a69fb6dcf10c1aedf35b43ef0"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/pytest.log",
+          "sha256": "b47e3788a765c219f9db45ba3a674078ed6830b70879317100c509b544a2073c"
+        }
+      },
+      "single_takeover": {
+        "adopted_count": 2,
+        "final_dispatch_count": 2,
+        "same_epoch": 1,
+        "terminal_state": "success",
+        "stale_token_calls_refused": [
+          "heartbeat",
+          "complete"
+        ],
+        "durable_state_unchanged_by_stale_calls": true,
+        "lease_remaining_at_release_seconds": 13.017,
+        "gate": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/global-recovery-installed-e2e/global-recovery-runtime0/submit-gate-signal.txt",
+          "sha256": "9b1e41aad0d71468bd47fe16c08028102f13017ed006b932329445dcd5f260a4"
+        },
+        "gate_release": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/global-recovery-installed-e2e/global-recovery-runtime0/submit-gate-release.txt",
+          "sha256": "a4d451ec23463726f72c43d64c710968f6b602cd653b4de8adee1b556240a829"
+        },
+        "stale_token_audit": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/global-recovery-installed-e2e/global-recovery-runtime0/hard-kill-stale-token-audit.json",
+          "sha256": "7a2c1f122a6d13e77da80466fcee378e4a7bef1a8619d739fad0f7859bff3eed"
+        },
+        "terminal_journal": {
+          "path": "D:/tmp/r5-igr-installed/wk-cb9f99e4/global-recovery-installed-e2e/global-recovery-runtime0/pulse-home/global/grafx/quarantine/global-discovery/gdr_Cg-qCcqPjhfxSpe7shB6ZgEx/attempt-1/recovery_journal.json",
+          "sha256": "45dc90cd69352c38a111aa9f3d571f2242fce81f712913fe674df5305a08b28a"
+        }
+      },
+      "installed_dependency_and_manifest_proof": {
+        "process_and_package": {
+          "path": "D:/tmp/r5-igr-installed/current-wheel-release-contracts/result.json",
+          "sha256": "fd75287e27712c259f1e47e75439259203fffc53dc83fa1df6c3d536b973deb7"
+        },
+        "ska_resources": {
+          "path": "D:/tmp/r5-igr-installed/current-wheel-release-contracts/ska_resource_manifest.log",
+          "sha256": "0c44ed91be67c7476008362d47c80b049c11541a2cd90f0d33924fdc6ce1b5c0"
+        },
+        "ska_tools": {
+          "path": "D:/tmp/r5-igr-installed/current-wheel-release-contracts/ska_tool_manifest.log",
+          "sha256": "75f373a0b343b27f4aff2a7d0799a64dd46e6cf0ade2c90bb57a13bd8d6235e9"
+        }
+      }
     }
   }
 }

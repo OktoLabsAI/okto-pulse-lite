@@ -4423,7 +4423,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_models.py": {
       "disposition": "MODIFY",
@@ -5292,7 +5294,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/af35_s2_relational_residue_gate.py": {
       "disposition": "MODIFY",
@@ -6252,7 +6256,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/list_boards_for_agent.py": {
       "disposition": "MODIFY",
@@ -8200,7 +8206,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/query_response_budget.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/query_rewrite/__init__.py": {
       "disposition": "MODIFY",
@@ -8460,7 +8468,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/stress_runner.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-pipeline-release-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/tier_power.py": {
       "disposition": "MODIFY",
@@ -8753,7 +8763,9 @@
     },
     "architecture:core:src/okto_pulse/core/models/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/models/quality_assessment.py": {
       "disposition": "MODIFY",
@@ -9225,7 +9237,9 @@
     },
     "architecture:core:src/okto_pulse/core/ports/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/ports/materialization_health.py": {
       "disposition": "MODIFY",
@@ -10045,7 +10059,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/lineage_query.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-lineage-boundary-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/main.py": {
       "disposition": "MODIFY",
@@ -83185,41 +83201,49 @@
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_hard_kill_at_building_is_adopted_charged_and_completes": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-grafx-board-recovery-batching-verification.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_lifespan.py#test_combined_lifespan_orders_recovery_before_graph_and_database_close": {

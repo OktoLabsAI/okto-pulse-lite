@@ -1,0 +1,63 @@
+{
+  "authority": [
+    "M01",
+    "K05",
+    "A10",
+    "A68"
+  ],
+  "candidate": "fe973492d13e8041f31432465be99a2268c6195a",
+  "passed_cases_by_module": {
+    "tests.test_lineage_query_read": 2,
+    "tests.test_lineage_query_transport": 22,
+    "upstream.core.tests.test_lineage_query": 11,
+    "upstream.core.tests.test_lineage_query_authorization": 8,
+    "upstream.core.tests.test_lineage_query_mcp": 11,
+    "upstream.core.tests.test_kg_query_response_budget": 4,
+    "upstream.core.tests.test_r05a_adapter_readiness_inventory": 11
+  },
+  "pinned_architecture": {
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py": [
+      "tests.test_lineage_query_read",
+      "tests.test_lineage_query_transport"
+    ],
+    "architecture:core:src/okto_pulse/core/application/use_cases/lineage_query.py": [
+      "upstream.core.tests.test_lineage_query_authorization",
+      "upstream.core.tests.test_lineage_query_mcp"
+    ],
+    "architecture:core:src/okto_pulse/core/models/lineage_query.py": [
+      "upstream.core.tests.test_lineage_query_mcp",
+      "tests.test_lineage_query_transport"
+    ],
+    "architecture:core:src/okto_pulse/core/ports/lineage_query.py": [
+      "upstream.core.tests.test_lineage_query",
+      "tests.test_lineage_query_read",
+      "tests.test_lineage_query_transport"
+    ],
+    "architecture:core:src/okto_pulse/core/services/lineage_query.py": [
+      "upstream.core.tests.test_lineage_query",
+      "tests.test_lineage_query_read",
+      "tests.test_lineage_query_transport"
+    ],
+    "architecture:core:src/okto_pulse/core/kg/query_response_budget.py": [
+      "upstream.core.tests.test_kg_query_response_budget"
+    ],
+    "architecture:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py": [
+      "upstream.core.tests.test_r05a_adapter_readiness_inventory"
+    ]
+  },
+  "scope": "Retained lineage graph and SQL readback, Board-scoped authorization, MCP and REST transport, query response limits and adapter readiness.",
+  "artifacts": {
+    "junit.xml": {
+      "path": "D:/tmp/r5-igr/fe973492-lineage-boundary-replay/junit.xml",
+      "sha256": "8195ae7d4775b2567f2676d0cfc3d50e945c7567f2de9a658318bbf563b28e1a"
+    },
+    "pytest.log": {
+      "path": "D:/tmp/r5-igr/fe973492-lineage-boundary-replay/pytest.log",
+      "sha256": "fb0d27b0be90596a46dbac45c72286bfce35910428ee647c69e9d78deddc1c0d"
+    },
+    "selection.txt": {
+      "path": "D:/tmp/r5-igr/fe973492-lineage-boundary-replay/selection.txt",
+      "sha256": "f8d86b3bbbadf1b4fa7b95973f81fd350d9375e00eb04fd5d1773dabf56347a2"
+    }
+  }
+}

@@ -3751,6 +3751,14 @@ check because the dispatch count reached three instead of two. The test
 held the adopting claim for 12.915 seconds before submitting the worker.
 Its 15-second lease had 2.085 seconds remaining at release.
 
+The suite with the warmed probe passed all eight installed cases. It
+verified rejection of both stale calls and unchanged durable state. The
+adopting worker finished the same epoch with two claims in total and a
+completed native journal.
+The lease had 13.017 seconds remaining at release.
+The installed probe also verified isolated Core imports, the retained
+semantic manifests and rejection of tampered dependency metadata.
+
 The retained Core replay passed all 24 cases across 23 pinned declarations.
 The F05 and resource lineage tests scan the actual Core package. Spec reads
 include the missing-link context in their consistent snapshot. The real
@@ -3810,6 +3818,12 @@ check. It covers read-only historical scores, fenced Board adoption,
 revision authority, versioned transfer and the retained policy API.
 The evidence ledger has 559 gaps, including 3 pinned test declarations.
 [Guideline frontend verification](inventory/r5-guideline-frontend-contract-verification.json).
+
+The lineage and boundary replay passed all 69 cases. It covers SQL and
+graph projections, Board authorization, REST and MCP transport, query
+limits and adapter inventory checks.
+The ledger has 550 evidence gaps, including 2 pinned test declarations.
+[Lineage and boundary verification](inventory/r5-retained-lineage-boundary-verification.json).
 
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
