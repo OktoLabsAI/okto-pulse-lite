@@ -1,0 +1,109 @@
+{
+  "authority": [
+    "M01",
+    "M11",
+    "M12",
+    "A39",
+    "A66",
+    "A68"
+  ],
+  "pinned_source": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate": "59754d64a1020ae8e550cf2031220a2c2bc2be5d",
+  "operator_command": "uv run --locked python scripts/run_kg_tick_once.py",
+  "archived_core_command_preserved": true,
+  "source_behavior": [
+    "The operator selects the initialized Lite SQLite home with the same DATA_DIR setting as serve.",
+    "The command holds the serving lock through native recovery admission, the tick transaction and runtime cleanup.",
+    "The original pinned lock test checks status 2 and preserves the live lock and database bytes.",
+    "The unowned fixture is refused with its SQLite bytes and directory structure intact."
+  ],
+  "before": {
+    "archived_command_under_lite": "Legacy Core package import failed with ModuleNotFoundError.",
+    "tagged_source_probe": "The standalone test invocation had no registered relational runtime factory.",
+    "comparison": {
+      "path": "D:/tmp/r5-schema-regeneration/tick-baseline-probe/comparison.json",
+      "sha256": "c44a5ceaac5b09ad199051bdf2ddba83f61a3bdc5fef005877d40e15cacf5449"
+    }
+  },
+  "source_tests": {
+    "outcomes": {
+      "tests": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_files": [
+      "tests/test_kgd01_close_guard_failclosed.py",
+      "tests/test_kg_tick_global_recovery_coordination.py"
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-manual-kg-tick/final/junit.xml",
+      "sha256": "2d933e5975ee485ace5895a271248261e23e8fee5f170db976f155571e4e4dbd"
+    },
+    "pytest_log": {
+      "path": "D:/tmp/r5-manual-kg-tick/final/pytest.log",
+      "sha256": "fcb1adacc02435d48509c7b3baf9e65baa28a133e0110d37a14ac3a5af61689f"
+    }
+  },
+  "pinned_recheck": {
+    "run": "community-59754d64-kg-manual-tick",
+    "declarations_passed": 6,
+    "summary": "inventory/r5-retained-pytest-rechecks.json",
+    "results": "inventory/r5-retained-pytest-rechecks.csv"
+  },
+  "installed_runtime": {
+    "candidate": "59754d64a1020ae8e550cf2031220a2c2bc2be5d",
+    "wheel": {
+      "path": "D:/tmp/r5-schema-regeneration/built/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "9937e31c0d733933dea583c1644e0c777a18c28a5ce2704a58e02163e8a70433"
+    },
+    "working_directory": "D:/tmp/r5-manual-kg-tick/wheel-probe",
+    "python": "3.12.12",
+    "isolated_python": true,
+    "import_origins": {
+      "core": "D:\\tmp\\r5-manual-kg-tick\\wheel-probe\\installed\\core\\__init__.py",
+      "pulse_lite": "D:\\tmp\\r5-manual-kg-tick\\wheel-probe\\installed\\pulse_lite\\__init__.py"
+    },
+    "initialization_exit_code": 0,
+    "single_tick": {
+      "exit_code": 0,
+      "tick_id": "a424531d-aa3c-47a7-97d3-a14c6f9005cd",
+      "rows": 1,
+      "boards_processed": 1,
+      "boards_failed": 0,
+      "error": null,
+      "lock_released": true,
+      "script_output": "Triggering tick a424531d-aa3c-47a7-97d3-a14c6f9005cd ...\nTick completed:\n  tick_id = a424531d-aa3c-47a7-97d3-a14c6f9005cd\n  nodes_recomputed = 0\n  boards_processed = 1\n  boards_failed = 0\n  duration_ms = 6960.976\n  nodes_with_stale_score_pre_tick = 0\n"
+    },
+    "missing_home": {
+      "exit_code": 1,
+      "left_absent": true
+    },
+    "live_server": {
+      "exit_code": 2,
+      "server_kept_its_lock": true,
+      "server_responded_after_refusal": true,
+      "tick_rows_unchanged": true,
+      "lock_pid_confirmed_in_server_startup": true,
+      "health": {
+        "status": "healthy",
+        "version": "0.4.3"
+      },
+      "server_shutdown_exit_code": 0,
+      "lock_released_on_shutdown": true
+    },
+    "verification": {
+      "path": "D:/tmp/r5-manual-kg-tick/wheel-probe/verification.json",
+      "sha256": "c118e50904026762b3e5859c528756bfc2c6408045ca201aaa541b4e4fd70e61"
+    },
+    "probe": {
+      "path": "D:/tmp/r5-manual-kg-tick/wheel-probe/verify.py",
+      "sha256": "4aab54d05ae8e7c3b238cfe637a156cb15369015d1e00b7dcb578ea0cccc199b"
+    },
+    "scope": "Run the checkout operator script against the installed Lite runtime from a disposable working directory.",
+    "packaged_runtime_unchanged_since": "c2b88f78b0bc133b9bde16b3f18cfb8d11e9f6d9"
+  }
+}

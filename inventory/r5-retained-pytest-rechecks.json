@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "9d7491e69dcaf1f470406a3be1cd90394c6c369f",
+  "candidate_for_test_source_comparison": "59754d64a1020ae8e550cf2031220a2c2bc2be5d",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "642ac48fc2efcb1c716232e6b391dcafdfbe835d1a748d5db24a9afa0c5223aa",
+  "results_sha256": "6ef99053e7b4cd8a8265dbe698fcbdec7b666401fcf48b40a19a6a6feebec40f",
   "runs": {
     "core": {
       "edition": "core",
@@ -1508,6 +1508,51 @@
         "pytest": {
           "path": "D:/tmp/r5-evidence-v2-currentness/core-9d7491e6-evidence-v2-and-refinement/pytest.log",
           "sha256": "1651b1b281f211827ed7d1c14b3c8498d0f0c4e277597004d7fda7a292ec7320"
+        }
+      }
+    },
+    "community-59754d64-kg-manual-tick": {
+      "edition": "community",
+      "source_commit": "59754d64a1020ae8e550cf2031220a2c2bc2be5d",
+      "source_test_files": {
+        "tests/test_kgd01_close_guard_failclosed.py": {
+          "sha256_lf": "e34ffad9e9181180022bda63c1a0fc0d979a09ca3f2cbe2981316c92e6f70219",
+          "git_blob": "c112b61e2c1223747ef7f579714c22f45a2eeb35"
+        }
+      },
+      "junit_records": 6,
+      "outcomes": {
+        "passed": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-manual-kg-tick/community-59754d64-kg-manual-tick/selection.json",
+          "sha256": "f760befdb6abe40b5c4ceaa133c3935811d6b1a3502401082816f6120bcca134"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-manual-kg-tick/community-59754d64-kg-manual-tick/collected.json",
+          "sha256": "68ec617f1823807b43bd22d762b53640767b2941f1ffc17bc2a1e26c3177d511"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-manual-kg-tick/community-59754d64-kg-manual-tick/exit.json",
+          "sha256": "30a7bb8fa59c18744069da472ed8f367a531fb0a336975ca84a85459763768b2"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-manual-kg-tick/community-59754d64-kg-manual-tick/junit.xml",
+          "sha256": "1860f550acdd65f1fd4b987018ca250a59706c9296b085498c52a083002b887a"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-manual-kg-tick/community-59754d64-kg-manual-tick/pytest.log",
+          "sha256": "f69d3d1e7364103dac2190e806a64aa73c0a32e16823c7725d532887e834acc1"
         }
       }
     }

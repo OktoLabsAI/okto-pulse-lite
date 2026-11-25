@@ -41658,7 +41658,8 @@
     "files:community:tests/test_kgd01_close_guard_failclosed.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_kgd01_close_guard_failclosed.py"
+        "tests/test_kgd01_close_guard_failclosed.py",
+        "inventory/r5-manual-kg-tick-verification.json"
       ]
     },
     "files:community:tests/test_kgd01_wal_only_recovery.py": {
@@ -46748,7 +46749,8 @@
     "files:core:scripts/run_kg_tick_once.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "tests/test_kgd01_close_guard_failclosed.py"
+        "tests/test_kgd01_close_guard_failclosed.py",
+        "inventory/r5-manual-kg-tick-verification.json"
       ]
     },
     "files:core:scripts/validate_mcp_permission_registry.py": {
@@ -89812,35 +89814,42 @@
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_fresh_heartbeat_dead_pid_still_refuses_cli": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_no_lock_file_allows_cli": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_run_kg_tick_once_refuses_live_serve_lock": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_serve_lock_takeover_requires_dead_pid": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_stale_heartbeat_dead_pid_allows_cli": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_stale_heartbeat_live_pid_refuses_cli": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:community:tests/test_kgd01_wal_only_recovery.py#test_s6_static_no_new_destructive_main_call_sites": {

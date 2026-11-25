@@ -3712,11 +3712,16 @@ the same read-only check used by CI. The check rejected an altered gate
 response schema, and three scoped REST and MCP runtime tests passed.
 [Schema regeneration evidence](inventory/r5-schema-regeneration-verification.json).
 
-The frozen suite skipped the manual Knowledge Graph tick test because its
-selector looks for the Core script at the monorepo root. The archived script
-is present under `upstream/core/scripts`. A disposable R5 invocation reached
-its legacy package imports and raised `ModuleNotFoundError`. The operator
-command still needs composition against the Lite runtime.
+The manual Knowledge Graph tick command now uses the Lite database, graph
+registry and serving lock. All 32 targeted source tests passed, including
+the previously skipped live-lock test and the native recovery coordination
+suite. The command ran from outside the checkout against the installed
+runtime, recorded one tick for one board and released the lock. A live
+installed server retained its lock and tick history after a second command
+was refused. An unowned SQLite fixture kept its bytes and directory contents.
+The recheck linked six pinned declarations and closed one evidence gap.
+The remaining gaps cover 631 surfaces, including 42 pinned declarations.
+[Manual tick verification](inventory/r5-manual-kg-tick-verification.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
