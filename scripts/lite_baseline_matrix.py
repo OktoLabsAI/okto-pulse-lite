@@ -4381,6 +4381,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01",
         "Use the canonical Core permission in the retained structured scenario test fixture.",
     ),
+    "files:core:tests/test_architecture_propagation_enforcement.py": (
+        "M01",
+        "Use the canonical Core permission in the retained architecture copy gate test.",
+    ),
     "files:core:tests/test_r05a_adapter_readiness_inventory.py": (
         "M01",
         "Resolve the relocated package paths in the retained adapter readiness tests.",

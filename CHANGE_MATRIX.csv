@@ -8679,7 +8679,7 @@ files:core:tests/test_architecture_negative_wiring.py,core,tests/test_architectu
 files:core:tests/test_architecture_observability.py,core,tests/test_architecture_observability.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_architecture_promotion_suggestion.py,core,tests/test_architecture_promotion_suggestion.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_architecture_propagation_eligibility.py,core,tests/test_architecture_propagation_eligibility.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_architecture_propagation_enforcement.py,core,tests/test_architecture_propagation_enforcement.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_architecture_propagation_enforcement.py,core,tests/test_architecture_propagation_enforcement.py,,MODIFY,M01,Use the canonical Core permission in the retained architecture copy gate test.
 files:core:tests/test_architecture_propagation_report_and_gate.py,core,tests/test_architecture_propagation_report_and_gate.py,,MODIFY,M01/R07,Inspect the actual checked-out package while preserving the original boundary assertions.
 files:core:tests/test_architecture_repository.py,core,tests/test_architecture_repository.py,,MODIFY,A1-10,Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.
 files:core:tests/test_architecture_rest.py,core,tests/test_architecture_rest.py,,MODIFY,A1-10,Preserve the authoring format guard after adding Mermaid and keeping Excalidraw.

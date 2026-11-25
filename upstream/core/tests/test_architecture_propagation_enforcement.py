@@ -536,11 +536,10 @@ async def test_ts_b2_mcp_copy_returns_canonical_error(db_factory):
 
     ctx = type("Ctx", (), {
         "agent_id": USER_ID, "agent_name": "enforcement-agent", "board_id": board_id,
-        "permissions": ["board:read", "cards:update", "specs:update"],
+        "permissions": ["board.read", "card.copy_from_spec.architecture"],
     })()
     register_mcp_test_runtime(get_session_factory())
-    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=ctx)), \
-         patch.object(mcp_server, "check_permission", return_value=None):
+    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=ctx)):
         tool = await mcp_server.mcp.get_tool("okto_pulse_copy_architecture_to_card")
         raw = await tool.fn(board_id=board_id, spec_id=spec_id, card_id=card_id)
 

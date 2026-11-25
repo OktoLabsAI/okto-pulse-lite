@@ -1044,5 +1044,15 @@
     "corrected_junit_sha256": "be76a95627650db929042f09ca9b5a83e2bc08e25eb52c8efa0dbfc80ed9c751",
     "corrected_passed": 8,
     "scope": "All cases in the retained parity file passed, including bidirectional persistence and the four non-mutating error cases."
+  },
+  "architecture_propagation_fixture_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_architecture_propagation_enforcement.py::test_ts_b2_mcp_copy_returns_canonical_error",
+    "reproduction_junit_sha256": "9895acc6981ad3be6d86ec86c6ed4ef7033ba049cee019c804947afd39ed06df",
+    "original_error": "Permission denied: requires 'card.copy_from_spec.architecture'",
+    "fixture_git_blob": "d750969019a92b0f370485fc989eb23bae970645",
+    "corrected_junit_sha256": "aa0579d64de3628978ab7e294838d912afd9131443bcab5a34593c948154576a",
+    "corrected_passed": 11,
+    "scope": "The retained MCP copy case reached the architecture gate and verified its canonical code and finding keys. All cases in the retained enforcement file passed."
   }
 }

@@ -2876,6 +2876,12 @@ persistence and non-mutating errors for missing cards, missing scenarios,
 wrong boards and saturated links.
 [Scenario link transport evidence](inventory/r5-retained-pytest-execution.json).
 
+The internal MCP architecture copy test now supplies the original
+`card.copy_from_spec.architecture` permission. It reached the propagation
+gate and verified the canonical rejection code and finding keys. All 11
+cases in the retained propagation enforcement file passed.
+[Propagation enforcement retest](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

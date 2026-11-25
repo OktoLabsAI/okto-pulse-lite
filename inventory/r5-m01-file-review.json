@@ -109,6 +109,17 @@
       "candidate_mode": "100644"
     },
     {
+      "id": "files:core:tests/test_architecture_propagation_enforcement.py",
+      "candidate_path": "upstream/core/tests/test_architecture_propagation_enforcement.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "4fe6aa2c72cb436f2017037a532ac97d3af3e937",
+      "candidate_blob": "d750969019a92b0f370485fc989eb23bae970645",
+      "review": "Give the retained internal MCP copy fixture the permission required by the tagged Core handler so the original architecture gate assertions run.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:tests/test_r05a_adapter_readiness_inventory.py",
       "candidate_path": "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
       "authority": "M01",
