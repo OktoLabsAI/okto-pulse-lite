@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26201,
-    "MODIFY": 4369,
+    "KEEP": 26195,
+    "MODIFY": 4375,
     "REMOVE": 3
   },
   "surfaces": {
@@ -55815,9 +55815,9 @@
       ]
     },
     "files:core:tests/test_kg_global_discovery.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_kg_global_discovery.py"
       ]
     },
     "files:core:tests/test_kg_global_discovery_health.py": {
@@ -58461,9 +58461,9 @@
       ]
     },
     "files:core:tests/test_rkg04_connectivity_dlq_reprocess.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_rkg04_connectivity_dlq_reprocess.py"
       ]
     },
     "files:core:tests/test_rkg05_health_readiness.py": {
@@ -58479,9 +58479,9 @@
       ]
     },
     "files:core:tests/test_rkg07_replay_regression.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_rkg07_replay_regression.py"
       ]
     },
     "files:core:tests/test_runner.py": {
@@ -129519,7 +129519,7 @@
       ]
     },
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_decision_digest_carries_graph_layer": {
@@ -155833,7 +155833,7 @@
       ]
     },
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts3_persistent_failure_stays_visible": {
@@ -155921,7 +155921,7 @@
       ]
     },
     "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_runtime_composition_03.py#test_composition_module_is_composition_layer": {

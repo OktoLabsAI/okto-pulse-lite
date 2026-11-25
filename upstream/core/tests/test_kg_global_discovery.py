@@ -118,16 +118,39 @@ class TestGlobalSchema:
                 break
         assert "graph_layer" in columns
 
+    @pytest.mark.parametrize("with_primary", [False, True], ids=["orphan-wal", "wal-with-primary"])
     def test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap(
-        self, monkeypatch, tmp_path
+        self, tmp_path, with_primary
     ):
-        pytest.skip(
-            "Retired with the Kuzu runtime internals this test monkeypatched "
-            "(_graph_path_provider / open_global_kuzu_db / .lbug.wal). The "
-            "Grafx-native contract — corrupt graph storage is preserved and "
-            "blocks reuse until an operator purge — is covered by the "
-            "storage-level quarantine tests in test_kg_quarantine.py."
+        from core.kg.interfaces.graph_errors import GraphUnavailable
+        from pulse_lite.adapters.graph_backend_binding import (
+            GLOBAL_BINDING_FILENAME,
+            CommunityGraphBackendBindingStore,
         )
+        from pulse_lite.adapters.graph_route_resolver import CommunityGraphRouteResolver
+
+        store = CommunityGraphBackendBindingStore(tmp_path)
+        resolver = CommunityGraphRouteResolver(
+            store, board_backend="grafx", global_backend="grafx", grafx_page_size=8192
+        )
+        primary = store.global_ladybug_path()
+        primary.parent.mkdir(parents=True)
+        wal = primary.with_name(primary.name + ".wal")
+        artifacts = {wal: b"malformed legacy WAL\x00\xff"}
+        if with_primary:
+            artifacts[primary] = b"legacy primary database bytes"
+        for path, contents in artifacts.items():
+            path.write_bytes(contents)
+
+        for _ in range(2):
+            with pytest.raises(GraphUnavailable) as error:
+                resolver.initialize_global_route(
+                    create_physical=lambda _: pytest.fail("creation reached with legacy bytes")
+                )
+            assert error.value.details["reason"] == "graph_backend_retired_files_preserved"
+            assert all(path.read_bytes() == contents for path, contents in artifacts.items())
+            assert not (primary.parent / GLOBAL_BINDING_FILENAME).exists()
+            assert not store.global_grafx_path("generation-1").parent.exists()
 
     def test_board_insert_and_query(self):
         emb = get_embedding_provider().encode("test board")

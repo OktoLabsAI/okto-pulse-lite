@@ -2678,6 +2678,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "tests/test_kg_global_discovery.py"): ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
+    ("core", "tests/test_rkg04_connectivity_dlq_reprocess.py"): ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
+    ("core", "tests/test_rkg07_replay_regression.py"): ("M01/M11/A39/A68", "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay."),
     ("core", "tests/test_presets.py"): ("M01", "Check the Reporter preset against the English Observer description already present in the pinned Core source."),
     ("core", "tests/test_mcp_permission_registry.py"): ("M03/M04/M08/R01/A1-06", "Require the exact approved Ideation evaluation, Refinement completion and Spec validation, start and reopen permission leaves."),
     ("community", "tests/test_digest_reconciliation_acceptance.py"): ("M01", "Run the pinned bounded operational-log stage from the single Lite checkout."),
@@ -4674,6 +4677,9 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
+    "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph": ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
+    "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition": ("M01/M11/A39/A68", "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay."),
     "test_baseline:core:tests/test_presets.py#test_reporter_preset_exists": ("M01", "Check the Reporter preset against the English Observer description already present in the pinned Core source."),
     "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_hard_kill_at_building_is_adopted_charged_and_completes": ("M01/M11/A39/A68", "Warm the installed stale-token probe before the adoption lease is acquired. Preserve the native calls, durable snapshot comparisons and single-takeover assertions."),
     "test_baseline:core:tests/test_mcp_permission_registry.py#test_conditional_and_dynamic_tools_match_reviewed_semantic_contract": ("M03/M04/M08/R01/A1-06", "Require the exact approved Ideation evaluation, Refinement completion and Spec validation, start and reopen permission leaves."),

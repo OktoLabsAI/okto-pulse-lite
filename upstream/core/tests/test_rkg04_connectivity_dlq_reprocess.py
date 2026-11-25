@@ -201,7 +201,29 @@ async def test_ts1_block_when_no_selection(db_factory):
 
 
 @pytest.mark.asyncio
-async def test_ts2_connectivity_dlq_drains_to_graph(db_factory):
+async def test_ts2_connectivity_dlq_drains_to_graph(db_factory, monkeypatch):
+    from unittest.mock import AsyncMock
+
+    from core.application.processors import architecture_association_projection
+    from core.domain.architecture_candidates import ArchitectureCandidatePopulation
+    from core.ports.structured_spec import get_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_structured_spec import (
+        CommunitySqlAlchemyStructuredSpecStore,
+    )
+
+    monkeypatch.setattr(
+        get_structured_spec_store(),
+        "list_architecture_decisions",
+        CommunitySqlAlchemyStructuredSpecStore().list_architecture_decisions,
+        raising=False,
+    )
+    monkeypatch.setattr(
+        architecture_association_projection,
+        "load_spec_architecture_candidates",
+        AsyncMock(return_value=ArchitectureCandidatePopulation(
+            candidates=(), issues=(), source_complete=True,
+        )),
+    )
     board_id = f"rkg04-{uuid.uuid4().hex[:10]}"
     spec_id = f"spec-{uuid.uuid4().hex[:8]}"
     bootstrap_board_graph(board_id)
@@ -210,8 +232,12 @@ async def test_ts2_connectivity_dlq_drains_to_graph(db_factory):
         db.add(Spec(
             id=spec_id, board_id=board_id, title="RKG-04 controlled spec",
             status=SpecStatus.DONE, created_by="owner",
-            functional_requirements=["FR1: the system shall reprocess safely"],
-            acceptance_criteria=["AC1: given a DLQ then it drains to the graph"],
+            functional_requirements=[
+                {"id": "fr-rkg04", "text": "The system shall reprocess safely"}
+            ],
+            acceptance_criteria=[
+                {"id": "ac-rkg04", "text": "Given a DLQ then it drains to the graph"}
+            ],
             test_scenarios=[], business_rules=[], api_contracts=[],
             technical_requirements=[], decisions=[],
         ))
@@ -239,7 +265,7 @@ async def test_ts2_connectivity_dlq_drains_to_graph(db_factory):
             ConsolidationQueue.artifact_id == spec_id))).scalars().all()
     assert len(q_rows) == 1  # ConsolidationQueue dedup (TR1)
 
-    # drain via the REAL worker -> graph.lbug.
+    # Drain via the real worker into the board graph.
     async with db_factory() as db:
         entry = (await db.execute(select(ConsolidationQueue).where(
             ConsolidationQueue.board_id == board_id,
@@ -248,7 +274,7 @@ async def test_ts2_connectivity_dlq_drains_to_graph(db_factory):
         await db.commit()
     assert ok is True
 
-    # graph.lbug queryable for the artifact + class cleared (no return to DLQ).
+    # The artifact is queryable and the connectivity class stays cleared.
     assert await asyncio.to_thread(
         _count_nodes_containing,
         board_id,

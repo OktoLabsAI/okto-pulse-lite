@@ -342,8 +342,30 @@ async def _seed_connectivity_dlq(db_factory, board_id, *, artifact_id):
 
 @pytest.mark.asyncio
 async def test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition(
-    board_id, agent_id, db_factory, board_handle
+    board_id, agent_id, db_factory, board_handle, monkeypatch
 ):
+    from unittest.mock import AsyncMock
+
+    from core.application.processors import architecture_association_projection
+    from core.domain.architecture_candidates import ArchitectureCandidatePopulation
+    from core.ports.structured_spec import get_structured_spec_store
+    from pulse_lite.adapters.sqlalchemy_structured_spec import (
+        CommunitySqlAlchemyStructuredSpecStore,
+    )
+
+    monkeypatch.setattr(
+        get_structured_spec_store(),
+        "list_architecture_decisions",
+        CommunitySqlAlchemyStructuredSpecStore().list_architecture_decisions,
+        raising=False,
+    )
+    monkeypatch.setattr(
+        architecture_association_projection,
+        "load_spec_architecture_candidates",
+        AsyncMock(return_value=ArchitectureCandidatePopulation(
+            candidates=(), issues=(), source_complete=True,
+        )),
+    )
     persister = ccp.ConsolidationPipelinePersister(db_factory, agent_id=agent_id)
 
     # (A) A pre-existing canonical cognitive Alternative — the cognition to preserve.
@@ -423,8 +445,7 @@ async def test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition(
         )
     assert len(q) == 1  # queued, no duplicate
 
-    # DRAIN through the REAL worker -> graph.lbug. A broken worker FAILS here (this is
-    # the strengthening codex asked for: validate the chain, not just the DLQ removal).
+    # Drain through the real worker into the board graph and check the full chain.
     async with db_factory() as db:
         entry = (
             (
