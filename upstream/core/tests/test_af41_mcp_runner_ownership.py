@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 from pathlib import Path
 import tomllib
 
@@ -62,11 +63,21 @@ def test_af41_core_dist_wheel_metadata_does_not_require_server_runtime() -> None
         run_mcp_runtime_ownership_gate,
     )
 
-    wheels = sorted((CORE_ROOT / "dist").glob("okto_pulse_core-*.whl"))
+    core_checkout = Path(os.environ.get("OKTO_PULSE_CORE_REPO") or CORE_ROOT)
+    configured_wheel = os.environ.get("OKTO_AF41_CORE_WHEEL")
+    wheels = (
+        [Path(configured_wheel)]
+        if configured_wheel
+        else sorted((core_checkout / "dist").glob("okto_pulse_core-*.whl"))
+    )
     if not wheels:
         pytest.skip("Core wheel artifact not present")
 
-    report = run_mcp_runtime_ownership_gate(wheel_metadata_path=wheels[-1])
+    project = tomllib.loads((core_checkout / "pyproject.toml").read_text(encoding="utf-8"))
+    assert project["project"]["name"] == "okto-pulse-core", (
+        "Use the historical Core checkout for this wheel"
+    )
+    report = run_mcp_runtime_ownership_gate(repo_root=core_checkout, wheel_metadata_path=wheels[-1])
     wheel_findings = [
         finding.as_dict()
         for finding in report.findings
