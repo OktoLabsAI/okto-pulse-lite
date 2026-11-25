@@ -82887,15 +82887,21 @@
     },
     "test_baseline:community:tests/test_frontend_release_version.py#test_frontend_manifest_and_python_distribution_share_release_version": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_frontend_release_version.py#test_packaged_frontend_attests_negative_scenario_type_and_help": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_frontend_release_version.py#test_packaged_frontend_contains_current_about_version_only": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_global_discovery_bootstrap_marker.py#test_clear_requires_mandatory_authority_callback": {
       "disposition": "KEEP",
@@ -88374,15 +88380,21 @@
     },
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_cors_configuration_is_honored": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_cors_middleware_accepts_only_configured_origin": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_missing_child_shows_help": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_joint_recovery_kg_artifacts.py#test_incomplete_kg_coverage_refuses_publication_without_touching_source": {
       "disposition": "KEEP",
@@ -92853,11 +92865,15 @@
     },
     "test_baseline:community:tests/test_package_version_adapter.py#test_composition_version_override_is_preserved": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_package_version_adapter.py#test_installed_identity_and_unknown_distribution": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_pagination_search_escaping.py#test_all_paginated_rest_constructors_share_the_literal_pattern": {
       "disposition": "KEEP",

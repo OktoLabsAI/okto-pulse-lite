@@ -3258,6 +3258,13 @@ matches the pinned source after namespace relocation. The inventory has
 [Native test results](inventory/r5-retained-pytest-rechecks.json) and
 [paired Q&A characterization](inventory/r5-retained-test-replacements.json).
 
+The Community release and configuration recheck passed 13 cases for the
+bundled About version, the negative scenario type and Help, packaging
+identity and its provider override, CORS and CLI help. It linked eight
+additional pinned declarations. The inventory has 72 test declarations
+without passing evidence.
+[Release and configuration recheck](inventory/r5-retained-pytest-rechecks.json).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's
