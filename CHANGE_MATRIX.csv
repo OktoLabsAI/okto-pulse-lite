@@ -6710,7 +6710,7 @@ files:community:tests/test_kg_retained_custody.py,community,tests/test_kg_retain
 files:community:tests/test_kg_routes_grafx_relationship_layout.py,community,tests/test_kg_routes_grafx_relationship_layout.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_kg_schema_rest_failures.py,community,tests/test_kg_schema_rest_failures.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_kg_tick_global_recovery_coordination.py,community,tests/test_kg_tick_global_recovery_coordination.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_kgd01_close_guard_failclosed.py,community,tests/test_kgd01_close_guard_failclosed.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_kgd01_close_guard_failclosed.py,community,tests/test_kgd01_close_guard_failclosed.py,,MODIFY,M01/M11/M12/A66,"Exercise the relocated tick command with a live lock, initialized Lite storage and an unowned database."
 files:community:tests/test_kgd01_wal_only_recovery.py,community,tests/test_kgd01_wal_only_recovery.py,,MODIFY,M01,Scan the imported Lite adapter package with the original graph WAL safety checks.
 files:community:tests/test_knowledge_propagation_adapter.py,community,tests/test_knowledge_propagation_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_knowledge_propagation_http.py,community,tests/test_knowledge_propagation_http.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -7567,7 +7567,7 @@ files:core:scripts/check_markdown_links.py,core,scripts/check_markdown_links.py,
 files:core:scripts/fix_spec_ac_split.py,core,scripts/fix_spec_ac_split.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:scripts/r05e_prepare_wheelhouse.py,core,scripts/r05e_prepare_wheelhouse.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:scripts/run_kg_ci_destructive_stress.py,core,scripts/run_kg_ci_destructive_stress.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:scripts/run_kg_tick_once.py,core,scripts/run_kg_tick_once.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:scripts/run_kg_tick_once.py,core,scripts/run_kg_tick_once.py,,MODIFY,M01/M11/M12/A66,Run the native graph tick against initialized Lite storage and hold the serving lock through cleanup.
 files:core:scripts/validate_mcp_permission_registry.py,core,scripts/validate_mcp_permission_registry.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:src/okto_pulse/core/__init__.py,core,src/okto_pulse/core/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/__init__.py,core,src/okto_pulse/core/application/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
@@ -14667,7 +14667,7 @@ test_baseline:community:tests/test_kg_tick_global_recovery_coordination.py#test_
 test_baseline:community:tests/test_kg_tick_global_recovery_coordination.py#test_tick_writer_fence_wins_against_explicit_resume,community,tests/test_kg_tick_global_recovery_coordination.py,test_tick_writer_fence_wins_against_explicit_resume,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_fresh_heartbeat_dead_pid_still_refuses_cli,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_fresh_heartbeat_dead_pid_still_refuses_cli,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_no_lock_file_allows_cli,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_no_lock_file_allows_cli,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_run_kg_tick_once_refuses_live_serve_lock,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_run_kg_tick_once_refuses_live_serve_lock,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_run_kg_tick_once_refuses_live_serve_lock,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_run_kg_tick_once_refuses_live_serve_lock,MODIFY,M01/M11/M12/A66,"Exercise the relocated tick command with a live lock, initialized Lite storage and an unowned database."
 test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_serve_lock_takeover_requires_dead_pid,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_serve_lock_takeover_requires_dead_pid,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_stale_heartbeat_dead_pid_allows_cli,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_stale_heartbeat_dead_pid_allows_cli,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_stale_heartbeat_live_pid_refuses_cli,community,tests/test_kgd01_close_guard_failclosed.py,test_s10_stale_heartbeat_live_pid_refuses_cli,KEEP,DEFAULT KEEP,Baseline preservation

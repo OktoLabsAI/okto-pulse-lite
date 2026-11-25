@@ -17,7 +17,7 @@ from lite_relocate_sources import transform
 
 
 PACKAGE_PATHS = {"core": "src/core/", "community": "src/pulse_lite/"}
-CONSOLIDATED_CORE_FILES = {"pyproject.toml", "uv.lock"}
+CONSOLIDATED_CORE_FILES = {"pyproject.toml", "scripts/run_kg_tick_once.py", "uv.lock"}
 FILE_REVIEW = "inventory/r5-m01-file-review.json"
 FRONTEND_DIST = "src/pulse_lite/frontend_dist"
 SOURCE_PROOFS = "inventory/r5-pinned-source-results.csv"

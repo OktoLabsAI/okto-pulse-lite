@@ -332,6 +332,7 @@ CORE_RELOCATED_SOURCE_TESTS = {
 
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_kgd01_close_guard_failclosed.py": {"test_s10_run_kg_tick_once_refuses_live_serve_lock"},
     "tests/test_r01a_specs_structured_validation_uow.py": {
         "test_submit_validation_missing_spec_404",
         "test_validation_read_and_submit_foreign_board_fail_closed_without_audit",
@@ -2670,6 +2671,12 @@ REFINEMENT_AMBIGUITY_DOCS = {
 }
 
 FILE_DELTAS = {
+    ("core", "scripts/run_kg_tick_once.py"): (
+        "M01/M11/M12/A66", "Run the native graph tick against initialized Lite storage and hold the serving lock through cleanup.",
+    ),
+    ("community", "tests/test_kgd01_close_guard_failclosed.py"): (
+        "M01/M11/M12/A66", "Exercise the relocated tick command with a live lock, initialized Lite storage and an unowned database.",
+    ),
     ("core", "tests/test_r01a_specs_structured_validation_uow.py"): (
         "M01/A03/A68",
         "Send a valid pinned validation request to verify missing and foreign Spec lookups and the absence of audit writes.",

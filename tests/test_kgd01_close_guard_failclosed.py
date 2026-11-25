@@ -35,14 +35,15 @@ from __future__ import annotations
 
 import json
 import os
+import sqlite3
 import subprocess
 import sys
+from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 from core.infra.config import configure_settings, get_settings
-from repo_layout import resolve_core_repo
 
 from pulse_lite import serve_lock
 
@@ -189,44 +190,76 @@ def test_s10_serve_lock_takeover_requires_dead_pid(tmp_path: Path, dead_pid: int
         serve_lock.ServeInstanceLock(data_dir).acquire()
 
 
-_CORE_TICK_SCRIPT = (
-    resolve_core_repo(Path(__file__).resolve().parents[1])
-    / "scripts"
-    / "run_kg_tick_once.py"
-)
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+_TICK_SCRIPT = _REPO_ROOT / "scripts" / "run_kg_tick_once.py"
 
 
-@pytest.mark.skipif(
-    not _CORE_TICK_SCRIPT.exists(),
-    reason="checkout do core ausente neste ambiente",
-)
+def _run_local_command(tmp_path: Path, data_dir: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    env = dict(os.environ)
+    for name in ("DATABASE_URL", "KG_BASE_DIR", "UPLOAD_DIR", "METRICS_DIR", "PYTHONHOME"):
+        env.pop(name, None)
+    env.update(
+        DATA_DIR=str(data_dir), PYTHONPATH=str(_REPO_ROOT / "src"),
+        KG_EMBEDDING_MODE="stub", OKTO_PULSE_NO_BANNER="1",
+    )
+    return subprocess.run(
+        [sys.executable, "-X", "utf8", *args], cwd=tmp_path,
+        capture_output=True, text=True, encoding="utf-8", timeout=120, env=env,
+    )
+
+
 def test_s10_run_kg_tick_once_refuses_live_serve_lock(tmp_path: Path):
-    """scripts/run_kg_tick_once.py (core) tem o mesmo check de serve-lock."""
+    """The manual tick rejects the live server lock before opening SQLite."""
     data_dir = tmp_path / "pulse-data"
     (data_dir / "data").mkdir(parents=True)
-    (data_dir / "data" / "pulse.db").write_bytes(b"")  # passa o check de DB
-    _write_serve_lock(data_dir, pid=os.getpid(), age_seconds=1.0)
-
-    repo_root = Path(__file__).resolve().parents[1]
-    env = dict(os.environ)
-    env["DATA_DIR"] = str(data_dir)
-    env["PYTHONPATH"] = os.pathsep.join(
-        [
-            str(repo_root / "src"),
-            str(_CORE_TICK_SCRIPT.parents[1] / "src"),
-            env.get("PYTHONPATH", ""),
-        ]
-    )
-    proc = subprocess.run(
-        [sys.executable, "-X", "utf8", str(_CORE_TICK_SCRIPT)],
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        timeout=120,
-        env=env,
-    )
+    database = data_dir / "data" / "pulse.db"
+    database.write_bytes(b"")
+    lock = _write_serve_lock(data_dir, pid=os.getpid(), age_seconds=1.0)
+    lock_bytes = lock.read_bytes()
+    proc = _run_local_command(tmp_path, data_dir, str(_TICK_SCRIPT))
     assert proc.returncode == 2, (
         f"rc={proc.returncode}; stdout={proc.stdout[-500:]} "
         f"stderr={proc.stderr[-1000:]}"
     )
     assert "serve-lock" in proc.stderr
+    assert lock.read_bytes() == lock_bytes
+    assert database.read_bytes() == b""
+    assert list(database.parent.iterdir()) == [database]
+
+
+def test_manual_kg_tick_commits_one_run_to_the_initialized_home(tmp_path: Path):
+    data_dir = tmp_path / "pulse-data"
+    initialized = _run_local_command(tmp_path, data_dir, "-m", "pulse_lite.cli", "init", "--home", str(data_dir))
+    assert initialized.returncode == 0, initialized.stderr
+
+    ran = _run_local_command(tmp_path, data_dir, str(_TICK_SCRIPT))
+    assert ran.returncode == 0, ran.stderr
+    assert "Tick completed:" in ran.stdout
+    database = data_dir / "data" / "pulse.db"
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as connection:
+        rows = connection.execute(
+            "SELECT tick_id, boards_processed, boards_failed, error FROM kg_tick_runs"
+        ).fetchall()
+    assert len(rows) == 1
+    tick_id, processed, failed, error = rows[0]
+    assert f"tick_id = {tick_id}" in ran.stdout
+    assert (processed, failed, error) == (1, 0, None)
+    assert not (data_dir / serve_lock.LOCK_FILENAME).exists()
+
+
+def test_manual_kg_tick_leaves_an_unowned_database_untouched(tmp_path: Path):
+    data_dir = tmp_path / "unowned"
+    database = data_dir / "data" / "pulse.db"
+    database.parent.mkdir(parents=True)
+    with closing(sqlite3.connect(database)) as connection:
+        connection.execute("CREATE TABLE retained_data (value TEXT)")
+        connection.execute("INSERT INTO retained_data VALUES ('keep')")
+        connection.commit()
+    original = database.read_bytes()
+
+    refused = _run_local_command(tmp_path, data_dir, str(_TICK_SCRIPT))
+    assert refused.returncode == 1
+    assert "STORE_INCOMPATIBLE" in refused.stderr
+    assert database.read_bytes() == original
+    assert list(database.parent.iterdir()) == [database]
+    assert list(data_dir.iterdir()) == [database.parent]

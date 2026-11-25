@@ -32,6 +32,12 @@ component IDs whose names otherwise changed with their module names.
 The packaged SPA, API and MCP ran outside the checkout without Node on the
 runtime path.
 
+From the checkout, `uv run --locked python scripts/run_kg_tick_once.py`
+runs the native daily Knowledge Graph tick once. It uses the same `DATA_DIR`
+as `pulse-lite serve` and requires an initialized Lite database. It holds
+the serving lock until the tick finishes and releases its graph and database
+handles. The command prints the persisted tick ID and board results.
+
 CI installs and tests the monorepo from one checkout. The separate Python
 jobs retain both test trees, and the build job qualifies the frontend,
 wheel and image independently. The tag workflow checks one project

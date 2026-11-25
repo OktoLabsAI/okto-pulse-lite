@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26235,
-    "MODIFY": 4335,
+    "KEEP": 26232,
+    "MODIFY": 4338,
     "REMOVE": 3
   },
   "surfaces": {
@@ -41656,9 +41656,9 @@
       ]
     },
     "files:community:tests/test_kgd01_close_guard_failclosed.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_kgd01_close_guard_failclosed.py"
       ]
     },
     "files:community:tests/test_kgd01_wal_only_recovery.py": {
@@ -46746,9 +46746,9 @@
       ]
     },
     "files:core:scripts/run_kg_tick_once.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "tests/test_kgd01_close_guard_failclosed.py"
       ]
     },
     "files:core:scripts/validate_mcp_permission_registry.py": {
@@ -89822,7 +89822,7 @@
       ]
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_run_kg_tick_once_refuses_live_serve_lock": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_kgd01_close_guard_failclosed.py#test_s10_serve_lock_takeover_requires_dead_pid": {
