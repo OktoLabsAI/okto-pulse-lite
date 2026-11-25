@@ -5,12 +5,13 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import csv
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import ROOT, git, tree_files, write_csv, write_json
+from verify_lite_file_delta import read_blobs
 
 
 INVENTORY = ROOT / "inventory"
@@ -18,6 +19,8 @@ CORE_EVIDENCE = "r5-core-and-opt-in-qualification.json"
 COMMUNITY_EVIDENCE = "r5-community-sharded-qualification.json"
 RESULTS_FILE = "r5-retained-pytest-results.csv"
 SUMMARY_FILE = "r5-retained-pytest-execution.json"
+RECHECK_RESULTS_FILE = "r5-retained-pytest-rechecks.csv"
+RECHECK_SUMMARY_FILE = "r5-retained-pytest-rechecks.json"
 OUTCOMES = ("passed", "failures", "errors", "skipped")
 CASE_OUTCOMES = {"failure": "failures", "error": "errors", "skipped": "skipped"}
 
@@ -196,13 +199,120 @@ def index_results(core_junit: Path, community_directory: Path, candidate: str, o
     return summary
 
 
+def recheck_identity(node: str) -> tuple[str, str]:
+    declaration, bracket, parameter = node.partition("[")
+    path, *containers, name = declaration.split("::")
+    module = path.removesuffix(".py").replace("/", ".")
+    return ".".join([module, *containers]), name + bracket + parameter
+
+
+def index_rechecks(directories: list[Path], candidate: str, output_dir: Path) -> dict:
+    candidate_commit = git("rev-parse", "--verify", "--end-of-options", f"{candidate}^{{commit}}").decode().strip()
+    candidate_files = tree_files(candidate_commit)
+    declarations = pinned_declarations(INVENTORY / "test_baseline.csv")
+    rows = {}
+    runs = {}
+    for directory in directories:
+        run_id = directory.name
+        if run_id in runs:
+            raise ValueError(f"Duplicate recheck run: {run_id}")
+        artifacts = {
+            name: directory / f"{name}.{suffix}"
+            for name, suffix in (("selection", "json"), ("collected", "json"), ("exit", "json"),
+                                 ("junit", "xml"), ("pytest", "log"))
+        }
+        plan = read_json(artifacts["selection"])
+        edition, source_commit = plan["edition"], plan["source_commit"]
+        finished = read_json(artifacts["exit"])
+        if finished["source_commit"] != source_commit or finished["exit_code"] not in {0, 1}:
+            raise ValueError(f"Recheck {run_id} did not finish on its selected source")
+        if set(plan["source_test_files"]) != {node.split("::", 1)[0] for node in plan["nodes"]}:
+            raise ValueError(f"Recheck {run_id} test files disagree with its selection")
+        tested_files = tree_files(source_commit)
+        tested_blobs = read_blobs({tested_files[path][1] for path in plan["source_test_files"]})
+        for path, record in plan["source_test_files"].items():
+            blob = tested_files[path][1]
+            if blob != record["git_blob"]:
+                raise ValueError(f"Recheck source blob disagrees with Git: {path}")
+            normalized = tested_blobs[blob].replace(b"\r\n", b"\n")
+            if sha256(normalized).hexdigest() != record["sha256_lf"]:
+                raise ValueError(f"Recheck source SHA-256 disagrees with Git: {path}")
+        selected = {}
+        for node, identity in plan["nodes"].items():
+            owner, name = recheck_identity(node)
+            expected_identity, path = declarations[edition, owner, name]
+            if identity != expected_identity or identity in rows:
+                raise ValueError(f"Invalid or repeated rechecked declaration: {identity}")
+            blob = tested_files[path][1]
+            selected[owner, name] = identity
+            rows[identity] = {
+                "id": identity, "run_id": run_id, "tested_git_blob": blob,
+                "same_test_source_at_candidate": str(candidate_files.get(path, (None, None))[1] == blob).lower(),
+                **dict.fromkeys(OUTCOMES, 0),
+            }
+        # Match the completed variant list, including parameter IDs, before
+        # awarding evidence to any declaration selected by its bare node ID.
+        collected = read_json(artifacts["collected"])
+        expected_variants = Counter(map(recheck_identity, collected))
+        expected_declarations = {(owner, name.partition("[")[0]) for owner, name in expected_variants}
+        report = ElementTree.parse(artifacts["junit"]).getroot()
+        totals = {
+            name: sum(int(suite.attrib[name]) for suite in report.iter("testsuite"))
+            for name in ("tests", "failures", "errors", "skipped")
+        }
+        cases = xml_cases(artifacts["junit"], totals)
+        if (
+            len(expected_variants) != len(collected)
+            or expected_declarations != selected.keys()
+            or Counter((owner, node) for owner, node, _ in cases) != expected_variants
+            or finished["exit_code"] != int(bool(totals["errors"] or totals["failures"]))
+        ):
+            raise ValueError(f"Recheck {run_id} JUnit results differ from the selected variants")
+        outcomes = Counter()
+        for owner, node, outcome in cases:
+            rows[selected[owner, node.partition("[")[0]]][outcome] += 1
+            outcomes[outcome] += 1
+        runs[run_id] = {
+            "edition": edition, "source_commit": source_commit,
+            "source_test_files": plan["source_test_files"],
+            "junit_records": len(cases), "outcomes": {name: outcomes[name] for name in OUTCOMES},
+            "outside_pinned_declarations": dict.fromkeys(OUTCOMES, 0),
+            "artifacts": {
+                name: {"path": path.resolve().as_posix(), "sha256": checksum(path)}
+                for name, path in artifacts.items()
+            },
+        }
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    results_path = output_dir / RECHECK_RESULTS_FILE
+    ordered = sorted(rows.values(), key=lambda row: row["id"])
+    write_csv(results_path, " ".join(ordered[0]), ordered)
+    summary = {
+        "candidate_for_test_source_comparison": candidate_commit,
+        "results_file": RECHECK_RESULTS_FILE, "results_sha256": checksum(results_path),
+        "runs": runs,
+        "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
+    }
+    write_json(output_dir / RECHECK_SUMMARY_FILE, summary)
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--core-junit", type=Path, required=True)
-    parser.add_argument("--community-results", type=Path, required=True)
+    parser.add_argument("--core-junit", type=Path)
+    parser.add_argument("--community-results", type=Path)
+    parser.add_argument("--recheck", type=Path, action="append", help="Index an explicit selection and its completed variants.")
     parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
+    if args.recheck:
+        if args.core_junit or args.community_results:
+            parser.error("Use --recheck separately from the frozen Core and Community inputs.")
+        result = index_rechecks(args.recheck, args.candidate, args.output_dir)
+        print(json.dumps({key: run["outcomes"] for key, run in result["runs"].items()}, indent=2))
+        return
+    if not args.core_junit or not args.community_results:
+        parser.error("Provide both --core-junit and --community-results, or a --recheck directory.")
     result = index_results(args.core_junit, args.community_results, args.candidate, args.output_dir)
     print(json.dumps(result["editions"], indent=2))
 

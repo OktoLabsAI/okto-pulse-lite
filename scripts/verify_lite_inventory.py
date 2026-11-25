@@ -11,7 +11,13 @@ from pathlib import Path
 import re
 from struct import unpack
 
-from index_retained_pytest_results import OUTCOMES, RESULTS_FILE, SUMMARY_FILE
+from index_retained_pytest_results import (
+    OUTCOMES,
+    RECHECK_RESULTS_FILE,
+    RECHECK_SUMMARY_FILE,
+    RESULTS_FILE,
+    SUMMARY_FILE,
+)
 from lite_baseline_inventory import BASELINES, ROOT, write_json
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
@@ -220,16 +226,20 @@ def verify_ui_report_screenshots(root: Path, catalog: dict) -> dict:
     return {"ui_report_links": len(links), "ui_report_screenshots": len(entries)}
 
 
-def verify_retained_pytest_results(root: Path, declarations: dict, entries: dict) -> dict:
-    results_path = INVENTORY / RESULTS_FILE
+def verify_retained_pytest_results(
+    root: Path, declarations: dict, entries: dict, *,
+    results_file: str = RESULTS_FILE, summary_file: str = SUMMARY_FILE,
+) -> dict:
+    results_path = INVENTORY / results_file
+    summary_path = INVENTORY / summary_file
     linked = {identity for identity, entry in entries.items() if results_path.as_posix() in entry["evidence"]}
-    if not linked and not (root / INVENTORY / SUMMARY_FILE).is_file():
+    if not linked and not (root / summary_path).is_file() and not (root / results_path).is_file():
         return {}
 
-    report = json.loads((root / INVENTORY / SUMMARY_FILE).read_bytes())
+    report = json.loads((root / summary_path).read_bytes())
     results_bytes = (root / results_path).read_bytes().replace(b"\r\n", b"\n")
-    require_fields(SUMMARY_FILE, report, {
-        "results_file": RESULTS_FILE,
+    require_fields(summary_file, report, {
+        "results_file": results_file,
         "results_sha256": sha256(results_bytes).hexdigest(),
     })
     rows = indexed_csv(root, results_path)
@@ -241,6 +251,14 @@ def verify_retained_pytest_results(root: Path, declarations: dict, entries: dict
             raise ValueError(f"Unknown test declaration or recorded run for {identity}")
         if declarations[identity]["repository"] != report["runs"][run_id]["edition"]:
             raise ValueError(f"Test declaration and run edition disagree for {identity}")
+        if results_file == RECHECK_RESULTS_FILE:
+            declaration = declarations[identity]
+            path = declaration["path"]
+            if declaration["repository"] == "core":
+                path = f"upstream/core/{path}"
+            tested = report["runs"][run_id]["source_test_files"].get(path)
+            if tested is None or tested["git_blob"] != row["tested_git_blob"]:
+                raise ValueError(f"Rechecked test source disagrees with its run: {identity}")
         totals = {outcome: int(row[outcome]) for outcome in OUTCOMES}
         if min(totals.values()) < 0 or sum(totals.values()) == 0:
             raise ValueError(f"Invalid JUnit counts for {identity}")
@@ -499,6 +517,10 @@ def verify(root: Path) -> dict:
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing preservation evidence: {name}")
     retained_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)
+    retained_rechecks = verify_retained_pytest_results(
+        root, snapshots["test_baseline"], entries,
+        results_file=RECHECK_RESULTS_FILE, summary_file=RECHECK_SUMMARY_FILE,
+    )
     source_results = verify_source_results(root, files, matrix, entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
@@ -530,6 +552,7 @@ def verify(root: Path) -> dict:
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
+        **({"retained_pytest_rechecks": retained_rechecks} if retained_rechecks else {}),
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }
 

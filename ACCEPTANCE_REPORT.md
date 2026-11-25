@@ -3030,6 +3030,19 @@ remains pending.
 [declaration results](inventory/r5-retained-pytest-results.csv) and
 [index generator](scripts/index_retained_pytest_results.py).
 
+Three source rechecks passed all 377 collected cases across 247 previously
+unlinked declarations. They exercised Spec dependencies and coverage, scenario
+lifecycle, checklist and decision persistence, delivery readiness, and native
+Spec and Ideation writes. The Core write recheck used a valid planning manifest
+and idempotency key in the cross-board rejection fixture. The two checklist
+projection cases granted the native read permission, and the omission case
+verified the projection with that permission absent. The index matched each
+collected parameter variant to its JUnit record and verified the executed test
+source against Git. A03 and A68 remain partial, and A92 remains pending. The
+inventory still has 519 test declarations without an evidence link.
+[Recheck provenance](inventory/r5-retained-pytest-rechecks.json) and
+[declaration results](inventory/r5-retained-pytest-rechecks.csv).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's
