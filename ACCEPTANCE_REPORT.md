@@ -2359,7 +2359,8 @@ MCP reported the start was available under the same saved policy, and
 `pulse_transition` persisted `in_progress`. The focused source case
 and 14 overlap persistence cases passed. An initial combined run also
 hit a graph health deadline in a retained projection case. The original
-case passed in isolation. Aggregate A16 remains partial.
+case passed in isolation. The final combined run passed all 20 selected
+runtime, persistence and graph cases. Aggregate A16 remains partial.
 [Overlap policy runtime evidence](inventory/r5-board-traceability-mode-verification.json#overlap_policy_gate_verification).
 
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×

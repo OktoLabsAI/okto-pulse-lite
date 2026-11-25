@@ -685,6 +685,26 @@
         "sha256": "f41db757746207134be7aea6891cbe54f32251d053e29b23cf4ea936d03f88a1"
       }
     },
+    "final_combined_source": {
+      "test_source_commit": "1ba822b7a379d466c1d15c7e4970a0ecc17bc989",
+      "tests": 20,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 20,
+      "passed_by_module": {
+        "tests/test_native_target_overlap_projection.py": 6,
+        "tests/test_code_traceability_persistence.py": 14
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-final/junit.xml",
+        "sha256": "cd9ab90b8be0e6791267d5f6177072f6d0c9822214c5fefe542efc53ed19fb74"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/board-overlap-policy-final/pytest.log",
+        "sha256": "4ef2d682b6c0538c3b5eef9498ac27097fc516f007471f74662f13dbbf499b73"
+      }
+    },
     "retained_graph_check": {
       "initial_run": {
         "tests": 6,
