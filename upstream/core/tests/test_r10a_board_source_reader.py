@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+import core
 from kg_registry_testing import configure_test_kg_registry
 from source_reader_schema_testing import (
     create_complete_source_catalog,
@@ -496,7 +497,7 @@ def test_kg_rebuild_build_source_store_uses_registry_reader() -> None:
 def test_source_read_gate_passes_real_core_and_blocks_direct_consumer(
     tmp_path: Path,
 ) -> None:
-    real_root = Path(__file__).resolve().parents[1] / "src"
+    real_root = Path(core.__file__).resolve().parent
     assert SourceReadConsumerGate().run(source_root=real_root).status == "passed"
 
     target = tmp_path / "src" / "okto_pulse" / "core" / "kg"

@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Literal
 
 from .report import GateReport
+from .repository_checkout import core_source_package
 
 #: #03-owned provider keys (contract api_e67e6290).
 OWNED_PROVIDER_KEYS: tuple[str, ...] = (
@@ -139,10 +140,6 @@ class CompositionBoundaryGateInput:
     registered_community_providers: tuple[str, ...] = ()
 
 
-def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
-
-
 class CompositionBoundaryGate:
     """Deterministic detector of owned-provider wiring outside composition."""
 
@@ -159,8 +156,7 @@ class CompositionBoundaryGate:
                 evidence={"error": "provider_catalog_missing"},
                 remediation_hint="Supply the #03 owned_provider_keys catalog.",
             )
-        root = Path(gate_input.source_root) if gate_input.source_root else _default_source_root()
-        raw = self._scan(root)
+        raw = self._scan(core_source_package(gate_input.source_root))
         baseline = self._resolve_baseline(gate_input, raw)
         findings = [self._classify(f, baseline, gate_input) for f in raw]
         findings.extend(self._register_before_remove_findings(gate_input))
@@ -219,15 +215,12 @@ class CompositionBoundaryGate:
             return frozenset(f"{f.file}::{f.symbol}" for f in raw)
         return DEFAULT_COMPOSITION_BASELINE
 
-    def _scan(self, root: Path) -> list[CompositionFinding]:
+    def _scan(self, core: Path) -> list[CompositionFinding]:
         out: list[CompositionFinding] = []
-        core = root / "okto_pulse" / "core"
-        if not core.exists():
-            return out
         for path in sorted(core.rglob("*.py")):
             if "__pycache__" in path.parts:
                 continue
-            rel = path.relative_to(root).as_posix()
+            rel = f"okto_pulse/core/{path.relative_to(core).as_posix()}"
             if not any(rel.startswith(d) for d in _APP_LAYER_DIRS):
                 continue
             try:

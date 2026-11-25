@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .report import GateReport
+from .repository_checkout import core_source_package
 
 FORBIDDEN_LIFECYCLE_FALLBACK_SYMBOLS: tuple[str, ...] = (
     "CommunityOutboxEventBus",
@@ -45,25 +46,13 @@ class LifecycleFallbackFinding:
         }
 
 
-def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
-
-
-def _core_root(source_root: Path | None) -> Path:
-    root = source_root or _default_source_root()
-    direct = root / "okto_pulse" / "core"
-    if direct.exists():
-        return direct
-    return root / "src" / "okto_pulse" / "core"
-
-
 class LifecycleFallbackGate:
     """Blocks concrete lifecycle fallbacks in core app/composition files."""
 
     gate_id = "lifecycle_fallback"
 
     def run(self, *, source_root: Path | None = None) -> GateReport:
-        root = _core_root(source_root)
+        root = core_source_package(source_root)
         if not root.exists():
             return GateReport(
                 gate_id=self.gate_id,
@@ -72,7 +61,7 @@ class LifecycleFallbackGate:
                 severity="low",
                 owner="okto-pulse-core/runtime",
                 evidence={"error": "core_source_not_found", "source_root": str(root)},
-                promotion_criteria="Run against a source root containing okto_pulse/core.",
+                promotion_criteria="Run against an available Core source package.",
             )
 
         findings: list[LifecycleFallbackFinding] = []
@@ -81,7 +70,7 @@ class LifecycleFallbackGate:
             path = root / name
             if not path.exists():
                 continue
-            rel = path.relative_to(root.parent.parent).as_posix()
+            rel = f"okto_pulse/core/{path.relative_to(root).as_posix()}"
             scanned_files.append(rel)
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

@@ -27,6 +27,7 @@ from .core_settings_defaults_gate import (
 )
 from .relational_residue_gate import run_relational_residue_gate
 from .report import GateReport
+from .repository_checkout import core_source_package
 from .runtime_worker_gate import RuntimeWorkerBoundaryGate
 from .scheduler_control_symbol_gate import SchedulerControlSymbolGate
 from .singleton_gate import AntiSingletonGate, AntiSingletonGateInput
@@ -62,16 +63,8 @@ AXES: tuple[str, ...] = (
 
 
 def _settings_source(source_root: Path | None) -> str | None:
-    root = source_root or Path(__file__).resolve().parents[4]
-    path = root / "okto_pulse" / "core" / "services" / "settings_service.py"
+    path = core_source_package(source_root) / "services" / "settings_service.py"
     return path.read_text(encoding="utf-8") if path.exists() else None
-
-
-def _core_package_root(source_root: Path | None) -> Path | None:
-    if source_root is None:
-        return None
-    candidate = source_root / "okto_pulse" / "core"
-    return candidate if candidate.exists() else source_root
 
 
 def settings_split_conformance(source_root: Path | None = None) -> GateReport:
@@ -278,7 +271,7 @@ class ConformanceSuite:
                 source_root=source_root
             ),
             "af30_3c_relational_residue": run_relational_residue_gate(
-                core_root=_core_package_root(source_root)
+                core_root=core_source_package(source_root)
             ).as_gate_report(),
             "runtime_settings_effect_split": settings_split_conformance(source_root),
             "scheduler_signal": scheduler_signal_conformance(),

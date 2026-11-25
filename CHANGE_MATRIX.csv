@@ -7620,7 +7620,7 @@ files:core:src/okto_pulse/core/application/boundary/relational_adapter_import_ga
 files:core:src/okto_pulse/core/application/boundary/relational_residue_gate.py,core,src/okto_pulse/core/application/boundary/relational_residue_gate.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/boundary/removal_evidence_binding.py,core,src/okto_pulse/core/application/boundary/removal_evidence_binding.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/boundary/report.py,core,src/okto_pulse/core/application/boundary/report.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/application/boundary/repository_checkout.py,core,src/okto_pulse/core/application/boundary/repository_checkout.py,,MODIFY,M01/R07,Resolve package paths in monorepo and paired source trees.
+files:core:src/okto_pulse/core/application/boundary/repository_checkout.py,core,src/okto_pulse/core/application/boundary/repository_checkout.py,,MODIFY,M01/R07,Resolve the installed Core package and both source layouts while retaining checkout overrides and paired resolution.
 files:core:src/okto_pulse/core/application/boundary/runtime_composition_guard.py,core,src/okto_pulse/core/application/boundary/runtime_composition_guard.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/application/boundary/runtime_worker_gate.py,core,src/okto_pulse/core/application/boundary/runtime_worker_gate.py,,MODIFY,M01/R07,Scan the original processor boundary and both Lite application entry files after the package relocation.
 files:core:src/okto_pulse/core/application/boundary/saas_closure_report.py,core,src/okto_pulse/core/application/boundary/saas_closure_report.py,,MODIFY,M01/R07,Audit the source and the selected Lite wheel in both distribution ownership and Core conformance.
@@ -9464,7 +9464,7 @@ files:core:tests/test_r08a_mcp_auth_port.py,core,tests/test_r08a_mcp_auth_port.p
 files:core:tests/test_r08b_auth_context_bridge.py,core,tests/test_r08b_auth_context_bridge.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r08c_facade_migration.py,core,tests/test_r08c_facade_migration.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r08d_auth_replay_gates.py,core,tests/test_r08d_auth_replay_gates.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r10a_board_source_reader.py,core,tests/test_r10a_board_source_reader.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r10a_board_source_reader.py,core,tests/test_r10a_board_source_reader.py,,MODIFY,M01,Run the retained source-read boundary case against the imported Core package.
 files:core:tests/test_r10a_telemetry_ports.py,core,tests/test_r10a_telemetry_ports.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r10b_rebuild_ingestion_port.py,core,tests/test_r10b_rebuild_ingestion_port.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r10b_telemetry_event_store.py,core,tests/test_r10b_telemetry_event_store.py,,KEEP,DEFAULT KEEP,Baseline preservation

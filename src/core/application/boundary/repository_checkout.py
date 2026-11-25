@@ -57,6 +57,20 @@ def repository_package_path(repo_root: Path, edition: RepositoryEdition) -> Path
     return lite if lite.is_dir() else repo_root.joinpath(*_PACKAGE_MARKER[edition])
 
 
+def core_source_package(source_root: str | Path | None = None) -> Path:
+    """Resolve an installed Core package, source directory, or checkout."""
+    if source_root is None:
+        return Path(__file__).resolve().parents[2]
+    source_root = Path(source_root)
+    if source_root.name == "core":
+        return source_root
+    nested = repository_package_path(source_root, "core")
+    return next(
+        (path for path in (source_root / "core", source_root / "okto_pulse/core", nested) if path.is_dir()),
+        nested,
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class RepositoryCheckout:
     edition: RepositoryEdition

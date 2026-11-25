@@ -4389,6 +4389,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01",
         "Resolve the relocated package paths in the retained adapter readiness tests.",
     ),
+    "files:core:tests/test_r10a_board_source_reader.py": (
+        "M01",
+        "Run the retained source-read boundary case against the imported Core package.",
+    ),
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": (
         "M01/R07",
         "Require the retained blocking diagnostic and source descriptor in the combined ownership report.",

@@ -1080,5 +1080,29 @@
     "unchanged_retest_passed": 5,
     "junit_sha256": "9038acaab2c5005e362b2429ed4e12ceeb10aa7d880924d12e32328051a5e448",
     "scope": "Three card Knowledge MCP failures and one cognitive inventory failure from the broad run passed in isolation. The adjacent missing-Knowledge case passed too. The original broad failures remain in its execution record."
+  },
+  "conformance_source_layout_retest": {
+    "source_commit_before_correction": "6c5c0013e6e139e30cf3c6870eb108a6dae0bbbd",
+    "frozen_reproduction_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "frozen_reproduction_junit_sha256": "31b0dffb4c5f04e5cd88a5e93b8956385607a238635c6bbc13dc9ca384f275b3",
+    "before_source_report_sha256": "e9e69e654dabe9c094cf449f2ddd411873f4dacce10acc074596d148f530e909",
+    "before_source_report": {
+      "provider_registration_findings": 0,
+      "provider_registration_owner": null,
+      "lifecycle_fallback": "core_source_not_found",
+      "global_discovery_consumer": "core_source_not_found",
+      "settings_effect_split": "settings_service_not_found",
+      "source_read_consumer_files_scanned": 1282,
+      "source_read_consumer_offenders_in_pulse_lite": 27
+    },
+    "corrected_junit_sha256": "fd0fa776b7fc46cddeab4adbf8d219e77a982ae43bc025baf817bcd83a6a62ee",
+    "corrected_passed_by_file": {
+      "upstream/core/tests/test_conformance_suite_15.py": 16,
+      "upstream/core/tests/test_lifespan_replay_boundary_03b.py": 30,
+      "upstream/core/tests/test_r10a_board_source_reader.py": 8
+    },
+    "wheel_sha256": "1d205fa261a4b303a78d95b6c077849164d04f9fb8066a451829dfd53e7bea38",
+    "wheel_archive_proof_sha256": "158a73bd281c88240bf3c6870eb108a6dae0b1c17e0ac8402d7211b41571c031",
+    "wheel_source_payload_sha256": "664c128798614d267fdba97d8b382e7595bdd62a38696c93b0a7ab142360c75d"
   }
 }

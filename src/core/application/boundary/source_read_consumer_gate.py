@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .report import GateReport
+from .repository_checkout import core_source_package
 
 TARGET_SUFFIXES: tuple[str, ...] = (
     "okto_pulse/core/api/kg_rebuild.py",
@@ -47,31 +48,6 @@ class SourceReadConsumerFinding:
         }
 
 
-def _default_source_root() -> Path:
-    return Path(__file__).resolve().parents[4]
-
-
-def _scan_root(source_root: Path | None) -> Path:
-    root = source_root or _default_source_root()
-    if (root / "okto_pulse").exists():
-        return root
-    return root / "src"
-
-
-def _core_root(source_root: Path | None) -> Path:
-    root = _scan_root(source_root)
-    direct = root / "okto_pulse" / "core"
-    if direct.exists():
-        return direct
-    return root
-
-
-def _display_root(core_root: Path) -> Path:
-    if core_root.name == "core" and core_root.parent.name == "okto_pulse":
-        return core_root.parent.parent
-    return core_root
-
-
 def _is_runtime_file(path: Path) -> bool:
     parts = set(path.parts)
     return not ({"tests", "test", "fakes", "fixtures"} & parts)
@@ -92,8 +68,7 @@ class SourceReadConsumerGate:
     gate_id = "source_read_consumer"
 
     def run(self, *, source_root: Path | None = None) -> GateReport:
-        root = _core_root(source_root)
-        display_root = _display_root(root)
+        root = core_source_package(source_root)
         findings: list[SourceReadConsumerFinding] = []
         scanned_files: list[str] = []
 
@@ -105,13 +80,13 @@ class SourceReadConsumerGate:
                 severity="low",
                 owner="okto-pulse-core/kg",
                 evidence={"error": "source_root_not_found", "source_root": str(root)},
-                promotion_criteria="Run against a source root containing okto_pulse/core.",
+                promotion_criteria="Run against an available Core source package.",
             )
 
         for path in sorted(root.rglob("*.py")):
             if not _is_runtime_file(path):
                 continue
-            rel = path.relative_to(display_root).as_posix()
+            rel = f"okto_pulse/core/{path.relative_to(root).as_posix()}"
             scanned_files.append(rel)
             try:
                 tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))

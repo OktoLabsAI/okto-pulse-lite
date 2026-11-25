@@ -1140,6 +1140,83 @@
       "review": "Inspect the real Lite transition handlers with the original static façade checks.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/repository_checkout.py",
+      "candidate_path": "src/core/application/boundary/repository_checkout.py",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "3c93bb8dbd05d160990d4f8a411c3db2b0fd2111",
+      "candidate_blob": "2e556ede8f84ffca9b2334505388459f533e337f",
+      "review": "Resolve the installed Core package and both source layouts while retaining checkout overrides and paired resolution.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/composition_gate.py",
+      "candidate_path": "src/core/application/boundary/composition_gate.py",
+      "authority": "M01",
+      "observed": "changed",
+      "baseline_blob": "d5ae5f78fa5b18b03e00bc8d3098ba4d368b25ea",
+      "candidate_blob": "dd10aeec681d1e122085daf1796635fd57a07462",
+      "review": "Scan the relocated application layers and retain the canonical finding keys and provider baseline classification.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/conformance_suite.py",
+      "candidate_path": "src/core/application/boundary/conformance_suite.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "e597f15ca4be5c13dd2224efb3f0a1d18fdd7c17",
+      "candidate_blob": "c7f1691723d5a8ae5631f1da5387c0a0f24612f4",
+      "review": "Resolve the settings facade and relational boundary inputs against the Core package in the retained conformance suite.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py",
+      "candidate_path": "src/core/application/boundary/global_discovery_consumer_gate.py",
+      "authority": "M01",
+      "observed": "changed",
+      "baseline_blob": "e78e232c77cffc9c0b41587ab52f91de65e26e27",
+      "candidate_blob": "254aff83d3ac91bb2e6aa44ed64e589282720b74",
+      "review": "Scan Core Global Discovery consumers in the relocated package and retain canonical finding paths.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py",
+      "candidate_path": "src/core/application/boundary/lifecycle_fallback_gate.py",
+      "authority": "M01",
+      "observed": "changed",
+      "baseline_blob": "9ff7b4d8d2e4b864936529e9897e2b068bfbd89e",
+      "candidate_blob": "bc1618eaefb78374d60d5d8537e325ee8b031c36",
+      "review": "Scan the relocated Core lifecycle files and retain canonical finding paths.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py",
+      "candidate_path": "src/core/application/boundary/source_read_consumer_gate.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "01b860df952fe82de62f29b56b4bda44470751dc",
+      "candidate_blob": "392deef297908788e887f5791d3bbaf6f15b8b90",
+      "review": "Restore the Core-only source read scan and canonical finding paths. Relational reads in the adapter layer retain their native ownership.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r10a_board_source_reader.py",
+      "candidate_path": "upstream/core/tests/test_r10a_board_source_reader.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "4ec8d6d8bcf82e209456271e18de1f107a2e990d",
+      "candidate_blob": "e33f1bbeae6e321e956f65e6c203dcf1125419c1",
+      "review": "Run the retained source-read boundary case against the imported Core package.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26414,
-    "MODIFY": 4143,
+    "KEEP": 26413,
+    "MODIFY": 4144,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34568,7 +34568,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/composition_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/conformance_matrix.py": {
       "disposition": "MODIFY",
@@ -34576,7 +34578,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/conformance_suite.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py": {
       "disposition": "MODIFY",
@@ -34622,7 +34626,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py": {
       "disposition": "MODIFY",
@@ -34642,7 +34648,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/lifespan_replay.py": {
       "disposition": "MODIFY",
@@ -34711,7 +34719,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/repository_checkout.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/runtime_composition_guard.py": {
       "disposition": "MODIFY",
@@ -34741,7 +34751,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py": {
       "disposition": "MODIFY",
@@ -42339,8 +42351,10 @@
       "evidence": []
     },
     "files:core:tests/test_r10a_board_source_reader.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r10a_telemetry_ports.py": {
       "disposition": "KEEP",
