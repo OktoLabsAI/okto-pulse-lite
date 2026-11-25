@@ -1,0 +1,72 @@
+{
+  "product_source_commit": "87883d6f2cf7a63d57862b6b8d7aa1be90b7de50",
+  "scope": "Filesystem WriteLockPort behavior delegated by the pinned Core suite to the pinned Community adapter suite.",
+  "pinned_core": {
+    "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "path": "tests/test_kg_single_writer_lock.py",
+    "git_blob": "c799f465b5e1812ebee08e8520b00117b8a11f54",
+    "recheck_junit": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-graph-contract-and-writer/junit.xml",
+      "sha256": "2532b352c39bb44d5808eeea3d5e45bc22e63a0362bc01b03901937477b6ce32"
+    }
+  },
+  "pinned_community": {
+    "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "path": "tests/test_af29_s2_write_lock_quarantine_adapters.py",
+    "git_blob": "b2d973c2094aa0dd2a64efd55b5bbf01e8aac14d"
+  },
+  "community_candidate": {
+    "path": "tests/test_af29_s2_write_lock_quarantine_adapters.py",
+    "git_blob": "9dd66aeed6e7fe53ce59be567218d03cc7c08231",
+    "test_file_delta": "Only Python package imports changed for the R5 monorepo relocation.",
+    "passed": [
+      "test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
+      "test_af29_s2_community_quarantine_adapter_preserves_manifest_and_scope",
+      "test_af29_s2_community_recovery_lock_serializes_fresh_holder",
+      "test_af29_s2_community_single_writer_preserves_local_semantics",
+      "test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+      "test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+      "test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+      "test_kernel_mutex_allows_only_one_multiprocess_stale_recoverer",
+      "test_live_kernel_mutex_blocks_acquire_renew_and_release_without_mutation",
+      "test_protocol_marker_cleanup_does_not_unlink_foreign_replacement_token",
+      "test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex",
+      "test_renew_and_release_reclaim_orphaned_protocol_markers_safely"
+    ],
+    "junit": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-native-writer-adapter/junit.xml",
+      "sha256": "db0de589c9c0866900f1e669848bcf852ec04f91777152be9d00e9e38b5d1af2"
+    },
+    "log": {
+      "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-native-writer-adapter/pytest.log",
+      "sha256": "c14951211c50f56b56b8b63c5fcd86dd358d897dd1a2484e8a0be2cc43bffd44"
+    }
+  },
+  "delegated_declarations": {
+    "test_baseline:core:tests/test_kg_single_writer_lock.py#test_manifest_file_is_human_readable_json": {
+      "pinned_core_skip_reason": "local filesystem manifest format belongs to the Community WriteLockPort adapter parity suite",
+      "pinned_community_adapter": "test_baseline:community:tests/test_af29_s2_write_lock_quarantine_adapters.py#test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+      "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_write_lock_manifest_is_human_readable_json"
+    },
+    "test_baseline:core:tests/test_kg_single_writer_lock.py#test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": {
+      "pinned_core_skip_reason": "filesystem stale-recovery CAS belongs to the Community WriteLockPort adapter parity suite",
+      "pinned_community_adapter": "test_baseline:community:tests/test_af29_s2_write_lock_quarantine_adapters.py#test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+      "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary"
+    },
+    "test_baseline:core:tests/test_kg_single_writer_lock.py#test_stale_recovery_lock_serialises_recoverers": {
+      "pinned_core_skip_reason": "filesystem recovery-lock serialization belongs to the Community WriteLockPort adapter parity suite",
+      "pinned_community_adapter": "test_baseline:community:tests/test_af29_s2_write_lock_quarantine_adapters.py#test_af29_s2_community_recovery_lock_serializes_fresh_holder",
+      "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_recovery_lock_serializes_fresh_holder"
+    },
+    "test_baseline:core:tests/test_kg_single_writer_lock.py#test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": {
+      "pinned_core_skip_reason": "filesystem recovery-lock stale handling belongs to the Community WriteLockPort adapter parity suite",
+      "pinned_community_adapter": "test_baseline:community:tests/test_af29_s2_write_lock_quarantine_adapters.py#test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+      "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_lock_requires_manual_intervention"
+    },
+    "test_baseline:core:tests/test_kg_single_writer_lock.py#test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": {
+      "pinned_core_skip_reason": "filesystem recovery-lock concurrency belongs to the Community WriteLockPort adapter parity suite",
+      "pinned_community_adapter": "test_baseline:community:tests/test_af29_s2_write_lock_quarantine_adapters.py#test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
+      "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary"
+    }
+  }
+}

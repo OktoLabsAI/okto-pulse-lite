@@ -3131,6 +3131,17 @@ partial, and A92 remains pending.
 [Recheck results](inventory/r5-retained-pytest-rechecks.csv) and
 [authorized replacement](inventory/r5-retained-test-replacements.json).
 
+The recovery and projection recheck passed 59 Community cases. The Core
+graph and writer recheck passed 19 cases. Five additional Core cases carry
+the pinned skip for filesystem behavior delegated to the Community
+WriteLockPort. The corresponding Community adapter suite passed all
+12 cases, including the manifest, stale-primary CAS, recovery lock
+serialization, manual intervention and concurrent recovery checks.
+This adds evidence to 60 pinned declarations and leaves 279 without
+an evidence link.
+[Recheck results](inventory/r5-retained-pytest-rechecks.csv) and
+[filesystem adapter verification](inventory/r5-retained-writer-adapter-verification.json).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's
