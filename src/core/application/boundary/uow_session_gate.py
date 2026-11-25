@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .report import GateReport
+from .repository_checkout import core_source_package
 
 FORBIDDEN_UOW_BRIDGES = frozenset(
     {"relational_context_from_uow", "session_of", "unwrap_session"}
@@ -130,10 +131,12 @@ class UowSessionBoundaryGate:
     gate_id = "application_uow_session_boundary"
 
     def run(self, *, source_root: Path | None = None) -> GateReport:
-        root = source_root or Path(__file__).resolve().parents[5]
-        target = root / "src" / "okto_pulse" / "core" / "application" / "use_cases"
-        if not target.exists():
-            target = root / "okto_pulse" / "core" / "application" / "use_cases"
+        core = core_source_package(source_root)
+        target = core / "application" / "use_cases"
+        root = source_root
+        if root is None:
+            package_parent = core.parent.parent if core.parent.name == "okto_pulse" else core.parent
+            root = package_parent.parent if package_parent.name == "src" else package_parent
 
         findings: list[UowSessionFinding] = []
         scanned_files: list[str] = []
@@ -156,6 +159,16 @@ class UowSessionBoundaryGate:
             "offenders": [finding.as_dict() for finding in findings],
             "budget": 0,
         }
+        if not scanned_files:
+            return GateReport(
+                gate_id=self.gate_id,
+                subject="Core application UnitOfWork boundary",
+                status="blocking",
+                severity="critical",
+                owner="okto-pulse-core/application",
+                evidence={**evidence, "error": "uow_session_sources_unavailable", "source_root": str(target)},
+                remediation_hint="Provide a Core package containing application use cases.",
+            )
         if findings:
             return GateReport(
                 gate_id=self.gate_id,

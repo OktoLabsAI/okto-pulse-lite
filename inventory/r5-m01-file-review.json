@@ -1147,8 +1147,8 @@
       "authority": "M01/R07",
       "observed": "changed",
       "baseline_blob": "3c93bb8dbd05d160990d4f8a411c3db2b0fd2111",
-      "candidate_blob": "2e556ede8f84ffca9b2334505388459f533e337f",
-      "review": "Resolve the installed Core package and both source layouts while retaining checkout overrides and paired resolution.",
+      "candidate_blob": "a28e66d35ff71693741dfb10319c595a17b8b32e",
+      "review": "Resolve installed and paired Core layouts without treating a checkout named core as the package.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1633,6 +1633,105 @@
       "baseline_blob": "4b96c885930ce0db04d7b9a883064aa514c17fcb",
       "candidate_blob": "7787736667394558311379dabfc47fd799516695",
       "review": "Scan either Core package layout with the original allowlist and reject a source tree without Python files.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/uow_session_gate.py",
+      "candidate_path": "src/core/application/boundary/uow_session_gate.py",
+      "authority": "M01/K17",
+      "observed": "changed",
+      "baseline_blob": "42939827b4f7e7ff626f7e0d134e6ac9d0ba759f",
+      "candidate_blob": "3f873311ba05b1b786ec96531953f4d4e8b2c7ff",
+      "review": "Scan the relocated application use cases and block a missing or empty source directory.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/bug_allocation_repair.py",
+      "candidate_path": "src/core/application/use_cases/bug_allocation_repair.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "cd09d3a1ffd405d8010a942f06bbe3e3fc9c3573",
+      "candidate_blob": "140e87f1314235bfe6442768f4f3b363593ab445",
+      "review": "Annotate the existing UnitOfWork parameters with the retained application port.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/code_traceability.py",
+      "candidate_path": "src/core/application/use_cases/code_traceability.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "2bdda059d0861f90526a378126693b186c469a33",
+      "candidate_blob": "72f566547ac41f3cc0d1a3e3d79d1fbd065570f6",
+      "review": "Annotate the existing UnitOfWork parameters with the retained application port.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/decision_review.py",
+      "candidate_path": "src/core/application/use_cases/decision_review.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "0d711ce414769100a330363b0d9b0c73d05c5e51",
+      "candidate_blob": "5253b8f0c50e2061f9c98b40e7b8aef1e58ea7ba",
+      "review": "Annotate the existing UnitOfWork parameters with the retained application port.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/missing_link_context.py",
+      "candidate_path": "src/core/application/use_cases/missing_link_context.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "7655f6e582d23c99169f5a7f78e775998b1d2464",
+      "candidate_blob": "40d2e58feeede636224950c73337bed6142bf51b",
+      "review": "Annotate the existing UnitOfWork parameters with the retained application port.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py",
+      "candidate_path": "src/core/application/use_cases/task_requirement_decision.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "a85501ec7da9e7fa49a545d0f2c731718a590c1c",
+      "candidate_blob": "8d9707121eea1c2b15c7f2b57b44ee5bce5c5516",
+      "review": "Annotate the existing UnitOfWork parameters with the retained application port.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_f02_uow_session_boundary.py",
+      "candidate_path": "upstream/core/tests/test_f02_uow_session_boundary.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "99ba77cce132944f704838317584e5534df94a37",
+      "candidate_blob": "6f7a82738f22c89e3cc05d20823f5d8d9010a6b5",
+      "review": "Require a complete real scan and verify refusal of missing sources and forbidden session references.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r_p2_01_sqlite_raw_ledger.py",
+      "candidate_path": "upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "3aecc425e2ea68c34f431b3ca589982c85eeae59",
+      "candidate_blob": "e5cc52201c3d4cd7ab3841e5d567d0fea32914ab",
+      "review": "Read the relocated rebuild adapter sources with the original ownership assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r_p2_06b_scheduler_extraction.py",
+      "candidate_path": "upstream/core/tests/test_r_p2_06b_scheduler_extraction.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "8414a324be031973d844cbec7dae6e275ff86c8c",
+      "candidate_blob": "42824573b71ccf02d3da3b7812ab98432450dd32",
+      "review": "Read the relocated settings facade with the original scheduler ownership assertions.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     }

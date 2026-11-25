@@ -4518,6 +4518,48 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Scan either Core package layout with the original allowlist and reject a source tree without Python files.",
     ),
+    "files:core:src/okto_pulse/core/application/boundary/repository_checkout.py": (
+        "M01/R07",
+        "Resolve installed and paired Core layouts without treating a checkout named core as the package.",
+    ),
+    "architecture:core:src/okto_pulse/core/application/boundary/repository_checkout.py": (
+        "M01/R07",
+        "Resolve installed and paired Core layouts without treating a checkout named core as the package.",
+    ),
+    **{
+        f"{kind}:core:src/okto_pulse/core/application/boundary/uow_session_gate.py": (
+            "M01/K17",
+            "Scan the relocated application use cases and block a missing or empty source directory.",
+        )
+        for kind in ("files", "architecture")
+    },
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/uow_session_gate.py#UowSessionBoundaryGate.run": (
+        "M01/K17",
+        "Require a nonempty scan of the existing typed UnitOfWork boundary.",
+    ),
+    **{
+        f"{kind}:core:src/okto_pulse/core/application/use_cases/{name}.py": (
+            "M01/K17",
+            "Annotate the existing UnitOfWork parameters with the retained application port.",
+        )
+        for kind in ("files", "architecture")
+        for name in (
+            "bug_allocation_repair", "code_traceability", "decision_review",
+            "missing_link_context", "task_requirement_decision",
+        )
+    },
+    "files:core:tests/test_f02_uow_session_boundary.py": (
+        "M01/K17",
+        "Require a complete real scan and verify refusal of missing sources and forbidden session references.",
+    ),
+    "files:core:tests/test_r_p2_01_sqlite_raw_ledger.py": (
+        "M01/K17",
+        "Read the relocated rebuild adapter sources with the original ownership assertions.",
+    ),
+    "files:core:tests/test_r_p2_06b_scheduler_extraction.py": (
+        "M01/K17",
+        "Read the relocated settings facade with the original scheduler ownership assertions.",
+    ),
     "architecture:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py": (
         "M01/K17",
         "Scan either Core package layout with the original allowlist and reject a source tree without Python files.",

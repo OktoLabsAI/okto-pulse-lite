@@ -11,13 +11,12 @@ from core.application.boundary.adapter_readiness_inventory import (
 from core.application.boundary.source_read_consumer_gate import (
     ALLOWED_INGESTION_SQLITE_SUFFIXES,
 )
-from repository_checkout_testing import community_repo_for
+from repository_checkout_testing import community_source_for, core_source_for
 
 _ADAPTER_KEY = "board_rebuild_ingestion_adapter"
 _CORE_MODULE = "okto_pulse/core/kg/board_rebuild_adapter.py"
 _COMMUNITY_MODULE = "okto_pulse/community/adapters/board_rebuild_ingestion.py"
-_CORE_SRC_ROOT = Path(__file__).resolve().parents[1] / "src"
-_COMMUNITY_SRC_ROOT = community_repo_for(_CORE_SRC_ROOT.parent) / "src"
+_CHECKOUT_ANCHOR = Path(__file__).resolve().parents[1]
 
 
 def _by_key(key: str):
@@ -41,7 +40,9 @@ def test_rebuild_ingestion_adapter_is_registered_as_community_owned() -> None:
 
 
 def test_core_rebuild_contract_no_longer_uses_raw_sqlite() -> None:
-    src = (_CORE_SRC_ROOT / _CORE_MODULE).read_text(encoding="utf-8")
+    src = (
+        core_source_for(_CHECKOUT_ANCHOR) / _CORE_MODULE.removeprefix("okto_pulse/core/")
+    ).read_text(encoding="utf-8")
     assert "sqlite3.connect" not in src
     assert "import sqlite3" not in src
     assert "BoardRebuildIngestionAdapter" not in src
@@ -50,7 +51,10 @@ def test_core_rebuild_contract_no_longer_uses_raw_sqlite() -> None:
 
 
 def test_community_rebuild_ingestion_owns_raw_sqlite_adapter() -> None:
-    src = (_COMMUNITY_SRC_ROOT / _COMMUNITY_MODULE).read_text(encoding="utf-8")
+    src = (
+        community_source_for(_CHECKOUT_ANCHOR)
+        / _COMMUNITY_MODULE.removeprefix("okto_pulse/community/")
+    ).read_text(encoding="utf-8")
     assert "class CommunityBoardRebuildIngestionAdapter" in src
     assert "sqlite3.connect" in src
     assert "resolve_pulse_db_path" in src

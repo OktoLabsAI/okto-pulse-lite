@@ -8,6 +8,7 @@ from core.application.use_cases.authorization import (
 )
 from core.application.use_cases.base import EntityNotFoundError, commit
 from core.application.use_cases.board_access import load_accessible_board
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 
 
 @dataclass(frozen=True)
@@ -22,7 +23,7 @@ class BugAllocationRepairCommand:
 
 
 class BugAllocationRepairUseCase:
-    async def execute(self, command, *, actor, uow, apply=False):
+    async def execute(self, command, *, actor, uow: PulseUnitOfWork, apply=False):
         board = await load_accessible_board(
             uow,
             command.board_id,

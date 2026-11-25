@@ -1870,7 +1870,7 @@ class CreateImplementationTargetUseCase:
         return result
 
 
-async def _overlap_projection_owners(*, board_id, target_id, uow):
+async def _overlap_projection_owners(*, board_id, target_id, uow: PulseUnitOfWork):
     """Read exact current pair owners through the transaction-bound public ports."""
     target = await uow.services.code_traceability.get_target(
         board_id=board_id, target_id=target_id)

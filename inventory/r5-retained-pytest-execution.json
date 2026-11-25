@@ -2288,5 +2288,198 @@
       "probe_sha256": "b2512c45fde93f4f7d9f70c1f4caa46ae8e77e5f08a4057b567f0f15a2b1cbfa"
     },
     "scope": "Credential scanner source resolution and ownership tests. The gate report retains the original canonical labels and the existing allowlist."
+  },
+  "uow_session_layout_retest": {
+    "source_parent_commit": "4d53aad42cfff4293148e7b63217f3efe913508a",
+    "prior_gate_on_real_checkout": {
+      "previous_status": "passed",
+      "previous_scanned_files": 0,
+      "actual_scope": "src/core/application/use_cases",
+      "actual_python_files": 86,
+      "actual_findings": [
+        {
+          "file": "src/core/application/use_cases/bug_allocation_repair.py",
+          "line": 25,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/code_traceability.py",
+          "line": 1873,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/decision_review.py",
+          "line": 9,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/decision_review.py",
+          "line": 21,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/decision_review.py",
+          "line": 27,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/missing_link_context.py",
+          "line": 22,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/missing_link_context.py",
+          "line": 44,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 8,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 17,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 31,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        },
+        {
+          "file": "src/core/application/use_cases/task_requirement_decision.py",
+          "line": 45,
+          "symbol": "uow: <missing>",
+          "reason": "UnitOfWork parameter must use the PulseUnitOfWork port"
+        }
+      ],
+      "probe_sha256": "e3a0db8e48e8d1a6eafb9a9f9af07807e90d890de42176cbfb1c7f3a222d5e94"
+    },
+    "source_reproduction": {
+      "junit_sha256": "20f4356f1ea7ae2fcce7370b140e01458aa860d8f055de15b5fb784458f56a87",
+      "pytest_log_sha256": "bdb4d44eaeca44bcc0895696cb54a182a322534713f7c053b1c4ccac5626a85d",
+      "results": {
+        "tests": 20,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_f02_uow_session_boundary": 3,
+        "upstream.core.tests.test_r_p2_01_sqlite_raw_ledger": 3,
+        "upstream.core.tests.test_r_p2_06b_scheduler_extraction": 2,
+        "upstream.core.tests.test_r_p2_06c_settings_effects_contract": 12
+      },
+      "failed_cases": [
+        "test_core_rebuild_contract_no_longer_uses_raw_sqlite",
+        "test_community_rebuild_ingestion_owns_raw_sqlite_adapter",
+        "test_settings_service_does_not_reach_singleton_or_adapter"
+      ]
+    },
+    "source_retest": {
+      "junit_sha256": "3708384252a1a4ddfc877be702cc8c08625fa5d2359521762d1766b9350504d4",
+      "pytest_log_sha256": "29b7890e7c985b020e80cc84063e4a7bc6bfd5e969361f1460394ce143c127e9",
+      "results": {
+        "tests": 99,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "upstream.core.tests.test_code_traceability_application": 1,
+        "upstream.core.tests.test_decision_review": 14,
+        "upstream.core.tests.test_e2e043_bug_allocations": 18,
+        "upstream.core.tests.test_f02_uow_session_boundary": 7,
+        "upstream.core.tests.test_missing_link_context": 9,
+        "upstream.core.tests.test_r08a_mcp_auth_port": 3,
+        "upstream.core.tests.test_r_p2_01_sqlite_raw_ledger": 3,
+        "upstream.core.tests.test_r_p2_06b_scheduler_extraction": 2,
+        "upstream.core.tests.test_r_p2_06c_settings_effects_contract": 12,
+        "upstream.core.tests.test_task_requirement_decision": 30
+      },
+      "failed_cases": []
+    },
+    "installed_wheel": {
+      "wheel_sha256": "6e8fdfa0a37d692d1999a2b22d6f3be4ae851dcbe1a217ee2ca297dc986e11cc",
+      "previous_wheel_sha256": "41946113bab03230819f4c925f337c1e2549c563c502d7552a4992aa029b6137",
+      "payload_sha256": "af673ddd9e897f4446edee536986b2f04b13ae8aa335f2776a1f578715d24627",
+      "verified_installed_members": 1486,
+      "changed_members": [
+        "core/application/boundary/repository_checkout.py",
+        "core/application/boundary/uow_session_gate.py",
+        "core/application/use_cases/bug_allocation_repair.py",
+        "core/application/use_cases/code_traceability.py",
+        "core/application/use_cases/decision_review.py",
+        "core/application/use_cases/missing_link_context.py",
+        "core/application/use_cases/task_requirement_decision.py"
+      ],
+      "annotations_added": {
+        "core/application/use_cases/bug_allocation_repair.py": 1,
+        "core/application/use_cases/code_traceability.py": 1,
+        "core/application/use_cases/decision_review.py": 3,
+        "core/application/use_cases/missing_link_context.py": 2,
+        "core/application/use_cases/task_requirement_decision.py": 4
+      },
+      "use_case_ast_equal_after_removing_uow_annotations_and_port_imports": true,
+      "scanned_files": 86,
+      "scanned_files_sha256": "65ca262eb9d157ec4c9a18c5a13b0c0fb21848b94df96d6e21387ffaad8575bd",
+      "missing_package_blocked": true,
+      "offenders": 0,
+      "fixture_results": {
+        "src/core": {
+          "blocked": true,
+          "scanned": [
+            "src/core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        },
+        "src/okto_pulse/core": {
+          "blocked": true,
+          "scanned": [
+            "src/okto_pulse/core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        },
+        "core": {
+          "blocked": true,
+          "scanned": [
+            "core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        },
+        "okto_pulse/core": {
+          "blocked": true,
+          "scanned": [
+            "okto_pulse/core/application/use_cases/escaped.py"
+          ],
+          "reason": "uow_session_escape"
+        }
+      },
+      "probe_sha256": "5a6a547753563d6dc75ab8c350666a47ce3aa8293a461cb07db5feb562cf89ee"
+    },
+    "tested_source_sha256_lf": {
+      "src/core/application/boundary/uow_session_gate.py": "e5709a6f5d552da1fcf2d2b3d673243e5d04581b1e92c5ea9ac51afcae571c8d",
+      "src/core/application/boundary/repository_checkout.py": "e673b0eef72b97bfcedb43e7d1c38a0b2e593faebf33fbb5ea88877943298172",
+      "src/core/application/use_cases/bug_allocation_repair.py": "88eece0baed3b2746b2d0ed2b7315a84163c6b978b09ad17104323d172562322",
+      "src/core/application/use_cases/code_traceability.py": "22d4092cd1d025919ddc291b38483d05604d708bede0d843013988fb25c73226",
+      "src/core/application/use_cases/decision_review.py": "69fe602863d3da4cdae9f3a55f2dfaf15396e355fa0e21b5ae0354776b674075",
+      "src/core/application/use_cases/missing_link_context.py": "a4070defd8f86f4b8b9b910f17f1278aa4345da3d49bfcdcb0d504d645a41ec2",
+      "src/core/application/use_cases/task_requirement_decision.py": "1f1f991b5390355969efdffbd475078b930720bea7b920dadd59d5bf3dd26691",
+      "upstream/core/tests/test_f02_uow_session_boundary.py": "87d5ddb29796c41f404a6b51cd625edf3b7027686bc1b4a493f8b6358e2a688e",
+      "upstream/core/tests/test_r_p2_01_sqlite_raw_ledger.py": "1fd9b483e80c81ec483b389459c343d10c2df01775dd5d80e8f2304700b0dbcb",
+      "upstream/core/tests/test_r_p2_06b_scheduler_extraction.py": "3103fa4399e85881ae681a43f800b1660b9667327af54408c126b749747b0787"
+    },
+    "scope": "Static UnitOfWork gate with real package source enumeration. The source tests also exercise the affected use cases and retained settings, scheduler and SQLite rebuild checks."
   }
 }

@@ -6,6 +6,7 @@ from core.application.use_cases.authorization import PermissionRequirement, requ
 from core.application.use_cases.base import PermissionDeniedError
 from core.application.use_cases.board_access import load_accessible_board
 from core.models.reference_context import MissingLinkContext
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 from core.services.missing_link_gate import evaluate_missing_links
 
 
@@ -19,7 +20,7 @@ MISSING_LINK_CONTEXT_PERMISSIONS = {
 
 
 class GetMissingLinkContextUseCase:
-    async def execute(self, *, board_id, entity_type, entity_id, actor, uow):
+    async def execute(self, *, board_id, entity_type, entity_id, actor, uow: PulseUnitOfWork):
         try:
             flags = MISSING_LINK_CONTEXT_PERMISSIONS[entity_type]
             await require_all(actor, *(PermissionRequirement(flag) for flag in flags),
@@ -41,7 +42,7 @@ class GetMissingLinkContextUseCase:
             return MissingLinkContext(status='unavailable')
 
 
-async def attach_missing_link_context(entity, *, entity_type, actor, uow):
+async def attach_missing_link_context(entity, *, entity_type, actor, uow: PulseUnitOfWork):
     diagnostic = await GetMissingLinkContextUseCase().execute(
         board_id=entity.board_id, entity_type=entity_type, entity_id=entity.id, actor=actor, uow=uow)
     attach = getattr(entity, 'attach', None)

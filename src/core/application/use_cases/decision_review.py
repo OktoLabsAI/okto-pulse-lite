@@ -4,9 +4,10 @@ from core.application.use_cases.authorization import PermissionRequirement, requ
 from core.application.use_cases.base import EntityNotFoundError, commit
 from core.application.use_cases.mutation_permissions import entity_state
 from core.application.use_cases.spec_crud import _require_actor_board_spec
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 
 
-async def authorize(command, actor, uow, *, write):
+async def authorize(command, actor, uow: PulseUnitOfWork, *, write):
     spec = await _require_actor_board_spec(uow, command.spec_id, actor, write=write)
     if spec.board_id != command.board_id:
         raise EntityNotFoundError("spec_not_found")
@@ -18,13 +19,13 @@ async def authorize(command, actor, uow, *, write):
 
 
 class GetDecisionReviewsUseCase:
-    async def execute(self, command, *, actor, uow):
+    async def execute(self, command, *, actor, uow: PulseUnitOfWork):
         await authorize(command, actor, uow, write=False)
         return await uow.services.delivery_evidence.decision_reviews(command, actor_id=actor.actor_id)
 
 
 class RecordDecisionReviewsUseCase:
-    async def execute(self, command, *, actor, uow):
+    async def execute(self, command, *, actor, uow: PulseUnitOfWork):
         await authorize(command, actor, uow, write=True)
         try:
             result = await uow.services.delivery_evidence.record_decision_reviews(

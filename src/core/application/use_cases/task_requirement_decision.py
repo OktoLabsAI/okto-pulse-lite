@@ -3,9 +3,10 @@ from core.application.use_cases.authorization import (
     PermissionRequirement, require_authorization, resolve_actor_permissions, decide_authorization,
 )
 from core.application.use_cases.base import PermissionDeniedError, commit
+from core.repositories.interfaces.unit_of_work import PulseUnitOfWork
 
 
-async def _read_authority(command, actor, uow):
+async def _read_authority(command, actor, uow: PulseUnitOfWork):
     permissions = await resolve_actor_permissions(actor, uow=uow, board_id=command.board_id)
     for operation in ('spec.entity.read', 'card.entity.read', 'code_traceability.evidence.read'):
         await require_authorization(actor, PermissionRequirement(operation), permissions=permissions,
@@ -14,7 +15,7 @@ async def _read_authority(command, actor, uow):
 
 
 class GetTaskRequirementOptionsUseCase:
-    async def execute(self, command, *, actor, uow):
+    async def execute(self, command, *, actor, uow: PulseUnitOfWork):
         permissions = await _read_authority(command, actor, uow)
         allowed = []
         if actor.actor_kind in {'user', 'human'}:
@@ -28,7 +29,7 @@ class GetTaskRequirementOptionsUseCase:
 
 
 class RecordTaskRequirementDecisionUseCase:
-    async def execute(self, command, *, actor, uow):
+    async def execute(self, command, *, actor, uow: PulseUnitOfWork):
         if actor.actor_kind not in {'user', 'human'}:
             raise PermissionDeniedError('task_requirement_human_authorization_required')
         permissions = await _read_authority(command, actor, uow)
@@ -42,6 +43,6 @@ class RecordTaskRequirementDecisionUseCase:
 
 
 class GetTaskRequirementHistoryUseCase:
-    async def execute(self, query, *, actor, uow):
+    async def execute(self, query, *, actor, uow: PulseUnitOfWork):
         await _read_authority(query, actor, uow)
         return await uow.services.delivery_evidence.task_requirement_history(query, actor_id=actor.actor_id)

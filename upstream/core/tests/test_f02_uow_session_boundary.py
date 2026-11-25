@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from core.application.boundary.uow_session_gate import (
     UowSessionBoundaryGate,
 )
@@ -12,10 +14,18 @@ def test_f02_application_use_cases_have_no_session_escape() -> None:
     assert report.status == "passed", report.evidence
     assert report.observed_value == 0
     assert report.expected_value == 0
+    assert report.evidence["scanned_files"]
 
 
-def test_f02_gate_rejects_every_escape_shape(tmp_path: Path) -> None:
-    target = tmp_path / "src" / "okto_pulse" / "core" / "application" / "use_cases"
+@pytest.mark.parametrize(("root_name", "package"), [
+    ("checkout", "src/core"),
+    ("checkout", "src/okto_pulse/core"),
+    ("core", "core"),
+    ("core", "src/core"),
+])
+def test_f02_gate_rejects_every_escape_shape(tmp_path: Path, root_name: str, package: str) -> None:
+    checkout = tmp_path / root_name
+    target = checkout / package / "application" / "use_cases"
     target.mkdir(parents=True)
     (target / "rogue.py").write_text(
         "from typing import Any\n"
@@ -27,7 +37,7 @@ def test_f02_gate_rejects_every_escape_shape(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    report = UowSessionBoundaryGate().run(source_root=tmp_path)
+    report = UowSessionBoundaryGate().run(source_root=checkout)
     assert report.status == "blocking"
     symbols = {item["symbol"] for item in report.evidence["offenders"]}
     assert "sqlalchemy.ext.asyncio" in symbols
@@ -35,6 +45,14 @@ def test_f02_gate_rejects_every_escape_shape(tmp_path: Path) -> None:
     assert "uow.session" in symbols
     assert "getattr(uow, session)" in symbols
     assert "session_of" in symbols
+
+
+def test_f02_gate_blocks_missing_use_case_sources(tmp_path: Path) -> None:
+    report = UowSessionBoundaryGate().run(source_root=tmp_path)
+
+    assert report.status == "blocking", report.evidence
+    assert report.evidence["error"] == "uow_session_sources_unavailable"
+    assert report.evidence["scanned_files"] == []
 
 
 def test_f02_gate_accepts_optional_pulse_uow_port(tmp_path: Path) -> None:

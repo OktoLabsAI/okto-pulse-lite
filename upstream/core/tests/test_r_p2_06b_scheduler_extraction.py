@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from repository_checkout_testing import core_source_for
+
 from core.ports.scheduler import (
     JobSpec,
     SchedulerJobSnapshot,
     SchedulerResult,
 )
 
-_SRC_ROOT = Path(__file__).resolve().parents[1] / "src"
-_SETTINGS_SERVICE = _SRC_ROOT / "okto_pulse" / "core" / "services" / "settings_service.py"
+_SETTINGS_SERVICE = (
+    core_source_for(Path(__file__).resolve().parents[1]) / "services" / "settings_service.py"
+)
 
 
 class _FakeScheduler:

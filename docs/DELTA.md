@@ -632,6 +632,12 @@ source layout. It keeps the canonical finding labels and allowlist. A source
 root without Python files raises an error before a report can approve the scan.
 [Installed credential-usage gate evidence](../inventory/r5-retained-pytest-execution.json#credential_gate_layout_and_ownership_retest).
 
+The UnitOfWork gate scans the relocated Core use-case directory and blocks
+an empty scan. The existing application port is explicit on 11 parameters.
+Repository resolution distinguishes a checkout named `core` from the
+package inside it.
+[Installed UnitOfWork gate evidence](../inventory/r5-retained-pytest-execution.json#uow_session_layout_retest).
+
 ## Starter Knowledge Graph
 
 First boot records the starter Board and its pending graph initialization in

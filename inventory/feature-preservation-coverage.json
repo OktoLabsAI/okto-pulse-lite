@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26369,
-    "MODIFY": 4188,
+    "KEEP": 26365,
+    "MODIFY": 4192,
     "REMOVE": 3
   },
   "surfaces": {
@@ -4856,7 +4856,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/repository_checkout.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/runtime_composition_guard.py": {
       "disposition": "MODIFY",
@@ -4930,7 +4932,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/uow_session_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/wheel_metadata.py": {
       "disposition": "MODIFY",
@@ -5232,7 +5236,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/bug_allocation_repair.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/bug_clusters.py": {
       "disposition": "MODIFY",
@@ -5262,7 +5268,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/code_traceability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/code_traceability_kg_access.py": {
       "disposition": "MODIFY",
@@ -5294,7 +5302,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/decision_review.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py": {
       "disposition": "MODIFY",
@@ -5422,7 +5432,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/missing_link_context.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/move_ideation.py": {
       "disposition": "MODIFY",
@@ -5512,7 +5524,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/update_agent.py": {
       "disposition": "MODIFY",
@@ -34849,7 +34863,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/uow_session_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/wheel_metadata.py": {
       "disposition": "MODIFY",
@@ -35157,7 +35173,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/bug_allocation_repair.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/bug_clusters.py": {
       "disposition": "MODIFY",
@@ -35187,7 +35205,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/code_traceability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/code_traceability_kg_access.py": {
       "disposition": "MODIFY",
@@ -35221,7 +35241,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/decision_review.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py": {
       "disposition": "MODIFY",
@@ -35356,7 +35378,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/missing_link_context.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/move_ideation.py": {
       "disposition": "MODIFY",
@@ -35449,7 +35473,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/update_agent.py": {
       "disposition": "MODIFY",
@@ -40258,8 +40284,10 @@
       ]
     },
     "files:core:tests/test_f02_uow_session_boundary.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_f03_realm_scope_contract.py": {
       "disposition": "KEEP",
@@ -42724,8 +42752,10 @@
       "evidence": []
     },
     "files:core:tests/test_r_p2_01_sqlite_raw_ledger.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r_p2_03_registry_failclosed.py": {
       "disposition": "KEEP",
@@ -42736,8 +42766,10 @@
       "evidence": []
     },
     "files:core:tests/test_r_p2_06b_scheduler_extraction.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r_p2_06c_settings_effects_contract.py": {
       "disposition": "KEEP",
@@ -47917,8 +47949,10 @@
       "evidence": []
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/uow_session_gate.py#UowSessionBoundaryGate.run": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/delivery_errors.py#DeliveryGateBlocked.__init__": {
       "disposition": "KEEP",
@@ -100403,6 +100437,7 @@
     "test_baseline:core:tests/test_f02_uow_session_boundary.py#test_f02_application_use_cases_have_no_session_escape": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },
@@ -100415,6 +100450,7 @@
     "test_baseline:core:tests/test_f02_uow_session_boundary.py#test_f02_gate_rejects_every_escape_shape": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },
@@ -133395,11 +133431,15 @@
     },
     "test_baseline:core:tests/test_r_p2_01_sqlite_raw_ledger.py#test_community_rebuild_ingestion_owns_raw_sqlite_adapter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r_p2_01_sqlite_raw_ledger.py#test_core_rebuild_contract_no_longer_uses_raw_sqlite": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r_p2_01_sqlite_raw_ledger.py#test_rebuild_ingestion_adapter_is_registered_as_community_owned": {
       "disposition": "KEEP",
@@ -133487,7 +133527,9 @@
     },
     "test_baseline:core:tests/test_r_p2_06b_scheduler_extraction.py#test_settings_service_does_not_reach_singleton_or_adapter": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r_p2_06c_settings_effects_contract.py#test_coordination_has_no_retired_tuning_registration_or_exports": {
       "disposition": "KEEP",
@@ -133497,7 +133539,9 @@
     },
     "test_baseline:core:tests/test_r_p2_06c_settings_effects_contract.py#test_startup_boundary_gate_passes_real_facade": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r_p2_06c_settings_effects_contract.py#test_startup_boundary_rejects_hidden_writers_aliases_and_effects": {
       "disposition": "KEEP",

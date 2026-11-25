@@ -3116,6 +3116,17 @@ graph before seeding the Board and completing its graph. The focused
 architecture and ownership retest completed with 24 passing cases.
 [Credential gate and ownership retest](inventory/r5-retained-pytest-execution.json#credential_gate_layout_and_ownership_retest).
 
+The UnitOfWork boundary previously reported a pass with zero files scanned.
+Running its analyzer on the relocated sources found 11 parameters without
+the required port annotation. The corrected wheel scans all 86 application
+use-case files with zero findings. It blocks missing sources and detected a
+session reference in all four tested package layouts, including checkouts
+named `core`. The five affected use-case files match the previous wheel's
+syntax trees after normalizing the 11 annotations and the port imports.
+All 99 focused source tests passed, including SQLite rebuild ownership,
+scheduler ownership, startup settings and the affected use cases.
+[UnitOfWork boundary and package evidence](inventory/r5-retained-pytest-execution.json#uow_session_layout_retest).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
