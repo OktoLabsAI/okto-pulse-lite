@@ -341,8 +341,15 @@ async def test_card_save_uses_native_cards_dependencies_and_revisions(tmp_path, 
                 **edge, "operation": "remove", "request_id": "edge-remove",
                 "expected_revision": added.structuredContent["revision"],
             }
-            removed = await mcp.call_tool_mcp("pulse_relation_save", removal)
-            assert not removed.isError, removed.content
+            removals = (removal, {**removal, "request_id": "competing-edge-remove"})
+            responses = await asyncio.gather(*(mcp.call_tool_mcp("pulse_relation_save", item) for item in removals))
+            winner, = [index for index, response in enumerate(responses) if not response.isError]
+            removed = responses[winner]
+            error = responses[1 - winner].structuredContent["error"]
+            assert (error["code"], error["details"]["reason"], error["retryable"]) == (
+                "CONFLICT", "card_revision_changed", True,
+            )
+            removal = removals[winner]
             assert removed.structuredContent["revision"] > added.structuredContent["revision"]
             assert (await rest.get(f"/cards/{test}/dependencies")).json() == []
             assert (await mcp.call_tool_mcp("pulse_relation_save", removal)).structuredContent == removed.structuredContent

@@ -143,12 +143,29 @@ async def test_mcp_authors_spec_children_with_revision_and_atomic_replay(tmp_pat
                     "board", "agent", "author", "pulse_scenario_save", "scenario-edit",
                 )) is None
 
-            edited = await save("scenario", **scenario_edit)
-            assert not edited.isError, edited.content
+            edits = (scenario_edit, {
+                **scenario_edit, "request_id": "competing-scenario-edit",
+                "patch": {**scenario_edit["patch"], "then": "The rival value appears"},
+            })
+            results = await asyncio.gather(*(save("scenario", **attempt) for attempt in edits))
+            winner, = [index for index, result in enumerate(results) if not result.isError]
+            edited = results[winner]
+            error = results[1 - winner].structuredContent["error"]
+            assert (error["code"], error["details"]["reason"], error["retryable"]) == (
+                "CONFLICT", "spec_revision_changed", True,
+            )
+            scenario_edit = edits[winner]
             assert edited.structuredContent["revision"] == 5
             assert edited.structuredContent["scenario"]["notes"] == ""
             assert edited.structuredContent["scenario"]["given"] == "A record"
-            assert edited.structuredContent["scenario"]["then"] == "The current value appears"
+            assert edited.structuredContent["scenario"]["then"] == scenario_edit["patch"]["then"]
+            async with factory() as session:
+                spec = await session.get(Spec, "spec")
+                assert spec.version == 5
+                assert spec.test_scenarios[0]["then"] == scenario_edit["patch"]["then"]
+                assert await session.get(LiteMutationReceiptRow, (
+                    "board", "agent", "author", "pulse_scenario_save", edits[1 - winner]["request_id"],
+                )) is None
             reused = await save("scenario", **{**scenario_edit, "patch": {"then": "A different result"}})
             assert reused.isError
             error = reused.structuredContent["error"]

@@ -99,6 +99,15 @@ follow-ups are recorded. Functional qualification remains open under A92.
 [Installed REST diff](inventory/r5-a92-installed-rest-contract.json) ·
 [Installed MCP crosswalk](inventory/r5-installed-mcp-crosswalk.json).
 
+A47 passed for all 14 public MCP mutation families that use an expected
+revision. The installed client observed 28 pairs of overlapping calls with
+distinct request IDs from the same revision. Each pair returned one success
+and one retryable typed conflict. All 56 responses matched their published
+schemas. The scenario retest verified the one persisted revision and the
+absence of a losing receipt. The relation retest verified persisted removal
+through REST and replay through MCP.
+[Installed optimistic concurrency evidence](inventory/r5-mcp-optimistic-concurrency.json).
+
 The current installed CLI preserved all 1,043 tagged SQLite schema objects
 through three copy upgrades from format 408 to 411. It refused direct startup
 on the disposable legacy home with `STORE_INCOMPATIBLE`, kept its file list
@@ -2891,6 +2900,12 @@ wheel hash as the direct build. The gate accepted that archive, its extracted
 metadata file and the metadata directory. The separate checkout activation
 case passed on an unchanged retest.
 [Wheel boundary and checkout results](inventory/r5-retained-pytest-execution.json).
+
+The four retained card Knowledge cases and the cognitive inventory case
+passed in isolation on the same detached source as the broad run. Its
+three card Knowledge failures and cognitive inventory failure remain
+recorded for reconciliation with the complete run.
+[Unchanged focused retests](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

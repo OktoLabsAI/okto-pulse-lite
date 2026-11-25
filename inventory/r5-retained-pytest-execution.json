@@ -1074,5 +1074,11 @@
       "passed": true,
       "junit_sha256": "d768e39f1b00f5d0139feed1ef8592d843e8f4972d01592984e4aae5a505e93f"
     }
+  },
+  "card_knowledge_and_cognitive_inventory_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "unchanged_retest_passed": 5,
+    "junit_sha256": "9038acaab2c5005e362b2429ed4e12ceeb10aa7d880924d12e32328051a5e448",
+    "scope": "Three card Knowledge MCP failures and one cognitive inventory failure from the broad run passed in isolation. The adjacent missing-Knowledge case passed too. The original broad failures remain in its execution record."
   }
 }
