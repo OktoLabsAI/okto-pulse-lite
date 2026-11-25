@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "e29f99566b989e9f3663b08eb98505282f5bb783",
+  "candidate_for_test_source_comparison": "a31f501b9bd7050934928504645d8b47d0e3d023",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "b3ce5474302daaf49dd5721a63cbbc42e26ff544b6921912a6145d851b06de5c",
+  "results_sha256": "b5b66c49229ac652a901275a80944bf2e422b17cdd77f3b3aa12de14e737a2ee",
   "runs": {
     "core": {
       "edition": "core",
@@ -1749,6 +1749,112 @@
         "pytest": {
           "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/pytest.log",
           "sha256": "99116f316ae4959b384b49137b912c5491c489bf70b0a775e63238ce7b1f8354"
+        }
+      }
+    },
+    "core-a31f501b-remaining-native-gates": {
+      "edition": "core",
+      "source_commit": "a31f501b9bd7050934928504645d8b47d0e3d023",
+      "source_test_files": {
+        "upstream/core/tests/test_e2e_regression_hardening.py": {
+          "git_blob": "d43db6883d470ea0112880717bac11204e9ed3c5",
+          "sha256_lf": "648097fc614b7cf7e3b5e960d7aacefc618edf9ba024ec405724eb4591f1193e"
+        },
+        "upstream/core/tests/test_sdlc_sprint_authority_v2.py": {
+          "git_blob": "990fb8ba3e3c83026dfcc52618abf1eb7f119f7f",
+          "sha256_lf": "80ac4dddb0a3ca9d741750e914f06b85fbe1f843add81476cd205b7d8c8c7a91"
+        },
+        "upstream/core/tests/test_refinement_cognitive_done_integration.py": {
+          "git_blob": "7125809f9fae0c773d729c5a42df984c649c5a19",
+          "sha256_lf": "af2d26eb87d61d1d5997e8b593ad14425cc23a38b6fd846f24c2af4704998d61"
+        },
+        "upstream/core/tests/test_skb_b14_policy_governance_mcp.py": {
+          "git_blob": "bc05624e34be50ef85651876afde4e5551987396",
+          "sha256_lf": "0304db14982055543007cf4412363e17ea6bbfca619a42d0542b7923bd3c3d2f"
+        },
+        "upstream/core/tests/test_mcp_mutation_granular_permissions.py": {
+          "git_blob": "a46280f8dc1e2f846f233db7e6ff7445911242fb",
+          "sha256_lf": "e90089c85d7a8b6effc0d0644a4ba8257ceb9b05edaf5235b21a45d18d21de10"
+        }
+      },
+      "junit_records": 8,
+      "outcomes": {
+        "passed": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr/core-a31f501b-remaining-native-gates/selection.json",
+          "sha256": "aa8f2b37a20324a9da9800dd1873ac2e7fba1a9458e05bc398f2ffe8e1892a4e"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr/core-a31f501b-remaining-native-gates/collected.json",
+          "sha256": "de589e18fbade11dac6088e7d0d145b34033433ee9b98c2ee7cb2e6231dd4c57"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr/core-a31f501b-remaining-native-gates/exit.json",
+          "sha256": "913a6213989ac017d81bbb41aeaaa206a266205a38bb7a7aeb7a7ae6fcdb24f4"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/core-a31f501b-remaining-native-gates/junit.xml",
+          "sha256": "393571f33606e0877236fad28324909edecd8cdb22641dbd37433b122e9df51b"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr/core-a31f501b-remaining-native-gates/pytest.log",
+          "sha256": "0c9c90056eaf0992f7cfe8061e83d0fc7da31c5a2c9a45c536809b3966ed158f"
+        }
+      }
+    },
+    "community-a31f501b-posix-local-secrets": {
+      "edition": "community",
+      "source_commit": "a31f501b9bd7050934928504645d8b47d0e3d023",
+      "source_test_files": {
+        "tests/test_community_local_secrets.py": {
+          "git_blob": "9211afdef9c86bf574c991497c78bb096f3958b9",
+          "sha256_lf": "708c7f4671f7b464f4b99d86879aac27d3391e98f24968e20b5fc4867189f926"
+        }
+      },
+      "junit_records": 7,
+      "outcomes": {
+        "passed": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr/community-a31f501b-posix-local-secrets/selection.json",
+          "sha256": "ab449a73c8cc3d5bd80a62afd35760b5c77a918821015a8c3f858ec895190d4e"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr/community-a31f501b-posix-local-secrets/collected.json",
+          "sha256": "5f87680db308babe62c7d31894207c4dcfa7558b782da99dac71e018b2c14519"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr/community-a31f501b-posix-local-secrets/exit.json",
+          "sha256": "913a6213989ac017d81bbb41aeaaa206a266205a38bb7a7aeb7a7ae6fcdb24f4"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/community-a31f501b-posix-local-secrets/junit.xml",
+          "sha256": "d5be6936da9166f4fcd123c5b1d8b5bc847072be2d289b09f54cd8e69ba233cf"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr/community-a31f501b-posix-local-secrets/pytest.log",
+          "sha256": "81056db63e4167a63d0cda03d693407b91a478b6fa09eee003eeba5da1d7bbf2"
         }
       }
     }

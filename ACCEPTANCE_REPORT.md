@@ -3753,6 +3753,15 @@ as the board-batching wheel. The ledger has 624 entries without evidence,
 including 35 pinned test declarations.
 [Core boundary and projection evidence](inventory/r5-core-boundary-projection-rechecks.json).
 
+The five retained Core declarations passed all eight variants, including
+the configured reviewer warnings, the Bug regression gate and the
+canonical Spec validation precheck. The Linux replay passed all seven
+local signing-key cases on a native POSIX filesystem, including existing
+file permissions. The rechecks use the same production package source
+as the installed board-batching wheel.
+The evidence ledger has 612 remaining gaps, including 23 pinned test declarations.
+[Native gate and POSIX evidence](inventory/r5-native-gate-and-posix-rechecks.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate
