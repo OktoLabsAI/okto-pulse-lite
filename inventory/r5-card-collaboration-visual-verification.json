@@ -430,6 +430,7 @@
       "path": "D:/tmp/r5-card-collaboration-pair/lite/tasks.txt",
       "sha256": "0611a4dc5769ec56e5738e6659ad174429624beaa7621f44edc05af316b3d164"
     },
-    "issue": "Lite allows the execution author to review under the active Board policy. The Tasks guide still describes a separate reviewer as mandatory."
+    "issue": "Lite allows the execution author to review under the active Board policy. The Tasks guide still describes a separate reviewer as mandatory.",
+    "resolution": "inventory/r5-guided-help-policy-correction.json"
   }
 }

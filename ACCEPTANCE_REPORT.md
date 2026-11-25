@@ -3380,6 +3380,13 @@ this package still describes a separate reviewer as mandatory, although the
 Lite review policy allows the execution author to review under the Board rules.
 [Card collaboration evidence](inventory/r5-card-collaboration-visual-verification.json).
 
+The rebuilt Tasks guide explains that the operator can review their own work
+under the Board policy. All 31 focused guided-help tests passed. The offline
+wheel served all 79 frontend entries, including the corrected copy. The
+source comparison preserved the three registry declarations outside the tour
+configuration, and all 27 packaged diagram modules passed the asset comparison.
+[Tasks guide and installed bundle evidence](inventory/r5-guided-help-policy-correction.json).
+
 The retained rich Refinement creation test passed on Core. Two retained
 Evidence V2 tests failed with `verification_currentness_unavailable` during
 scenario status updates. Their fixtures register the evidence write verifier

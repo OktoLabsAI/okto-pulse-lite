@@ -1,0 +1,273 @@
+{
+  "scope": "The text of the Tasks validation tour describes execution evidence and review by the same authorized operator under Board policy.",
+  "authority": [
+    "M04",
+    "M13",
+    "R02",
+    "A22",
+    "A49"
+  ],
+  "observed_issue": "inventory/r5-card-collaboration-visual-verification.json",
+  "admission_policy_evidence": "inventory/r5-review-validation-and-settings-verification.json",
+  "source": {
+    "path": "frontend/src/components/guided-help/registry.ts",
+    "baseline_blob": "da33baf3adbc1984f3c4e1de55db40979c0b6674",
+    "candidate_blob": "4775f000c20ad514dc1c736b3ee855a48e99b400",
+    "declarations": {
+      "ui_components:community:frontend/src/components/guided-help/registry.ts#guidedHelpRegistry:guidedHelpRegistry:150": "4cfefa86c100c5a8dd0d499551dc424faa625cbb1c478346d1db7ae349876325",
+      "ui_components:community:frontend/src/components/guided-help/registry.ts#getToursForSurface:getToursForSurface:152": "e5d23d18e97f98338e1e912d1677ac2721e58e3dc9f498bb0782fbca90bc3623",
+      "ui_components:community:frontend/src/components/guided-help/registry.ts#getTourById:getTourById:161": "c3649421f59dee7a2c7b4d950873ac1f92ee59247dc7d7942a5a622e41d7a6a1"
+    }
+  },
+  "source_comparison": "inventory/r5-ui-declaration-source-evidence.json",
+  "build": {
+    "node": "24.15.0",
+    "npm": "11.6.1",
+    "vite": "8.0.16",
+    "wheel_install_offline": true,
+    "commands": [
+      "npm run build",
+      "npm run verify:frontend-dist",
+      "uv build --wheel --offline --no-sources",
+      "uv pip install --offline --no-deps --target <disposable target> <wheel>"
+    ],
+    "build_input_line_endings": {
+      "LF_during_build": [
+        "frontend/src/assets/pulse-wordmark.svg",
+        "frontend/src/assets/pulse-wordmark-light.svg",
+        "frontend/src/components/shared/SearchInput.tsx",
+        "frontend/src/components/analytics/OverviewDashboard.tsx",
+        "frontend/src/components/analytics/AnalyticsPage.tsx",
+        "frontend/src/components/onboarding/TermsAcceptanceModal.tsx",
+        "frontend/index.html"
+      ],
+      "source_checkouts_restored": true
+    },
+    "embedded_frontend_git_tree": "3b0c899a2cd9548f1bbcab58df028f4de9c2bf32",
+    "embedded_frontend_content_sha256": "414c4b72ef677d16c2786afaa48fd479eaba4b6c18e171a16e4d97c1c2d28cc7",
+    "previous_bundle_comparison": {
+      "compared_to": "8770c6ae7d1a44054de412aed6dfefd4d176681f",
+      "byte_identical_assets": 49,
+      "assets_with_changed_bytes": [
+        {
+          "previous_path": "assets/architectureDiagram-3BPJPVTR-rF3F4QGp.js",
+          "current_path": "assets/architectureDiagram-3BPJPVTR-BHAaZtfz.js",
+          "previous_sha256": "411dd1b9a447f42d1416c403856828f2044eacac1aac7d333886980fc33f37b2",
+          "current_sha256": "157c4b4a4d0878f53a01d79e0f1725e1dc4c6dd9c45a5c0ae95fc34392eaa1ef"
+        },
+        {
+          "previous_path": "assets/chunk-727SXJPM-DRbJ76uv.js",
+          "current_path": "assets/chunk-727SXJPM-Bn4UKNi3.js",
+          "previous_sha256": "cbfa5c5f3041a80ccc7003a00136477ed686a7326f941710f38b8b2a752b7b5a",
+          "current_sha256": "37f0622eaae731fd5955264389098a66056870d9ef18b53b70fb2f8a455d9f35"
+        },
+        {
+          "previous_path": "assets/chunk-AQP2D5EJ-DqLBZrM9.js",
+          "current_path": "assets/chunk-AQP2D5EJ-Oh9T6VUK.js",
+          "previous_sha256": "10819b27af5519c9c53f6a345f8cd2ff9ba99aea56c07249ea7a54d21efc1532",
+          "current_sha256": "c68197de00187d69066173fe5ae6e198d8dbf3c519ead4947bf2a1eaa1a06d8e"
+        },
+        {
+          "previous_path": "assets/classDiagram-4FO5ZUOK-B4p9lZF_.js",
+          "current_path": "assets/classDiagram-4FO5ZUOK-BlfpPLvr.js",
+          "previous_sha256": "73ca80ccfaa1c9870e7f171cc81a9f794c38197a07678c038118fbaa0f59c6f7",
+          "current_sha256": "347dc886d1cdbc4af701bd4b16618014e57c3955da764a3a9766c523a64d1305"
+        },
+        {
+          "previous_path": "assets/classDiagram-v2-Q7XG4LA2-B4p9lZF_.js",
+          "current_path": "assets/classDiagram-v2-Q7XG4LA2-BlfpPLvr.js",
+          "previous_sha256": "73ca80ccfaa1c9870e7f171cc81a9f794c38197a07678c038118fbaa0f59c6f7",
+          "current_sha256": "347dc886d1cdbc4af701bd4b16618014e57c3955da764a3a9766c523a64d1305"
+        },
+        {
+          "previous_path": "assets/dagre-BM42HDAG-Boc2-DUf.js",
+          "current_path": "assets/dagre-BM42HDAG-B0qVIh9a.js",
+          "previous_sha256": "8a7a8ca2918e3a9defb12268f38bf5227a95c4c5223c0eae64685688fa8b8b7c",
+          "current_sha256": "d972b7aa5df7d80a499995ebd31e85e55c4fe2c277b53eae912e9fb393fb9651"
+        },
+        {
+          "previous_path": "assets/diagram-2AECGRRQ-CipDsqqu.js",
+          "current_path": "assets/diagram-2AECGRRQ-Rv1ritPo.js",
+          "previous_sha256": "4e14eb24ff4b4ad35c55514a4309173b6045892b3c095646620f950a4b23494f",
+          "current_sha256": "f9ebb3b05f8ac5702f2825ba50b6f2b5ad9dafc6e4c2296d3a50225e08697536"
+        },
+        {
+          "previous_path": "assets/diagram-5GNKFQAL-BYrtOSrI.js",
+          "current_path": "assets/diagram-5GNKFQAL-DhR46DSU.js",
+          "previous_sha256": "73e48e61adce78dd3a070ece572606ab57a13c28f7716b59e37f6191a78b6c2a",
+          "current_sha256": "d7886b9476d7bd3d81d5bf28abab0f8d57b228230f13f783a1e8d42fa19c752e"
+        },
+        {
+          "previous_path": "assets/diagram-LMA3HP47-B2h3oSzK.js",
+          "current_path": "assets/diagram-LMA3HP47-BJI0etwe.js",
+          "previous_sha256": "f2a9e372a60d9eb223c5ca200e62b7a04b1f51844ade7077a911d6c5d0884589",
+          "current_sha256": "cb68a90c77836fcc3921b56a5e19fdd69d650f2eb71bfd535775183aa5128f4d"
+        },
+        {
+          "previous_path": "assets/diagram-OG6HWLK6-Cu2dvfLa.js",
+          "current_path": "assets/diagram-OG6HWLK6-DdphKdh2.js",
+          "previous_sha256": "3d3c3b46c97654b3ac7248d300e8052c59c5f0374bd21e89df008eb3f6768b57",
+          "current_sha256": "df3410656308d5fca4463951539e10a3b1abae2882aac372cd8d58f81e073dc0"
+        },
+        {
+          "previous_path": "assets/erDiagram-TEJ5UH35-B9we4THc.js",
+          "current_path": "assets/erDiagram-TEJ5UH35-3Lq2QCth.js",
+          "previous_sha256": "4325431555fdc614094f4ecf7a8aebe378e5aeb9171815c7cda20dc95fffb9a8",
+          "current_sha256": "638f538def8739c9423439556edebfb7e7d8d2f9c926fc9075cd55d646849680"
+        },
+        {
+          "previous_path": "assets/flowDiagram-I6XJVG4X-BI0L1PXW.js",
+          "current_path": "assets/flowDiagram-I6XJVG4X-DRVNNAIN.js",
+          "previous_sha256": "99cb78e264daf83281ad65fcb45c53859bded1432428ac7391320cbff3c871e1",
+          "current_sha256": "d167d9810032dbe2f41cf693ba465671ab7ed80d3d7631632e4eb946f1259853"
+        },
+        {
+          "previous_path": "assets/ganttDiagram-6RSMTGT7-CU1prX9E.js",
+          "current_path": "assets/ganttDiagram-6RSMTGT7-nSwBd15N.js",
+          "previous_sha256": "9ae7abb9fd3dd49bccc35908b6fbfbcae120d1a9102331a69604c69a90810fde",
+          "current_sha256": "4717a0b1263a71e76390f171f29862050584fd259b50d83b3691f8545cfd2079"
+        },
+        {
+          "previous_path": "assets/index-DF3vOeLB.js",
+          "current_path": "assets/index-CGobMcHk.js",
+          "previous_sha256": "18f68aae7ce22998f358596d9436e3cbadc47fcb5844ff79a9e6b2ba44cc2814",
+          "current_sha256": "3529590a4a91c5936be008df1d3a35846d2b4047ca437c779d02bbc161d6a5c9"
+        },
+        {
+          "previous_path": "assets/infoDiagram-5YYISTIA-CsyTqtE4.js",
+          "current_path": "assets/infoDiagram-5YYISTIA-C5sM7Cyr.js",
+          "previous_sha256": "c9e99121b5abce3c9bc11af7a83fb0833d2ebb57ca354f62acd9287998892fc5",
+          "current_sha256": "6c42a107571d37046f3fe23e9a15aa487e97f9bb36067d18409136d980f946b3"
+        },
+        {
+          "previous_path": "assets/ishikawaDiagram-YF4QCWOH-Bt7tNRk0.js",
+          "current_path": "assets/ishikawaDiagram-YF4QCWOH-DqUjeocw.js",
+          "previous_sha256": "55cc87d96e937979f6c54083b149cff01770e91756a2d8abc7c56c0734ca4c5a",
+          "current_sha256": "1b85a52a4084681f893820a148dde26b8803d2ff36787a87fd869ead782b9e54"
+        },
+        {
+          "previous_path": "assets/kanban-definition-UN3LZRKU-HVKS-KUo.js",
+          "current_path": "assets/kanban-definition-UN3LZRKU-BnX_JUhf.js",
+          "previous_sha256": "0367233ca08a468ce2ea00c12d21120569f0c3e2d658b848a827dc3b9adfa538",
+          "current_sha256": "48f2dac874919dbdd342a131703c593dc73ae4b5bd57f331128e80e8b6237700"
+        },
+        {
+          "previous_path": "assets/mindmap-definition-RKZ34NQL-DFqDwcvP.js",
+          "current_path": "assets/mindmap-definition-RKZ34NQL-FMenxD1N.js",
+          "previous_sha256": "4de78ece273f4478e7c9f170e089e41b41184b3dc23d5a2c2cdc99b8a3ba06f3",
+          "current_sha256": "7424b7fb490110046d3152dddef060bd8946adc63e17ed967d2cd6c78b305001"
+        },
+        {
+          "previous_path": "assets/pieDiagram-4H26LBE5-DiyaR_GO.js",
+          "current_path": "assets/pieDiagram-4H26LBE5-B5v4YKuw.js",
+          "previous_sha256": "f65dbb8840b84908170875ef460492948318ca22bb8b1598ec43e88e4148f7c9",
+          "current_sha256": "bf34c997c022d1e56ff0fa7bd401df35e01adf82ffcc2819482afd145a48387a"
+        },
+        {
+          "previous_path": "assets/quadrantDiagram-W4KKPZXB-64vdSlpD.js",
+          "current_path": "assets/quadrantDiagram-W4KKPZXB-CtyDgoZG.js",
+          "previous_sha256": "30f4d37ed48842e05b594695de07495f94d43c104cce475d012534a2005e458c",
+          "current_sha256": "89b30c7123fbff646213b449f89b3d00730d3ef843005d8b0ea57d5913832ef4"
+        },
+        {
+          "previous_path": "assets/requirementDiagram-4Y6WPE33-dE5wh5gN.js",
+          "current_path": "assets/requirementDiagram-4Y6WPE33-mQA0aURt.js",
+          "previous_sha256": "2a151331e12d532e575f2165c8c03bb68a664df3e352a5203457dfeec64e40c0",
+          "current_sha256": "ff19937cbb61b2a1c1264f6535b591f00cdf79a6f1e47df7575670331beb2952"
+        },
+        {
+          "previous_path": "assets/sankeyDiagram-5OEKKPKP-dCkJo1zG.js",
+          "current_path": "assets/sankeyDiagram-5OEKKPKP-DNkCLQ36.js",
+          "previous_sha256": "d1f8d855f5326623a7087ff0a79c262afbb18bb72d3c4d5f45a5ad50dbb109ee",
+          "current_sha256": "7e5e9961ba683176e18c202951f87ab9ddf3631435bdab00ca350786aed0e9d9"
+        },
+        {
+          "previous_path": "assets/sequenceDiagram-3UESZ5HK-xEjSEAQh.js",
+          "current_path": "assets/sequenceDiagram-3UESZ5HK-DdRPqd_h.js",
+          "previous_sha256": "ad6724a63a421d8b86c21026df28d2fbaf8ee66c2eeec9b5c0b8d0c90b38a372",
+          "current_sha256": "e3dfa332574d5a318327c543907b3062541e6d9f21b0d391b40b99b4c1068905"
+        },
+        {
+          "previous_path": "assets/stateDiagram-AJRCARHV-BeDkL6bV.js",
+          "current_path": "assets/stateDiagram-AJRCARHV-D6xs3PCq.js",
+          "previous_sha256": "cb3b8517d65b5c5d52a6668f54f78e193649d18c5dfa8dbd91d2249b88e0d3a4",
+          "current_sha256": "a1633b5a8825ae343f023676f7a816eca14ec2aab21be60e822a94d993323736"
+        },
+        {
+          "previous_path": "assets/stateDiagram-v2-BHNVJYJU-CenKawSK.js",
+          "current_path": "assets/stateDiagram-v2-BHNVJYJU-T1qTgfOO.js",
+          "previous_sha256": "0228b3a1982c54a9ceaf9c1fb09af42d5b13733b6b63d6342696f490ab444ec2",
+          "current_sha256": "59db0ad9c4364ef107f3c47be03f1b7a71212f2295b728bdc72cfb0b1ff3af93"
+        },
+        {
+          "previous_path": "assets/timeline-definition-PNZ67QCA-DaIMsVgw.js",
+          "current_path": "assets/timeline-definition-PNZ67QCA-D4OIA0e2.js",
+          "previous_sha256": "9c6c24154ae8aa850f19535eddbd43cfdda37cada9d823bd73638d72a8e8ae00",
+          "current_sha256": "2c4a97e4febed4c6d899124fb39130e5ba52670863dd1b3c74b2e8efa072332b"
+        },
+        {
+          "previous_path": "assets/vennDiagram-CIIHVFJN-DbzvFZw7.js",
+          "current_path": "assets/vennDiagram-CIIHVFJN-DbSS4CXJ.js",
+          "previous_sha256": "588237f13367e004caeef4f23c1e2b49129dfa75b825e337bf37705d02d525d1",
+          "current_sha256": "a410aed85e46f3694f5a4697ca8af0bfddd2b5359adcd6ab6d6041aed582590b"
+        },
+        {
+          "previous_path": "assets/wardleyDiagram-YWT4CUSO-D6TG4v0U.js",
+          "current_path": "assets/wardleyDiagram-YWT4CUSO-DvI9ZHVi.js",
+          "previous_sha256": "5bd4bd74980b2f0f1fb913312ec359fccd81e6bc60b656b6ba318a9d33ced56d",
+          "current_sha256": "e51a5bef72518f79292d9bfcf0e7eef7890d45de1ee1c856faf801b05b7ddae9"
+        },
+        {
+          "previous_path": "assets/xychartDiagram-2RQKCTM6-CmPrzm-B.js",
+          "current_path": "assets/xychartDiagram-2RQKCTM6-BC9WIdZ_.js",
+          "previous_sha256": "fd059d876cc6ef8c74871be53786a7a223ad7ee5e85bada9ffc2cb398912bf47",
+          "current_sha256": "762846d086126c586691a9047d82982621aea541ae308e3460c06b6955f51a62"
+        },
+        {
+          "previous_path": "index.html",
+          "current_path": "index.html",
+          "previous_sha256": "874258ecdc802da164204ce6d13d9193f3bec4dbcb16f76dda26a933206daa6e",
+          "current_sha256": "7ab075c5632410fefe4026f0fab9800878eb354bdbe8c5b65cfe28c6d8f19578"
+        }
+      ],
+      "renamed_assets": 29,
+      "normalization": [
+        "Regenerated filenames in imports and HTML links",
+        "HTML line endings"
+      ],
+      "only_changed_application_text": {
+        "before": "Normal tasks move to validation with execution evidence before another reviewer approves them.",
+        "after": "Submit normal tasks for validation with execution evidence. You can review your own work under the board’s review policy."
+      },
+      "manifest_entries": 79
+    },
+    "bundle_comparator": {
+      "path": "D:/tmp/r5-guided-help-correction/verify-bundle-delta.py",
+      "sha256": "e3e4e0706bad5c895ae170b97dc16d00c3dac83b2777f2cfba2ffee9bb63c7dc"
+    },
+    "reviewed_bundle_files": 32
+  },
+  "targeted_frontend_tests": {
+    "command": "npm test -- src/components/guided-help src/components/help/__tests__/HelpPanel.guidedTours.test.tsx",
+    "files_passed": 8,
+    "tests_passed": 31
+  },
+  "offline_install": {
+    "wheel": {
+      "filename": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "bf956d80cc789ad6bc8614fdbb6c71f75cc7dfa55e5761b2e69f8e51e7ff5889"
+    },
+    "http_entry_module": "assets/index-CGobMcHk.js",
+    "http_manifest_entries_verified": 79,
+    "served_tour_copy": "Submit normal tasks for validation with execution evidence. You can review your own work under the board’s review policy.",
+    "probe": {
+      "path": "D:/tmp/r5-guided-help-correction/probe-assets.py",
+      "sha256": "c374fad0bd3f598bcbe07ad734eed46ac5408b280f8a34b07c8e0cf9d98b65e1"
+    },
+    "result": {
+      "path": "D:/tmp/r5-guided-help-correction/served-assets.json",
+      "sha256": "77c76444e306c5788243d9c2bd53d2c85cebea72da29094b7b057508fd228802"
+    },
+    "detailed_served_files": "inventory/r5-packaged-diagram-resources.json"
+  }
+}

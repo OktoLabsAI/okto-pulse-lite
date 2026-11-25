@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 28,
-  "checked_declarations": 740,
+  "checked_files": 29,
+  "checked_declarations": 743,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -124,6 +124,15 @@
       "declarations": {
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseNextStep::7": "c574c085a1d590e6176d37edc4d1d27b87e3f7b6d1b1c4740124a20a7f5069a0",
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseState::17": "8927ef51552fe74ab2484b3be1983fc7751617d5efb3f9387b6775b7a3b49a5b"
+      }
+    },
+    "frontend/src/components/guided-help/registry.ts": {
+      "baseline_blob": "da33baf3adbc1984f3c4e1de55db40979c0b6674",
+      "candidate_blob": "4775f000c20ad514dc1c736b3ee855a48e99b400",
+      "declarations": {
+        "ui_components:community:frontend/src/components/guided-help/registry.ts#guidedHelpRegistry:guidedHelpRegistry:150": "4cfefa86c100c5a8dd0d499551dc424faa625cbb1c478346d1db7ae349876325",
+        "ui_components:community:frontend/src/components/guided-help/registry.ts#getToursForSurface:getToursForSurface:152": "e5d23d18e97f98338e1e912d1677ac2721e58e3dc9f498bb0782fbca90bc3623",
+        "ui_components:community:frontend/src/components/guided-help/registry.ts#getTourById:getTourById:161": "c3649421f59dee7a2c7b4d950873ac1f92ee59247dc7d7942a5a622e41d7a6a1"
       }
     },
     "frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {

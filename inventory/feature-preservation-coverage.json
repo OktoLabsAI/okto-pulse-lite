@@ -2,8 +2,8 @@
   "total_inventory": 30571,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26239,
-    "MODIFY": 4329,
+    "KEEP": 26237,
+    "MODIFY": 4331,
     "REMOVE": 3
   },
   "surfaces": {
@@ -31669,10 +31669,10 @@
       ]
     },
     "files:community:frontend/src/components/guided-help/registry.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-guided-help-policy-correction.json"
       ]
     },
     "files:community:frontend/src/components/guided-help/storage.ts": {
@@ -168105,27 +168105,27 @@
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/registry.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-guided-help-policy-correction.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/registry.ts#getTourById:getTourById:161": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/registry.ts#getToursForSurface:getToursForSurface:152": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/registry.ts#guidedHelpRegistry:guidedHelpRegistry:150": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/storage.ts#<module>::1": {

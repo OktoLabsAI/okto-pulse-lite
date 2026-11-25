@@ -5186,7 +5186,7 @@ files:community:frontend/src/components/guided-help/__tests__/storage.test.ts,co
 files:community:frontend/src/components/guided-help/__tests__/telemetry.test.ts,community,frontend/src/components/guided-help/__tests__/telemetry.test.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/guided-help/index.ts,community,frontend/src/components/guided-help/index.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/guided-help/positioning.ts,community,frontend/src/components/guided-help/positioning.ts,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:frontend/src/components/guided-help/registry.ts,community,frontend/src/components/guided-help/registry.ts,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:frontend/src/components/guided-help/registry.ts,community,frontend/src/components/guided-help/registry.ts,,MODIFY,M04/M13/R02,Describe execution evidence and self-review under the Board policy in the Tasks tour.
 files:community:frontend/src/components/guided-help/storage.ts,community,frontend/src/components/guided-help/storage.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/guided-help/telemetry.ts,community,frontend/src/components/guided-help/telemetry.ts,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/guided-help/types.ts,community,frontend/src/components/guided-help/types.ts,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -27575,7 +27575,7 @@ ui_components:community:frontend/src/components/guided-help/positioning.ts#Guide
 ui_components:community:frontend/src/components/guided-help/positioning.ts#GuidedHelpViewport:GuidedHelpViewport:3,community,frontend/src/components/guided-help/positioning.ts,GuidedHelpViewport,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/guided-help/positioning.ts#calculateGuidedHelpPosition:calculateGuidedHelpPosition:111,community,frontend/src/components/guided-help/positioning.ts,calculateGuidedHelpPosition,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/guided-help/positioning.ts#isUsableAnchorRect:isUsableAnchorRect:149,community,frontend/src/components/guided-help/positioning.ts,isUsableAnchorRect,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
-ui_components:community:frontend/src/components/guided-help/registry.ts#<module>::1,community,frontend/src/components/guided-help/registry.ts,<module>,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
+ui_components:community:frontend/src/components/guided-help/registry.ts#<module>::1,community,frontend/src/components/guided-help/registry.ts,<module>,MODIFY,M04/M13/R02,Describe execution evidence and self-review under the Board policy in the Tasks tour.
 ui_components:community:frontend/src/components/guided-help/registry.ts#getTourById:getTourById:161,community,frontend/src/components/guided-help/registry.ts,getTourById,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/guided-help/registry.ts#getToursForSurface:getToursForSurface:152,community,frontend/src/components/guided-help/registry.ts,getToursForSurface,KEEP,DEFAULT KEEP,Preserve the Community UI surface.
 ui_components:community:frontend/src/components/guided-help/registry.ts#guidedHelpRegistry:guidedHelpRegistry:150,community,frontend/src/components/guided-help/registry.ts,guidedHelpRegistry,KEEP,DEFAULT KEEP,Preserve the Community UI surface.

@@ -223,6 +223,7 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel"},
     "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {"<module>"},
+    "frontend/src/components/guided-help/registry.ts": {"<module>"},
     "frontend/src/components/traceability/LineageGraphModal.tsx": {"<module>", "LineageGraphModal"},
     "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {"<module>"},
     "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
@@ -4033,6 +4034,9 @@ FILE_DELTAS = {
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
+    ("community", "frontend/src/components/guided-help/registry.ts"): (
+        "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",
+    ),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
         "M08/M13/M14/R04/A1-06/A62",
         "Verify persisted Board policies, narrow setting updates, About attribution, keyboard tab navigation and focus return.",

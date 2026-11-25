@@ -56,7 +56,7 @@ const tours: GuidedHelpTour[] = [
       {
         id: 'tasks.validation.flow',
         title: 'Move tasks through validation',
-        body: 'Normal tasks move to validation with execution evidence before another reviewer approves them.',
+        body: 'Submit normal tasks for validation with execution evidence. You can review your own work under the board’s review policy.',
         anchor: 'tasks.validation.column',
         kind: 'validation',
         placement: 'top',
