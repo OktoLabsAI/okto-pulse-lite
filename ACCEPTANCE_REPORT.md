@@ -3731,8 +3731,10 @@ still verifies the published projection. The direct 1,500-board run published
 and read back all rows in 80.6 seconds. The focused recovery and provider suite
 passed all 35 cases. The rebuilt wheel published all 1,500 boards with
 197.1 seconds of active work against the 600-second attempt budget. The
-injected writer-lease loss produced the expected partial outcome. The
-installed resume and remaining variant results are tracked separately.
+injected writer-lease loss produced the expected partial outcome. Its
+successor completed in 125.4 seconds of active work, and the full installed
+recovery and DLQ refusal scenario passed. The remaining installed variants
+are tracked separately.
 Two retained Code Traceability rebuild cases passed on the preceding source
 and are indexed for their unchanged test file.
 [Board batching evidence](inventory/r5-grafx-board-recovery-batching-verification.json).
@@ -3745,6 +3747,14 @@ after the stale publication. These test changes use the same package bytes
 as the board-batching wheel. The ledger has 624 entries without evidence,
 including 35 pinned test declarations.
 [Core boundary and projection evidence](inventory/r5-core-boundary-projection-rechecks.json).
+
+The fast release gate now runs the full catalog comparison against the
+public Lite host. It verifies the 19 tool names, their 38 schemas and the
+eight guide bodies before the installed recovery replay. Six release-gate
+unit cases passed, and the pinned catalog case passed again on the exact
+checked-in test. The historical paired-runtime assertions remain covered
+by their own tests.
+[Pinned release-catalog recheck](inventory/r5-retained-pytest-rechecks.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

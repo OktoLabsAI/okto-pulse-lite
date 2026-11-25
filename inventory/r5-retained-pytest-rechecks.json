@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "28bd8f5d3ca0de278680d680bea6e6995f7f97f6",
+  "candidate_for_test_source_comparison": "cca665e64dc2d65a47b1c366925c21ca68bfd069",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "5afefc5069078c34860e900108b70a6cfb2f5365ffacadf3be2ea7f3f3443103",
+  "results_sha256": "c918c7491410f949f76604c2f8d3ebba0caf661e1487088494a5b9319c61aefc",
   "runs": {
     "core": {
       "edition": "core",
@@ -1659,6 +1659,51 @@
         "pytest": {
           "path": "D:/tmp/r5-igr/core-28bd8f5d-preservation-five-files/pytest.log",
           "sha256": "747f64c21e7e698a565aba0219a8281c481b2082717f1e941e139742b1f9d10c"
+        }
+      }
+    },
+    "community-cca665e6-release-catalog-fast-guard": {
+      "edition": "community",
+      "source_commit": "cca665e64dc2d65a47b1c366925c21ca68bfd069",
+      "source_test_files": {
+        "tests/test_release_artifact_gate.py": {
+          "git_blob": "6d04fd3321c0376c3f8369828a9768f5c3518fd2",
+          "sha256_lf": "d6d8f7a57b17da6c5c6bb670acfe4c93efa1cace4fbaf23906ae7326b56357dd"
+        }
+      },
+      "junit_records": 1,
+      "outcomes": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr/community-cca665e6-release-catalog-fast-guard/selection.json",
+          "sha256": "c158c7fe8ce3d68709f4070c2f638b5eac6954fed7439d1de3217dff2bf20606"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr/community-cca665e6-release-catalog-fast-guard/collected.json",
+          "sha256": "656b9b066f5033ffb8eebb534b09029d116f804be5389603ca323e7670c5f805"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr/community-cca665e6-release-catalog-fast-guard/exit.json",
+          "sha256": "b329d583b9e25adff4f885b4ede0bc379b092ac181bd446b64edae48466a736c"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/community-cca665e6-release-catalog-fast-guard/junit.xml",
+          "sha256": "2321a9664396b436996ba2cac074e7e2b8c816cfb5130f81e4aa7fd9f99a14ce"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr/community-cca665e6-release-catalog-fast-guard/pytest.log",
+          "sha256": "ad5f6c4e760812eca4973f7b42bed63929cf03fa6edfd5cb26d47326ff09e460"
         }
       }
     }

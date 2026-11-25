@@ -3782,7 +3782,7 @@ FILE_DELTAS = {
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
     ("community", ".github/workflows/ci.yml"): ("M01/R07/A04/A43/A92", "Audit the census and both pinned Git trees, then verify regenerated contracts, installed native manifests and the Lite wheel."),
     ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Qualify the installed native manifests, F16, the Lite MCP contract and cold startup before publishing."),
-    ("community", "tests/test_release_artifact_gate.py"): ("M01/M02/R07/R08", "Keep historical paired probes and verify the installed recovery catalog against the public Lite host and the published schemas and guides."),
+    ("community", "tests/test_release_artifact_gate.py"): ("M01/R07", "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow."),
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): (
         "M01/M02/M11/R07/R08",
         "Qualify the single Lite wheel and the explicit Grafx artifact. Exercise native recovery and verify the 19 tools and eight guides over public MCP.",

@@ -125,6 +125,25 @@
         "sha256": "533d13282ade09fee2c16c7b5a5225236c49e58e81b867a776be714e51c4be4b"
       },
       "scope": "The first 1,500-board installed cutover and the expected partial outcome after the test released the writer lease."
+    },
+    "resume": {
+      "source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+      "node": "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_internal_recovery_and_public_dlq_retirement",
+      "outcome": "passed",
+      "pytest_line": "tests/test_global_discovery_recovery_installed_e2e.py::test_installed_internal_recovery_and_public_dlq_retirement PASSED [ 62%]",
+      "previous_epoch": 1,
+      "resumed_epoch": 2,
+      "resumed_state": "success",
+      "resumed_reason": "global_discovery_recovery_completed",
+      "active_elapsed_ms": 125375,
+      "terminal_artifact": {
+        "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/first-cutover-snapshot/resume-terminal.json",
+        "sha256": "eb33f45825ac41776e9f1492c4245bd9d277d35651ca837a66e97a7a1ae6e1bf"
+      },
+      "checkpoint": {
+        "path": "D:/tmp/r5-igr-installed/community-4b5318eb-global-recovery/installed-resume-checkpoint.json",
+        "sha256": "50518e76a46512d1b2ea2af8452307860495bf170aa617fa29978c971657e9b0"
+      }
     }
   }
 }

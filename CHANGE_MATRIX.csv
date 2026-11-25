@@ -6921,7 +6921,7 @@ files:community:tests/test_relational_application_adapter.py,community,tests/tes
 files:community:tests/test_relational_recovery_snapshot.py,community,tests/test_relational_recovery_snapshot.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_relational_schema_transaction.py,community,tests/test_relational_schema_transaction.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_relationship_layout_batching.py,community,tests/test_relationship_layout_batching.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_release_artifact_gate.py,community,tests/test_release_artifact_gate.py,,MODIFY,M01/M02/R07/R08,Keep historical paired probes and verify the installed recovery catalog against the public Lite host and the published schemas and guides.
+files:community:tests/test_release_artifact_gate.py,community,tests/test_release_artifact_gate.py,,MODIFY,M01/R07,Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow.
 files:community:tests/test_release_credential_handoff.py,community,tests/test_release_credential_handoff.py,,MODIFY,M01/M12/K15,Exercise credential-handoff rejection using a compatible local store identity before any database initialization.
 files:community:tests/test_release_mcp_smoke.py,community,tests/test_release_mcp_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_release_projection_oracle.py,community,tests/test_release_projection_oracle.py,,KEEP,DEFAULT KEEP,Baseline preservation
