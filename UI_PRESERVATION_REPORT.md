@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 446 PNGs referenced by the 79 screenshot links in
+The Git tree contains all 456 PNGs referenced by the 81 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -324,7 +324,7 @@ attached the source mockup to an existing Task and satisfied the gate.
 [Installed evidence](inventory/r5-resource-coverage-board-verification.json).
 
 The source verifier compared the pinned Community tag with R5 commit
-`d16a9a48` and its change matrix. All 736 original paths under
+`abff0099` and its change matrix. All 736 original paths under
 `frontend/src` are present. It found 673 identical files, 63 modifications and
 6 classified additions. The per-path evidence includes the governing matrix
 row. Paired visual and behavioral checks cover the exercised workflows under
@@ -550,3 +550,12 @@ preview differs by 1,069 pixels, including the generated resource ID.
 [Tagged captures](output/playwright/r5-refinement-detail/baseline) ·
 [Lite captures](output/playwright/r5-refinement-detail/lite) ·
 [Refinement detail verification](inventory/r5-refinement-detail-visual-verification.json).
+
+Both installed editions opened the Flow Health policy through Board
+settings and saved the general, rejected and per-state thresholds with
+Tab and Enter. Each reopened the saved policy after restart at 390 by
+844 and restored defaults using the keyboard. All three desktop captures
+at 1440 by 960 and both mobile captures match pixel for pixel.
+[Tagged captures](output/playwright/r5-flow-health-policy/baseline) and
+[Lite captures](output/playwright/r5-flow-health-policy/lite).
+[Installed policy evidence](inventory/r5-flow-health-policy-verification.json).

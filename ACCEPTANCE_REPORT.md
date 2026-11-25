@@ -3265,6 +3265,22 @@ additional pinned declarations. The inventory has 72 test declarations
 without passing evidence.
 [Release and configuration recheck](inventory/r5-retained-pytest-rechecks.json).
 
+The paired Flow Health verification used the original Board settings
+editor on both installed editions. The same pending Card inherited the
+24-hour threshold when only Backlog had an override. A 3-hour Pending
+override changed the native result to stale at the same observation time.
+An outdated policy revision returned HTTP 409. The saved settings and
+result survived restart. Restoring the default policy returned the same
+Card to healthy. The SQLite readback confirmed the nested Board policy.
+All 30 selected native cases passed on the tags and on Lite.
+
+The five desktop and mobile screenshot pairs match pixel for pixel.
+Four additional declarations are bound to the tagged editor capture.
+The source audit on the tested Lite tree classified all 63 modifications
+and six additions across the retained 736 original frontend paths.
+[Flow Health policy evidence](inventory/r5-flow-health-policy-verification.json).
+
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's

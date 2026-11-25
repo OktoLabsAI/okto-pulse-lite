@@ -49,6 +49,10 @@
     "brownfield_decisions": {
       "report": "inventory/r5-brownfield-decision-verification.json",
       "commit_pointer": "/baseline_community_commit"
+    },
+    "flow_health_policy": {
+      "report": "inventory/r5-flow-health-policy-verification.json",
+      "commit_pointer": "/baseline_commits/community"
     }
   },
   "entries": {
@@ -302,6 +306,26 @@
       "path": "output/playwright/r5-brownfield/baseline/brownfield-project-structure.png",
       "source": "brownfield_decisions",
       "sha256_pointer": "/runtimes/baseline/screenshots/output~1playwright~1r5-brownfield~1baseline~1brownfield-project-structure.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#DEFAULT_GENERAL_STALE_HOURS::19": {
+      "path": "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
+      "source": "flow_health_policy",
+      "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1desktop-default.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#DEFAULT_REJECTED_STALE_HOURS::20": {
+      "path": "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
+      "source": "flow_health_policy",
+      "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1desktop-default.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#FlowHealthSettingsPage:FlowHealthSettingsPage:31": {
+      "path": "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
+      "source": "flow_health_policy",
+      "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1desktop-default.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#OVERRIDE_STATES::21": {
+      "path": "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
+      "source": "flow_health_policy",
+      "sha256_pointer": "/results/baseline/screenshots/output~1playwright~1r5-flow-health-policy~1baseline~1desktop-default.png"
     }
   }
 }

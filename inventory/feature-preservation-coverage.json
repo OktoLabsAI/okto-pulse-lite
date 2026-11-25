@@ -517,7 +517,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/flow-health": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/flow-health/export": {
@@ -529,7 +530,8 @@
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/funnel": {
@@ -1794,7 +1796,8 @@
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}": {
@@ -1963,7 +1966,8 @@
     "api_routes:community:POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}": {
@@ -10375,43 +10379,50 @@
     "board_setting:analytics": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:analytics.flow_health": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:analytics.flow_health.general_stale_hours": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:analytics.flow_health.overrides": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:analytics.flow_health.rejected_stale_hours": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:analytics.flow_health.version": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:analytics.version": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "board_setting:auto_derive_spec_resource_types": {
@@ -164005,19 +164016,22 @@
     "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#DEFAULT_GENERAL_STALE_HOURS::19": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#DEFAULT_REJECTED_STALE_HOURS::20": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#FlowHealthSettingsPage:FlowHealthSettingsPage:31": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#FlowHealthSettingsPageProps::14": {
@@ -164029,7 +164043,8 @@
     "ui_components:community:frontend/src/components/analytics/FlowHealthSettingsPage.tsx#OVERRIDE_STATES::21": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-flow-health-policy-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/FlowHealthSummary.tsx#<module>::1": {

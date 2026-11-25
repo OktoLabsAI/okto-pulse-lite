@@ -605,6 +605,20 @@
       "output/playwright/r5-refinement-detail/lite/mobile-preview-scrolled.png",
       "output/playwright/r5-refinement-detail/lite/mobile-preview.png",
       "output/playwright/r5-refinement-detail/lite/mobile-qa.png"
+    ],
+    "output/playwright/r5-flow-health-policy/baseline": [
+      "output/playwright/r5-flow-health-policy/baseline/desktop-default.png",
+      "output/playwright/r5-flow-health-policy/baseline/desktop-override.png",
+      "output/playwright/r5-flow-health-policy/baseline/desktop-saved.png",
+      "output/playwright/r5-flow-health-policy/baseline/mobile-restarted.png",
+      "output/playwright/r5-flow-health-policy/baseline/mobile-restored.png"
+    ],
+    "output/playwright/r5-flow-health-policy/lite": [
+      "output/playwright/r5-flow-health-policy/lite/desktop-default.png",
+      "output/playwright/r5-flow-health-policy/lite/desktop-override.png",
+      "output/playwright/r5-flow-health-policy/lite/desktop-saved.png",
+      "output/playwright/r5-flow-health-policy/lite/mobile-restarted.png",
+      "output/playwright/r5-flow-health-policy/lite/mobile-restored.png"
     ]
   },
   "screenshots": {
@@ -2835,6 +2849,56 @@
     },
     "output/playwright/r5-refinement-detail/lite/mobile-qa.png": {
       "sha256": "5121f91eb9ddbcb9c6fd89bc70c8c6b736f7d5e935147202440f2133ef8a8c88",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-flow-health-policy/baseline/desktop-default.png": {
+      "sha256": "526a5fcd915816e83458aeeba141467622d33b2e20b88ea3967f87533bd975c0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-flow-health-policy/baseline/desktop-override.png": {
+      "sha256": "fbfbceb964589591ae9176ef106a8382432ad387993771caf099248e4dcba079",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-flow-health-policy/baseline/desktop-saved.png": {
+      "sha256": "7c0ec13514a475a3da65278b16c75f874ce67dd6571fa9309b483f06d0ccd95d",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-flow-health-policy/baseline/mobile-restarted.png": {
+      "sha256": "18ca7e59c28eb4b924f88dcf7ee7f5d0564fcc3e38092142637c8601b4e2c228",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-flow-health-policy/baseline/mobile-restored.png": {
+      "sha256": "f0e1eddaf2c95ff62aec277f08c13803bfc91d4f164cf13194a1a8898d6fc03e",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-flow-health-policy/lite/desktop-default.png": {
+      "sha256": "526a5fcd915816e83458aeeba141467622d33b2e20b88ea3967f87533bd975c0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-flow-health-policy/lite/desktop-override.png": {
+      "sha256": "fbfbceb964589591ae9176ef106a8382432ad387993771caf099248e4dcba079",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-flow-health-policy/lite/desktop-saved.png": {
+      "sha256": "7c0ec13514a475a3da65278b16c75f874ce67dd6571fa9309b483f06d0ccd95d",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-flow-health-policy/lite/mobile-restarted.png": {
+      "sha256": "18ca7e59c28eb4b924f88dcf7ee7f5d0564fcc3e38092142637c8601b4e2c228",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-flow-health-policy/lite/mobile-restored.png": {
+      "sha256": "f0e1eddaf2c95ff62aec277f08c13803bfc91d4f164cf13194a1a8898d6fc03e",
       "width": 390,
       "height": 844
     }
