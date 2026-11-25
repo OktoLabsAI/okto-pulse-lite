@@ -137,6 +137,67 @@
         "passed": 129,
         "other": 0
       }
+    },
+    "pinned-protocol-verification": {
+      "execution_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+      "runner_sha256": "09c3b58e08dbb5106706eba568e35fd645f108a98727e928704abfc41385c3f0",
+      "suites": [
+        "ProtocolAcceptance",
+        "VerificationAuthorityAcceptance"
+      ],
+      "source_outcomes": {
+        "passed": 11,
+        "failed": 1
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_exact_replay_keeps_original_acceptance_and_changed_payload_conflicts",
+        "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_fixed_trajectory_preserves_audit_and_meets_call_and_payload_budget",
+        "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_invalid_entry_rolls_back_the_whole_handoff",
+        "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_material_progress_only_invalidates_affected_proof",
+        "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_progress_help_is_central_contextual_and_keyboard_accessible",
+        "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_protocol_keeps_native_authorization_limits_and_transaction_boundaries",
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_independent_bases_ordering_and_atomic_publication",
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_legacy_seed_replay_and_transport_authorization",
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_real_capacity_history_and_rollback_resilience",
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_reserved_context_and_native_issuance",
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_reset_semantics_tombstones_and_no_resurrection"
+      ],
+      "nonpassing_declarations": {
+        "test_baseline:community:tests/acceptance_v043.py#VerificationAuthorityAcceptance.test_verified_copy_preservation_and_format_admission": [
+          "016-community"
+        ]
+      },
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-protocol-verification/results.json",
+        "sha256": "679edc46147638aa034c5afc065a5ddfee2c061ad27d82243cebb9dc0121b52f"
+      }
+    },
+    "pinned-coverage-requirement-verification": {
+      "execution_commit": "8d44cea93b3d131f750cd4df38f46cae3ec63b07",
+      "runner_sha256": "09c3b58e08dbb5106706eba568e35fd645f108a98727e928704abfc41385c3f0",
+      "suites": [
+        "CoverageAcceptance",
+        "RequirementVerificationAcceptance"
+      ],
+      "source_outcomes": {
+        "passed": 9
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/acceptance_v043.py#CoverageAcceptance.test_coverage_modal_refresh_scope_and_help",
+        "test_baseline:community:tests/acceptance_v043.py#CoverageAcceptance.test_reader_admission_cancellation_and_lifecycle",
+        "test_baseline:community:tests/acceptance_v043.py#CoverageAcceptance.test_transport_permissions_cursor_and_source_fences",
+        "test_baseline:community:tests/acceptance_v043.py#RequirementVerificationAcceptance.test_economical_agent_protocol_preserves_exact_proof",
+        "test_baseline:community:tests/acceptance_v043.py#RequirementVerificationAcceptance.test_english_requirement_diagnosis_and_help",
+        "test_baseline:community:tests/acceptance_v043.py#RequirementVerificationAcceptance.test_human_submission_and_copy_upgrade_preconditions",
+        "test_baseline:community:tests/acceptance_v043.py#RequirementVerificationAcceptance.test_independent_bases_keep_exact_requirement_credit",
+        "test_baseline:community:tests/acceptance_v043.py#RequirementVerificationAcceptance.test_reset_and_bounded_coherent_projection",
+        "test_baseline:community:tests/acceptance_v043.py#RequirementVerificationAcceptance.test_same_basis_failure_and_fresh_binding"
+      ],
+      "nonpassing_declarations": {},
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-coverage-requirement-verification/results.json",
+        "sha256": "992b4942cbe3370df2e72fdc80df9e186bce5c62d1b175846ec376510248ea44"
+      }
     }
   },
   "inventory_verifier_recheck": {

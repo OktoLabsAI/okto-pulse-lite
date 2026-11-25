@@ -118,6 +118,19 @@ class with `--suite TaskDeliveryScenarios` or a method with
 records the selected commands and reports. The installed My Board
 scenario retains its separate opt-in fixture and runtime verification.
 
+Build the Lite wheel from the candidate. Prepare the dependency wheelhouse
+on a connected machine with the target Python version and platform. Run the
+verifier from the checkout in an external environment with uv available.
+It creates a fresh environment and verifies the runtime using only local
+files and the locked hashes.
+
+~~~sh
+uv build --wheel --out-dir <artifact-directory>
+uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file <runtime-requirements>
+python -m pip download --require-hashes --only-binary=:all: --dest <wheelhouse> --requirement <runtime-requirements>
+python -B scripts/verify_lite_offline_install.py --wheel <lite-wheel> --wheelhouse <wheelhouse> --output-dir <new-directory>
+~~~
+
 The inventory records declarations and registrations. Runtime test outcomes,
 screenshot coverage and tool-by-tool migration evidence are tracked separately.
 The pinned Community baseline includes tests of the retirement of Sprint

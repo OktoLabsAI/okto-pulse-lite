@@ -1355,6 +1355,10 @@ LITE_FILE_DELTAS = {
         "verify", "M01/A03/A04/A68/A92",
         "Verify matrix and inventory consistency, including required addendum and gate evidence links.",
     ),
+    "scripts/verify_lite_offline_install.py": (
+        "verify, main", "M01/R07/M12/A03/A67/A68/A92",
+        "Qualify the unified wheel and its locked runtime in an isolated offline install.",
+    ),
     "scripts/verify_lite_board_settings_runtime.py": (
         "exercise", "K06/M08/A15/A16/A68",
         "Verify that all pinned Board Settings fields survive REST writes and restart in the installed application.",
@@ -4578,7 +4582,32 @@ def bind_api_clients(routes: list[dict]) -> None:
 
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
+OFFLINE_ARTIFACT_CASE_DELTAS = {
+    "test_core_wheel_metadata_omits_removed_asyncpg":
+        "Read the built Lite METADATA and audit the single artifact for the removed dependency.",
+    "test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg":
+        "Require a blocking diagnostic when a copy of the built Lite METADATA declares asyncpg.",
+    "test_core_wheel_includes_cleanup_modules":
+        "Verify the retained Core boundary and runtime-neutral modules in the unified wheel.",
+    "test_community_wheel_metadata_entrypoint_and_content":
+        "Verify the Lite console entrypoint, unified dependencies and retained Community adapter modules.",
+    "test_core_wheel_clean_venv_reinstall_imports_without_asyncpg":
+        "Import the packaged Core modules with the Lite runtime import fenced and asyncpg absent.",
+    "test_community_wheel_artifact_installs_and_entrypoint_runs":
+        "Install the Lite wheel without resolving dependencies again and exercise the retained console entrypoint.",
+    "test_combined_core_community_wheels_clean_install_offline":
+        "Install the unified wheel and the lock-pinned runtime, including the ML dependencies, offline in a fresh environment.",
+    "test_offline_install_from_wheelhouse":
+        "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel.",
+}
+
+
 REVIEWED_SURFACE_DELTAS = {
+    **{
+        "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#"
+        f"TestArtifactDistributionContract.{name}": ("M01/R07", reason)
+        for name, reason in OFFLINE_ARTIFACT_CASE_DELTAS.items()
+    },
     "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade": (
         "M01/R07",
         "Run the single-distribution dependency check within the pinned delivery authority and storage scenario.",

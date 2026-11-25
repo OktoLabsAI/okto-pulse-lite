@@ -3217,6 +3217,30 @@ sources and the inventory module's separation from concrete adapters.
 The test inventory now has 134 declarations without passing evidence.
 [Adapter readiness recheck](inventory/r5-retained-pytest-rechecks.json).
 
+The Community rebuild-boundary recheck passed 65 cases and linked ten
+pinned declarations. The checks covered retired public surfaces and
+preservation of existing rebuild data and active erasure behavior.
+[Community recheck results](inventory/r5-retained-pytest-rechecks.json).
+
+The protocol, verification authority, coverage and requirement verification
+batches exercised the remaining 21 pinned source methods. Twenty passed.
+The verified-copy and format-admission scenario reached its 300-second
+process limit during the native storage selection. The runner allows 600
+seconds for that complete selection. So far, 57 of 58 pinned source methods
+have passing evidence. The installed My Board journey remains separate.
+[Pinned acceptance execution](inventory/r5-pinned-acceptance-execution.json).
+
+The unified 0.4.3 wheel installed in a fresh Windows environment from 122
+hash-pinned runtime wheels with the index and cache disabled. The audit
+accepted the built metadata and rejected the copy that declared asyncpg.
+The Core import check fenced the Lite runtime. The installed console and
+server exercised initialization, UI, REST, 19 MCP tools, eight MCP
+resources, restart and backup restoration. The pinned Community fixture
+already excluded the retired reset command. The M01/R07 matrix records
+all eight artifact replays. The inventory has 96 pinned test declarations
+without passing evidence.
+[Offline installation and artifact qualification](inventory/r5-unified-offline-install-verification.json).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's

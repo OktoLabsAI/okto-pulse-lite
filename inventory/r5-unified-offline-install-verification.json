@@ -1,0 +1,140 @@
+{
+  "candidate_commit": "566950cd08850f7265928aff23397a56d62021e5",
+  "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "pinned_core_test_source": {
+    "path": "tests/test_r05e_imp2_build_reinstall_smoke.py",
+    "git_blob": "a5152cb7a42c49882a86b57d6acad7d364cfab67"
+  },
+  "scope": "Replay eight R05-E artifact cases under the M01/R07 single-distribution contract.",
+  "runner": "scripts/verify_lite_offline_install.py",
+  "wheel": {
+    "path": "D:/tmp/r5-reinstall-566950/artifact/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "734197659d5b8d86dec53a6ae27a8665070b7e7eff5b50994c69625d96291007"
+  },
+  "prepared_runtime_wheels": 122,
+  "environment": "Fresh Windows Python 3.12 virtual environment with a hash-verified lock export.",
+  "module_counts": {
+    "core/application/boundary/": 66,
+    "pulse_lite/adapters/": 265
+  },
+  "ml_runtime_versions": {
+    "sentence-transformers": "5.4.1",
+    "transformers": "5.7.0",
+    "torch": "2.11.0",
+    "huggingface-hub": "1.13.0"
+  },
+  "retired_cli_boundary": {
+    "path": "tests/test_cli_removed_maintenance.py",
+    "git_blob": "7167d07aec3c97c1757249fa6556fd90180ea485",
+    "commands_observed": [
+      "init",
+      "serve",
+      "status",
+      "storage"
+    ],
+    "baseline_retired_command": "reset"
+  },
+  "runtime_smoke": {
+    "version": "pulse-lite 0.4.3",
+    "runtime": {
+      "boards": [
+        "2abc1ea8-b4c2-4607-9b07-ca6e57e0a6e8",
+        "42662cf8-3624-52fd-a170-90e4cd4babbb"
+      ],
+      "html_sha256": "bd4c2d03af3ad3ac0d44434eca0bccfaa8f1c4565e8c18cb9b4bece429aa78f4",
+      "tools": 19,
+      "resources": 8,
+      "authenticated_project_read": true,
+      "board_graph_ready": true,
+      "created_project_id": "42662cf8-3624-52fd-a170-90e4cd4babbb",
+      "created_project_graph_ready": true,
+      "local_operator_topic_persisted": true
+    },
+    "restart": true,
+    "init": true,
+    "preserved_unmarked_store": true,
+    "sqlite_backup_verified": true,
+    "full_backup_verified": true,
+    "full_backup_restored": true,
+    "backup_source_files": 1681,
+    "provenance": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "1b1b60ec18a05eafdbfa9e09a408f07fc8d0fdf5ccd03c3e60c6b728eb45bd71",
+      "wheel_sha256": "734197659d5b8d86dec53a6ae27a8665070b7e7eff5b50994c69625d96291007",
+      "installed_member_count": 1486
+    }
+  },
+  "published_results": {
+    "build_log": {
+      "path": "D:/tmp/r5-reinstall-566950/build.log",
+      "sha256": "58bbab39597be0798182b2b4800689f4ca89b9ccd9c50fe0f236bfeb94f292a4"
+    },
+    "locked_runtime": {
+      "path": "D:/tmp/r5-reinstall-566950/verified/runtime.txt",
+      "sha256": "3e4dc123c4003340eb9fd31ca5212ff1430cdc6269ed55d2c33bcbcbe7022074"
+    },
+    "offline_execution": {
+      "path": "D:/tmp/r5-reinstall-566950/verified/result.json",
+      "sha256": "86ece9b2362508fb5a22237b2edbfa2a1f454ab58c5ee379135aed1b7be88a26"
+    },
+    "isolated_core_import_recheck": {
+      "path": "D:/tmp/r5-reinstall-566950/verified/isolated-core-import-recheck.json",
+      "sha256": "593c30ea477f9f32d22f98c52f3a6c90166d062bb828be072555563039fbc5e2"
+    },
+    "explicit_metadata_classification_recheck": {
+      "path": "D:/tmp/r5-reinstall-566950/verified/metadata-classification-recheck.json",
+      "sha256": "844e7f512e6bc611dc79d52f0e300c616a533c544ae1cbb48e9d4794d9bb5dff"
+    },
+    "console_help": {
+      "path": "D:/tmp/r5-reinstall-566950/verified/console-help.log",
+      "sha256": "0a06fdbefae6a44f13a4e3f79d97d5f83a51bdc26e70cc71ce49814b9054ae52"
+    }
+  },
+  "artifact_retention": "The temporary environment and dependency wheel copies were cleaned after qualification. The execution report retains the manifest and checksums.",
+  "rechecks": "The import fence ran separately in the same clean installed environment. The additional audit classification check used the auditor source after comparing it to the corresponding wheel member.",
+  "authorized_replays": {
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_combined_core_community_wheels_clean_install_offline": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Install the unified wheel and the lock-pinned runtime, including the ML dependencies, offline in a fresh environment."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_community_wheel_artifact_installs_and_entrypoint_runs": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Install the Lite wheel without resolving dependencies again and exercise the retained console entrypoint."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_community_wheel_metadata_entrypoint_and_content": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Verify the Lite console entrypoint, unified dependencies and retained Community adapter modules."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Require a blocking diagnostic when a copy of the built Lite METADATA declares asyncpg."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Import the packaged Core modules with the Lite runtime import fenced and asyncpg absent."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_core_wheel_includes_cleanup_modules": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Verify the retained Core boundary and runtime-neutral modules in the unified wheel."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_core_wheel_metadata_omits_removed_asyncpg": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Read the built Lite METADATA and audit the single artifact for the removed dependency."
+    },
+    "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_offline_install_from_wheelhouse": {
+      "authority": "M01/R07",
+      "status": "passed",
+      "evidence_scope": "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel."
+    }
+  }
+}
