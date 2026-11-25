@@ -141,10 +141,12 @@ class ScenarioRuns:
 
         class LiteScenario(cls):
             def _pytest(self, role, *selectors, timeout=default_pytest_timeout):
-                # The combined native planning census exceeded five minutes
-                # locally. Retain one process and its complete selection.
-                if (role == "community" and cls.__name__ == "ValidationAcceptance"
-                        and method == "test_canonical_census_matches_native_gates_and_authority"):
+                # Preserve the full native selections that exceeded five minutes.
+                extended = {
+                    ("ValidationAcceptance", "test_canonical_census_matches_native_gates_and_authority"),
+                    ("VerificationAuthorityAcceptance", "test_verified_copy_preservation_and_format_admission"),
+                }
+                if role == "community" and (cls.__name__, method) in extended:
                     timeout = max(timeout, 600)
                 runner.execute("pytest", role, selectors, (), timeout)
 
