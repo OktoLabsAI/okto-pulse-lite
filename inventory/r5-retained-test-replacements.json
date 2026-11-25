@@ -33,7 +33,9 @@
       "replacement_tests": [
         {
           "source": "upstream/core/tests/test_e2e_contract_friction_repairs.py::test_legacy_decision_gate_requires_a_verification_plan",
-          "passed": ["test_legacy_decision_gate_requires_a_verification_plan"]
+          "passed": [
+            "test_legacy_decision_gate_requires_a_verification_plan"
+          ]
         }
       ]
     },
@@ -405,6 +407,117 @@
         "pytest.log": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-semantic-admission-replacement/pytest.log",
           "sha256": "54057defa444730ef70ccfb70cdee1f5da2fb70c1b8236c8ffbcb9ac75c96441"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_add_architecture_rejects_non_excalidraw_diagram_format": {
+      "authority": "A1-10",
+      "source_commit": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_architecture_mcp.py::test_mcp_add_architecture_rejects_non_excalidraw_diagram_format",
+      "replacement_node": "upstream/core/tests/test_architecture_mcp.py::test_mcp_add_architecture_rejects_unsupported_authoring_format",
+      "tested_git_blob": "71b60d4dddb5eedf9df02745042094e676739dad",
+      "reason": "The native authoring format guard rejects an unsupported PlantUML diagram and names both approved formats, Mermaid and Excalidraw.",
+      "passed": [
+        "test_mcp_add_architecture_rejects_unsupported_authoring_format"
+      ],
+      "paired_schema_test": "upstream/core/tests/test_architecture_mcp.py::test_mcp_get_architecture_schema_exposes_authoring_contract",
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/junit.xml",
+          "sha256": "fd799f356ba3b8897f227d93d538be09aa626b8db677a5af7e78a9e70ce70e4d"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/pytest.log",
+          "sha256": "13c230dc73316d528b063b51a33dea37217cf77af8e8bda9b792977625d24741"
+        }
+      }
+    },
+    "test_baseline:core:tests/test_architecture_mcp.py#test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format": {
+      "authority": "A1-10",
+      "source_commit": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+      "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "baseline_node": "tests/test_architecture_mcp.py::test_mcp_validate_architecture_payload_rejects_non_excalidraw_diagram_format",
+      "replacement_node": "upstream/core/tests/test_architecture_mcp.py::test_mcp_validate_architecture_payload_rejects_unsupported_authoring_format",
+      "tested_git_blob": "71b60d4dddb5eedf9df02745042094e676739dad",
+      "reason": "The native authoring format guard rejects an unsupported PlantUML diagram and names both approved formats, Mermaid and Excalidraw.",
+      "passed": [
+        "test_mcp_validate_architecture_payload_rejects_unsupported_authoring_format"
+      ],
+      "paired_schema_test": "upstream/core/tests/test_architecture_mcp.py::test_mcp_get_architecture_schema_exposes_authoring_contract",
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/junit.xml",
+          "sha256": "fd799f356ba3b8897f227d93d538be09aa626b8db677a5af7e78a9e70ce70e4d"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-architecture-format-replacement/pytest.log",
+          "sha256": "13c230dc73316d528b063b51a33dea37217cf77af8e8bda9b792977625d24741"
+        }
+      }
+    }
+  },
+  "pinned_contract_fixture_recheck": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "initial_candidate": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+    "corrected_fixture_commit": "8a496e283d806725a356f27281f331d2a74603b5",
+    "pinned_contract_blobs": {
+      "src/okto_pulse/core/models/schemas.py": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "src/okto_pulse/core/mcp/server.py": "ca4db9217032f7fc73834c2d25ce542dbf933d0b",
+      "src/okto_pulse/core/application/use_cases/spec_crud.py": "52f9ca3d09379661b0ab3d854535e0a4df3905b8"
+    },
+    "corrected_test_file_blobs": {
+      "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+      "upstream/core/tests/test_task_rejected_lifecycle_core.py": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+      "upstream/core/tests/test_transition_core_authorization.py": "d373102c8e808cbafa718e23af2f0434ccecc16b"
+    },
+    "initial_fixture_failure_names": [
+      "test_bug_completion_rechecks_missing_regression_evidence",
+      "test_canonical_permission_authorizes_same_status_scenario_evidence",
+      "test_card_create_schema_exposes_only_lifecycle_entry_states",
+      "test_mcp_create_rejects_consequence_only_initial_status_before_uow",
+      "test_submit_validation_missing_spec_404",
+      "test_test_scenario_same_status_evidence_uses_execute_permission",
+      "test_validation_read_and_submit_foreign_board_fail_closed_without_audit"
+    ],
+    "initial_artifacts": {
+      "junit.xml": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts/junit.xml",
+        "sha256": "529ddbe45c51a5ffddbe79feea317b3e35cf6f2f499bcfeae1e59c10bd86bd61"
+      },
+      "pytest.log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts/pytest.log",
+        "sha256": "def51ec2b708db98176686a6da9ce4c213db5056e4f2c3fbec2bafaa031bc18f"
+      }
+    },
+    "checked_contracts": [
+      "Send the pinned required idempotency key and planning manifest. Confirm a missing or foreign Spec returns 404 and a foreign write produces no audit activity.",
+      "Keep not_started as the sole declared entry state. Present the optional origin_task_id on the Bug fixture and retain the missing regression gate.",
+      "Check the pinned state-scoped scenario interaction permission and the Spec execute permission. Missing either permission prevents the status writer."
+    ],
+    "full_core_recheck": {
+      "passed": 54,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-pinned-contract-fixtures-verified/junit.xml",
+          "sha256": "61a88aebeb78e350ecf17c6aa3d6bbff6e702708379b99c31e704a2865d5e595"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-pinned-contract-fixtures-verified/pytest.log",
+          "sha256": "85bab738ae911962d12e6b8ad11dbddf45d704bbf2fbf254092781dbb86dd2e9"
+        }
+      }
+    },
+    "verified_result_publication_recheck": {
+      "passed": 6,
+      "artifacts": {
+        "junit.xml": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-pinned-verified-publication/junit.xml",
+          "sha256": "5d2aa5996abb8d3819be32e81786dc24335ffca1ca29651640f8e8b918ae6dd3"
+        },
+        "pytest.log": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-pinned-verified-publication/pytest.log",
+          "sha256": "5f712b52d320905969dba86c2a6d8392cded991482f63c8f3428f4c47275f9d5"
         }
       }
     }

@@ -3149,6 +3149,19 @@ an evidence link.
 [Recheck results](inventory/r5-retained-pytest-rechecks.csv) and
 [filesystem adapter verification](inventory/r5-retained-writer-adapter-verification.json).
 
+The transition and persistence selections passed all 49 cases across 38
+pinned declarations. The initial Core selection exposed seven stale
+fixture assumptions. The corrected fixtures preserve the pinned Spec
+validation inputs, Card entry state and scenario permissions. All 54
+cases in the touched Core suites passed, as did six current publication
+and evidence integration cases. The two A1-10 architecture format
+regressions passed with the authoring schema for Mermaid and Excalidraw.
+
+The rechecks add evidence for 40 pinned tests. The inventory now has 239
+test declarations without an evidence link.
+[Recheck results](inventory/r5-retained-pytest-rechecks.csv) and
+[pinned contract and format evidence](inventory/r5-retained-test-replacements.json).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's

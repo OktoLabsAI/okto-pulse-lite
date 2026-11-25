@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "87883d6f2cf7a63d57862b6b8d7aa1be90b7de50",
+  "candidate_for_test_source_comparison": "8a496e283d806725a356f27281f331d2a74603b5",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "cd31eeaff60daf394b17ca83dc3c13c7f37c794222d810478a79b011c309e4c3",
+  "results_sha256": "bc75a0a0f63fcbab6badcb3a58d1348ff2a2a78a96db29a0b31f880b86f7ce9c",
   "runs": {
     "core": {
       "edition": "core",
@@ -460,6 +460,128 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-graph-contract-and-writer/pytest.log",
           "sha256": "eb9629ce100ed0d320d9f688277694c09f26d473c834419ee9c8e7acfd21f6ff"
+        }
+      }
+    },
+    "core-retained-transition-contracts-verified": {
+      "edition": "core",
+      "source_commit": "8a496e283d806725a356f27281f331d2a74603b5",
+      "source_test_files": {
+        "upstream/core/tests/test_r01a_specs_structured_validation_uow.py": {
+          "git_blob": "aa485c67c8390a2103501fe5364ecd06bba375fc",
+          "sha256_lf": "80a2c0f414785d3c48fb85de871ed3d304ca223f39e7d88c785242900746d88b"
+        },
+        "upstream/core/tests/test_r5_test2_context_skip_overrides_readonly.py": {
+          "git_blob": "27462620603bb6dfa68e10319b25f7a2a156aba2",
+          "sha256_lf": "64f62fc9afcbf2d3c3a791290ab563c29267957aa8b0e8b62da67668ed586dfb"
+        },
+        "upstream/core/tests/test_skb_b10_policy_transition_transport.py": {
+          "git_blob": "ad63f8e86f7a8987dcf0b7459ca7293052600175",
+          "sha256_lf": "d9dd57adb703b053f8eb061a085a1ddccbd5daddf72bd2330d43d3664ca30e8f"
+        },
+        "upstream/core/tests/test_task_rejected_lifecycle_core.py": {
+          "git_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f",
+          "sha256_lf": "fb8b05a4ec4daeaef82e817f51934c42a27f4a47629e8548b029c0d0479ddc84"
+        },
+        "upstream/core/tests/test_transition_core_authorization.py": {
+          "git_blob": "d373102c8e808cbafa718e23af2f0434ccecc16b",
+          "sha256_lf": "2bf15d3f3c7f36aaa5cd7c8fcb55fce60558638efa846d35e5b2f4a59376d5cb"
+        }
+      },
+      "junit_records": 12,
+      "outcomes": {
+        "passed": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts-verified/selection.json",
+          "sha256": "19a02f754c256aee1c84bfe9a893b86670f583d5a7b5bcd5a6f9b24339aa5ab1"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts-verified/collected.json",
+          "sha256": "47be8fd2b5898d5a8e4a5721c632d0bbee503103b103af329b2c538ed1914864"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts-verified/exit.json",
+          "sha256": "60cd0afc187da7bf0818a0465dc0843a7186647dbaf25ef4ca022a31e0bff639"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts-verified/junit.xml",
+          "sha256": "fc61452ba980853f1882a3d797186d543fb4fe216de0285152744c848dba23d0"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-retained-transition-contracts-verified/pytest.log",
+          "sha256": "9c37f9931ba4da9b4b48de67bdcc76c717499253f2d14764f3691bf533c14c69"
+        }
+      }
+    },
+    "community-retained-persistence-contracts": {
+      "edition": "community",
+      "source_commit": "6a94abd2b48ea22b9f0c4d844228aa5dceaa9e76",
+      "source_test_files": {
+        "tests/test_c7_rdl_erasure_contract.py": {
+          "git_blob": "5e49c770cd79cce22626ba0c2b4154bc317509b2",
+          "sha256_lf": "ae7ea2f19fb7b79da1b179610e4f127fc6be17cd1398e89f4c5500221f55495f"
+        },
+        "tests/test_delivery_progress.py": {
+          "git_blob": "9e267019d8ef2feb5c88881985b3455ddcc2bf1e",
+          "sha256_lf": "df89c1841a0e4f87b2069d3c8773fb355025d0d8dec53838083ac0a9e29808fb"
+        },
+        "tests/test_governed_artifact_deletion_persistence.py": {
+          "git_blob": "a3b31bb0735bbc74257651d426803fd635333084",
+          "sha256_lf": "d7b7b4a29237bf6ba542e8a78ee44316e41a07ec81d520359d92c13eedfd324c"
+        },
+        "tests/test_kg_events_adapter.py": {
+          "git_blob": "a47b403186b8a6dd056650406d046edec5dc4c22",
+          "sha256_lf": "c6764d2da1a0c3aebef25cd56370df612509a0458ddae00d2de1491eb6f2c44f"
+        },
+        "tests/test_spec_takedown_ts17_ts27.py": {
+          "git_blob": "e7876622336f5dfd769fddde40edd0d148ca182d",
+          "sha256_lf": "f5983c61726a72dc5eaef44c013282c8bdb9f683cc8778f2112ed350663bbc09"
+        }
+      },
+      "junit_records": 37,
+      "outcomes": {
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-persistence-contracts/selection.json",
+          "sha256": "7c9a87de57d506925c2d4fb7b1176055f7af194552f664d3400fbb78b7e212fa"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-persistence-contracts/collected.json",
+          "sha256": "aa0603984196abeb3b59542692bffd5d98ba26485cd47c228111e3c372843f7f"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-persistence-contracts/exit.json",
+          "sha256": "599d73e1f65286ddfd4b86bfddb26392105515072ec35aeac92fd1fd600e6c3b"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-persistence-contracts/junit.xml",
+          "sha256": "5b604bbee49b82471fe2a3c17d2adc8602e2ad851e9157877e6da187073db0a9"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-persistence-contracts/pytest.log",
+          "sha256": "91bbb7744f29ce108da60af1efa213af6d54f15a093b221311e41287168cd195"
         }
       }
     }
