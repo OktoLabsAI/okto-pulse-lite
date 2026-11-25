@@ -8588,7 +8588,7 @@ files:core:tests/test_acceptance_coverage_gate.py,core,tests/test_acceptance_cov
 files:core:tests/test_activity_log_cursor_pagination.py,core,tests/test_activity_log_cursor_pagination.py,,MODIFY,M02/M14/R08/K15/K17,"Compare Board activity REST filtering, cursor order and scope with native activity reads."
 files:core:tests/test_activity_log_summary.py,core,tests/test_activity_log_summary.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_add_business_rule_structured_fr.py,core,tests/test_add_business_rule_structured_fr.py,,MODIFY,M14/R04,Exercise structured requirement links with the current local operator permissions.
-files:core:tests/test_add_test_scenario_structured.py,core,tests/test_add_test_scenario_structured.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_add_test_scenario_structured.py,core,tests/test_add_test_scenario_structured.py,,MODIFY,M01,Use the canonical Core permission in the retained structured scenario test fixture.
 files:core:tests/test_admin_catalog_scope_hardening.py,core,tests/test_admin_catalog_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_admin_namespace_core_authorization.py,core,tests/test_admin_namespace_core_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_admin_namespace_mcp_server_authorization.py,core,tests/test_admin_namespace_mcp_server_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation

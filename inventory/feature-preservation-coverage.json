@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26417,
-    "MODIFY": 4140,
+    "KEEP": 26416,
+    "MODIFY": 4141,
     "REMOVE": 3
   },
   "surfaces": {
@@ -38697,8 +38697,10 @@
       "evidence": []
     },
     "files:core:tests/test_add_test_scenario_structured.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_admin_catalog_scope_hardening.py": {
       "disposition": "KEEP",

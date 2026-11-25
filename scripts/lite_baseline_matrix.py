@@ -4377,6 +4377,10 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "files:core:tests/test_add_test_scenario_structured.py": (
+        "M01",
+        "Use the canonical Core permission in the retained structured scenario test fixture.",
+    ),
     "files:core:tests/test_r05a_adapter_readiness_inventory.py": (
         "M01",
         "Resolve the relocated package paths in the retained adapter readiness tests.",

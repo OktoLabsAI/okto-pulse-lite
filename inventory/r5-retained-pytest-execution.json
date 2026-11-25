@@ -1022,5 +1022,17 @@
       "collection_errors": 0,
       "scope": "Collection succeeded and the broad run entered test execution. Its final result is tracked separately."
     }
+  },
+  "structured_scenario_fixture_retest": {
+    "source_commit": "ed7ca05e47f394769c2e3e0cff7dd2706ba9197e",
+    "failed_case": "upstream/core/tests/test_add_test_scenario_structured.py::test_ac_id_persists_ac_id",
+    "reproduction_junit_sha256": "06e042104b4f17554b3b1146135e602a6c055dcb3764722f301b5bc6716828fc",
+    "cause": "The fixture supplied board:read and specs:update. The pinned Core handler and the Lite internal Core handler both check spec.tests.create before validating or persisting scenarios.",
+    "fixture_git_blob": "b8779f251cfcaa6e91db4ec2eec6ac7e854e7e16",
+    "corrected_junit_sha256": "30194abb1738eb6699c69da2926644add165ccf166e086d8a103636023cbae6b",
+    "corrected_passed_by_file": {
+      "upstream/core/tests/test_add_test_scenario_structured.py": 12,
+      "upstream/core/tests/test_scenario_type_fail_closed.py": 20
+    }
   }
 }

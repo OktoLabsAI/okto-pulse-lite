@@ -87,6 +87,17 @@
       "candidate_mode": "100644"
     },
     {
+      "id": "files:core:tests/test_add_test_scenario_structured.py",
+      "candidate_path": "upstream/core/tests/test_add_test_scenario_structured.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "ed442066fd570689497530eb7f61be3fcf71b470",
+      "candidate_blob": "b8779f251cfcaa6e91db4ec2eec6ac7e854e7e16",
+      "review": "Give the structured scenario fixture its canonical Core permission so requests exercise the scenario writer and the original assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:tests/test_r05a_adapter_readiness_inventory.py",
       "candidate_path": "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
       "authority": "M01",

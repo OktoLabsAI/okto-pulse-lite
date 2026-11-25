@@ -2862,6 +2862,13 @@ source path. The corrected detached Core run collected 15,819 selected cases
 without collection errors and entered test execution.
 [Core collection and focused results](inventory/r5-retained-pytest-execution.json).
 
+The structured scenario fixture supplied old permission labels to the
+internal Core handler. Both the tagged handler and the transplanted handler
+check `spec.tests.create` before validating a scenario. The retest with that
+permission passed all 12 structured cases and 20 scenario type cases through
+the existing handler, with the original assertions.
+[Structured scenario fixture evidence](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

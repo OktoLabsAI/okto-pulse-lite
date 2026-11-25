@@ -39,7 +39,7 @@ def _stub_ctx(board_id: str):
             "agent_id": USER_ID,
             "agent_name": USER_ID,
             "board_id": board_id,
-            "permissions": ["board:read", "specs:update"],
+            "permissions": ["board.read", "spec.tests.create"],
         },
     )()
 
@@ -78,7 +78,7 @@ async def _add_scenario(db_factory, board_id, spec_id, *, linked_criteria, title
     register_mcp_test_runtime(db_factory)
     with patch.object(
         mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
-    ), patch.object(mcp_server, "check_permission", return_value=None):
+    ):
         tool = await mcp_server.mcp.get_tool("okto_pulse_add_test_scenario")
         raw = await tool.fn(
             board_id=board_id,
