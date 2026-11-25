@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26195,
-    "MODIFY": 4375,
+    "KEEP": 26194,
+    "MODIFY": 4376,
     "REMOVE": 3
   },
   "surfaces": {
@@ -95591,7 +95591,7 @@
       ]
     },
     "test_baseline:community:tests/test_release_artifact_gate.py#test_fresh_wheels_install_and_serve_from_isolated_venv": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog": {
