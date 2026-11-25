@@ -3744,6 +3744,13 @@ Two retained Code Traceability rebuild cases passed on the preceding source
 and are indexed for their unchanged test file.
 [Board batching evidence](inventory/r5-grafx-board-recovery-batching-verification.json).
 
+The isolated hard-kill retry crossed the installed cutover and fenced the
+old token for heartbeat and completion. The native result and journal
+reached success in the same epoch. The retry failed the final ownership
+check because the dispatch count reached three instead of two. The test
+held the adopting claim for 12.915 seconds before submitting the worker.
+Its 15-second lease had 2.085 seconds remaining at release.
+
 The retained Core replay passed all 24 cases across 23 pinned declarations.
 The F05 and resource lineage tests scan the actual Core package. Spec reads
 include the missing-link context in their consistent snapshot. The real
@@ -3761,6 +3768,12 @@ file permissions. The rechecks use the same production package source
 as the installed board-batching wheel.
 The evidence ledger has 612 remaining gaps, including 23 pinned test declarations.
 [Native gate and POSIX evidence](inventory/r5-native-gate-and-posix-rechecks.json).
+
+The retained Core permission catalog passed all eleven variants across
+nine pinned declarations. The independent allowlist now includes the
+six authorized Ideation, Refinement and Spec transitions.
+The ledger has 611 evidence gaps, including 22 pinned test declarations.
+[Permission catalog recheck](inventory/r5-retained-pytest-rechecks.json).
 
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the

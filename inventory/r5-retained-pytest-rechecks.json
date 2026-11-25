@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "a31f501b9bd7050934928504645d8b47d0e3d023",
+  "candidate_for_test_source_comparison": "8b99c079039144e865afba838ab83cbe0661fb3f",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "b5b66c49229ac652a901275a80944bf2e422b17cdd77f3b3aa12de14e737a2ee",
+  "results_sha256": "622c80950c71f37df6d2868c1445929a377d860f54b90b640e0db6836dffd7dc",
   "runs": {
     "core": {
       "edition": "core",
@@ -1855,6 +1855,51 @@
         "pytest": {
           "path": "D:/tmp/r5-igr/community-a31f501b-posix-local-secrets/pytest.log",
           "sha256": "81056db63e4167a63d0cda03d693407b91a478b6fa09eee003eeba5da1d7bbf2"
+        }
+      }
+    },
+    "core-8b99c079-permission-catalog": {
+      "edition": "core",
+      "source_commit": "8b99c079039144e865afba838ab83cbe0661fb3f",
+      "source_test_files": {
+        "upstream/core/tests/test_mcp_permission_registry.py": {
+          "git_blob": "dab28ea400f8350088609a5b7f93b1d67f40c26d",
+          "sha256_lf": "4a8c4e46d992d891cbf67b0b740064c723ecd044127372dd3c8eed3f6739572a"
+        }
+      },
+      "junit_records": 11,
+      "outcomes": {
+        "passed": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-igr/core-8b99c079-permission-catalog/selection.json",
+          "sha256": "eb99ccba8ddf2c8b14b5a3cfdf7d240fccec1e4440f44de5dfb045f9d70ba3c2"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-igr/core-8b99c079-permission-catalog/collected.json",
+          "sha256": "70403a6e0fefc3e657bc44866e5fcff39e0a4944f0e8ca3ddff3f4d9aa99f515"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-igr/core-8b99c079-permission-catalog/exit.json",
+          "sha256": "88331dbbb84be8da92ca457a36a3c6f802ce18bb88a3ba93aba22f3602c0e1e1"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-igr/core-8b99c079-permission-catalog/junit.xml",
+          "sha256": "fb2ca6ff01b1ca9c24967a2fc9e1d09c5b5d9b99ba534565e120d1eb71c7ac9c"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-igr/core-8b99c079-permission-catalog/pytest.log",
+          "sha256": "2fc77dcc584d20cd6489da181a7e35e9e77a95739649d751ec62b81053ff1b28"
         }
       }
     }

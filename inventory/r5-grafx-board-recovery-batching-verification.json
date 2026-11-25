@@ -225,6 +225,54 @@
           "sha256": "99116f316ae4959b384b49137b912c5491c489bf70b0a775e63238ce7b1f8354"
         }
       }
+    },
+    "hard_kill_owned_path_retry": {
+      "source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+      "test_status": "failed",
+      "elapsed_seconds": 1056.517,
+      "native_terminal": "success",
+      "crash_and_adoption_verified": true,
+      "stale_calls_refused_with_identical_durable_state": [
+        "heartbeat",
+        "complete"
+      ],
+      "adopted_attempt_count": 2,
+      "observed_final_attempt_count": 3,
+      "expected_final_attempt_count": 2,
+      "adopting_lease_seconds": 15.0,
+      "submit_gate_hold_seconds": 12.915,
+      "lease_remaining_at_release_seconds": 2.085,
+      "replacement_claim_seconds_after_expiry": 0.916,
+      "artifacts": {
+        "junit": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/junit.xml",
+          "sha256": "fb1caa5debed787764197690c3414eaa409be288141280af12f12aa787fddf11"
+        },
+        "log": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/pytest.log",
+          "sha256": "99564041af1827876a95b3c6bd03f5f1b3c93fa98de1f5d63d22c8d92e342435"
+        },
+        "selection": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/selection.json",
+          "sha256": "74a0845091d94472ceb3e7b3ee3d5abf9ace477d407103dbf5b892d0e61f97fd"
+        },
+        "gate": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/global-recovery-installed-e2e/global-recovery-runtime0/submit-gate-signal.txt",
+          "sha256": "a76d7b405b0e9af9a791e94616c157cebe5f05c245164dbce599d5d581ebf172"
+        },
+        "gate_release": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/global-recovery-installed-e2e/global-recovery-runtime0/submit-gate-release.txt",
+          "sha256": "a4d451ec23463726f72c43d64c710968f6b602cd653b4de8adee1b556240a829"
+        },
+        "stale_token_audit": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/global-recovery-installed-e2e/global-recovery-runtime0/hard-kill-stale-token-audit.json",
+          "sha256": "909e9b13e81abfd69d0500302c1ccd2c96b959a19d680cb2882aea783fb83e06"
+        },
+        "terminal_journal": {
+          "path": "D:/tmp/r5-igr-installed/hk-4b5318eb/global-recovery-installed-e2e/global-recovery-runtime0/pulse-home/global/grafx/quarantine/global-discovery/gdr_NWlMjnGpHvZLHsM4Es7tI4u2/attempt-1/recovery_journal.json",
+          "sha256": "9736da9219d94fde1cab3496bf1b0aac1bdd5c7b57ce42983633676d19bb23d9"
+        }
+      }
     }
   }
 }
