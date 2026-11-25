@@ -3139,6 +3139,15 @@ Their three modules passed all 28 cases in isolation at both the frozen and
 current revisions. The full-suite interaction remains open.
 [Lineage and resource coverage countercheck](inventory/r5-retained-pytest-execution.json#resource_lineage_isolated_countercheck).
 
+The distribution README now lists 19 public MCP tools and eight resources.
+A protocol listing from the installed wheel verified both counts and
+measured 290 internal Core commands. The document guard checks the full map
+of 263 edition adapter modules. The authentication import checks read the
+relocated source, and the SaaS test double rejects three unsupported
+operations through the existing port. Seventeen Core tests and four
+Community documentation tests passed.
+[MCP catalog and architecture evidence](inventory/r5-retained-pytest-execution.json#readme_public_mcp_and_saas_boundary_retest).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

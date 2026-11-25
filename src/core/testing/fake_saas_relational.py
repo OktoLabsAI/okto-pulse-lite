@@ -494,6 +494,15 @@ class FakeSaaSRelationalApplicationAdapter:
             "The SaaS fake does not model delivery-evidence persistence."
         )
 
+    def delivery_readiness_read(self, session: Any) -> Any:
+        raise NotImplementedError("The SaaS fake does not model Delivery Readiness reads.")
+
+    def delivery_readiness_cursor(self, session: Any) -> Any:
+        raise NotImplementedError("The SaaS fake does not model Delivery Readiness cursors.")
+
+    def card_status_migration(self, session: Any) -> Any:
+        raise NotImplementedError("The SaaS fake does not model card status migration reads.")
+
     def checklists(self, session: Any) -> Any:
         _ = session
         from core.ports.checklist import ChecklistAdapterMissing

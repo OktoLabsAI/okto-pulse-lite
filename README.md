@@ -3,7 +3,10 @@
 This branch contains the R5 reconstruction from both Okto Pulse 0.4.3
 releases. See [local installation](docs/INSTALL_LITE.md), the
 [baseline lock](BASELINE_LOCK.md) and the [acceptance report](ACCEPTANCE_REPORT.md).
-The upstream Community documentation follows for reference.
+Pulse Lite exposes **19 MCP tools and eight resources**. The 290-tool
+catalog from the pinned Core and Community releases is documented in the
+[MCP tool crosswalk](MCP_TOOL_CROSSWALK.csv).
+Sections that refer to the upstream Community edition describe the reference implementation.
 
 <div align="center">
   <h3><em>Spec-driven project management for AI-assisted development.</em></h3>
@@ -73,54 +76,39 @@ Every stage has structured artifacts, lineage, status transitions and validation
 
 ## Platform Surface
 
-Current 0.4.0 implementation surface:
-
 | Surface | Count |
 | --- | ---: |
-| Governance gates | See the Core governance families and canonical gate contracts |
-| Core MCP tools | 285 |
-| Community-only MCP tools | 0 |
-| MCP tools exposed by `okto-pulse serve` | 285 |
+| MCP tools exposed by `pulse-lite serve` | 19 |
+| MCP resources exposed by `pulse-lite serve` | 8 |
+| Internal Core MCP command entries | 290 |
 
-The community package materializes the full `okto-pulse-core` command catalog in
-its FastMCP host. That means installed community runtimes expose the complete
-core tool catalog while keeping the CLI, frontend and packaging layer separate
-from the core engine. The MCP count is measured from the transport-neutral Core
-catalog at implementation time;
-Community adds operational resources and adapters, not extra community-only MCP
-tools.
+The crosswalk records the public Lite tools, retained internal or REST
+capabilities, and authorized removals for all [290 upstream tools](BASELINE_LOCK.md).
 
 ## Get Started
 
 ### 1. Install
 
 ```bash
-pip install okto-pulse
+pip install /path/to/okto_pulse_lite-0.4.3-py3-none-any.whl
 ```
 
-Okto Pulse requires Python 3.11+.
+Pulse Lite requires Python 3.11 or later. Build the wheel with the
+[installation instructions](docs/INSTALL_LITE.md).
 
 > [!NOTE]
 > On first run, Okto Pulse downloads the `all-MiniLM-L6-v2` sentence-transformers model into the Hugging Face cache. This powers semantic search in the Knowledge Graph. If the model cannot be downloaded, the app still starts in deterministic stub mode and the Settings view reports that semantic search is disabled.
 
 ### 2. Initialize a workspace
 
-Run this inside the project directory where your coding agent will work:
-
-```bash
-okto-pulse init
-```
-
-This creates:
-
-- the local data directory under `~/.okto-pulse/`
-- a default board and agent
-- a project-local `.mcp.json` that points your agent at the local MCP server
+The first `pulse-lite serve` initializes an empty data home under
+`~/.pulse-lite` by default. For offline initialization, run
+`pulse-lite init --home /path/to/new/pulse-lite-home`.
 
 ### 3. Start the app
 
 ```bash
-okto-pulse serve
+pulse-lite serve
 ```
 
 Default endpoints:

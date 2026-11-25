@@ -4558,6 +4558,34 @@ REVIEWED_SURFACE_DELTAS = {
             "test_r5_imp5_technical_blockers_and_metric",
         )
     },
+    "files:community:docs/ARCHITECTURE.md": (
+        "M01/R07",
+        "Document all relocated adapter sources and the installed Lite host alongside the executable import audit.",
+    ),
+    "files:core:README.md": (
+        "M01/R07",
+        "Correct the mechanically measured Core service and catalog counts and identify the separate Lite transport.",
+    ),
+    "files:core:src/okto_pulse/core/testing/fake_saas_relational.py": (
+        "M01/K17",
+        "Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.",
+    ),
+    "files:core:tests/test_readme_live_counters_guard.py": (
+        "M01/R07/K17",
+        "Measure the relocated Core sources, edition adapter map and actual Lite catalog against the current documentation.",
+    ),
+    "files:core:tests/test_s01_fake_saas_relational_adapter.py": (
+        "M01/K17",
+        "Inspect the real relocated adapter and retain the opaque port and fail-closed assertions.",
+    ),
+    "files:core:tests/test_s03_auth_boundary.py": (
+        "M01/K17",
+        "Inspect the relocated authentication source and require the child import to come from that source tree.",
+    ),
+    "architecture:core:src/okto_pulse/core/testing/fake_saas_relational.py": (
+        "M01/K17",
+        "Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.",
+    ),
     "files:core:tests/test_f02_uow_session_boundary.py": (
         "M01/K17",
         "Require a complete real scan and verify refusal of missing sources and forbidden session references.",

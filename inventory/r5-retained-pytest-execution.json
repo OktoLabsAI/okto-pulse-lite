@@ -2629,5 +2629,118 @@
       }
     },
     "scope": "All five reported failures pass in the focused three-module group at the same frozen revision. The full-suite failures remain open for interaction diagnosis from the completed trace. The focused evidence does not supersede the full-suite results."
+  },
+  "readme_public_mcp_and_saas_boundary_retest": {
+    "candidate_source_parent": "ce8e8608f9ed13ffff3d7a5a46c6174e77d653b8",
+    "baseline": {
+      "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "tests": 16,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 13,
+      "failed_cases": [
+        "test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed",
+        "test_core_readme_live_counters_match_mechanical_sources",
+        "test_community_readme_live_mcp_count_and_source_map_match_filesystem"
+      ],
+      "skipped_cases": [],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/tagged-host-test-boundaries-control/junit.xml",
+        "sha256": "3e04910c34503cffe2da21d1f7d66189bc1be04f47a5e020b127982fdaedc0d4"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/tagged-host-test-boundaries-control/pytest.log",
+        "sha256": "f33c77093609d635ab540c3062bce345754da2ee35c051eb25c7290562f4cd76"
+      }
+    },
+    "initial_candidate": {
+      "tests": 16,
+      "failures": 4,
+      "errors": 0,
+      "skipped": 2,
+      "passed": 10,
+      "failed_cases": [
+        "test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed",
+        "test_s01_saas_fake_has_no_local_first_or_orm_dependency",
+        "test_auth_registration_seam_has_no_fastapi_ast_import",
+        "test_core_readme_live_counters_match_mechanical_sources"
+      ],
+      "skipped_cases": [
+        "test_community_readme_live_mcp_count_and_source_map_match_filesystem",
+        "test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-repro/junit.xml",
+        "sha256": "097c8ca598ce536a196aac3af18bf0bbd6f3519a577a4ad7a94aefb9ed5f8480"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-repro/pytest.log",
+        "sha256": "a94ed21b0ebc1fe2694d387a373b08f8c6d70286ab35b65c5642d60e35ca41de"
+      }
+    },
+    "qualified_core": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 17,
+      "failed_cases": [],
+      "skipped_cases": [],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-qualified/junit.xml",
+        "sha256": "fe706a6e3910177f738a88ecf8c1f1a1cc1f0ae21c48e57c2287f476a97a7b62"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/offline-host-test-boundaries-qualified/pytest.log",
+        "sha256": "265b32bcaaa6ecea9c480c9aa13dca03d6afd9d47da79005ecc2931f829d6852"
+      }
+    },
+    "qualified_community_docs": {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 4,
+      "failed_cases": [],
+      "skipped_cases": [],
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/lite-docs-guard-final/junit.xml",
+        "sha256": "be95f0340637698f4e8e7d92c4623f71372f0e97f8c470962ec82f02fe3b911d"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/lite-docs-guard-final/pytest.log",
+        "sha256": "3682b158b505bcdefa5af7ee3494182c5328b66cdbf0443431e84beab2a457b9"
+      }
+    },
+    "native_public_counts": {
+      "baseline_native_tools": 290,
+      "current_internal_commands": 290,
+      "observed_public_tools": 19,
+      "observed_public_resources": 8
+    },
+    "adapter_module_count": 263,
+    "independently_installed_catalog": {
+      "wheel": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/uow-relocation-audit-final/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "6e8fdfa0a37d692d1999a2b22d6f3be4ae851dcbe1a217ee2ca297dc986e11cc"
+      },
+      "catalog_modules_normalized_sha256": {
+        "core/mcp/server.py": "2479f90004661d0166e01c43f72bc2297677e3134ebd0ecc8c2131f1cde029d2",
+        "pulse_lite/adapters/lite_mcp_host.py": "0caa7363c1b83d7481e9fa7e987419b5f87feba04694184c90d44f1e8eb0b668"
+      },
+      "scope": "In-process MCP protocol listing from the independently installed wheel. The two measured modules have identical source bytes in R5 after line-ending normalization."
+    },
+    "qualified_files_normalized_sha256": {
+      "README.md": "ddbfab75d3f11007a3a19c94f898bddef070cfc830a6f2603d5aced90d000304",
+      "docs/ARCHITECTURE.md": "9d152e00f326a2fae3264968fd967850e8f7a7501f55c5b91deab716ca17a2f2",
+      "upstream/core/README.md": "c33635843a9f4e1abb4f7e92253f5cc6783a1d043179b015a9d3891324f4119f",
+      "src/core/testing/fake_saas_relational.py": "0ed0bf51a967f008a668dc7b08a7a0416af35a06d6e1332230b6b3b75bed8239",
+      "upstream/core/tests/test_readme_live_counters_guard.py": "c5350f934cc9a128e9f81459f4af5ed5976a59c965d2733ed9bbac87956b20f9",
+      "upstream/core/tests/test_s01_fake_saas_relational_adapter.py": "6c7375aa828dfc98604dddb0628008eca4539408f7f68c12f9af347e6df5eb35",
+      "upstream/core/tests/test_s03_auth_boundary.py": "d80ba1aacb7dfb16b3f0f5928c724f0d6237af65be625a4f8c3ab30e156edf47"
+    },
+    "scope": "The relocated static guards now read the active package. The candidate host catalog is listed over the MCP protocol without opening a transaction. The SaaS test double conforms to the existing interface and refuses operations it does not implement."
   }
 }

@@ -37,6 +37,7 @@ from core.services.application_agents import (
     resolve_agent_permission_context,
 )
 from core.testing import FakeSaaSRelationalApplicationAdapter
+from repository_checkout_testing import core_source_for
 
 
 class _OpaqueSaaSUow:
@@ -66,6 +67,12 @@ def test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed() -> None:
     with pytest.raises(NotImplementedError, match="Spec-dependency persistence"):
         adapter.spec_dependencies(object())
     assert not hasattr(adapter, "delivery_forecast_read")
+    with pytest.raises(NotImplementedError, match="Delivery Readiness reads"):
+        adapter.delivery_readiness_read(object())
+    with pytest.raises(NotImplementedError, match="Delivery Readiness cursors"):
+        adapter.delivery_readiness_cursor(object())
+    with pytest.raises(NotImplementedError, match="card status migration reads"):
+        adapter.card_status_migration(object())
     with pytest.raises(NotImplementedError, match="Board KG Analytics evidence"):
         adapter.board_kg_analytics_read(object())
     with pytest.raises(NotImplementedError, match="Bug cluster projections"):
@@ -147,14 +154,8 @@ async def test_s01_core_use_cases_run_unchanged_against_a_saas_adapter() -> None
 
 
 def test_s01_saas_fake_has_no_local_first_or_orm_dependency() -> None:
-    source_path = (
-        Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "testing"
-        / "fake_saas_relational.py"
-    )
+    core_source = core_source_for(Path(__file__).resolve().parents[1])
+    source_path = core_source / "testing" / "fake_saas_relational.py"
     tree = ast.parse(source_path.read_text(encoding="utf-8"))
     modules = {
         alias.name

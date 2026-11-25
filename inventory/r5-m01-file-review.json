@@ -543,8 +543,8 @@
       "authority": "M01/M12/M14/R07",
       "observed": "changed",
       "baseline_blob": "117910274c627265d6ae461d046db4800695fd10",
-      "candidate_blob": "cd148de7a38526dce7bcfc090634ef5cb2479458",
-      "review": "Document the local Lite distribution, loopback Docker publishing and separate data home while retaining upstream reference documentation. Render the F16 matrix from the successful installed monorepo audit.",
+      "candidate_blob": "067ca97c42833eeca555597abc6966426b716a92",
+      "review": "Document the installed Lite catalog, startup and data home. Keep the linked upstream baseline and installed F16 matrix.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1765,6 +1765,72 @@
       "baseline_blob": "b2d9e505b21a106fce9d1a9d63ea0b6adf229b2e",
       "candidate_blob": "a16546933fd811099edd2b81b8db7dd72bbe8b24",
       "review": "Serialize test ledger items with the native record shape and keep the original control, audit and readiness assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:docs/ARCHITECTURE.md",
+      "candidate_path": "docs/ARCHITECTURE.md",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "fa0b4ca1d34b06ddb270e1224cc14469f403542c",
+      "candidate_blob": "c61672c40b89934e92f3cf45a543e879ab0e189d",
+      "review": "Document all relocated adapter sources and the installed Lite host alongside the executable import audit.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:README.md",
+      "candidate_path": "upstream/core/README.md",
+      "authority": "M01/R07",
+      "observed": "changed",
+      "baseline_blob": "b7f1a674042bf8e8e501af306c765cb74a52cfbe",
+      "candidate_blob": "394288078a14dbf3940bd2f87f5d100c6b54441c",
+      "review": "Correct the mechanically measured Core service and catalog counts and identify the separate Lite transport.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/testing/fake_saas_relational.py",
+      "candidate_path": "src/core/testing/fake_saas_relational.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "56ec4d4ae8615b253a1c83b56c0eb0bb817c30ab",
+      "candidate_blob": "b86488d9fcd3e77ee0ab499afb5a753b5398d176",
+      "review": "Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_readme_live_counters_guard.py",
+      "candidate_path": "upstream/core/tests/test_readme_live_counters_guard.py",
+      "authority": "M01/R07/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "411b969a2dc58719a3d35cccfbb516816227a78b",
+      "candidate_blob": "e5e5ec9c125db991c1324648203dd3f3994386a3",
+      "review": "Measure the relocated Core sources, edition adapter map and actual Lite catalog against the current documentation.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_s01_fake_saas_relational_adapter.py",
+      "candidate_path": "upstream/core/tests/test_s01_fake_saas_relational_adapter.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "5ca2c1552f4f80a6b7d1d89192fd07b2ea409d87",
+      "candidate_blob": "cc22cf40a0c517bb3c162d63c52ddb49d89e7dc0",
+      "review": "Inspect the real relocated adapter and retain the opaque port and fail-closed assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_s03_auth_boundary.py",
+      "candidate_path": "upstream/core/tests/test_s03_auth_boundary.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "74fc1d55d9d626756fa53a8561d6ee8c3672d862",
+      "candidate_blob": "1b7cbc1f20ed28d73e51b34cdd3eafa690c6b60c",
+      "review": "Inspect the relocated authentication source and require the child import to come from that source tree.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     }

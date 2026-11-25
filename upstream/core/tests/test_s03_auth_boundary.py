@@ -25,6 +25,7 @@ from core.ports.authentication import (
     Principal,
 )
 from core.ports.mcp_auth import AgentAuthSession, principal_from_auth_session
+from repository_checkout_testing import core_source_for
 
 
 class _AuthPort:
@@ -50,12 +51,15 @@ def _restore_auth_provider(previous: object | None) -> None:
 
 
 def test_pure_auth_contract_imports_without_transport_or_orm() -> None:
-    root = Path(__file__).resolve().parents[1]
+    core_source = core_source_for(Path(__file__).resolve().parents[1])
     env = os.environ.copy()
-    env["PYTHONPATH"] = str(root / "src")
+    env["PYTHONPATH"] = str(core_source.parent)
     script = """
 import sys
+from pathlib import Path
+from core.ports import authentication
 from core.ports.authentication import Credential, Principal
+assert Path(authentication.__file__).resolve() == Path(sys.argv[1])
 assert Credential('secret').value == 'secret'
 assert Principal('user').subject == 'user'
 assert Principal('user').actor_kind == 'unknown'
@@ -63,8 +67,8 @@ blocked = ('fastapi', 'starlette', 'sqlalchemy', 'pulse_lite')
 assert not any(name == item or name.startswith(item + '.') for name in sys.modules for item in blocked)
 """
     result = subprocess.run(
-        [sys.executable, "-c", script],
-        cwd=root,
+        [sys.executable, "-c", script, str(core_source / "ports" / "authentication.py")],
+        cwd=core_source.parent,
         env=env,
         text=True,
         capture_output=True,
@@ -74,18 +78,20 @@ assert not any(name == item or name.startswith(item + '.') for name in sys.modul
 
 
 def test_auth_registration_seam_has_no_fastapi_ast_import() -> None:
-    root = Path(__file__).resolve().parents[1]
-    for relative_path in (
-        "src/core/infra/auth.py",
-        "src/core/ports/authentication.py",
-    ):
-        tree = ast.parse((root / relative_path).read_text(encoding="utf-8"))
+    core_source = core_source_for(Path(__file__).resolve().parents[1])
+    for relative_path in ("infra/auth.py", "ports/authentication.py"):
+        tree = ast.parse((core_source / relative_path).read_text(encoding="utf-8"))
         imported_roots = {
-            alias.name.split(".")[0]
+            alias.name.partition(".")[0]
             for node in ast.walk(tree)
-            if isinstance(node, (ast.Import, ast.ImportFrom))
+            if isinstance(node, ast.Import)
             for alias in node.names
         }
+        imported_roots.update(
+            node.module.partition(".")[0]
+            for node in ast.walk(tree)
+            if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module
+        )
         assert not {"fastapi", "starlette", "sqlalchemy"}.intersection(imported_roots)
 
 

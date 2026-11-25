@@ -643,6 +643,10 @@ The fixture update restores coverage of human skip and clear audit and
 technical debt blockers. The reader still rejects incomplete stored items.
 [Cognitive-control fixture evidence](../inventory/r5-retained-pytest-execution.json#cognitive_control_native_ledger_retest).
 
+The README documents the installed Lite catalog and the separate Core catalog.
+The architecture source map covers all recorded edition adapter modules.
+[Catalog and architecture evidence](../inventory/r5-retained-pytest-execution.json#readme_public_mcp_and_saas_boundary_retest).
+
 ## Starter Knowledge Graph
 
 First boot records the starter Board and its pending graph initialization in

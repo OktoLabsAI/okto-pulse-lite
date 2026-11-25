@@ -158,7 +158,8 @@ Registration flow:
   before initialization. New stores receive the final schema and current seeds;
   incompatible stores are refused before writes, without conversion or deletion.
 
-Adapter source map:
+Adapter source map. Edition-relative labels under `community/` resolve to
+`src/pulse_lite/` in this monorepo.
 
 - Runtime composition: `community/main.py` and
   `community/adapters/composition.py`; supporting provider wiring lives in
@@ -170,6 +171,34 @@ Adapter source map:
   `community/adapters/current_schema_guards.py` and
   `community/adapters/current_data_seeds.py`.
 - Relational schema lifecycle: `community/adapters/relational_schema_lifecycle.py`.
+- Historical schema definitions and verified copy upgrades use
+  `community/adapters/historical_relational_schema.py`,
+  `community/adapters/storage_upgrade_v043.py`,
+  `community/adapters/readiness_schema_upgrade.py`,
+  `community/adapters/readiness_rollback_assessment.py`,
+  `community/adapters/verification_storage_upgrade.py`,
+  `community/adapters/amendment_storage_upgrade.py` and
+  `community/adapters/lite_progress_storage_upgrade.py`. Full home backups
+  use `community/adapters/lite_home_backup.py`.
+- Card status normalization and transition authority use
+  `community/adapters/legacy_card_status_normalization.py`,
+  `community/adapters/card_status_migration_read.py` and
+  `community/adapters/card_status_permission_reconciliation.py`.
+- Delivery readiness and verification use
+  `community/adapters/readiness_invalidation_schema.py`,
+  `community/adapters/readiness_projection_worker.py`,
+  `community/adapters/sqlite_validation_revisions.py`,
+  `community/adapters/sqlite_verification_currentness.py` and
+  `community/adapters/amendment_delivery_attribution.py`.
+- Task requirement allocation and human evidence use
+  `community/adapters/task_requirement_allocation.py`,
+  `community/adapters/task_requirement_commands.py` and
+  `community/adapters/human_task_submissions.py`. External unittest
+  execution uses `community/adapters/external_test_runner.py` and
+  `community/adapters/external_unittest_worker.py`.
+- The public Lite MCP host and resource catalog live in
+  `community/adapters/lite_mcp_host.py` and
+  `community/adapters/lite_operational_resources.py`.
 - Relational runtime: `community/adapters/sqlalchemy_database.py`,
   `community/adapters/sqlalchemy_unit_of_work.py`,
   `community/adapters/sqlalchemy_repositories.py`,

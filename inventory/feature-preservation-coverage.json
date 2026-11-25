@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26362,
-    "MODIFY": 4195,
+    "KEEP": 26358,
+    "MODIFY": 4199,
     "REMOVE": 3
   },
   "surfaces": {
@@ -8263,7 +8263,9 @@
     },
     "architecture:core:src/okto_pulse/core/testing/fake_saas_relational.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/testing/fake_saas_uow.py": {
       "disposition": "MODIFY",
@@ -21537,7 +21539,8 @@
     "files:community:README.md": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "files:community:SECURITY.md": {
@@ -21566,7 +21569,9 @@
     },
     "files:community:docs/ARCHITECTURE.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:community:docs/BOARD_ERASURE_FIX_2026_09_14.md": {
       "disposition": "KEEP",
@@ -32601,8 +32606,10 @@
       "evidence": []
     },
     "files:core:README.md": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:SECURITY.md": {
       "disposition": "KEEP",
@@ -38498,7 +38505,9 @@
     },
     "files:core:src/okto_pulse/core/testing/fake_saas_relational.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/testing/fake_saas_uow.py": {
       "disposition": "MODIFY",
@@ -42792,8 +42801,10 @@
       "evidence": []
     },
     "files:core:tests/test_readme_live_counters_guard.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_refinement_ambiguity_gate_skip.py": {
       "disposition": "KEEP",
@@ -42959,8 +42970,10 @@
       "evidence": []
     },
     "files:core:tests/test_s01_fake_saas_relational_adapter.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_s02_rest_uow_boundary.py": {
       "disposition": "MODIFY",
@@ -42969,8 +42982,10 @@
       ]
     },
     "files:core:tests/test_s03_auth_boundary.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_s04_mcp_uow_session_boundary.py": {
       "disposition": "MODIFY",
@@ -56580,28 +56595,32 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:community:tests/test_af25_docs_truthfulness.py#test_dockerfile_uses_community_mcp_host_without_patching_core": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:community:tests/test_af25_docs_truthfulness.py#test_release_docs_match_current_dockerfile_claims": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:community:tests/test_af25_docs_truthfulness.py#test_release_notes_document_implemented_terms_and_metric_guarantees": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:community:tests/test_af25_terms_drift.py#test_backend_acceptance_terms_constants_match_frontend_terms_source": {
@@ -133817,38 +133836,48 @@
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_api_route_module_counter_documents_infrastructure_exclusions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_community_readme_live_mcp_count_and_source_map_match_filesystem": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_core_architecture_documents_live_counter_maintenance_sources": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_core_readme_live_counters_match_mechanical_sources": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_guard_requires_live_section_not_historical_counters": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_historical_counters_do_not_drive_live_counters": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_refinement_ambiguity_gate_skip.py#test_human_skip_is_version_fenced_audited_and_does_not_bump_version": {
@@ -135765,16 +135794,21 @@
     "test_baseline:core:tests/test_s01_fake_saas_relational_adapter.py#test_s01_core_use_cases_run_unchanged_against_a_saas_adapter": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_s01_fake_saas_relational_adapter.py#test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_s01_fake_saas_relational_adapter.py#test_s01_saas_fake_has_no_local_first_or_orm_dependency": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_s02_rest_uow_boundary.py#test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory": {
       "disposition": "MODIFY",
@@ -135796,36 +135830,43 @@
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_auth_registration_seam_has_no_fastapi_ast_import": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_board_access_denial_is_not_found_without_a_mutation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_fastapi_dependencies_exist_only_on_the_community_inbound_adapter": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_pure_auth_contract_imports_without_transport_or_orm": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_rest_adapter_preserves_local_and_saas_auth_http_contracts": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_rest_and_mcp_principals_feed_the_same_actor_policy_contract": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-execution.json"
       ]
     },
     "test_baseline:core:tests/test_s04_mcp_uow_session_boundary.py#test_core_catalog_reads_request_credentials_only_through_the_host_port": {

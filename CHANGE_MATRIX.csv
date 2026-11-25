@@ -1718,7 +1718,7 @@ architecture:core:src/okto_pulse/core/telemetry/telemetry_port_registry.py,core,
 architecture:core:src/okto_pulse/core/telemetry/telemetry_state_registry.py,core,src/okto_pulse/core/telemetry/telemetry_state_registry.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/telemetry/watermark.py,core,src/okto_pulse/core/telemetry/watermark.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 architecture:core:src/okto_pulse/core/testing/__init__.py,core,src/okto_pulse/core/testing/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-architecture:core:src/okto_pulse/core/testing/fake_saas_relational.py,core,src/okto_pulse/core/testing/fake_saas_relational.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+architecture:core:src/okto_pulse/core/testing/fake_saas_relational.py,core,src/okto_pulse/core/testing/fake_saas_relational.py,,MODIFY,M01/K17,Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.
 architecture:core:src/okto_pulse/core/testing/fake_saas_uow.py,core,src/okto_pulse/core/testing/fake_saas_uow.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 board_setting:allow_agent_self_answering,core,src/okto_pulse/core/models/schemas.py,allow_agent_self_answering,MODIFY,M03/R02,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 board_setting:analytics,core,src/okto_pulse/core/models/schemas.py,analytics,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
@@ -4902,14 +4902,14 @@ files:community:CLAUDE.md,community,CLAUDE.md,,KEEP,DEFAULT KEEP,Baseline preser
 files:community:CONTRIBUTING.md,community,CONTRIBUTING.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/M12/R07,Build the unified distribution with the required MCP schemas and allow cold initialization before liveness enforcement.
 files:community:LICENSE,community,LICENSE,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:README.md,community,README.md,,MODIFY,M01/M12/M14/R07,"Document the local Lite distribution, loopback Docker publishing and separate data home while retaining upstream reference documentation. Render the F16 matrix from the successful installed monorepo audit."
+files:community:README.md,community,README.md,,MODIFY,M01/M12/M14/R07,"Document the installed Lite catalog, startup and data home. Keep the linked upstream baseline and installed F16 matrix."
 files:community:SECURITY.md,community,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:TRADEMARKS.md,community,TRADEMARKS.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:build.sh,community,build.sh,,MODIFY,M01/R07,Build one wheel and verify the packaged frontend.
 files:community:docker-compose.prod.yml,community,docker-compose.prod.yml,,MODIFY,M01/M12/R07,Select the Lite distribution and a separate volume for PyPI-based containers.
 files:community:docker-compose.yml,community,docker-compose.yml,,MODIFY,M01/M12,Build from this repository and use a distinct Lite data volume.
 files:community:docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md,community,docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:docs/ARCHITECTURE.md,community,docs/ARCHITECTURE.md,,MODIFY,M01/R07,Record the current unified package import audit.
+files:community:docs/ARCHITECTURE.md,community,docs/ARCHITECTURE.md,,MODIFY,M01/R07,Document all relocated adapter sources and the installed Lite host alongside the executable import audit.
 files:community:docs/BOARD_ERASURE_FIX_2026_09_14.md,community,docs/BOARD_ERASURE_FIX_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/CARD_STATUS_LIFECYCLE.md,community,docs/CARD_STATUS_LIFECYCLE.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/CLI_ISSUE_CLOSEOUT_20260913.md,community,docs/CLI_ISSUE_CLOSEOUT_20260913.md,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -7079,7 +7079,7 @@ files:core:CLA.md,core,CLA.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:CLAUDE.md,core,CLAUDE.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:CONTRIBUTING.md,core,CONTRIBUTING.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:LICENSE,core,LICENSE,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:README.md,core,README.md,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:README.md,core,README.md,,MODIFY,M01/R07,Correct the mechanically measured Core service and catalog counts and identify the separate Lite transport.
 files:core:SECURITY.md,core,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:TRADEMARKS.md,core,TRADEMARKS.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:docs/ARCHITECTURE-OVERVIEW.md,core,docs/ARCHITECTURE-OVERVIEW.md,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -8515,7 +8515,7 @@ files:core:src/okto_pulse/core/telemetry/telemetry_port_registry.py,core,src/okt
 files:core:src/okto_pulse/core/telemetry/telemetry_state_registry.py,core,src/okto_pulse/core/telemetry/telemetry_state_registry.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/telemetry/watermark.py,core,src/okto_pulse/core/telemetry/watermark.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:src/okto_pulse/core/testing/__init__.py,core,src/okto_pulse/core/testing/__init__.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
-files:core:src/okto_pulse/core/testing/fake_saas_relational.py,core,src/okto_pulse/core/testing/fake_saas_relational.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+files:core:src/okto_pulse/core/testing/fake_saas_relational.py,core,src/okto_pulse/core/testing/fake_saas_relational.py,,MODIFY,M01/K17,Conform the opaque SaaS test double to the existing protocol and refuse unsupported status and readiness operations.
 files:core:src/okto_pulse/core/testing/fake_saas_uow.py,core,src/okto_pulse/core/testing/fake_saas_uow.py,,MODIFY,M01,"Relocate the package and resolve names. Preserve the behavior, data and public contracts."
 files:core:tests/analytics_native_cases.py,core,tests/analytics_native_cases.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/conftest.py,core,tests/conftest.py,,MODIFY,M01/K17,Resolve the Core suite source directory from its retained upstream/core harness.
@@ -9528,7 +9528,7 @@ files:core:tests/test_r_p2_06b_scheduler_extraction.py,core,tests/test_r_p2_06b_
 files:core:tests/test_r_p2_06c_settings_effects_contract.py,core,tests/test_r_p2_06c_settings_effects_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_readiness_native_scenarios.py,core,tests/test_readiness_native_scenarios.py,,MODIFY,M01,Resolve the Community test and frontend sources from the Lite monorepo or an explicit paired checkout.
 files:core:tests/test_readiness_read_models.py,core,tests/test_readiness_read_models.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_readme_live_counters_guard.py,core,tests/test_readme_live_counters_guard.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_readme_live_counters_guard.py,core,tests/test_readme_live_counters_guard.py,,MODIFY,M01/R07/K17,"Measure the relocated Core sources, edition adapter map and actual Lite catalog against the current documentation."
 files:core:tests/test_refinement_ambiguity_gate_skip.py,core,tests/test_refinement_ambiguity_gate_skip.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_refinement_cognitive_done_integration.py,core,tests/test_refinement_cognitive_done_integration.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_refinement_parent_context.py,core,tests/test_refinement_parent_context.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9568,9 +9568,9 @@ files:core:tests/test_runner.py,core,tests/test_runner.py,,KEEP,DEFAULT KEEP,Bas
 files:core:tests/test_runtime_composition_03.py,core,tests/test_runtime_composition_03.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_runtime_composition_scope.py,core,tests/test_runtime_composition_scope.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_runtime_ports_15.py,core,tests/test_runtime_ports_15.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_s01_fake_saas_relational_adapter.py,core,tests/test_s01_fake_saas_relational_adapter.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_s01_fake_saas_relational_adapter.py,core,tests/test_s01_fake_saas_relational_adapter.py,,MODIFY,M01/K17,Inspect the real relocated adapter and retain the opaque port and fail-closed assertions.
 files:core:tests/test_s02_rest_uow_boundary.py,core,tests/test_s02_rest_uow_boundary.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
-files:core:tests/test_s03_auth_boundary.py,core,tests/test_s03_auth_boundary.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_s03_auth_boundary.py,core,tests/test_s03_auth_boundary.py,,MODIFY,M01/K17,Inspect the relocated authentication source and require the child import to come from that source tree.
 files:core:tests/test_s04_mcp_uow_session_boundary.py,core,tests/test_s04_mcp_uow_session_boundary.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
 files:core:tests/test_s05_cursor_codec_boundary.py,core,tests/test_s05_cursor_codec_boundary.py,,MODIFY,M01/K17,Resolve the relocated source through the paired checkout helper and retain the original assertions.
 files:core:tests/test_s06_runtime_provider_boundary.py,core,tests/test_s06_runtime_provider_boundary.py,,KEEP,DEFAULT KEEP,Baseline preservation

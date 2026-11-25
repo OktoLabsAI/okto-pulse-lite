@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 from core.kg.schemas import KGEdgeType
-from repository_checkout_testing import community_repo_for
+from repository_checkout_testing import community_repo_for, community_source_for, core_source_for
 
 
 REPO_ROOT = Path(__file__).parents[1]
-CORE_SRC = REPO_ROOT / "src" / "okto_pulse" / "core"
+CORE_SRC = core_source_for(REPO_ROOT)
 COMMUNITY_ROOT = community_repo_for(REPO_ROOT)
-COMMUNITY_ADAPTERS = COMMUNITY_ROOT / "src" / "okto_pulse" / "community" / "adapters"
+COMMUNITY_PACKAGE = community_source_for(REPO_ROOT)
+COMMUNITY_ADAPTERS = COMMUNITY_PACKAGE / "adapters"
 
 
 CORE_README_COUNTERS = (
@@ -124,7 +125,7 @@ def _assert_core_readme_live_counters(readme: str) -> None:
     assert _extract_counter(live, "API route modules") == len(_api_route_modules())
     assert _extract_counter(live, "MCP tools") == mcp_tool_count
     assert _extract_counter(live, "relationship types") == len(KGEdgeType)
-    assert f"Community runtime exposure: {mcp_tool_count} core MCP tools" in live
+    assert "paired Community v0.4.3 baseline" in live
 
     for source in (
         "`__tablename__` assignments anywhere under `core/`",
@@ -137,18 +138,14 @@ def _assert_core_readme_live_counters(readme: str) -> None:
 
 
 def _require_community_repo() -> None:
-    if not (COMMUNITY_ROOT / "README.md").exists() or not COMMUNITY_ADAPTERS.exists():
-        pytest.skip(
-            "Community sibling repo not available; set OKTO_PULSE_COMMUNITY_REPO "
-            "or check out okto-pulse next to Core "
-            "to validate the Community architecture source map."
-        )
+    assert (COMMUNITY_ROOT / "README.md").is_file()
+    assert COMMUNITY_ADAPTERS.is_dir()
 
 
 def _community_adapter_files() -> set[str]:
     _require_community_repo()
     return {
-        path.relative_to(COMMUNITY_ROOT / "src" / "okto_pulse").as_posix()
+        f"community/{path.relative_to(COMMUNITY_PACKAGE).as_posix()}"
         for path in COMMUNITY_ADAPTERS.rglob("*.py")
         if path.name != "__init__.py" and not path.name.startswith("_") and "__pycache__" not in path.parts
     }
@@ -157,6 +154,27 @@ def _community_adapter_files() -> set[str]:
 def test_core_readme_live_counters_match_mechanical_sources() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     _assert_core_readme_live_counters(readme)
+
+
+def test_pulse_lite_readme_matches_public_mcp_catalog() -> None:
+    from fastmcp import Client
+    from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
+
+    def fail_if_called(*args, **kwargs):
+        raise AssertionError("Listing the Lite catalog must not open a transaction")
+
+    async def public_counts() -> tuple[int, int]:
+        host = build_lite_mcp_host(fail_if_called, fail_if_called)
+        async with Client(host) as client:
+            return len(await client.list_tools()), len(await client.list_resources())
+
+    readme = (CORE_SRC.parents[1] / "README.md").read_text(encoding="utf-8")
+    platform = _markdown_section(readme, "Platform Surface")
+    tool_count, resource_count = asyncio.run(public_counts())
+    assert (tool_count, resource_count) == (19, 8)
+    assert f"| MCP tools exposed by `pulse-lite serve` | {tool_count} |" in platform
+    assert f"| MCP resources exposed by `pulse-lite serve` | {resource_count} |" in platform
+    assert f"| Internal Core MCP command entries | {asyncio.run(_mcp_tool_count())} |" in platform
 
 
 def test_api_route_module_counter_documents_infrastructure_exclusions() -> None:
@@ -222,8 +240,7 @@ def test_community_readme_live_mcp_count_and_source_map_match_filesystem() -> No
     adapter_files = _community_adapter_files()
     mcp_tool_count = asyncio.run(_mcp_tool_count())
 
-    assert re.search(rf"\| Core MCP tools \| {mcp_tool_count} \|", platform)
-    assert re.search(rf"\| MCP tools exposed by `okto-pulse serve` \| {mcp_tool_count} \|", platform)
+    assert f"| Internal Core MCP command entries | {mcp_tool_count} |" in platform
 
     for entry in COMMUNITY_SOURCE_MAP_ENTRIES:
         assert entry in adapters, f"{entry} missing from Community live source map"
@@ -258,10 +275,10 @@ def test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation() -> N
     _require_community_repo()
     core_architecture = (
         REPO_ROOT / "docs" / "ARCHITECTURE-OVERVIEW.md"
-    ).read_text(encoding="utf-8")
+    ).read_text(encoding="utf-8").replace("okto_pulse.core.", "core.")
     community_architecture = (
         COMMUNITY_ROOT / "docs" / "ARCHITECTURE.md"
-    ).read_text(encoding="utf-8")
+    ).read_text(encoding="utf-8").replace("okto_pulse.core.", "core.")
 
     for marker in (
         "Core exposes `build_mcp_asgi_app()` and `mount_mcp()`",
