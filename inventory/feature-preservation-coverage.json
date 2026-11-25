@@ -39458,7 +39458,9 @@
     },
     "files:community:tests/test_a1_cold_start_registry_injection.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_access_log_redaction.py": {
       "disposition": "KEEP",
@@ -39594,7 +39596,9 @@
     },
     "files:community:tests/test_af41_runtime_dependency_ownership.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_af41_serving_boundary.py": {
       "disposition": "MODIFY",
@@ -40066,7 +40070,9 @@
     },
     "files:community:tests/test_cli_removed_maintenance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_cli_serve.py": {
       "disposition": "KEEP",
@@ -40086,7 +40092,9 @@
     },
     "files:community:tests/test_cli_version.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_code_evidence_board_skip_persistence.py": {
       "disposition": "KEEP",
@@ -40568,7 +40576,9 @@
     },
     "files:community:tests/test_distribution_compatibility.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_draft_only_rest_contract.py": {
       "disposition": "KEEP",
@@ -40715,7 +40725,9 @@
     },
     "files:community:tests/test_f14_distribution_packaging.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_f15_sqlite_only_boundary.py": {
       "disposition": "MODIFY",
@@ -41851,7 +41863,9 @@
     },
     "files:community:tests/test_learning_materialization_writer.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_learning_projection_identity.py": {
       "disposition": "KEEP",
@@ -42077,7 +42091,9 @@
     },
     "files:community:tests/test_mcp_installed_inventory_smoke.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_mcp_measurement_comparison.py": {
       "disposition": "KEEP",
@@ -42523,7 +42539,9 @@
     },
     "files:community:tests/test_package_version_adapter.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:community:tests/test_pagination_search_escaping.py": {
       "disposition": "KEEP",
@@ -52793,11 +52811,15 @@
     },
     "files:core:tests/test_af03_llm_provider_bridge_cache.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af04_core_test_suite_import_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af04_kg_registry_testing_contract_fake.py": {
       "disposition": "KEEP",
@@ -52819,7 +52841,9 @@
     },
     "files:core:tests/test_af13_kg_scope_auth.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af14_agent_credentials_reveal_once.py": {
       "disposition": "KEEP",
@@ -52835,7 +52859,9 @@
     },
     "files:core:tests/test_af16_rebuild_audit_generation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af16_rebuild_audit_storage_gate.py": {
       "disposition": "KEEP",
@@ -52857,11 +52883,15 @@
     },
     "files:core:tests/test_af21_public_facades.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af22_actor_query_scope.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af23_allowed_transitions.py": {
       "disposition": "MODIFY",
@@ -52869,7 +52899,9 @@
     },
     "files:core:tests/test_af23_guidelines_scope.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af24_rest_mcp_parity.py": {
       "disposition": "MODIFY",
@@ -52897,11 +52929,15 @@
     },
     "files:core:tests/test_af29_durable_artifact_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af29_s2_kg_local_mechanics_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af29_s3r_rebuild_audit_artifact_boundary.py": {
       "disposition": "KEEP",
@@ -52923,11 +52959,15 @@
     },
     "files:core:tests/test_af31_s3_telemetry_effect_boundaries.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af31_s4_core_settings_defaults.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af31_scheduler_boundary.py": {
       "disposition": "KEEP",
@@ -52937,7 +52977,9 @@
     },
     "files:core:tests/test_af33_capstone_conformance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af34_s1_relational_runtime_facade.py": {
       "disposition": "KEEP",
@@ -52947,7 +52989,9 @@
     },
     "files:core:tests/test_af35_s1_service_facades.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af35_s2_kg_operational_ports.py": {
       "disposition": "KEEP",
@@ -52981,11 +53025,15 @@
     },
     "files:core:tests/test_af35_s5_documentation_matrix.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af35_s5_relational_final_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_af38_rebuild_artifact_provider.py": {
       "disposition": "KEEP",
@@ -52995,7 +53043,9 @@
     },
     "files:core:tests/test_af41_mcp_runner_ownership.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_agent_instruction_contracts.py": {
       "disposition": "KEEP",
@@ -53005,7 +53055,9 @@
     },
     "files:core:tests/test_agent_instructions_auto_copy.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_allowed_transitions_mutation_parity_regressions.py": {
       "disposition": "KEEP",
@@ -53063,7 +53115,9 @@
     },
     "files:core:tests/test_amendment_revision_api.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_amendment_revision_model.py": {
       "disposition": "KEEP",
@@ -53079,11 +53133,15 @@
     },
     "files:core:tests/test_analytics_card_type.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_analytics_contract_v2.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_analytics_coverage.py": {
       "disposition": "KEEP",
@@ -53093,7 +53151,9 @@
     },
     "files:core:tests/test_analytics_coverage_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_analytics_cycle_time_phase.py": {
       "disposition": "KEEP",
@@ -53157,7 +53217,9 @@
     },
     "files:core:tests/test_api_contract_doc_drift_guard.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_application_use_cases_09.py": {
       "disposition": "KEEP",
@@ -53237,7 +53299,9 @@
     },
     "files:core:tests/test_architecture_negative_wiring.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_architecture_observability.py": {
       "disposition": "KEEP",
@@ -53265,7 +53329,9 @@
     },
     "files:core:tests/test_architecture_propagation_report_and_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_architecture_repository.py": {
       "disposition": "MODIFY",
@@ -54080,7 +54146,9 @@
     },
     "files:core:tests/test_commit_coordinator.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_community_smoke_12b.py": {
       "disposition": "KEEP",
@@ -54096,7 +54164,9 @@
     },
     "files:core:tests/test_conformance_suite_15.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_consolidation_dependency_fairness.py": {
       "disposition": "KEEP",
@@ -54106,7 +54176,9 @@
     },
     "files:core:tests/test_consolidation_enqueuer_race.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_consolidation_post_commit_transaction_recovery.py": {
       "disposition": "KEEP",
@@ -54146,7 +54218,9 @@
     },
     "files:core:tests/test_contextual_code_evidence_guidance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_contextual_code_investigation_outcomes.py": {
       "disposition": "KEEP",
@@ -54162,7 +54236,9 @@
     },
     "files:core:tests/test_contextual_code_traceability_mcp.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_copy_architecture_root_coverage_06.py": {
       "disposition": "KEEP",
@@ -54306,7 +54382,9 @@
     },
     "files:core:tests/test_degraded_kg_fallback.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_delete_card_cascade.py": {
       "disposition": "KEEP",
@@ -54418,7 +54496,9 @@
     },
     "files:core:tests/test_delivery_protocol_guidance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_delivery_readiness_acceptance.py": {
       "disposition": "KEEP",
@@ -54666,7 +54746,9 @@
     },
     "files:core:tests/test_doc_multivalue_drift_guard.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_e2e043_bug_allocations.py": {
       "disposition": "KEEP",
@@ -54865,7 +54947,9 @@
     },
     "files:core:tests/test_f09_graph_neutral_ports.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_f10_worker_processor_boundary.py": {
       "disposition": "MODIFY",
@@ -54894,7 +54978,9 @@
     },
     "files:core:tests/test_f14_distribution_dependency_ownership.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_f15_persistence_edition_gate.py": {
       "disposition": "MODIFY",
@@ -57585,7 +57671,9 @@
     },
     "files:core:tests/test_r01a_cards_crud_uow.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_r01a_cards_knowledge_activity_uow.py": {
       "disposition": "KEEP",
@@ -57625,7 +57713,9 @@
     },
     "files:core:tests/test_r01a_ideations_uow.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_r01a_kg_routes_boost_uow.py": {
       "disposition": "KEEP",
@@ -57715,7 +57805,9 @@
     },
     "files:core:tests/test_r01a_refinements_uow.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_r01a_relational_consumer_inventory.py": {
       "disposition": "KEEP",
@@ -57829,7 +57921,9 @@
     },
     "files:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_r03_imp1_inmemory_isolation.py": {
       "disposition": "KEEP",
@@ -57863,7 +57957,9 @@
     },
     "files:core:tests/test_r05e_dependency_conformance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-distribution-file-qualification.json"
+      ]
     },
     "files:core:tests/test_r05e_imp2_build_reinstall_smoke.py": {
       "disposition": "KEEP",

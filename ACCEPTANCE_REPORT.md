@@ -4263,3 +4263,9 @@ About label. All 79 frontend files passed package verification. The full Lite
 frontend suite passed 3,109 tests across 306 files.
 [Wheel evidence](inventory/lite-help-wheel-verification.json).
 [Browser evidence](UI_PRESERVATION_REPORT.md).
+
+The distribution migration replay exercised all collected variants across 9 Community test files and 39 Core test files. The preservation
+ledger records full passing evidence for 48 files. The run records
+the remaining case outcomes and the opt-in artifact rechecks. The ledger
+has 500 evidence gaps.
+[Distribution test file qualification](inventory/r5-distribution-file-qualification.json).
