@@ -354,7 +354,13 @@ TEST_DELTA_SYMBOLS = {
     "tests/test_research_decision_ledger_route.py": {
         "test_api04_body_omits_client_refinement_version",
     },
-    "tests/test_r4_imp4_gate_readiness.py": {"test_spec_validation_gate_absent_when_not_approved"},
+    "tests/test_r4_imp4_gate_readiness.py": {
+        "test_spec_validation_gate_absent_when_not_approved",
+        "test_get_spec_context_counts_checklist_readiness_in_summary_payload",
+        "test_get_spec_context_exposes_spec_validation_gate",
+        "test_get_spec_context_omits_checklist_readiness_without_leaf_permission",
+    },
+    "tests/test_r01a_mcp_spec_uow.py": {"test_spec_parent_operations_fail_closed_cross_board_without_audit"},
     "tests/test_spec_evaluation_rest_parity.py": {
         "test_evaluation_rejected_in_draft", "test_mcp_tool_shares_service_write_path",
     },
@@ -2676,7 +2682,7 @@ FILE_DELTAS = {
         "Apply native regression candidate selection and preserve the Code Traceability gate diagnosis on Card moves.",
     ),
     ("core", "tests/test_r4_imp4_gate_readiness.py"): (
-        "M03/M08", "Assert the authorized Spec Validation gate admission from Review and Approved.",
+        "M03/M08", "Assert Spec Validation gate admission from Review and Approved and exercise checklist projection with the native read permission.",
     ),
     ("core", "tests/test_r5_test2_context_skip_overrides_readonly.py"): (
         "K15/M11", "Seed the cognitive skip through the native ledger item with its required artifact identity.",
@@ -2685,7 +2691,7 @@ FILE_DELTAS = {
         "M14/K05/K15", "Verify native Topic create, edit, deletion and Board-contained merge while preserving Story-Ideation links.",
     ),
     ("core", "tests/test_r01a_mcp_spec_uow.py"): (
-        "K12/K15", "Supply the native Spec edition and explicit evaluation deletion permission in the retained internal history fixture.",
+        "K12/K15", "Supply native Spec edition and evaluation deletion permission for history and valid planning inputs for the cross-board write rejection.",
     ),
     ("core", "tests/test_spec_evaluation_rest_parity.py"): (
         "M01/M03/K12", "Read the installed Core writer and verify the native Review admission with Draft rejection.",

@@ -83,7 +83,7 @@ def _id(prefix: str) -> str:
 
 
 class _Ctx:
-    def __init__(self):
+    def __init__(self, *, checklist_read: bool):
         self.agent_id = USER_ID
         self.agent_name = "r4 imp4 tester"
         self.permissions = (
@@ -92,24 +92,27 @@ class _Ctx:
             "code_traceability.target.read",
             "code_traceability.overlap.read",
         )
+        if checklist_read:
+            self.permissions += ("spec.checklist.read",)
 
 
 async def _call(
     name: str,
     *,
-    _granular_permission_error: str | None = None,
+    _checklist_read: bool = False,
     **kwargs,
 ) -> dict:
     from core.infra.database import get_session_factory
 
     register_mcp_test_runtime(get_session_factory())
-    with patch.object(mcp_server, "_get_agent_ctx", AsyncMock(return_value=_Ctx())), \
-         patch.object(mcp_server, "check_permission", return_value=None), \
-         patch.object(
-             mcp_server,
-             "_mcp_check_permission",
-             return_value=_granular_permission_error,
-         ):
+    with (
+        patch.object(
+            mcp_server,
+            "_get_agent_ctx",
+            AsyncMock(return_value=_Ctx(checklist_read=_checklist_read)),
+        ),
+        patch.object(mcp_server, "check_permission", return_value=None),
+    ):
         tool = await mcp_server.mcp.get_tool(name)
         raw = await tool.fn(**kwargs)
     return json.loads(raw)
@@ -385,7 +388,7 @@ async def _seed_spec(db_factory, *, status: str, settings=None):
 async def test_get_spec_context_exposes_spec_validation_gate(db_factory):
     board_id, spec_id = await _seed_spec(db_factory, status="approved")
     result = await _call("okto_pulse_get_spec_context", board_id=board_id,
-                         spec_id=spec_id, profile="full")
+                         spec_id=spec_id, profile="full", _checklist_read=True)
     gr = result["gate_readiness"]
     assert gr["mutation_allowed"] is False
     assert [g["gate_type"] for g in gr["active_gates"]] == [GATE_SPEC_VALIDATION]
@@ -419,6 +422,7 @@ async def test_get_spec_context_counts_checklist_readiness_in_summary_payload(
         board_id=board_id,
         spec_id=spec_id,
         profile="summary",
+        _checklist_read=True,
     )
 
     assert result["gate_readiness"]["spec_checklist"]["mode"] == "off"
@@ -436,7 +440,6 @@ async def test_get_spec_context_omits_checklist_readiness_without_leaf_permissio
         board_id=board_id,
         spec_id=spec_id,
         profile="full",
-        _granular_permission_error="spec.checklist.read denied",
     )
 
     assert "spec_checklist" not in result["gate_readiness"]

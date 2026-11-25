@@ -34,7 +34,9 @@ import pytest
 from sqlalchemy import event, func, inspect, select
 from sqlalchemy.orm import Session
 
+from core.domain.spec_planning import SpecPlanningManifest
 from core.mcp import server as mcp_server
+from spec_planning_fixtures import manifest_payload
 from sqlalchemy_test_models import (
     ActivityLog,
     Board,
@@ -785,6 +787,7 @@ _CROSS_BOARD_SPEC_PARENT_CASES = (
     (
         "okto_pulse_submit_spec_validation",
         {
+            "idempotency_key": "cross-board-spec-validation",
             "expected_validation_edition": 1,
             "expected_spec_version": 1,
             "expected_head_revision": 0,
@@ -886,6 +889,10 @@ async def test_spec_parent_operations_fail_closed_cross_board_without_audit(
         for key, value in tool_args.items()
     }
     resolved_expected_error = expected_error.replace("__seed_spec__", _seed)
+    if tool == "okto_pulse_submit_spec_validation":
+        resolved_args["expected_planning_manifest"] = SpecPlanningManifest.model_validate(
+            manifest_payload(_seed, board_id=BOARD_ID)
+        )
 
     result = await _call(
         tool,

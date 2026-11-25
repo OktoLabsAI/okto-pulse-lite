@@ -2,8 +2,8 @@
   "total_inventory": 30564,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26357,
-    "MODIFY": 4204,
+    "KEEP": 26353,
+    "MODIFY": 4208,
     "REMOVE": 3
   },
   "surfaces": {
@@ -145200,7 +145200,7 @@
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_spec_uow.py#test_spec_parent_operations_fail_closed_cross_board_without_audit": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r01a_mcp_spec_uow.py#test_spec_qa_child_must_belong_to_requested_spec_without_audit": {
@@ -149059,11 +149059,11 @@
       ]
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_get_spec_context_counts_checklist_readiness_in_summary_payload": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_get_spec_context_exposes_spec_validation_gate": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_get_spec_context_no_gate_when_validation_disabled": {
@@ -149071,7 +149071,7 @@
       "evidence": []
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_get_spec_context_omits_checklist_readiness_without_leaf_permission": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_get_task_context_normal_card_advisory_by_default": {
