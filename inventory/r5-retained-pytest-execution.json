@@ -882,5 +882,62 @@
         "collection_log_sha256": "6a77b14a779b36669b98392e1f8b83046217856afe3c447eeb32771962a5c8a3"
       }
     }
+  },
+  "first_current_community_execution": {
+    "suite": "tests",
+    "source_commit": "5adaad186ceb7267f5249c26c382e2628f168549",
+    "final_commit": "5adaad186ceb7267f5249c26c382e2628f168549",
+    "exit_code": 1,
+    "pytest_log_sha256": "ae28f0c09aacfe2b4d4f5d1a97f754cb5969931b37a5ec63ee9e57be9260dff1",
+    "junit_sha256": "094b51719e97a5e5077bc81fddcd244be47abfe993dc3d2350d5244feb3a99dc",
+    "marker_selection": "not e2e and not stress",
+    "selected": 7945,
+    "passed_before_fail_fast_stop": 287,
+    "first_failure": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+    "cause": "Architecture documentation still reported 1519 imports. The measured current inventory has 1613 public contracts and zero private reach-ins.",
+    "focused_first_attempt": {
+      "passed": 10,
+      "setup_errors": 17,
+      "junit_sha256": "e57bdf83071db9d69bbc02cc0f0973c370795ed0d7496c736b3f3429505e1f0c",
+      "cause": "The requested pytest basetemp parent had not been created."
+    },
+    "focused_retest": {
+      "commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+      "passed": 27,
+      "junit_sha256": "2fff8c9d50b649a7d20a35b85f8566ae40d96b45d678d776c67dfe05db5ec150",
+      "test_source_sha256_lf": {
+        "tests/test_af21_core_import_boundary.py": "ef179c36a3e25edec9919d9c7ddf9a81f74c2438ebcf6daed2360ca85d24b2b2",
+        "tests/test_af25_docs_truthfulness.py": "3b68fdbaefe2ad733d50ee19af9b54ead37f607ed8b3e845a9ed7b9fb4cb7709"
+      },
+      "cases": [
+        "tests/test_af21_core_import_boundary.py::test_af28_core_global_discovery_ddl_import_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_dynamic_private_getattr_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_dynamic_private_import_module_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_private_core_symbol_import_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af28_s2_dynamic_internal_access_reports_structured_violations",
+        "tests/test_af21_core_import_boundary.py::test_af28_s2_tracked_af30_getattrs_and_broad_allowlist_fail_closed",
+        "tests/test_af21_core_import_boundary.py::test_af42_full_inventory_classifies_every_core_import",
+        "tests/test_af21_core_import_boundary.py::test_af42_governed_baseline_growth_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_af42_private_mcp_server_and_kg_worker_imports_fail_closed",
+        "tests/test_af21_core_import_boundary.py::test_af42_stale_or_incomplete_ledger_blocks_validation",
+        "tests/test_af21_core_import_boundary.py::test_board_kg_analytics_adapter_uses_only_the_public_analytics_facade",
+        "tests/test_af21_core_import_boundary.py::test_boundary_audits_scan_the_lite_package_and_preserve_private_import_checks",
+        "tests/test_af21_core_import_boundary.py::test_core_ownership_detects_policy_imports_in_relocated_core",
+        "tests/test_af21_core_import_boundary.py::test_public_allowlist_is_sourced_from_installed_core_manifest",
+        "tests/test_af21_core_import_boundary.py::test_ts_33e252d6_current_private_core_reach_ins_are_ledgered",
+        "tests/test_af21_core_import_boundary.py::test_ts_33e252d6_ledger_entries_have_withdrawal_criteria",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_core_infra_database_reexport_guard_matches_core",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_core_infra_database_reexports_fail_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_core_services_reexported_service_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_get_kg_registry_package_reexport_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_new_private_core_import_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_private_submodule_via_parent_package_fails_closed",
+        "tests/test_af21_core_import_boundary.py::test_ts_7cc90963_public_core_ports_are_not_private_reach_ins",
+        "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+        "tests/test_af25_docs_truthfulness.py::test_dockerfile_uses_community_mcp_host_without_patching_core",
+        "tests/test_af25_docs_truthfulness.py::test_release_docs_match_current_dockerfile_claims",
+        "tests/test_af25_docs_truthfulness.py::test_release_notes_document_implemented_terms_and_metric_guarantees"
+      ]
+    }
   }
 }

@@ -2823,6 +2823,14 @@ scripts. Collection also used the locked versions of `psutil` and `tiktoken`
 from the existing development extra.
 [Candidate collection evidence](inventory/r5-retained-pytest-execution.json).
 
+The first current Community run passed 287 cases before the fail-fast stop.
+The failing assertion compared the architecture documentation with the
+executable import audit. The documentation now records 1,613 public
+Community-to-Core imports and zero private reach-ins. All 27 selected
+documentation and boundary cases passed after the correction. The full
+Community run was restarted from the corrected checkout. A68 remains partial.
+[Community execution and retest evidence](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
