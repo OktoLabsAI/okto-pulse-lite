@@ -3162,6 +3162,20 @@ test declarations without an evidence link.
 [Recheck results](inventory/r5-retained-pytest-rechecks.csv) and
 [pinned contract and format evidence](inventory/r5-retained-test-replacements.json).
 
+The adapter and recovery selection passed 30 cases and linked 25 pinned
+declarations. All 46 cases for advisory reviewer separation passed. The
+reviewer evidence binds five revised scenarios to the R02 contract for
+attribution, conflict notices and invalid-history rejection.
+
+The monorepo runner executed 37 pinned source acceptance methods
+with isolated native and frontend subprocesses. 35 passed. Each passing
+method links to the child commands and reports it used. The runner
+enumerates 58 source methods and one opt-in installed journey. The inventory
+now has 174 pinned test declarations without a passing evidence link.
+[Recheck results](inventory/r5-retained-pytest-rechecks.csv),
+[reviewer evidence](inventory/r5-retained-test-replacements.json) and
+[pinned acceptance execution](inventory/r5-pinned-acceptance-execution.json).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's

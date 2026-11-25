@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "8a496e283d806725a356f27281f331d2a74603b5",
+  "candidate_for_test_source_comparison": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "bc75a0a0f63fcbab6badcb3a58d1348ff2a2a78a96db29a0b31f880b86f7ce9c",
+  "results_sha256": "0a1f947b6157c523a1f345606b060193d2135f5b6d1489e39adf49cfee542eba",
   "runs": {
     "core": {
       "edition": "core",
@@ -582,6 +582,59 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-persistence-contracts/pytest.log",
           "sha256": "91bbb7744f29ce108da60af1efa213af6d54f15a093b221311e41287168cd195"
+        }
+      }
+    },
+    "community-retained-adapters-and-lifespan": {
+      "edition": "community",
+      "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+      "source_test_files": {
+        "tests/test_global_discovery_recovery_lifespan.py": {
+          "git_blob": "677e568b6b8bce22b3af05d4bbb1500ee3ca18de",
+          "sha256_lf": "afe29efee7b9f4f0597368c3bdff067d31eb95fbdab55368003c1d497f2dd649"
+        },
+        "tests/test_r05b_community_adapters.py": {
+          "git_blob": "2224f0af08e52280edbd8be3241c3615ff904e4c",
+          "sha256_lf": "bfc5192dcc20d278dc3ddf0a1dfb0719fd1697146acb6d90d2ba0b25e5433157"
+        },
+        "tests/test_ska_permission_lineage_adapter.py": {
+          "git_blob": "6a285f214ac73023fe2aec023ece0134c494d145",
+          "sha256_lf": "0c6bcca4a4339d67a50cfabee0d493cf4bef47f3f4c8e4a4276a518b65336f19"
+        }
+      },
+      "junit_records": 30,
+      "outcomes": {
+        "passed": 30,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-adapters-and-lifespan/selection.json",
+          "sha256": "855bb1ed39f788a0f7b0daa497809338bf44d9c3d93d2c1d2eda69fadb1d5d9e"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-adapters-and-lifespan/collected.json",
+          "sha256": "4988bf080cc5a7851559989076095ddff36ac6cb80a59aaca8c989ebfa038c19"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-adapters-and-lifespan/exit.json",
+          "sha256": "d908e9f0572c120c3b8cd4a38e4f82b9dc7076859d85ff966c6e3edc1dc2237b"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-adapters-and-lifespan/junit.xml",
+          "sha256": "1faa7a22c43e7fbd75e4ffd867599aad16441172419f6f4417f7a2fd81cbd4db"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-adapters-and-lifespan/pytest.log",
+          "sha256": "d14f650617ea742a227e40516ae90c59a68aee115f150e99272bb275fccaebbb"
         }
       }
     }

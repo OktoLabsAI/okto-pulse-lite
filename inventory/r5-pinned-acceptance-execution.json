@@ -1,0 +1,98 @@
+{
+  "source_commit": "080389c52ac7b17c5a93b8aaf8dcb3536dfa628a",
+  "baseline_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "runner": "scripts/run_lite_pinned_acceptance.py",
+  "runner_sha256": "4eb11aaec882f3a9f947580f43542b5ab30207d2b1bc2ca8e515564c9597b704",
+  "method_inventory": {
+    "source": 58,
+    "installed_opt_in": [
+      "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
+    ]
+  },
+  "scope": "Execute the pinned wrapper methods as source acceptance with isolated test data. Link passing scenarios to their child reports and retain failed scenario diagnostics.",
+  "controls": {
+    "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-acceptance-controls.json",
+    "sha256": "337c953132709cd62b970670e995c7bbcfbd927f9faf9de0d545db4c249e2bde"
+  },
+  "runs": {
+    "pinned-task-delivery": {
+      "suites": [
+        "TaskDeliveryScenarios"
+      ],
+      "source_outcomes": {
+        "passed": 18
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s01_human_identity",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s02_authority_separation",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s03_atomic_rollback",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s04_concurrent_retry",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s05_append_only_correction",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s06_canonical_states",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s07_transport_parity",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s08_task_and_test_ui",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s09_no_fabricated_rejection",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s10_human_report",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s11_blocked_report",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s12_fences_and_reauthorization",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s13_lazy_bounded_reads",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s14_preserved_draft",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s15_contextual_help",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s16_state_examples",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s17_single_human_command",
+        "test_baseline:community:tests/task_delivery_scenario_runner.py#TaskDeliveryScenarios.test_s18_agent_composed_handoff"
+      ],
+      "nonpassing_declarations": {},
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-task-delivery/results.json",
+        "sha256": "1cb905ab48ff2b36970428d821d7f4fb8cb3f70cab38e012718ed39ad6e3e0ae"
+      }
+    },
+    "pinned-requirements-delivery-validation": {
+      "suites": [
+        "TaskRequirementAcceptance",
+        "DeliveryAcceptance",
+        "ValidationAcceptance"
+      ],
+      "source_outcomes": {
+        "passed": 17,
+        "failed": 2
+      },
+      "passing_declarations": [
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_help_is_central_contextual_and_keeps_focus",
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_historical_done_preserves_history_without_current_delivery_credit",
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_optional_waived_and_denied_reads_never_become_delivered_or_empty_success",
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_shared_obligation_has_one_global_denominator",
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_validation_stays_pending_and_default_view_is_simple",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_atomic_replay_and_failure",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_authorization_storage_upgrade_and_rollback",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_blank_note_keeps_authenticated_audit",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_central_and_contextual_help",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_human_mode_separates_requirement_from_proof",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_restore_never_recovers_revoked_proof",
+        "test_baseline:community:tests/acceptance_v043.py#TaskRequirementAcceptance.test_shared_requirement_keeps_other_owner_required",
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_details_are_lazy_and_preserve_drafts_and_history",
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_previous_edition_is_history_without_current_validation",
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_quality_success_cannot_hide_failed_decomposition",
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_unavailable_component_preserves_denied_information",
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_validation_help_is_central_contextual_and_accessible"
+      ],
+      "nonpassing_declarations": {
+        "test_baseline:community:tests/acceptance_v043.py#DeliveryAcceptance.test_delivery_contract_authority_cursor_and_legacy_copy_upgrade": [
+          "011-core",
+          "012-community",
+          "013-community",
+          "014-community"
+        ],
+        "test_baseline:community:tests/acceptance_v043.py#ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority": [
+          "024-core",
+          "025-community"
+        ]
+      },
+      "result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/pinned-requirements-delivery-validation/results.json",
+        "sha256": "9f909a5f37e88ccd5da84e350f2ae54f940954c5c273b3850fdd22ac205a2191"
+      }
+    }
+  }
+}

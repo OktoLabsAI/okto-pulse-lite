@@ -110,6 +110,13 @@ The source census replay uses Python 3.13.1 and the UI census uses TypeScript
 5.6.3 from the frontend lock. The Python AST printer varies the formatting of
 some generated f-string expressions across Python versions.
 
+From the R5 development environment with frontend dependencies installed, use
+`python -B scripts/run_lite_pinned_acceptance.py --list` to list the pinned
+unittest scenarios. Run them with `--output-dir <new-directory>` and select a
+class with `--suite TaskDeliveryScenarios`. The source runner exercises the
+monorepo and records the selected commands and reports. The installed My Board
+scenario retains its separate opt-in fixture and runtime verification.
+
 The inventory records declarations and registrations. Runtime test outcomes,
 screenshot coverage and tool-by-tool migration evidence are tracked separately.
 The pinned Community baseline includes tests of the retirement of Sprint

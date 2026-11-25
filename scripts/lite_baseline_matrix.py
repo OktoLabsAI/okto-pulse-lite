@@ -1344,6 +1344,10 @@ LITE_FILE_DELTAS = {
         "", "M01/A03/A04/A68/A92",
         "Reject changes to named KEEP declarations in changed pinned frontend modules.",
     ),
+    "scripts/run_lite_pinned_acceptance.py": (
+        "main, ScenarioRuns", "M01/A03/A68/A92",
+        "Run the pinned acceptance selectors against the monorepo and retain per-scenario test reports.",
+    ),
     "scripts/verify_lite_inventory.py": (
         "verify", "M01/A03/A04/A68/A92",
         "Verify matrix and inventory consistency, including required addendum and gate evidence links.",
