@@ -311,5 +311,100 @@
         "tests.test_spec_planning_code_evidence_parity": 1
       }
     }
+  },
+  "advanced_policy_controls_verification": {
+    "scope": "Paired source comparison, rendered form callbacks and existing domain tests. The installed REST restart and persistence proof ran separately.",
+    "tagged_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "runtime_source_commit": "062f5e0fdec6cea0cf4011b26ab23a9d513a0b98",
+    "form_source": "frontend/src/components/board/BoardSettingsForm.tsx",
+    "form_source_sha256_lf": "8c1bc7c7930e7f858030bff6477fc3d6dd143576d71381ee45a3ba86b791da1c",
+    "fields": {
+      "accepted_attestor_policy": {
+        "label": "Accepted attestor policy",
+        "edited_value": "granular_permission_and_board_allowlist",
+        "matching_tagged_control_sha256_trimmed_lines": "9c7943b37eb38a4faa19ff52d73108103e285689522337f6f3d375b092d020c0",
+        "matching_tagged_typed_field_sha256_ast": "774d2289ea4caf39bc1fb62e4bcb9d969576dd609528b9f9086d7825fa11faac"
+      },
+      "evidence_attestation": {
+        "label": "Evidence receipt requirement",
+        "edited_value": "required",
+        "matching_tagged_control_sha256_trimmed_lines": "8a6ada623d1941df3c6998ea645152880e2d324641fbe9f4c09f76d8f210669e",
+        "matching_tagged_typed_field_sha256_ast": "e1dbbbc3c540da9f483f41d9588a9c28db818c56155c4ff9edf7abe6187c34d1"
+      },
+      "overlap_policy": {
+        "label": "Implementation overlap policy",
+        "edited_value": "block_parallel",
+        "matching_tagged_control_sha256_trimmed_lines": "19911c257843e6b6b7f9ab0b2aa98babae46340e20286711d148db999ea72084",
+        "matching_tagged_typed_field_sha256_ast": "a09ab69f709837d628ece0f156c215cad445423d6c8f4d037c4ca5018f3c7bd4"
+      },
+      "observed_state_policy": {
+        "label": "Observed source state policy",
+        "edited_value": "require_committed_attestation",
+        "matching_tagged_control_sha256_trimmed_lines": "c9c68fac9a494526f827a6ae143c98466885fc37956d627f557d07c1468ebdbe",
+        "matching_tagged_typed_field_sha256_ast": "473f27450899499f91a89b7a07b86276868530a82701b8d0aef2a12a58882d96"
+      },
+      "receipt_content": {
+        "label": "Receipt content retention",
+        "edited_value": "metadata_only",
+        "matching_tagged_control_sha256_trimmed_lines": "c8bbcc34d8d9b2754560da77b1606c2d31323ed0ec6b2624ffb61071bb31fa4f",
+        "matching_tagged_typed_field_sha256_ast": "87fb2a1ceea1741b03425d80e88f67c29a4953e1df4bcbfc661f02561e37013a"
+      }
+    },
+    "frontend": {
+      "junit_sha256": "0389ad2c5815bea5317764b1b88046ee4d9c9ab7ffeef76cd5665356000c655b",
+      "results": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "src/components/board/__tests__/BoardSettingsForm.test.tsx": 39
+      },
+      "target": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "test_source_sha256_lf": "59a9c0893752dec11a08ff1090e371c8c8235297e0edd9d95439ca3dd12776d3",
+      "typescript_no_emit_exit_code": 0,
+      "assertions": [
+        "Each named combobox displays the prior value.",
+        "Editing sends the full policy with one changed field.",
+        "The control renders the edited value when the settings prop updates."
+      ]
+    },
+    "domain_source": {
+      "junit_sha256": "30cbd3ec73e08e09336c316196465a2e0f6e6ff08946015d07e512f908b9392e",
+      "results": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_module": {
+        "tests.test_delivery_inline_execution": 15,
+        "upstream.core.tests.test_code_traceability_application": 32,
+        "upstream.core.tests.test_code_traceability_gate": 17
+      },
+      "targets": [
+        "upstream/core/tests/test_code_traceability_application.py",
+        "upstream/core/tests/test_code_traceability_gate.py",
+        "tests/test_delivery_inline_execution.py"
+      ],
+      "test_sources_sha256_lf": {
+        "upstream/core/tests/test_code_traceability_application.py": "8c494be6752574eca5b116fc0c7211e712b447d05fbf99280f18207c3f049ff4",
+        "upstream/core/tests/test_code_traceability_gate.py": "761974822fc59140c5e7b4a7e14850670adfcd22c81724b45f09173d4fe35a3d",
+        "tests/test_delivery_inline_execution.py": "a49f5b8c6503ddf9b456fdd2dc044f654263f9e0ca6d64f9c51345160aa640bf"
+      },
+      "selected_cases": [
+        "test_replay_rechecks_current_attestor_allowlist",
+        "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
+        "test_evidence_is_server_owned_immutable_and_superseded_atomically",
+        "test_resolution_and_execution_replay_ignore_later_live_target_state",
+        "test_partial_receipt_records_missing_capability_but_cannot_authorize_it"
+      ]
+    },
+    "prior_rest_restart_evidence": {
+      "path": "inventory/r5-board-settings-runtime-verification.json",
+      "source_commit": "3c70be7dee2b5f50eb357070a6677c45e420a9d9"
+    }
   }
 }

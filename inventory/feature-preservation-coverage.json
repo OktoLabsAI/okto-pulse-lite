@@ -8315,12 +8315,14 @@
     "board_setting:code_traceability.accepted_attestor_policy": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:code_traceability.evidence_attestation": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
@@ -8341,12 +8343,14 @@
     "board_setting:code_traceability.observed_state_policy": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
     "board_setting:code_traceability.overlap_policy": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },
@@ -8360,6 +8364,7 @@
     "board_setting:code_traceability.receipt_content": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },

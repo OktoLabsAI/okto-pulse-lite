@@ -2299,6 +2299,16 @@ installed wheel. The two wheels published identical OpenAPI and route
 registrations. Aggregate A16 remains partial.
 [Installed Card Move evidence](inventory/r5-board-traceability-mode-verification.json#native_card_move_verification).
 
+Five further Code Traceability selectors match the tagged JSX and typed
+fields. The form tests change the attestor policy, evidence receipt
+requirement, overlap handling, source state and receipt content, verify
+that each change preserves the other values, and render the returned policy
+when it is passed back as saved settings.
+The 39 form tests and 64 existing Core and Delivery evidence tests passed.
+Installed Board Settings persistence after restart is verified separately.
+Aggregate A16 remains partial.
+[Additional Code Traceability controls](inventory/r5-board-traceability-mode-verification.json#advanced_policy_controls_verification).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across

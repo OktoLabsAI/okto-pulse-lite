@@ -128,7 +128,11 @@ GATE_TEST_EVIDENCE = {
     "board_setting:code_traceability.mode": TRACEABILITY_MODE_BOARD_EVIDENCE,
     **{
         f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
-        for field in ("target_resolution", "preflight_freshness_seconds", "minimum_trust")
+        for field in (
+            "target_resolution", "preflight_freshness_seconds", "minimum_trust",
+            "accepted_attestor_policy", "evidence_attestation", "overlap_policy",
+            "observed_state_policy", "receipt_content",
+        )
     },
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,

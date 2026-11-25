@@ -1389,7 +1389,7 @@
       "authority": "M08/R02",
       "observed": "changed",
       "baseline_blob": "64e0781bff0de758edd770fab7f0d3e6e0e68ee5",
-      "candidate_blob": "c7018b707acd0a58dc912e4d80ad9a976846c8e8",
+      "candidate_blob": "a45ec20cca59c157aaa12c1860fee40316797b43",
       "review": "Exercise the updated author-separation controls and Code Traceability receipt settings.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"

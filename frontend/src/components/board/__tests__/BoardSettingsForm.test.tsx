@@ -400,6 +400,39 @@ describe('BoardSettingsForm — agent-mediated Code Traceability', () => {
       code_traceability: expect.objectContaining({ minimum_trust: 'corroborated' }),
     });
   });
+
+  it.each([
+    ['Accepted attestor policy', 'accepted_attestor_policy', 'granular_permission_and_board_allowlist'],
+    ['Evidence receipt requirement', 'evidence_attestation', 'required'],
+    ['Implementation overlap policy', 'overlap_policy', 'block_parallel'],
+    ['Observed source state policy', 'observed_state_policy', 'require_committed_attestation'],
+    ['Receipt content retention', 'receipt_content', 'metadata_only'],
+  ] as const)('edits %s and preserves the other saved policy values', (label, field, value) => {
+    const onChange = vi.fn();
+    const saved: NonNullable<BoardSettings['code_traceability']> = {
+      mode: 'blocking',
+      evidence_attestation: 'preferred',
+      target_resolution: 'required_current_receipt',
+      accepted_attestor_policy: 'granular_permission',
+      minimum_trust: 'corroborated',
+      preflight_freshness_seconds: 300,
+      overlap_policy: 'warn',
+      observed_state_policy: 'allow_dirty_attestation',
+      receipt_content: 'safe_excerpt',
+    };
+    const { rerender } = render(
+      <BoardSettingsForm settings={{ ...baseSettings, code_traceability: saved }} onChange={onChange} />,
+    );
+    const control = screen.getByRole('combobox', { name: label });
+    expect(control).toHaveValue(saved[field]);
+
+    fireEvent.change(control, { target: { value } });
+    const updated = { ...saved, [field]: value };
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ code_traceability: updated });
+    rerender(<BoardSettingsForm settings={{ ...baseSettings, code_traceability: updated }} onChange={onChange} />);
+    expect(screen.getByRole('combobox', { name: label })).toHaveValue(value);
+  });
+
   it.each([null, 'off'])('refuses incompatible Delivery Evidence %j without a write', (mode) => {
     const onChange = vi.fn();
     render(<BoardSettingsForm
