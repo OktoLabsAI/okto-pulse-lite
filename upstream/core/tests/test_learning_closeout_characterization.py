@@ -38,10 +38,12 @@ async def test_characterize_empty_queue_bug_done_without_learning(
     monkeypatch.setattr(get_settings(), "cognitive_readiness_blocking_enabled", global_enabled)
     from core.services import kg_health_service
     monkeypatch.setattr(kg_health_service, "get_kg_health", AsyncMock(return_value="healthy"))
-    board_id, _, card_id = await _seed_card(
+    board_id, spec_id, card_id = await _seed_card(
         CardType.BUG, CardStatus.VALIDATION,
         board_settings={
             "require_task_validation": False,
+            # The regression gate is exercised independently by the adjacent wiring tests.
+            "require_test_task_for_bug": False,
             "skip_test_coverage_global": True,
             "cognitive_readiness_policy": policy,
         },
@@ -64,4 +66,9 @@ async def test_characterize_empty_queue_bug_done_without_learning(
     card = await _card_row(card_id)
     assert card.status == CardStatus.DONE
     assert len(card.conclusions) == 1
-    accepted_card_delivery.load_card_snapshot.assert_awaited()
+    proof = accepted_card_delivery.load_snapshot
+    proof.assert_awaited()
+    assert all(
+        (call.args[0].board_id, call.args[0].spec_id) == (board_id, spec_id)
+        for call in proof.await_args_list
+    )

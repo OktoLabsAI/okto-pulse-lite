@@ -9222,7 +9222,7 @@ files:core:tests/test_kg_related_context_filters.py,core,tests/test_kg_related_c
 files:core:tests/test_kg_relevance_dynamic.py,core,tests/test_kg_relevance_dynamic.py,,MODIFY,M01,Resolve the relocated Core docs and exercise the pinned KG Health wire field and event registry.
 files:core:tests/test_kg_requirement_reference_identity.py,core,tests/test_kg_requirement_reference_identity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_rerank.py,core,tests/test_kg_rerank.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_rest_api.py,core,tests/test_kg_rest_api.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_rest_api.py,core,tests/test_kg_rest_api.py,,MODIFY,M01/M02/R08/K17,Check the exact tagged Knowledge Graph routes and the six approved REST destinations.
 files:core:tests/test_kg_rest_cognitive_pending.py,core,tests/test_kg_rest_cognitive_pending.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_retrieve_critic.py,core,tests/test_kg_retrieve_critic.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_routes_core_authorization.py,core,tests/test_kg_routes_core_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9253,7 +9253,7 @@ files:core:tests/test_kg_tick_global_recovery_gate.py,core,tests/test_kg_tick_gl
 files:core:tests/test_kg_tick_settings.py,core,tests/test_kg_tick_settings.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_tier_power.py,core,tests/test_kg_tier_power.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_tier_primary.py,core,tests/test_kg_tier_primary.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_transaction.py,core,tests/test_kg_transaction.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
+files:core:tests/test_kg_transaction.py,core,tests/test_kg_transaction.py,,MODIFY,M01/M09/K17,Check the retained bootstrap and all five pre-flight sections in their relocated resource files.
 files:core:tests/test_kg_write_barrier_wiring.py,core,tests/test_kg_write_barrier_wiring.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kgh1_originates_from_audit.py,core,tests/test_kgh1_originates_from_audit.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_knowledge_fingerprint.py,core,tests/test_knowledge_fingerprint.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9271,7 +9271,7 @@ files:core:tests/test_learning_candidates.py,core,tests/test_learning_candidates
 files:core:tests/test_learning_capture_intent_contract.py,core,tests/test_learning_capture_intent_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_learning_capture_projection.py,core,tests/test_learning_capture_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_learning_closeout_binding.py,core,tests/test_learning_closeout_binding.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_learning_closeout_characterization.py,core,tests/test_learning_closeout_characterization.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_learning_closeout_characterization.py,core,tests/test_learning_closeout_characterization.py,,MODIFY,M01/K17,Use the supported Board policy to isolate cognitive closeout and verify the canonical proof scope.
 files:core:tests/test_learning_materialization_basis.py,core,tests/test_learning_materialization_basis.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_learning_materialization_projection.py,core,tests/test_learning_materialization_projection.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_learning_materialization_work.py,core,tests/test_learning_materialization_work.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9369,7 +9369,7 @@ files:core:tests/test_policy_resource_readiness.py,core,tests/test_policy_resour
 files:core:tests/test_preflight_design_system_doc.py,core,tests/test_preflight_design_system_doc.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_preflight_resource_drift_guard.py,core,tests/test_preflight_resource_drift_guard.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_presets.py,core,tests/test_presets.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_project_metadata.py,core,tests/test_project_metadata.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_project_metadata.py,core,tests/test_project_metadata.py,,MODIFY,M01/R07/K17,Check the single Lite project metadata and the retained contributor tools and persistence dependencies.
 files:core:tests/test_project_structure.py,core,tests/test_project_structure.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_project_structure_agent_protocol.py,core,tests/test_project_structure_agent_protocol.py,,MODIFY,M01/K17,Resolve the native project-structure tool and protocol files in the relocated Core.
 files:core:tests/test_project_structure_service.py,core,tests/test_project_structure_service.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -22369,7 +22369,7 @@ test_baseline:core:tests/test_kg_rest_api.py#TestCursorPagination.test_encode_de
 test_baseline:core:tests/test_kg_rest_api.py#TestCypherDelegate.test_cypher_endpoint_exists,core,tests/test_kg_rest_api.py,TestCypherDelegate.test_cypher_endpoint_exists,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_rest_api.py#TestDeleteKG.test_delete_endpoint_exists,core,tests/test_kg_rest_api.py,TestDeleteKG.test_delete_endpoint_exists,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_rest_api.py#TestEndpointRegistration.test_all_under_kg_prefix,core,tests/test_kg_rest_api.py,TestEndpointRegistration.test_all_under_kg_prefix,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_rest_api.py#TestEndpointRegistration.test_endpoint_count,core,tests/test_kg_rest_api.py,TestEndpointRegistration.test_endpoint_count,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_rest_api.py#TestEndpointRegistration.test_endpoint_count,core,tests/test_kg_rest_api.py,TestEndpointRegistration.test_endpoint_count,MODIFY,M02/R08/K17,Check all tagged registrations and the six mapped REST additions by method path and handler.
 test_baseline:core:tests/test_kg_rest_api.py#TestHistoricalEndpoints.test_start_cancel_progress_are_absent,core,tests/test_kg_rest_api.py,TestHistoricalEndpoints.test_start_cancel_progress_are_absent,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_rest_api.py#TestNewEndpoints.test_contradictions_endpoint_exists,core,tests/test_kg_rest_api.py,TestNewEndpoints.test_contradictions_endpoint_exists,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_rest_api.py#TestNewEndpoints.test_similar_endpoint_exists,core,tests/test_kg_rest_api.py,TestNewEndpoints.test_similar_endpoint_exists,KEEP,DEFAULT KEEP,Baseline preservation
@@ -23765,8 +23765,8 @@ test_baseline:core:tests/test_presets.py#test_spec_retains_both_create_flags,cor
 test_baseline:core:tests/test_presets.py#test_spec_retains_earlier_interact_in,core,tests/test_presets.py,test_spec_retains_earlier_interact_in,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_presets.py#test_spec_writer_has_all_structured_spec_entity_permissions,core,tests/test_presets.py,test_spec_writer_has_all_structured_spec_entity_permissions,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_presets.py#test_story_topic_registry_contains_expected_flags,core,tests/test_presets.py,test_story_topic_registry_contains_expected_flags,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_project_metadata.py#test_dev_extra_contains_the_standard_contributor_tooling,core,tests/test_project_metadata.py,test_dev_extra_contains_the_standard_contributor_tooling,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_project_metadata.py#test_public_project_urls_point_to_expected_https_destinations,core,tests/test_project_metadata.py,test_public_project_urls_point_to_expected_https_destinations,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_project_metadata.py#test_dev_extra_contains_the_standard_contributor_tooling,core,tests/test_project_metadata.py,test_dev_extra_contains_the_standard_contributor_tooling,MODIFY,M01/R07,Verify contributor tooling and persistence dependencies for the consolidated distribution.
+test_baseline:core:tests/test_project_metadata.py#test_public_project_urls_point_to_expected_https_destinations,core,tests/test_project_metadata.py,test_public_project_urls_point_to_expected_https_destinations,MODIFY,M01/R07,Verify the Lite distribution identity and its retained Community project links.
 test_baseline:core:tests/test_project_structure.py#test_batch_failure_does_not_mutate_input_or_apply_partial_change,core,tests/test_project_structure.py,test_batch_failure_does_not_mutate_input_or_apply_partial_change,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_project_structure.py#test_classification_and_evidence_invariants_are_fail_closed,core,tests/test_project_structure.py,test_classification_and_evidence_invariants_are_fail_closed,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_project_structure.py#test_closed_node_validation_normalizes_before_enforcing_limits,core,tests/test_project_structure.py,test_closed_node_validation_normalizes_before_enforcing_limits,KEEP,DEFAULT KEEP,Baseline preservation

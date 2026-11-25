@@ -397,11 +397,11 @@
     {
       "id": "files:core:tests/test_kg_transaction.py",
       "candidate_path": "upstream/core/tests/test_kg_transaction.py",
-      "authority": "M01",
+      "authority": "M01/M09/K17",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "869e4446bb7d2ef3a0f56e35f37dc8bb0afa2b1f",
-      "candidate_blob": "cc0646e1035d8afe7e39660ee212590d1b16945e",
-      "review": "Use the relocated Core MCP package for the original prompt and tool name scans.",
+      "candidate_blob": "882789a021a959caa7d153b0ac587d3e835f14ff",
+      "review": "Check the retained bootstrap and all five pre-flight sections in their relocated resource files.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1490,6 +1490,39 @@
       "baseline_blob": "89f026704b78ff7a3937c927562ea3dbd51265af",
       "candidate_blob": "ca002d9ab837536e8e31446e3a71a42bf48403e9",
       "review": "Give the real worker structured Spec children and the edition adapter, and verify queue acknowledgement and canonical debt replay.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_rest_api.py",
+      "candidate_path": "upstream/core/tests/test_kg_rest_api.py",
+      "authority": "M01/M02/R08/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "921987c04922e3a05c8f1a21660e08b9d4d08db7",
+      "candidate_blob": "cdbd97757eaa32bd7f1acea2ee2478100d12c880",
+      "review": "Check the exact tagged Knowledge Graph routes and the six approved REST destinations.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_learning_closeout_characterization.py",
+      "candidate_path": "upstream/core/tests/test_learning_closeout_characterization.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "8265730740ba4e0db95ff7590bfebb2d6756ecbc",
+      "candidate_blob": "6bf1d600d73b05a2e3f5291bd6b530a1548c9ce8",
+      "review": "Use the supported Board policy to isolate cognitive closeout and verify the canonical proof scope.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_project_metadata.py",
+      "candidate_path": "upstream/core/tests/test_project_metadata.py",
+      "authority": "M01/R07/K17",
+      "observed": "changed",
+      "baseline_blob": "2d1601c28b20876751545542e99e602e8d460e0c",
+      "candidate_blob": "1e948a7df98ff60c40ec2f45fe7deeba7b25b111",
+      "review": "Check the single Lite project metadata and the retained contributor tools and persistence dependencies.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     }

@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26387,
-    "MODIFY": 4170,
+    "KEEP": 26381,
+    "MODIFY": 4176,
     "REMOVE": 3
   },
   "surfaces": {
@@ -270,6 +270,7 @@
     "api_routes:community:DELETE:/api/v1/kg/boards/{board_id}/kg": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
@@ -1290,18 +1291,21 @@
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/audit": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/audit/export": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-kg-contradictions-schema-preservation.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
@@ -1309,12 +1313,14 @@
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events/poll": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
@@ -1333,6 +1339,7 @@
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-graph-browser-and-registry-verification.json"
@@ -1341,30 +1348,35 @@
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/metrics": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes/{node_id}": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes/{node_id}/source": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/similar": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -1372,6 +1384,7 @@
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/stats": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
@@ -1379,6 +1392,7 @@
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -1411,6 +1425,7 @@
     "api_routes:community:GET:/api/v1/kg/global/search": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
@@ -1431,12 +1446,14 @@
     "api_routes:community:GET:/api/v1/kg/openapi.json": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/schema": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-kg-contradictions-schema-preservation.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
@@ -2525,6 +2542,7 @@
     "api_routes:community:POST:/api/v1/kg/boards/{board_id}/cypher": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json"
       ]
     },
@@ -2972,6 +2990,7 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -2979,6 +2998,7 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -3009,6 +3029,7 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -3016,6 +3037,7 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -3023,6 +3045,7 @@
     "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -3148,6 +3171,7 @@
     "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-knowledge-query-field-parity.json"
       ]
@@ -41385,8 +41409,10 @@
       "evidence": []
     },
     "files:core:tests/test_kg_rest_api.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_kg_rest_cognitive_pending.py": {
       "disposition": "KEEP",
@@ -41513,6 +41539,7 @@
     "files:core:tests/test_kg_transaction.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-native-mcp-source-verification.json",
         "inventory/r5-m01-file-review.json"
       ]
@@ -41586,8 +41613,10 @@
       "evidence": []
     },
     "files:core:tests/test_learning_closeout_characterization.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_learning_materialization_basis.py": {
       "disposition": "KEEP",
@@ -42008,8 +42037,10 @@
       "evidence": []
     },
     "files:core:tests/test_project_metadata.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_project_structure.py": {
       "disposition": "KEEP",
@@ -116675,8 +116706,10 @@
       ]
     },
     "test_baseline:core:tests/test_kg_rest_api.py#TestEndpointRegistration.test_endpoint_count": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_rest_api.py#TestHistoricalEndpoints.test_start_cancel_progress_are_absent": {
       "disposition": "KEEP",
@@ -118833,6 +118866,7 @@
     "test_baseline:core:tests/test_kg_transaction.py#test_agent_instructions_contract_matches_current_mcp_surface": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-native-mcp-source-verification.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -119943,7 +119977,9 @@
     },
     "test_baseline:core:tests/test_learning_closeout_characterization.py#test_characterize_empty_queue_bug_done_without_learning": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_learning_materialization_basis.py#test_binding_presence_or_convenient_other_capture_is_insufficient": {
       "disposition": "KEEP",
@@ -120313,7 +120349,9 @@
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_boundary_gate_real_tree_has_no_new_blocking": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_boundary_gate_register_before_remove": {
       "disposition": "KEEP",
@@ -120337,7 +120375,9 @@
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_lifecycle_fallback_gate_real_tree_passes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_replay_accepted_exclusion_is_not_unexpected_but_rogue_is": {
       "disposition": "KEEP",
@@ -125074,12 +125114,16 @@
       ]
     },
     "test_baseline:core:tests/test_project_metadata.py#test_dev_extra_contains_the_standard_contributor_tooling": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_project_metadata.py#test_public_project_urls_point_to_expected_https_destinations": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_project_structure.py#test_batch_failure_does_not_mutate_input_or_apply_partial_change": {
       "disposition": "KEEP",

@@ -351,8 +351,22 @@ def test_agent_instructions_contract_matches_current_mcp_surface():
     assert "okto_pulse_get_analytics" in instructions
     assert "Sprint closes (moves to `closed`)" not in instructions
     assert "sprint evaluation" not in instructions
-    assert "Session/card pre-flight sequence" in instructions
-    assert "MCP server does not prove that you read context" in instructions
+    mcp_source = core_source_for(Path(__file__).resolve().parents[1]) / "mcp"
+    bootstrap = (mcp_source / "agent_instructions.md").read_text(encoding="utf-8")
+    preflight = (mcp_source / "resources/workflows/preflight.md").read_text(encoding="utf-8")
+    assert "resources/read okto-pulse://workflows/preflight" in bootstrap
+    for heading in (
+        "Session pre-flight",
+        "Entity context pre-flight",
+        "Card execution pre-flight",
+        "Resource Gate pre-flight",
+        "Design System pre-flight",
+    ):
+        assert any(line.startswith(f"### {heading}") for line in preflight.splitlines()), heading
+    assert (
+        "the MCP server does not prove that you read context; your audit trail and artifact quality do."
+        in " ".join(preflight.split())
+    )
     # "interfaces do not own source/target" is still enforced (architecture.py)
     # and still delivered to agents — but via the architecture tool's dynamic
     # docstring (server.py), not the static doc surface this test inspects.

@@ -4486,6 +4486,34 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Give the real worker structured Spec children and the edition adapter, and verify queue acknowledgement and canonical debt replay.",
     ),
+    "files:core:tests/test_kg_rest_api.py": (
+        "M01/M02/R08/K17",
+        "Check the exact tagged Knowledge Graph routes and the six approved REST destinations.",
+    ),
+    "test_baseline:core:tests/test_kg_rest_api.py#TestEndpointRegistration.test_endpoint_count": (
+        "M02/R08/K17",
+        "Check all tagged registrations and the six mapped REST additions by method path and handler.",
+    ),
+    "files:core:tests/test_kg_transaction.py": (
+        "M01/M09/K17",
+        "Check the retained bootstrap and all five pre-flight sections in their relocated resource files.",
+    ),
+    "files:core:tests/test_learning_closeout_characterization.py": (
+        "M01/K17",
+        "Use the supported Board policy to isolate cognitive closeout and verify the canonical proof scope.",
+    ),
+    "files:core:tests/test_project_metadata.py": (
+        "M01/R07/K17",
+        "Check the single Lite project metadata and the retained contributor tools and persistence dependencies.",
+    ),
+    "test_baseline:core:tests/test_project_metadata.py#test_public_project_urls_point_to_expected_https_destinations": (
+        "M01/R07",
+        "Verify the Lite distribution identity and its retained Community project links.",
+    ),
+    "test_baseline:core:tests/test_project_metadata.py#test_dev_extra_contains_the_standard_contributor_tooling": (
+        "M01/R07",
+        "Verify contributor tooling and persistence dependencies for the consolidated distribution.",
+    ),
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback": (
         "M01/K17",
         "Verify repair and replay for distinct digest keys plus refusal before replacement for a duplicate physical primary key.",

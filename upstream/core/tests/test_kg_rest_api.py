@@ -18,8 +18,39 @@ from pulse_lite.api.kg_routes import (
 class TestEndpointRegistration:
     def test_endpoint_count(self):
         routes = [r for r in router.routes if hasattr(r, "methods")]
-        assert len(routes) == 18
-        assert not any("/rebuild" in r.path for r in routes)
+        tagged = {
+            ("GET", "/boards/{board_id}/nodes", "list_nodes"),
+            ("GET", "/boards/{board_id}/nodes/{node_id}", "get_node_detail"),
+            ("GET", "/boards/{board_id}/nodes/{node_id}/source", "get_node_source"),
+            ("GET", "/boards/{board_id}/graph", "get_subgraph"),
+            ("GET", "/boards/{board_id}/similar", "find_similar"),
+            ("GET", "/boards/{board_id}/supersedence/{decision_id}", "get_supersedence"),
+            ("GET", "/boards/{board_id}/contradictions", "find_contradictions"),
+            ("GET", "/boards/{board_id}/stats", "get_stats"),
+            ("GET", "/boards/{board_id}/metrics", "get_kg_metrics"),
+            ("GET", "/boards/{board_id}/audit", "list_audit"),
+            ("GET", "/boards/{board_id}/audit/export", "export_audit"),
+            ("GET", "/global/search", "global_search"),
+            ("DELETE", "/boards/{board_id}/kg", "delete_board_kg"),
+            ("POST", "/boards/{board_id}/cypher", "cypher_query"),
+            ("GET", "/schema", "schema_info"),
+            ("GET", "/boards/{board_id}/events/poll", "poll_kg_events"),
+            ("GET", "/boards/{board_id}/events", "stream_kg_events"),
+            ("GET", "/openapi.json", "openapi_spec"),
+        }
+        # REST destinations in the M02/R08 crosswalk.
+        lite = {
+            ("POST", "/boards/{board_id}/grounding", "verify_answer_grounding"),
+            ("GET", "/boards/{board_id}/decisions/history", "get_decision_history"),
+            ("GET", "/boards/{board_id}/constraints/{constraint_id}/context", "explain_constraint"),
+            ("GET", "/boards/{board_id}/decisions/{decision_id}/alternatives", "list_alternatives"),
+            ("GET", "/boards/{board_id}/bug-learnings", "get_learning_from_bugs"),
+            ("GET", "/boards/{board_id}/audit/takedown", "get_takedown_status"),
+        }
+        expected = {(method, f"/kg{path}", handler) for method, path, handler in tagged | lite}
+        registered = {(method, route.path, route.name) for route in routes for method in route.methods}
+        assert registered == expected
+        assert len(routes) == len(registered)
 
     def test_all_under_kg_prefix(self):
         routes = [r for r in router.routes if hasattr(r, "path")]

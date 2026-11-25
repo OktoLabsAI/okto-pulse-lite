@@ -1617,5 +1617,403 @@
       "Replay keeps immature sources open, refuses changed content hashes and preserves independent cognitive pending work."
     ],
     "scope": "Corrected test fixture against the production processor and edition structured store. The application processor is unchanged by this retest."
+  },
+  "kg_registration_preflight_and_closeout_retest": {
+    "core_tag": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_tag": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "r5_pre_fix_commit": "83fb97adea8cc44b9eb41fb9aa34e3d1b99effbc",
+    "tagged_reproduction": {
+      "junit_sha256": "f4d31544872a0666ec24e91f0d102c7b716d4d63a61165011fcebe840bf14864",
+      "pytest_log_sha256": "96c8eeba886d61dd580c7cfe904a4d325d112dad3c132f68f57c2e8aa9884136",
+      "results": {
+        "tests": 6,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-True]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-True]"
+      ],
+      "cases_by_module": {
+        "tests.test_kg_rest_api.TestEndpointRegistration": 1,
+        "tests.test_kg_transaction": 1,
+        "tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "r5_reproduction": {
+      "junit_sha256": "77df31c1134601ede2004b60ece54aa325ab227e38bb2a8045023a03f45533e3",
+      "pytest_log_sha256": "7bb3b175137e1d61edb7d19b450c045790aa7811a5ba23611f826e5cded3a4d2",
+      "results": {
+        "tests": 6,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_endpoint_count",
+        "test_agent_instructions_contract_matches_current_mcp_surface",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-True]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-True]"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_kg_rest_api.TestEndpointRegistration": 1,
+        "upstream.core.tests.test_kg_transaction": 1,
+        "upstream.core.tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "diagnosis": {
+      "registration": "The retained count expected 18 routes. The tag has 18 and R5 adds six REST destinations, all classified under M02/R08.",
+      "preflight": "The old combined-string assertion expected the former heading. The current bootstrap links to all five retained sections.",
+      "bug_closeout": "All four cognitive policy cases hit the unrelated Bug regression gate on both versions. Selecting the supported Board policy exposed the old fixture assertion for a superseded port."
+    },
+    "board_policy_only_retest": {
+      "junit_sha256": "9ba8b6ed21ad50c2cf6c6d72e80f7ac071f04ce0687005230d2ba91ada357605",
+      "pytest_log_sha256": "380e8c0050b7d52ecc736eb559a43e5d4541b7fd01e85164372b8b2b89279d7b",
+      "results": {
+        "tests": 20,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[advisory-True]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-False]",
+        "test_characterize_empty_queue_bug_done_without_learning[blocking-True]"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_cognitive_closeout_service_wiring": 1,
+        "upstream.core.tests.test_kg_rest_api.TestCursorPagination": 3,
+        "upstream.core.tests.test_kg_rest_api.TestCypherDelegate": 1,
+        "upstream.core.tests.test_kg_rest_api.TestDeleteKG": 1,
+        "upstream.core.tests.test_kg_rest_api.TestEndpointRegistration": 2,
+        "upstream.core.tests.test_kg_rest_api.TestHistoricalEndpoints": 1,
+        "upstream.core.tests.test_kg_rest_api.TestNewEndpoints": 3,
+        "upstream.core.tests.test_kg_rest_api.TestProblemDetail": 1,
+        "upstream.core.tests.test_kg_rest_api.TestSchemaEndpoint": 1,
+        "upstream.core.tests.test_kg_rest_api.TestStreamingExport": 1,
+        "upstream.core.tests.test_kg_transaction": 1,
+        "upstream.core.tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "verified_source_retest": {
+      "junit_sha256": "f26b9aee76322719504177a83c622ed52e7d93619b496f02d582c6add82293e1",
+      "pytest_log_sha256": "63836d74f95059489d3cca2637098fb08267c38e3c59fc98286ea94fc41cd4a2",
+      "results": {
+        "tests": 20,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "cases_by_module": {
+        "upstream.core.tests.test_cognitive_closeout_service_wiring": 1,
+        "upstream.core.tests.test_kg_rest_api.TestCursorPagination": 3,
+        "upstream.core.tests.test_kg_rest_api.TestCypherDelegate": 1,
+        "upstream.core.tests.test_kg_rest_api.TestDeleteKG": 1,
+        "upstream.core.tests.test_kg_rest_api.TestEndpointRegistration": 2,
+        "upstream.core.tests.test_kg_rest_api.TestHistoricalEndpoints": 1,
+        "upstream.core.tests.test_kg_rest_api.TestNewEndpoints": 3,
+        "upstream.core.tests.test_kg_rest_api.TestProblemDetail": 1,
+        "upstream.core.tests.test_kg_rest_api.TestSchemaEndpoint": 1,
+        "upstream.core.tests.test_kg_rest_api.TestStreamingExport": 1,
+        "upstream.core.tests.test_kg_transaction": 1,
+        "upstream.core.tests.test_learning_closeout_characterization": 4
+      }
+    },
+    "source_scope": "Registration and prompt checks, four cognitive closeout configurations with scoped synthetic Delivery proof, and a negative control with regression required.",
+    "installed_router": {
+      "fastapi_version": "0.165.0",
+      "baseline_routes": 18,
+      "retained_routes": 18,
+      "additional_routes": 6,
+      "retained_fields": [
+        "method",
+        "path",
+        "handler",
+        "include_in_schema",
+        "status_code",
+        "dependency_tree"
+      ],
+      "tagged_capture_sha256": "567268cee2d9b78bde18ee19b8fed31ec072ad8ca1b99951dc88425d2c0645bb",
+      "lite_capture_sha256": "62b5305d6fc82fb21b6aff21aaa7f9c9cf8e9fc2e24e73c3985252d82910692a",
+      "candidate_wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "routes": {
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/audit": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit",
+          "handler": "list_audit",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/audit/export": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit/export",
+          "handler": "export_audit",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/audit/takedown": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/audit/takedown",
+          "handler": "get_takedown_status",
+          "authority": "M02/M11/R08/K15/K17",
+          "registration": "approved REST destination"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/bug-learnings": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/bug-learnings",
+          "handler": "get_learning_from_bugs",
+          "authority": "M02/M11/R08/K17",
+          "registration": "approved REST destination"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/constraints/{constraint_id}/context",
+          "handler": "explain_constraint",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "approved REST destination"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/contradictions": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/contradictions",
+          "handler": "find_contradictions",
+          "authority": "M01/M02/M11/R08/K17",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:POST:/api/v1/kg/boards/{board_id}/cypher": {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/cypher",
+          "handler": "cypher_query",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/history": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/decisions/history",
+          "handler": "get_decision_history",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "approved REST destination"
+        },
+        "api_routes:lite:GET:/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/decisions/{decision_id}/alternatives",
+          "handler": "list_alternatives",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "approved REST destination"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/events",
+          "handler": "stream_kg_events",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/events/poll": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/events/poll",
+          "handler": "poll_kg_events",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/graph",
+          "handler": "get_subgraph",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:lite:POST:/api/v1/kg/boards/{board_id}/grounding": {
+          "method": "POST",
+          "path": "/api/v1/kg/boards/{board_id}/grounding",
+          "handler": "verify_answer_grounding",
+          "authority": "M02/M11/R08/K17",
+          "registration": "approved REST destination"
+        },
+        "api_routes:community:DELETE:/api/v1/kg/boards/{board_id}/kg": {
+          "method": "DELETE",
+          "path": "/api/v1/kg/boards/{board_id}/kg",
+          "handler": "delete_board_kg",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/metrics": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/metrics",
+          "handler": "get_kg_metrics",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/nodes",
+          "handler": "list_nodes",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes/{node_id}": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/nodes/{node_id}",
+          "handler": "get_node_detail",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/nodes/{node_id}/source": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/nodes/{node_id}/source",
+          "handler": "get_node_source",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/similar": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/similar",
+          "handler": "find_similar",
+          "authority": "M02/M11/R08/K17",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/stats": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/stats",
+          "handler": "get_stats",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/boards/{board_id}/supersedence/{decision_id}": {
+          "method": "GET",
+          "path": "/api/v1/kg/boards/{board_id}/supersedence/{decision_id}",
+          "handler": "get_supersedence",
+          "authority": "M02/M11/R08/K17/A1-04",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/global/search": {
+          "method": "GET",
+          "path": "/api/v1/kg/global/search",
+          "handler": "global_search",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/openapi.json": {
+          "method": "GET",
+          "path": "/api/v1/kg/openapi.json",
+          "handler": "openapi_spec",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        },
+        "api_routes:community:GET:/api/v1/kg/schema": {
+          "method": "GET",
+          "path": "/api/v1/kg/schema",
+          "handler": "schema_info",
+          "authority": "DEFAULT KEEP",
+          "registration": "retained unchanged"
+        }
+      }
+    },
+    "tested_sources": {
+      "upstream/core/tests/test_kg_rest_api.py": {
+        "tagged_sha256_lf": "9cacf1c77c7b8fc96ea8613e31084747584af4b719269f3542324fe792ca3390",
+        "pre_fix_sha256_lf": "56728ab59f1ff4c9f6e2cc2633d98f40af80711db04e69615fe53a3a9396f0c0",
+        "verified_sha256_lf": "21fb38ada817c1d13b329c6b19f349c8222e1327604d83bdde79a1acd1a7dd20"
+      },
+      "upstream/core/tests/test_kg_transaction.py": {
+        "tagged_sha256_lf": "d1d320a6ef5f46288b238731b8ede8dffb9a05147b4f92d4547c9cff89a85bf6",
+        "pre_fix_sha256_lf": "94229869a8688fd48e6dfbb58a824635f62747beaeb2a6282cf67b8dd8f6e959",
+        "verified_sha256_lf": "f2a5049d0f14a5a0bf9ee991f751aa74cd879fa435c365d8dbcdf4dc998063bb"
+      },
+      "upstream/core/tests/test_learning_closeout_characterization.py": {
+        "tagged_sha256_lf": "582ba4ca9e24f7fb784bcd1b824bc03f6523800ba44c9ee637c9bc8b358e3f45",
+        "pre_fix_sha256_lf": "c13b0ad77575bd5dab64916c4310e2140c5ae0b2ea85103b54921b87fc1fbca5",
+        "verified_sha256_lf": "320f563277934ae2b98636f098b5c2911797f641def36a03170285bcdfa31bd2"
+      }
+    }
+  },
+  "project_metadata_and_lifespan_gate_retest": {
+    "r5_pre_fix_commit": "83fb97adea8cc44b9eb41fb9aa34e3d1b99effbc",
+    "core_tag": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "tagged_tests": {
+      "junit_sha256": "7efbfd594cead0ae7385969606741a025b76bee41f39c5bce35bb66ca2420745",
+      "pytest_log_sha256": "5ac981f3acc6b533bf0da767d93543e0e0822764010babeb9e3b9d75231f05af",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "cases_by_module": {
+        "tests.test_lifespan_replay_boundary_03b": 2,
+        "tests.test_project_metadata": 2
+      }
+    },
+    "r5_initial_checks": {
+      "junit_sha256": "d5b8c88a810afbb6709d0a375250a2b9664070604907d375731cecc115397548",
+      "pytest_log_sha256": "32cacbcaf2a2d006418a57a369839199e3d6fdb58f442f322617e01f637ee880",
+      "results": {
+        "tests": 4,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [
+        "test_public_project_urls_point_to_expected_https_destinations",
+        "test_dev_extra_contains_the_standard_contributor_tooling"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_lifespan_replay_boundary_03b": 2,
+        "upstream.core.tests.test_project_metadata": 2
+      }
+    },
+    "r5_verified_checks": {
+      "junit_sha256": "2d2ab5828722183bcbec518a81bcc167ab6783ce3f5e498b1de41188632a7c37",
+      "pytest_log_sha256": "95bbf71d4bd42acf1715497dfed0a8f491877acaa04fe2b761e78d04a47e3f1c",
+      "results": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "failures": [],
+      "cases_by_module": {
+        "upstream.core.tests.test_lifespan_replay_boundary_03b": 2,
+        "upstream.core.tests.test_project_metadata": 2
+      }
+    },
+    "scope": "Two relocated composition gates and two project metadata tests. Both composition gates passed on the current tree before the metadata fixture changed.",
+    "wheel": {
+      "sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "metadata_sha256": "b0c9174e36d3d2698d80a7843d8fe62cf663404fef2a0efe91c43d46da838334",
+      "name": "okto-pulse-lite",
+      "urls": {
+        "Homepage": "https://github.com/OktoLabsAI/okto-pulse",
+        "Documentation": "https://github.com/OktoLabsAI/okto-pulse#readme",
+        "Repository": "https://github.com/OktoLabsAI/okto-pulse",
+        "Issues": "https://github.com/OktoLabsAI/okto-pulse/issues",
+        "Changelog": "https://github.com/OktoLabsAI/okto-pulse/blob/main/CHANGELOG.md"
+      },
+      "runtime_persistence": [
+        "sqlalchemy",
+        "aiosqlite"
+      ],
+      "dev_contributor_tools": [
+        "build",
+        "pyright",
+        "pytest",
+        "pytest-asyncio",
+        "ruff"
+      ],
+      "separate_pulse_dependencies": []
+    },
+    "tested_sources": {
+      "upstream/core/tests/test_project_metadata.py": {
+        "tagged_sha256_lf": "3b10363a6b575f549c7c61635bfd4d4a8e55a977ee2819f993ccefeaba2278f0",
+        "pre_fix_sha256_lf": "3b10363a6b575f549c7c61635bfd4d4a8e55a977ee2819f993ccefeaba2278f0",
+        "verified_sha256_lf": "653ddd3a8a4f4dddd18a291fe977a865d291daf3f1309729f1aa3d3aa45beae2"
+      }
+    }
   }
 }

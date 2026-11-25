@@ -3062,6 +3062,28 @@ canonical debt. All four replay cases passed, including hash-drift refusal
 and preservation of the pending cognitive hold.
 [Post-commit replay evidence](inventory/r5-retained-pytest-execution.json#kg_post_commit_debt_replay_retest).
 
+The tagged Knowledge Graph router registered 18 operations. The installed
+Lite router retained all 18 with the same methods, paths, handlers, schema
+visibility, status codes and dependency trees. Its six additional
+registrations match the declared REST destinations. The Core guide test
+now follows the bootstrap link and checks all five named pre-flight
+sections and the audit-trail rule in the retained workflow document.
+
+On both versions, the four unseeded Bug cases reached the independent
+regression gate before cognitive closeout. The corrected fixture selects
+the existing Board policy for the cognitive cases and verifies the
+canonical Delivery read for the same Board and Spec. The adjacent
+regression-required case still refuses completion and leaves the Bug in
+Validation. All 20 targeted cases passed.
+[Router, pre-flight and cognitive closeout evidence](inventory/r5-retained-pytest-execution.json#kg_registration_preflight_and_closeout_retest).
+
+Four focused composition and project metadata checks passed. Both
+composition gates passed on the current tree before the metadata fixture
+changed. The metadata checks now resolve the single Lite project. Its
+wheel matches the source URLs, keeps the development tools and persistence
+dependencies, and declares no separate Pulse distribution.
+[Composition and package evidence](inventory/r5-retained-pytest-execution.json#project_metadata_and_lifespan_gate_retest).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
