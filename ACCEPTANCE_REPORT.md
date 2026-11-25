@@ -31,6 +31,15 @@ changed pixels. A02 remains partial across the remaining UI and semantic
 gate inventory.
 [Baseline capture bindings](inventory/ui-baseline-captures.json).
 
+The rendered inventory now binds 35 pinned declarations to 24 captures.
+The Analytics coverage table and Spec detail capture now point to the
+Analytics components that render those views. The Spec editor points to
+its Resources capture. The added bindings include the stage tabs, Board
+sidebar, Global Default actions, populated Kanban cards, test scenarios,
+Bug traceability, attachments and Knowledge Workspace. The Spec editor's
+Coverage tab still needs its own tagged capture. A02 remains partial.
+[Reviewed baseline UI bindings](inventory/ui-baseline-captures.json).
+
 The pinned Community registry binds 168 models and 168 SQLite tables
 to source declarations. The domain inventory now includes the 166
 previously omitted declarations and records 2,250 columns, 276 foreign

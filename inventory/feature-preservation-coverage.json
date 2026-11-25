@@ -142554,7 +142554,9 @@
     },
     "ui_components:community:frontend/src/App.tsx#STAGE_TABS::106": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-dark-theme-pair-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/App.tsx#StageTab::84": {
       "disposition": "KEEP",
@@ -142790,7 +142792,9 @@
     },
     "ui_components:community:frontend/src/components/analytics/CanonicalCoveragePanel.tsx#CanonicalCoveragePanel:CanonicalCoveragePanel:174": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-analytics-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/CanonicalCoveragePanel.tsx#CanonicalCoveragePanelProps:CanonicalCoveragePanelProps:27": {
       "disposition": "KEEP",
@@ -142922,7 +142926,9 @@
     },
     "ui_components:community:frontend/src/components/analytics/EntityDetail.tsx#SpecDetailView::327": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-analytics-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -146634,11 +146640,15 @@
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kanban-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kanban-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModalProps::323": {
       "disposition": "MODIFY",
@@ -146714,7 +146724,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestScenariosSection::3337": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kanban-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationHistoryMetric::3915": {
       "disposition": "MODIFY",
@@ -146734,7 +146746,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#AttachmentsPanel::64": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#CardResourceTab::31": {
       "disposition": "KEEP",
@@ -146806,7 +146820,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kanban-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCardProps::18": {
       "disposition": "KEEP",
@@ -146834,7 +146850,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumn:KanbanColumn:107": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kanban-preservation-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#KanbanColumnProps:KanbanColumnProps:80": {
       "disposition": "KEEP",
@@ -148514,7 +148532,9 @@
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-dark-theme-pair-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#SidebarProps::10": {
       "disposition": "KEEP",
@@ -150298,7 +150318,9 @@
     },
     "ui_components:community:frontend/src/components/resources/KnowledgeWorkspace.tsx#KnowledgeWorkspace:KnowledgeWorkspace:116": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-knowledge-resources-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/resources/KnowledgeWorkspace.tsx#KnowledgeWorkspaceProps::22": {
       "disposition": "KEEP",
@@ -151952,7 +151974,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-a1-design-resources-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": {
       "disposition": "MODIFY",
