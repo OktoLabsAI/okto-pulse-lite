@@ -3211,6 +3211,12 @@ settings link to these effects and to the saved-value restart evidence.
 Aggregate A16 remains partial.
 [Board Q&A and reviewer policy evidence](inventory/r5-board-qa-policy-verification.json).
 
+The three retained adapter-readiness cases passed. They verify the
+inventory's adapter-key reconciliation, the marker paths to the retained
+sources and the inventory module's separation from concrete adapters.
+The test inventory now has 134 declarations without passing evidence.
+[Adapter readiness recheck](inventory/r5-retained-pytest-rechecks.json).
+
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes
 pytest as a Python module so packaging tests can import the repository's

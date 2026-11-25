@@ -150110,7 +150110,9 @@
     },
     "test_baseline:core:tests/test_r05a_adapter_readiness_inventory.py#test_ts_106fe9f2_inventory_moves_nothing_and_imports_no_concretes": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r05a_adapter_readiness_inventory.py#test_ts_150d1298_ready_requires_complete_evidence": {
       "disposition": "KEEP",
@@ -150138,11 +150140,15 @@
     },
     "test_baseline:core:tests/test_r05a_adapter_readiness_inventory.py#test_ts_a5c3c55c_deferred_to_05_reconciles_with_adapter_key": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r05a_adapter_readiness_inventory.py#test_ts_a5c3c55c_marker_files_point_to_real_sources_not_self": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r05b_registry_hook.py#test_cross_encoder_registration_hook_and_fallback": {
       "disposition": "KEEP",
