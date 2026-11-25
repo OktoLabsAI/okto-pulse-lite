@@ -3084,6 +3084,20 @@ wheel matches the source URLs, keeps the development tools and persistence
 dependencies, and declares no separate Pulse distribution.
 [Composition and package evidence](inventory/r5-retained-pytest-execution.json#project_metadata_and_lifespan_gate_retest).
 
+The next Community run selected 7,947 cases from a detached checkout at
+`daa4ec84`. The early documentation failure compared the previously recorded
+1,613 imports with the current 1,614 public contracts and zero private
+reach-ins. The architecture document now records the measured counts.
+All 27 documentation and import-boundary cases passed on retest. The
+frozen Community run continues.
+[Community execution and boundary retest](inventory/r5-retained-pytest-execution.json#third_current_community_execution).
+
+A separate 50-case traceability and context probe passed on tagged Core
+and reproduced six failures on R5. The failures affect the legacy
+Task-link dispatch, resolved Architecture in the SDLC report, and the
+Missing Link observation in the Spec context. These cases remain open.
+[Paired traceability reproductions](inventory/r5-retained-pytest-execution.json#current_traceability_regression_reproductions).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

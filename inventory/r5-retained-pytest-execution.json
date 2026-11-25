@@ -2015,5 +2015,106 @@
         "verified_sha256_lf": "653ddd3a8a4f4dddd18a291fe977a865d291daf3f1309729f1aa3d3aa45beae2"
       }
     }
+  },
+  "third_current_community_execution": {
+    "candidate_commit": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
+    "test_root": "tests",
+    "filter": "not e2e and not stress",
+    "workspace": "detached worktree and isolated scratch DATA_DIR",
+    "runner_sha256": "92d332fa176965dd9c6cf0efe20bc0378519150344959cd6242e482287bd0659",
+    "collection": {
+      "collected": 7961,
+      "deselected": 14,
+      "selected": 7947
+    },
+    "state_when_recorded": "running",
+    "first_observed_documentation_failure": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+    "architecture_documentation_retest": {
+      "frozen_documented_count": 1613,
+      "measured_public_contracts": 1614,
+      "measured_private_reach_ins": 0,
+      "verified_retest": {
+        "results": {
+          "tests": 27,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "57a08ac774d9c1f9e76140bb147f514e388fc72b678021092feb025f0df20deb",
+        "pytest_log_sha256": "9ca28437583f2f042aab7789fcf8706f3c8de8dad1fd2ec43a3f82742c6060aa",
+        "failed_tests": [],
+        "cases_by_module": {
+          "tests.test_af21_core_import_boundary": 23,
+          "tests.test_af25_docs_truthfulness": 4
+        }
+      }
+    }
+  },
+  "current_traceability_regression_reproductions": {
+    "baseline_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "candidate_commit": "daa4ec84e9b6629c02efa5a80d9c26785fbd71a0",
+    "status": "diagnosis in progress",
+    "tagged_control": {
+      "results": {
+        "tests": 50,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "46bc97d7499b687374b46a4ee76189b8e2982e068c296e56f001f57d82123d96",
+      "pytest_log_sha256": "5e7947407e6194b5f376d6fa4aff9a490c536e6a22fca101ebfae7f81d5cbe0c",
+      "failed_tests": [],
+      "cases_by_module": {
+        "tests.test_link_task_dispatcher": 48,
+        "tests.test_mcp_traceability_report": 1,
+        "tests.test_missing_link_context": 1
+      }
+    },
+    "r5_reproduction": {
+      "results": {
+        "tests": 50,
+        "failures": 6,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "e5e4dba72d4df9a2ba260a52d393ee86222b99ade56ccb6c3f5831b07d5d51ba",
+      "pytest_log_sha256": "8c52b543f409165a8eff7b7866ade8a450b3e8ef1634fb000ff37c044f3795ad",
+      "failed_tests": [
+        "test_fr_target_persists_direct_traceability_without_closing_fr_coverage",
+        "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[fr-fr_locked-functional_requirements]",
+        "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[tr-tr_locked-technical_requirements]",
+        "test_locked_spec_allows_traceability_only_links_for_fr_tr_decision[decision-dec_locked-decisions]",
+        "test_traceability_report_lists_sdlc_chain_without_duplicate_direct_specs",
+        "test_spec_rest_model_and_mcp_context_show_same_authorized_observation"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_link_task_dispatcher": 48,
+        "upstream.core.tests.test_mcp_traceability_report": 1,
+        "upstream.core.tests.test_missing_link_context": 1
+      }
+    },
+    "direct_fr_link": {
+      "reproduction": {
+        "results": {
+          "tests": 1,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "junit_sha256": "d907df88ea8c2ada7436040430e4ba9d4d36cd98c733e166e55d038330ddc638",
+        "pytest_log_sha256": "acee0f7752ed8b3f759c50685fb128b5830682a9f414b25c78fdc8800ba5e7dc",
+        "failed_tests": [
+          "test_fr_target_persists_direct_traceability_without_closing_fr_coverage"
+        ],
+        "cases_by_module": {
+          "upstream.core.tests.test_link_task_dispatcher": 1
+        }
+      },
+      "observed_response_error": "Permission denied: requires spec.structured_entity.functional_requirement.link_task"
+    },
+    "other_observations": [
+      "The SDLC chain test returned an empty Architecture collection where the tagged control returned the two seeded designs.",
+      "The legacy Spec context handler denied the limited reader with code_traceability.investigation.read before returning the Missing Link observation."
+    ]
   }
 }
