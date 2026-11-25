@@ -4377,6 +4377,10 @@ def bind_api_clients(routes: list[dict]) -> None:
 # Apply the reviewed delta to each affected surface. A file can carry
 # additional changes beyond a particular endpoint or declaration.
 REVIEWED_SURFACE_DELTAS = {
+    "files:core:tests/test_r05a_adapter_readiness_inventory.py": (
+        "M01",
+        "Resolve the relocated package paths in the retained adapter readiness tests.",
+    ),
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage/canonical": (
         "M10/K17", "Return Core's Decision verification status and proof references when available in the canonical coverage response.",
     ),

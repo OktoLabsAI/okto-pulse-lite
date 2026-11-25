@@ -970,5 +970,31 @@
         "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_protocol_marker_from_crashed_recoverer_is_reclaimed_under_kernel_mutex"
       ]
     }
+  },
+  "first_current_core_execution": {
+    "suite": "upstream/core/tests",
+    "source_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "final_commit": "53354e6b75c0c1588e2c916f95f9dcdff8f0f38d",
+    "exit_code": 2,
+    "pytest_log_sha256": "67c12fd7eb5e1c0468740782364807cc11661846a551213b93922267d30244ad",
+    "junit_sha256": "89af23f647780f1e33f613e15603dd9293f9a04517a3460a495b421f5f179c1d",
+    "collected": 15810,
+    "selected_before_collection_error": 15808,
+    "collection_error": "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
+    "collection_error_type": "RepositoryCheckoutNotFound",
+    "initial_focused_retest": {
+      "passed": 9,
+      "failed": 2,
+      "reason": "The gate still resolved its deferred marker scan under the original package path.",
+      "junit_sha256": "880216777cafd5bbbeb6e457fa68112f7bc6ebe8c49e24bc9e4b5b09a5a58840"
+    },
+    "corrected_focused_retest": {
+      "passed": 11,
+      "failed": 0,
+      "junit_sha256": "b77ddf486e5e10659aa8ff10d1bfbc618260eaf776ca92cdec7f78aa21930e3d",
+      "core_inventory_git_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+      "core_inventory_test_git_blob": "60a32d28405eb2e3900906f19333550c464291e5",
+      "scope": "Source-tree execution with checkout overrides cleared. The original provider reconciliation, marker path and isolation checks passed."
+    }
   }
 }

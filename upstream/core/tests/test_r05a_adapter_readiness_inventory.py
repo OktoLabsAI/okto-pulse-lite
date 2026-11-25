@@ -38,18 +38,18 @@ from core.application.boundary.adapter_readiness_inventory import (
     run_deferred_reconciliation_gate,
 )
 from core.application.boundary.repository_checkout import (
+    repository_package_path,
     resolve_repository_checkout,
 )
 
 INV_PY = Path(_inv_mod.__file__).resolve()
-SRC_ROOT = INV_PY.parents[4]  # .../src
-CORE_REPO = SRC_ROOT.parent
+CORE_REPO = next(parent for parent in INV_PY.parents if (parent / "pyproject.toml").is_file())
+SRC_ROOT = CORE_REPO / "src"
 _COMMUNITY_CHECKOUT = resolve_repository_checkout(
     "community",
     anchor_repo=CORE_REPO,
 )
 assert _COMMUNITY_CHECKOUT is not None
-COMMUNITY_SRC_ROOT = _COMMUNITY_CHECKOUT.source_root
 
 
 def _by_key(adapter_key: str):
@@ -68,7 +68,11 @@ def _module_imports(tree) -> set[str]:
 
 def _catalogued_module_path(current_module: str) -> Path:
     if current_module.startswith("okto_pulse/community/"):
-        return COMMUNITY_SRC_ROOT / current_module
+        package = repository_package_path(_COMMUNITY_CHECKOUT.repo_root, "community")
+        return package / current_module.removeprefix("okto_pulse/community/")
+    if current_module.startswith("okto_pulse/core/"):
+        package = repository_package_path(CORE_REPO, "core")
+        return package / current_module.removeprefix("okto_pulse/core/")
     return SRC_ROOT / current_module
 
 

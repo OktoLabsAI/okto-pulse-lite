@@ -754,14 +754,9 @@ class DeferredReconciliationReport:
     entries_missing_criterion: tuple[str, ...]
 
 
-def _default_source_root() -> Path:
-    # src/core/application/boundary/adapter_readiness_inventory.py -> src/
-    return Path(__file__).resolve().parents[4]
-
-
-#: This ledger's own posix path (relative to src/) — EXCLUDED from the marker
-#: scan so the gate never reconciles against the file it just created.
-_SELF_REL = "okto_pulse/core/application/boundary/adapter_readiness_inventory.py"
+#: Marker paths keep their original namespace in the reconciliation report.
+_CORE_MARKER_PREFIX = "okto_pulse/core"
+_SELF_REL = "application/boundary/adapter_readiness_inventory.py"
 
 
 def run_deferred_reconciliation_gate(
@@ -777,12 +772,15 @@ def run_deferred_reconciliation_gate(
     entry may claim a deferred key absent from those sources. Both are PURE
     modules, lazy-imported only when this gate is CALLED.
     """
-    root = source_root or _default_source_root()
-    core = root / "okto_pulse" / "core"
+    core = Path(__file__).resolve().parents[2]
+    if source_root is not None:
+        core = source_root / _CORE_MARKER_PREFIX
+        if not core.is_dir():
+            core = source_root / "core"
 
     marker_files: list[str] = []
     for py in sorted(core.rglob("*.py")):
-        rel = py.relative_to(root).as_posix()
+        rel = py.relative_to(core).as_posix()
         if rel == _SELF_REL:
             continue  # never self-reference the ledger we just created
         try:
@@ -790,7 +788,7 @@ def run_deferred_reconciliation_gate(
         except (OSError, UnicodeDecodeError):
             continue
         if "deferred_to_05" in text:
-            marker_files.append(rel)
+            marker_files.append(f"{_CORE_MARKER_PREFIX}/{rel}")
 
     # Aggregate the canonical deferred provider keys from the real sources.
     # Lazy imports keep THIS module importable in isolation; all three are pure.

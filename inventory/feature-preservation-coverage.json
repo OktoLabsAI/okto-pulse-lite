@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26418,
-    "MODIFY": 4139,
+    "KEEP": 26417,
+    "MODIFY": 4140,
     "REMOVE": 3
   },
   "surfaces": {
@@ -42281,8 +42281,10 @@
       "evidence": []
     },
     "files:core:tests/test_r05a_adapter_readiness_inventory.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r05b_registry_hook.py": {
       "disposition": "KEEP",

@@ -9453,7 +9453,7 @@ files:core:tests/test_r01c_imp3_orm_governance.py,core,tests/test_r01c_imp3_orm_
 files:core:tests/test_r01c_startup_parity_runtime.py,core,tests/test_r01c_startup_parity_runtime.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r02_imp2_storage_bypass_gate_and_ledger.py,core,tests/test_r02_imp2_storage_bypass_gate_and_ledger.py,,MODIFY,M01/R07,Verify the original storage ledger occurrence matches in both layouts.
 files:core:tests/test_r03_imp1_inmemory_isolation.py,core,tests/test_r03_imp1_inmemory_isolation.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r05a_adapter_readiness_inventory.py,core,tests/test_r05a_adapter_readiness_inventory.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_r05a_adapter_readiness_inventory.py,core,tests/test_r05a_adapter_readiness_inventory.py,,MODIFY,M01,Resolve the relocated package paths in the retained adapter readiness tests.
 files:core:tests/test_r05b_registry_hook.py,core,tests/test_r05b_registry_hook.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r05c_schema_gate.py,core,tests/test_r05c_schema_gate.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r05d_data_ownership.py,core,tests/test_r05d_data_ownership.py,,KEEP,DEFAULT KEEP,Baseline preservation

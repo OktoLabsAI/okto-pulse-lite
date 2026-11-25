@@ -76,6 +76,28 @@
   },
   "files": [
     {
+      "id": "files:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py",
+      "candidate_path": "src/core/application/boundary/adapter_readiness_inventory.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "85f208d703094b943c6852f67a37e3e893abb943",
+      "candidate_blob": "e61edb736507b4ee0142f80af8d073c85f567671",
+      "review": "Scan the relocated Core package while keeping the canonical marker paths and the original reconciliation checks.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r05a_adapter_readiness_inventory.py",
+      "candidate_path": "upstream/core/tests/test_r05a_adapter_readiness_inventory.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "ae8c56a99e9e5ebfcb53efd550ee9c999f8bec0f",
+      "candidate_blob": "60a32d28405eb2e3900906f19333550c464291e5",
+      "review": "Resolve the monorepo root and catalogued module locations in the retained test. All eleven original cases retain their assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:core:src/okto_pulse/core/application/use_cases/admin_catalog.py",
       "candidate_path": "src/core/application/use_cases/admin_catalog.py",
       "authority": "M02/M09/R08/K08/K15",

@@ -2849,6 +2849,15 @@ then cleared the marker under the kernel mutex. The same test and two
 adjacent mutex cases passed in a focused run with the original deadlines.
 [Recovery timing and focused results](inventory/r5-retained-pytest-execution.json).
 
+The first Core run on the detached candidate stopped during collection when
+the adapter readiness test inferred the paired checkout from the original
+package depth. Resolving the actual roots exposed the same layout assumption
+in the deferred provider marker scan. The scan now finds the relocated Core
+package and reports the original canonical marker paths. All 11 retained
+adapter readiness cases passed, including provider coverage, ledger
+self-exclusion and import isolation.
+[Core collection and focused results](inventory/r5-retained-pytest-execution.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These
