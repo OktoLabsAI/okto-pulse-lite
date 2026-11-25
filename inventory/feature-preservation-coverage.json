@@ -151798,7 +151798,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#SpecCoveragePanel:SpecCoveragePanel:112": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-modal-coverage-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecDecompositionFields.tsx#<module>::1": {
       "disposition": "KEEP",

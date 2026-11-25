@@ -37,8 +37,17 @@ Analytics components that render those views. The Spec editor points to
 its Resources capture. The added bindings include the stage tabs, Board
 sidebar, Global Default actions, populated Kanban cards, test scenarios,
 Bug traceability, attachments and Knowledge Workspace. The Spec editor's
-Coverage tab still needs its own tagged capture. A02 remains partial.
+Coverage tab was verified separately on the installed editions.
 [Reviewed baseline UI bindings](inventory/ui-baseline-captures.json).
+
+The actual Spec Coverage tab now has its own tagged capture, bringing the
+rendered inventory to 36 pinned declarations and 25 directly bound
+screenshots. Both installed editions showed planning coverage and the
+persisted requirement in the delivery matrix at 1440 × 960 and 390 × 844.
+The Lite tab opened with Enter. Both editions reported unavailable graph
+details and unconfirmed delivery for this fixture. The Lite capture shows
+the reference gate and the keyboard focus indicator. A02 remains partial.
+[Paired Spec Coverage evidence](inventory/r5-spec-modal-coverage-verification.json).
 
 The pinned Community registry binds 168 models and 168 SQLite tables
 to source declarations. The domain inventory now includes the 166

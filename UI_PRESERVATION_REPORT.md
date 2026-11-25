@@ -507,3 +507,16 @@ At 320 px the date controls and CSV export were reachable with Tab. The
 native endpoint downloaded a CSV for the edited range. The desktop
 control strip matches pixel for pixel in both themes.
 [Installed Analytics date controls](inventory/r5-analytics-date-layout-verification.json).
+
+Chromium opened Coverage inside the Spec editor on the installed tags and
+the current Lite wheel. The same persisted requirement appeared in the
+delivery matrix and the planning meter showed 0 of 2 in both editions at
+1440 × 960 and 390 × 844. Both stores reported unavailable graph details
+and unconfirmed delivery. The Lite tab opened with Enter and retained its
+focus indicator. The Lite reference gate is visible above Coverage. The
+paired screenshots have matching modal dimensions in each viewport.
+[Tagged desktop](output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-desktop.png) ·
+[Lite desktop](output/playwright/r5-spec-modal-coverage/lite/spec-coverage-desktop.png) ·
+[Tagged mobile](output/playwright/r5-spec-modal-coverage/baseline/spec-coverage-mobile.png) ·
+[Lite mobile](output/playwright/r5-spec-modal-coverage/lite/spec-coverage-mobile.png) ·
+[Packaged UI and fixture evidence](inventory/r5-spec-modal-coverage-verification.json).
