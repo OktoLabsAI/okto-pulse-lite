@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26203,
-    "MODIFY": 4367,
+    "KEEP": 26201,
+    "MODIFY": 4369,
     "REMOVE": 3
   },
   "surfaces": {
@@ -57321,9 +57321,10 @@
       ]
     },
     "files:core:tests/test_presets.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "upstream/core/tests/test_presets.py",
+        "inventory/r5-m01-file-review.json"
       ]
     },
     "files:core:tests/test_project_metadata.py": {
@@ -145142,7 +145143,7 @@
       ]
     },
     "test_baseline:core:tests/test_presets.py#test_reporter_preset_exists": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": []
     },
     "test_baseline:core:tests/test_presets.py#test_reporter_write_flags": {

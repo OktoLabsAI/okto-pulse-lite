@@ -268,10 +268,7 @@ def test_reporter_preset_exists(presets_by_name):
     """Reporter must appear in get_builtin_presets()."""
     assert "Reporter" in presets_by_name
     reporter = presets_by_name["Reporter"]
-    assert (
-        "Observador" in reporter["description"]
-        or "observador" in reporter["description"].lower()
-    )
+    assert reporter["description"].startswith("Observer — ")
 
 
 def test_builtin_presets_includes_reporter():

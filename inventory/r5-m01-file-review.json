@@ -76,6 +76,17 @@
   },
   "files": [
     {
+      "id": "files:core:tests/test_presets.py",
+      "candidate_path": "upstream/core/tests/test_presets.py",
+      "authority": "M01",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "2a69b4c6b24c45f2f132e044c3f0082876987c0d",
+      "candidate_blob": "33f517115770b3242cdaba528aebcff32f8c910a",
+      "review": "The pinned implementation already uses the English Observer description. Align the fixture assertion with that retained text and preserve the preset name and permission checks in the remaining tests.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
       "id": "files:community:tests/test_digest_reconciliation_acceptance.py",
       "candidate_path": "tests/test_digest_reconciliation_acceptance.py",
       "authority": "M01",

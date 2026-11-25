@@ -9368,7 +9368,7 @@ files:core:tests/test_planner_review_authority.py,core,tests/test_planner_review
 files:core:tests/test_policy_resource_readiness.py,core,tests/test_policy_resource_readiness.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_preflight_design_system_doc.py,core,tests/test_preflight_design_system_doc.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
 files:core:tests/test_preflight_resource_drift_guard.py,core,tests/test_preflight_resource_drift_guard.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
-files:core:tests/test_presets.py,core,tests/test_presets.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_presets.py,core,tests/test_presets.py,,MODIFY,M01,Check the Reporter preset against the English Observer description already present in the pinned Core source.
 files:core:tests/test_project_metadata.py,core,tests/test_project_metadata.py,,MODIFY,M01/R07/K17,Check the single Lite project metadata and the retained contributor tools and persistence dependencies.
 files:core:tests/test_project_structure.py,core,tests/test_project_structure.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_project_structure_agent_protocol.py,core,tests/test_project_structure_agent_protocol.py,,MODIFY,M01/K17,Resolve the native project-structure tool and protocol files in the relocated Core.
@@ -23756,7 +23756,7 @@ test_baseline:core:tests/test_presets.py#test_reporter_addition_does_not_break_o
 test_baseline:core:tests/test_presets.py#test_reporter_forbidden_flags,core,tests/test_presets.py,test_reporter_forbidden_flags,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_presets.py#test_reporter_interact_in_coverage,core,tests/test_presets.py,test_reporter_interact_in_coverage,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_presets.py#test_reporter_kg_matrix,core,tests/test_presets.py,test_reporter_kg_matrix,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_presets.py#test_reporter_preset_exists,core,tests/test_presets.py,test_reporter_preset_exists,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_presets.py#test_reporter_preset_exists,core,tests/test_presets.py,test_reporter_preset_exists,MODIFY,M01,Check the Reporter preset against the English Observer description already present in the pinned Core source.
 test_baseline:core:tests/test_presets.py#test_reporter_write_flags,core,tests/test_presets.py,test_reporter_write_flags,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_presets.py#test_role_summary_empty_flags,core,tests/test_presets.py,test_role_summary_empty_flags,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_presets.py#test_role_summary_executor,core,tests/test_presets.py,test_role_summary_executor,KEEP,DEFAULT KEEP,Baseline preservation
