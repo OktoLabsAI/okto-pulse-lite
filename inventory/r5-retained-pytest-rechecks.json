@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "320d49a0e063c15383983b23b2f4780149f42997",
+  "candidate_for_test_source_comparison": "03b944ee8a62f633e8444f75e9a99a903565afd1",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "f4db10c1fa614fd9f14d7de379010192989763f59b6c857686e0f909403c1e3a",
+  "results_sha256": "f657d8f9e000c180ef8607b9ff10cce28a6a97adc75ebef847ae3b2ea9fc4778",
   "runs": {
     "core": {
       "edition": "core",
@@ -1128,6 +1128,149 @@
         "pytest": {
           "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-retained-lifecycle-projection-current/pytest.log",
           "sha256": "aaf3e01f04d9e51096828b92ce864070008c4893c19eff56f61b23d6797fdb3e"
+        }
+      }
+    },
+    "community-03b944ee-f16-and-preservation": {
+      "edition": "community",
+      "source_commit": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+      "source_test_files": {
+        "tests/test_f16_saas_closure.py": {
+          "git_blob": "c1868ae3ffe293e4e6927e958786d365edaed46b",
+          "sha256_lf": "98eb9f1a64f64e7eb0fb9eae9cd165e4632bd6ac1f4ab0fe225e06938922ab94"
+        },
+        "tests/test_r05e_imp2_community_preservation.py": {
+          "git_blob": "5d2f26063ce2cf4808c0a5ec39196b2aff81a0f8",
+          "sha256_lf": "0f1de00930c755895868b903185ce33f362cb6d72f5e848481e42563ca843a9b"
+        }
+      },
+      "junit_records": 3,
+      "outcomes": {
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-f16-and-preservation/selection.json",
+          "sha256": "fedc3998f5e7ecd2eb40566f9d46daf650c41d8042b18bbfe2373eefa146a1e7"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-f16-and-preservation/collected.json",
+          "sha256": "9f2aba796a530fdcb7e3bb002b26a07c193df2eab2f2afbcd09397e8d44259d9"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-f16-and-preservation/exit.json",
+          "sha256": "f56252b7aeec3dd2c5e721dbd7b38f16b817010d5f72be219ed2dae574eb4fbb"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-f16-and-preservation/junit.xml",
+          "sha256": "a52c93fdf0b40b759d88faf9efd751887c3643a2ee97c3721d04e40f3e3e4d3c"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-f16-and-preservation/pytest.log",
+          "sha256": "a518819ac9b4dd527ca8a582b8c7bbb5878150ecdf06f1de997a4b3403bee99e"
+        }
+      }
+    },
+    "core-03b944ee-settings-and-manifest": {
+      "edition": "core",
+      "source_commit": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+      "source_test_files": {
+        "upstream/core/tests/test_r17_core_settings_defaults_gate.py": {
+          "git_blob": "fed7599cb2ba27440429c525dddd9fed3258850e",
+          "sha256_lf": "9437fee24b3d6231f698d7e1c8177fdf0e9cfaf6da2114db55866c224f696500"
+        },
+        "upstream/core/tests/test_c9_quality_mcp_regression.py": {
+          "git_blob": "5cd62cb1867e0c748eb49c2db0443ae56c4bccef",
+          "sha256_lf": "b3663f56831a1bac6b10aea9642725127dccb12df5285d44e7bc2f1e898c8a1c"
+        }
+      },
+      "junit_records": 2,
+      "outcomes": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-03b944ee-settings-and-manifest/selection.json",
+          "sha256": "093893a256899afbc971659711043617942afe3223391dcf2984774dac2fce9b"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-03b944ee-settings-and-manifest/collected.json",
+          "sha256": "b24cf1d7e16f3e319531bda4329e3d8de0a418638fa6bb4c9a6c48e63cd11a10"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-03b944ee-settings-and-manifest/exit.json",
+          "sha256": "f56252b7aeec3dd2c5e721dbd7b38f16b817010d5f72be219ed2dae574eb4fbb"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-03b944ee-settings-and-manifest/junit.xml",
+          "sha256": "a632bb6d62840d843e2800d608b23163bfc5335e3f0175ee1814f02f45cdb13d"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/core-03b944ee-settings-and-manifest/pytest.log",
+          "sha256": "1fc16db06b067c6f92a43ab5a6f9577db4f2148449433c86edcbbd8a442e040a"
+        }
+      }
+    },
+    "community-03b944ee-vector-driver-origins": {
+      "edition": "community",
+      "source_commit": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+      "source_test_files": {
+        "tests/test_m4_non_public_vector_measurement_driver.py": {
+          "git_blob": "3bea8838610123d181e643c213aa5746e53597a4",
+          "sha256_lf": "7bfab358c3c1bad91bfef5afe0fd8e460ceec3400687d8992538351e1fc87ba4"
+        }
+      },
+      "junit_records": 1,
+      "outcomes": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-vector-driver-origins/selection.json",
+          "sha256": "17ad81e0b25ce413e4bcc80a416d7ec69bf93d9d6663f0ab2d52978aad856b39"
+        },
+        "collected": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-vector-driver-origins/collected.json",
+          "sha256": "f65e3d86c6b059a16643c40012b70e68e510f9334750b6078ae3ebd9b759f241"
+        },
+        "exit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-vector-driver-origins/exit.json",
+          "sha256": "f56252b7aeec3dd2c5e721dbd7b38f16b817010d5f72be219ed2dae574eb4fbb"
+        },
+        "junit": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-vector-driver-origins/junit.xml",
+          "sha256": "7cea692da922586ea9c7acbba0352baeed1b77400a3aa1b76e2b8465f1484e55"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/community-03b944ee-vector-driver-origins/pytest.log",
+          "sha256": "ff01cc75f1f31f22b17dbfe344a2c596767c6f847c1eb3a3a243d6b70c20d59d"
         }
       }
     }

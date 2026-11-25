@@ -1,0 +1,363 @@
+{
+  "scope": "Review and Approved quality assessment admission, native validation and documentation parity, legacy graph placement, and the installed catalogs.",
+  "authority": [
+    "M01",
+    "M03",
+    "M04",
+    "M08",
+    "M12",
+    "R01",
+    "A1-06"
+  ],
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "source_commit": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+  "paired_preflight": {
+    "candidate_source_commit": "f81b3480f36d2194a39509f3d028457a7dd5e2a7",
+    "probe": {
+      "path": "D:/tmp/r5-review-validation-contract-f81b3480/paired_quality_preflight_v3.py",
+      "sha256": "37ab574b921171a97f1c2da6adc7790b35862bfa6e772a43a00cd16cda69b31d"
+    },
+    "tagged_result": {
+      "artifact": {
+        "path": "D:/tmp/r5-review-validation-contract-f81b3480/pinned-preflight.json",
+        "sha256": "115bd9e3b1dfdcaa4334ff44d7b087b05ec370080171cfa10eb16dfee07f94ee"
+      },
+      "outcomes": {
+        "refinement_ambiguity:draft": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "refinement_ambiguity:review": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "refinement_ambiguity:approved": {
+          "accepted": true,
+          "origin": "human_or_agent",
+          "subject_edition": 1
+        },
+        "refinement_ambiguity:done": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "refinement_ambiguity:authority_denied": {
+          "accepted": false,
+          "reason": "assessment_permission_denied",
+          "retryable": false
+        },
+        "spec_requirement_lint:draft": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "spec_requirement_lint:review": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "spec_requirement_lint:approved": {
+          "accepted": true,
+          "origin": "human_or_agent",
+          "subject_edition": 1
+        },
+        "spec_requirement_lint:done": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "spec_requirement_lint:authority_denied": {
+          "accepted": false,
+          "reason": "assessment_permission_denied",
+          "retryable": false
+        },
+        "spec_requirement_lint:wrong_origin": {
+          "accepted": false,
+          "reason": "requirement_lint_internal_cognition_forbidden",
+          "retryable": false
+        }
+      }
+    },
+    "lite_result": {
+      "artifact": {
+        "path": "D:/tmp/r5-review-validation-contract-f81b3480/lite-preflight.json",
+        "sha256": "ededdcf2e6d9db035457674c2e8fbf2a15852c7504e1a773e0e58e851715fe46"
+      },
+      "outcomes": {
+        "refinement_ambiguity:draft": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "refinement_ambiguity:review": {
+          "accepted": true,
+          "origin": "human_or_agent",
+          "subject_edition": 1
+        },
+        "refinement_ambiguity:approved": {
+          "accepted": true,
+          "origin": "human_or_agent",
+          "subject_edition": 1
+        },
+        "refinement_ambiguity:done": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "refinement_ambiguity:authority_denied": {
+          "accepted": false,
+          "reason": "assessment_permission_denied",
+          "retryable": false
+        },
+        "spec_requirement_lint:draft": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "spec_requirement_lint:review": {
+          "accepted": true,
+          "origin": "human_or_agent",
+          "subject_edition": 1
+        },
+        "spec_requirement_lint:approved": {
+          "accepted": true,
+          "origin": "human_or_agent",
+          "subject_edition": 1
+        },
+        "spec_requirement_lint:done": {
+          "accepted": false,
+          "reason": "assessment_subject_status_conflict",
+          "retryable": false
+        },
+        "spec_requirement_lint:authority_denied": {
+          "accepted": false,
+          "reason": "assessment_permission_denied",
+          "retryable": false
+        },
+        "spec_requirement_lint:wrong_origin": {
+          "accepted": false,
+          "reason": "requirement_lint_internal_cognition_forbidden",
+          "retryable": false
+        }
+      }
+    }
+  },
+  "runtime_replays": {
+    "native_quality_and_lifecycle": {
+      "executed_source": "f81b3480f36d2194a39509f3d028457a7dd5e2a7",
+      "outcomes": {
+        "passed": 178,
+        "failed": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5-review-validation-contract-f81b3480/junit.xml",
+        "sha256": "df92422bf9ba9155315ea08d481e4709ef03c0af342aada04b665d0aea7a33f2"
+      },
+      "log": {
+        "path": "D:/tmp/r5-review-validation-contract-f81b3480/pytest.log",
+        "sha256": "472fab9d8504d2824668be97d893b4d14ad8667d2dbe5cf4561023678b5343d9"
+      },
+      "failed_declaration": "test_publish_health_uses_the_edition_route_and_the_same_local_projection",
+      "failure_cause": "The standalone application fixture did not configure the edition-owned relational runtime."
+    },
+    "ideation_refinement_and_spec_transport": {
+      "executed_source": "f81b3480f36d2194a39509f3d028457a7dd5e2a7",
+      "outcomes": {
+        "passed": 31
+      },
+      "junit": {
+        "path": "D:/tmp/r5-review-validation-contract-f81b3480/paired-transport/junit.xml",
+        "sha256": "50647042048aa2d9968b5130aaa46bbef175ccce2f27e77676ab20830390d1f0"
+      },
+      "log": {
+        "path": "D:/tmp/r5-review-validation-contract-f81b3480/paired-transport/pytest.log",
+        "sha256": "da92c31f89e91dde9cffea62750ccec58397ca370909ddea645c4b909cc9393b"
+      }
+    },
+    "settings_and_metrics": {
+      "executed_source": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+      "outcomes": {
+        "passed": 16
+      },
+      "junit": {
+        "path": "D:/tmp/r5-settings-legacy-home-verification/junit.xml",
+        "sha256": "469c312966196ba66e72cc0610b2715f39bf333f25584fe69b477584d5c8b587"
+      },
+      "log": {
+        "path": "D:/tmp/r5-settings-legacy-home-verification/pytest.log",
+        "sha256": "af53663451bb151266cd81c8567c7f60af691b6bd9f0ea48a5282e86b07abb57"
+      }
+    },
+    "telemetry_fixture_corrected": {
+      "executed_source": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+      "outcomes": {
+        "passed": 6
+      },
+      "junit": {
+        "path": "D:/tmp/r5-publish-health-relational-fixture/junit.xml",
+        "sha256": "7e3baa698be09a32bd741ce8264733c24f2346d7ab1f32cde9f2704fa70ade0c"
+      },
+      "log": {
+        "path": "D:/tmp/r5-publish-health-relational-fixture/pytest.log",
+        "sha256": "eea469ae85bff970f17e5c54cd75a08081eb618178feec1970f5599e89cd634c"
+      }
+    },
+    "current_native_quality_and_resource_catalog": {
+      "executed_source": "03b944ee8a62f633e8444f75e9a99a903565afd1",
+      "outcomes": {
+        "passed": 19
+      },
+      "junit": {
+        "path": "D:/tmp/r5-review-native-adjustments-03b944ee/junit.xml",
+        "sha256": "4befd83da63605f3ad4436ed1a0e2d53d816b0da5d1b1b7ce8a88a5ebf0143dd"
+      },
+      "log": {
+        "path": "D:/tmp/r5-review-native-adjustments-03b944ee/pytest.log",
+        "sha256": "82407390ede0aa27e911f4a9097ed961bcfc0a05020e75669782ad2cac76bcfb"
+      }
+    }
+  },
+  "installed": {
+    "wheel": {
+      "path": "D:/tmp/r5-review-validation-offline-wheel-03b944ee/built/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f838a08b89f4862ee38a4f72046fabb41128d013940fb0a8ac3d41d1f94d5d84"
+    },
+    "build": {
+      "path": "D:/tmp/r5-review-validation-offline-wheel-03b944ee/build.log",
+      "sha256": "55bead9599656000b60a574d7ef95d8f4eea062ab0527384ca8d42003c07302f"
+    },
+    "install": {
+      "path": "D:/tmp/r5-review-validation-offline-wheel-03b944ee/install.log",
+      "sha256": "690dee4c7e82da88f6236d4a0a977ed53960fbde36cab41f51685e8d3e414214"
+    },
+    "probe": {
+      "path": "D:/tmp/r5-review-validation-offline-wheel-03b944ee/probe.py",
+      "sha256": "3fc07751622e8124893dd96957d2560650f7f53deabc55563df23a3b1d783e33"
+    },
+    "runtime": {
+      "path": "D:/tmp/r5-review-validation-offline-wheel-03b944ee/runtime.json",
+      "sha256": "6bf524adddccfe2b9b52ccd1c7cfad964f7240a50d7e58e03adf4b4f622daee6"
+    },
+    "runtime_observed": {
+      "version": "0.4.3",
+      "package_root": "D:\\tmp\\r5-review-validation-offline-wheel-03b944ee\\installed",
+      "graph_paths": [
+        "D:\\tmp\\r5-review-validation-offline-wheel-03b944ee\\data-home",
+        "D:\\tmp\\r5-review-validation-offline-wheel-03b944ee\\data-home",
+        "D:\\tmp\\r5-review-validation-offline-wheel-03b944ee\\explicit-graph"
+      ],
+      "data_home": "D:\\tmp\\r5-review-validation-offline-wheel-03b944ee\\data-home",
+      "native_document_resources": 22,
+      "native_manifest_sha256": "9c22d737ad4122c927ab0a80d51a2a042c852d807fb69a5cae788b35a68e80ee",
+      "public_tools": [
+        "pulse_card_save",
+        "pulse_criterion_save",
+        "pulse_decision_save",
+        "pulse_discovery_save",
+        "pulse_knowledge_propose",
+        "pulse_knowledge_search",
+        "pulse_list",
+        "pulse_message_post",
+        "pulse_next",
+        "pulse_project_save",
+        "pulse_read",
+        "pulse_relation_save",
+        "pulse_report_progress",
+        "pulse_requirement_save",
+        "pulse_resource_save",
+        "pulse_retire",
+        "pulse_scenario_save",
+        "pulse_spec_save",
+        "pulse_transition"
+      ],
+      "public_resources": [
+        "pulse-lite://guides/bootstrap",
+        "pulse-lite://guides/discovery",
+        "pulse-lite://guides/execution",
+        "pulse-lite://guides/knowledge",
+        "pulse-lite://guides/progress",
+        "pulse-lite://guides/project-resources",
+        "pulse-lite://guides/recovery",
+        "pulse-lite://guides/specification"
+      ],
+      "workspace_created_on_read": false
+    },
+    "native_document_digests_refreshed": {
+      "okto-pulse://reference/errors": "41237986699d3f1d3d2e3c83e65181d92544cd0b3ef4da56e464afccb4fb45e5",
+      "okto-pulse://reference/quality-assessments": "191127366d2138a7caf259ae720d53e7350746defaf515d99f8d25ec0f2b7c17",
+      "okto-pulse://reference/tool-docs/quality": "dff1e5a4c90a3a2df1f94095865c5b021adc713d0e048593924d0cdd4d088548"
+    },
+    "source_checkout_used_at_runtime": false,
+    "dependency_provider": "Existing locked test environment. The package itself was installed offline in a separate target.",
+    "original_stores_used": false
+  },
+  "f16": {
+    "generated_readme_fragment": {
+      "path": "D:/tmp/r5-f16-readme-projection/generated.md",
+      "sha256": "0443dacc90d7decb058ef96036ff5820dfdc8629599bb68e8c305abe1e0a9679"
+    },
+    "ownership_count_projection": {
+      "Core": 8233,
+      "Community to Core": 1615,
+      "direct dependencies": 30
+    },
+    "budget_rows_at_zero": 8
+  },
+  "verified_surfaces": {
+    "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status": "Paired QualityAssessmentService.prepare_submission calls check both subjects, four statuses, authority and external lint origin.",
+    "architecture:core:src/okto_pulse/core/services/quality_assessment.py": "Paired submission tests and live Refinement and Requirement Lint routes exercise the revised admission paths.",
+    "architecture:core:src/okto_pulse/core/domain/spec_validation.py": "Native validation accepts both Review and Approved. The lifecycle suite checks disallowed statuses, thresholds and current edition.",
+    "architecture:core:src/okto_pulse/core/domain/validation_cycle.py": "The planning preview and promotion share the current edition's mandatory Requirement Lint result in both admission statuses.",
+    "architecture:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py": "Native promotion checks current lint, the configured quality gate and structural evidence before appending and promoting.",
+    "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py": "The SQLite planning preview and native promotion agree in Review and Approved, including missing lint, advisory findings, and retained history.",
+    "architecture:community:src/okto_pulse/community/config.py": "The historical Graph locator value follows the configured data home, defaults share the same home, and an explicit Graph directory is honored.",
+    "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": "The installed document lists Review and Approved for Refinement ambiguity and Spec Requirement Lint.",
+    "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": "The installed document describes both accepted Spec Requirement Lint preflight and submission statuses.",
+    "resource_candidates:core:src/okto_pulse/core/mcp/resources/ska_resource_manifest.json": "The manifest replay verifies all 22 URIs and required metadata, with updated resource digests."
+  },
+  "retained_test_rechecks": {
+    "index": "inventory/r5-retained-pytest-rechecks.json",
+    "outcomes": {
+      "community-03b944ee-f16-and-preservation": {
+        "passed": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "core-03b944ee-settings-and-manifest": {
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "community-03b944ee-vector-driver-origins": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "vector_driver_checkout": {
+      "source_path": "D:/Projetos/Techridy/okto_grafx",
+      "head": "96bb4c42eb856a872981da9b75a8f98e6360b565",
+      "fixture": "Explicit Grafx source root. The measured subprocess deletes PYTHONPATH and starts outside both source trees."
+    }
+  },
+  "inventory_integrity": {
+    "artifact": {
+      "path": "D:/tmp/r5-review-validation-contract-f81b3480/current-inventory-consistency.json",
+      "sha256": "92f959a51ef99f0dda28ebf5e25c0a88577205a86944d76afee4504402667c25"
+    },
+    "matrix_rows_verified": 30571,
+    "covered_rows": 29909,
+    "test_declaration_rechecks": {
+      "recorded_declarations": 639,
+      "linked_declarations": 632
+    }
+  }
+}

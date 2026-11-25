@@ -4586,7 +4586,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_verification_currentness.py": {
       "disposition": "MODIFY",
@@ -5152,7 +5154,9 @@
     },
     "architecture:community:src/okto_pulse/community/config.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/data_home.py": {
       "disposition": "MODIFY",
@@ -6402,7 +6406,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py": {
       "disposition": "MODIFY",
@@ -6962,7 +6968,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/spec_validation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/task_requirement_decision.py": {
       "disposition": "MODIFY",
@@ -7002,7 +7010,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/validation_cycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/verification_currentness.py": {
       "disposition": "MODIFY",
@@ -10073,7 +10083,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/quality_assessment.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/quality_assessment_lifecycle.py": {
       "disposition": "MODIFY",
@@ -26268,7 +26280,9 @@
     },
     "domain:core:src/okto_pulse/core/services/quality_assessment.py#QualityAssessmentService._validate_authority_and_status": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/quality_assessment_lifecycle.py#AssessmentLifecycleExecutionError": {
       "disposition": "KEEP",
@@ -73130,7 +73144,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md": {
       "disposition": "KEEP",
@@ -73258,7 +73274,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/refinement.md": {
       "disposition": "KEEP",
@@ -73326,7 +73344,9 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/ska_resource_manifest.json": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-review-validation-and-settings-verification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/ska_tool_manifest.json": {
       "disposition": "KEEP",
@@ -82847,7 +82867,9 @@
     },
     "test_baseline:community:tests/test_f16_saas_closure.py#test_f16_real_core_community_closure_is_terminal": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_f3_application_persistence_retirement.py#test_retired_entities_are_refused_before_database_effects": {
       "disposition": "KEEP",
@@ -91522,7 +91544,9 @@
     },
     "test_baseline:community:tests/test_m4_non_public_vector_measurement_driver.py#test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_m6_complete_bundle_conformance.py#test_m6_core_flow_conforms_for_complete_grafx_bundle": {
       "disposition": "KEEP",
@@ -93946,11 +93970,15 @@
     },
     "test_baseline:community:tests/test_r05e_imp2_community_preservation.py#test_community_functional_preservation_offline": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_r05e_imp2_community_preservation.py#test_json_evidence_defaults_to_loaded_release_versions": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:community:tests/test_r06_mcp_auth_context_community.py#test_auth_context_from_session_fails_closed_for_absent_or_inactive": {
       "disposition": "KEEP",
@@ -108979,7 +109007,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-manifest-regeneration.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_c9_quality_mcp_regression.py#test_keyset_projection_preserves_page_envelope_and_real_boundary": {
@@ -152037,7 +152066,9 @@
     },
     "test_baseline:core:tests/test_r17_core_settings_defaults_gate.py#test_community_settings_effective_values_match_r17_installed_parity": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_r17_core_settings_defaults_gate.py#test_conformance_suite_exposes_r17_settings_axes": {
       "disposition": "KEEP",

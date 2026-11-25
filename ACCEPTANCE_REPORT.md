@@ -3331,6 +3331,25 @@ verification. The inventory has 57 pinned test declarations and 677
 total entries awaiting evidence links.
 [Lifecycle and projection recheck](inventory/r5-retained-pytest-rechecks.json).
 
+The pinned Core and Lite each passed 11 paired admission checks. Lite accepts
+Refinement ambiguity and external Spec Requirement Lint in Review and
+Approved. Draft, Done, missing write authority and an invalid lint origin
+still receive typed denials. The 31 lifecycle and transport variants passed,
+including Spec promotion with and without the configured quality gate.
+
+The legacy `~/.okto-pulse` graph default now resolves under the selected data
+home. The offline wheel installation verified that rule alongside an explicit
+graph directory, the 22 native documentation digests, and the public catalog
+of 19 tools and eight resources. The package probe used the locked test
+environment for dependencies and ran outside the source checkout.
+
+Six retained declarations passed their direct rechecks, including the F16
+closure, offline Community preservation, Graph settings, resource digest
+integrity and Grafx source resolution. The Grafx test used the local source
+checkout with an explicit path. The inventory has 52 pinned test declarations
+and 662 total entries awaiting evidence links.
+[Review, validation and settings evidence](inventory/r5-review-validation-and-settings-verification.json).
+
 
 
 
