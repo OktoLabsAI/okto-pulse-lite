@@ -97,5 +97,33 @@
       "path": "D:/tmp/r5-waiver-rest-contract/probe-installed.py",
       "sha256": "08dc6cbea7be264383a9e27206a94e7d64edf1763cf528c4172d94782e92cc8f"
     }
+  },
+  "installed_catalog_and_rest_recheck": {
+    "wheel_source_commit": "abba9f9e728153e8ac649c5a7060b15041380613",
+    "baseline_tool_count": 290,
+    "native_tool_count": 290,
+    "public_tool_count": 19,
+    "public_resource_count": 8,
+    "installed_rest_registrations": 464,
+    "rest_changed_schemas": 17,
+    "reverted_waiver_field_rejected": "Unreconciled REST schema changes in RequestSemanticWaiverRequest: ['/required']",
+    "artifacts": {
+      "crosswalk.json": {
+        "path": "D:/tmp/r5-waiver-rest-contract/crosswalk.json",
+        "sha256": "dc5eba95143167383be3e8114613fec06d2936fe8ae5b65d0a0e97a4d3bfb24c"
+      },
+      "rest-contract.json": {
+        "path": "D:/tmp/r5-waiver-rest-contract/rest-contract.json",
+        "sha256": "c72521cb43b2fb141fbb0e0be1def5c6ace1e4684217c19508a7bf776e80f139"
+      },
+      "catalog-verification.json": {
+        "path": "D:/tmp/r5-waiver-rest-contract/catalog-verification.json",
+        "sha256": "21f49b668e0da7ecbe4c42681446879dadce238db9f40f6f8149d491aa4353e5"
+      },
+      "catalog-negative.log": {
+        "path": "D:/tmp/r5-waiver-rest-contract/catalog-negative.log",
+        "sha256": "f1fb00c0c4c1c7c2a74927b703fa35a12d85a79684cdd52f01cef51ad2e50816"
+      }
+    }
   }
 }

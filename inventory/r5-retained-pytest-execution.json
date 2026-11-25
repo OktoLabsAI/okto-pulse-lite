@@ -3152,6 +3152,93 @@
       },
       "budgets_at_zero": 8
     },
-    "ongoing_full_suite_source_commit": "07ab7c11"
+    "completed_full_suite_evidence": "community_frozen_full_suite"
+  },
+  "community_frozen_full_suite": {
+    "source_commit": "07ab7c11e3a21a1bf28155611450260115917fe4",
+    "selection": "tests -m 'not e2e and not stress'",
+    "exit_code": 1,
+    "outcomes": {
+      "passed": 7936,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 3,
+      "deselected": 14,
+      "warnings": 469
+    },
+    "duration_seconds": 33712.2,
+    "failed_test_nodes": [
+      "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[source]",
+      "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[wheel]",
+      "tests/test_f16_saas_closure.py::test_f16_real_core_community_closure_is_terminal",
+      "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+      "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match",
+      "tests/test_recovery_materialization_observation.py::test_recovery_still_discards_observation_after_its_original_deadline",
+      "tests/test_skb3_semantic_policy_governance_rest.py::test_nullable_required_fields_distinguish_missing_from_null",
+      "tests/test_skb3_semantic_policy_governance_rest.py::test_semantic_mutation_bodies_are_exact_recursively_closed"
+    ],
+    "skipped_test_nodes": [
+      {
+        "test": "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted",
+        "reason": "POSIX permission bits only"
+      },
+      {
+        "test": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "reason": "Set OKTO_RUN_F14_WHEEL_SMOKE=1 for clean-wheel acceptance."
+      },
+      {
+        "test": "tests/test_kgd01_close_guard_failclosed.py::test_s10_run_kg_tick_once_refuses_live_serve_lock",
+        "reason": "checkout do core ausente neste ambiente"
+      }
+    ],
+    "artifacts": {
+      "terminal_result": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart/result.json",
+        "sha256": "fb9b9bf9a72f2419758ad844c06cac6ebae17e00cd01fbe06feea7919a5a2267"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart/junit.xml",
+        "sha256": "ec586a47c8844878bd5bb2b705a95d07fbc2ae6111da4f424c286b1ab83e82fd"
+      },
+      "log": {
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/candidate-execution/community-after-windows-restart/pytest.log",
+        "sha256": "5d0676c2d97ba80c02ae6b8a49235387fc81acb5090458c3dc6e19b7f645e8f4"
+      }
+    },
+    "current_failure_rechecks": {
+      "source_commit": "abba9f9e728153e8ac649c5a7060b15041380613",
+      "passed": 8,
+      "scope": "Only cases that failed in the frozen run. The frozen suite totals remain historical.",
+      "waiver_rest": {
+        "tests": [
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_nullable_required_fields_distinguish_missing_from_null",
+          "tests/test_skb3_semantic_policy_governance_rest.py::test_semantic_mutation_bodies_are_exact_recursively_closed"
+        ],
+        "verification": "inventory/r5-waiver-rest-contract-verification.json"
+      },
+      "remaining": {
+        "tests": [
+          "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[source]",
+          "tests/test_f14_distribution_packaging.py::test_lite_audit_keeps_core_to_adapter_imports_forbidden[wheel]",
+          "tests/test_f16_saas_closure.py::test_f16_real_core_community_closure_is_terminal",
+          "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+          "tests/test_r05d_data_adapters.py::test_ts5_kg_config_effective_values_match",
+          "tests/test_recovery_materialization_observation.py::test_recovery_still_discards_observation_after_its_original_deadline"
+        ],
+        "junit": {
+          "path": "D:/tmp/r5-waiver-rest-contract/community-failure-rechecks/junit.xml",
+          "sha256": "97228bf95ab57e57e8644aab0b9d3849212d88a14ecf0694508761ae4413f86f"
+        },
+        "log": {
+          "path": "D:/tmp/r5-waiver-rest-contract/community-failure-rechecks/pytest.log",
+          "sha256": "56bdbdfd5601cb5b7cf334daa81e159e20bd4ee67cbe2df44421b24016dc4c85"
+        },
+        "environment": [
+          "Each test ran in the R5 source checkout with a disposable data home.",
+          "The vector driver used an explicit local Grafx checkout with bench/recall_corpus.py.",
+          "The Graph settings recheck left the cleanup setting at its default. The frozen suite set KG_CLEANUP_ENABLED=false."
+        ]
+      }
+    }
   }
 }

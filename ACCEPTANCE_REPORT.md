@@ -3685,7 +3685,7 @@ All packaged Core modules imported with the edition packages absent and
 the Lite adapter import forbidden.
 [Distribution and clean Core evidence](inventory/r5-retained-pytest-execution.json#distribution_dependency_and_clean_core_retest).
 
-The current-source rerun reproduced three failures from the ongoing detached
+The current-source rerun reproduced three failures from the detached
 Community suite. F14 stopped at invalid synthetic wheel metadata. With the
 required metadata version supplied, both import boundary cases and the
 remaining seven F14 tests passed. The suite included a clean offline wheel
@@ -3694,6 +3694,15 @@ README comparison. Regenerating the README projection recorded 8,232 Core
 import rows and 1,615 Community-to-Core import rows. The F16 test then passed
 with exact README verification and all eight budgets at zero.
 [F14 and F16 reconciliation](inventory/r5-retained-pytest-execution.json#current_f14_f16_candidate_reconciliation).
+
+The frozen Community suite at `07ab7c11` finished with 7,936 passes, eight
+failures, three skips and 14 deselections. All eight failed cases passed in
+focused rechecks on `abba9f9e`. Those rechecks cover the two waiver REST
+assertions, F14 and F16, Grafx dependency resolution, Graph settings and the
+recovery deadline. The Grafx driver used an explicit source checkout. The
+Graph settings recheck used the cleanup default. The full-suite totals refer
+to the frozen revision.
+[Community suite and current rechecks](inventory/r5-retained-pytest-execution.json#community_frozen_full_suite).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

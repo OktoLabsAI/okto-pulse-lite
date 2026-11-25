@@ -57,7 +57,6 @@ REST_SCHEMA_DELTAS = {
     "GuidelineRevisionPatchRequest": ("A1-12", {"/properties/metrics"}),
     "LineagePathStep": ("M07", {"/properties/relation/enum"}),
     "PreviewGuidelineImpactRequest": ("A1-12", {"/properties/proposed_metric_threshold_overrides"}),
-    "RequestSemanticWaiverRequest": ("M02/R08/A1-12", {"/required"}),
     "RequirementLintAssessmentInput": ("M02/K17", {"/properties/evaluated_rule_count"}),
     "ResearchDecisionWriteRequest": ("M02/R08/K17/A1-04", {"/properties/expected_refinement_version"}),
     "RetireGuidelineRequest": ("M02/R08/A1-12", {
