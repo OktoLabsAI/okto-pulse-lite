@@ -24,7 +24,7 @@ import sys
 import time
 import tomllib
 import zipfile
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -2499,7 +2499,7 @@ def _snapshot_sha256(snapshot: dict[str, Any]) -> str:
 
 _STALE_TOKEN_SCRIPT = r"""
 import json
-import os
+import sys
 from datetime import datetime, timezone
 
 from sqlalchemy import create_engine
@@ -2514,9 +2514,6 @@ from core.ports.global_discovery_recovery_control import (
     RecoveryWorkerResult,
 )
 
-params = json.loads(os.environ["OKTO_E2E_STALE_TOKEN_PARAMS"])
-
-
 class _Revoker:
     def revoke_prepared(self, **_kwargs):
         return None
@@ -2530,47 +2527,99 @@ def _aware(value):
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
 
 
-engine = create_engine(
-    "sqlite:///" + params["database_path"].replace("\\", "/"), future=True
-)
-store = SQLAlchemyRecoveryRunStore(engine=engine, prepared_revoker=_Revoker())
-outcome = {"call": params["call"]}
-try:
-    if params["call"] == "heartbeat":
-        store.heartbeat_recovery(
-            dispatch_id=params["dispatch_id"],
-            claim_token=params["stale_token"],
-            observed_at=_aware(params["observed_at"]),
-            requested_expires_at=_aware(params["requested_expires_at"]),
-            active_elapsed_ms=int(params["active_elapsed_ms"]),
-            counts=RecoveryProgressCounts(sources_total=1),
-        )
-    else:
-        store.complete_recovery(
-            dispatch_id=params["dispatch_id"],
-            claim_token=params["stale_token"],
-            expected_progress_seq=int(params["progress_seq"]),
-            completed_at=_aware(params["observed_at"]),
-            active_elapsed_ms=int(params["active_elapsed_ms"]),
-            result=RecoveryWorkerResult(
-                outcome=RecoveryTerminalOutcome.SUCCESS,
-                reason_code="global_discovery_recovery_completed",
-                retryable=False,
+def _probe(params):
+    engine = create_engine(
+        "sqlite:///" + params["database_path"].replace("\\", "/"), future=True
+    )
+    store = SQLAlchemyRecoveryRunStore(engine=engine, prepared_revoker=_Revoker())
+    outcome = {"call": params["call"]}
+    try:
+        if params["call"] == "heartbeat":
+            store.heartbeat_recovery(
+                dispatch_id=params["dispatch_id"],
+                claim_token=params["stale_token"],
+                observed_at=_aware(params["observed_at"]),
+                requested_expires_at=_aware(params["requested_expires_at"]),
+                active_elapsed_ms=int(params["active_elapsed_ms"]),
                 counts=RecoveryProgressCounts(sources_total=1),
-            ),
-        )
-    outcome["result"] = "UNEXPECTED_SUCCESS"
-except RecoveryDispatchClaimConflict as exc:
-    outcome["result"] = "RecoveryDispatchClaimConflict"
-    outcome["run_id"] = getattr(exc, "run_id", None)
-    outcome["epoch"] = getattr(exc, "epoch", None)
-except Exception as exc:  # noqa: BLE001 - any other type must fail the test
-    outcome["result"] = type(exc).__name__
-    outcome["detail"] = str(exc)
-finally:
-    engine.dispose()
-print(json.dumps(outcome))
+            )
+        else:
+            store.complete_recovery(
+                dispatch_id=params["dispatch_id"],
+                claim_token=params["stale_token"],
+                expected_progress_seq=int(params["progress_seq"]),
+                completed_at=_aware(params["observed_at"]),
+                active_elapsed_ms=int(params["active_elapsed_ms"]),
+                result=RecoveryWorkerResult(
+                    outcome=RecoveryTerminalOutcome.SUCCESS,
+                    reason_code="global_discovery_recovery_completed",
+                    retryable=False,
+                    counts=RecoveryProgressCounts(sources_total=1),
+                ),
+            )
+        outcome["result"] = "UNEXPECTED_SUCCESS"
+    except RecoveryDispatchClaimConflict as exc:
+        outcome["result"] = "RecoveryDispatchClaimConflict"
+        outcome["run_id"] = getattr(exc, "run_id", None)
+        outcome["epoch"] = getattr(exc, "epoch", None)
+    except Exception as exc:  # noqa: BLE001 - any other type must fail the test
+        outcome["result"] = type(exc).__name__
+        outcome["detail"] = str(exc)
+    finally:
+        engine.dispose()
+    return outcome
+
+
+print("stale-token-probe " + json.dumps({"ready": True}), flush=True)
+for request in sys.stdin:
+    print("stale-token-probe " + json.dumps(_probe(json.loads(request))), flush=True)
 """
+
+
+@contextlib.asynccontextmanager
+async def _running_stale_token_probe(
+    runtime: InstalledRuntime,
+) -> AsyncIterator[Callable[[dict[str, Any]], Awaitable[dict[str, Any]]]]:
+    """Import the installed store before the adopting claim starts its lease."""
+    log_path = runtime.root / "stale-token-probe.log"
+    with log_path.open("wb") as log:
+        process = await asyncio.create_subprocess_exec(
+            str(runtime.python),
+            "-I",
+            "-c",
+            _STALE_TOKEN_SCRIPT,
+            cwd=runtime.root,
+            env=runtime.env,
+            stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=log,
+        )
+        assert process.stdin is not None and process.stdout is not None
+        writer, reader = process.stdin, process.stdout
+        prefix = b"stale-token-probe "
+
+        async def receive() -> dict[str, Any]:
+            async with asyncio.timeout(120):
+                while line := await reader.readline():
+                    if line.startswith(prefix):
+                        return json.loads(line.removeprefix(prefix))
+            raise AssertionError(f"Installed stale-token probe stopped. See {log_path}")
+
+        async def check(params: dict[str, Any]) -> dict[str, Any]:
+            writer.write(json.dumps(params).encode("utf-8") + b"\n")
+            await asyncio.wait_for(writer.drain(), timeout=5)
+            return await receive()
+
+        try:
+            assert await receive() == {"ready": True}
+            yield check
+        finally:
+            writer.close()
+            try:
+                await asyncio.wait_for(process.wait(), timeout=5)
+            except TimeoutError:
+                process.kill()
+                await asyncio.wait_for(process.wait(), timeout=5)
 
 
 def _recovery_transition_count(runtime: InstalledRuntime, run_id: str) -> int:
@@ -2812,7 +2861,9 @@ async def test_installed_hard_kill_at_building_is_adopted_charged_and_completes(
     adoption_bound_seconds = 4.0 + 10.0  # installed poll interval + fixed margin
 
     assert not runtime.adoption_poll_signal_file.exists()
-    with _running_server(runtime, mode="adoption-restart") as restarted:
+    async with contextlib.AsyncExitStack() as stack:
+        check_stale_token = await stack.enter_async_context(_running_stale_token_probe(runtime))
+        restarted = stack.enter_context(_running_server(runtime, mode="adoption-restart"))
         try:
             # The submit gate fires AFTER the claim transaction (with the
             # A5R2 crash charge) committed and BEFORE any physical work, so
@@ -2938,16 +2989,7 @@ async def test_installed_hard_kill_at_building_is_adopted_charged_and_completes(
                     "progress_seq": at_gate_seq,
                     **extra,
                 }
-                completed = _run_checked(
-                    [str(runtime.python), "-I", "-c", _STALE_TOKEN_SCRIPT],
-                    cwd=runtime.root,
-                    env={
-                        **runtime.env,
-                        "OKTO_E2E_STALE_TOKEN_PARAMS": json.dumps(params),
-                    },
-                    timeout=120,
-                )
-                outcome = json.loads(completed.stdout.strip().splitlines()[-1])
+                outcome = await check_stale_token(params)
                 assert outcome["result"] == "RecoveryDispatchClaimConflict", outcome
                 after = _stale_surface_snapshot(runtime, run_id)
                 assert after == before

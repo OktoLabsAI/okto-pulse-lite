@@ -4673,6 +4673,7 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_hard_kill_at_building_is_adopted_charged_and_completes": ("M01/M11/A39/A68", "Warm the installed stale-token probe before the adoption lease is acquired. Preserve the native calls, durable snapshot comparisons and single-takeover assertions."),
     "test_baseline:core:tests/test_mcp_permission_registry.py#test_conditional_and_dynamic_tools_match_reviewed_semantic_contract": ("M03/M04/M08/R01/A1-06", "Require the exact approved Ideation evaluation, Refinement completion and Spec validation, start and reopen permission leaves."),
     "test_baseline:community:tests/test_digest_reconciliation_acceptance.py#R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs": ("M01", "Run the pinned bounded operational-log stage from the single Lite checkout."),
     "test_baseline:core:tests/test_mcp_mutation_granular_permissions.py#test_submit_spec_validation_precheck_accepts_canonical_permission": ("M01/A03/A68", "Supply the pinned planning manifest and idempotency key for the existing permission precheck."),
