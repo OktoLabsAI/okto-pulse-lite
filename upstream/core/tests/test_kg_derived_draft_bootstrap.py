@@ -7,6 +7,7 @@ import uuid
 import pytest
 from sqlalchemy import select
 
+from pulse_lite.adapters.sqlalchemy_structured_spec import CommunitySqlAlchemyStructuredSpecStore
 from core.application.processors.deterministic_kg import (
     DeterministicWorker,
     EmittedNode,
@@ -14,12 +15,14 @@ from core.application.processors.deterministic_kg import (
 from core.application.processors.consolidation import (
     ConsolidationProcessor,
 )
+from core.domain.architecture_adoption import ArchitectureAdoptionScope
 from core.domain.enums import (
     IdeationStatus,
     RefinementStatus,
     SpecStatus,
 )
 from core.kg.connectivity_guard import KGNodeConnectivityGuard
+from core.ports.structured_spec import register_structured_spec_store
 from kg_schema_testing import bootstrap_board_graph
 from sqlalchemy_test_models import (
     Board,
@@ -157,7 +160,7 @@ def test_true_orphan_entity_remains_rejected_by_connectivity_guard():
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
     "acceptance_criteria",
-    [[], ["The derived draft remains connected after an AC-only update."]],
+    [[], [{"id": "ac_bootstrap", "text": "The derived draft remains connected after an AC-only update."}]],
     ids=["empty", "acceptance-criteria-only"],
 )
 async def test_refinement_derived_draft_is_acked_without_dead_letter(
@@ -166,6 +169,7 @@ async def test_refinement_derived_draft_is_acked_without_dead_letter(
 ):
     """Exercise the production queue path, including lineage materialization."""
 
+    register_structured_spec_store(CommunitySqlAlchemyStructuredSpecStore())
     token = uuid.uuid4().hex[:10]
     board_id = f"draft-bootstrap-{token}"
     ideation_id = f"ideation-{token}"
@@ -215,6 +219,10 @@ async def test_refinement_derived_draft_is_acked_without_dead_letter(
             integration_requirements=[],
             observability_requirements=[],
             decisions=[],
+            architecture_adoption=ArchitectureAdoptionScope(
+                board_id=board_id, spec_id=spec_id, adopted_in_edition=1,
+                actor_id="owner", inherited_resource_ids=(),
+            ).model_dump(mode="json"),
             status=SpecStatus.DRAFT,
             created_by="owner",
         ))

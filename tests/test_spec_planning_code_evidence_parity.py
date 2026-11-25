@@ -1,5 +1,6 @@
 """U2/UV09/22: native projection integrity survives skips and public writers."""
 from dataclasses import replace
+from datetime import datetime, timedelta, timezone
 
 import pytest
 
@@ -9,10 +10,16 @@ from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 from core.domain.code_traceability import (
     CODE_TRACEABILITY_CONTEXT_COLLECTION_LIMITS,
     CodeInvestigationCurrentnessUnknown, CodeTraceabilityContractError,
-    CodeTraceabilityOmittedContent, CodeTraceabilitySubjectType,
+    CodeTraceabilityOmittedContent, CodeTraceabilitySubjectType, DeliveryContext,
 )
 from core.domain.realm import RealmScope
+from core.services import main as main_services
+from core.services.code_traceability_gate import (
+    CodeTraceabilityGateEvaluator,
+    CodeTraceabilityProjectionService,
+)
 from core.services.main import SpecService, evaluate_code_traceability_transition
+from test_code_traceability_kg_rebuild_e2e import seed_complete_traceability_source
 from test_spec_planning_lint_parity import (
     composition_client, db_factory, current_manifest, _validation_payload, _record_lint,
 )
@@ -72,6 +79,88 @@ async def test_board_traceability_mode_patch_reaches_the_card_start_gate(
     rejected = client.patch(route, json={'settings': {'code_traceability': {'mode': 'off'}}})
     assert rejected.status_code == 422, rejected.text
     assert client.get(route).json()['settings']['code_traceability']['mode'] == 'advisory'
+
+
+@pytest.mark.asyncio
+async def test_board_receipt_policy_patch_reaches_the_card_start_gate(
+    composition_client, db_factory, monkeypatch,
+):
+    client, spec_id, _ = composition_client
+    card_id = 'traceability-receipt-card'
+    captured_at = datetime.now(timezone.utc)
+    evaluation_time = captured_at + timedelta(minutes=15)
+    evaluator = CodeTraceabilityGateEvaluator(clock=lambda: evaluation_time)
+    monkeypatch.setattr(
+        main_services, 'CodeTraceabilityProjectionService',
+        lambda: CodeTraceabilityProjectionService(evaluator=evaluator),
+    )
+    async with db_factory.begin() as db:
+        spec = await db.get(Spec, spec_id)
+        board_id = spec.board_id
+        db.add(Card(
+            id=card_id, board_id=board_id, spec_id=spec_id,
+            title='Task with a resolved implementation target', created_by=USER_ID,
+        ))
+        await db.flush()
+        await seed_complete_traceability_source(
+            db, board_id=board_id, spec_id=spec_id, card_id=card_id,
+            include_parents=False, now=captured_at,
+            link_spec_version=spec.version + 1,
+            delivery_context=DeliveryContext(spec.delivery_context),
+        )
+        spec.version += 1
+
+    route = f'/api/v1/boards/{board_id}'
+    policies = (
+        ('required_current_receipt', 1800, 'single_attestation', 'current', None, False),
+        ('required_current_receipt', 300, 'single_attestation', 'expired',
+         'code_investigation_receipt_expired', True),
+        ('required', 300, 'single_attestation', 'expired',
+         'code_investigation_receipt_expired', False),
+        ('required_current_receipt', 1800, 'corroborated', 'trust_insufficient',
+         'code_investigation_trust_insufficient', True),
+    )
+    for resolution, seconds, trust, currentness, code, blocking in policies:
+        selected = {
+            'mode': 'blocking',
+            'target_resolution': resolution,
+            'preflight_freshness_seconds': seconds,
+            'minimum_trust': trust,
+        }
+        reply = client.patch(route, json={'settings': {'code_traceability': selected}})
+        assert reply.status_code == 200, reply.text
+        saved = reply.json()['settings']['code_traceability']
+        assert selected.items() <= saved.items()
+        readback = client.get(route)
+        assert readback.status_code == 200, readback.text
+        assert readback.json()['settings']['code_traceability'] == saved
+
+        async with db_factory() as db:
+            board, card = await db.get(Board, board_id), await db.get(Card, card_id)
+            assert board.settings['code_traceability'] == saved
+            assert card.status.value == 'not_started'
+            arguments = {
+                'board': board, 'subject': card, 'subject_type': CodeTraceabilitySubjectType.CARD,
+                'from_status': 'not_started', 'to_status': 'in_progress',
+            }
+            result = await evaluate_code_traceability_transition(db, **arguments)
+            assert result.receipt_currentness == {'receipt-1': currentness}
+            assert result.resolution_freshness['target-1']['resolution_id'] == 'resolution-1'
+            assert result.allowed is not blocking
+            assert [item.code for item in result.blockers] == ([code] if code else [])
+            if blocking:
+                assert result.blockers[0].blocking
+                with pytest.raises(CodeTraceabilityContractError) as denied:
+                    await evaluate_code_traceability_transition(db, enforce=True, **arguments)
+                assert denied.value.code == code
+            else:
+                assert (await evaluate_code_traceability_transition(db, enforce=True, **arguments)).allowed
+
+    invalid = client.patch(route, json={'settings': {
+        'code_traceability': {'preflight_freshness_seconds': 59},
+    }})
+    assert invalid.status_code == 422, invalid.text
+    assert client.get(route).json()['settings']['code_traceability'] == saved
 
 
 @pytest.mark.asyncio

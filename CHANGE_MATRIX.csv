@@ -5083,7 +5083,7 @@ files:community:frontend/src/components/board/ChecklistBindingSettings.tsx,commu
 files:community:frontend/src/components/board/ChecklistModeSelector.tsx,community,frontend/src/components/board/ChecklistModeSelector.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx,community,frontend/src/components/board/DefaultBoardConfigPanel.tsx,,MODIFY,M03/M08/R02/K01/A62,Use current authorship and reviewer defaults for new templates and allow the existing actions to wrap on narrow screens.
 files:community:frontend/src/components/board/DesignSystemPanel.tsx,community,frontend/src/components/board/DesignSystemPanel.tsx,,MODIFY,A1-14,Preserve structured tokens and rules when the editor loads a payload containing prose.
-files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx,community,frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx,,MODIFY,M08/R02,Test the updated author-separation controls.
+files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx,community,frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx,,MODIFY,M08/R02,Exercise the updated author-separation controls and Code Traceability receipt settings.
 files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx,community,frontend/src/components/board/__tests__/BoardStageContent.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/board/__tests__/ChecklistBindingSettings.test.tsx,community,frontend/src/components/board/__tests__/ChecklistBindingSettings.test.tsx,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx,community,frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx,,MODIFY,M03/M08/R02,Test current authorship defaults and versioned reviewer settings.
@@ -6447,7 +6447,7 @@ files:community:tests/test_code_evidence_coverage_gate_persistence.py,community,
 files:community:tests/test_code_traceability_diagnostics_cli.py,community,tests/test_code_traceability_diagnostics_cli.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_event_effects.py,community,tests/test_code_traceability_event_effects.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_kg_operational_security.py,community,tests/test_code_traceability_kg_operational_security.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_code_traceability_kg_rebuild_e2e.py,community,tests/test_code_traceability_kg_rebuild_e2e.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_code_traceability_kg_rebuild_e2e.py,community,tests/test_code_traceability_kg_rebuild_e2e.py,,MODIFY,M01/K17,"Seed the retained relational receipt with native capabilities, canonical profiles and content digests."
 files:community:tests/test_code_traceability_kg_rest_authorization.py,community,tests/test_code_traceability_kg_rest_authorization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_code_traceability_persistence.py,community,tests/test_code_traceability_persistence.py,,MODIFY,M01/K09/K17/A1-01,Scan the installed Code Traceability adapter for the unchanged local-acquisition boundary.
 files:community:tests/test_code_traceability_rest.py,community,tests/test_code_traceability_rest.py,,MODIFY,M14/R08/K15/K17/A1-01,Verify native Code Evidence writes with agent credentials and Board membership.
@@ -6997,7 +6997,7 @@ files:community:tests/test_spec_coverage_transport.py,community,tests/test_spec_
 files:community:tests/test_spec_evaluation_reopen_characterization.py,community,tests/test_spec_evaluation_reopen_characterization.py,,MODIFY,M03/M05/M08/K15,Exercise resuming a completed Spec while retaining its own review evidence.
 files:community:tests/test_spec_lineage_design_system_conformance.py,community,tests/test_spec_lineage_design_system_conformance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_lineage_error_contract.py,community,tests/test_spec_lineage_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Preserve the Code Evidence parity cases and exercise Board policy edits through the native Card-start gate.
+files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Preserve the Code Evidence parity cases and verify Board mode and receipt settings through the native Card-start gate.
 files:community:tests/test_spec_planning_critical_context_parity.py,community,tests/test_spec_planning_critical_context_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_dependency_parity.py,community,tests/test_spec_planning_dependency_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.
@@ -9098,10 +9098,10 @@ files:core:tests/test_kg_decision_history_provenance.py,core,tests/test_kg_decis
 files:core:tests/test_kg_decision_history_semantic.py,core,tests/test_kg_decision_history_semantic.py,,MODIFY,M02/M11/R08/K17,Verify that the native semantic cache distinguishes similarity and confidence filters.
 files:core:tests/test_kg_decision_reconciliation_history.py,core,tests/test_kg_decision_reconciliation_history.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_decisions.py,core,tests/test_kg_decisions.py,,MODIFY,M01/K17,Assert the tagged cold-rebuild output for authored Decision history and the absence of narrative Decision sources.
-files:core:tests/test_kg_dedup_nc8.py,core,tests/test_kg_dedup_nc8.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_dedup_nc8.py,core,tests/test_kg_dedup_nc8.py,,MODIFY,M01/K17,Exercise durable Decision history through the real SQLite ledger and pass the deterministic worker's declared Spec links to the graph commit.
 files:core:tests/test_kg_deferred_commit_finalization.py,core,tests/test_kg_deferred_commit_finalization.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_degraded_rematerialization.py,core,tests/test_kg_degraded_rematerialization.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_derived_draft_bootstrap.py,core,tests/test_kg_derived_draft_bootstrap.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_derived_draft_bootstrap.py,core,tests/test_kg_derived_draft_bootstrap.py,,MODIFY,M01/K17,Use the edition's structured Spec store and stable criteria IDs in the retained queue integration.
 files:core:tests/test_kg_deterministic_identity.py,core,tests/test_kg_deterministic_identity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_deterministic_worker.py,core,tests/test_kg_deterministic_worker.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_digest_layer_reconcile_tool.py,core,tests/test_kg_digest_layer_reconcile_tool.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9119,7 +9119,7 @@ files:core:tests/test_kg_fixture_resource_lifetime.py,core,tests/test_kg_fixture
 files:core:tests/test_kg_foundation.py,core,tests/test_kg_foundation.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_global_discovery.py,core,tests/test_kg_global_discovery.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_global_discovery_health.py,core,tests/test_kg_global_discovery_health.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_kg_global_discovery_recovery.py,core,tests/test_kg_global_discovery_recovery.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_global_discovery_recovery.py,core,tests/test_kg_global_discovery_recovery.py,,MODIFY,M01/K17,Read the retained Global Discovery guide from the packaged Core resources.
 files:core:tests/test_kg_global_discovery_reindex.py,core,tests/test_kg_global_discovery_reindex.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_global_discovery_vector_types.py,core,tests/test_kg_global_discovery_vector_types.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_governance.py,core,tests/test_kg_governance.py,,KEEP,DEFAULT KEEP,Baseline preservation

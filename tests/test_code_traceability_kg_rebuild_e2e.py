@@ -30,10 +30,22 @@ from pulse_lite.adapters.sqlalchemy_models import (
 from core.application.processors.consolidation import (
     _run_deterministic_worker,
 )
+from core.domain.code_traceability import (
+    CODE_INVESTIGATION_CANONICALIZATION_PROFILE,
+    CODE_INVESTIGATION_LIMITS_PROFILE,
+    CodeTraceabilitySubjectType,
+    ContextualInvestigationOutcomeV2,
+    DeliveryContext,
+    ObservedWorkspaceStateRef,
+    WorkspaceReproducibilityClaim,
+    code_investigation_observation_sha256_v2,
+    code_investigation_omission_digest,
+)
 from core.kg.rebuild_sources import (
     RebuildSourceEnumerator,
     cognitive_durable_digest_from_rows,
 )
+from core.services.code_investigation import required_capabilities_for_subject
 
 
 NOW = datetime(2026, 8, 9, 18, 0, tzinfo=timezone.utc)
@@ -52,8 +64,24 @@ from core.domain.architecture_adoption import ArchitectureAdoptionScope
 async def seed_complete_traceability_source(
     connection, *, board_id="board-1", spec_id="spec-1", card_id="card-1",
     requirement_id="fr-1", include_parents=True, now=NOW, link_spec_version=1,
+    delivery_context=DeliveryContext.BROWNFIELD,
 ) -> None:
     tables = Base.metadata.tables
+    capabilities = required_capabilities_for_subject(CodeTraceabilitySubjectType.CARD)
+    workspace = ObservedWorkspaceStateRef(
+        declared_revision="revision-1", workspace_state_id="workspace-1",
+        declared_dirty=False, observed_at=now,
+        reproducibility_claim=WorkspaceReproducibilityClaim.COMMITTED,
+        fingerprint_algorithm="sha256", manifest_digest=SHA_A, manifest_entry_count=1,
+    )
+    observation_digest = code_investigation_observation_sha256_v2(
+        source_ref="source-opaque-1", selector_scope_digest=SHA_A,
+        delivery_context=delivery_context,
+        outcome=ContextualInvestigationOutcomeV2.EVIDENCE_APPLICABLE,
+        capabilities=capabilities, source_identity_digest=SHA_A,
+        declared_revision=workspace.declared_revision, workspace_state=workspace,
+        omission_manifest=(),
+    )
     if include_parents:
         await connection.execute(
             tables["boards"].insert(),
@@ -110,11 +138,11 @@ async def seed_complete_traceability_source(
             "subject_version": 1,
             "issued_to_actor_id": "agent-1",
             "source_ref": "source-opaque-1",
-            "required_capabilities": ["file_read", "path_containment"],
+            "required_capabilities": [item.value for item in capabilities],
             "selector_scope_digest": SHA_A,
             "expected_head_generation": 0,
-            "canonicalization_profile": "code-investigation/v1",
-            "limits_profile": "code-investigation-limits/v1",
+            "canonicalization_profile": CODE_INVESTIGATION_CANONICALIZATION_PROFILE,
+            "limits_profile": CODE_INVESTIGATION_LIMITS_PROFILE,
             "challenge_key_id": "challenge-v1",
             "challenge_token_hash": SHA_A,
             "status": "open",
@@ -138,14 +166,14 @@ async def seed_complete_traceability_source(
             "attestor_actor_id": "agent-1",
             "generation": 1,
             "acceptance_status": "accepted",
-            "delivery_context": "brownfield",
+            "delivery_context": delivery_context.value,
             "contextual_outcome": "evidence_applicable",
             "context_contract_version": 2,
-            "capabilities": ["file_read", "path_containment"],
+            "capabilities": [item.value for item in capabilities],
             "source_ref": "source-opaque-1",
             "source_identity_digest": SHA_A,
-            "canonicalization_profile": "code-investigation/v1",
-            "limits_profile": "code-investigation-limits/v1",
+            "canonicalization_profile": CODE_INVESTIGATION_CANONICALIZATION_PROFILE,
+            "limits_profile": CODE_INVESTIGATION_LIMITS_PROFILE,
             "selector_scope_digest": SHA_A,
             "declared_revision": "revision-1",
             "workspace_state_id": "workspace-1",
@@ -155,7 +183,7 @@ async def seed_complete_traceability_source(
             "manifest_digest": SHA_A,
             "manifest_entry_count": 1,
             "omission_manifest": [],
-            "omission_digest": SHA_A,
+            "omission_digest": code_investigation_omission_digest(()),
             "omission_count": 0,
             "tooling": {
                 "tool_id": "external-agent-check",
@@ -165,7 +193,7 @@ async def seed_complete_traceability_source(
             "observed_at": now,
             "received_at": now + timedelta(seconds=1),
             "expires_at": now + timedelta(hours=1),
-            "observation_sha256": SHA_A,
+            "observation_sha256": observation_digest,
             "payload_sha256": SHA_B,
             "idempotency_key": "receipt-idempotency-1",
         },

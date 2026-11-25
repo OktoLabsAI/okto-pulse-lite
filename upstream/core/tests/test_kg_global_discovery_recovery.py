@@ -2410,10 +2410,10 @@ def test_recovery_registry_slot_fails_closed_when_not_composed():
 
 
 def test_workflow_adds_candidate_before_similarity_and_proposal():
-    from pathlib import Path
+    from importlib.resources import files
 
     workflow = (
-        Path(__file__).parents[1] / "src/core/mcp/resources/workflows/kg.md"
+        files("core.mcp").joinpath("resources", "workflows", "kg.md")
     ).read_text(encoding="utf-8")
     block = workflow.split("**Consolidation workflow:**", 1)[1].split("```", 2)[1]
     add_at = block.index("okto_pulse_kg_add_node_candidate")

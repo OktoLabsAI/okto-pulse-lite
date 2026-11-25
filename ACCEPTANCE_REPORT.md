@@ -2268,6 +2268,17 @@ author Off and preserved the Advisory setting. Both selected installed
 cases and 79 Board Settings frontend cases passed. Aggregate A16 remains partial.
 [Installed Code Traceability mode evidence](inventory/r5-board-traceability-mode-verification.json).
 
+Board Settings now has verified coverage of receipt resolution, freshness
+and minimum trust. The installed fixture saves each policy through REST and
+reads it back from a fresh SQLite session before evaluating the same Task and
+receipt. A five-minute policy marks the receipt expired. Requiring a current
+receipt blocks the Card-start gate. Requiring a resolved target preserves the
+expiry diagnostic and permits the Task at that gate. Requiring corroboration
+blocks the same single attestation with the typed trust diagnostic. The API
+returns HTTP 422 for a 59-second value and retains the saved policy. Both
+installed cases and 34 form tests passed. Aggregate A16 remains partial.
+[Receipt policy evidence](inventory/r5-board-traceability-mode-verification.json).
+
 Both installed editions passed 20 Chromium cases in dark mode at 1440 ×
 1000 and 390 × 844. The suite covers the five primary stage views, the
 header and its retained dialogs, and the keyboard theme switch across
@@ -2969,8 +2980,18 @@ Decisions. The retained projection tests now check these authored
 references. All 11 projection and explicit supersedence tests passed.
 The separate graph commit reproductions yielded the same durable replay
 conflict and connectivity rejection on the pinned Core and the candidate.
-Both graph commit cases remain open.
 [Paired Decision projection evidence](inventory/r5-retained-pytest-execution.json).
+
+The retained graph commit tests now use the native SQLite ledger and pass
+the deterministic worker's authored relationship sets to the graph. The
+ledger and graph kept both Decision generations and their original contents.
+Reprocessing the Spec kept the original child counts and emitted no
+duplicates. All 16 cases in the deduplication and supersedence modules passed.
+The derived-draft queue cases exercise the edition adapter and record an
+explicit architecture scope and stable criterion ID. The Global Discovery
+guide test reads the packaged resource. Seven cases passed in the draft
+module and selected guide test.
+[Graph commit and workflow retest evidence](inventory/r5-retained-pytest-execution.json).
 
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding

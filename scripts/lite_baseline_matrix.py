@@ -126,6 +126,10 @@ GATE_TEST_EVIDENCE = {
         f"{DECISION_COVERAGE_TRANSPORT_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"
     ),
     "board_setting:code_traceability.mode": TRACEABILITY_MODE_BOARD_EVIDENCE,
+    **{
+        f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
+        for field in ("target_resolution", "preflight_freshness_seconds", "minimum_trust")
+    },
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
     "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
@@ -3891,7 +3895,9 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
-    ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): ("M08/R02", "Test the updated author-separation controls."),
+    ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): (
+        "M08/R02", "Exercise the updated author-separation controls and Code Traceability receipt settings.",
+    ),
     ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): (
         "M03/M08/R02/K01/A62",
         "Use current authorship and reviewer defaults for new templates and allow the existing actions to wrap on narrow screens.",
@@ -4447,6 +4453,18 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Assert the tagged cold-rebuild output for authored Decision history and the absence of narrative Decision sources.",
     ),
+    "files:core:tests/test_kg_dedup_nc8.py": (
+        "M01/K17",
+        "Exercise durable Decision history through the real SQLite ledger and pass the deterministic worker's declared Spec links to the graph commit.",
+    ),
+    "files:core:tests/test_kg_derived_draft_bootstrap.py": (
+        "M01/K17",
+        "Use the edition's structured Spec store and stable criteria IDs in the retained queue integration.",
+    ),
+    "files:core:tests/test_kg_global_discovery_recovery.py": (
+        "M01/K17",
+        "Read the retained Global Discovery guide from the packaged Core resources.",
+    ),
     "test_baseline:core:tests/test_kg_decisions.py#test_ts9_process_spec_emits_formalized_decisions": (
         "M01/K17",
         "Verify that the tagged projection retains the revoked Decision with its authored reference.",
@@ -4473,7 +4491,11 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "files:community:tests/test_spec_planning_code_evidence_parity.py": (
         "M01/M08",
-        "Preserve the Code Evidence parity cases and exercise Board policy edits through the native Card-start gate.",
+        "Preserve the Code Evidence parity cases and verify Board mode and receipt settings through the native Card-start gate.",
+    ),
+    "files:community:tests/test_code_traceability_kg_rebuild_e2e.py": (
+        "M01/K17",
+        "Seed the retained relational receipt with native capabilities, canonical profiles and content digests.",
     ),
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": (
         "M01/R07",

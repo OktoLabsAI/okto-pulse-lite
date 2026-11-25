@@ -1305,8 +1305,90 @@
         "test_decision_same_title_semantic_change_creates_supersedence_trail": "cognitive_source_replay_conflict",
         "test_kgdet_multi_item_refs_preserve_siblings_on_reprocess": "KG node connectivity guard rejected the commit before graph mutation."
       },
-      "status": "open"
+      "status": "reconciled_in_current_test_fixtures"
     },
-    "scope": "The tagged and installed deterministic workers project the same explicit author references and content, including revoked Decision history. The worker emits no Decision node for narrative context alone. The corrected tests cover only this projection behavior and the explicit supersedence contract. The separate graph commit failures remain open."
+    "scope": "The tagged and installed deterministic workers project the same explicit author references and content, including revoked Decision history. The worker emits no Decision node for narrative context alone. The paired projection and the subsequent graph commit retests are recorded separately."
+  },
+  "core_kg_native_ledger_and_workflow_retests": {
+    "previous_source_commit": "0458d1d20526a5d97c8c2a5792127e8300b6fcfa",
+    "core_kg_dedup": {
+      "matching_tagged_failure_evidence": "decision_projection_history_retests.tagged_dedup_reproduction",
+      "selected_retest": {
+        "junit_sha256": "b6d5b1963aee875b733d61094a0acee5d73948be3c9be7a4634644c1376d231d",
+        "results": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_dedup_nc8.py": 2
+        }
+      },
+      "module_retest": {
+        "junit_sha256": "5fbe53d440336190f62fb0de3f6644a460675fa4f2b8730ba76e25390e12441b",
+        "results": {
+          "tests": 16,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_dedup_nc8.py": 12,
+          "upstream/core/tests/test_kg_nc8_supersede_trail.py": 4
+        }
+      },
+      "tested_source_sha256_lf": {
+        "upstream/core/tests/test_kg_dedup_nc8.py": "dfb4e2f6e4b4d5568af1d53585d52c505a1da38d6f4f350eedb9a704b5f7f0cb",
+        "upstream/core/tests/test_kg_nc8_supersede_trail.py": "6def4730a73a7b71ca69ccff4bb88ec229d5caa382c3763bca40bf7185606490"
+      },
+      "assertions": [
+        "The native SQLite ledger enumerates both Decision generations with the same identities and contents as the committed graph.",
+        "The worker inputs carry stable requirement and criterion IDs and the native active-set declarations.",
+        "The same authored children remain present without duplicates after a second consolidation."
+      ]
+    },
+    "derived_draft_and_workflow": {
+      "reproduced": {
+        "junit_sha256": "0de2c754781bdd70fb87b43c38fc312638c65b744b4da069ee989e6ee5b03b6b",
+        "results": {
+          "tests": 3,
+          "failures": 3,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_derived_draft_bootstrap.py": 2,
+          "upstream/core/tests/test_kg_global_discovery_recovery.py": 1
+        },
+        "failed_cases": [
+          "test_refinement_derived_draft_is_acked_without_dead_letter[empty]",
+          "test_refinement_derived_draft_is_acked_without_dead_letter[acceptance-criteria-only]",
+          "test_workflow_adds_candidate_before_similarity_and_proposal"
+        ]
+      },
+      "module_retest": {
+        "junit_sha256": "94937ff9e00be0841d3fb3b829631477e28e8674bffd2f6d2a4a20fdd9fdda1a",
+        "results": {
+          "tests": 7,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "cases_by_file": {
+          "upstream/core/tests/test_kg_derived_draft_bootstrap.py": 6,
+          "upstream/core/tests/test_kg_global_discovery_recovery.py": 1
+        }
+      },
+      "tested_source_sha256_lf": {
+        "upstream/core/tests/test_kg_derived_draft_bootstrap.py": "3fa03a99b8e872d0618961e82dfd7b943211fec992a20de4a4705eca0046ec8c",
+        "upstream/core/tests/test_kg_global_discovery_recovery.py": "cc9e7365da76a21d2e4028f0c8a367fc13baba139e920a13e369baaf47079113"
+      },
+      "assertions": [
+        "Empty and criterion-only derived draft Specs are acknowledged by the production queue and leave no dead letter.",
+        "The packaged Core guide orders candidate addition before similarity lookup and proposal."
+      ]
+    },
+    "scope": "Retained test composition and worker resource lookup. Application code is identical to the prior wheel."
   }
 }

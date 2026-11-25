@@ -375,6 +375,31 @@ describe('BoardSettingsForm — agent-mediated Code Traceability', () => {
       'Missing requirements selected by the Code Evidence, Technical Anchor and attestation sub-policies become blockers',
     );
   });
+  it('edits receipt resolution, freshness in minutes and minimum trust', () => {
+    const onChange = vi.fn();
+    render(<BoardSettingsForm settings={baseSettings} onChange={onChange} />);
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Target resolution receipt requirement' }), {
+      target: { value: 'required_current_receipt' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith({
+      code_traceability: expect.objectContaining({ target_resolution: 'required_current_receipt' }),
+    });
+
+    fireEvent.change(screen.getByRole('spinbutton', { name: 'Receipt freshness in minutes' }), {
+      target: { value: '5' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith({
+      code_traceability: expect.objectContaining({ preflight_freshness_seconds: 300 }),
+    });
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Minimum receipt trust' }), {
+      target: { value: 'corroborated' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith({
+      code_traceability: expect.objectContaining({ minimum_trust: 'corroborated' }),
+    });
+  });
   it.each([null, 'off'])('refuses incompatible Delivery Evidence %j without a write', (mode) => {
     const onChange = vi.fn();
     render(<BoardSettingsForm

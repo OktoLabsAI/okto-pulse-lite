@@ -1257,8 +1257,8 @@
       "authority": "M01/M08",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "1b263778a77b327adf7fdbfae1f2a43464e80ed0",
-      "candidate_blob": "2cdb803589fb65b9afd42b45148ec4391dde92da",
-      "review": "Preserve the Code Evidence parity cases and exercise Board policy edits through the native Card-start gate.",
+      "candidate_blob": "93106dba77591e53127d70e366a30166b34921a2",
+      "review": "Preserve the Code Evidence parity cases and verify Board mode and receipt settings through the native Card-start gate.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
@@ -1380,6 +1380,61 @@
       "baseline_blob": "4f9f5a74290eb7e98850b42e830c7847fdbdf51c",
       "candidate_blob": "5082bc895c0bf7c0e333648b5c3ce4a53520a216",
       "review": "Assert the tagged cold-rebuild output for authored Decision history and the absence of narrative Decision sources.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "candidate_path": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+      "authority": "M08/R02",
+      "observed": "changed",
+      "baseline_blob": "64e0781bff0de758edd770fab7f0d3e6e0e68ee5",
+      "candidate_blob": "c7018b707acd0a58dc912e4d80ad9a976846c8e8",
+      "review": "Exercise the updated author-separation controls and Code Traceability receipt settings.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:community:tests/test_code_traceability_kg_rebuild_e2e.py",
+      "candidate_path": "tests/test_code_traceability_kg_rebuild_e2e.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "a145fab51bb19db61b653a9aa37c08c2b6b0bac0",
+      "candidate_blob": "5779e8cd7c59511140d16f7276764871c7fe639e",
+      "review": "Seed the retained relational receipt with native capabilities, canonical profiles and content digests.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_dedup_nc8.py",
+      "candidate_path": "upstream/core/tests/test_kg_dedup_nc8.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "f8327ff24ad4fe2adde7f316a6c11ee0f2a74347",
+      "candidate_blob": "4f7a018d926969af5676d41db97acbb10b0f60dd",
+      "review": "Exercise durable Decision history through the real SQLite ledger and pass the deterministic worker's declared Spec links to the graph commit.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_derived_draft_bootstrap.py",
+      "candidate_path": "upstream/core/tests/test_kg_derived_draft_bootstrap.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "5c17bd40895c5d3f81e7a2246f641977723d8418",
+      "candidate_blob": "ce6419adb705d89caa26ec2e2f9e3afe03cc9cd2",
+      "review": "Use the edition's structured Spec store and stable criteria IDs in the retained queue integration.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_kg_global_discovery_recovery.py",
+      "candidate_path": "upstream/core/tests/test_kg_global_discovery_recovery.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "c831c28d72abeac56b01fa59dd7149492721e968",
+      "candidate_blob": "d2fcd263e7741331208a1381e86165c6b4a750e4",
+      "review": "Read the retained Global Discovery guide from the packaged Core resources.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     }

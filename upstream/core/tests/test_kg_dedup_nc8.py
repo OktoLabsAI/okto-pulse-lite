@@ -203,6 +203,7 @@ async def _drive_one_session(
             agent_id=agent_id,
             db=db,
         )
+        await db.commit()
     return commit
 
 
@@ -243,7 +244,7 @@ def _kgdet_spec_payload(spec_id: str) -> dict:
                 "given": "A spec has active decisions",
                 "when": "The deterministic worker runs",
                 "then": "Decision nodes are produced",
-                "linked_criteria": ["Decision count equals source count."],
+                "linked_criteria": ["ac_decisions"],
             },
             {
                 "id": "ts_reprocess",
@@ -251,7 +252,7 @@ def _kgdet_spec_payload(spec_id: str) -> dict:
                 "given": "The same spec was already committed",
                 "when": "It is processed again",
                 "then": "Counts remain stable",
-                "linked_criteria": ["Reprocessing keeps stable counts."],
+                "linked_criteria": ["ac_idempotent"],
             },
         ],
         "api_contracts": [
@@ -260,14 +261,14 @@ def _kgdet_spec_payload(spec_id: str) -> dict:
                 "method": "COMPONENT",
                 "path": "_spec_to_dict",
                 "description": "Serialize structured decisions.",
-                "linked_requirements": ["Import active formal decisions."],
+                "linked_requirements": ["fr_decisions"],
             },
             {
                 "id": "api_worker",
                 "method": "COMPONENT",
                 "path": "DeterministicWorker.process_spec",
                 "description": "Emit granular source refs.",
-                "linked_requirements": ["Preserve repeatable spec siblings."],
+                "linked_requirements": ["fr_siblings"],
             },
         ],
         "decisions": [
@@ -276,14 +277,14 @@ def _kgdet_spec_payload(spec_id: str) -> dict:
                 "title": "Use granular source refs",
                 "rationale": "Commit dedup uses source_artifact_ref as natural identity.",
                 "status": "active",
-                "linked_requirements": ["1"],
+                "linked_requirements": ["fr_siblings"],
             },
             {
                 "id": "dec_no_cognitive_closeout",
                 "title": "Validate without cognitive closeout",
                 "rationale": "Layer 1 must import structured data independently.",
                 "status": "active",
-                "linked_requirements": ["0"],
+                "linked_requirements": ["fr_decisions"],
             },
         ],
     }
@@ -340,6 +341,15 @@ async def _drive_spec_worker_session(
         ),
         agent_id=agent_id,
         db=None,
+        force_reprocess=True,
+        spec_lineage_parent_intent=worker_result.spec_lineage_parent_intent,
+        relational_projection_candidate_ids=frozenset(
+            worker_result.relational_projection_candidate_ids
+        ),
+        relational_projection_active_set_intents=(
+            worker_result.relational_projection_active_set_intents
+        ),
+        reference_findings=worker_result.reference_findings,
     )
     for edge in worker_result.edges:
         await add_edge_candidate(
@@ -369,6 +379,7 @@ async def _drive_spec_worker_session(
         ProposeReconciliationRequest(session_id=begin.session_id),
         agent_id=agent_id,
         db=None,
+        force_reprocess=True,
     )
     async with session_factory() as db:
         return await commit_consolidation(
@@ -687,8 +698,19 @@ async def test_decision_same_title_semantic_change_creates_supersedence_trail(
     monkeypatch,
 ):
     """A source ref is lineage identity, never permission to rewrite history."""
+    from core.infra.database import get_engine
+    from core.ports.kg_cognitive_source import register_cognitive_source_store
+    from pulse_lite.adapters.sqlalchemy_base import Base
+    from pulse_lite.adapters.sqlalchemy_kg_cognitive_source import (
+        CommunitySqlAlchemyCognitiveSourceStore,
+    )
+
     session_factory, board_id, spec_id = await _bootstrap_test_board(monkeypatch)
     decision_ref = f"spec:{spec_id}:decision:dec_1"
+    async with get_engine().begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    ledger = CommunitySqlAlchemyCognitiveSourceStore(session_factory)
+    register_cognitive_source_store(ledger)
 
     first = await _drive_one_session(
         session_factory,
@@ -717,6 +739,14 @@ async def test_decision_same_title_semantic_change_creates_supersedence_trail(
     assert lineage["nodes"][0][2] == "Kafka is the approved broker."
     assert lineage["nodes"][1][2] == ("RabbitMQ replaces Kafka as the approved broker.")
     assert lineage["supersedes_edges"] == 1
+    durable_heads = sorted(
+        await ledger.enumerate_latest_verified(board_id),
+        key=lambda record: record.generation,
+    )
+    assert [
+        (record.node_id, record.generation, record.payload["content"])
+        for record in durable_heads
+    ] == [(row[0], row[3], row[2]) for row in lineage["nodes"]]
 
 
 # ---------------------------------------------------------------------------

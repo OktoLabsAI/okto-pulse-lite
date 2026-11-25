@@ -93,5 +93,109 @@
       "legacy_skip_flags": "decision_verification_plan_incomplete: decision-active: decision_verification_required",
       "valid_plan": true
     }
+  },
+  "receipt_policy_verification": {
+    "runtime_source_commit": "33572a3aeb595c61d6968c381625f877ed333850",
+    "wheel_sha256": "4fcf96aa06e4193780a6ff31649d856d7a040f9b4c5fc8c8eef75b05a93b1b65",
+    "installed_members_verified": 1486,
+    "scope": "Existing Board Settings form and REST PATCH/GET, fresh SQLite sessions and the native Card-start gate consuming the same persisted receipt. The evaluator uses a fixed clock offset from capture. The full Card transition and restart for these three receipt settings remain outside this probe.",
+    "settings": [
+      "target_resolution",
+      "preflight_freshness_seconds",
+      "minimum_trust"
+    ],
+    "policy_trials": [
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 1800,
+        "minimum_trust": "single_attestation",
+        "receipt": "current",
+        "allowed": true
+      },
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "receipt": "expired",
+        "allowed": false,
+        "diagnostic": "code_investigation_receipt_expired"
+      },
+      {
+        "resolution": "required",
+        "freshness_seconds": 300,
+        "minimum_trust": "single_attestation",
+        "receipt": "expired",
+        "allowed": true,
+        "diagnostic": "code_investigation_receipt_expired"
+      },
+      {
+        "resolution": "required_current_receipt",
+        "freshness_seconds": 1800,
+        "minimum_trust": "corroborated",
+        "receipt": "trust_insufficient",
+        "allowed": false,
+        "diagnostic": "code_investigation_trust_insufficient"
+      }
+    ],
+    "below_minimum_freshness": {
+      "input": 59,
+      "status": 422,
+      "preserves_stored_settings": true
+    },
+    "source_tests": {
+      "junit_sha256": "ce427403dfe0bce96538aa30e4761b1defce1da047eb10420f6c3c3211c7bb32",
+      "results": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_file": {
+        "tests/test_spec_planning_code_evidence_parity.py": 1
+      }
+    },
+    "receipt_seed_regression": {
+      "junit_sha256": "b61f8ac9fc00e3a771fcc464dcd08408b0eed207e880cc52ed0174c56a402722",
+      "results": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_file": {
+        "tests/test_code_traceability_kg_rebuild_e2e.py": 6
+      }
+    },
+    "installed_tests": {
+      "junit_sha256": "26acc9174163890a9dd23770cf525c3946c69e8a025672c07bcfe9b9ee613f7e",
+      "results": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "cases_by_file": {
+        "tests/test_spec_planning_code_evidence_parity.py": 2
+      },
+      "selected_tests": {
+        "tests/test_spec_planning_code_evidence_parity.py": [
+          "test_board_traceability_mode_patch_reaches_the_card_start_gate",
+          "test_board_receipt_policy_patch_reaches_the_card_start_gate"
+        ]
+      },
+      "source_sha256_lf": {
+        "tests/test_spec_planning_code_evidence_parity.py": "0179b45e4dbf1aa55348913b355eabfbb7404c97491868a54b47e0b2d09678f7",
+        "tests/test_code_traceability_kg_rebuild_e2e.py": "fe8d399dfa483d5d80dead0f6359f90b0852ee488ad8cc3450d6f047f0cc75aa"
+      },
+      "measurement_sha256": "a4f342f8ab6129f8275bcf7f927f03611579be0c5935503830a58e9734f98763"
+    },
+    "frontend": {
+      "passed": 34,
+      "case": "BoardSettingsForm — agent-mediated Code Traceability edits receipt resolution, freshness in minutes and minimum trust",
+      "report_sha256": "a8334208dbfc8fa413f18289c92b3169b34395141e008f0461732a42f6f5c514",
+      "test_source_sha256_lf": {
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": "714bda0fe4d6b387b6ccc386cf7b4766579ad536c728b293a80e1052ba07944a"
+      }
+    }
   }
 }
