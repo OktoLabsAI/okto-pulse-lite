@@ -12,6 +12,7 @@ from core.domain.requirement_lint import external_requirement_lint_rule_capacity
 from core.mcp import server as native_mcp
 from core.ports.quality_assessment import register_quality_assessment_preflight_reader
 from core.telemetry.publish_health import HEALTH_DISABLED, PUBLISH_HEALTH_FIELDS
+from pulse_lite.adapters.sqlalchemy_database import configure_community_database
 from pulse_lite.adapters.sqlalchemy_models import ActivityLog, Ideation, QualityAssessmentReceiptRow, Spec
 from pulse_lite.adapters.sqlalchemy_quality_assessment import CommunitySqlAlchemyQualityAssessmentPreflightReader
 from pulse_lite.adapters.storage import CommunityFileSystemStorage
@@ -269,13 +270,17 @@ async def test_publish_health_uses_the_edition_route_and_the_same_local_projecti
     monkeypatch.setattr(native_mcp, "get_settings", lambda: settings)
     agent = SimpleNamespace(id="reader", name="Reader", permissions=("metrics.publish_health.read",))
     monkeypatch.setattr(native_mcp, "_get_authenticated_agent", AsyncMock(return_value=agent))
-    app = create_app(
-        settings, LocalAuthProvider(), CommunityFileSystemStorage(str(tmp_path / "storage")),
-        edition_routers=(metrics.router,),
-    )
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest:
-        response = await rest.get("/api/v1/metrics/publish-health")
-    assert response.status_code == 200, response.text
-    native = json.loads(await native_mcp.okto_pulse_get_publish_health.fn())
+    runtime = configure_community_database(settings.database_url)
+    try:
+        app = create_app(
+            settings, LocalAuthProvider(), CommunityFileSystemStorage(str(tmp_path / "storage")),
+            edition_routers=(metrics.router,),
+        )
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as rest:
+            response = await rest.get("/api/v1/metrics/publish-health")
+        assert response.status_code == 200, response.text
+        native = json.loads(await native_mcp.okto_pulse_get_publish_health.fn())
+    finally:
+        await runtime.engine.dispose()
     assert response.json() == native and native["status"] == HEALTH_DISABLED
     assert set(native) == set(PUBLISH_HEALTH_FIELDS)

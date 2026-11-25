@@ -22,12 +22,12 @@ Executable guideline findings are a separate evidence family governed by
 |---|---|---|---|
 | Ideation | `ambiguity` | REST/MCP ambiguity command | `evaluating` |
 | Refinement | `ambiguity` | REST/MCP ambiguity command | `review`, `approved` |
-| Spec | `requirement_lint` | REST/MCP external agent command | `approved` |
+| Spec | `requirement_lint` | REST/MCP external agent command | `review`, `approved` |
 
 The live Spec Validation transaction remains authoritative and writes the
 Spec's validation history. Use the Validation surface for those results.
-Requirement Lint is independently recorded by the agent at `approved`;
-Core and Community never inspect a local repository or run internal cognition.
+The agent independently records Requirement Lint while the Spec is in
+`review` or `approved`. Pulse validates and records the submitted assessment.
 
 ## Mandatory pre-flight for a write
 

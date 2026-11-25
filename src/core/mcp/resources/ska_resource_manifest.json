@@ -42,7 +42,7 @@
     ],
     "source": "okto_pulse/core/mcp/agent_instructions.md"
   },
-  "manifest_sha256": "9534c567662c090661c33bec5c2b6d7ba21f974bb22b2e70b96d03b25b162f47",
+  "manifest_sha256": "9c22d737ad4122c927ab0a80d51a2a042c852d807fb69a5cae788b35a68e80ee",
   "manifest_version": "agent-resources/v2",
   "resource_count": 22,
   "resources": [
@@ -93,7 +93,7 @@
       "uri": "okto-pulse://reference/destructive_ops"
     },
     {
-      "content_sha256": "e0ab1e82e79d1c808772d3a21aad4bbb1d2006be54ef3326b52418ba3a1b938a",
+      "content_sha256": "41237986699d3f1d3d2e3c83e65181d92544cd0b3ef4da56e464afccb4fb45e5",
       "cross_links": [
         "okto-pulse://reference/card_types",
         "okto-pulse://reference/code-traceability",
@@ -171,7 +171,7 @@
       "uri": "okto-pulse://reference/projection-profiles"
     },
     {
-      "content_sha256": "c93d572ad00e40cb499060565fd27682b4e1165d11034cc5800a4b96a7e243e2",
+      "content_sha256": "191127366d2138a7caf259ae720d53e7350746defaf515d99f8d25ec0f2b7c17",
       "cross_links": [
         "okto-pulse://reference/errors",
         "okto-pulse://reference/policy-compliance",
@@ -266,7 +266,7 @@
       "uri": "okto-pulse://reference/tool-docs/guideline"
     },
     {
-      "content_sha256": "44fc75d4d9fc1ac3659a20f3a73578a5750bb513c9eef12da56b38cab039950a",
+      "content_sha256": "dff1e5a4c90a3a2df1f94095865c5b021adc713d0e048593924d0cdd4d088548",
       "cross_links": [
         "okto-pulse://reference/quality-assessments"
       ],

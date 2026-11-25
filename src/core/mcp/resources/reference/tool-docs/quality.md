@@ -17,8 +17,8 @@ Supported assessment kinds are:
 
 - Ideation: `ambiguity`
 - Refinement: `ambiguity`
-- Spec: externally recorded `requirement_lint` at `approved`. Native Spec
-  Validation history is read through the Validation surface.
+- Spec: externally recorded `requirement_lint` in `review` or `approved`. Read
+  native Spec Validation history through the Validation surface.
 
 Each lifecycle edition has at most one current head. Product flows use
 `lifecycle_state`: `current` or `previous`. Returning the subject to `draft`
@@ -189,10 +189,11 @@ Permissions:
 
 ## `okto_pulse_get_requirement_lint_preflight`
 
-Read the approved Spec's edition-pinned Requirement Lint anchors, ruleset
-identity, and submission fence. This tool never analyzes repository content
-and never opens a writable unit of work. After a Current result exists, its
-ruleset remains pinned until the Spec returns to Draft.
+Read the edition-pinned Requirement Lint anchors, ruleset identity, and
+submission fence for a Spec in `review` or `approved`. This tool reads stored
+projection data without analyzing repository content or opening a writable unit
+of work. After a Current result exists, its ruleset remains pinned until the
+Spec returns to Draft.
 
 Args:
     board_id: Board ID

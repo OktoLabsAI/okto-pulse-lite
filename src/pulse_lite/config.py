@@ -261,7 +261,7 @@ class CommunitySettings(CoreSettings, BaseSettings):
             self.upload_dir = str(data_path / "uploads")
         if not self.metrics_dir:
             self.metrics_dir = str(data_path / "metrics")
-        if not self.kg_base_dir:
+        if not self.kg_base_dir or self.kg_base_dir == "~/.okto-pulse":
             self.kg_base_dir = str(data_path)
         else:
             self.kg_base_dir = str(Path(self.kg_base_dir).expanduser().resolve())
