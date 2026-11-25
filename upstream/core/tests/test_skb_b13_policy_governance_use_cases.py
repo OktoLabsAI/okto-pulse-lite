@@ -1248,7 +1248,7 @@ async def test_import_export_capabilities_fail_before_uow_access(
             actor=ActorContext(
                 "agent-1",
                 "rest",
-                permissions=(REVISIONS_CREATE, METRICS_AUTHOR),
+                permissions=(REVISIONS_CREATE, METRICS_AUTHOR, *HISTORICAL_AUTHORITIES),
             ),
             uow=uow,
         )
