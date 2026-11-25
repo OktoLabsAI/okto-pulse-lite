@@ -3280,6 +3280,35 @@ The source audit on the tested Lite tree classified all 63 modifications
 and six additions across the retained 736 original frontend paths.
 [Flow Health policy evidence](inventory/r5-flow-health-policy-verification.json).
 
+The pinned source comparison records a digest for each of the 740 KEEP
+declarations in 28 changed frontend modules. It adds the first evidence
+link for 739 entries. CI replays the comparison against the pinned and
+candidate Git blobs and checks the links against the inventory. This
+evidence covers declaration syntax, export sources and binding kinds.
+The desktop and mobile comparisons and functional scenarios continue to
+provide rendered and behavioral evidence.
+[UI declaration proof](inventory/r5-ui-declaration-source-evidence.json).
+
+The Community architecture adoption and knowledge propagation selection
+passed 20 cases across eight pinned declarations. It verified the saved
+selection for classification, coverage and Card context, exact exclusion
+of unknown selections, reference and snapshot timing, explicit drop and
+unavailable-source behavior. The inventory now has 64 pinned test
+declarations without passing evidence.
+[Architecture and knowledge recheck](inventory/r5-retained-pytest-rechecks.json).
+
+The installed framework replay exercised the eight GET and HEAD methods
+for Swagger UI, its OAuth redirect, ReDoc and OpenAPI in both editions.
+The replay used the FastAPI, Starlette and HTTPX versions pinned in both
+locks. Each method returned HTTP 200. HEAD preserved the response metadata
+and returned an empty body. OpenAPI and the documentation targets matched
+the assembled application in each edition. The inventory now links
+evidence to every registered REST method. Across all inventories, 707
+entries still lack an evidence link.
+[Installed REST contract](inventory/r5-a92-installed-rest-contract.json).
+
+
+
 
 On the current candidate, collection selected 7,945 Community cases and
 15,819 Core cases under the CI marker filter. The CI command now invokes

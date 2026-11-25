@@ -105,6 +105,11 @@ unreviewed namespace changes and stale file reviews. The frontend check uses
 the locked TypeScript compiler to compare named KEEP declarations within
 changed modules. Its scope includes exports, overload order and variable
 binding kind.
+The check also replays the checked-in per-declaration digests. To regenerate
+them after an authorized source change, run
+`node scripts/verify_lite_ui_declarations.mjs HEAD --write-evidence <file>`
+from the same locked TypeScript environment.
+[Declaration source evidence](inventory/r5-ui-declaration-source-evidence.json).
 
 The source census replay uses Python 3.13.1 and the UI census uses TypeScript
 5.6.3 from the frontend lock. The Python AST printer varies the formatting of

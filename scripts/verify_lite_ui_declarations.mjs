@@ -1,15 +1,21 @@
 /** Reject changes to KEEP declarations in changed pinned frontend modules. */
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { declarationSignature, topLevelSymbols } from './lite_ui_symbols.mjs';
 
-const [requestedCandidate = 'HEAD'] = process.argv.slice(2);
+const [requestedCandidate = 'HEAD', option, output, ...extra] = process.argv.slice(2);
+if (extra.length || (option !== undefined && (option !== '--write-evidence' || !output))) {
+  throw new Error('Usage: node scripts/verify_lite_ui_declarations.mjs [candidate [--write-evidence path]]');
+}
 const root = fileURLToPath(new URL('..', import.meta.url));
 const ts = createRequire(new URL('../frontend/package.json', import.meta.url))('typescript');
 const printer = ts.createPrinter({ removeComments: true });
 const baselineRef = 'refs/tags/upstream/community/v0.4.3';
 const sourcePath = /\.(?:[cm]?[jt]s|[jt]sx)$/;
+const evidencePath = 'inventory/r5-ui-declaration-source-evidence.json';
 
 function git(...args) {
   return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
@@ -57,6 +63,7 @@ if (baseline !== captures.baseline_commit) {
 const coverage = JSON.parse(git('show', `${candidate}:inventory/feature-preservation-coverage.json`)).surfaces;
 const candidateFiles = sources(candidate);
 const differences = [];
+const files = {};
 let checkedFiles = 0;
 let checkedDeclarations = 0;
 
@@ -65,6 +72,10 @@ for (const [path, blob] of sources(baseline)) {
   if (blob === currentBlob) continue;
   const original = declarations(path, blob);
   const current = currentBlob ? declarations(path, currentBlob) : new Map();
+  const matched = {};
+  const record = ({ id, signature }) => {
+    matched[id] = createHash('sha256').update(signature).digest('hex');
+  };
   let checkedFile = false;
   for (const [key, group] of original) {
     const kept = group.filter(({ id }) => {
@@ -81,17 +92,26 @@ for (const [path, blob] of sources(baseline)) {
       // name when the whole original group is classified KEEP.
       if (JSON.stringify(signatures) !== JSON.stringify(kept.map(item => item.signature))) {
         differences.push(...kept.map(item => item.id));
+      } else {
+        kept.forEach(record);
       }
     } else {
       let from = 0;
       for (const item of kept) {
         const next = signatures.indexOf(item.signature, from);
-        if (next < 0) differences.push(item.id);
-        else from = next + 1;
+        if (next < 0) {
+          differences.push(item.id);
+        } else {
+          record(item);
+          from = next + 1;
+        }
       }
     }
   }
   checkedFiles += Number(checkedFile);
+  if (checkedFile) {
+    files[path] = { baseline_blob: blob, candidate_blob: currentBlob, declarations: matched };
+  }
 }
 
 console.log(JSON.stringify({
@@ -100,4 +120,21 @@ console.log(JSON.stringify({
 if (differences.length) {
   console.error(`Changed or missing UI declarations classified KEEP: ${differences.length}`);
   process.exitCode = 1;
+} else {
+  const evidence = {
+    baseline,
+    typescript: ts.version,
+    checked_files: checkedFiles,
+    checked_declarations: checkedDeclarations,
+    scope: 'Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.',
+    files,
+  };
+  if (output) {
+    writeFileSync(output, JSON.stringify(evidence, null, 2) + '\n', 'utf8');
+  } else if (git('ls-tree', candidate, '--', evidencePath).trim()) {
+    const recorded = JSON.parse(git('show', `${candidate}:${evidencePath}`));
+    if (JSON.stringify(recorded) !== JSON.stringify(evidence)) {
+      throw new Error('The recorded UI declaration evidence differs from the pinned source comparison');
+    }
+  }
 }

@@ -59,6 +59,8 @@ HIDDEN_APPLICATION_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-re
 PINNED_ACCEPTANCE_EVIDENCE = INVENTORY / "r5-pinned-acceptance-execution.json"
 PINNED_ACCEPTANCE_SOURCE_FILES = {"tests/acceptance_v043.py", "tests/task_delivery_scenario_runner.py"}
 PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
+UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
+FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 
 
 def indexed_csv(root: Path, path: Path) -> dict[str, dict]:
@@ -142,6 +144,37 @@ def verify_rest_contracts(routes: dict[str, dict], openapi: dict) -> dict:
     }
 
 
+def verify_framework_http_replay(root: Path, entries: dict) -> int:
+    report = json.loads((root / FRAMEWORK_HTTP_EVIDENCE).read_bytes())
+    replay = report["framework_http_replay"]
+    expected = {
+        f"{method}:{path}": handler for path, handler in FRAMEWORK_HTTP_HANDLERS.items()
+        for method in ("GET", "HEAD")
+    }
+    require_fields("Installed framework registrations", report, {"framework_registrations": expected})
+    same_ids("Framework HTTP replay editions", ("baseline", "lite"), replay["editions"])
+    for edition, observation in replay["editions"].items():
+        responses = observation["routes"]
+        same_ids(f"Framework HTTP replay for {edition}", expected, responses)
+        for path in FRAMEWORK_HTTP_HANDLERS:
+            get, head = (responses[f"{method}:{path}"] for method in ("GET", "HEAD"))
+            media = "application/json" if path == "/openapi.json" else "text/html"
+            expected_response = {"handler": FRAMEWORK_HTTP_HANDLERS[path], "status": 200, "content_type": media}
+            require_fields(f"{edition} GET {path}", get, expected_response)
+            require_fields(f"{edition} HEAD {path}", head, {
+                **expected_response, "content_length": get["body_size"], "body_size": 0,
+                "body_sha256": sha256(b"").hexdigest(),
+            })
+            if get["content_length"] != get["body_size"] or get["body_size"] < 1:
+                raise ValueError(f"Invalid GET body size for {edition} {path}")
+    links = {
+        identity for identity, entry in entries.items() if identity.startswith("api_routes:dependency:")
+        and FRAMEWORK_HTTP_EVIDENCE.as_posix() in entry["evidence"]
+    }
+    same_ids("Framework HTTP replay links", (f"api_routes:dependency:{key}" for key in expected), links)
+    return len(links)
+
+
 def json_pointer(document, pointer: str):
     if not pointer.startswith("/"):
         raise ValueError(f"Expected a JSON pointer, received {pointer!r}")
@@ -190,6 +223,36 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         if hashes[capture] != json_pointer(source, entry["sha256_pointer"]):
             raise ValueError(f"Baseline UI screenshot checksum disagrees with its report: {capture}")
     return {"ui_baseline_capture_bindings": len(entries), "ui_baseline_capture_files": len(hashes)}
+
+
+def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
+    report = json.loads((root / UI_DECLARATION_EVIDENCE).read_bytes())
+    lock = json.loads((root / "frontend/package-lock.json").read_bytes())
+    files = report["files"]
+    require_fields("UI declaration source evidence", report, {
+        "baseline": BASELINES["community"][1],
+        "typescript": lock["packages"]["node_modules/typescript"]["version"],
+        "checked_files": len(files),
+    })
+    identities = set()
+    for path, file in files.items():
+        baseline_blob = file["baseline_blob"]
+        candidate_blob = file["candidate_blob"]
+        declarations = file["declarations"]
+        if not declarations or baseline_blob == candidate_blob or not all(
+            re.fullmatch(r"[0-9a-f]{40}", blob) for blob in (baseline_blob, candidate_blob)
+        ):
+            raise ValueError(f"Invalid changed UI source comparison for {path}")
+        for identity, digest in declarations.items():
+            if identity in identities or identity not in ui or not re.fullmatch(r"[0-9a-f]{64}", digest):
+                raise ValueError(f"Invalid UI declaration source witness for {identity}")
+            require_fields(identity, ui[identity], {"path": path, "git_blob": baseline_blob})
+            require_fields(identity, entries[identity], {"disposition": "KEEP"})
+            identities.add(identity)
+    require_fields("UI declaration source evidence", report, {"checked_declarations": len(identities)})
+    linked = {identity for identity, entry in entries.items() if UI_DECLARATION_EVIDENCE.as_posix() in entry["evidence"]}
+    same_ids("UI declaration source evidence links", identities, linked)
+    return {"checked_files": len(files), "checked_declarations": len(identities)}
 
 
 def verify_ui_report_screenshots(root: Path, catalog: dict) -> dict:
@@ -624,6 +687,8 @@ def verify(root: Path) -> dict:
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
+    ui_declaration_sources = verify_ui_declaration_sources(root, ui, entries)
+    framework_http_replay = verify_framework_http_replay(root, entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -634,6 +699,7 @@ def verify(root: Path) -> dict:
         "derived_inventories": {
             "rest_application_registrations": len(app_routes),
             "rest_framework_registrations": sorted(framework_routes),
+            "rest_framework_http_replays": framework_http_replay,
             **rest_contracts,
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
@@ -651,6 +717,7 @@ def verify(root: Path) -> dict:
         "rows_with_evidence_links": dict(entries_with_evidence),
         "pinned_source_results": source_results,
         "pinned_declaration_results": declaration_results,
+        "pinned_ui_declaration_sources": ui_declaration_sources,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

@@ -331,6 +331,11 @@ row. Paired visual and behavioral checks cover the exercised workflows under
 A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
 
+The current declaration audit verified 740 KEEP declarations in 28
+changed modules. Each record binds its pinned file and candidate file to
+the normalized TypeScript declaration digest.
+[Declaration source evidence](inventory/r5-ui-declaration-source-evidence.json).
+
 Paired browser tests cover negative canvas coordinates, resizing after a
 drag, read-only zoom and fullscreen, Cognitive Center navigation and help,
 evidence associations and directional lineage rendering. The KG Health

@@ -1184,5 +1184,214 @@
     },
     "scope_progress_gate": "inventory/r5-visible-scope-progress-gate-verification.json",
     "reference_gate_and_scope_replay": "inventory/r5-relational-reference-gate-verification.json"
+  },
+  "framework_http_replay": {
+    "scope": "Replay the eight framework methods through the assembled ASGI apps from separate installed wheel targets and disposable data directories.",
+    "baseline": {
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+    },
+    "candidate_commit": "dc85d6f59c753bb6d114c52a7ddac866b3d6961e",
+    "lite_wheel_build_commit": "566950cd08850f7265928aff23397a56d62021e5",
+    "wheels": {
+      "baseline": [
+        {
+          "path": "D:/tmp/r5-flow-health-pair/baseline-wheels/okto_pulse-0.4.3-py3-none-any.whl",
+          "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+        },
+        {
+          "path": "D:/tmp/r5-flow-health-pair/baseline-wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+          "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+        }
+      ],
+      "lite": {
+        "path": "D:/tmp/r5-reinstall-566950/artifact/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "734197659d5b8d86dec53a6ae27a8665070b7e7eff5b50994c69625d96291007"
+      }
+    },
+    "locked_framework_requirements": {
+      "path": "D:/tmp/r5-framework-docs-probe/framework-locked.txt",
+      "sha256": "21231ec7ee270ba846434b17e71351c44f290da3a9db3203ac459cdce1f97aff"
+    },
+    "probe": {
+      "path": "D:/tmp/r5-framework-docs-probe/probe_locked.py",
+      "sha256": "7c1c2a1b5e41208c132d77b298302bf83a6d0b2f6806861693c9bbed56863ea9"
+    },
+    "editions": {
+      "baseline": {
+        "edition": "baseline",
+        "distribution": "okto-pulse",
+        "version": "0.4.3",
+        "framework_versions": {
+          "fastapi": "0.136.1",
+          "starlette": "1.6.0",
+          "httpx": "0.28.1"
+        },
+        "routes": {
+          "GET:/docs": {
+            "handler": "swagger_ui_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 1009,
+            "body_size": 1009,
+            "body_sha256": "4e53aafe54e41a6426d0ed017781a03fdb5a0f2bfc02f5ccc2ec1b7200948b57"
+          },
+          "HEAD:/docs": {
+            "handler": "swagger_ui_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 1009,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "GET:/docs/oauth2-redirect": {
+            "handler": "swagger_ui_redirect",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 3012,
+            "body_size": 3012,
+            "body_sha256": "f45d60bb9f054b1712b3f9e60547eb9e1d523afd6472a4137b89eb503b37f058"
+          },
+          "HEAD:/docs/oauth2-redirect": {
+            "handler": "swagger_ui_redirect",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 3012,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "GET:/openapi.json": {
+            "handler": "openapi",
+            "status": 200,
+            "content_type": "application/json",
+            "content_length": 1005562,
+            "body_size": 1005562,
+            "body_sha256": "58cef834467a4f5fe41481b74bbdfad97580d3090937990bb5ad1c5f08779837"
+          },
+          "HEAD:/openapi.json": {
+            "handler": "openapi",
+            "status": 200,
+            "content_type": "application/json",
+            "content_length": 1005562,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "GET:/redoc": {
+            "handler": "redoc_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 891,
+            "body_size": 891,
+            "body_sha256": "c3a2322ade0d5d4822738612d7a6681b57d9d1603e50594216970655d4cc74b1"
+          },
+          "HEAD:/redoc": {
+            "handler": "redoc_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 891,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "raw_observation": {
+          "path": "D:/tmp/r5-framework-docs-probe/baseline-locked/framework.json",
+          "sha256": "fade26cfcc4a42598c683c5849579a736ef1baeea92f42e7758e7a24fcdec296"
+        },
+        "log": {
+          "path": "D:/tmp/r5-framework-docs-probe/baseline-locked-probe.log",
+          "sha256": "cc8efa6380067f1733585b5bd12253d7e2e4d814eef609b4ce5fe211a4f13614"
+        }
+      },
+      "lite": {
+        "edition": "lite",
+        "distribution": "okto-pulse-lite",
+        "version": "0.4.3",
+        "framework_versions": {
+          "fastapi": "0.136.1",
+          "starlette": "1.6.0",
+          "httpx": "0.28.1"
+        },
+        "routes": {
+          "GET:/docs": {
+            "handler": "swagger_ui_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 1009,
+            "body_size": 1009,
+            "body_sha256": "4e53aafe54e41a6426d0ed017781a03fdb5a0f2bfc02f5ccc2ec1b7200948b57"
+          },
+          "HEAD:/docs": {
+            "handler": "swagger_ui_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 1009,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "GET:/docs/oauth2-redirect": {
+            "handler": "swagger_ui_redirect",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 3012,
+            "body_size": 3012,
+            "body_sha256": "f45d60bb9f054b1712b3f9e60547eb9e1d523afd6472a4137b89eb503b37f058"
+          },
+          "HEAD:/docs/oauth2-redirect": {
+            "handler": "swagger_ui_redirect",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 3012,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "GET:/openapi.json": {
+            "handler": "openapi",
+            "status": 200,
+            "content_type": "application/json",
+            "content_length": 1101003,
+            "body_size": 1101003,
+            "body_sha256": "f2cbd8d64d1a5f2317403ae6162f50d5ef591e4e02e62541ceb28eed5e9e2d2b"
+          },
+          "HEAD:/openapi.json": {
+            "handler": "openapi",
+            "status": 200,
+            "content_type": "application/json",
+            "content_length": 1101003,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "GET:/redoc": {
+            "handler": "redoc_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 891,
+            "body_size": 891,
+            "body_sha256": "c3a2322ade0d5d4822738612d7a6681b57d9d1603e50594216970655d4cc74b1"
+          },
+          "HEAD:/redoc": {
+            "handler": "redoc_html",
+            "status": 200,
+            "content_type": "text/html",
+            "content_length": 891,
+            "body_size": 0,
+            "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "raw_observation": {
+          "path": "D:/tmp/r5-framework-docs-probe/lite-locked/framework.json",
+          "sha256": "93645542af548f8613148fa9d58f5ff65d69993497d1d0db477027f108cfc25a"
+        },
+        "log": {
+          "path": "D:/tmp/r5-framework-docs-probe/lite-locked-probe.log",
+          "sha256": "a88f4f11ed68fcc38c0d119d3ea061bc58c219a9d29e0ab92e2a43fd85dde4d0"
+        }
+      }
+    },
+    "checked_response_contracts": [
+      "GET serves the configured documentation page or OpenAPI document.",
+      "HEAD returns the registered handler's status and content metadata without a response body.",
+      "The Swagger page points to the OpenAPI JSON and its original OAuth redirect path. ReDoc uses the same OpenAPI URL.",
+      "The installed application's OpenAPI output equals its live schema."
+    ]
   }
 }
