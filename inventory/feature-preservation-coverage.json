@@ -44047,7 +44047,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-lint-language-board-verification.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-board-traceability-mode-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
@@ -144327,7 +144328,9 @@
     },
     "ui_components:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx#<module>::1": {
       "disposition": "KEEP",
