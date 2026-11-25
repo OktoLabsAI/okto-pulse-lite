@@ -4514,6 +4514,50 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/K17",
         "Compare REST and MCP Missing Link observations under the same scoped reader and the real context projection.",
     ),
+    "files:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py": (
+        "M01/K17",
+        "Scan either Core package layout with the original allowlist and reject a source tree without Python files.",
+    ),
+    "architecture:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py": (
+        "M01/K17",
+        "Scan either Core package layout with the original allowlist and reject a source tree without Python files.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py#run_mcp_credential_usage_gate": (
+        "M01/K17",
+        "Require actual Core sources before assessing credential usage against the retained allowlist.",
+    ),
+    "files:core:tests/test_r01c_imp1_ownership_contracts.py": (
+        "M01/K17",
+        "Resolve the relocated Core database module before the original ownership assertions.",
+    ),
+    "files:core:tests/test_r01c_imp2_core_orm_import_gate.py": (
+        "M01/K17",
+        "Resolve the Core package and exercise the original ORM gate against a relocated synthetic tree.",
+    ),
+    "files:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py": (
+        "M01/K17",
+        "Match the staged ORM consumer path with the relocated inventory identity.",
+    ),
+    "files:core:tests/test_r08a_mcp_auth_port.py": (
+        "M01/K17",
+        "Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.",
+    ),
+    "files:core:tests/test_r08c_facade_migration.py": (
+        "M01/M14/K17",
+        "Verify credential references remain inside the tagged shim and the approved public composition hooks.",
+    ),
+    "test_baseline:core:tests/test_r08c_facade_migration.py#test_ts_3e57f597_inventory_of_migrated_call_sites": (
+        "M14/K17",
+        "Require the exact Core credential shim and the approved public authentication hooks in the reference inventory.",
+    ),
+    "files:core:tests/test_r10b_rebuild_ingestion_port.py": (
+        "M01/M12/K17",
+        "Verify that both Lite startup paths configure the Community graph before seeding and materializing the Board.",
+    ),
+    "test_baseline:core:tests/test_r10b_rebuild_ingestion_port.py#test_community_entrypoints_share_configure_community_kg_registry": (
+        "M12/K17",
+        "Verify the startup order after moving initial seeding under the existing CLI and ASGI composition roots.",
+    ),
     "files:core:tests/test_project_metadata.py": (
         "M01/R07/K17",
         "Check the single Lite project metadata and the retained contributor tools and persistence dependencies.",

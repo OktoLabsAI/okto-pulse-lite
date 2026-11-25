@@ -1558,6 +1558,83 @@
       "review": "Compare REST and MCP Missing Link observations under the same scoped reader and the real context projection.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r01c_imp1_ownership_contracts.py",
+      "candidate_path": "upstream/core/tests/test_r01c_imp1_ownership_contracts.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "142fc404de35ea0af9b86457941c2590d45cefa7",
+      "candidate_blob": "a83df9ad86df20c2e601f3832e3fd10ed24eb929",
+      "review": "Resolve the relocated Core database module before the original ownership assertions.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r01c_imp2_core_orm_import_gate.py",
+      "candidate_path": "upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "cf5518372271cfd2577d3f371410f30c9499ae49",
+      "candidate_blob": "3f9162a938ad905f0b422a5d677f0ed7e468cc18",
+      "review": "Resolve the Core package and exercise the original ORM gate against a relocated synthetic tree.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py",
+      "candidate_path": "upstream/core/tests/test_r01c_imp2_orm_consumer_split_inventory.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "07c74b39ec06abb47d397dd613c3c3c22b47f7a3",
+      "candidate_blob": "240aa43b1e5d4cb26e8c9892f610babd29b0459e",
+      "review": "Match the staged ORM consumer path with the relocated inventory identity.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r08a_mcp_auth_port.py",
+      "candidate_path": "upstream/core/tests/test_r08a_mcp_auth_port.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "35539ea42e0124b4a13078c5ab49f246a038cc0b",
+      "candidate_blob": "31f430dd9dded6e45a9f96864b9ebed3c267ba40",
+      "review": "Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r08c_facade_migration.py",
+      "candidate_path": "upstream/core/tests/test_r08c_facade_migration.py",
+      "authority": "M01/M14/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "26068b8c8602596eb49cd35f274490b23225be9e",
+      "candidate_blob": "c7eebed5884753284648d46436359521fbf4388b",
+      "review": "Verify credential references remain inside the tagged shim and the approved public composition hooks.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:tests/test_r10b_rebuild_ingestion_port.py",
+      "candidate_path": "upstream/core/tests/test_r10b_rebuild_ingestion_port.py",
+      "authority": "M01/M12/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "be0daecace1a0a94e6abfa830b89ac57b343a94c",
+      "candidate_blob": "b08cf46ce0c5e0548898bf72dfbe84c4fdb6852d",
+      "review": "Verify that both Lite startup paths configure the Community graph before seeding and materializing the Board.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
+    },
+    {
+      "id": "files:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py",
+      "candidate_path": "src/core/application/boundary/mcp_credential_usage_gate.py",
+      "authority": "M01/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "4b96c885930ce0db04d7b9a883064aa514c17fcb",
+      "candidate_blob": "7787736667394558311379dabfc47fd799516695",
+      "review": "Scan either Core package layout with the original allowlist and reject a source tree without Python files.",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644"
     }
   ],
   "verification": {

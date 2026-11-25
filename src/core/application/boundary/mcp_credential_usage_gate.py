@@ -24,6 +24,8 @@ import ast
 from dataclasses import dataclass
 from pathlib import Path
 
+from core.application.boundary.repository_checkout import core_source_package
+
 #: Raw credential / legacy-facade / concrete AuthContext and local ACL symbols
 #: whose direct use is restricted. The retired ``_active_api_key`` name stays
 #: listed so a reintroduction or an aliased stale import still fails fast.
@@ -82,12 +84,8 @@ class CredentialUsageReport:
         return not self.violations
 
 
-def _default_source_root() -> Path:
-    # src/core/application/boundary/mcp_credential_usage_gate.py -> src/
-    return Path(__file__).resolve().parents[4]
-
-
 _SENSITIVE = frozenset(SENSITIVE_SYMBOLS)
+_CORE_LABEL = Path("okto_pulse/core")
 
 
 def _build_alias_map(tree: ast.Module) -> dict[str, str]:
@@ -148,15 +146,15 @@ def _sensitive_symbols_in(tree: ast.Module) -> set[str]:
 def run_mcp_credential_usage_gate(
     source_root: Path | None = None,
 ) -> CredentialUsageReport:
-    """Scan ``source_root/okto_pulse/core`` for direct uses of the sensitive raw
-    credential symbols; any use outside :data:`ALLOWLISTED_FILES` is a violation.
-    """
-    root = source_root or _default_source_root()
-    core = root / "okto_pulse" / "core"
+    """Scan the resolved Core package using the original allowlist labels."""
+    core = core_source_package(source_root)
+    sources = sorted(core.rglob("*.py"))
+    if not sources:
+        raise ValueError(f"No Python source files found in Core package: {core}")
 
     findings: list[CredentialUsageFinding] = []
-    for py in sorted(core.rglob("*.py")):
-        rel = py.relative_to(root).as_posix()
+    for py in sources:
+        rel = (_CORE_LABEL / py.relative_to(core)).as_posix()
         try:
             tree = ast.parse(py.read_text(encoding="utf-8"))
         except (SyntaxError, UnicodeDecodeError):
@@ -175,7 +173,7 @@ def run_mcp_credential_usage_gate(
         findings=tuple(findings),
         violations=violations,
         allowlist=tuple(sorted(ALLOWLISTED_FILES)),
-        scanned_root=core.relative_to(root).as_posix(),
+        scanned_root=_CORE_LABEL.as_posix(),
     )
 
 

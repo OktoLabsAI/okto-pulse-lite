@@ -29,6 +29,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 import core.ports.mcp_auth as _port_mod
 from core.application.boundary.mcp_credential_usage_gate import (
     run_mcp_credential_usage_gate,
@@ -188,8 +190,11 @@ def test_ts_2411ba5b_real_core_has_no_new_credential_violations():
     assert "okto_pulse/core/mcp/server.py" in files  # the shim still uses them
 
 
-def test_ts_2411ba5b_new_direct_use_is_blocked(tmp_path):
-    rogue = tmp_path / "okto_pulse" / "core" / "services" / "rogue.py"
+@pytest.mark.parametrize("package", ["core", "okto_pulse/core"])
+def test_ts_2411ba5b_new_direct_use_is_blocked(tmp_path, package):
+    with pytest.raises(ValueError, match="No Python source files found in Core package"):
+        run_mcp_credential_usage_gate(source_root=tmp_path)
+    rogue = tmp_path / package / "services" / "rogue.py"
     rogue.parent.mkdir(parents=True, exist_ok=True)
     rogue.write_text(
         "def f(service):\n"

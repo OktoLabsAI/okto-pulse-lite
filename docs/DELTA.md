@@ -627,6 +627,11 @@ external agent. The retained errors reference describes the refresh under the
 Board fence before Task validation.
 [Tagged and installed MCP catalog comparison](../inventory/r5-mcp-operational-catalog-verification.json).
 
+The Core credential-usage gate resolves the package from the wheel or either
+source layout. It keeps the canonical finding labels and allowlist. A source
+root without Python files raises an error before a report can approve the scan.
+[Installed credential-usage gate evidence](../inventory/r5-retained-pytest-execution.json#credential_gate_layout_and_ownership_retest).
+
 ## Starter Knowledge Graph
 
 First boot records the starter Board and its pending graph initialization in

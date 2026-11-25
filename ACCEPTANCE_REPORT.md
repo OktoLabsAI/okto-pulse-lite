@@ -3102,6 +3102,20 @@ the installed wheel. They cover the planning context read, Task links,
 the consolidated SDLC report and its native REST queries.
 [Traceability and context retest](inventory/r5-retained-pytest-execution.json#current_traceability_regression_reproductions).
 
+The previous Lite wheel reported a passing credential-usage audit while
+its default path pointed outside the installed Core package. The corrected
+wheel scanned 900 Python files and found seven allowlisted references
+with zero violations. It rejected a forbidden reference in both source
+layouts and refused a missing Core root. The wheel comparison verified
+all 1,486 installed members and identified only the credential audit
+module as changed.
+
+The ownership and ORM tests now resolve the relocated Core sources. The
+startup test checks that both composition roots configure the Community
+graph before seeding the Board and completing its graph. The focused
+architecture and ownership retest completed with 24 passing cases.
+[Credential gate and ownership retest](inventory/r5-retained-pytest-execution.json#credential_gate_layout_and_ownership_retest).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

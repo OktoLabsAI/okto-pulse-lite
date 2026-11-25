@@ -2182,5 +2182,111 @@
         "installation_probe_sha256": "090441b8a8b9939a1a6f87accb09ad971a82a93f2760d0f168de1176ec5005d2"
       }
     }
+  },
+  "credential_gate_layout_and_ownership_retest": {
+    "previous_candidate_commit": "a06c71bf3d28552974db35d6bd2a46d0cb337052",
+    "source_reproduction": {
+      "results": {
+        "tests": 21,
+        "failures": 7,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "57c9e758fe15110a6ce9451a88881e7658c777b28b9f4912524d4a4f78fd1aa4",
+      "pytest_log_sha256": "bda6797a93859e7c67e9a70968bb9d0c121d6c2e64e08682a6e736ec567cf9ed",
+      "failed_tests": [
+        "test_core_database_has_no_dormant_schema_lifecycle_sql_residue",
+        "test_gate_green_on_real_core_tree",
+        "test_new_consumer_outside_allowlist_fails",
+        "test_verify_migrated_detects_still_coupled",
+        "test_ts_2411ba5b_real_core_has_no_new_credential_violations",
+        "test_ts_3e57f597_inventory_of_migrated_call_sites",
+        "test_community_entrypoints_share_configure_community_kg_registry"
+      ],
+      "cases_by_module": {
+        "upstream.core.tests.test_r01c_imp1_ownership_contracts": 1,
+        "upstream.core.tests.test_r01c_imp2_core_orm_import_gate": 15,
+        "upstream.core.tests.test_r01c_imp2_orm_consumer_split_inventory": 1,
+        "upstream.core.tests.test_r08a_mcp_auth_port": 1,
+        "upstream.core.tests.test_r08c_facade_migration": 1,
+        "upstream.core.tests.test_r10a_board_source_reader": 1,
+        "upstream.core.tests.test_r10b_rebuild_ingestion_port": 1
+      }
+    },
+    "source_retest": {
+      "results": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_sha256": "06c3057ae1b73a895bad9dc3377b6185a7cb23b6070c4a7af5b8fef2c245dc5f",
+      "pytest_log_sha256": "128473af1c4d8b39586b3457108d7f28d2f62c9c54d0bae9abfe918b99984a2c",
+      "failed_tests": [],
+      "cases_by_module": {
+        "upstream.core.tests.test_r01c_imp1_ownership_contracts": 1,
+        "upstream.core.tests.test_r01c_imp2_core_orm_import_gate": 15,
+        "upstream.core.tests.test_r01c_imp2_orm_consumer_split_inventory": 1,
+        "upstream.core.tests.test_r08a_mcp_auth_port": 3,
+        "upstream.core.tests.test_r08c_facade_migration": 2,
+        "upstream.core.tests.test_r10a_board_source_reader": 1,
+        "upstream.core.tests.test_r10b_rebuild_ingestion_port": 1
+      }
+    },
+    "test_and_gate_sources_sha256_lf": {
+      "upstream/core/tests/test_r01c_imp1_ownership_contracts.py": "7d865d1b73d229cd355064481aa4e05716abe031ca2200c8004a4945342eb07c",
+      "upstream/core/tests/test_r01c_imp2_core_orm_import_gate.py": "051a9f70fe6ddd4800c73ac79d975cf8cb93d5caa19aaab7e5599862c3ae7c76",
+      "upstream/core/tests/test_r01c_imp2_orm_consumer_split_inventory.py": "1837ce53223cb11336c1d189843f93e3e715136dd3837aa4bd44c8f0c951bcac",
+      "upstream/core/tests/test_r08a_mcp_auth_port.py": "b52ff42bcdc8117798b46b4c38d6bc9f8de0ce92ba3528f9dc19194a4c8b5af6",
+      "upstream/core/tests/test_r08c_facade_migration.py": "425591c7bdcd081c37ec99d912e7cad5b5c46ec2bfd4dfd19215f42ec2e50b3e",
+      "upstream/core/tests/test_r10b_rebuild_ingestion_port.py": "1955655263cda96d470a1a58e7cee0c0c54039b9fcafca5e3a13d8e5ee6d5de7",
+      "src/core/application/boundary/mcp_credential_usage_gate.py": "cc3be2afbb2f4dc73b09f56eb2f64d7faeb1878bbc6406d3b498d881472b3c54"
+    },
+    "prior_wheel": {
+      "sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "observation": {
+        "audit_module": "D:\\tmp\\r5-board-reference-closeout\\reference-gate\\mcp-operational-catalog-audit\\site-packages\\core\\application\\boundary\\mcp_credential_usage_gate.py",
+        "default_scan_target": "D:\\tmp\\r5-board-reference-closeout\\reference-gate\\mcp-operational-catalog-audit\\okto_pulse\\core",
+        "target_exists": false,
+        "reported_ok": true,
+        "findings": 0
+      },
+      "probe_sha256": "474e8cc533bb51da677097a7724bd47638c4fb61da853d30953df3034454b8f7"
+    },
+    "installed_new_wheel": {
+      "wheel_sha256": "41946113bab03230819f4c925f337c1e2549c563c502d7552a4992aa029b6137",
+      "preceding_wheel_sha256": "7948f84f97b0b19621e10c6493107a017b9130ca53efa9d8e7f6b684a4948ef0",
+      "payload_sha256": "92557824d2da3c31e01517a8900191642a77e73a2fb157881d0627f4898a0adc",
+      "installed_members_verified": 1486,
+      "changed_runtime_members": [
+        "core/application/boundary/mcp_credential_usage_gate.py"
+      ],
+      "scan_origin": "D:\\tmp\\r5-board-reference-closeout\\reference-gate\\credential-usage-gate-artifact\\site-packages\\core\\application\\boundary\\mcp_credential_usage_gate.py",
+      "scanned_python_files": 900,
+      "findings": 7,
+      "finding_files": [
+        "okto_pulse/core/application/service_catalog.py",
+        "okto_pulse/core/application/use_cases/list_boards_for_agent.py",
+        "okto_pulse/core/application/use_cases/mcp_profile_activity.py",
+        "okto_pulse/core/mcp/__init__.py",
+        "okto_pulse/core/mcp/server.py"
+      ],
+      "violations": 0,
+      "injected_controls": {
+        "relocated": {
+          "symbol": "_get_agent_ctx",
+          "canonical_file": "okto_pulse/core/services/negative_check.py",
+          "blocked": true
+        },
+        "tagged_layout": {
+          "symbol": "_get_agent_ctx",
+          "canonical_file": "okto_pulse/core/services/negative_check.py",
+          "blocked": true
+        }
+      },
+      "missing_core_root_refused": true,
+      "probe_sha256": "b2512c45fde93f4f7d9f70c1f4caa46ae8e77e5f08a4057b567f0f15a2b1cbfa"
+    },
+    "scope": "Credential scanner source resolution and ownership tests. The gate report retains the original canonical labels and the existing allowlist."
   }
 }

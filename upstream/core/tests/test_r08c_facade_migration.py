@@ -254,10 +254,16 @@ def test_ts_3e57f597_inventory_of_migrated_call_sites():
     assert report.violations == ()
     # Every recorded finding is inside an allowlisted file (the shim/definition).
     assert {f.file for f in report.findings} <= set(report.allowlist)
-    # And the facades themselves ARE inventoried (the migrated credential path is
-    # present ONLY in the allowlisted server.py).
+    # Core owns both the credential shim and the public composition hooks.
     facade_files = {f.file for f in report.findings if f.symbol == "_get_agent_ctx"}
-    assert facade_files == {"okto_pulse/core/mcp/server.py"}
+    assert facade_files == {
+        "okto_pulse/core/mcp/server.py",
+        "okto_pulse/core/mcp/__init__.py",
+    }
+    assert {
+        finding.symbol for finding in report.findings
+        if finding.file == "okto_pulse/core/mcp/__init__.py"
+    } == {"_get_agent_ctx", "_get_authenticated_agent"}
 
 
 # ===========================================================================

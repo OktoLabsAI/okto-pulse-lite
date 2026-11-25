@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26378,
-    "MODIFY": 4179,
+    "KEEP": 26369,
+    "MODIFY": 4188,
     "REMOVE": 3
   },
   "surfaces": {
@@ -4794,7 +4794,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py": {
       "disposition": "MODIFY",
@@ -34704,7 +34706,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py": {
       "disposition": "MODIFY",
@@ -42370,16 +42374,22 @@
       "evidence": []
     },
     "files:core:tests/test_r01c_imp1_ownership_contracts.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r01c_imp2_core_orm_import_gate.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r01c_imp2_relational_lifecycle_decomposition.py": {
       "disposition": "MODIFY",
@@ -42434,16 +42444,20 @@
       "evidence": []
     },
     "files:core:tests/test_r08a_mcp_auth_port.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r08b_auth_context_bridge.py": {
       "disposition": "KEEP",
       "evidence": []
     },
     "files:core:tests/test_r08c_facade_migration.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r08d_auth_replay_gates.py": {
       "disposition": "KEEP",
@@ -42460,8 +42474,10 @@
       "evidence": []
     },
     "files:core:tests/test_r10b_rebuild_ingestion_port.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "files:core:tests/test_r10b_telemetry_event_store.py": {
       "disposition": "KEEP",
@@ -47753,8 +47769,10 @@
       "evidence": []
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_credential_usage_gate.py#run_mcp_credential_usage_gate": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py#McpRuntimeOwnershipReport.to_gate_report": {
       "disposition": "KEEP",
@@ -129760,7 +129778,9 @@
     },
     "test_baseline:core:tests/test_r01c_imp1_ownership_contracts.py#test_core_database_has_no_dormant_schema_lifecycle_sql_residue": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r01c_imp1_ownership_contracts.py#test_enum_serialized_value_parity": {
       "disposition": "KEEP",
@@ -129830,7 +129850,9 @@
     },
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_gate_green_on_real_core_tree": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_module_alias_bypasses_are_detected": {
       "disposition": "KEEP",
@@ -129840,7 +129862,9 @@
     },
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_new_consumer_outside_allowlist_fails": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_orm_definition_names_excludes_agnostic_enums": {
       "disposition": "KEEP",
@@ -129892,7 +129916,9 @@
     },
     "test_baseline:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py#test_verify_migrated_detects_still_coupled": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py#test_verify_migrated_happy_path_for_vanished_file": {
       "disposition": "KEEP",
@@ -130601,12 +130627,15 @@
     "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_new_direct_use_is_blocked": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-retained-pytest-execution.json",
         "inventory/r5-retained-pytest-results.csv"
       ]
     },
     "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_real_core_has_no_new_credential_violations": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_3ce862a7_agent_contracts_unchanged": {
       "disposition": "KEEP",
@@ -130729,8 +130758,10 @@
       ]
     },
     "test_baseline:core:tests/test_r08c_facade_migration.py#test_ts_3e57f597_inventory_of_migrated_call_sites": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r08d_auth_replay_gates.py#test_ts_336479f7_overlapping_concurrency_no_identity_leak": {
       "disposition": "KEEP",
@@ -130875,8 +130906,10 @@
       ]
     },
     "test_baseline:core:tests/test_r10b_rebuild_ingestion_port.py#test_community_entrypoints_share_configure_community_kg_registry": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-retained-pytest-execution.json"
+      ]
     },
     "test_baseline:core:tests/test_r10b_telemetry_event_store.py#test_ts01_port_pure_import_and_separation": {
       "disposition": "KEEP",

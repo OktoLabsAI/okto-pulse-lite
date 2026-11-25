@@ -20,6 +20,7 @@ import subprocess
 import sys
 
 import pytest
+from repository_checkout_testing import core_source_for
 
 # Frozen on-wire contract: the EXACT serialized value of every FR1 enum member.
 # Any change here is a breaking change to persisted rows / API payloads, so this
@@ -197,14 +198,7 @@ def _dotted_name(node: ast.AST) -> str | None:
 
 
 def test_core_database_has_no_dormant_schema_lifecycle_sql_residue():
-    database_path = (
-        pathlib.Path(__file__).resolve().parents[1]
-        / "src"
-        / "okto_pulse"
-        / "core"
-        / "infra"
-        / "database.py"
-    )
+    database_path = core_source_for(pathlib.Path(__file__).resolve().parents[1]) / "infra" / "database.py"
     tree = ast.parse(database_path.read_text(encoding="utf-8"), filename=str(database_path))
 
     top_level_migrations = [

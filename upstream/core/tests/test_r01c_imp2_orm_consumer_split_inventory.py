@@ -178,11 +178,12 @@ def test_verify_migrated_happy_path_for_vanished_file():
 
 
 def test_verify_migrated_detects_still_coupled(tmp_path):
-    api = tmp_path / "src" / "okto_pulse" / "core" / "api"
+    core = tmp_path / "src" / "core"
+    api = core / "api"
     api.mkdir(parents=True)
     (api / "_drifter.py").write_text(
         "from core.models.db import Board\nx = Board\n", encoding="utf-8")
     prev = {"src/core/api/_drifter.py": "rest"}
-    res = verify_migrated(prev, core_root=tmp_path / "src" / "okto_pulse" / "core")
+    res = verify_migrated(prev, core_root=core)
     assert "src/core/api/_drifter.py" in res["still_coupled"]
     assert res["migrated"] == []

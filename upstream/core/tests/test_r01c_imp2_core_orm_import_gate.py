@@ -21,6 +21,7 @@ import ast
 import pathlib
 
 import pytest
+from repository_checkout_testing import core_source_for
 
 from core.repositories.core_orm_import_gate import (
     CORE_ORM_IMPORT_ALLOWLIST,
@@ -31,16 +32,17 @@ from core.repositories.core_orm_import_gate import (
     validate_allowlist_metadata,
 )
 
-_CORE = pathlib.Path(__file__).resolve().parents[1] / "src" / "okto_pulse" / "core"
+_CORE = core_source_for(pathlib.Path(__file__).resolve().parents[1])
 
 
 def _mirror(tmp_path: pathlib.Path, rel: str, src: str) -> pathlib.Path:
     """Write a fixture file at ``tmp/src/core/<rel>`` and return the
     core root to scan (so the gate produces real ``src/...`` labels)."""
-    target = tmp_path / "src" / "okto_pulse" / "core" / rel
+    core = tmp_path / "src" / "core"
+    target = core / rel
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(src, encoding="utf-8")
-    return tmp_path / "src" / "okto_pulse" / "core"
+    return core
 
 
 # ---------------------------------------------------------------------------
@@ -53,7 +55,7 @@ def test_gate_green_on_real_core_tree():
     assert rep.violations == []
     # Covers the whole core runtime, not just use_cases.
     assert rep.scanned_files > 300
-    assert rep.guarded_path.replace("\\", "/").endswith("okto_pulse/core")
+    assert pathlib.Path(rep.guarded_path).resolve() == _CORE
 
 
 def test_allowlist_metadata_is_complete():
