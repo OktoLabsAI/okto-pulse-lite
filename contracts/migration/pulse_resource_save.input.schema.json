@@ -2067,6 +2067,133 @@
     }
   ],
   "$defs": {
+    "ArchitectureDiagramSource": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Id"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Title"
+        },
+        "diagram_type": {
+          "type": "string",
+          "enum": [
+            "context",
+            "container",
+            "component",
+            "sequence",
+            "deployment",
+            "data_flow",
+            "other"
+          ],
+          "title": "Diagram Type",
+          "default": "other"
+        },
+        "format": {
+          "enum": [
+            "mermaid",
+            "excalidraw_json"
+          ]
+        },
+        "is_conceptual": {
+          "type": "boolean",
+          "title": "Is Conceptual",
+          "default": false
+        },
+        "connectivity_justifications": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Connectivity Justifications"
+        },
+        "adapter_payload": {},
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Description"
+        },
+        "order_index": {
+          "type": "integer",
+          "title": "Order Index",
+          "default": 0
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "format",
+        "adapter_payload"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "mermaid"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          },
+          "then": {
+            "properties": {
+              "adapter_payload": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "maxLength": 50000,
+                "description": "Editable Mermaid source."
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "adapter_payload": {
+                "type": "object",
+                "required": [
+                  "elements"
+                ],
+                "properties": {
+                  "elements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "ArchitectureEntity": {
       "properties": {
         "id": {
@@ -2348,133 +2475,6 @@
       "type": "object",
       "title": "ArchitectureWarningAcknowledgementRequest",
       "description": "Explicit authoring acknowledgement for warning-bearing architecture saves."
-    },
-    "ArchitectureDiagramSource": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Id"
-        },
-        "title": {
-          "type": "string",
-          "maxLength": 255,
-          "minLength": 1,
-          "title": "Title"
-        },
-        "diagram_type": {
-          "type": "string",
-          "enum": [
-            "context",
-            "container",
-            "component",
-            "sequence",
-            "deployment",
-            "data_flow",
-            "other"
-          ],
-          "title": "Diagram Type",
-          "default": "other"
-        },
-        "format": {
-          "enum": [
-            "mermaid",
-            "excalidraw_json"
-          ]
-        },
-        "is_conceptual": {
-          "type": "boolean",
-          "title": "Is Conceptual",
-          "default": false
-        },
-        "connectivity_justifications": {
-          "anyOf": [
-            {
-              "additionalProperties": {
-                "type": "string"
-              },
-              "type": "object"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Connectivity Justifications"
-        },
-        "adapter_payload": {},
-        "description": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "title": "Description"
-        },
-        "order_index": {
-          "type": "integer",
-          "title": "Order Index",
-          "default": 0
-        }
-      },
-      "additionalProperties": false,
-      "required": [
-        "title",
-        "format",
-        "adapter_payload"
-      ],
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "format": {
-                "const": "mermaid"
-              }
-            },
-            "required": [
-              "format"
-            ]
-          },
-          "then": {
-            "properties": {
-              "adapter_payload": {
-                "type": "string",
-                "minLength": 1,
-                "pattern": "\\S",
-                "maxLength": 50000,
-                "description": "Editable Mermaid source."
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "adapter_payload": {
-                "type": "object",
-                "required": [
-                  "elements"
-                ],
-                "properties": {
-                  "elements": {
-                    "type": "array",
-                    "items": {
-                      "type": "object"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ]
     }
   }
 }

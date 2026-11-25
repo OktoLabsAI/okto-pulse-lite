@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import argparse
 from copy import deepcopy
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_VALUES
 from lite_baseline_inventory import ROOT, write_json
@@ -1840,6 +1843,36 @@ def input_for(models: dict, tools: dict) -> dict:
     }
 
 
+def lite_gate_result_schema() -> dict:
+    configurations = {
+        "lite_scope_progress": {
+            "implementation_results_required": BOOLEAN,
+            "criterion_links_required": BOOLEAN,
+            "scenario_results_required": BOOLEAN,
+        },
+        "core_sdlc_registry_v1": {
+            "registry_gate": TEXT,
+            "preconditions": array({"type": "string"}),
+            "policy_compliance": BOOLEAN,
+        },
+        "relational_source": {"mode": {"enum": ["advisory", "blocking"]}},
+    }
+    return closed({
+        "id": IDENTIFIER, "enabled": BOOLEAN, "severity": choices("advisory", "blocking"),
+        "scope": ref("LiteEntityReference"), "revision": REVISION,
+        "evaluation_reason": TEXT, "result": choices("pass", "fail", "skipped"),
+        "origin": choices(*configurations), "configuration": {"type": "object"},
+    }, "id", "enabled", "scope", "revision", "evaluation_reason", "result",
+        dependentRequired={"origin": ["configuration"], "configuration": ["origin"]},
+        allOf=[{
+            "if": {"required": ["origin"], "properties": {"origin": constant(origin)}},
+            "then": {"properties": {"configuration": {
+                "type": "object", "properties": fields,
+                "required": list(fields), "additionalProperties": False,
+            }}},
+        } for origin, fields in configurations.items()])
+
+
 def lite_models() -> dict:
     text_requirement = {
         "text": TEXT,
@@ -2091,11 +2124,7 @@ def lite_models() -> dict:
             "id": IDENTIFIER, "kind": IDENTIFIER, "source_ref": ref("LiteEntityReference"),
             "blocking": BOOLEAN, "reason": TEXT, "next_action": IDENTIFIER,
         }, "id", "kind", "source_ref", "blocking", "reason", "next_action"),
-        "LiteGateResult": closed({
-            "id": IDENTIFIER, "enabled": BOOLEAN, "severity": choices("advisory", "blocking"),
-            "scope": ref("LiteEntityReference"), "revision": REVISION,
-            "evaluation_reason": TEXT, "result": choices("pass", "fail", "skipped"),
-        }, "id", "enabled", "scope", "revision", "evaluation_reason", "result"),
+        "LiteGateResult": lite_gate_result_schema(),
         "LiteBoardBlockers": board_blockers_schema(),
     }
 
@@ -4094,7 +4123,7 @@ def kg_native_query_field_mapping(name: str, before: set[str]) -> dict:
     }
 
 
-def main() -> None:
+def generate(folder: Path) -> None:
     from jsonschema import Draft202012Validator
     from core.domain.criterion_verification import CriterionRequirementLink
     from core.domain.spec_evaluation import SpecEvaluationInput
@@ -4135,7 +4164,6 @@ def main() -> None:
     outputs = output_for()
     if inputs.keys() != MCP_GROUPS.keys() or inputs.keys() != outputs.keys():
         raise ValueError("The 19 operations and the crosswalk targets differ")
-    folder = CONTRACTS / "migration"
     folder.mkdir(parents=True, exist_ok=True)
     examples = draft_examples()
     standard_error = {
@@ -4543,6 +4571,26 @@ def main() -> None:
             )
     write_json(folder / "baseline-schema-diffs.json", diffs)
     print(json.dumps({"draft_inputs": len(inputs), "draft_outputs": len(outputs), "baseline_diffs": len(diffs)}))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify the committed contracts without rewriting them.")
+    args = parser.parse_args()
+    contracts = CONTRACTS / "migration"
+    if not args.check:
+        generate(contracts)
+        return
+    with TemporaryDirectory(prefix="pulse-lite-contracts-") as temporary:
+        regenerated = Path(temporary)
+        generate(regenerated)
+        expected = {path.name: path.read_text(encoding="utf-8") for path in regenerated.glob("*.json")}
+        committed = {path.name: path.read_text(encoding="utf-8") for path in contracts.glob("*.json")}
+        differences = sorted(name for name in expected.keys() | committed.keys()
+                             if expected.get(name) != committed.get(name))
+        if differences:
+            raise SystemExit(f"Regenerated contracts differ: {', '.join(differences)}")
+        print(f"Verified {len(expected)} regenerated contract files")
 
 
 if __name__ == "__main__":

@@ -10,6 +10,9 @@ models from the captured 0.4.3 contracts and records the delta in
 pinned `v0.4.3` baseline to its replacement, retained application surface
 or authorized removal.
 
+Run `python -B scripts/lite_plan_contracts.py --check` with the Lite runtime
+installed to verify that regeneration reproduces the versioned contracts.
+
 Knowledge Graph consolidation uses the Board-scoped REST session endpoints
 under `/api/v1/kg/boards/{board_id}/consolidation/sessions`. Pass the Board and
 session IDs in the path after opening a session. Submit node and edge candidates

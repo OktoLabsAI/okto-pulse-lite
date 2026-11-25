@@ -3704,6 +3704,20 @@ Graph settings recheck used the cleanup default. The full-suite totals refer
 to the frozen revision.
 [Community suite and current rechecks](inventory/r5-retained-pytest-execution.json#community_frozen_full_suite).
 
+Contract regeneration now reproduces all 40 versioned migration files. It
+preserves gate origins and typed configuration in the three workflow output
+schemas. The resource schema now uses the generator's definition order, with
+identical JSON content. The installed wheel matched all 40 files and passed
+the same read-only check used by CI. The check rejected an altered gate
+response schema, and three scoped REST and MCP runtime tests passed.
+[Schema regeneration evidence](inventory/r5-schema-regeneration-verification.json).
+
+The frozen suite skipped the manual Knowledge Graph tick test because its
+selector looks for the Core script at the monorepo root. The archived script
+is present under `upstream/core/scripts`. A disposable R5 invocation reached
+its legacy package imports and raised `ModuleNotFoundError`. The operator
+command still needs composition against the Lite runtime.
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

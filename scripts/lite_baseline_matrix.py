@@ -1287,6 +1287,10 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "scripts/lite_plan_contracts.py": (
+        "generate, lite_gate_result_schema", "M02/A03/A43/A92",
+        "Regenerate published tool contracts with typed gate origins and verify the versioned schemas without rewriting them.",
+    ),
     "src/core/application/lite_scope_progress.py": (
         "evaluate_completion", "M05/M08/K15/A1-05/A1-07",
         "Let advisory delivery accept completion of a Test Card with a current failed result while keeping that result pending in validation progress.",
@@ -3753,7 +3757,7 @@ FILE_DELTAS = {
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),
     ("community", "uv.lock"): ("M01/R07", "Resolve the single distribution and retain the pinned runtime dependency versions."),
     ("community", "build.sh"): ("M01/R07", "Build one wheel and verify the packaged frontend."),
-    ("community", ".github/workflows/ci.yml"): ("M01/R07/A04/A92", "Audit the census and both pinned Git trees, then exercise source, installed native manifests and the Lite wheel."),
+    ("community", ".github/workflows/ci.yml"): ("M01/R07/A04/A43/A92", "Audit the census and both pinned Git trees, then verify regenerated contracts, installed native manifests and the Lite wheel."),
     ("community", ".github/workflows/release.yml"): ("M01/M02/M12/R07/R08", "Qualify the installed native manifests, F16, the Lite MCP contract and cold startup before publishing."),
     ("community", "tests/test_release_artifact_gate.py"): ("M01/R07", "Keep the historical paired probes under test and qualify the current distribution through the single-wheel workflow."),
     ("community", "tests/test_global_discovery_recovery_installed_e2e.py"): ("M01/R07", "Pin the native registry to the measured Core v0.4.3 inventory for installed recovery verification."),

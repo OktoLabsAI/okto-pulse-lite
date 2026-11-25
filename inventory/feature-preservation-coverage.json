@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30572,
+  "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26235,
-    "MODIFY": 4334,
+    "MODIFY": 4335,
     "REMOVE": 3
   },
   "surfaces": {
@@ -26607,7 +26607,8 @@
     "files:community:.github/workflows/ci.yml": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-file-delta.json"
+        "inventory/r5-pinned-file-delta.json",
+        "inventory/r5-schema-regeneration-verification.json"
       ]
     },
     "files:community:.github/workflows/claude-code-review.yml": {
@@ -59471,6 +59472,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-ui-declaration-review.json"
+      ]
+    },
+    "files:lite:scripts/lite_plan_contracts.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-schema-regeneration-verification.json"
       ]
     },
     "files:lite:scripts/lite_ui_symbols.mjs": {

@@ -4379,7 +4379,7 @@ files:community:.gitattributes,community,.gitattributes,,MODIFY,M01/A1-10,Preser
 files:community:.github/CODEOWNERS,community,.github/CODEOWNERS,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/dependabot.yml,community,.github/dependabot.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/pull_request_template.md,community,.github/pull_request_template.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07/A04/A92,"Audit the census and both pinned Git trees, then exercise source, installed native manifests and the Lite wheel."
+files:community:.github/workflows/ci.yml,community,.github/workflows/ci.yml,,MODIFY,M01/R07/A04/A43/A92,"Audit the census and both pinned Git trees, then verify regenerated contracts, installed native manifests and the Lite wheel."
 files:community:.github/workflows/claude-code-review.yml,community,.github/workflows/claude-code-review.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/claude.yml,community,.github/workflows/claude.yml,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/workflows/release.yml,community,.github/workflows/release.yml,,MODIFY,M01/M02/M12/R07/R08,"Qualify the installed native manifests, F16, the Lite MCP contract and cold startup before publishing."
@@ -9731,6 +9731,7 @@ files:lite:frontend/tests/visual/r5-preservation.spec.ts,lite,frontend/tests/vis
 files:lite:scripts/audit_lite_declarations.py,lite,scripts/audit_lite_declarations.py,"audit, main",MODIFY,M01/A03/A04/A68/A92,Replay pinned domain and gate declarations and reject changes on KEEP entries.
 files:lite:scripts/lite_baseline_matrix.py,lite,scripts/lite_baseline_matrix.py,"build_matrix, write_matrix",MODIFY,M01/A03/A04/A68/A92,Generate authoritative classifications and preserve declared addendum evidence when rebuilding the coverage index.
 files:lite:scripts/lite_baseline_ui.mjs,lite,scripts/lite_baseline_ui.mjs,,MODIFY,M01/A02/A03/A04/A68/A92,Inventory the pinned frontend declarations using the same symbol extraction as the preservation check.
+files:lite:scripts/lite_plan_contracts.py,lite,scripts/lite_plan_contracts.py,"generate, lite_gate_result_schema",MODIFY,M02/A03/A43/A92,Regenerate published tool contracts with typed gate origins and verify the versioned schemas without rewriting them.
 files:lite:scripts/lite_ui_symbols.mjs,lite,scripts/lite_ui_symbols.mjs,"topLevelSymbols, declarationSignature",MODIFY,M01/A02/A03/A04/A68/A92,"Share frontend declaration identities and compare declaration syntax, exports and binding kinds."
 files:lite:scripts/run_lite_lineage_pair.py,lite,scripts/run_lite_lineage_pair.py,verify,MODIFY,K03/K13/A1-11/A13/A62,Run the responsive lineage regression on the installed Lite bundle alongside the paired native lineage suite.
 files:lite:scripts/run_lite_pinned_acceptance.py,lite,scripts/run_lite_pinned_acceptance.py,"main, ScenarioRuns",MODIFY,M01/A03/A68/A92,Run the pinned acceptance selectors against the monorepo and retain per-scenario test reports.
