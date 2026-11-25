@@ -101699,7 +101699,9 @@
     },
     "test_baseline:core:tests/stress/test_kg_ci_destructive_release.py#test_ci_destructive_release_evidence_against_primitives": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-pipeline-release-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_6ae316b8_core_runtime_import_gate.py#test_6ae316b8_core_runtime_import_gate_blocks_recontamination": {
       "disposition": "KEEP",
@@ -132722,7 +132724,9 @@
     },
     "test_baseline:core:tests/test_kg_pipeline_e2e.py#test_full_pipeline_commits_and_all_layers_report_healthy": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-pipeline-release-verification.json"
+      ]
     },
     "test_baseline:core:tests/test_kg_ports_06.py#test_graph_store_schema_version_matches_direct": {
       "disposition": "KEEP",

@@ -1,0 +1,121 @@
+{
+  "authority": [
+    "M01",
+    "M11",
+    "A39",
+    "A68"
+  ],
+  "source_commit": "22f66e38ded1cf29a7f500181247f4ee26cdfe26",
+  "pinned_results": [
+    {
+      "id": "test_baseline:core:tests/stress/test_kg_ci_destructive_release.py#test_ci_destructive_release_evidence_against_primitives",
+      "run_id": "core-22f66e38-kg-release-stress",
+      "tested_git_blob": "2bf4db6d428a3311e5f2db876694198a218f6add",
+      "same_test_source_at_candidate": "true",
+      "passed": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "id": "test_baseline:core:tests/test_kg_pipeline_e2e.py#test_full_pipeline_commits_and_all_layers_report_healthy",
+      "run_id": "core-22f66e38-kg-pipeline-and-dlq",
+      "tested_git_blob": "532b213a2d13a333a37e680c57f742276538ce47",
+      "same_test_source_at_candidate": "true",
+      "passed": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "id": "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph",
+      "run_id": "core-22f66e38-kg-pipeline-and-dlq",
+      "tested_git_blob": "d06db9955afc06f7bd3284ab6efd6c2e7bef4c0a",
+      "same_test_source_at_candidate": "true",
+      "passed": "0",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "id": "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition",
+      "run_id": "core-22f66e38-kg-pipeline-and-dlq",
+      "tested_git_blob": "5f7375b52d88d3551ca20db6aeca929b08335c91",
+      "same_test_source_at_candidate": "true",
+      "passed": "0",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "five_layer_pipeline": {
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-pipeline-and-dlq/selection.json",
+        "sha256": "7622f5b66b1530871b9d5db333f268e4d37abe8bd95f8eb97b604783316ce21e"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-pipeline-and-dlq/collected.json",
+        "sha256": "d7cd62cc442994e2563674c4d933c281b0657c9fddc4af86a7224f0755f103f5"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-pipeline-and-dlq/exit.json",
+        "sha256": "182faa22f359cfc957ea4aacebd0f101d4a11c8f317b8abb13d03af7ed04dd8e"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-pipeline-and-dlq/junit.xml",
+        "sha256": "fccc177e6c9eb512283b8127fe26ab033b9d2f0dff78dcd80c43120c7b77d433"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-pipeline-and-dlq/pytest.log",
+        "sha256": "039e1a2d16071cb74104544b738f65e3e55e15508b05b1011c112f7184ba9fbb"
+      }
+    },
+    "separate_reprocessing_failures": {
+      "test_ts2_connectivity_dlq_drains_to_graph": "ValueError: spec_child_identity_required",
+      "test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition": "AttributeError: 'TestSqlAlchemyStructuredSpecStore' object has no attribute 'list_architecture_decisions'"
+    }
+  },
+  "destructive_release": {
+    "iterations": 1000,
+    "iterations_per_mode": {
+      "memory_pressure": 200,
+      "oom_during_write": 200,
+      "restart_during_consolidation": 200,
+      "sigkill_during_write": 200,
+      "tick_consolidation_rebuild_concurrency": 200
+    },
+    "release_counters": {
+      "corruption_detected": 0,
+      "orphaned_lock": 0,
+      "purge_without_quarantine": 0,
+      "wal_truncated": 0
+    },
+    "artifacts": {
+      "selection": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/selection.json",
+        "sha256": "e5d682cdfee5ffbeb2036f54bc021b5b73fd383ffe191e139b72690c369e165a"
+      },
+      "collected": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/collected.json",
+        "sha256": "0ae0ff47aa45d1a1b0138664f97a7e24cf44b1e8e345eb684834fd2f1fea7b2b"
+      },
+      "exit": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/exit.json",
+        "sha256": "38312a7901790f98f88b7307553690c1fd3481a7ed2f04b5b0032608ee3e4ee3"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/junit.xml",
+        "sha256": "1341d6b524e0c887981065dd8be7ef9ff3d5c795157f03b5c8a3d146f0755471"
+      },
+      "pytest": {
+        "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/pytest.log",
+        "sha256": "2c4c4e15f775ba820550149d4cf3c5611f3f2f507c7229936cde07e1a0dfbc8d"
+      }
+    },
+    "native_evidence": {
+      "path": "D:/tmp/r5-igr/core-22f66e38-kg-release-stress/run/test_ci_destructive_release_ev0/evidence/stress/stress_UDb-PEbY9eaExEM1/evidence.json",
+      "sha256": "1266d9a734106a2507715c4fef88cd50f29f6e3c8a89a45eb78ab6a39fbf1722"
+    }
+  }
+}

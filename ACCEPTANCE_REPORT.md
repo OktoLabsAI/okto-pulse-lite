@@ -3791,6 +3791,14 @@ rejected Card transition, toast and refresh checks.
 The ledger has 590 remaining gaps, including 8 pinned test declarations.
 [Retained resource and policy checks](inventory/r5-retained-resource-policy-test-verification.json).
 
+The native pipeline passed after committing and draining a Board, its
+Spec and Cards and checking all five KG layers. The destructive release
+probe completed 1,000 iterations across all five modes. All four release
+error counters stayed at zero. Two separate DLQ reprocessing cases failed
+while preparing Spec projections and remain open in this execution.
+The ledger has 588 evidence gaps, including 6 pinned test declarations.
+[KG pipeline and release stress evidence](inventory/r5-kg-pipeline-release-verification.json).
+
 The fast release gate now runs the full catalog comparison against the
 public Lite host. It verifies the 19 tool names, their 38 schemas and the
 eight guide bodies before the installed recovery replay. Six release-gate
