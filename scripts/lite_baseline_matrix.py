@@ -1319,6 +1319,18 @@ LITE_FILE_DELTAS = {
         "audit, main", "M01/A03/A04/A68/A92",
         "Replay pinned domain and gate declarations and reject changes on KEEP entries.",
     ),
+    "scripts/lite_baseline_ui.mjs": (
+        "", "M01/A02/A03/A04/A68/A92",
+        "Inventory the pinned frontend declarations using the same symbol extraction as the preservation check.",
+    ),
+    "scripts/lite_ui_symbols.mjs": (
+        "topLevelSymbols, declarationSignature", "M01/A02/A03/A04/A68/A92",
+        "Share frontend declaration identities and compare declaration syntax, exports and binding kinds.",
+    ),
+    "scripts/verify_lite_ui_declarations.mjs": (
+        "", "M01/A03/A04/A68/A92",
+        "Reject changes to named KEEP declarations in changed pinned frontend modules.",
+    ),
     "scripts/verify_lite_inventory.py": (
         "verify", "M01/A03/A04/A68/A92",
         "Verify matrix and inventory consistency, including required addendum and gate evidence links.",

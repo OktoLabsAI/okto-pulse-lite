@@ -93,6 +93,7 @@ python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
 python -B scripts/verify_lite_inventory.py
 python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
 python -B scripts/audit_lite_declarations.py --candidate HEAD --check
+node scripts/verify_lite_ui_declarations.mjs HEAD
 ```
 
 The matrix generator derives the REST dispositions from the reviewed rules
@@ -100,7 +101,10 @@ and writes them to the route inventory. The CI verifier replays the
 classifications from the checked-in inventories and compares each row's
 disposition, authority and justification.
 CI fetches the pinned tags and checks the candidate Git tree for KEEP changes,
-unreviewed namespace changes and stale file reviews.
+unreviewed namespace changes and stale file reviews. The frontend check uses
+the locked TypeScript compiler to compare named KEEP declarations within
+changed modules. Its scope includes exports, overload order and variable
+binding kind.
 
 The source census replay uses Python 3.13.1 and the UI census uses TypeScript
 5.6.3 from the frontend lock. The Python AST printer varies the formatting of

@@ -292,6 +292,13 @@ authorized scope. All 68 cases passed across the five focused Vitest files.
 The wider A04 acceptance remains partial.
 [Frontend declaration review](inventory/r5-ui-declaration-review.json).
 
+CI now runs the named-declaration check on committed frontend files with
+the locked TypeScript compiler. It matched all 740 KEEP declarations in
+28 changed files. Isolated candidate commits confirmed rejection of a
+changed declaration, a missing declaration and a re-export from a changed
+source. A comment-only edit passed. The shared symbol extractor replayed
+all 3,762 baseline UI rows and the four unchanged test and API inventories.
+
 The CI job now fetches both pinned upstream tags and runs the Git file
 audit in strict mode. A clean shallow checkout fetched both tags and passed
 the inventory and file checks on the committed candidate. Three isolated

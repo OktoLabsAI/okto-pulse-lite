@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30565,
+  "total_inventory": 30568,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26264,
-    "MODIFY": 4298,
+    "MODIFY": 4301,
     "REMOVE": 3
   },
   "surfaces": {
@@ -59404,6 +59404,18 @@
         "inventory/r5-inventory-consistency.json"
       ]
     },
+    "files:lite:scripts/lite_baseline_ui.mjs": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ui-declaration-review.json"
+      ]
+    },
+    "files:lite:scripts/lite_ui_symbols.mjs": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ui-declaration-review.json"
+      ]
+    },
     "files:lite:scripts/run_lite_lineage_pair.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -59424,6 +59436,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-inventory-consistency.json"
+      ]
+    },
+    "files:lite:scripts/verify_lite_ui_declarations.mjs": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ui-declaration-review.json"
       ]
     },
     "files:lite:src/core/kg/cognitive_pending_list.py": {

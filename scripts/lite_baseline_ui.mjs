@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { isAbsolute, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { topLevelSymbols } from './lite_ui_symbols.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const [snapshotArg, tsArg, outputArg = join(root, 'inventory')] = process.argv.slice(2);
@@ -29,10 +30,6 @@ const sources = execFileSync('git', ['-C', root, 'ls-tree', '-rz', ref, '--', 'f
 const modules = new Map();
 const tests = [];
 const apiCalls = [];
-
-function hasModifier(node, kind) {
-  return node.modifiers?.some((modifier) => modifier.kind === kind);
-}
 
 function location(tree, node) {
   return tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1;
@@ -85,7 +82,9 @@ for (const entry of sources) {
   }
   const imports = new Set();
   const apiReferences = new Set();
-  const symbols = [];
+  const symbols = topLevelSymbols(ts, tree).map(({ symbol, exported_as, line }) => ({
+    symbol, exported_as, line,
+  }));
   const isTest = /(?:\.(?:test|spec)\.[cm]?[jt]sx?$|\/tests\/)/.test(path);
 
   function visit(node) {
@@ -126,42 +125,6 @@ for (const entry of sources) {
     ts.forEachChild(node, visit);
   }
 
-  function addSymbol(node, owner, name) {
-    const exported = hasModifier(owner, ts.SyntaxKind.ExportKeyword);
-    const exportedAs = hasModifier(owner, ts.SyntaxKind.DefaultKeyword) ? 'default' : exported ? name : '';
-    if (exported || (/^[A-Z]/.test(name) && /\.[jt]sx$/.test(path))) {
-      symbols.push({ symbol: name, exported_as: exportedAs, line: location(tree, node) });
-    }
-  }
-
-  for (const statement of tree.statements) {
-    if (ts.isVariableStatement(statement)) {
-      for (const declaration of statement.declarationList.declarations) {
-        addSymbol(declaration, statement, declaration.name.getText(tree));
-      }
-    } else if (ts.isExportDeclaration(statement) || ts.isExportAssignment(statement)) {
-      const clause = statement.exportClause;
-      if (clause && ts.isNamedExports(clause)) {
-        for (const entry of clause.elements) {
-          symbols.push({
-            symbol: (entry.propertyName ?? entry.name).text,
-            exported_as: entry.name.text,
-            line: location(tree, entry),
-          });
-        }
-      } else {
-        symbols.push({
-          symbol: statement.expression?.getText(tree) ?? clause?.getText(tree) ?? '*',
-          exported_as: ts.isExportAssignment(statement) ? 'default' : '*',
-          line: location(tree, statement),
-        });
-      }
-    } else if (statement.name && ts.isIdentifier(statement.name)) {
-      addSymbol(statement, statement, statement.name.text);
-    } else if (hasModifier(statement, ts.SyntaxKind.DefaultKeyword)) {
-      symbols.push({ symbol: 'default', exported_as: 'default', line: location(tree, statement) });
-    }
-  }
   visit(tree);
   modules.set(path, { blob, imports, symbols, apiReferences, consumers: new Set() });
 }

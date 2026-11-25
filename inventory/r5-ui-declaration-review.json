@@ -75,5 +75,115 @@
       "sha256": "068cac142e02b327439e07c7b3426728e36e9ba7b71eafd2635d27eede89d1c1"
     }
   ],
-  "remaining": "The comparison is scoped to the inventoried named TypeScript declarations. Wider run-time frontend, REST and persistence acceptance remains open."
+  "remaining": "The comparison is scoped to the inventoried named TypeScript declarations. Wider run-time frontend, REST and persistence acceptance remains open.",
+  "ci_replay": {
+    "command": "node scripts/verify_lite_ui_declarations.mjs HEAD",
+    "workflow": ".github/workflows/ci.yml",
+    "verified_scripts_sha256_lf": {
+      "scripts/lite_baseline_ui.mjs": "6f57a59aee82450c948d2e9f4eac4c16f8de8036f58b42a2632b87bf719ebc9b",
+      "scripts/lite_ui_symbols.mjs": "a52554debf02063b82925e0920a569b11eab225c1bdd734fd2aba85426973912",
+      "scripts/verify_lite_ui_declarations.mjs": "f2aeb1cca84c3e2c2d001547613d91613b430dc817c8ea55e1ef73c639f3d9b8"
+    },
+    "census_replay": {
+      "ui_components.csv": {
+        "comparison": "identical parsed CSV rows",
+        "rows": 3762,
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/ui_components.csv",
+        "sha256": "afcb94ff682bef2ff68055a363e9f82b3ecfea9dc7be2e7634a1efcf50940f16"
+      },
+      "frontend_tests.csv": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend_tests.csv",
+        "sha256": "a66a05d61c7fedc0076b30bdb8c1e1977c0913a608f393baa2e43ae6db0ab20c"
+      },
+      "frontend_api_calls.csv": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend_api_calls.csv",
+        "sha256": "2bae6d3e7bf2c5c9c91c05110633d7c49c4757cdd393acdf7b0373cb4f6c94c2"
+      },
+      "frontend-api-reference-candidates.json": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend-api-reference-candidates.json",
+        "sha256": "ee7c26be3e5942726e5c596359eefea122da280ac09fedd017621a9302153628"
+      },
+      "frontend-api-by-module.json": {
+        "comparison": "identical Git blob bytes",
+        "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-census/frontend-api-by-module.json",
+        "sha256": "6f397bd522df2e6a7e9f93c5aa2a47cf4416549d4a3b49bba562c8f4ede8c7d8"
+      }
+    },
+    "controls": {
+      "changed-keep": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "7aed84b5fae44e90af32be9ca75f0677df1f30c4",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [
+          "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34"
+        ],
+        "exit_code": 1,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/changed-keep.json",
+          "sha256": "693e61c2605dd6600a092e4e42f1d6de6a0e93f61e8ec48e901fd07ef325dbc8"
+        }
+      },
+      "missing-keep": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "805c363ff29d6222923f204aae684d48fbe2cb31",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [
+          "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34"
+        ],
+        "exit_code": 1,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/missing-keep.json",
+          "sha256": "1087c1fe11a659f5705522e9f3b9e799bec57681c3662d4931bedd20b380f39e"
+        }
+      },
+      "changed-re-export-source": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "5e3000f80081b94587a90b5db494665507fe304d",
+        "typescript": "5.6.3",
+        "checkedFiles": 29,
+        "checkedDeclarations": 742,
+        "differences": [
+          "ui_components:community:frontend/src/components/export/index.ts#EntityExportButton:EntityExportButton:1"
+        ],
+        "exit_code": 1,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/changed-re-export-source.json",
+          "sha256": "52afd7f87284ecf93bb19c4d7679e637abc8840b221407eeebff714859e20760"
+        }
+      },
+      "comment-only": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "d1201e60bbdab405fd4b7409b981f3f0e0d9914b",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [],
+        "exit_code": 0,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/comment-only.json",
+          "sha256": "6107b2f2bbf614728a3bc078289537a20e522c1c0fccc896192cb737eebf1c37"
+        }
+      },
+      "current": {
+        "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+        "candidate": "cf1acc2a178992ebe3a4dddb68426916be39d910",
+        "typescript": "5.6.3",
+        "checkedFiles": 28,
+        "checkedDeclarations": 740,
+        "differences": [],
+        "exit_code": 0,
+        "artifact": {
+          "path": "D:/tmp/r5-board-reference-closeout/reference-gate/current-retained-test-rechecks/ui-declarations-ci-controls/current.json",
+          "sha256": "a49f1520ff3f43dcc825941b1bc9481340f3ed649bb62dc09900f62151e31023"
+        }
+      }
+    }
+  }
 }
