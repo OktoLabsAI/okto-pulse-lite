@@ -3734,6 +3734,15 @@ Two retained Code Traceability rebuild cases passed on the preceding source
 and are indexed for their unchanged test file.
 [Board batching evidence](inventory/r5-grafx-board-recovery-batching-verification.json).
 
+The retained Core replay passed all 24 cases across 23 pinned declarations.
+The F05 and resource lineage tests scan the actual Core package. Spec reads
+include the missing-link context in their consistent snapshot. The real
+lineage worker preserved unrelated edges, and the takedown race converged
+after the stale publication. These test changes use the same package bytes
+as the board-batching wheel. The ledger has 624 entries without evidence,
+including 35 pinned test declarations.
+[Core boundary and projection evidence](inventory/r5-core-boundary-projection-rechecks.json).
+
 Seventeen pinned cases still carried KEEP after their assertions were
 replaced for authorized changes. The matrix now records the corresponding
 MODIFY rows and links each to its existing successor tests. These

@@ -54834,7 +54834,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "upstream/core/tests/test_f05_service_ownership.py",
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-core-boundary-projection-rechecks.json"
       ]
     },
     "files:core:tests/test_f06_rebuild_processor.py": {
@@ -58820,7 +58821,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "upstream/core/tests/test_skm_read_snapshot_closure.py",
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-core-boundary-projection-rechecks.json"
       ]
     },
     "files:core:tests/test_skm_spec_dependency_error_projector.py": {
@@ -58934,7 +58936,8 @@
     "files:core:tests/test_spec_lineage_graph_reconciliation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "upstream/core/tests/test_spec_lineage_graph_reconciliation.py"
+        "upstream/core/tests/test_spec_lineage_graph_reconciliation.py",
+        "inventory/r5-core-boundary-projection-rechecks.json"
       ]
     },
     "files:core:tests/test_spec_planning_readiness.py": {
@@ -58986,7 +58989,8 @@
     "files:core:tests/test_spec_takedown_ts17_ts27.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "upstream/core/tests/test_spec_takedown_ts17_ts27.py"
+        "upstream/core/tests/test_spec_takedown_ts17_ts27.py",
+        "inventory/r5-core-boundary-projection-rechecks.json"
       ]
     },
     "files:core:tests/test_spec_takedown_ts1_ts8.py": {
@@ -59271,7 +59275,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "upstream/core/tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py",
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-core-boundary-projection-rechecks.json"
       ]
     },
     "files:core:tests/test_ts_1c481902_mcp_architecture_lineage.py": {
@@ -120463,30 +120468,36 @@
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_classifies_every_function_in_mixed_files_before_migration": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_core_relational_service_gate_reaches_zero": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_inventory_has_explicit_two_sided_ownership": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_ownership_gate_uses_ast_not_text_matching": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_f05_service_ownership.py#test_f05_zero_gate_detects_a_new_unassigned_sqlalchemy_import": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_f06_rebuild_processor.py#test_f06_cancellation_after_enqueue_compensates_and_stops": {
@@ -158727,12 +158738,15 @@
     },
     "test_baseline:core:tests/test_skm_read_snapshot_closure.py#test_get_spec_starts_snapshot_before_every_composite_projection_read": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_skm_read_snapshot_closure.py#test_mutation_use_case_enforces_transport_board_fence_before_authorization": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_skm_spec_dependency_error_projector.py#test_known_spec_dependency_codes_use_closed_public_projection": {
@@ -159983,77 +159997,91 @@
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_clear_audit_failure_restores_old_parent_and_retry_converges": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_commit_audit_failure_restores_old_parent_before_removing_new": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_commit_restore_failure_aborts_generic_cleanup_and_keeps_new_parent": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_explicit_clear_is_compensable_idempotent_and_preserves_ambiguity": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_graph_commit_preserves_lineage_error_and_avoids_double_compensation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_legacy_ambiguous_edge_is_signaled_and_preserved": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_missing_new_parent_fails_before_deleting_old": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_outer_compensation_preserves_bounded_reconciliation_progress": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_partial_failure_carries_receipt_and_never_leaves_zero_parent": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_real_worker_lifecycle_explicit_clear_removes_only_spec_parent": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_relink_creates_new_before_delete_and_compensation_restores_old": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_retry_is_idempotent_and_keeps_unrelated_belongs_to_edges": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_lineage_graph_reconciliation.py#test_spec_worker_emits_explicit_clear_intent_only_for_persisted_unlink": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_advisory_findings_remain_advisory_and_actions_require_write_authority": {
@@ -160732,12 +160760,15 @@
     "test_baseline:core:tests/test_spec_takedown_ts17_ts27.py#test_ts18_controlled_normal_and_sweep_recovery_slo_use_delivered_parity": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts17_ts27.py#test_ts24_post_recheck_stale_publication_is_observable_then_converges": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_spec_delete_mints_only_spec_takedown_without_sprint_lookup": {
       "disposition": "KEEP",
@@ -162873,7 +162904,9 @@
     },
     "test_baseline:core:tests/test_ts_1aebc702_b8_resource_lineage_boundary_evidence.py#test_ts_1aebc702_b8_reuses_resource_lineage_v2_and_keeps_core_pure": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-pytest-rechecks.csv"
+      ]
     },
     "test_baseline:core:tests/test_ts_1c481902_mcp_architecture_lineage.py#test_ts_1c481902_mcp_multihop_and_atomic_mixed_selection": {
       "disposition": "KEEP",
