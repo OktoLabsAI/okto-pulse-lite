@@ -6997,7 +6997,7 @@ files:community:tests/test_spec_coverage_transport.py,community,tests/test_spec_
 files:community:tests/test_spec_evaluation_reopen_characterization.py,community,tests/test_spec_evaluation_reopen_characterization.py,,MODIFY,M03/M05/M08/K15,Exercise resuming a completed Spec while retaining its own review evidence.
 files:community:tests/test_spec_lineage_design_system_conformance.py,community,tests/test_spec_lineage_design_system_conformance.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_lineage_error_contract.py,community,tests/test_spec_lineage_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:community:tests/test_spec_planning_code_evidence_parity.py,community,tests/test_spec_planning_code_evidence_parity.py,,MODIFY,M01/M08,Preserve the Code Evidence parity cases and exercise Board policy edits through the native Card-start gate.
 files:community:tests/test_spec_planning_critical_context_parity.py,community,tests/test_spec_planning_critical_context_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_dependency_parity.py,community,tests/test_spec_planning_dependency_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:tests/test_spec_planning_lint_parity.py,community,tests/test_spec_planning_lint_parity.py,,MODIFY,M03/M04/M08/R01/A1-06,Accept native Spec validation from Review with the configured evidence and permissions. Retain Approved as an optional path.

@@ -2,8 +2,8 @@
   "total_inventory": 30560,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26409,
-    "MODIFY": 4148,
+    "KEEP": 26408,
+    "MODIFY": 4149,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32202,8 +32202,10 @@
       "evidence": []
     },
     "files:community:tests/test_spec_planning_code_evidence_parity.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "files:community:tests/test_spec_planning_critical_context_parity.py": {
       "disposition": "KEEP",

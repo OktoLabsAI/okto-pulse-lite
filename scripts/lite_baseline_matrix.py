@@ -4415,6 +4415,10 @@ REVIEWED_SURFACE_DELTAS = {
         "M01",
         "Run the retained source-read boundary case against the imported Core package.",
     ),
+    "files:community:tests/test_spec_planning_code_evidence_parity.py": (
+        "M01/M08",
+        "Preserve the Code Evidence parity cases and exercise Board policy edits through the native Card-start gate.",
+    ),
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": (
         "M01/R07",
         "Require the retained blocking diagnostic and source descriptor in the combined ownership report.",
