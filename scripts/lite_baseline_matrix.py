@@ -5412,6 +5412,9 @@ REVIEWED_SURFACE_DELTAS = {
 }
 
 
+PACKAGE_RELOCATION_JUSTIFICATION = "Relocate the package and resolve names. Preserve the behavior, data and public contracts."
+
+
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
         return
@@ -5472,7 +5475,7 @@ def apply_source_delta(entry: dict) -> None:
     elif moved and entry["id"].startswith(("files:", "architecture:")):
         entry.update(
             disposition="MODIFY", authority="M01",
-            justification="Relocate the package and resolve names. Preserve the behavior, data and public contracts.",
+            justification=PACKAGE_RELOCATION_JUSTIFICATION,
         )
 
 
@@ -5503,10 +5506,11 @@ def build_matrix(
                 "disposition": disposition(row), "authority": authority(row), "justification": justification,
             })
     review_path = inventory / "r5-m01-file-review.json"
-    reviewed = {
+    file_reviews = {
         row["id"]: row for row in read_json(review_path)["files"]
         if row["authority"] != "M01"
     } if review_path.is_file() else {}
+    reviewed = file_reviews.copy()
     for row in matrix:
         apply_source_delta(row)
         review = reviewed.pop(row["id"], None)
@@ -5514,6 +5518,10 @@ def build_matrix(
             if row["disposition"] != "MODIFY" or not row["id"].startswith("files:"):
                 raise ValueError(f"Reviewed file no longer has a matching MODIFY entry: {row['id']}")
             row.update(authority=review["authority"], justification=review["review"])
+        elif row["id"].startswith("architecture:") and row["justification"] == PACKAGE_RELOCATION_JUSTIFICATION:
+            # The architecture row and file row describe the same source module.
+            if review := file_reviews.get(row["id"].replace("architecture:", "files:", 1)):
+                row.update(authority=review["authority"], justification=review["review"])
     if reviewed:
         raise ValueError(f"Unknown IDs in file authority review: {sorted(reviewed)}")
     for row in read_csv(inventory / "r5-addendum-crosswalk.csv"):
