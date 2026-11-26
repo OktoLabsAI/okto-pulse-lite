@@ -2270,6 +2270,17 @@ passed 65 Core cases and 31 delivery, decision review and public MCP cases.
 A16 remains partial across the full set of effective gate decisions.
 [Board Settings runtime evidence](inventory/r5-board-settings-runtime-verification.json).
 
+The current installed wheel replayed all 58 saved settings after restart.
+The REST and public MCP planning decisions matched the prior run after
+aligning the generated fixture IDs and timestamps. The replay restored the
+Task allocation gate, then satisfied it with a persisted requirement link.
+It also verified the Architecture decision after a recorded
+`not_applicable` declaration. The form comparison retained 32 tagged
+rows, confirmed the authorized self-answering removal and verified both
+Bug regression controls. Five injected contract or control changes were
+rejected, and all 114 focused frontend cases passed. A16 remains partial.
+[Current Board Settings replay](inventory/r5-board-settings-runtime-verification.json).
+
 Chromium saved Require for the execution report impact policy and reopened
 the same selection after a fresh server start. A report without impact
 returned HTTP 409 with `impact_evidence_required` and preserved the Card.
