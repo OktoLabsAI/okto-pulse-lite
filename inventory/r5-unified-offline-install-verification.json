@@ -136,5 +136,265 @@
       "status": "passed",
       "evidence_scope": "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel."
     }
+  },
+  "current_artifact_replay": {
+    "product_commit": "5178ce1e72a9080087711325336437bae62508e5",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee"
+    },
+    "verified_offline_result": {
+      "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+      "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+    },
+    "runner": {
+      "path": "scripts/verify_lite_offline_install.py",
+      "sha256": "8c47670287132c4beec1476a60050e411a205fddc8547311604c03f3a09d7416"
+    },
+    "runtime_lock": {
+      "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/runtime.txt",
+      "sha256": "892f2537173c87b7c96dbe789e16b33d812798a48fdbc21382f88a0868014f03"
+    },
+    "wheelhouse_preparation": {
+      "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/preparation.log",
+      "sha256": "67e23a7b45a207eefeb6e35c05f13e2d098836440f74ff7e306ebd20412354c6"
+    },
+    "wheelhouse_files": 122,
+    "installed_modules": {
+      "core/application/boundary/": 66,
+      "pulse_lite/adapters/": 265
+    },
+    "locked_ml_runtime_versions": {
+      "sentence-transformers": "5.4.1",
+      "transformers": "5.7.0",
+      "torch": "2.11.0",
+      "huggingface-hub": "1.13.0"
+    },
+    "negative_control": [
+      {
+        "surface": "wheel",
+        "token": "asyncpg",
+        "diagnostic_code": "removed_dependency_present",
+        "severity": "blocking",
+        "origin": "wheel_metadata",
+        "location": "metadata:D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/tampered-metadata/METADATA",
+        "classification": "removed",
+        "remediation": "'asyncpg' is ledgered as removed but declared by the explicit wheel metadata; the published artifact must not ship it (rebuild from the cleaned source)."
+      }
+    ],
+    "original_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+      "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+    },
+    "authorized_cases": {
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline": {
+        "scope": "Install the unified wheel and the lock-pinned runtime, including the ML dependencies, offline in a fresh environment.",
+        "commands": [
+          "runtime-offline",
+          "pip-check",
+          "installed-probe",
+          "installed-smoke"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs": {
+        "scope": "Install the Lite wheel without resolving dependencies again and exercise the retained console entrypoint.",
+        "commands": [
+          "lite-offline",
+          "console-help",
+          "installed-smoke"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": {
+        "scope": "Verify the Lite console entrypoint, unified dependencies and retained Community adapter modules.",
+        "commands": [
+          "lite-offline",
+          "installed-probe",
+          "console-help"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": {
+        "scope": "Require a blocking diagnostic when a copy of the built Lite METADATA declares asyncpg.",
+        "commands": [
+          "installed-probe"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": {
+        "scope": "Import the packaged Core modules with the Lite runtime import fenced and asyncpg absent.",
+        "commands": [
+          "venv",
+          "installed-probe"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules": {
+        "scope": "Verify the retained Core boundary and runtime-neutral modules in the unified wheel.",
+        "commands": [
+          "lite-offline",
+          "installed-probe",
+          "installed-smoke"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg": {
+        "scope": "Read the built Lite METADATA and audit the single artifact for the removed dependency.",
+        "commands": [
+          "installed-probe"
+        ]
+      },
+      "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse": {
+        "scope": "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel.",
+        "commands": [
+          "locked-export",
+          "runtime-offline",
+          "lite-offline",
+          "pip-check",
+          "installed-smoke"
+        ]
+      }
+    },
+    "commands": {
+      "locked-export": {
+        "argv": [
+          "uv",
+          "--offline",
+          "--no-cache",
+          "export",
+          "--project",
+          "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+          "--locked",
+          "--no-dev",
+          "--no-emit-project",
+          "--format",
+          "requirements-txt",
+          "--output-file",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\runtime.txt"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/locked-export.log",
+          "sha256": "3313f6fe7eabcf907b5ac2ffec2f40116f1d8eac758fcd3863ba434114bea6e4"
+        }
+      },
+      "venv": {
+        "argv": [
+          "uv",
+          "--offline",
+          "--no-cache",
+          "venv",
+          "--python",
+          "D:\\tmp\\r5qa-5ff971bc\\mcp-discovery-guidance\\package\\runtime\\Scripts\\python.exe",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/venv.log",
+          "sha256": "01f1fcf64f460beff739b0542c368127d7cf128e9aad1fb88915a4aeec0fa3d0"
+        }
+      },
+      "runtime-offline": {
+        "argv": [
+          "uv",
+          "--offline",
+          "--no-cache",
+          "pip",
+          "sync",
+          "--no-index",
+          "--find-links",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\wheelhouse",
+          "--require-hashes",
+          "--python",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv\\Scripts\\python.exe",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\runtime.txt"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/runtime-offline.log",
+          "sha256": "570f55ed377d75dd9866042d51172dac3a0da697fe6bdb2d74c59e65f3124c79"
+        }
+      },
+      "lite-offline": {
+        "argv": [
+          "uv",
+          "--offline",
+          "--no-cache",
+          "pip",
+          "install",
+          "--no-index",
+          "--no-deps",
+          "--python",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv\\Scripts\\python.exe",
+          "D:\\tmp\\r5qa-5ff971bc\\mcp-discovery-guidance\\package\\wheel\\okto_pulse_lite-0.4.3-py3-none-any.whl"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/lite-offline.log",
+          "sha256": "db54348aab1e2aba684f34b84937f0a59b1fc1a6481f30baed23fee23dc32a14"
+        }
+      },
+      "pip-check": {
+        "argv": [
+          "uv",
+          "--offline",
+          "--no-cache",
+          "pip",
+          "check",
+          "--python",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv\\Scripts\\python.exe"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/pip-check.log",
+          "sha256": "707a5277f95790c9f594ea42a5ead54d16bda6bb3fcb3522e55f5020e984bb18"
+        }
+      },
+      "installed-probe": {
+        "argv": [
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv\\Scripts\\python.exe",
+          "-I",
+          "-c",
+          "\nimport importlib.metadata as metadata\nimport importlib.util as util\nimport json\nfrom pathlib import Path\nimport sys\n\nclass WithoutLiteRuntime:\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname == \"pulse_lite\" or fullname.startswith(\"pulse_lite.\"):\n            raise ModuleNotFoundError(f\"Unavailable during the Core import probe: {fullname}\", name=fullname)\n\nguard = WithoutLiteRuntime()\nsys.meta_path.insert(0, guard)\nfrom core.application.boundary.dependency_conformance import audit_dependency_conformance\nfrom core import composition\nfrom core.ports import relational_runtime, schema_lifecycle\nfrom core.mcp.server import build_mcp_asgi_app\nsys.meta_path.remove(guard)\nassert \"pulse_lite\" not in sys.modules\nimport pulse_lite\n\nprefix = Path(sys.prefix).resolve()\nassert sys.flags.isolated and prefix != Path(sys.base_prefix).resolve()\nfor module in (composition, relational_runtime, schema_lifecycle, pulse_lite):\n    assert Path(module.__file__).resolve().is_relative_to(prefix), module.__file__\n\ndist = metadata.distribution(\"okto-pulse-lite\")\nassert dist.version == \"0.4.3\"\nassert util.find_spec(\"asyncpg\") is None\nfor removed in (\"okto-pulse-core\", \"okto-pulse\", \"asyncpg\"):\n    try:\n        metadata.distribution(removed)\n    except metadata.PackageNotFoundError:\n        continue\n    raise AssertionError(f\"Unexpected installed distribution: {removed}\")\n\nsource, valid_wheel, tampered = map(Path, sys.argv[1:])\ngood = audit_dependency_conformance(repo_root=source, wheel_metadata_path=valid_wheel)\nassert good.ok, [row.as_dict() for row in good.violations]\nassert \"wheel\" in good.surfaces_audited and \"asyncpg\" in good.removed_dependencies\nassert not any(row.surface == \"wheel\" and row.token == \"asyncpg\" for row in good.findings)\nbad = audit_dependency_conformance(repo_root=source, wheel_metadata_path=tampered)\nbreaches = [row.as_dict() for row in bad.violations if row.surface == \"wheel\"\n            and row.token == \"asyncpg\" and row.diagnostic_code == \"removed_dependency_present\"]\nassert not bad.ok and breaches and all(row[\"severity\"] == \"blocking\" for row in breaches)\nassert not any(row.diagnostic_code == \"stale_removed_in_wheel\" for row in bad.warnings)\nprint(json.dumps({\n    \"version\": dist.version, \"isolated_python\": sys.executable,\n    \"core_imports_without_lite_runtime\": True,\n    \"runtime_versions\": {name: metadata.version(name) for name in\n                         (\"sentence-transformers\", \"transformers\", \"torch\", \"huggingface-hub\")},\n    \"wheel_audited\": good.ok, \"tampered_wheel_violations\": breaches,\n}))\n",
+          "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+          "D:\\tmp\\r5qa-5ff971bc\\mcp-discovery-guidance\\package\\wheel\\okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\tampered-metadata"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/installed-probe.log",
+          "sha256": "3ace3bca10c6c7f724fae8f556dd83d10e8b109663d2363d3a3f5b0bf299ab04"
+        }
+      },
+      "console-help": {
+        "argv": [
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv\\Scripts\\pulse-lite.exe",
+          "--help"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/console-help.log",
+          "sha256": "0a06fdbefae6a44f13a4e3f79d97d5f83a51bdc26e70cc71ce49814b9054ae52"
+        }
+      },
+      "installed-smoke": {
+        "argv": [
+          "D:\\tmp\\r5qa-5ff971bc\\mcp-discovery-guidance\\package\\runtime\\Scripts\\python.exe",
+          "-B",
+          "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5\\scripts\\smoke_lite_wheel.py",
+          "--source-root",
+          "D:\\Projetos\\Techridy\\okto-pulse-lite\\.worktrees\\r5",
+          "--python",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\venv\\Scripts\\python.exe",
+          "--wheel",
+          "D:\\tmp\\r5qa-5ff971bc\\mcp-discovery-guidance\\package\\wheel\\okto_pulse_lite-0.4.3-py3-none-any.whl",
+          "--workdir",
+          "D:\\tmp\\r5qa-5ff971bc\\r05e-current-offline\\verification\\smoke",
+          "--startup-timeout",
+          "240"
+        ],
+        "exit_code": 0,
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/installed-smoke.log",
+          "sha256": "145ed604ea7ad938c410fcd55457e0f291c4c83cec6de68d10c8f30a408f833d"
+        }
+      }
+    },
+    "artifact_retention": "Temporary virtual environments and wheelhouse copies were removed after verification. The current release wheel and the reports and logs remain available."
   }
 }

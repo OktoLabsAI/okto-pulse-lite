@@ -1,11 +1,11 @@
 {
   "scope": "Follow-ups on nonpassing frozen standard cases. Original JUnit outcomes are preserved in the standard report.",
   "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
-  "case_count": 13,
+  "case_count": 21,
   "original_outcome_counts": {
-    "error": 1,
-    "skipped": 9,
-    "failure": 3
+    "failure": 3,
+    "skipped": 17,
+    "error": 1
   },
   "cases": {
     "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report": {
@@ -316,6 +316,236 @@
         },
         "reference": "inventory/r5-architecture-delegation-replay.json",
         "detail": "Named handler delegation replaces the stale module text match. Core and Community architecture tests passed."
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Install the unified wheel and the lock-pinned runtime, including the ML dependencies, offline in a fresh environment.",
+        "validated_commands": [
+          "runtime-offline",
+          "pip-check",
+          "installed-probe",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Install the Lite wheel without resolving dependencies again and exercise the retained console entrypoint.",
+        "validated_commands": [
+          "lite-offline",
+          "console-help",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Verify the Lite console entrypoint, unified dependencies and retained Community adapter modules.",
+        "validated_commands": [
+          "lite-offline",
+          "installed-probe",
+          "console-help"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Require a blocking diagnostic when a copy of the built Lite METADATA declares asyncpg.",
+        "validated_commands": [
+          "installed-probe"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Import the packaged Core modules with the Lite runtime import fenced and asyncpg absent.",
+        "validated_commands": [
+          "venv",
+          "installed-probe"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Verify the retained Core boundary and runtime-neutral modules in the unified wheel.",
+        "validated_commands": [
+          "lite-offline",
+          "installed-probe",
+          "installed-smoke"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Read the built Lite METADATA and audit the single artifact for the removed dependency.",
+        "validated_commands": [
+          "installed-probe"
+        ]
+      }
+    },
+    "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse": {
+      "original": {
+        "edition": "core",
+        "group": "041",
+        "node": "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/041.xml",
+          "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_offline_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/r05e-current-offline/verification/result.json",
+          "sha256": "4f0c5abd2a52d12bdee540e721584e77c75eab218ad308a58cc8886d00c5f6c8"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-unified-offline-install-verification.json",
+        "detail": "Install the runtime from the hash-pinned wheelhouse with the index and cache disabled, then start the unified wheel.",
+        "validated_commands": [
+          "locked-export",
+          "runtime-offline",
+          "lite-offline",
+          "pip-check",
+          "installed-smoke"
+        ]
       }
     }
   },

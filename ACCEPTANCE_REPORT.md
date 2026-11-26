@@ -5123,8 +5123,14 @@ The test now waits for an evaluated probe completed during the lookup.
 All seven native parity tests passed, including the two failure cases.
 The native 0.3-second probe deadline is preserved.
 Core 041 reported 300 passes and eight skips in the legacy split-wheel
-and offline wheelhouse cases. The unified distribution evidence is
-recorded separately.
+and offline wheelhouse cases. Each skip now links to its authorized M01/R07
+replacement on the current Lite wheel. A fresh Python 3.12 environment
+installed 122 hash-pinned dependency wheels with the index and cache
+disabled, then ran the Lite CLI, restart and restored-backup checks.
+The isolated Core imports passed with the Lite runtime fenced. The
+auditor accepted the built metadata and blocked a copy with `asyncpg`
+reintroduced. The frozen outcomes remain visible.
+[Current offline qualification](inventory/r5-unified-offline-install-verification.json).
 
 The replay of Community group 014 matched all 315 case identities. It
 recorded 313 passes and two failures, one in the Health test's elapsed
@@ -5139,7 +5145,7 @@ POSIX and documentation rechecks remain linked to their original
 evidence. A68 remains partial.
 [Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
 
-The follow-up register links 13 original nonpassing cases to their verified
+The follow-up register links 21 original nonpassing cases to their verified
 results without changing the frozen JUnit outcomes. Five Core filesystem
 cases have passing counterparts in the pinned Community adapter suite.
 The current unified wheel passed the AF41 ownership ledger and the offline
