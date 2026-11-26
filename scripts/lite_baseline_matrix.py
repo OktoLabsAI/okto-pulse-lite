@@ -4289,10 +4289,10 @@ FILE_DELTAS = {
         "M02/M13/R08", "Verify that Knowledge Graph Help names the callable Lite tools and the retained REST paths.",
     ),
     ("community", "frontend/src/components/knowledge/GlobalSearchView.tsx"): (
-        "M02/R08/K17", "Describe Global Discovery's retained REST operation and distinguish it from canonical MCP knowledge search. Keep application operation provenance.",
+        "M02/R08/K17/A62", "Describe Global Discovery's retained REST operation and distinguish it from canonical MCP knowledge search. Keep application operation provenance and provide keyboard access to the result details.",
     ),
     ("community", "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx"): (
-        "M02/R08/K17", "Verify retained search, saved-query provenance and Lite guidance for the available transports.",
+        "M02/R08/K17/A62", "Verify retained search, saved-query provenance, Lite guidance and accessible controls that open result details on the originating board.",
     ),
     ("community", "frontend/src/components/guided-help/registry.ts"): (
         "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",

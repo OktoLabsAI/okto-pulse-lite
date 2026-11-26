@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GlobalSearchView } from '../GlobalSearchView';
@@ -172,7 +172,8 @@ describe('GlobalSearchView typed Discovery params', () => {
       node_type: 'Decision', similarity: 0.9, graph_layer: 'canonical',
     }], total: 1, graph_layer: 'canonical' } as Awaited<ReturnType<typeof kgApi.globalSearch>>);
     render(<GlobalSearchView boardId={BOARD} />);
-    fireEvent.change(screen.getByTestId('discovery-search-input'), { target: { value: 'remote decision' } });
+    const query = screen.getByRole('textbox', { name: 'Search Global Discovery' });
+    fireEvent.change(query, { target: { value: 'remote decision' } });
     fireEvent.click(screen.getByTestId('discovery-search-submit'));
     const result = await screen.findByTestId('global-search-result-remote-node');
     expect(screen.getByText('Global Discovery API')).toBeInTheDocument();
@@ -181,8 +182,12 @@ describe('GlobalSearchView typed Discovery params', () => {
     expect(screen.queryByText(/MCP equivalent|okto_pulse_kg_query_global/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /\+\s*sprint/i })).not.toBeInTheDocument();
     fireEvent.click(result);
+    expect(mocks.pushModal).toHaveBeenCalledTimes(1);
     expect(mocks.pushModal).toHaveBeenCalledWith({ type: 'kg_node', id: 'remote-node', boardId: 'other-board' });
-    expect(screen.getByTestId('discovery-search-input')).toHaveValue('remote decision');
+    fireEvent.click(within(result).getByRole('button', { name: 'Remote decision' }));
+    expect(mocks.pushModal).toHaveBeenCalledTimes(2);
+    expect(mocks.pushModal).toHaveBeenLastCalledWith({ type: 'kg_node', id: 'remote-node', boardId: 'other-board' });
+    expect(query).toHaveValue('remote decision');
   });
 
   it.each([false, true])(

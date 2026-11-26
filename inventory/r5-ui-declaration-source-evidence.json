@@ -451,7 +451,7 @@
     },
     "frontend/src/components/knowledge/GlobalSearchView.tsx": {
       "baseline_blob": "ebe8e6d34c465321aa4bbced360b5ffddbc0ccc3",
-      "candidate_blob": "77d6a963af1bb3ef27570e2d1314ba80c1439e82",
+      "candidate_blob": "884009e242347cbf3a49b5b7780b44af560a069c",
       "declarations": {
         "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#Props::38": "26a426e1b5e2de4523900e8dc807b0329c5b1e3ef8ac176f65deaf425453ca3e",
         "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SearchResult::42": "ca7a656564a6d3914d06cc3c68d6ef95082928e999166e96539a123f5a4e7c78",
@@ -485,7 +485,7 @@
     },
     "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
       "baseline_blob": "afabf00c6ca921ee3fe0506c388c91b614de6c7b",
-      "candidate_blob": "944f0bfe0a2e64d4c15efaf9ccb03a310db1a376",
+      "candidate_blob": "84222c1fcc4cdc4738268085c72ae7c2701dcae0",
       "declarations": {
         "ui_components:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx#BOARD::41": "47eb2937f1c596094c29cb18f68ad947b576043a6a3716cefc0e018208eb30cd"
       }

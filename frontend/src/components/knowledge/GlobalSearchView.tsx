@@ -639,6 +639,7 @@ function BoardDiscoveryView({ boardId }: Props) {
         <form onSubmit={handleSearch} className="flex gap-2">
           <input
             type="text"
+            aria-label="Search Global Discovery"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="e.g., authentication decisions, API rate limiting constraints..."
@@ -1457,9 +1458,16 @@ function BoardDiscoveryView({ boardId }: Props) {
                                 </td>
                                 <td className="px-3 py-2 align-top">
                                   <div className="flex flex-wrap items-center gap-2">
-                                    <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                                    <button
+                                      type="button"
+                                      onClick={(event) => {
+                                        event.stopPropagation();
+                                        openSearchNode(r);
+                                      }}
+                                      className="rounded-sm text-left text-sm font-medium text-gray-900 dark:text-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500"
+                                    >
                                       {r.title || 'Untitled'}
-                                    </span>
+                                    </button>
                                     {r.graph_layer && (
                                       <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-gray-500 dark:bg-gray-800 dark:text-gray-400">
                                         {r.graph_layer}

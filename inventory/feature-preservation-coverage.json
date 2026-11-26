@@ -32619,7 +32619,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-global-search-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/GraphCanvas.tsx": {
@@ -32792,7 +32793,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-global-search-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
@@ -61477,7 +61479,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-global-search-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
@@ -172375,13 +172378,15 @@
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-global-search-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#BoardDiscoveryView::183": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-global-search-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#CATEGORY_LABELS::59": {
@@ -173339,7 +173344,8 @@
     "ui_components:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-knowledge-mcp-guidance-verification.json"
+        "inventory/r5-knowledge-mcp-guidance-verification.json",
+        "inventory/r5-global-search-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx#BOARD::41": {
