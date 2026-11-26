@@ -5170,7 +5170,7 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 23,312 distinct cases in 76
+78 groups. The current snapshot reconciles 23,624 distinct cases in 77
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
@@ -5181,7 +5181,7 @@ All 52 Core groups are terminal. The standard outcomes record 15,819
 direct passes. The follow-up audit verified six passing replays, five
 Community writer-adapter counterparts and nine authorized unified-wheel
 replacements. These cover all 15,839 frozen Core cases. The Community
-census has evidence for all 7,473 cases in its first 24 groups. The
+census has evidence for all 7,785 cases in its first 25 groups. The
 verifier rejects changed JUnit hashes and unrelated passing selectors.
 With a replay removed, it identifies the exact unresolved case.
 [Standard follow-up reconciliation](inventory/r5-standard-followup-reconciliation.json).
@@ -5204,10 +5204,10 @@ Community group 020 passed all 314 standard selectors on its first run.
 The collection excluded the separately qualified offline installation case.
 [Group 020 terminal evidence](inventory/r5-current-standard-qualification.json).
 
-Community groups 021 through 024 passed all 1,222 standard selectors on their
+Community groups 021 through 025 passed all 1,534 standard selectors on their
 first runs. The audit matched every selected identity and the original JUnit
 and log hashes.
-[Terminal evidence for groups 021 through 024](inventory/r5-current-standard-qualification.json).
+[Terminal evidence for groups 021 through 025](inventory/r5-current-standard-qualification.json).
 
 The Core 028 replay matched all 303 selected case identities and
 recorded 301 passes and two Health failures. The two assertions also
@@ -5262,8 +5262,8 @@ The execution audit matches 14,763 pinned test declarations against the
 frozen collection by module, class and test name. It checks every standard
 variant at each matching selector against terminal JUnit results or a
 verified case-specific follow-up. All standard variants are covered for
-10,163 Core declarations and 4,214 Community declarations. A further
-260 Community declarations have open standard variants. The remaining
+10,163 Core declarations and 4,376 Community declarations. A further
+98 Community declarations have open standard variants. The remaining
 111 declarations have no matching selector in this collection, and 15
 selectors contain only opt-in variants. The existing standalone and opt-in
 reports are tracked separately from these standard totals.
