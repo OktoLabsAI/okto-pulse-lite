@@ -1,8 +1,8 @@
 {
-  "total_inventory": 30587,
+  "total_inventory": 30588,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26174,
+    "KEEP": 26175,
     "MODIFY": 4410,
     "REMOVE": 3
   },
@@ -70053,6 +70053,14 @@
         "inventory/r5-missing-reference-closeout-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-relational-reference-gate-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:mockup_design_system": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-design-system-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
       ]

@@ -11288,6 +11288,7 @@ gate_contract:human_control_required,core,src/okto_pulse/core/services/gate_cont
 gate_contract:ideation_ambiguity,core,src/okto_pulse/core/services/ambiguity_assessment.py,ideation_ambiguity,KEEP,DEFAULT KEEP/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:impact_evidence,core,src/okto_pulse/core/services/impact_evidence.py,impact_evidence,KEEP,DEFAULT KEEP/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:missing_link_gate,core,src/okto_pulse/core/domain/missing_link_gate.py,missing_link_gate,KEEP,DEFAULT KEEP/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:mockup_design_system,core,src/okto_pulse/core/services/design_system.py,mockup_design_system,KEEP,DEFAULT KEEP/K08/A1-09,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:refinement_ambiguity,core,src/okto_pulse/core/services/ambiguity_assessment.py,refinement_ambiguity,MODIFY,M03/M04/M08/R01/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:resource_gate,core,src/okto_pulse/core/services/gate_contracts.py,resource_gate,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:spec_checklist,core,src/okto_pulse/core/services/gate_contracts.py,spec_checklist,KEEP,DEFAULT KEEP/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.

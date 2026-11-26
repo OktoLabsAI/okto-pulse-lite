@@ -9,6 +9,7 @@
     "gate_contract:missing_link_gate",
     "gate_contract:impact_evidence",
     "gate_contract:critical_context",
+    "gate_contract:mockup_design_system",
     "gate_contract:delivery_evidence"
   ],
   "declarations": {
@@ -67,6 +68,36 @@
       "candidate_sha256": "68049ba63b921cbdeef38944a073d07f59d3a69d32008c0799fbb42d207d86b0",
       "comparison": "preserved_after_namespace_relocation"
     },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode": {
+      "baseline_sha256": "884a3153be41112f341d0f160091e3eeda87046f8d322a61b11d605bf03a7a80",
+      "candidate_sha256": "884a3153be41112f341d0f160091e3eeda87046f8d322a61b11d605bf03a7a80",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._effective": {
+      "baseline_sha256": "3a3290972037913a01146071985c833c4d2f26aa009e74c0b33e3026c9936331",
+      "candidate_sha256": "3a3290972037913a01146071985c833c4d2f26aa009e74c0b33e3026c9936331",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.evaluate_screen": {
+      "baseline_sha256": "0dd1bbfbfd125a6a2745ab13471fa2a021cf4ee92bbfff9e4f179b43f79355a3",
+      "candidate_sha256": "0dd1bbfbfd125a6a2745ab13471fa2a021cf4ee92bbfff9e4f179b43f79355a3",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._violation_reason": {
+      "baseline_sha256": "a4919a3af49a038c5546f93bad47811de31b491a2d346c3bca52a76e76f01b38",
+      "candidate_sha256": "a4919a3af49a038c5546f93bad47811de31b491a2d346c3bca52a76e76f01b38",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate.gate_delta": {
+      "baseline_sha256": "5bee917eb3b378adcbe7f97f1ed78f827881730af57c075b61d2ac38a9fa4e26",
+      "candidate_sha256": "5bee917eb3b378adcbe7f97f1ed78f827881730af57c075b61d2ac38a9fa4e26",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/design_system.py#gate_entity_screen_mockups": {
+      "baseline_sha256": "165b394032a77d2c48ccbd1c8dd20b53f6e7a4c18e09990986d85a6d0f97a453",
+      "candidate_sha256": "165b394032a77d2c48ccbd1c8dd20b53f6e7a4c18e09990986d85a6d0f97a453",
+      "comparison": "preserved_after_namespace_relocation"
+    },
     "src/okto_pulse/core/services/delivery_evidence.py#resolve_delivery_gate_mode": {
       "baseline_sha256": "13078ee404361de59559670417d48b7ecaefd541caa0805bfc93c429a5b15ec9",
       "candidate_sha256": "13078ee404361de59559670417d48b7ecaefd541caa0805bfc93c429a5b15ec9",
@@ -98,6 +129,11 @@
       "edited_file": "src/core/services/delivery_evidence.py",
       "rejected": true,
       "diagnostic": "Unexpected Lite progress dispatch in src/okto_pulse/core/services/delivery_evidence.py#require_card_delivery"
+    },
+    {
+      "edited_file": "src/core/services/design_system.py",
+      "rejected": true,
+      "diagnostic": "Unexpected gate predicate change in src/okto_pulse/core/services/design_system.py#MockupDesignSystemGate._gate_mode"
     }
   ],
   "focused": {
@@ -119,7 +155,25 @@
   "installed": {
     "path": "D:/tmp/r5-mcp-planning-read-1b31/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
     "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
-    "matched_declarations": 14,
+    "matched_declarations": 20,
     "archive_and_installed_match_source": true
+  },
+  "mockup_design_system": {
+    "candidate": "bf167df75bc8075b08febcae60e89b25364d2c3f",
+    "core": {
+      "passed": 20,
+      "junit": {
+        "path": "D:/tmp/r5r74/design-gate-core.xml",
+        "sha256": "8dbb906605779ae73b2c20bb8ab23121ceb324cd7f3c937eb726f60ce9fc1270"
+      }
+    },
+    "transport": {
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5r74/design-gate-transport.xml",
+        "sha256": "9aa2d92910d6551a13910193c415b875fcb19229f50fe286c368778263715f7f"
+      }
+    },
+    "persisted_board_mode_and_restart": "inventory/r5-design-system-gate-settings-verification.json"
   }
 }

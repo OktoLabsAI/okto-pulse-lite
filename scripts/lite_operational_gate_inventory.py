@@ -90,6 +90,20 @@ GATES = {
         "Preserve the Board policy, typed failure and current context requirement across transports.",
         "DEFAULT KEEP/A1-06/A1-07",
     ),
+    "mockup_design_system": Gate(
+        "Screen Mockup", "mockup creation, gate-relevant edit or propagation",
+        "Resolve the persisted Board Design System and enforce its current identity, version and conformance evidence.",
+        ("design_system_gate_mode",),
+        tuple(("services/design_system.py", symbol) for symbol in (
+            "MockupDesignSystemGate._gate_mode", "MockupDesignSystemGate._effective",
+            "MockupDesignSystemGate.evaluate_screen", "MockupDesignSystemGate._violation_reason",
+            "MockupDesignSystemGate.gate_delta", "gate_entity_screen_mockups",
+        )),
+        ("tests/test_mockup_design_system_gate.py", "test_rest_create_screen_mockup_gates_blocking_and_valid"),
+        "Native screen mockup and entity write routes",
+        "Preserve Off, Advisory and Blocking, the advisory audit and refusal before persistence.",
+        "DEFAULT KEEP/K08/A1-09",
+    ),
     "delivery_evidence": Gate(
         "Spec and Card", "closeout to done",
         "In Blocking mode, require current delivery evidence for the authored scope. Preserve the factual rollup in Advisory mode.",

@@ -4797,3 +4797,18 @@ used pytest 9.2.0 and pytest-asyncio 1.5.0.
 The selection, JUnit and logs are recorded with hashes. A68 remains partial
 and A92 remains pending for qualification of the complete candidate.
 [Current test evidence](inventory/r5-current-historical-failure-replay.json).
+
+### Mockup Design System gate
+
+The gate matrix now links the Board's Design System mode to the six pinned
+Core declarations that resolve the effective Design System and enforce its
+identity, version and evidence when a mockup is created, edited or
+propagated. All six matched the current source, wheel and installed modules
+after namespace relocation. A negative control changed the default from
+Off to Blocking and the comparison rejected it.
+
+The 20 Core and two transport tests passed. They cover the advisory audit,
+blocking refusal before persistence, retained mockups and destination-Board
+rules. The gate entry also links the earlier installed proof that the
+configured mode and blocking behavior survived restart.
+[Gate verification](inventory/r5-operational-gate-verification.json).
