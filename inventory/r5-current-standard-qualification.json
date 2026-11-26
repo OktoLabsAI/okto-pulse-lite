@@ -1711,12 +1711,12 @@
         "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
       },
       "expected_groups": 26,
-      "terminal_groups": 18,
+      "terminal_groups": 19,
       "expected_standard_cases": 7962,
       "opt_in_cases": 14,
       "observed_case_outcomes": {
-        "passed": 5609,
-        "failure": 6,
+        "passed": 5924,
+        "failure": 11,
         "skipped": 2
       },
       "unqualified_terminal_groups": [
@@ -1726,7 +1726,8 @@
         "009",
         "014",
         "017",
-        "018"
+        "018",
+        "019"
       ],
       "groups": {
         "001": {
@@ -2345,6 +2346,43 @@
             },
             "nonpassing_cases": {
               "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]": "failure"
+            },
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": null
+        },
+        "019": {
+          "original": {
+            "exit_code": 1,
+            "expected_cases": 320,
+            "terminal": {
+              "path": "community/019-terminal.json",
+              "sha256": "f3e72afcd4effcf201b1d51a756fe9266b933133c30fafa34e4714cb0159de7d"
+            },
+            "artifacts": {
+              "log": {
+                "path": "community/019.log",
+                "sha256": "ac2c5406162bc0a6a6703c34a4a6df0b1de07869332b629b6b964b0ef7685b9f"
+              },
+              "junit": {
+                "path": "community/019.xml",
+                "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+              }
+            },
+            "recorded_cases": 320,
+            "case_outcomes": {
+              "passed": 315,
+              "failure": 5
+            },
+            "nonpassing_cases": {
+              "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering": "failure",
+              "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics": "failure",
+              "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets": "failure",
+              "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg": "failure",
+              "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event": "failure"
             },
             "missing_cases": [],
             "unexpected_cases": [],

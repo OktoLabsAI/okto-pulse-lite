@@ -1,9 +1,9 @@
 {
   "scope": "Follow-ups on nonpassing frozen standard cases. Original JUnit outcomes are preserved in the standard report.",
   "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
-  "case_count": 24,
+  "case_count": 29,
   "original_outcome_counts": {
-    "failure": 6,
+    "failure": 11,
     "skipped": 17,
     "error": 1
   },
@@ -639,6 +639,161 @@
         },
         "reference": "inventory/r5-card-children-native-parity-recheck.json",
         "detail": "The originals record a materialization-health probe deadline and deferred graph connectivity validation. The isolated case used the same frozen checkout, wheel, marker expression and launcher environment."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
+      }
+    },
+    "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event": {
+      "original": {
+        "edition": "community",
+        "group": "019",
+        "node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event",
+        "outcome": "failure",
+        "junit": {
+          "path": "community/019.xml",
+          "sha256": "d23301278fb3f1e36341bf3046c7160ded22fa2b8305e54e1a81fed52ed792d6"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event",
+        "outcome": "passed",
+        "junit": {
+          "path": "community-019-paired-core/replay.xml",
+          "sha256": "b9043b7b49c808284d50df8c15484bf12b7e92b21489b225dd5d3010e8e37313"
+        },
+        "log": {
+          "path": "community-019-paired-core/replay.log",
+          "sha256": "b62a8727402bf89333274313adefde95c35ee6398ccfb004e50eda133a2c1021"
+        },
+        "terminal": {
+          "path": "community-019-paired-core/terminal.json",
+          "sha256": "f48e4cbe7f0b456403997ab5e47479b5caf626e5d1dc95e68d1cd5d1c74f8997"
+        },
+        "reference": "inventory/r5-outbox-paired-core-recheck.json",
+        "detail": "The standard launcher omitted the paired Core checkout required by five pinned outbox wrappers. Exact replays passed on the frozen candidate using the pinned v0.4.3 Core checkout."
       }
     }
   },

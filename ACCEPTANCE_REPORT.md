@@ -5119,7 +5119,7 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 21,456 distinct cases in 70
+78 groups. The current snapshot reconciles 21,776 distinct cases in 71
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
@@ -5130,7 +5130,7 @@ All 52 Core groups are terminal. The standard outcomes record 15,819
 direct passes. The follow-up audit verified six passing replays, five
 Community writer-adapter counterparts and nine authorized unified-wheel
 replacements. These cover all 15,839 frozen Core cases. The Community
-census has evidence for all 5,617 cases in its first 18 groups. The
+census has evidence for all 5,937 cases in its first 19 groups. The
 verifier rejects changed JUnit hashes and unrelated passing selectors.
 With a replay removed, it identifies the exact unresolved case.
 [Standard follow-up reconciliation](inventory/r5-standard-followup-reconciliation.json).
@@ -5140,6 +5140,14 @@ failure. The native materialization health probe reached its deadline
 and deferred the graph write. The exact case passed in isolation using
 the same frozen checkout, wheel and test environment.
 [Test Card projection replay](inventory/r5-card-children-native-parity-recheck.json).
+
+Community group 019 recorded 315 passes and five outbox-wrapper failures.
+The standard launcher omitted `OKTO_PULSE_CORE_REPO`, which those wrappers
+require before they run their scenarios. Adding the pinned v0.4.3 Core
+checkout allowed all five exact selectors to pass on the frozen candidate.
+The original failures and the five passing replays stay linked to their
+respective JUnit reports.
+[Paired Core outbox replay](inventory/r5-outbox-paired-core-recheck.json).
 
 The Core 028 replay matched all 303 selected case identities and
 recorded 301 passes and two Health failures. The two assertions also
@@ -5171,7 +5179,7 @@ POSIX and documentation rechecks remain linked to their original
 evidence. A68 remains partial.
 [Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
 
-The follow-up register links 23 original nonpassing cases to their verified
+The follow-up register links 29 original nonpassing cases to their verified
 results without changing the frozen JUnit outcomes. Five Core filesystem
 cases have passing counterparts in the pinned Community adapter suite.
 The current unified wheel passed the AF41 ownership ledger and the offline
@@ -5194,8 +5202,8 @@ The execution audit matches 14,763 pinned test declarations against the
 frozen collection by module, class and test name. It checks every standard
 variant at each matching selector against terminal JUnit results or a
 verified case-specific follow-up. All standard variants are covered for
-10,163 Core declarations and 3,026 Community declarations. A further
-1,448 Community declarations have open standard variants. The remaining
+10,163 Core declarations and 3,220 Community declarations. A further
+1,254 Community declarations have open standard variants. The remaining
 111 declarations have no matching selector in this collection, and 15
 selectors contain only opt-in variants. The existing standalone and opt-in
 reports are tracked separately from these standard totals.

@@ -3,7 +3,7 @@
   "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
   "followup_ledger": {
     "path": "inventory/r5-standard-case-followups.json",
-    "sha256": "b3003298587a5b14e69670a004c9f0a837004eba04e8e1adcc6801549863d577"
+    "sha256": "e9243ec37d7ef777ca32f460a13b771beb0085b278d50373f1fbe91a6313b13e"
   },
   "editions": {
     "core": {
@@ -112,12 +112,12 @@
       "complete": true
     },
     "community": {
-      "verified_cases": 5617,
+      "verified_cases": 5937,
       "expected_cases": 7962,
-      "terminal_groups": 18,
+      "terminal_groups": 19,
       "expected_groups": 26,
       "verified_followups_by_basis": {
-        "passing_replay": 8
+        "passing_replay": 13
       },
       "open_terminal_groups": {},
       "reviewed_followup_groups": {
@@ -192,6 +192,21 @@
           "direct_passes": 317,
           "verified_followups": {
             "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "019": {
+          "direct_passes": 315,
+          "verified_followups": {
+            "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc10_full_migration_ordering": "passing_replay",
+            "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc12_admission_scale_diagnostics": "passing_replay",
+            "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc13_event_and_targets": "passing_replay",
+            "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc14_commit_without_kg": "passing_replay",
+            "tests/test_pulse_outbox_scenario_runner.py::PulseOutboxScenarioTests::test_sc15_redelivery_and_late_event": "passing_replay"
           },
           "unresolved": {},
           "missing_cases": [],
