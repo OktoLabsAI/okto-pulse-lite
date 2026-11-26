@@ -4451,14 +4451,37 @@ The installed A/B journey passed four checkpoints through the controlled B
 failure. Native projections kept the two A requirements verified and revoked
 only the B requirement. The human progress form issued its native receipt.
 The browser halted while observing the Validation icon for the next B
-report. The remaining checkpoints and final delivery receipt are pending.
+report. Six read-only replays on a copy captured the initial icon, the
+live workspace refresh replacing it with the loader, and the same single
+icon after the second successful cycle read. The original attempt's database
+hash remained unchanged.
+
+A fresh installed replay waited for the native live refresh before the
+pinned browser assertions. It completed all 11 checkpoints on the exact
+single Lite wheel under M01. Six signed reports and five associations
+confirmed that fresh B evidence required association, the scenario reset
+revoked both bases' credit, and the two bases recovered independently.
+The native progress and delivery forms issued receipts, and all 47 existing
+historical record hashes matched after completion. The original pinned
+wrapper remains byte-identical to the Community tag. Its helper differs
+only in three Core import paths relocated under M01.
 
 All eight installed recovery cases passed across the original run and the
 focused replay on the exact wheel. The hard-kill case first stopped at the
 test's temporary-folder naming check. With the required folder name, it
 terminated its owned child and verified adoption, crash accounting and
-completion. The pinned installed operator journey is the only inventory
-entry without an evidence link.
+completion. The installed A/B replay supplies the final missing inventory
+evidence link. The aggregate preservation and coverage cases retain their
+current statuses while the wider scope is audited.
+
+The same installed wheel preserved all 58 Board Settings schema paths and
+read back the saved values after restart. The isolated control board kept its
+original settings. Partial edits preserved the other fields, and REST rejected
+invalid values and a stale Flow Health revision. The form retains 32 controls
+and both TypeScript interfaces after the approved removal of self-answering
+configuration. The current source passed 113 Community gate cases, 45 Core
+gate cases and 34 frontend cases for the validation workspace. A16 still
+requires gate-effect evidence across the full matrix.
 
 The candidate audit verified all 489 indexed PNGs, the current frontend
 tree and the evidence paths for 58 Board settings and 23 gate contracts.

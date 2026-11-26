@@ -74959,7 +74959,9 @@
     },
     "test_baseline:community:tests/acceptance_v043.py#InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-candidate-audit.json"
+      ]
     },
     "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_exact_replay_keeps_original_acceptance_and_changed_payload_conflicts": {
       "disposition": "KEEP",
