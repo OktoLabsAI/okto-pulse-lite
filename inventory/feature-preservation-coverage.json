@@ -60426,7 +60426,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-traceability-report-transport-parity.json"
+        "inventory/r5-traceability-report-transport-parity.json",
+        "inventory/r5-mcp-planning-board-read-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_cards.py": {
@@ -70087,7 +70088,8 @@
       "evidence": [
         "tests/test_spec_planning_policy_parity.py",
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-mcp-planning-board-read-verification.json"
       ]
     },
     "gate_contract:spec_planning_requirement_lint": {

@@ -911,3 +911,14 @@ Board-wide bypass takes priority. When the operator clears it, the saved
 Spec exception applies again. Acceptance criteria and Test planning share
 one exception. The same count feeds the existing validation cycle projection.
 [Installed verification](../inventory/r5-planning-exception-precedence-verification.json).
+
+## Spec validation cycle for local MCP credentials
+
+The fixed local Board grant includes the native Guideline assessment and
+waiver read permissions. A Board-assigned agent can read Policy Compliance
+and the effective exception count through `pulse_next` with
+`validation_cycle.include_planning`. The existing Board membership check
+also applies to an agent's subsequent requests after its grant is revoked.
+The native projections retain per-component visibility checks for limited
+actors.
+[Installed verification](../inventory/r5-mcp-planning-board-read-verification.json).

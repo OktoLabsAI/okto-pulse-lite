@@ -21,6 +21,8 @@ _BOARD_OPERATIONS = (
     "design_system.board_link.delete",
     "guidelines.read",
     "guidelines.revisions.read",
+    "guidelines.assessments.read",
+    "guidelines.waiver.read",
     "guidelines.impact.preview",
     "guidelines.adoption.manage",
     "guidelines.unlink",

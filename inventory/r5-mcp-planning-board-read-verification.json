@@ -1,0 +1,231 @@
+{
+  "scope": "Read native Spec Policy Compliance and waivers through the assigned local Board credential.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control": {
+    "commit": "1b31578745cfa84efebd2fdf6617c0cc0abef43a",
+    "installed_evidence": "inventory/r5-planning-exception-precedence-verification.json",
+    "unavailable_component": {
+      "policy_compliance": [
+        "read_access_required"
+      ]
+    },
+    "exception_count": null
+  },
+  "source_blob": "c6d04d3b472b4d13daa33f56fd3731f6fdd7828d",
+  "tests": {
+    "failed_parity_on_preceding_source": 1,
+    "before_junit": {
+      "path": "D:/tmp/r5-mcp-planning-read-1b31/red.xml",
+      "sha256": "78f416c21d73263f864141821e9d8f6ce813a29120023d8f766a915bc67c9da6"
+    },
+    "passed": 60,
+    "after_junit": {
+      "path": "D:/tmp/r5-mcp-planning-read-1b31/green.xml",
+      "sha256": "2a884e0658b26d417c31640bbe95384bb413f2b0f952dd92d1cba7e62e7ce891"
+    }
+  },
+  "candidate": {
+    "previous_wheel_sha256": "c5e5bc3d3159961ddafc1abe4a09b278dd4038dedc8bfc016711da52f56c01d6",
+    "installed": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+      "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+      "installed_member_count": 1486
+    },
+    "changed_wheel_members": [
+      "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "pulse_lite/inbound/lite_mcp_access.py"
+    ],
+    "public_tools": 19,
+    "public_resources": 8,
+    "observations": {
+      "unassigned_board": "NOT_FOUND",
+      "spec_override": {
+        "summary": {
+          "contract_version": "validation-summary/v1",
+          "edition": 1,
+          "verdict": "not_validated",
+          "planning_state": "blocked",
+          "reason_code": "validation_stage_not_reached",
+          "blockers_count": 4,
+          "exception_count": 1,
+          "next_action": null
+        },
+        "visible_sections": [
+          "spec_validation",
+          "requirement_lint",
+          "curated_checklist",
+          "policy_compliance"
+        ],
+        "components": {
+          "policy_compliance": {
+            "key": "policy_compliance",
+            "state": "ready",
+            "mode": "off",
+            "applicable": false,
+            "native_result": "not_applicable",
+            "result_ids": [],
+            "reason_codes": [],
+            "message": null,
+            "next_action": null
+          },
+          "acceptance_coverage": {
+            "key": "acceptance_coverage",
+            "state": "ready",
+            "mode": "off",
+            "applicable": true,
+            "native_result": "off",
+            "result_ids": [],
+            "reason_codes": [
+              "disabled_by_spec_exception"
+            ],
+            "message": null,
+            "next_action": null
+          },
+          "test_card_coverage": {
+            "key": "test_card_coverage",
+            "state": "ready",
+            "mode": "off",
+            "applicable": true,
+            "native_result": "off",
+            "result_ids": [],
+            "reason_codes": [
+              "disabled_by_spec_exception"
+            ],
+            "message": null,
+            "next_action": null
+          }
+        }
+      },
+      "board_override": {
+        "summary": {
+          "contract_version": "validation-summary/v1",
+          "edition": 1,
+          "verdict": "not_validated",
+          "planning_state": "blocked",
+          "reason_code": "validation_stage_not_reached",
+          "blockers_count": 4,
+          "exception_count": 0,
+          "next_action": null
+        },
+        "visible_sections": [
+          "spec_validation",
+          "requirement_lint",
+          "curated_checklist",
+          "policy_compliance"
+        ],
+        "components": {
+          "policy_compliance": {
+            "key": "policy_compliance",
+            "state": "ready",
+            "mode": "off",
+            "applicable": false,
+            "native_result": "not_applicable",
+            "result_ids": [],
+            "reason_codes": [],
+            "message": null,
+            "next_action": null
+          },
+          "acceptance_coverage": {
+            "key": "acceptance_coverage",
+            "state": "ready",
+            "mode": "off",
+            "applicable": true,
+            "native_result": "off",
+            "result_ids": [],
+            "reason_codes": [
+              "disabled_by_board_policy"
+            ],
+            "message": null,
+            "next_action": null
+          },
+          "test_card_coverage": {
+            "key": "test_card_coverage",
+            "state": "ready",
+            "mode": "off",
+            "applicable": true,
+            "native_result": "off",
+            "result_ids": [],
+            "reason_codes": [
+              "disabled_by_board_policy"
+            ],
+            "message": null,
+            "next_action": null
+          }
+        }
+      },
+      "after_restart": {
+        "summary": {
+          "contract_version": "validation-summary/v1",
+          "edition": 1,
+          "verdict": "not_validated",
+          "planning_state": "blocked",
+          "reason_code": "validation_stage_not_reached",
+          "blockers_count": 4,
+          "exception_count": 0,
+          "next_action": null
+        },
+        "visible_sections": [
+          "spec_validation",
+          "requirement_lint",
+          "curated_checklist",
+          "policy_compliance"
+        ],
+        "components": {
+          "policy_compliance": {
+            "key": "policy_compliance",
+            "state": "ready",
+            "mode": "off",
+            "applicable": false,
+            "native_result": "not_applicable",
+            "result_ids": [],
+            "reason_codes": [],
+            "message": null,
+            "next_action": null
+          },
+          "acceptance_coverage": {
+            "key": "acceptance_coverage",
+            "state": "ready",
+            "mode": "off",
+            "applicable": true,
+            "native_result": "off",
+            "result_ids": [],
+            "reason_codes": [
+              "disabled_by_board_policy"
+            ],
+            "message": null,
+            "next_action": null
+          },
+          "test_card_coverage": {
+            "key": "test_card_coverage",
+            "state": "ready",
+            "mode": "off",
+            "applicable": true,
+            "native_result": "off",
+            "result_ids": [],
+            "reason_codes": [
+              "disabled_by_board_policy"
+            ],
+            "message": null,
+            "next_action": null
+          }
+        }
+      },
+      "revoked_board": "NOT_FOUND"
+    }
+  },
+  "installed_runner": {
+    "path": "D:/tmp/r5-mcp-planning-read-1b31/verify-installed.py",
+    "sha256": "a67ba121b7d7813309c02b1b555400df1c019559f8f4a19fedc20f5c8fbc8c04"
+  },
+  "acceptance": {
+    "A04": "PARTIAL",
+    "A16": "PARTIAL",
+    "A45": "PASS",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

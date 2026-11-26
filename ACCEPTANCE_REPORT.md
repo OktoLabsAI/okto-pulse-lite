@@ -4719,3 +4719,19 @@ which leaves its aggregate exception count unavailable. The regression failed
 on the preceding R5 source. All 73 Core and 78 transport cases passed
 with the correction. A16 remains partial across the wider gate inventory.
 [Installed exception precedence evidence](inventory/r5-planning-exception-precedence-verification.json).
+
+### Assigned Board validation cycle through MCP
+
+The public MCP host now includes the native Policy Compliance and waiver
+reads for a credential assigned to the Board. The installed `pulse_next`
+validation summary matched REST. It reported one effective exception with
+the Spec override alone and zero after the Board override took effect. The
+same result survived restart.
+
+The authenticated credential received `NOT_FOUND` for an unassigned Board
+and for the assigned Board immediately after revocation. The public catalog
+listed 19 tools and eight resources. The 60 focused tests exercised
+transport parity, Policy Compliance redaction for limited actors and native
+historical waiver handling. A16 still requires qualification across the
+remaining gates.
+[Installed verification](inventory/r5-mcp-planning-board-read-verification.json).

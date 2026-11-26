@@ -95,6 +95,7 @@ SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
 SPEC_COVERAGE_EXCEPTION_EVIDENCE = "inventory/r5-planning-exception-precedence-verification.json"
+SPEC_PLANNING_BOARD_READ_EVIDENCE = "inventory/r5-mcp-planning-board-read-verification.json"
 SPEC_RESOURCE_STATUS_EVIDENCE = "inventory/r5-spec-planning-resource-status-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
@@ -1487,8 +1488,8 @@ LITE_FILE_DELTAS = {
         "Expose the native SDLC report and four bounded traceability queries under the same Lite read operation.",
     ),
     "src/pulse_lite/inbound/lite_mcp_access.py": (
-        "_BOARD_OPERATIONS", "M02/M14/R08/K05/K17",
-        "Bind the native related-context, Bug learning and amendment read flags to the local Board grant.",
+        "_BOARD_OPERATIONS", "M02/M09/M14/R08/K05/K17/A16",
+        "Bind native related-context, Bug learning, amendment, Guideline assessment and waiver reads to the local Board grant.",
     ),
     "tests/test_lite_task_link_transport.py": (
         "test_task_spec_link_version_permissions_and_single_receipt", "M02/M14/R08/K15/A46/A47",
@@ -4606,7 +4607,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         ),
         "policy_compliance": (
             (), "Apply the native transition requirements from adopted Guideline metrics and current policy evidence.",
-            ("tests/test_spec_planning_policy_parity.py",),
+            ("tests/test_spec_planning_policy_parity.py", SPEC_PLANNING_BOARD_READ_EVIDENCE),
         ),
         "architecture": (
             ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types"),
@@ -4620,7 +4621,10 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         ),
     }
     diagnostics = {
-        "policy_compliance": "Show native inapplicability in the operator panel.",
+        "policy_compliance": (
+            "Show native inapplicability in the operator panel. "
+            "Include the native assessment and waiver read projection in the assigned Board's MCP validation cycle."
+        ),
         "architecture": "Report when Board policy disables Architecture and when the Spec has a native N/A mark.",
         "resource_coverage": "Identify whether Board policy disabled resource task coverage or Spec validation.",
     }
