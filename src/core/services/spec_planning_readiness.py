@@ -256,12 +256,24 @@ async def read_spec_planning_readiness(
             interpret=(lambda evaluation, reason=disabled_reason: interpret_code_evidence(evaluation, reason))
             if code_evidence else None,
         )
+    def interpret_architecture(result):
+        marked_not_applicable = any(
+            resource["resource_type"] == "architecture" and resource["state"] == "not_applicable"
+            for resource in result["summary"]["resources"]
+        )
+        return SpecPlanningComponent(
+            "architecture", "ready", "blocking", not marked_not_applicable,
+            native_result="not_applicable" if marked_not_applicable else "passed",
+            reason_codes=("architecture_marked_not_applicable",) if marked_not_applicable else (),
+        )
+
     await observe(
         "architecture", ("spec.entity.read", "spec.architecture.read"),
         lambda: resources.validate_or_raise_spec_architecture_validation_resource(
             spec.board_id, spec.id, board=board, phase="spec_validation"),
         enabled=resources.is_spec_architecture_required_for_validation(board),
         next_action=action("spec.entity.edit_fields", "review_architecture"),
+        interpret=interpret_architecture, disabled_reason="architecture_not_required_by_board_policy",
     )
     await observe(
         "resource_coverage", "spec.entity.read",
@@ -269,5 +281,6 @@ async def read_spec_planning_readiness(
             spec.board_id, spec.id, phase="spec_validation", enabled=True),
         enabled=quality_enabled and resources.is_spec_resource_task_coverage_required(board),
         next_action=action("spec.entity.edit_fields", "review_resource_task_coverage"),
+        disabled_reason=quality_disabled_reason or "resource_task_coverage_disabled_by_board_policy",
     )
     return SpecPlanningReadiness(tuple(results[key] for key in PLANNING_COMPONENTS))
