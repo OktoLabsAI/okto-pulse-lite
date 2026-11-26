@@ -4963,6 +4963,14 @@ five test associations and both original implementation records. Four
 installed backend and 113 focused frontend cases passed.
 [Installed two-basis Delivery replay](inventory/r5-installed-two-basis-delivery.json).
 
+Chromium opened the disposable Board from My Boards after restart and
+matched both Task matrices against the persisted Delivery results. Each
+matrix rendered the current requirement and criterion titles with separate
+Implementation and Verification columns. The served JavaScript matched the
+wheel. Board graph activation returned HTTP 503 on the fixture, and the
+first capture shows the Graph information notice.
+[Task matrix captures and readback](inventory/r5-installed-two-basis-delivery.json).
+
 ### Frozen test collection census
 
 The frozen pytest collection contains 23,817 variants across Core and

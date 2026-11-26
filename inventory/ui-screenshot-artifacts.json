@@ -1062,6 +1062,12 @@
       "output/playwright/r5-graph-sidebar-keyboard/candidate/controls-390.png",
       "output/playwright/r5-graph-sidebar-keyboard/previous/controls-1440.png",
       "output/playwright/r5-graph-sidebar-keyboard/previous/controls-390.png"
+    ],
+    "output/playwright/r5-installed-two-basis-delivery/payment.png": [
+      "output/playwright/r5-installed-two-basis-delivery/payment.png"
+    ],
+    "output/playwright/r5-installed-two-basis-delivery/authorization.png": [
+      "output/playwright/r5-installed-two-basis-delivery/authorization.png"
     ]
   },
   "screenshots": {
@@ -5169,6 +5175,16 @@
       "width": 390,
       "height": 844,
       "sha256": "9463d89a2a42718f94aff6c2211844d722c7558b18bb38bce025377e25e70fc6"
+    },
+    "output/playwright/r5-installed-two-basis-delivery/payment.png": {
+      "width": 846,
+      "height": 507,
+      "sha256": "06ab85d67098003bf5c82e468573b16260dd8f68d1f9bcf36c32dc77870dd0a2"
+    },
+    "output/playwright/r5-installed-two-basis-delivery/authorization.png": {
+      "width": 846,
+      "height": 507,
+      "sha256": "cf90e0e6bcd865467cbe894117c976ffa6105d9b076026177e9cda954dee4d0a"
     }
   }
 }

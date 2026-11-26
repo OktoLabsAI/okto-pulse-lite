@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 799 PNGs referenced by the 113 screenshot links in
+The Git tree contains all 823 PNGs referenced by the 121 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -882,3 +882,12 @@ application operation identity. The Working-layer example uses a
 controlled result row.
 [Desktop and mobile captures](output/playwright/r5-knowledge-mcp-guidance) ·
 [Installed verification](inventory/r5-knowledge-mcp-guidance-verification.json).
+
+### Independent Delivery evidence after restart
+
+Chromium opened both generated Tasks from the My Boards list. Each Delivery
+matrix showed the current criterion and requirement titles, with two
+implemented and verified rows and separate 100% progress bars. The first
+capture includes the graph availability notice from the disposable fixture.
+[Payment Task](output/playwright/r5-installed-two-basis-delivery/payment.png) and
+[Authorization Task](output/playwright/r5-installed-two-basis-delivery/authorization.png).

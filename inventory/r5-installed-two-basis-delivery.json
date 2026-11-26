@@ -941,5 +941,63 @@
     "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/run-native-lifecycle.py",
     "sha256": "ee181445ffd6494abe383f197ebc33aebbcd07d66545cfe399f10fa2ba51fa9b"
   },
-  "historical_journey_status": "Open for the unified wheel. The historical A/B Git provenance and human form observations require their own replay."
+  "historical_journey_status": "Open for the unified wheel. The historical A/B Git provenance and human form observations require their own replay.",
+  "browser_readback": {
+    "observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/browser-readback/observation.json",
+      "sha256": "ba95275c08626cdd57f9d4515344b8bdbcb9cba082940346bed8bf9b4148b5be"
+    },
+    "served_module": "/assets/index-CmtiuGNU.js",
+    "served_module_sha256": "d4306029c5ee98ebea0fd4430427612999b41416251d79cb9ef509e6c00e00af",
+    "task_rows": {
+      "ui": [
+        {
+          "title": "Acceptance criterionPayment form displays the amount",
+          "cells": [
+            "Implemented",
+            "Verified"
+          ]
+        },
+        {
+          "title": "Functional requirementPayment form displays the amount",
+          "cells": [
+            "Implemented",
+            "Verified"
+          ]
+        }
+      ],
+      "auth": [
+        {
+          "title": "Acceptance criterionUnauthorized payment is refused",
+          "cells": [
+            "Implemented",
+            "Verified"
+          ]
+        },
+        {
+          "title": "Functional requirementUnauthorized payment is refused",
+          "cells": [
+            "Implemented",
+            "Verified"
+          ]
+        }
+      ]
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-installed-two-basis-delivery/payment.png",
+        "width": 846,
+        "height": 507,
+        "sha256": "06ab85d67098003bf5c82e468573b16260dd8f68d1f9bcf36c32dc77870dd0a2"
+      },
+      {
+        "path": "output/playwright/r5-installed-two-basis-delivery/authorization.png",
+        "width": 846,
+        "height": 507,
+        "sha256": "cf90e0e6bcd865467cbe894117c976ffa6105d9b076026177e9cda954dee4d0a"
+      }
+    ],
+    "graph_notice": "Board runtime activation returned HTTP 503 on the disposable fixture. One capture shows the Graph information notice. Both Delivery projections remained current.",
+    "scope": "Chromium readback from the My Boards navigation after restart. The historical human submissions are still open."
+  }
 }
