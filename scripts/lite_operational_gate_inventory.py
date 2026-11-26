@@ -1,0 +1,207 @@
+"""Replay independently configured gates outside the SDLC transition registry."""
+
+from __future__ import annotations
+
+import ast
+from collections.abc import Callable
+from dataclasses import dataclass
+from hashlib import sha256
+import json
+
+
+CORE = "src/okto_pulse/core"
+EVIDENCE = "inventory/r5-operational-gate-verification.json"
+
+
+@dataclass(frozen=True)
+class Gate:
+    entity: str
+    stage: str
+    condition: str
+    fields: tuple[str, ...]
+    declarations: tuple[tuple[str, str], ...]
+    test: tuple[str, str]
+    lite_action: str
+    resulting_rule: str
+    authority: str
+    disposition: str = "KEEP"
+
+
+AMBIGUITY = "services/ambiguity_assessment.py"
+AMBIGUITY_DECLARATIONS = (
+    (AMBIGUITY, "resolve_ambiguity_gate_configuration"),
+    (AMBIGUITY, "AmbiguityGateService.evaluate"),
+)
+AMBIGUITY_TEST = "tests/test_ambiguity_gate_enforcement.py"
+MISSING_LINK = "services/missing_link_gate.py"
+IMPACT = "services/impact_evidence.py"
+DELIVERY = "services/delivery_evidence.py"
+MAIN = "services/main.py"
+
+GATES = {
+    "ideation_ambiguity": Gate(
+        "Ideation", "evaluating to done",
+        "Require the current ambiguity assessment at or below the configured maximum when enabled.",
+        ("require_ideation_ambiguity_gate", "max_ideation_ambiguity"),
+        (*AMBIGUITY_DECLARATIONS, (MAIN, "IdeationService._enforce_ambiguity_gate")),
+        (AMBIGUITY_TEST, "test_above_threshold_blocks_with_score_and_max_in_error"),
+        "pulse_next and pulse_transition complete",
+        "Preserve the Board threshold, current-edition check and explicit edition-scoped skip.",
+        "DEFAULT KEEP/A1-06",
+    ),
+    "refinement_ambiguity": Gate(
+        "Refinement", "approved to done",
+        "Resolve the current edition and Board threshold before resource and cognitive completion.",
+        ("require_refinement_ambiguity_gate", "max_refinement_ambiguity"),
+        (*AMBIGUITY_DECLARATIONS, (MAIN, "RefinementService._enforce_ambiguity_gate")),
+        (AMBIGUITY_TEST, "test_refinement_done_runs_ambiguity_resource_cognitive_in_order"),
+        "pulse_next and pulse_transition complete",
+        "Use the same gate for the direct Review completion and the retained Approved path.",
+        "M03/M04/M08/R01/A1-06", "MODIFY",
+    ),
+    "missing_link_gate": Gate(
+        "Spec and Card", "closeout to done",
+        "Resolve current declared references within the Board. Blocking mode refuses unresolved or unavailable source references.",
+        ("missing_link_gate",),
+        (("domain/missing_link_gate.py", "missing_link_mode"), (MISSING_LINK, "evaluate_missing_links"),
+         (MISSING_LINK, "require_missing_links_closed"), (MAIN, "CardService.validate_completion_references")),
+        ("tests/test_missing_link_gate_contract.py", "test_incomplete_source_is_unavailable_not_zero_findings"),
+        "pulse_next and pulse_transition complete",
+        "Preserve authoritative reference checks, advisory findings and typed blocking refusal.",
+        "DEFAULT KEEP/A1-07",
+    ),
+    "impact_evidence": Gate(
+        "Card", "execution-report admission and reuse at closeout",
+        "Require populated impact evidence for applicable reports in Require mode. Verify currentness of reused impact.",
+        ("impact_evidence_mode",),
+        ((IMPACT, "resolve_impact_evidence_mode"), (IMPACT, "require_current_report_impact")),
+        ("tests/test_impact_evidence_enforcement.py", "test_require_rejects_empty_sections_block"),
+        "pulse_next and the native execution report route",
+        "Preserve Require, Advisory and Off and the native execution-report scope.",
+        "DEFAULT KEEP/A1-07",
+    ),
+    "critical_context": Gate(
+        "Registered critical workflow subjects", "critical action admission",
+        "Resolve complete authoritative context when enabled and refuse unavailable context or a missing resolver.",
+        ("require_full_context_for_critical_actions",),
+        (("services/critical_context_guard.py", "FullContextCriticalActionGuard.authorize_and_resolve"),),
+        ("tests/test_board_governance_critical_context_guard.py", "test_enabled_guard_fails_closed_when_no_resolver_is_registered"),
+        "pulse_transition with the original critical context check",
+        "Preserve the Board policy, typed failure and current context requirement across transports.",
+        "DEFAULT KEEP/A1-06/A1-07",
+    ),
+    "delivery_evidence": Gate(
+        "Spec and Card", "closeout to done",
+        "In Blocking mode, require current delivery evidence for the authored scope. Preserve the factual rollup in Advisory mode.",
+        ("delivery_evidence_gate",),
+        ((DELIVERY, "resolve_delivery_gate_mode"), (DELIVERY, "require_spec_delivery"),
+         (DELIVERY, "require_card_delivery")),
+        ("tests/test_delivery_evidence_lifecycle.py", "test_done_checks_readiness_then_rechecks_under_write_fence"),
+        "pulse_next, pulse_report_progress and pulse_transition complete",
+        "Evaluate Lite closeout from current scoped progress and keep the native delivery predicates for the retained path.",
+        "M05/M08/R03/R05/A1-07", "MODIFY",
+    ),
+}
+
+# Each approved dispatch serves the Lite progress store and leaves the
+# original native evaluator as the fallback for that declaration.
+DELIVERY_DISPATCH = {
+    "require_spec_delivery": """
+lite = completion_store(session)
+if lite is not None:
+    await require_lite_completion(lite, spec=spec, board=board)
+    return
+""",
+    "require_card_delivery": """
+lite = completion_store(session)
+if lite is not None and getattr(card, "spec_id", None) == getattr(spec, "id", None):
+    await require_lite_completion(lite, spec=spec, board=board, card=card)
+    return
+""",
+}
+
+
+class SourceDeclarations:
+    def __init__(self, load: Callable[[str], bytes], prefix: str) -> None:
+        self.load = load
+        self.prefix = prefix
+        self.modules = {}
+
+    def declaration(self, path: str, symbol: str) -> tuple[str, ast.AST]:
+        full_path = f"{self.prefix}/{path}"
+        if full_path not in self.modules:
+            source = self.load(full_path).decode("utf-8").replace("\r\n", "\n")
+            self.modules[full_path] = source, ast.parse(source, filename=full_path)
+        source, node = self.modules[full_path]
+        for part in symbol.split("."):
+            matches = [item for item in node.body if getattr(item, "name", None) == part]
+            if len(matches) != 1:
+                raise ValueError(f"Missing or ambiguous gate declaration {full_path}#{symbol}")
+            node, = matches
+        return source, node
+
+    def reference(self, path: str, symbol: str) -> str:
+        _, node = self.declaration(path, symbol)
+        return f"core:{self.prefix}/{path}:{node.lineno}"
+
+
+def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) -> list[dict]:
+    core = SourceDeclarations(load, CORE)
+    tests = SourceDeclarations(load, "tests")
+    settings = {row["setting"]: row for row in board_rows}
+    rows = []
+    for name, gate in GATES.items():
+        sources = [core.reference(*declaration) for declaration in gate.declarations]
+        fields = [settings[field] for field in gate.fields]
+        policy_refs = sorted({ref for field in fields for ref in json.loads(field["ui_references"])})
+        historical = dict.fromkeys(path for field in fields for path in field["test_evidence"].split("; "))
+        test_file, test_name = gate.test
+        rows.append({
+            "id": f"gate_contract:{name}", "setting": name, "schema": sources[0],
+            "baseline_contract": json.dumps({
+                "entity": gate.entity, "stage": gate.stage, "condition": gate.condition,
+                "scope": "Board", "board_settings": {
+                    field["setting"]: json.loads(field["baseline_contract"])["default"] for field in fields
+                },
+                "declarations": [f"{CORE}/{path}#{symbol}" for path, symbol in gate.declarations],
+                "lite_action": gate.lite_action,
+            }, sort_keys=True),
+            "ui_references": json.dumps(policy_refs),
+            "service_reference_candidates": json.dumps(sources),
+            "test_reference_candidates": json.dumps([tests.reference(test_file.removeprefix("tests/"), test_name)]),
+            "disposition": gate.disposition, "authority": gate.authority,
+            "resulting_rule": gate.resulting_rule, "test_evidence": "; ".join((*historical, EVIDENCE)),
+        })
+    return rows
+
+
+def operational_gate_sources(load: Callable[[str], bytes], load_candidate: Callable[[str], bytes]) -> dict:
+    baseline = SourceDeclarations(load, CORE)
+    lite = SourceDeclarations(load_candidate, "src/core")
+    evidence = {}
+    for gate in GATES.values():
+        for path, symbol in gate.declarations:
+            key = f"{CORE}/{path}#{symbol}"
+            if key in evidence:
+                continue
+            before_source, before_node = baseline.declaration(path, symbol)
+            after_source, after_node = lite.declaration(path, symbol)
+            before = ast.get_source_segment(before_source, before_node)
+            after = ast.get_source_segment(after_source, after_node)
+            original = ast.parse(before.replace("okto_pulse.core.", "core.")).body[0]
+            current = ast.parse(after).body[0]
+            dispatch = DELIVERY_DISPATCH.get(symbol) if path == DELIVERY else None
+            if dispatch:
+                prefix = ast.parse(dispatch).body
+                actual = current.body[1:1 + len(prefix)]
+                if [ast.dump(item) for item in actual] != [ast.dump(item) for item in prefix]:
+                    raise ValueError(f"Unexpected Lite progress dispatch in {key}")
+                del current.body[1:1 + len(prefix)]
+            if ast.dump(original) != ast.dump(current):
+                raise ValueError(f"Unexpected gate predicate change in {key}")
+            evidence[key] = {
+                "baseline_sha256": sha256(before.encode()).hexdigest(),
+                "candidate_sha256": sha256(after.encode()).hexdigest(),
+                "comparison": "approved_lite_progress_dispatch" if dispatch else "preserved_after_namespace_relocation",
+            }
+    return evidence

@@ -38,6 +38,9 @@ from lite_baseline_matrix import (
     pinned_planning_components,
 )
 from lite_relational_domain_inventory import verify_relational_domain
+from lite_operational_gate_inventory import (
+    EVIDENCE as OPERATIONAL_GATE_EVIDENCE, operational_gate_rows, operational_gate_sources,
+)
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
 from verify_lite_file_delta import (
     SOURCE_PROOF_FIELDS,
@@ -645,6 +648,26 @@ def verify(root: Path) -> dict:
     resources = indexed_csv(root, INVENTORY / "resources.csv")
     ui = indexed_csv(root, INVENTORY / "ui_components.csv")
     gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
+    pinned = origins["core"]["git_commit"]
+
+    def pinned_source(path: str) -> bytes:
+        return git("show", f"{pinned}:{path}")
+
+    operational_rows = operational_gate_rows(
+        pinned_source, [row for identity, row in gates.items() if identity.startswith("board_setting:")],
+    )
+    baseline_openapi = document("baseline-openapi.json")
+    board_fields = baseline_openapi["components"]["schemas"]["BoardSettings"]["properties"]
+    for row in operational_rows:
+        require_fields(row["id"], gates[row["id"]], row)
+        for field, default in json.loads(row["baseline_contract"])["board_settings"].items():
+            require_fields(f'{row["id"]} Board default for {field}', board_fields[field], {"default": default})
+    operational_sources = operational_gate_sources(pinned_source, lambda path: (root / path).read_bytes())
+    require_fields("Operational gate evidence", document(Path(OPERATIONAL_GATE_EVIDENCE).name), {
+        "baseline_core": pinned,
+        "gates": [row["id"] for row in operational_rows],
+        "declarations": operational_sources,
+    })
     sdlc_census = transition_census(root, origins["core"]["git_commit"])
     if json.loads((root / SDLC_TRANSITION_CENSUS).read_bytes()) != sdlc_census:
         raise ValueError("SDLC transition census differs from the pinned registry replay")
@@ -697,7 +720,7 @@ def verify(root: Path) -> dict:
     }
     if len(routes) != len(app_routes) + len(framework_routes):
         raise ValueError("REST inventory has routes outside the application and framework registrations")
-    rest_contracts = verify_rest_contracts(routes, document("baseline-openapi.json"))
+    rest_contracts = verify_rest_contracts(routes, baseline_openapi)
     require_fields("Pinned registry counts", document("baseline-contract-counts.json"), {
         "core_and_transport_tool_count": len(tools),
         "community_resource_count": len(recorded_resources),
@@ -833,6 +856,8 @@ def verify(root: Path) -> dict:
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             "spec_planning_gate_components": planning_gate_count,
+            "operational_gate_contracts": len(operational_rows),
+            "operational_gate_declarations": len(operational_sources),
             "sdlc_transition_counts": sdlc_census["transition_counts"],
             **ui_captures,
             **ui_screenshots,

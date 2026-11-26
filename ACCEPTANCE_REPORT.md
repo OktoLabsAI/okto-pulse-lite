@@ -4751,3 +4751,19 @@ direct start. The 77 Core and seven transport cases passed. A02 remains
 partial for inventory coverage outside the SDLC registry.
 [Registry census](inventory/r5-sdlc-transition-census.json) ·
 [Installed and test verification](inventory/r5-sdlc-transition-verification.json).
+
+### Operational gates outside the SDLC registry
+
+The gate matrix now has separate entries for Ideation ambiguity, Refinement
+ambiguity, missing references, impact evidence, critical context and
+delivery evidence. Each entry links its pinned Core declaration, Board
+defaults, settings controls and test evidence.
+
+The wheel archive and installed Python matched all 14 compared source
+declarations. The two authorized delivery dispatches use Lite progress
+while preserving the native fallback. The other 12 declarations matched
+after namespace relocation. Three negative controls rejected changes to
+the ambiguity threshold, reference refusal and Card delivery scope.
+The 70 Core and 14 transport tests passed. A02 and A16 remain partial
+across the remaining inventory and policy scenarios.
+[Operational gate verification](inventory/r5-operational-gate-verification.json).

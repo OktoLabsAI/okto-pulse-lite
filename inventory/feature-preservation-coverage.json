@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30580,
+  "total_inventory": 30587,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26170,
-    "MODIFY": 4407,
+    "KEEP": 26174,
+    "MODIFY": 4410,
     "REMOVE": 3
   },
   "surfaces": {
@@ -60305,6 +60305,12 @@
         "inventory/r5-ui-declaration-review.json"
       ]
     },
+    "files:lite:scripts/lite_operational_gate_inventory.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
     "files:lite:scripts/lite_plan_contracts.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -69997,10 +70003,67 @@
         "inventory/r5-cognitive-closeout-board-verification.json"
       ]
     },
+    "gate_contract:critical_context": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:delivery_evidence": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-lite-declared-scenario-authority.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-evidence-v2-currentness-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
     "gate_contract:human_control_required": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-gate-outcomes-verification.json"
+      ]
+    },
+    "gate_contract:ideation_ambiguity": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:impact_evidence": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-impact-evidence-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:missing_link_gate": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-missing-reference-closeout-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-relational-reference-gate-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:refinement_ambiguity": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-ambiguity-gate-settings-verification.json",
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
       ]
     },
     "gate_contract:resource_gate": {

@@ -12,6 +12,7 @@ import re
 from lite_baseline_inventory import ROOT, write_csv, write_json
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
+from lite_operational_gate_inventory import operational_gate_rows
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 
 
@@ -1445,6 +1446,10 @@ LITE_FILE_DELTAS = {
     "scripts/lite_sdlc_transition_census.py": (
         "transition_census", "M03/M04/M08/A02/A03/A04/A68/A92",
         "Compare the pinned SDLC registry to the Lite transition contracts and verify authorized additions.",
+    ),
+    "scripts/lite_operational_gate_inventory.py": (
+        "operational_gate_rows, operational_gate_sources", "M08/A02/A03/A04/A16/A68/A92",
+        "Bind native operational gate declarations to the pinned Board defaults, UI and test evidence.",
     ),
     "scripts/verify_lite_offline_install.py": (
         "verify, main", "M01/R07/M12/A03/A67/A68/A92",
@@ -4924,6 +4929,7 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             row["test_evidence"] += f"; {INSTALLED_PLANNING_GATES_EVIDENCE}"
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
+    rows.extend(operational_gate_rows(lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(), board_rows))
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 
