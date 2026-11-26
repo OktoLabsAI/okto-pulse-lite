@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30591,
+  "total_inventory": 30609,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26162,
-    "MODIFY": 4426,
+    "KEEP": 26177,
+    "MODIFY": 4429,
     "REMOVE": 3
   },
   "surfaces": {
@@ -70099,6 +70099,132 @@
         "inventory/r5-a1-resource-gate-verification.json",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-installed-planning-gate-census.json"
+      ]
+    },
+    "gate_contract:sdlc_cancellation_reason": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_completion": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_completion_rejection": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_coverage_and_tasks": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_execution_readiness": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_ideation_done": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_legacy_migration_return": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_refinement_done": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_refinement_scope": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_reopen": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_resume": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_rework_handoff": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_spec_evaluation": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_spec_validation": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_task_validation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_test_rework": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_test_scenario_progression": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
+    "gate_contract:sdlc_unlock_content": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
       ]
     },
     "gate_contract:spec_checklist": {

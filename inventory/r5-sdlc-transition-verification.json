@@ -111,5 +111,58 @@
     "A04": "PARTIAL",
     "A68": "PARTIAL",
     "A92": "PENDING"
+  },
+  "gate_matrix_registry_replay": {
+    "pinned_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "pinned_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "release_artifact_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+    "verified_wheel_registry_members": {
+      "core/domain/sdlc_registry.py": "de76c71233a1229bd071c17697c28b4d7d2ad2adb275d36f572bc7e339bfad1f",
+      "core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e"
+    },
+    "registry_gate_rows": 18,
+    "pinned_gated_edges": 51,
+    "approved_lite_gated_edges": 4,
+    "no_gate_edges": {
+      "pinned": 27,
+      "lite_added": 2
+    },
+    "indexed_board_controls": [
+      "max_ideation_ambiguity",
+      "max_refinement_ambiguity",
+      "require_ideation_ambiguity_gate",
+      "require_refinement_ambiguity_gate",
+      "require_spec_validation",
+      "require_task_validation",
+      "skip_cognitive_consolidation",
+      "skip_test_evidence_global"
+    ],
+    "statuses": {
+      "KEEP": 15,
+      "MODIFY": 3
+    },
+    "negative_controls": {
+      "omit_registry_gate": {
+        "rejected": true,
+        "diagnostic": "Pinned SDLC gate labels: missing ['gate_contract:sdlc_legacy_migration_return'], extra []"
+      },
+      "remove_completion_precondition": {
+        "rejected": true,
+        "diagnostic": "gate_contract:sdlc_coverage_and_tasks"
+      },
+      "register_none_as_gate": {
+        "rejected": true,
+        "diagnostic": "Pinned SDLC gate labels: missing [], extra ['gate_contract:sdlc_none']"
+      },
+      "change_typed_board_default": {
+        "rejected": true,
+        "diagnostic": "gate_contract:sdlc_task_validation Board default for require_task_validation"
+      }
+    },
+    "matrix": {
+      "path": "GATE_MATRIX.csv",
+      "sha256_lf": "3f33a79bd825e9aed8384a3f8a3018d8d6a2e79367af6ea478773221b60b0c9a"
+    },
+    "scope": "Registry contracts, their Board controls linked to the pinned schema, and the exact packaged registry. Service evaluation has separate qualification."
   }
 }

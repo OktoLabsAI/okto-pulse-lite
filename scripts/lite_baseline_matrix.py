@@ -14,6 +14,7 @@ from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_id
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_operational_gate_inventory import operational_gate_rows
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
+from lite_sdlc_transition_census import ENUM_SOURCE, REGISTRY_SOURCE, read_registry, transition_gate_rows
 
 
 INVENTORY = ROOT / "inventory"
@@ -4950,6 +4951,10 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
     rows.extend(operational_gate_rows(lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(), board_rows))
+    pinned_source = snapshots / "okto-pulse-core" / "src" / "okto_pulse"
+    registry_source = (pinned_source / REGISTRY_SOURCE).read_bytes()
+    _, pinned_edges = read_registry(registry_source, (pinned_source / ENUM_SOURCE).read_bytes())
+    rows.extend(transition_gate_rows(registry_source, pinned_edges, board_rows))
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
     return rows
 

@@ -4752,6 +4752,16 @@ partial for inventory coverage outside the SDLC registry.
 [Registry census](inventory/r5-sdlc-transition-census.json) ·
 [Installed and test verification](inventory/r5-sdlc-transition-verification.json).
 
+The gate matrix now indexes each of the 18 labels used by 51 pinned SDLC
+transitions and four approved Lite additions. Each row includes the original
+preconditions, reason codes, side effects and visibility. Eight linked Board
+defaults match the pinned OpenAPI schema. The registry and enums extracted
+from the current wheel match the independently replayed transition census.
+The matrix verifier rejects a missing label, an omitted completion condition,
+an invented `none` gate and a changed Board default. A16 remains partial for
+runtime policy qualification beyond this registry census.
+[Gate matrix replay](inventory/r5-sdlc-transition-verification.json).
+
 ### Operational gates outside the SDLC registry
 
 The gate matrix now has separate entries for Ideation ambiguity, Refinement

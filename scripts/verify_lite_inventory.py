@@ -42,6 +42,7 @@ from lite_operational_gate_inventory import (
     EVIDENCE as OPERATIONAL_GATE_EVIDENCE, operational_gate_rows, operational_gate_sources,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
+from lite_sdlc_transition_census import REGISTRY_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows
 from verify_lite_file_delta import (
     SOURCE_PROOF_FIELDS,
     SOURCE_PROOFS,
@@ -96,6 +97,23 @@ def same_ids(label: str, expected, actual) -> None:
 def require_fields(label: str, recorded: dict, expected: dict) -> None:
     if any(recorded.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{label} disagrees with {expected}")
+
+
+def verify_transition_gate_inventory(
+    gates: dict[str, dict], baseline_registry: bytes, census: dict, baseline_settings: dict,
+) -> int:
+    rows = transition_gate_rows(
+        baseline_registry, census["pinned_transitions"],
+        [row for identity, row in gates.items() if identity.startswith("board_setting:")],
+    )
+    same_ids("Pinned SDLC gate labels", (row["id"] for row in rows), (
+        identity for identity in gates if identity.startswith(TRANSITION_GATE_PREFIX)
+    ))
+    for row in rows:
+        require_fields(row["id"], gates[row["id"]], row)
+        for field, default in json.loads(row["baseline_contract"])["board_controls"].items():
+            require_fields(f'{row["id"]} Board default for {field}', baseline_settings[field], {"default": default})
+    return len(rows)
 
 
 def verify_planning_gate_inventory(gates: dict[str, dict], installed: dict, pinned_core: str) -> int:
@@ -680,6 +698,9 @@ def verify(root: Path) -> dict:
         raise ValueError("SDLC transition census differs from the pinned registry replay")
     if SDLC_TRANSITION_CENSUS not in gates["gate_contract:state_transition"]["test_evidence"].split("; "):
         raise ValueError("The state transition gate is missing its registry census")
+    transition_gate_count = verify_transition_gate_inventory(
+        gates, pinned_source(f"src/okto_pulse/{REGISTRY_SOURCE}"), sdlc_census, board_fields,
+    )
     planning_gate_count = verify_planning_gate_inventory(
         gates, document(Path(INSTALLED_PLANNING_GATES_EVIDENCE).name), origins["core"]["git_commit"],
     )
@@ -863,6 +884,7 @@ def verify(root: Path) -> dict:
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             "spec_planning_gate_components": planning_gate_count,
+            "sdlc_transition_gate_contracts": transition_gate_count,
             "operational_gate_contracts": len(operational_rows),
             "operational_gate_declarations": len(operational_sources),
             "sdlc_transition_counts": sdlc_census["transition_counts"],

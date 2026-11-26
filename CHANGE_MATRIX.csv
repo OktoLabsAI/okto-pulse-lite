@@ -11291,6 +11291,24 @@ gate_contract:missing_link_gate,core,src/okto_pulse/core/domain/missing_link_gat
 gate_contract:mockup_design_system,core,src/okto_pulse/core/services/design_system.py,mockup_design_system,KEEP,DEFAULT KEEP/K08/A1-09,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:refinement_ambiguity,core,src/okto_pulse/core/services/ambiguity_assessment.py,refinement_ambiguity,MODIFY,M03/M04/M08/R01/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:resource_gate,core,src/okto_pulse/core/services/gate_contracts.py,resource_gate,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_cancellation_reason,core,src/okto_pulse/core/domain/sdlc_registry.py,cancellation_reason,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_completion,core,src/okto_pulse/core/domain/sdlc_registry.py,completion,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_completion_rejection,core,src/okto_pulse/core/domain/sdlc_registry.py,completion_rejection,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_coverage_and_tasks,core,src/okto_pulse/core/domain/sdlc_registry.py,coverage_and_tasks,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_execution_readiness,core,src/okto_pulse/core/domain/sdlc_registry.py,execution_readiness,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_ideation_done,core,src/okto_pulse/core/domain/sdlc_registry.py,ideation_done,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_legacy_migration_return,core,src/okto_pulse/core/domain/sdlc_registry.py,legacy_migration_return,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_refinement_done,core,src/okto_pulse/core/domain/sdlc_registry.py,refinement_done,MODIFY,M03/M04/R01,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_refinement_scope,core,src/okto_pulse/core/domain/sdlc_registry.py,refinement_scope,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_reopen,core,src/okto_pulse/core/domain/sdlc_registry.py,reopen,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_resume,core,src/okto_pulse/core/domain/sdlc_registry.py,resume,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_rework_handoff,core,src/okto_pulse/core/domain/sdlc_registry.py,rework_handoff,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_spec_evaluation,core,src/okto_pulse/core/domain/sdlc_registry.py,spec_evaluation,MODIFY,M03/M04/M08/R01,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_spec_validation,core,src/okto_pulse/core/domain/sdlc_registry.py,spec_validation,MODIFY,M03/M04/M08/R01,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_task_validation,core,src/okto_pulse/core/domain/sdlc_registry.py,task_validation,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_test_rework,core,src/okto_pulse/core/domain/sdlc_registry.py,test_rework,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_test_scenario_progression,core,src/okto_pulse/core/domain/sdlc_registry.py,test_scenario_progression,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
+gate_contract:sdlc_unlock_content,core,src/okto_pulse/core/domain/sdlc_registry.py,unlock_content,KEEP,DEFAULT KEEP,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:spec_checklist,core,src/okto_pulse/core/services/gate_contracts.py,spec_checklist,KEEP,DEFAULT KEEP/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:spec_dependencies,core,src/okto_pulse/core/services/gate_contracts.py,spec_dependencies,KEEP,DEFAULT KEEP/A1-06/A1-07,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.
 gate_contract:spec_planning_acceptance_coverage,core,src/okto_pulse/core/services/spec_planning_readiness.py,acceptance_coverage,MODIFY,K06/A16/A1-06,Preserve or adapt the board setting as documented in GATE_MATRIX.csv.

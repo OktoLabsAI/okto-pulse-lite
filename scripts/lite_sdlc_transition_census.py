@@ -7,6 +7,7 @@ import ast
 from collections import Counter
 from dataclasses import asdict
 from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 from types import ModuleType
@@ -15,6 +16,8 @@ from lite_baseline_inventory import BASELINES, ROOT, git, write_json
 
 
 CENSUS = "inventory/r5-sdlc-transition-census.json"
+VERIFICATION = "inventory/r5-sdlc-transition-verification.json"
+TRANSITION_GATE_PREFIX = "gate_contract:sdlc_"
 DOMAIN = "core/domain"
 REGISTRY_SOURCE = f"{DOMAIN}/sdlc_registry.py"
 ENUM_SOURCE = f"{DOMAIN}/enums.py"
@@ -25,6 +28,22 @@ AUTHORIZED_ADDITIONS = {
     "spec:review->validated": ("M03/M04/M08/R01", "spec:approved->validated"),
     "spec:review->in_progress": ("M03/M04/M08/R01", "spec:validated->in_progress"),
     "spec:done->in_progress": ("M03", "spec:validated->in_progress"),
+}
+TRANSITION_UI = {
+    "ideation": "frontend/src/components/ideations/IdeationModal.tsx",
+    "refinement": "frontend/src/components/refinements/RefinementModal.tsx",
+    "spec": "frontend/src/components/specs/SpecModal.tsx",
+    "card": "frontend/src/components/kanban/CardModal.tsx",
+    "test_scenario": "frontend/src/components/kanban/CardModal.tsx#TestScenariosSection",
+}
+TRANSITION_BOARD_CONTROLS = {
+    "completion": ("skip_cognitive_consolidation",),
+    "coverage_and_tasks": ("skip_cognitive_consolidation",),
+    "ideation_done": ("require_ideation_ambiguity_gate", "max_ideation_ambiguity"),
+    "refinement_done": ("require_refinement_ambiguity_gate", "max_refinement_ambiguity", "skip_cognitive_consolidation"),
+    "spec_validation": ("require_spec_validation",),
+    "task_validation": ("require_task_validation",),
+    "test_scenario_progression": ("skip_test_evidence_global",),
 }
 
 
@@ -90,6 +109,60 @@ def compare_registries(baseline_states: dict, baseline_edges: dict, states: dict
             raise ValueError(f"Unexpected contract for approved SDLC transition {key}")
         additions[key] = {"authority": authority, "baseline_template": baseline_template, "contract": edges[key]}
     return additions
+
+
+def transition_gate_rows(registry_source: bytes, pinned_edges: dict, board_settings: list[dict]) -> list[dict]:
+    """Index the registry labels and their exact transition contracts in the gate matrix."""
+    gate_lines = {}
+    for node in ast.walk(ast.parse(registry_source)):
+        if isinstance(node, ast.keyword) and node.arg == "gate" and isinstance(node.value, ast.Constant):
+            gate_lines.setdefault(node.value.value, node.lineno)
+    indexed_settings = {row["setting"]: json.loads(row["baseline_contract"]) for row in board_settings}
+    rows = []
+    for label in sorted({contract["gate"] for contract in pinned_edges.values()} - {"none"}):
+        retained = {edge: contract for edge, contract in pinned_edges.items() if contract["gate"] == label}
+        additions = {
+            edge: {"authority": authority, "baseline_template": template}
+            for edge, (authority, template) in AUTHORIZED_ADDITIONS.items() if template in retained
+        }
+        authorities = dict.fromkeys(code for entry in additions.values() for code in entry["authority"].split("/"))
+        public_entities = {
+            edge.split(":", 1)[0] for edge, contract in retained.items() if contract["visibility"] == "public"
+        }
+        setting_names = TRANSITION_BOARD_CONTROLS.get(label, ())
+        settings = {field: indexed_settings[field]["default"] for field in setting_names}
+        schema = f"core:src/okto_pulse/{REGISTRY_SOURCE}:{gate_lines[label]}"
+        scenario = label == "test_scenario_progression"
+        engine = (
+            "core:src/okto_pulse/core/services/test_scenario_lifecycle.py" if scenario
+            else "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py"
+        )
+        test_source = (
+            "core:tests/test_test_scenario_lifecycle.py" if scenario
+            else "core:tests/test_af23_allowed_transitions.py"
+        )
+        rows.append({
+            "id": TRANSITION_GATE_PREFIX + label,
+            "setting": label,
+            "schema": schema,
+            "baseline_contract": json.dumps({
+                "scope": "entity lifecycle transition",
+                "retained_edges": retained,
+                "board_controls": settings,
+                "approved_lite_edges": additions,
+            }, sort_keys=True),
+            "ui_references": json.dumps(sorted(TRANSITION_UI[entity] for entity in public_entities)),
+            "service_reference_candidates": json.dumps([schema, engine]),
+            "test_reference_candidates": json.dumps([test_source]),
+            "disposition": "MODIFY" if additions else "KEEP",
+            "authority": "/".join(authorities) if additions else "DEFAULT KEEP",
+            "resulting_rule": (
+                "Retain the pinned transition contracts and apply them to the listed Lite additions."
+                if additions else "Retain the pinned transition contracts."
+            ),
+            "test_evidence": f"{CENSUS}; {VERIFICATION}",
+        })
+    return rows
 
 
 def transition_census(root: Path, pinned: str) -> dict:
