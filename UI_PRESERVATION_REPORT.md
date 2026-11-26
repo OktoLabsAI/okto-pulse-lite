@@ -599,3 +599,10 @@ Chromium submitted a progress update from the Card Delivery panel. The form
 asked for the change and the optional remaining work. The installed service
 returned HTTP 201 and the panel displayed both strings in the saved history.
 [Saved progress](output/playwright/r5-installed-two-basis/human-progress.png).
+
+A second installed My Board run executed both Git-backed checks through the
+registered native runner. Chromium reopened the two Card matrices after the
+REST reset and fresh association of both results. Both Cards showed both rows
+as Implemented and Verified.
+[Payment restored](output/playwright/r5-installed-two-basis/live-restored-payment.png) ·
+[Authorization restored](output/playwright/r5-installed-two-basis/live-restored-authorization.png).

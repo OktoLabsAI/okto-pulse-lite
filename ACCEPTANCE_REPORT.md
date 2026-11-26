@@ -3853,9 +3853,15 @@ titles. In a third disposable home, a native REST reset moved the scenario
 to Ready and removed both credits in a new coherent projection generation.
 All obligation hashes and implementation states stayed the same. A browser
 progress submission on the reset copy returned HTTP 201. Its persisted
-content and remaining work matched the Card projection. The pinned My Board
-journey still requires fresh live issuance, association, restoration and the
-delivery submission on its configured installed fixture.
+content and remaining work matched the Card projection.
+
+A subsequent installed run used two immutable synthetic Git sources registered
+with the native runner. It passed eleven REST checkpoints, with six signed
+accepted results and five exact associations. It preserved the independent
+basis during a failure, withheld credit from fresh unassociated results,
+and restored both bases after the reset. All preexisting ledger records
+matched their original hashes. Chromium reopened both restored matrices.
+The pinned operator-fixture journey and its delivery submission remain open.
 [Installed two-basis readback](inventory/r5-installed-two-basis-readback.json).
 
 The fast release gate now runs the full catalog comparison against the

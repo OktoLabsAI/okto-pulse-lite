@@ -654,5 +654,473 @@
       "width": 1280,
       "height": 720
     }
+  },
+  "live_registered_runner_journey": {
+    "scope": "Single installed Lite service with two immutable synthetic Git repositories, native registered runners, signed issuance and exact delivery association. The controlled authorization failure changes only the isolated test subject input.",
+    "run_fixture": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-live-v3/fixture.json",
+      "sha256": "eaec7fc7bd3cb85381930283c1e9afd795f9870f657de08e0e9d238bcb901620"
+    },
+    "journal": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-live-v3/serve-live/native-live-journal.json",
+      "sha256": "ce504d6748989e209765a1ba558be5ee42333cd5a81a93120d6c203b00c18e1d"
+    },
+    "registration": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-two-basis-live-v3/serve-live/runner-registration.log",
+      "sha256": "32e5294d5ac8077008b6741e447afeab9f031fe9fa5289ba0d1511511c9cda9e"
+    },
+    "source_snapshot_sha256": "5b6ed5e5489780d99cc78075a9551ab3ee7edc568ada187f9be239704711e75a",
+    "sources": {
+      "ui": {
+        "workspace": "D:/tmp/r5-igr-installed/final-r5-two-basis-live-v3/source-main",
+        "source_ref": "source-main",
+        "revision": "c8433e332ddb563bdb705f57ea9abe5ea12d4d68",
+        "target": "src/file.py",
+        "source_sha256": "89b86cf8efa91b77d4856e89559cd092d292acb24cfb64e73c50da626c9ff474",
+        "runner": "r5-source-main",
+        "test": "test_native_basis.py::InstalledBasis.test_delivery_basis",
+        "card_id": "task",
+        "execution_id": "execution",
+        "implementation_id": "card_delivery_526100bd7d224494975649b3e8b2faf6",
+        "refs": [
+          "fr:fr-ui",
+          "ac:ac-ui"
+        ]
+      },
+      "auth": {
+        "workspace": "D:/tmp/r5-igr-installed/final-r5-two-basis-live-v3/source-independent",
+        "source_ref": "source-independent",
+        "revision": "d30a5e55e3740d60c38b072ba961e7c8d5cba756",
+        "target": "src/auth.py",
+        "source_sha256": "9919ab92fd3541488ab937e90255245faafa79e64218fc9e487c93c8b6adf143",
+        "runner": "r5-source-independent",
+        "test": "test_native_basis.py::InstalledBasis.test_delivery_basis",
+        "card_id": "authorization",
+        "execution_id": "execution-auth",
+        "implementation_id": "card_delivery_20307628e91e4db2bb5ded5a9725bfba",
+        "refs": [
+          "fr:fr-auth",
+          "ac:ac-auth"
+        ]
+      }
+    },
+    "result": "completed_native_rest_lifecycle",
+    "scope_identity": {
+      "board_id": "board-evidence",
+      "spec_id": "spec-evidence",
+      "scenario_id": "ts-shared",
+      "edition": 1
+    },
+    "checkpoints": {
+      "initial": {
+        "generation_id": "6175bb2ddd8849a082c94ec6fedb1b7e",
+        "source_revision": 24,
+        "target_revision": 24,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "missing",
+            "ac:ac-ui": "missing",
+            "fr:fr-auth": "missing",
+            "fr:fr-ui": "missing"
+          },
+          "task": {
+            "ac:ac-ui": "missing",
+            "fr:fr-ui": "missing"
+          },
+          "authorization": {
+            "ac:ac-auth": "missing",
+            "fr:fr-auth": "missing"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "only-a": {
+        "generation_id": "7d869b68e1234b9c9b48c7b7ba56f883",
+        "source_revision": 27,
+        "target_revision": 27,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "stale",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "stale",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "stale",
+            "fr:fr-auth": "stale"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "both": {
+        "generation_id": "47e0b8813ef24a7ea64200c3fc4eb284",
+        "source_revision": 30,
+        "target_revision": 30,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "satisfied",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "satisfied",
+            "fr:fr-auth": "satisfied"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "failed-b": {
+        "generation_id": "c9cf64503bd144ac9ea112bc54a5b645",
+        "source_revision": 32,
+        "target_revision": 32,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "failed",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "failed",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "failed",
+            "fr:fr-auth": "failed"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "fresh-b-unassociated": {
+        "generation_id": "f03c4c24d39e487fa6243e5514bed956",
+        "source_revision": 34,
+        "target_revision": 34,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "missing",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "missing",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "missing",
+            "fr:fr-auth": "missing"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "both-recovered": {
+        "generation_id": "534f3b2db4ba466cbcdcff2c7d350e09",
+        "source_revision": 35,
+        "target_revision": 35,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "satisfied",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "satisfied",
+            "fr:fr-auth": "satisfied"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "both-reset": {
+        "generation_id": "48d161efc4464aacacd83d1a4b75fafd",
+        "source_revision": 36,
+        "target_revision": 36,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "missing",
+            "ac:ac-ui": "missing",
+            "fr:fr-auth": "missing",
+            "fr:fr-ui": "missing"
+          },
+          "task": {
+            "ac:ac-ui": "missing",
+            "fr:fr-ui": "missing"
+          },
+          "authorization": {
+            "ac:ac-auth": "missing",
+            "fr:fr-auth": "missing"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "fresh-a-unassociated": {
+        "generation_id": "011cf75a1814409aad8733ebe7d22603",
+        "source_revision": 38,
+        "target_revision": 38,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "stale",
+            "ac:ac-ui": "missing",
+            "fr:fr-auth": "stale",
+            "fr:fr-ui": "missing"
+          },
+          "task": {
+            "ac:ac-ui": "missing",
+            "fr:fr-ui": "missing"
+          },
+          "authorization": {
+            "ac:ac-auth": "stale",
+            "fr:fr-auth": "stale"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "only-a-restored": {
+        "generation_id": "bb3e2e90412a4be1ba509f695b4e6a6b",
+        "source_revision": 39,
+        "target_revision": 39,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "stale",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "stale",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "stale",
+            "fr:fr-auth": "stale"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "fresh-b-after-reset-unassociated": {
+        "generation_id": "ab2b8bff1aed43879bdab8ce3320fd56",
+        "source_revision": 41,
+        "target_revision": 41,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "missing",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "missing",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "missing",
+            "fr:fr-auth": "missing"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      },
+      "both-restored": {
+        "generation_id": "dd3f9a31edb74103b13247de43f89b96",
+        "source_revision": 42,
+        "target_revision": 42,
+        "verification": {
+          "spec": {
+            "ac:ac-auth": "satisfied",
+            "ac:ac-ui": "satisfied",
+            "fr:fr-auth": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "task": {
+            "ac:ac-ui": "satisfied",
+            "fr:fr-ui": "satisfied"
+          },
+          "authorization": {
+            "ac:ac-auth": "satisfied",
+            "fr:fr-auth": "satisfied"
+          }
+        },
+        "semantic_sha256": {
+          "ac:ac-auth": "4984bb03ba9033912b9b798f814f2eea8647c30d65fb9a98289413a69b8c7730",
+          "ac:ac-ui": "356bb48deb2c908e90f6972b23093a2968a59eba7960b1de02c3175790e65ce7",
+          "fr:fr-auth": "15090d114cb1819ed6825e03d9a97d7be135fdb28c3e7a2f929061a05c878683",
+          "fr:fr-ui": "5503b30d097e6b3937e6bd059934fb504dc12e5e2e4fa0d80b12d3b78a727329"
+        }
+      }
+    },
+    "issued": {
+      "first-a": {
+        "kind": "ui",
+        "result": "passed",
+        "id": "verification_acceptance_270ae1725ca945129758a89c4d3254e9",
+        "receipt_sha256": "23083866857628f4c729f695432626f27658927f36e6fd1e1ba93289dae4954c",
+        "generation": 1,
+        "ordinal": 1,
+        "source_revision": "c8433e332ddb563bdb705f57ea9abe5ea12d4d68",
+        "runner_ref": "r5-source-main"
+      },
+      "first-b": {
+        "kind": "auth",
+        "result": "passed",
+        "id": "verification_acceptance_03526b31293740c3a9a09f6f1fb16193",
+        "receipt_sha256": "fcb34451bca76278d14be8ad01524a4ef61490d24e982043695488878fabab8a",
+        "generation": 1,
+        "ordinal": 2,
+        "source_revision": "d30a5e55e3740d60c38b072ba961e7c8d5cba756",
+        "runner_ref": "r5-source-independent"
+      },
+      "failed-b": {
+        "kind": "auth",
+        "result": "failed",
+        "id": "verification_acceptance_eb08762a86644888a159c6c507e3afd3",
+        "receipt_sha256": "7e96c8fec358286426897ec38eb0e22c791755c9df1fd698f43787a80ec28ed4",
+        "generation": 1,
+        "ordinal": 3,
+        "source_revision": "d30a5e55e3740d60c38b072ba961e7c8d5cba756",
+        "runner_ref": "r5-source-independent"
+      },
+      "fresh-b": {
+        "kind": "auth",
+        "result": "passed",
+        "id": "verification_acceptance_1272ed352534478fbdf3b505d1eec236",
+        "receipt_sha256": "2e7dc4bbaf040fd75abdd5a1483bf13af092399e67f94125c514312eb5cc93dd",
+        "generation": 1,
+        "ordinal": 4,
+        "source_revision": "d30a5e55e3740d60c38b072ba961e7c8d5cba756",
+        "runner_ref": "r5-source-independent"
+      },
+      "after-reset-a": {
+        "kind": "ui",
+        "result": "passed",
+        "id": "verification_acceptance_3b17c57a32824a30802f820db2d9e00e",
+        "receipt_sha256": "56c5f495aadb1d3acdc024b559b169100e97b40221ed08526fd3a794cb5126a3",
+        "generation": 2,
+        "ordinal": 1,
+        "source_revision": "c8433e332ddb563bdb705f57ea9abe5ea12d4d68",
+        "runner_ref": "r5-source-main"
+      },
+      "after-reset-b": {
+        "kind": "auth",
+        "result": "passed",
+        "id": "verification_acceptance_719842bb235c4a91bc819489a39bf88e",
+        "receipt_sha256": "61268317226c3c9da2b63deeced599822e9fb5015583afa8af5365da254000b9",
+        "generation": 2,
+        "ordinal": 2,
+        "source_revision": "d30a5e55e3740d60c38b072ba961e7c8d5cba756",
+        "runner_ref": "r5-source-independent"
+      }
+    },
+    "recorded_associations": {
+      "first-a": "card_delivery_96d5ee7a81a04a92a1390a16e1ecf5b7",
+      "first-b": "card_delivery_2b00293df3eb493db57a3f68a81f1071",
+      "fresh-b": "card_delivery_32947cf1c3cc4e4ab9bd6a8b635a9131",
+      "after-reset-a": "card_delivery_3c81d7aadedb4aff82c20bb5b60769c2",
+      "after-reset-b": "card_delivery_b3020ec9ee9746a7943916b4be34f33c"
+    },
+    "history": {
+      "before": {
+        "card_delivery_526100bd7d224494975649b3e8b2faf6": "429f86189f59b4bc4063ec34dfe0c47a2c766c178ebba46bd7fdc84acba0f4bd",
+        "card_delivery_20307628e91e4db2bb5ded5a9725bfba": "31ea6e538e7b3a823fdda67b3fa72cd015423635ba2c596ccc53f308783bfe89"
+      },
+      "after": {
+        "card_delivery_526100bd7d224494975649b3e8b2faf6": "429f86189f59b4bc4063ec34dfe0c47a2c766c178ebba46bd7fdc84acba0f4bd",
+        "card_delivery_20307628e91e4db2bb5ded5a9725bfba": "31ea6e538e7b3a823fdda67b3fa72cd015423635ba2c596ccc53f308783bfe89",
+        "card_delivery_b3020ec9ee9746a7943916b4be34f33c": "df74eb2e1566e0ca7044c0d5c256a465a2f94c6aa5cf1d7d405d87db4e83dfc4",
+        "card_delivery_3c81d7aadedb4aff82c20bb5b60769c2": "f80e0825fc72e4ec0550718f4545c786e1f7c1776f940aae5e09165be66ed944",
+        "card_delivery_32947cf1c3cc4e4ab9bd6a8b635a9131": "499f35daa5cc8f775081115b80ec15b074eda4306b85342cbc1bd2e99fd8205e",
+        "card_delivery_2b00293df3eb493db57a3f68a81f1071": "5e7092b46b28d1ab43096d04a27f61a06a0bfd7e990426aea231cb33cc8ef9ec",
+        "card_delivery_96d5ee7a81a04a92a1390a16e1ecf5b7": "8e3a013184932232a160008e2b88e45c82efa77a3dadfd85ce670eb759bae17d"
+      },
+      "all_prior_records_unchanged": true
+    },
+    "restored_card_matrices": {
+      "payment": {
+        "screenshot": {
+          "path": "output/playwright/r5-installed-two-basis/live-restored-payment.png",
+          "sha256": "a2472479dbf8cdc2b97f6c2be330dc8bf53f092cbe530a35d7ea8840a546726a",
+          "width": 844,
+          "height": 173
+        },
+        "snapshot": {
+          "path": "output/playwright/r5-installed-two-basis/live-restored-payment.yml",
+          "sha256": "775ad1e98c6e516d0c1d31ee23ca28e777c51fb6229c4a7a8f64b4b4201554bd"
+        }
+      },
+      "authorization": {
+        "screenshot": {
+          "path": "output/playwright/r5-installed-two-basis/live-restored-authorization.png",
+          "sha256": "0d1fd6d0942758cfe6a603cc05431783066c802eba08b15a5967fd47ece75707",
+          "width": 844,
+          "height": 173
+        },
+        "snapshot": {
+          "path": "output/playwright/r5-installed-two-basis/live-restored-authorization.yml",
+          "sha256": "16900821c048ddbda6536511fec74d889dc4623c7930e7bc983f03d05d67d471"
+        }
+      }
+    },
+    "operator_originals_used": false
   }
 }
