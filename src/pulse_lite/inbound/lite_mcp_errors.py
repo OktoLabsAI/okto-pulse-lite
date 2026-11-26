@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from core.application.errors import CardOperationError
     from core.services.critical_context_guard import FullContextGuardError
     from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 
@@ -52,6 +53,13 @@ class LiteToolError(ValueError):
         self.reason = reason
         self.retryable = retryable
         self.details = details or {}
+
+
+def card_policy_rejection(exc: CardOperationError) -> LiteToolError:
+    details = None
+    if exc.code == "max_scenarios_per_card_exceeded":
+        details = {"facts": exc.facts, "remediation": exc.remediation}
+    return LiteToolError("POLICY_BLOCKED", exc.code, exc.message, details=details)
 
 
 async def full_context_denial(

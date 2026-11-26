@@ -1477,7 +1477,8 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_cards.py": (
         "save_card, save_card_dependency", "M02/M14/K15/A46/A47",
-        "Check current Card, Spec and diagnostic read access before returning saved Card and dependency responses.",
+        "Check current Card, Spec and diagnostic read access before replaying saved responses. "
+        "Preserve native Test Card scenario-limit facts on rejected creates and edits.",
     ),
     "src/pulse_lite/inbound/lite_mcp_specs.py": (
         "save_spec", "M02/M14/K15/A46/A47",
@@ -1485,7 +1486,7 @@ LITE_FILE_DELTAS = {
     ),
     "tests/test_lite_mcp_cards.py": (
         "test_card_save_uses_native_cards_dependencies_and_revisions", "M02/M14/K15/A46/A47",
-        "Verify Card and dependency replay visibility and the single committed Card edit at a shared revision.",
+        "Verify replay visibility, the single committed Card edit at a shared revision and typed scenario-limit rejection.",
     ),
     "tests/test_lite_mcp_specs.py": (
         "test_spec_save_preserves_native_authoring_and_snapshot_fences", "M02/M14/K15/A46/A47",
@@ -1504,12 +1505,14 @@ LITE_FILE_DELTAS = {
         "Bind native related-context, Bug learning, amendment, Guideline assessment and waiver reads to the local Board grant.",
     ),
     "tests/test_lite_task_link_transport.py": (
-        "test_task_spec_link_version_permissions_and_single_receipt", "M02/M14/R08/K15/A46/A47",
-        "Verify the retained task link permissions, exact replay and single committed receipt.",
+        "test_task_spec_link_version_permissions_and_single_receipt, test_task_scenario_link_cap_keeps_native_error_details",
+        "M02/M14/R08/K15/A46/A47",
+        "Verify retained task link permissions, exact replay, one committed receipt and REST/MCP scenario-limit errors.",
     ),
     "src/pulse_lite/inbound/lite_mcp_task_links.py": (
         "link_task", "M02/M14/R08/K15/K17/A46",
-        "Bind nine native Card traceability targets and check current Card and impacted Spec read access on replay.",
+        "Bind nine native Card traceability targets and check current read access on replay. "
+        "Preserve native Test Card scenario-limit facts on rejected links.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_children.py": (
         "_requirement, _scenario, _decision", "M02/R08/K05/K15/K17/A1-04",
@@ -1549,8 +1552,9 @@ LITE_FILE_DELTAS = {
         "Exercise exact progress replay after native REST unlink and relink, including typed collisions and current permissions.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
-        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker", "M02/M08/M09/K09/K15/K17/A1-08",
-        "Preserve native Knowledge and critical-context errors and share actionable Spec gate guidance at the public MCP boundary.",
+        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker, card_policy_rejection",
+        "M02/M08/M09/K09/K15/K17/A1-08/A46",
+        "Preserve native Knowledge, critical-context and Test Card scenario-limit errors and share actionable Spec gate guidance.",
     ),
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, _list, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",

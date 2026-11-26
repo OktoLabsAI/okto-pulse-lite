@@ -142,6 +142,20 @@ GATES = {
         "Preserve missing-evidence refusal and audit the explicit Board bypass. A bypass does not publish verified delivery evidence.",
         "DEFAULT KEEP/A1-07",
     ),
+    "test_card_scenario_limit": Gate(
+        "Test Card", "creation or scenario-link update",
+        "Refuse a Test Card write when the proposed scenario count exceeds the current Board limit.",
+        ("max_scenarios_per_card",),
+        ((MAIN, "CardService._max_scenarios_per_card"),
+         (MAIN, "CardService._raise_max_scenarios_per_card_exceeded"),
+         (MAIN, "CardService._validate_test_card_scenario_ids"),
+         ("services/card_traceability.py", "link_card_traceability"),
+         ("application/use_cases/spec_crud.py", "LinkTaskToScenarioUseCase.execute")),
+        ("tests/test_af24_rest_mcp_parity.py", "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"),
+        "Native Test Card and scenario-link routes and pulse_card_save",
+        "Preserve the Board-local limit, typed refusal before either side of a link changes, and existing links after a policy edit.",
+        "DEFAULT KEEP/K06/A1-07",
+    ),
 }
 
 # Each approved dispatch serves the Lite progress store and leaves the

@@ -12,7 +12,8 @@
     "gate_contract:mockup_design_system",
     "gate_contract:delivery_evidence",
     "gate_contract:task_validation_thresholds",
-    "gate_contract:test_scenario_evidence"
+    "gate_contract:test_scenario_evidence",
+    "gate_contract:test_card_scenario_limit"
   ],
   "declarations": {
     "src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
@@ -143,6 +144,31 @@
     "src/okto_pulse/core/services/test_scenario_lifecycle.py#validate_test_scenario_evidence": {
       "baseline_sha256": "df7142588fe7c915e9ded9cdebe6c369487aa08773926fbb3366a913b50f612f",
       "candidate_sha256": "133b941c45113b51e161d402ca08cfbbc2c462e6d9b40fa8b775d6d10c732045",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._max_scenarios_per_card": {
+      "baseline_sha256": "d39e65bd18e4324d263e86a5237b377bfb7adb3efa1bb3c4739a02c1d582de65",
+      "candidate_sha256": "d39e65bd18e4324d263e86a5237b377bfb7adb3efa1bb3c4739a02c1d582de65",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._raise_max_scenarios_per_card_exceeded": {
+      "baseline_sha256": "4f9929c9662470e3088f380a113619ba970f074110aec7b1d84b7049674b0223",
+      "candidate_sha256": "4f9929c9662470e3088f380a113619ba970f074110aec7b1d84b7049674b0223",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._validate_test_card_scenario_ids": {
+      "baseline_sha256": "4acfb43f389801d4eb24ecddbb1bf918d7efce37bbd468dc4a719911be15def7",
+      "candidate_sha256": "4acfb43f389801d4eb24ecddbb1bf918d7efce37bbd468dc4a719911be15def7",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/card_traceability.py#link_card_traceability": {
+      "baseline_sha256": "3cd9bc706377604a827bf389e60245c94cc3b41b6b7bc2db198165708946e155",
+      "candidate_sha256": "3cd9bc706377604a827bf389e60245c94cc3b41b6b7bc2db198165708946e155",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/spec_crud.py#LinkTaskToScenarioUseCase.execute": {
+      "baseline_sha256": "78ae96ceee3f0019904d2eafb9eaa79d8987ab5f74b11d66daf77cb1146d73ca",
+      "candidate_sha256": "d60a25cc88df8752cdc456de16b5800ab6460ef7933d5c7d84f0b595b85b04fc",
       "comparison": "preserved_after_namespace_relocation"
     }
   },
@@ -333,5 +359,27 @@
       "gate_contract:task_validation_thresholds",
       "gate_contract:test_scenario_evidence"
     ]
+  },
+  "test_card_scenario_limit": {
+    "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "product_base": "24d1c7f87641c1cd44f77283056dcb13bd6bf871",
+    "installed_wheel_sha256": "9b5e510784d359938551f8bf2f4d8041af360440daf0b88db7941f060f91ccfb",
+    "changed_wheel_source_members": {
+      "pulse_lite/inbound/lite_mcp_cards.py": "0e5cb5b27ef13197f8949191a48d655ac60230b111f500eff5aeebc0bc3c3157",
+      "pulse_lite/inbound/lite_mcp_errors.py": "6e6baff3939e1ea0dacb6866c838d1f53ba48a46ae20e133fb162f966368778b",
+      "pulse_lite/inbound/lite_mcp_task_links.py": "b3be5e8589dadf6eba20ca60ada566e80f7f68a337ca1132e232c1c7e8c9c433"
+    },
+    "matched_gate_declarations": [
+      "src/okto_pulse/core/services/main.py#CardService._max_scenarios_per_card",
+      "src/okto_pulse/core/services/main.py#CardService._raise_max_scenarios_per_card_exceeded",
+      "src/okto_pulse/core/services/main.py#CardService._validate_test_card_scenario_ids",
+      "src/okto_pulse/core/services/card_traceability.py#link_card_traceability",
+      "src/okto_pulse/core/application/use_cases/spec_crud.py#LinkTaskToScenarioUseCase.execute"
+    ],
+    "negative_control": {
+      "changed_predicate": "and len(merged_scenarios) >= max_scenarios_per_card",
+      "rejected": true
+    },
+    "behavioral_evidence": "inventory/r5-scenario-limit-board-verification.json"
   }
 }

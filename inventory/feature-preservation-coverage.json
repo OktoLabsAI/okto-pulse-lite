@@ -1,8 +1,8 @@
 {
-  "total_inventory": 30590,
+  "total_inventory": 30591,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26177,
+    "KEEP": 26178,
     "MODIFY": 4410,
     "REMOVE": 3
   },
@@ -70269,6 +70269,14 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-gate-policy-verification.json"
+      ]
+    },
+    "gate_contract:test_card_scenario_limit": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-scenario-limit-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
       ]
     },
     "gate_contract:test_scenario_evidence": {

@@ -4830,6 +4830,24 @@ The source audit rejected two simulated regressions in the Task comparison
 and the scenario bypass. A16 remains partial across the wider gate inventory.
 [Gate verification](inventory/r5-operational-gate-verification.json).
 
+### Test Card scenario limit
+
+The gate matrix binds the Board's scenario limit to five pinned Core
+declarations. All five matched the installed wheel after namespace
+relocation. The comparison rejected a change that would refuse the exact
+limit.
+
+The previous wheel returned the native reason code for over-limit Card and
+relation writes. The corrected wheel also returns the requested scenario
+count, the Board limit and the remediation. REST and MCP returned the same
+counts on creation, edit and linking. All six refusals preserved both sides
+of the link. The limit of one survived restart, the control Board retained
+three, and raising the first Board's limit to two allowed the link.
+
+The two regression cases failed on the previous wheel and passed in the
+ten-case installed suite. All 28 focused Core tests passed.
+[Scenario limit evidence](inventory/r5-scenario-limit-board-verification.json).
+
 ### Community import-boundary oracle
 
 The first Community group at 5ff971bc found that the Architecture table
@@ -4903,7 +4921,7 @@ scenario, the logging filename helper and 47 matrix-classified test changes.
 The census links every exception to its existing evidence. Current runs of
 the standalone acceptance and digest methods are in progress.
 
-All 30,590 preservation index entries have evidence links. A03 remains
+All 30,591 preservation index entries have evidence links. A03 remains
 partial pending behavioral verification of the applicable entries. The
 collection census records selectors and planned runs. Passing outcomes
 remain in the separate test reports.

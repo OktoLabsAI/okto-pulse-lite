@@ -559,6 +559,12 @@ the same transaction as its content. A `precedes` edge between Cards
 uses the same native add and remove commands. Native changes to the
 dependency graph advance the dependent Card's revision for both tools.
 
+`pulse_card_save` and `pulse_relation_save` retain the native Test Card
+scenario-limit facts and remediation in the Lite error envelope. Both
+callers resolve the current Board limit through the native Card service
+and reject the write before persisting either side of the link.
+[Scenario limit evidence](../inventory/r5-scenario-limit-board-verification.json).
+
 `pulse_relation_save` checks the Board and actor's existing request IDs
 across the native Spec dependency ledger and the Lite relation receipts.
 Reusing an ID across relation writers or across native Spec add and remove

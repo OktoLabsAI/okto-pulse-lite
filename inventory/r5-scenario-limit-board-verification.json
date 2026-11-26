@@ -188,5 +188,256 @@
     },
     "mcp_regression": "tests/test_lite_mcp_cards.py::test_card_save_uses_native_cards_dependencies_and_revisions"
   },
-  "scope": "Board limit settings with existing links, new Test Card creation and changes, reciprocal link writes and restart persistence. A16 remains partial and A92 remains pending."
+  "scope": "Board limit settings with existing links, new Test Card creation and changes, reciprocal link writes and restart persistence. A16 remains partial and A92 remains pending.",
+  "current_installed_replay": {
+    "live": {
+      "scope": "Exact installed Lite wheel, local loopback REST and Streamable HTTP MCP, disposable home",
+      "wheel": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1482,
+        "payload_sha256": "cce245e661e694d70c08e627a294cce02800ee34d788caf4c27ccdf52f22dfc7",
+        "wheel_sha256": "9b5e510784d359938551f8bf2f4d8041af360440daf0b88db7941f060f91ccfb",
+        "installed_member_count": 1486,
+        "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+      },
+      "installed_module_sha256": {
+        "core/services/main.py": "0dcd93cd75ff8ba8588a0e49822a642e22d22c42dc239646718338ca8c10b46d",
+        "core/services/card_traceability.py": "9881a29ab387a1df08dea5721993570c7f6f39f0a1070a3229d263b8a82a7fca",
+        "core/application/use_cases/card_traceability.py": "40151bb7c012eb0174c6cbc5663255ac6968eec00d886ac0efc60e9d06e38656",
+        "core/application/use_cases/spec_crud.py": "59f8370f8da163e47f47b8abd6f76f6130426af5f81c7bb43f959f3cdcd10358",
+        "pulse_lite/inbound/lite_mcp_errors.py": "6e6baff3939e1ea0dacb6866c838d1f53ba48a46ae20e133fb162f966368778b",
+        "pulse_lite/inbound/lite_mcp_task_links.py": "b3be5e8589dadf6eba20ca60ada566e80f7f68a337ca1132e232c1c7e8c9c433",
+        "pulse_lite/inbound/lite_mcp_cards.py": "0e5cb5b27ef13197f8949191a48d655ac60230b111f500eff5aeebc0bc3c3157",
+        "pulse_lite/api/specs.py": "b3d8b9679eec1cde475975d3da7ca4d7e8a0e05d51c0202093c70290caedcaef",
+        "pulse_lite/api/cards.py": "e4224f92455863a899d43979743258d6c5adbfedad97b297a351be176d338b28"
+      },
+      "processes": {
+        "first": {
+          "pid": 48088,
+          "exit_code": 0,
+          "forced": false,
+          "log_sha256": "cc69f3bc3f95573bcbc4d8e240bf7da9936e0125d532af4420cf03c2f033349b",
+          "log_path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-live-final/first.log"
+        },
+        "restart": {
+          "pid": 42148,
+          "exit_code": 0,
+          "forced": false,
+          "log_sha256": "3d7e20312ba76e53a3e84d0dab5c40849d321cfeb00ed3dc432cde502a7fac10",
+          "log_path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-live-final/restart.log"
+        }
+      },
+      "policy": {
+        "pinned_default": 3,
+        "edited": 1,
+        "reopened": 1,
+        "raised": 2,
+        "control": 3
+      },
+      "rejected_writes": {
+        "rest_create": {
+          "code": "max_scenarios_per_card_exceeded",
+          "facts": {
+            "provided_count": 2,
+            "max_scenarios_per_card": 1
+          }
+        },
+        "rest_edit": {
+          "code": "max_scenarios_per_card_exceeded",
+          "facts": {
+            "provided_count": 2,
+            "max_scenarios_per_card": 1
+          }
+        },
+        "rest_link": {
+          "code": "max_scenarios_per_card_exceeded",
+          "facts": {
+            "provided_count": 2,
+            "max_scenarios_per_card": 1
+          }
+        },
+        "mcp": {
+          "create": {
+            "code": "POLICY_BLOCKED",
+            "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+            "details": {
+              "facts": {
+                "provided_count": 2,
+                "max_scenarios_per_card": 1
+              },
+              "remediation": "Create separate test cards and keep each one within the board limit.",
+              "reason": "max_scenarios_per_card_exceeded"
+            },
+            "retryable": false
+          },
+          "update": {
+            "code": "POLICY_BLOCKED",
+            "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+            "details": {
+              "facts": {
+                "provided_count": 2,
+                "max_scenarios_per_card": 1
+              },
+              "remediation": "Create separate test cards and keep each one within the board limit.",
+              "reason": "max_scenarios_per_card_exceeded"
+            },
+            "retryable": false
+          },
+          "link": {
+            "code": "POLICY_BLOCKED",
+            "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+            "details": {
+              "facts": {
+                "provided_count": 2,
+                "max_scenarios_per_card": 1
+              },
+              "remediation": "Create separate test cards and keep each one within the board limit.",
+              "reason": "max_scenarios_per_card_exceeded"
+            },
+            "retryable": false
+          }
+        }
+      },
+      "unchanged_after_rejections": true,
+      "existing_cards_preserved": true,
+      "before": {
+        "title": "At the future limit",
+        "card_scenarios": [
+          "ts_first"
+        ],
+        "card_revision": 1,
+        "backlinks": {
+          "ts_first": true,
+          "ts_second": false
+        }
+      },
+      "after": {
+        "title": "At the future limit",
+        "card_scenarios": [
+          "ts_first",
+          "ts_second"
+        ],
+        "card_revision": 2,
+        "backlinks": {
+          "ts_first": true,
+          "ts_second": true
+        }
+      }
+    },
+    "record": {
+      "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-live-final/evidence.json",
+      "sha256": "52b87ddc6654ab1e3c97cf08314a13c340b805c10973bc3fdc8b1db77abbe1d3"
+    },
+    "focused_core": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 28
+      },
+      "selectors": [
+        "upstream/core/tests/test_af24_rest_mcp_parity.py",
+        "upstream/core/tests/test_mcp_card_type_validation.py"
+      ],
+      "artifacts": {
+        "pytest.log": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-focused-locked/core/pytest.log",
+          "sha256": "eb2e1d11541aced54d100dc7d0fe9cc8415d2d48c746defd0477bfe3562f7144"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-focused-locked/core/junit.xml",
+          "sha256": "83c75a7ce9e8c65dede1901353075a205a09318cf10a8474fc89a67584fe7140"
+        }
+      }
+    },
+    "negative_control": {
+      "exit_code": 1,
+      "selectors": [
+        "tests/test_lite_mcp_cards.py",
+        "tests/test_lite_task_link_transport.py::test_task_scenario_link_cap_keeps_native_error_details"
+      ],
+      "cases": [
+        {
+          "name": "test_card_save_uses_native_cards_dependencies_and_revisions",
+          "outcome": "failure"
+        },
+        {
+          "name": "test_task_scenario_link_cap_keeps_native_error_details",
+          "outcome": "failure"
+        }
+      ],
+      "installed_modules": {
+        "pulse_lite.inbound.lite_mcp_errors": "D:\\tmp\\r5qa-5ff971bc\\agents-keyboard\\runtime\\Lib\\site-packages\\pulse_lite\\inbound\\lite_mcp_errors.py",
+        "pulse_lite.inbound.lite_mcp_cards": "D:\\tmp\\r5qa-5ff971bc\\agents-keyboard\\runtime\\Lib\\site-packages\\pulse_lite\\inbound\\lite_mcp_cards.py",
+        "pulse_lite.inbound.lite_mcp_task_links": "D:\\tmp\\r5qa-5ff971bc\\agents-keyboard\\runtime\\Lib\\site-packages\\pulse_lite\\inbound\\lite_mcp_task_links.py"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-transport-old/junit.xml",
+        "sha256": "4240e115e5cd11765759bfd23cda17438756a10956de2e0945f419b26ef811ad"
+      },
+      "wheel": {
+        "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "ce1b9cc3c5323a2b59537a8a9a8c65ba872bb0882395423874df7acb4f7b1c9f"
+      },
+      "reason": "Scenario limit facts and remediation missing from the public MCP error."
+    },
+    "focused_current_installed": {
+      "exit_code": 0,
+      "selectors": [
+        "tests/test_lite_mcp_cards.py",
+        "tests/test_lite_task_link_transport.py",
+        "tests/test_lite_mcp_host.py"
+      ],
+      "cases": [
+        {
+          "name": "test_card_save_uses_native_cards_dependencies_and_revisions",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_task_child_links_preserve_legacy_dispatch_and_coverage[draft]",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_task_child_links_preserve_legacy_dispatch_and_coverage[validation-locked]",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_task_scenario_link_cap_keeps_native_error_details",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_task_spec_link_version_permissions_and_single_receipt",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_lite_admission_saturation_uses_the_public_error_contract",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_lite_protocol_validates_scope_schema_and_guide_fallback",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_lite_streamable_http_uses_request_credentials_and_scoped_uow",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_lite_spec_child_pages_keep_order_and_reject_stale_cursors",
+          "outcome": "passed"
+        },
+        {
+          "name": "test_lite_resource_list_uses_the_workspace_resolver_and_revision",
+          "outcome": "passed"
+        }
+      ],
+      "installed_modules": {
+        "pulse_lite.inbound.lite_mcp_errors": "D:\\tmp\\r5qa-5ff971bc\\native-validation-gates\\scenario-limit-package\\runtime\\Lib\\site-packages\\pulse_lite\\inbound\\lite_mcp_errors.py",
+        "pulse_lite.inbound.lite_mcp_cards": "D:\\tmp\\r5qa-5ff971bc\\native-validation-gates\\scenario-limit-package\\runtime\\Lib\\site-packages\\pulse_lite\\inbound\\lite_mcp_cards.py",
+        "pulse_lite.inbound.lite_mcp_task_links": "D:\\tmp\\r5qa-5ff971bc\\native-validation-gates\\scenario-limit-package\\runtime\\Lib\\site-packages\\pulse_lite\\inbound\\lite_mcp_task_links.py"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-transport-current/junit.xml",
+        "sha256": "99f51561b7d569cd5321ff0150ad38f063f466a7c71f335cafa8a74858b0e3c6"
+      }
+    }
+  }
 }

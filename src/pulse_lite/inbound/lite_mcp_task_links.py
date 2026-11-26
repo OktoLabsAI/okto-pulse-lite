@@ -15,7 +15,7 @@ from core.services.card_operational_freeze import require_card_operational_mutat
 from core.services.card_traceability import TRACEABILITY_TARGET_FIELDS, TraceabilityTargetNotFoundError
 from pulse_lite.adapters.sqlalchemy_lite_progress import RELATION_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
-from pulse_lite.inbound.lite_mcp_errors import LiteToolError
+from pulse_lite.inbound.lite_mcp_errors import LiteToolError, card_policy_rejection
 from pulse_lite.inbound.lite_mcp_progress import _accessible_board, _target
 
 
@@ -121,7 +121,7 @@ async def link_task(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
     except (GuidelinePolicySubjectConflict, GuidelinePolicyVersionConflict) as exc:
         raise LiteMutationConflict("task_link_revision_changed") from exc
     except CardOperationError as exc:
-        raise LiteToolError("POLICY_BLOCKED", exc.code, exc.message) from exc
+        raise card_policy_rejection(exc) from exc
     except (SpecLockedError, SubjectEditRequiresDraftError) as exc:
         raise LiteToolError("POLICY_BLOCKED", "spec_content_locked", "This task link requires editable Spec content.") from exc
     except ValueError as exc:
