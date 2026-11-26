@@ -169567,7 +169567,8 @@
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#MetricOverrideCard::232": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-guideline-frontend-contract-verification.json"
+        "inventory/r5-guideline-frontend-contract-verification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#RevisionState::55": {
@@ -169777,7 +169778,8 @@
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#PolicyTargetIcon::114": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#REVISION_PAGE_SIZE::59": {
@@ -169795,7 +169797,8 @@
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SemanticMetricCard::185": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-guideline-frontend-contract-verification.json"
+        "inventory/r5-guideline-frontend-contract-verification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SystemConfidenceCard::128": {
@@ -169933,7 +169936,8 @@
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#GUIDELINE_ENTITY_TYPES:GUIDELINE_ENTITY_TYPES:3": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#createGuidelineClientId:createGuidelineClientId:13": {
@@ -170053,7 +170057,8 @@
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CUSTOM_METRIC_THRESHOLD:DEFAULT_CUSTOM_METRIC_THRESHOLD:13": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#METRIC_CODE_MAX_LENGTH:METRIC_CODE_MAX_LENGTH:15": {
@@ -170071,13 +170076,15 @@
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MAX:SEMANTIC_SCORE_MAX:11": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MIN:SEMANTIC_SCORE_MIN:10": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SYSTEM_CONFIDENCE_METRIC:SYSTEM_CONFIDENCE_METRIC:49": {
@@ -170089,7 +170096,8 @@
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SemanticMetricDraft:SemanticMetricDraft:27": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SystemConfidenceMetric:SystemConfidenceMetric:40": {
@@ -170101,7 +170109,8 @@
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#canonicalSemanticMetrics:canonicalSemanticMetrics:188": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#isValidCustomMetricCode:isValidCustomMetricCode:17": {
@@ -170113,37 +170122,43 @@
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#newSemanticMetricDraft:newSemanticMetricDraft:75": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricDraftToInput:semanticMetricDraftToInput:107": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricToDraft:semanticMetricToDraft:90": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#suggestMetricCode:suggestMetricCode:60": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDraft:validateSemanticMetricDraft:125": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDrafts:validateSemanticMetricDrafts:170": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/ContextualHelpLink.tsx#<module>::1": {
@@ -170209,7 +170224,8 @@
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE_KEY::18": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": {
@@ -173408,7 +173424,8 @@
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#PermissionBaseReviewNotice::74": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#Tab::25": {
@@ -176391,25 +176408,29 @@
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_IDLE::56": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_SELECTED::54": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_IDLE::60": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_SELECTED::58": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#<module>::1": {
@@ -186367,7 +186388,8 @@
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricInput:GuidelineMetricInput:125": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-declaration-absences.json"
       ]
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricThresholdOverrides:GuidelineMetricThresholdOverrides:138": {

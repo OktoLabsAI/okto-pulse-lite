@@ -1,0 +1,81 @@
+{
+  "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Pinned top-level symbol and export alias groups absent from the candidate frontend/src tree.",
+  "groups": [
+    {
+      "authority": [
+        "A1-13"
+      ],
+      "reason": "Remove the controls, draft model and input type used to define or tune custom Guideline metrics. Retain read-only historical metrics, native Confidence and Guideline revision authoring.",
+      "declarations": [
+        "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#MetricOverrideCard::232",
+        "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#PolicyTargetIcon::114",
+        "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#SemanticMetricCard::185",
+        "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#GUIDELINE_ENTITY_TYPES:GUIDELINE_ENTITY_TYPES:3",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CUSTOM_METRIC_THRESHOLD:DEFAULT_CUSTOM_METRIC_THRESHOLD:13",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MAX:SEMANTIC_SCORE_MAX:11",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MIN:SEMANTIC_SCORE_MIN:10",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SemanticMetricDraft:SemanticMetricDraft:27",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#canonicalSemanticMetrics:canonicalSemanticMetrics:188",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#newSemanticMetricDraft:newSemanticMetricDraft:75",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricDraftToInput:semanticMetricDraftToInput:107",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricToDraft:semanticMetricToDraft:90",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#suggestMetricCode:suggestMetricCode:60",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDraft:validateSemanticMetricDraft:125",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDrafts:validateSemanticMetricDrafts:170",
+        "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricInput:GuidelineMetricInput:125"
+      ],
+      "evidence": [
+        "docs/GUIDELINES_CUSTOM_METRICS_DELTA.md",
+        "inventory/r5-a1-guideline-revision-verification.json",
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"
+      ]
+    },
+    {
+      "authority": [
+        "M13"
+      ],
+      "reason": "Use the placeholder directly in the Help MCP connection example. Keep the Help entry point, startup instructions and the connection and Board assignment guidance.",
+      "declarations": [
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE_KEY::18"
+      ],
+      "evidence": [
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "inventory/r5-guided-help-policy-correction.json"
+      ]
+    },
+    {
+      "authority": [
+        "M14",
+        "R04"
+      ],
+      "reason": "Remove the warning tied to legacy permission preset editing. Keep the agent list, details, reveal-once credential management, rotation and Board access controls.",
+      "declarations": [
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#PermissionBaseReviewNotice::74"
+      ],
+      "evidence": [
+        "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
+    },
+    {
+      "authority": [
+        "K01",
+        "A62"
+      ],
+      "reason": "Move the selected and idle class strings for primary and secondary tabs into TAB_STYLES. Keep the original variants, styling and keyboard semantics.",
+      "declarations": [
+        "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_IDLE::56",
+        "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#PRIMARY_SELECTED::54",
+        "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_IDLE::60",
+        "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#SECONDARY_SELECTED::58"
+      ],
+      "evidence": [
+        "frontend/src/components/shared/AccessibleTabs.tsx",
+        "frontend/src/components/shared/__tests__/AccessibleTabs.test.tsx",
+        "inventory/r5-header-keyboard-verification.json"
+      ]
+    }
+  ]
+}

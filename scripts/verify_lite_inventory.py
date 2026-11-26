@@ -60,6 +60,7 @@ PINNED_ACCEPTANCE_EVIDENCE = INVENTORY / "r5-pinned-acceptance-execution.json"
 PINNED_ACCEPTANCE_SOURCE_FILES = {"tests/acceptance_v043.py", "tests/task_delivery_scenario_runner.py"}
 PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
 UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
+UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
@@ -339,6 +340,30 @@ def verify_ui_report_screenshots(root: Path, catalog: dict) -> dict:
             digest = file_digest(stream, "sha256").hexdigest()
         require_fields(name, expected, {"sha256": digest, "width": width, "height": height})
     return {"ui_report_links": len(links), "ui_report_screenshots": len(entries)}
+
+
+def verify_ui_absence_reviews(root: Path, matrix: dict, entries: dict) -> int:
+    catalog = json.loads((root / UI_ABSENCE_REVIEW).read_bytes())
+    require_fields("UI declaration absence review", catalog, {"baseline": BASELINES["community"][1]})
+    reviewed = set()
+    for group in catalog["groups"]:
+        authority = set(group["authority"])
+        if not authority or not group["declarations"] or not group["reason"].strip() or not group["evidence"]:
+            raise ValueError("UI declaration absence groups require authority, declarations and evidence")
+        for path in group["evidence"]:
+            source = (root / path).resolve()
+            if not source.is_relative_to(root) or not source.is_file():
+                raise ValueError(f"Missing UI declaration absence evidence: {path}")
+        for identity in group["declarations"]:
+            row = matrix.get(identity)
+            if identity in reviewed or not identity.startswith("ui_components:community:") or row is None:
+                raise ValueError(f"Invalid or repeated UI declaration absence: {identity}")
+            if row["disposition"] not in {"MODIFY", "REMOVE"} or not authority <= set(row["authority"].split("/")):
+                raise ValueError(f"UI declaration absence has no applicable authority: {identity}")
+            if UI_ABSENCE_REVIEW.as_posix() not in entries[identity]["evidence"]:
+                raise ValueError(f"UI declaration absence is missing its coverage entry: {identity}")
+            reviewed.add(identity)
+    return len(reviewed)
 
 
 def verify_retained_pytest_results(
@@ -729,6 +754,7 @@ def verify(root: Path) -> dict:
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
     ui_declaration_sources = verify_ui_declaration_sources(root, ui, entries)
+    ui_absence_reviews = verify_ui_absence_reviews(root, matrix, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
@@ -760,6 +786,7 @@ def verify(root: Path) -> dict:
         "pinned_source_results": source_results,
         "pinned_declaration_results": declaration_results,
         "pinned_ui_declaration_sources": ui_declaration_sources,
+        "reviewed_ui_declaration_absences": ui_absence_reviews,
         "packaged_diagram_resources": packaged_diagrams,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},

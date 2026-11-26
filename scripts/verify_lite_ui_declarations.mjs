@@ -16,6 +16,7 @@ const printer = ts.createPrinter({ removeComments: true });
 const baselineRef = 'refs/tags/upstream/community/v0.4.3';
 const sourcePath = /\.(?:[cm]?[jt]s|[jt]sx)$/;
 const evidencePath = 'inventory/r5-ui-declaration-source-evidence.json';
+const absencePath = 'inventory/r5-ui-declaration-absences.json';
 
 function git(...args) {
   return execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
@@ -63,6 +64,7 @@ if (baseline !== captures.baseline_commit) {
 const coverage = JSON.parse(git('show', `${candidate}:inventory/feature-preservation-coverage.json`)).surfaces;
 const candidateFiles = sources(candidate);
 const differences = [];
+const absentDeclarations = new Set();
 const files = {};
 let checkedFiles = 0;
 let checkedDeclarations = 0;
@@ -78,6 +80,9 @@ for (const [path, blob] of sources(baseline)) {
   };
   let checkedFile = false;
   for (const [key, group] of original) {
+    if (!current.has(key)) {
+      for (const { id } of group) absentDeclarations.add(id);
+    }
     const kept = group.filter(({ id }) => {
       const entry = coverage[id];
       if (!entry) throw new Error(`Missing inventory entry: ${id}`);
@@ -114,8 +119,21 @@ for (const [path, blob] of sources(baseline)) {
   }
 }
 
+const reviewed = JSON.parse(git('show', `${candidate}:${absencePath}`));
+if (reviewed.baseline !== baseline) {
+  throw new Error('The UI declaration absence review must use the pinned Community tag');
+}
+const reviewedAbsences = new Set(reviewed.groups.flatMap(group => group.declarations));
+const unreviewed = [...absentDeclarations].filter(id => !reviewedAbsences.has(id));
+const stale = [...reviewedAbsences].filter(id => !absentDeclarations.has(id));
+const keptAbsences = [...reviewedAbsences].filter(id => coverage[id]?.disposition === 'KEEP');
+if (unreviewed.length || stale.length || keptAbsences.length) {
+  throw new Error(JSON.stringify({ unreviewedAbsences: unreviewed, staleAbsenceReviews: stale, missingKeepDeclarations: keptAbsences }));
+}
+
 console.log(JSON.stringify({
-  baseline, candidate, typescript: ts.version, checkedFiles, checkedDeclarations, differences,
+  baseline, candidate, typescript: ts.version, checkedFiles, checkedDeclarations,
+  reviewedAbsences: reviewedAbsences.size, differences,
 }));
 if (differences.length) {
   console.error(`Changed or missing UI declarations classified KEEP: ${differences.length}`);

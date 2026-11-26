@@ -679,3 +679,20 @@ with its Board policy reason. The operator cleared the exception in Board
 Settings and reopened the same Spec. The gate showed Required and named the
 Lite Task link action. The saved override read back as false through REST.
 [Task allocation gate captures](output/playwright/r5-board-gate-explanations).
+
+### Declarations missing from the candidate
+
+The pinned TypeScript comparison now checks for missing declarations
+inside both KEEP and MODIFY surfaces. It identified 22 symbols or export
+aliases absent from the current tree. Sixteen belong to the custom
+Guideline metric editor. Two belong to the Help connection example and
+the retired Agent preset warning. Four tab style constants moved into
+`TAB_STYLES`.
+
+The inventory binds each absence to its approved change and evidence.
+CI rejects a new absence and a review for a declaration that has returned.
+The focused suite passed 82 tests, including read-only legacy metrics,
+Help entry points, reveal-once agent credentials, Board access and
+keyboard navigation. The comparison covers declared symbols in the
+frontend source. A61 remains partial for wider behavioral coverage.
+[Reviewed declaration absences](inventory/r5-ui-declaration-absences.json).

@@ -4550,3 +4550,24 @@ showed Required with the Lite action. Pass counts were 94 Core and eight
 transport cases. A16 remains partial for the gates outside this replay
 and their explanations.
 [Gate explanations and remediation](inventory/r5-board-gate-explanations-verification.json).
+
+### Current wheel and frontend preservation audit
+
+The pinned TypeScript comparison reviewed the 22 absent declaration names
+or export aliases and bound each to the approved delta. The verifier
+rejected a new absence inside a MODIFY area and a stale review for a
+restored declaration. All 82 focused frontend cases passed.
+
+The exact installed wheel preserved the 425 baseline application route
+registrations and exposed 464 application registrations. The served
+OpenAPI matched the registry comparison. The semantic waiver request again
+matches the pinned definition.
+
+The installed CLI restored all 3,324 files in the isolated snapshot.
+SQLite preserved 1,043 baseline objects, and the restored copy matched
+the source rows in all 172 tables. The restored server returned the
+different persisted Task allocation decisions for the two test boards.
+An authenticated MCP read succeeded and the host published the 19 Lite
+tools, 38 tool schemas and eight resources. A04, A61 and A68 remain partial.
+A92 remains pending for broader functional qualification.
+[Current cross-surface verification](inventory/r5-current-cross-surface-verification.json).
