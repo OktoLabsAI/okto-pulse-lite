@@ -39,6 +39,8 @@ from pulse_lite.adapters.sqlalchemy_models import (
     KnowledgePropagationScopeRecord,
     KnowledgeSnapshotRecord,
     KnowledgeTombstoneRecord,
+    Refinement,
+    RefinementKnowledgeBase,
     Spec,
     SpecKnowledgeBase,
 )
@@ -61,6 +63,7 @@ from core.ports.knowledge_propagation import (
     KnowledgeMutationPlan,
     KnowledgeMutationReceipt,
     KnowledgeParentKey,
+    KnowledgeParentLookup,
     KnowledgeParentType,
     KnowledgePropagationPortError,
     KnowledgeScopeLookup,
@@ -1962,8 +1965,10 @@ async def test_post_activation_physical_copy_cannot_resurrect_drop_after_restart
         assert physical.content == "must never become local"
 
 
+@pytest.mark.parametrize("inherited_through_refinement", [False, True], ids=["direct", "retained-ancestor"])
 async def test_snapshot_refresh_and_global_drop_round_trip_temporal_history(
     propagation_store,
+    inherited_through_refinement,
 ) -> None:
     store, sessions = propagation_store
     async with sessions() as session:
@@ -1977,7 +1982,20 @@ async def test_snapshot_refresh_and_global_drop_round_trip_temporal_history(
         )
         target = await session.get(Spec, SPEC_ID)
         assert target is not None
-        target.ideation_id = "ideation-snapshot"
+        if inherited_through_refinement:
+            target.refinement_id = "refinement-snapshot"
+            session.add(
+                Refinement(
+                    id=target.refinement_id,
+                    board_id=BOARD_ID,
+                    ideation_id="ideation-snapshot",
+                    title="Refinement with inherited Knowledge",
+                    status="done",
+                    created_by=ACTOR_ID,
+                )
+            )
+        else:
+            target.ideation_id = "ideation-snapshot"
         session.add(
             IdeationKnowledgeBase(
                 id="kb-snapshot-source",
@@ -2037,6 +2055,16 @@ async def test_snapshot_refresh_and_global_drop_round_trip_temporal_history(
         assert source is not None
         source.content = "revision two"
         source.source_version = 2
+        if inherited_through_refinement:
+            session.add(
+                RefinementKnowledgeBase(
+                    id="kb-direct-refinement-source",
+                    refinement_id="refinement-snapshot",
+                    title="New direct Knowledge",
+                    content="A new direct resource.",
+                    created_by=ACTOR_ID,
+                )
+            )
         await session.commit()
 
     initial_assignment = next(
@@ -2051,6 +2079,15 @@ async def test_snapshot_refresh_and_global_drop_round_trip_temporal_history(
     assert initial_snapshot.content_bytes
 
     async with sessions() as session:
+        if inherited_through_refinement:
+            evidence = await store.load_parent_evidence(
+                session,
+                KnowledgeParentLookup(
+                    parent=KnowledgeParentKey(BOARD_ID, "refinement", "refinement-snapshot"),
+                    source_knowledge_ids=("kb-snapshot-source", "kb-direct-refinement-source"),
+                ),
+            )
+            assert [source.source_knowledge_id for source in evidence.sources] == ["kb-direct-refinement-source"]
         await service.refresh(
             session,
             KnowledgeRefreshCommand(
@@ -2086,7 +2123,8 @@ async def test_snapshot_refresh_and_global_drop_round_trip_temporal_history(
         if item.snapshot_id == initial_snapshot.snapshot_id
     )
     assert refreshed.scope_revision == 2
-    assert current_snapshot.content_bytes != initial_snapshot.content_bytes
+    assert b"revision two" in current_snapshot.content_bytes
+    assert b"revision one" in old_snapshot.content_bytes
     assert current_snapshot.assignment_id == (
         current_assignment.assignment.assignment_id
     )

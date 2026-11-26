@@ -965,6 +965,7 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
         *,
         parent: KnowledgeParentKey,
         source_ids: tuple[str, ...],
+        retained_ids: set[str] | None = None,
     ) -> None:
         if not source_ids:
             return
@@ -984,7 +985,9 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
             model.id.in_(source_ids),
         )
         if matched != len(source_ids) and parent.parent_type is KnowledgeParentType.REFINEMENT:
-            ancestors = await self._refinement_ancestor_sources(context, parent=parent, requested_ids=set(source_ids))
+            ancestors = await self._refinement_ancestor_sources(
+                context, parent=parent, requested_ids=set(source_ids), retained_ids=retained_ids,
+            )
             if ancestors:
                 matched += await self._lock_rows(
                     context, IdeationKnowledgeBase,
@@ -997,6 +1000,24 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
                 "parent Knowledge evidence changed after creation preflight",
                 details=parent.to_dict(),
             )
+
+    async def _retained_refresh_source_ids(
+        self, context: Any, plan: KnowledgeMutationPlan, source_ids: tuple[str, ...],
+    ) -> set[str]:
+        assignments = KnowledgeAssignmentRecord
+        scope = KnowledgePropagationScopeRecord
+        rows = await context.scalars(
+            select(assignments.source_knowledge_id)
+            .join(scope, scope.id == assignments.scope_id)
+            .where(
+                *_target_predicates(scope, plan.target),
+                assignments.assignment_id.in_(plan.assignment_ids_to_close),
+                assignments.source_knowledge_id.in_(source_ids),
+                assignments.mode == KnowledgePropagationMode.SNAPSHOT.value,
+                assignments.effective_to.is_(None),
+            )
+        )
+        return set(rows.all())
 
     async def _fence_planned_sources(
         self,
@@ -1060,22 +1081,34 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
                     },
                 )
             return
+        retained_ids = None
+        if (
+            parent.parent_type is KnowledgeParentType.REFINEMENT
+            and plan.operation_kind is KnowledgeMutationKind.REFRESH_SNAPSHOT
+        ):
+            # A current assignment can still use its bound ancestor after the
+            # Refinement gains direct Knowledge. Fresh selections cannot.
+            retained_ids = await self._retained_refresh_source_ids(context, plan, source_ids)
         if parent.parent_type is not KnowledgeParentType.SPEC:
             await self._lock_source_ids(
                 context,
                 parent=parent,
                 source_ids=source_ids,
+                retained_ids=retained_ids,
             )
-        fresh = await self.load_parent_evidence(
-            context,
-            KnowledgeParentLookup(
-                parent=parent,
-                source_knowledge_ids=source_ids,
-            ),
-        )
+        if retained_ids:
+            rows = await self._parent_source_rows(
+                context, parent=parent, requested_ids=source_ids, retained_ids=retained_ids,
+            )
+            sources = tuple(_selectable_source(str(row.id), row) for row in rows)
+        else:
+            fresh = await self.load_parent_evidence(
+                context, KnowledgeParentLookup(parent=parent, source_knowledge_ids=source_ids),
+            )
+            sources = fresh.sources
         actual = {
             source.source_knowledge_id: source.revision_stamp.to_dict()
-            for source in fresh.sources
+            for source in sources
         }
         if actual != expected:
             raise KnowledgePropagationPortError(
@@ -1213,6 +1246,7 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
         *,
         parent: KnowledgeParentKey,
         requested_ids: tuple[str, ...],
+        retained_ids: set[str] | None = None,
     ) -> tuple[Any, ...]:
         if not requested_ids:
             return ()
@@ -1245,7 +1279,9 @@ class CommunitySqlAlchemyKnowledgePropagationStore:
         if parent.parent_type is KnowledgeParentType.REFINEMENT:
             missing = set(requested_ids) - {str(row.id) for row in rows}
             if missing:
-                rows += await cls._refinement_ancestor_sources(context, parent=parent, requested_ids=missing)
+                rows += await cls._refinement_ancestor_sources(
+                    context, parent=parent, requested_ids=missing, retained_ids=retained_ids,
+                )
         return rows
 
     async def _effective_spec_parent_sources(

@@ -3980,7 +3980,14 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/service_catalog.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
     ("core", "src/okto_pulse/core/ports/application_services.py"): ("M02/M03/K09", "Expose native Knowledge inheritance to the Spec create command."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py"): ("M02/M03/M04/M08/R01/A1-06", "Share the transaction-local summary and show the same frozen validation gates in Review and Approved."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"): ("M02/M03/K09", "Resolve eligible ancestor Knowledge for a Refinement fallback and preserve existing source assignments."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"): (
+        "M02/M03/K09/K15/A1-08",
+        "Resolve eligible ancestor Knowledge for a Refinement fallback. Revalidate an existing snapshot's bound ancestor during refresh after a direct resource is added.",
+    ),
+    ("community", "tests/test_knowledge_propagation_adapter.py"): (
+        "K09/K15/A1-08",
+        "Verify that bound ancestor snapshots can refresh without making ancestor Knowledge eligible for fresh selections.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/allowed_transitions.py"): ("M03/M05/M07/M08/R01/R06/A1-06/A1-07", "Project native Spec validation from Review and the configured start and progress gates. Reuse recorded Bug regression evidence and the native decomposition blocker code."),
     ("core", "src/okto_pulse/core/domain/spec_evaluation.py"): (
         "M02/M08/A1-06", "Expose the existing decomposition gate verdicts as typed errors for Lite transitions.",
@@ -5342,6 +5349,16 @@ REVIEWED_SURFACE_DELTAS = {
     "resource_candidates:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts": (
         "A1-13", "Remove custom metric authoring drafts and preserve system Confidence and historical metric code validation.",
     ),
+    "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py": FILE_DELTAS[
+        "community", "src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py"
+    ],
+    "resource_candidates:community:tests/test_knowledge_propagation_adapter.py": FILE_DELTAS[
+        "community", "tests/test_knowledge_propagation_adapter.py"
+    ],
+    (
+        "test_baseline:community:tests/test_knowledge_propagation_adapter.py"
+        "#test_snapshot_refresh_and_global_drop_round_trip_temporal_history"
+    ): FILE_DELTAS["community", "tests/test_knowledge_propagation_adapter.py"],
 }
 
 

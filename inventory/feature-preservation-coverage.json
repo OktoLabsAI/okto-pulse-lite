@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26192,
-    "MODIFY": 4378,
+    "KEEP": 26188,
+    "MODIFY": 4382,
     "REMOVE": 3
   },
   "surfaces": {
@@ -4419,7 +4419,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-inherited-knowledge-refresh-verification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py": {
       "disposition": "MODIFY",
@@ -37699,7 +37701,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-inherited-knowledge-refresh-verification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_lineage_query.py": {
       "disposition": "MODIFY",
@@ -41706,9 +41710,9 @@
       ]
     },
     "files:community:tests/test_knowledge_propagation_adapter.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-inherited-knowledge-refresh-verification.json"
       ]
     },
     "files:community:tests/test_knowledge_propagation_http.py": {
@@ -72615,8 +72619,10 @@
       "evidence": []
     },
     "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-inherited-knowledge-refresh-verification.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py": {
       "disposition": "KEEP",
@@ -72936,9 +72942,9 @@
       ]
     },
     "resource_candidates:community:tests/test_knowledge_propagation_adapter.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-inherited-knowledge-refresh-verification.json"
       ]
     },
     "resource_candidates:community:tests/test_knowledge_propagation_http.py": {
@@ -90197,9 +90203,10 @@
       ]
     },
     "test_baseline:community:tests/test_knowledge_propagation_adapter.py#test_snapshot_refresh_and_global_drop_round_trip_temporal_history": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-inherited-knowledge-refresh-verification.json"
       ]
     },
     "test_baseline:community:tests/test_knowledge_propagation_adapter.py#test_source_lookup_is_guarded_by_immediate_parent_for_spec_and_card": {

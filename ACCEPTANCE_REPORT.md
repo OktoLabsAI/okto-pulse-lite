@@ -4305,3 +4305,13 @@ retained exports match the frozen source. The 22 focused cases verify
 historical metrics, fixed Confidence, text-only revisions and the
 fenced binding policy. The preservation ledger has 478 evidence gaps.
 [Guideline resource scope](inventory/r5-guideline-resource-scope-verification.json).
+
+A Spec could no longer refresh an inherited Knowledge snapshot once its
+Refinement gained direct Knowledge. The isolated reproduction failed at
+the write fence. The corrected writer locks and revalidates only the
+ancestor source of the current snapshot assignment. A fresh selection
+still follows direct-resource precedence. The SQLAlchemy, REST and
+traceability replay passed all 52 cases, including direct and inherited
+refresh, historical bytes and supersession. The preservation ledger
+has 475 evidence gaps.
+[Inherited Knowledge refresh](inventory/r5-inherited-knowledge-refresh-verification.json).
