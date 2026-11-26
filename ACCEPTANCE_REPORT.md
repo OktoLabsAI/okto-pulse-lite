@@ -5104,3 +5104,19 @@ The wheel replay passed 10 MCP Card, Task link and host tests.
 It loaded all three adapter modules changed after the standard suite's
 frozen revision from the wheel installation.
 [Knowledge Graph guidance evidence](inventory/r5-knowledge-mcp-guidance-verification.json).
+
+### Standard test collection and terminal reports
+
+The frozen Core and Community standard plans contain 23,801 cases in
+78 groups. The current snapshot reconciles 15,373 distinct cases in 50
+terminal groups against the collected test identities and the JUnit and
+log hashes. Every expected case in these groups has a matching report.
+Core group 028 recorded a failure and a teardown error for one identity
+while the disk was full. The reconciliation preserves both observations
+and counts the identity once as an error.
+
+The original results and the inputs to the two disk-full replays remain
+visible. The snapshot separates skipped cases from passes and leaves
+focused packaging, POSIX and documentation rechecks in their original
+evidence. A68 remains partial.
+[Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).

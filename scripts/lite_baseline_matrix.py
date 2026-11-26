@@ -1449,6 +1449,10 @@ LITE_FILE_DELTAS = {
         "verify", "M01/A03/A04/A68/A92",
         "Verify matrix and inventory consistency, including required addendum and gate evidence links.",
     ),
+    "scripts/verify_lite_standard_qualification.py": (
+        "reconcile, main", "M01/A03/A68/A92",
+        "Match terminal JUnit observations to the frozen standard test collection and verify replay provenance.",
+    ),
     "scripts/lite_sdlc_transition_census.py": (
         "transition_census", "M03/M04/M08/A02/A03/A04/A68/A92",
         "Compare the pinned SDLC registry to the Lite transition contracts and verify authorized additions.",

@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30609,
+  "total_inventory": 30610,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26177,
-    "MODIFY": 4429,
+    "MODIFY": 4430,
     "REMOVE": 3
   },
   "surfaces": {
@@ -60384,6 +60384,12 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-unified-offline-install-verification.json"
+      ]
+    },
+    "files:lite:scripts/verify_lite_standard_qualification.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-current-standard-qualification.json"
       ]
     },
     "files:lite:scripts/verify_lite_ui_declarations.mjs": {
