@@ -5120,3 +5120,18 @@ visible. The snapshot separates skipped cases from passes and leaves
 focused packaging, POSIX and documentation rechecks in their original
 evidence. A68 remains partial.
 [Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
+
+### Architecture transport delegation recheck
+
+Core group 036 exposed a module-wide assertion that matched a helper in
+the pinned MCP server. The pinned architecture handlers already called
+the shared architecture use cases. The adapted test keeps the three
+service-catalog checks and verifies the named handlers in the retained
+native MCP, REST and Lite MCP paths. The rest of the test module and
+the application paths used for architecture were preserved.
+
+The recheck passed all 54 selected Core tests and both Community tests.
+The Community cases round-tripped architecture and mockup data through
+the retained transports, including edits, stored revisions, diagram
+payloads, propagation and readback.
+[Architecture delegation evidence](inventory/r5-architecture-delegation-replay.json).

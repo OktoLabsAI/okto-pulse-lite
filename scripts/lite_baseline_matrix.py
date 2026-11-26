@@ -803,6 +803,7 @@ TEST_DELTA_SYMBOLS = {
     },
     "tests/test_resource_gate_mcp.py": {"test_resource_gate_mcp_summary_mark_and_clear_na"},
     "tests/test_mcp_copy_architecture_projection.py": {"test_copy_architecture_handler_summary_full_and_unsupported"},
+    "tests/test_mcp_rest_parity.py": {"TestDelegationContract.test_architecture_rest_and_mcp_share_core_services"},
     "tests/test_kg_graph_export.py": {"test_s7_surfaces_contract"},
     "tests/test_skb_b12_guideline_import_export_use_case.py": {
         "test_metric_import_requires_author_capability_before_adapter_access",
@@ -3755,6 +3756,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_mcp_copy_architecture_projection.py"): (
         "M01/M02/R08/K17", "Verify the native document path and compare copy profiles, errors and persisted designs through REST.",
+    ),
+    ("core", "tests/test_mcp_rest_parity.py"): (
+        "M01/M02/R08/K17", "Verify architecture delegation in the retained native MCP handlers and the shared REST and Lite MCP use cases.",
     ),
     ("core", "tests/test_kg_graph_export.py"): (
         "M02/M11/R08/K17", "Verify the native export contract and the assigned-agent REST destination.",

@@ -9326,7 +9326,7 @@ files:core:tests/test_mcp_permission_registry.py,core,tests/test_mcp_permission_
 files:core:tests/test_mcp_projection_envelope.py,core,tests/test_mcp_projection_envelope.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_resource_effective_overlay_sprint_a.py,core,tests/test_mcp_resource_effective_overlay_sprint_a.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_resources.py,core,tests/test_mcp_resources.py,,MODIFY,M01,Resolve the relocated Core package before running the original source and documentation checks.
-files:core:tests/test_mcp_rest_parity.py,core,tests/test_mcp_rest_parity.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_mcp_rest_parity.py,core,tests/test_mcp_rest_parity.py,,MODIFY,M01/M02/R08/K17,Verify architecture delegation in the retained native MCP handlers and the shared REST and Lite MCP use cases.
 files:core:tests/test_mcp_server_manifest.py,core,tests/test_mcp_server_manifest.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_spec_locked_error_contract.py,core,tests/test_mcp_spec_locked_error_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_mcp_tool_registration_contract.py,core,tests/test_mcp_tool_registration_contract.py,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -23522,7 +23522,7 @@ test_baseline:core:tests/test_mcp_rest_parity.py#TestCoverageParity.test_coverag
 test_baseline:core:tests/test_mcp_rest_parity.py#TestCoverageParity.test_coverage_row_keys_match,core,tests/test_mcp_rest_parity.py,TestCoverageParity.test_coverage_row_keys_match,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_mcp_rest_parity.py#TestDecisionsHelpersParity.test_filter_shape_stable,core,tests/test_mcp_rest_parity.py,TestDecisionsHelpersParity.test_filter_shape_stable,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_mcp_rest_parity.py#TestDecisionsHelpersParity.test_stats_has_fixed_keys,core,tests/test_mcp_rest_parity.py,TestDecisionsHelpersParity.test_stats_has_fixed_keys,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_architecture_rest_and_mcp_share_core_services,core,tests/test_mcp_rest_parity.py,TestDelegationContract.test_architecture_rest_and_mcp_share_core_services,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_architecture_rest_and_mcp_share_core_services,core,tests/test_mcp_rest_parity.py,TestDelegationContract.test_architecture_rest_and_mcp_share_core_services,MODIFY,M01/M02/R08/K17,Verify architecture delegation in the retained native MCP handlers and the shared REST and Lite MCP use cases.
 test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_re_exports_decisions_helpers,core,tests/test_mcp_rest_parity.py,TestDelegationContract.test_mcp_re_exports_decisions_helpers,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_re_exports_spec_coverage,core,tests/test_mcp_rest_parity.py,TestDelegationContract.test_mcp_re_exports_spec_coverage,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_server_delegates_analytics_to_use_cases,core,tests/test_mcp_rest_parity.py,TestDelegationContract.test_mcp_server_delegates_analytics_to_use_cases,KEEP,DEFAULT KEEP,Baseline preservation

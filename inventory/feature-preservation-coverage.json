@@ -2,8 +2,8 @@
   "total_inventory": 30610,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26177,
-    "MODIFY": 4430,
+    "KEEP": 26175,
+    "MODIFY": 4432,
     "REMOVE": 3
   },
   "surfaces": {
@@ -57848,9 +57848,9 @@
       ]
     },
     "files:core:tests/test_mcp_rest_parity.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-architecture-delegation-replay.json"
       ]
     },
     "files:core:tests/test_mcp_server_manifest.py": {
@@ -144890,9 +144890,10 @@
       ]
     },
     "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_architecture_rest_and_mcp_share_core_services": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-architecture-delegation-replay.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_re_exports_decisions_helpers": {
