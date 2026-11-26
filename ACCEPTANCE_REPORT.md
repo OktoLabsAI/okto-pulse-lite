@@ -5177,6 +5177,25 @@ Community 017's dependency check passed with the declared Grafx source
 checkout. Both rechecks executed the original frozen selectors.
 [Standard case follow-ups](inventory/r5-standard-case-followups.json).
 
+### Execution evidence for pinned Python tests
+
+The execution audit matches 14,763 pinned test declarations against the
+frozen collection by module, class and test name. It checks every standard
+variant at each matching selector against terminal JUnit results or a
+verified case-specific follow-up. All standard variants are covered for
+10,163 Core declarations and 3,026 Community declarations. A further
+1,448 Community declarations have open standard variants. The remaining
+111 declarations have no matching selector in this collection, and 15
+selectors contain only opt-in variants. The existing standalone and opt-in
+reports are tracked separately from these standard totals.
+
+The ledger records which test files changed after the frozen run. The
+summary also records the three changed backend modules, so the results can
+be used alongside the focused installed-wheel replay. A03 and A68 remain
+partial.
+[Execution audit](inventory/r5-pinned-pytest-execution.json) and
+[per-declaration results](inventory/r5-pinned-pytest-execution.csv).
+
 ### Current release artifact across UI, REST, MCP and storage
 
 The audit matched all 1,486 installed wheel members byte for byte.

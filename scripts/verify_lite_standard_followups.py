@@ -79,7 +79,10 @@ def verify_case(lab: Path, repo: Path, node: str, result: dict) -> str:
 
 
 def qualify(lab: Path, repo: Path, followup_path: Path) -> dict:
-    snapshot = reconcile(lab)
+    return qualify_reconciled(reconcile(lab), lab, repo, followup_path)
+
+
+def qualify_reconciled(snapshot: dict, lab: Path, repo: Path, followup_path: Path) -> dict:
     ledger_bytes = followup_path.read_bytes()
     followups = json.loads(ledger_bytes)
     require(followups["standard_candidate"] == snapshot["launch"]["candidate"],
