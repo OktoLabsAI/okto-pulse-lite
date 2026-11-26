@@ -12,8 +12,10 @@ function TrappedDialog() {
       tabIndex={-1}
       onKeyDown={trap.onKeyDown}
     >
+      <div style={{ display: 'none' }}><button type="button">Hidden before first</button></div>
       <button type="button" data-initial>First</button>
       <button type="button">Last</button>
+      <div hidden><button type="button">Hidden after last</button></div>
     </div>
   );
 }
@@ -41,6 +43,10 @@ describe('useDialogFocusTrap', () => {
     fireEvent.keyDown(dialog, { key: 'Tab' });
     expect(first).toHaveFocus();
     first.focus();
+    fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true });
+    expect(last).toHaveFocus();
+
+    dialog.focus();
     fireEvent.keyDown(dialog, { key: 'Tab', shiftKey: true });
     expect(last).toHaveFocus();
 

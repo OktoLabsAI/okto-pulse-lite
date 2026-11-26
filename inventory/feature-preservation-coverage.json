@@ -2,8 +2,8 @@
   "total_inventory": 30591,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26178,
-    "MODIFY": 4410,
+    "KEEP": 26177,
+    "MODIFY": 4411,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32102,7 +32102,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
@@ -35075,7 +35076,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx": {
@@ -35202,7 +35204,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useEscapeToClose.ts": {
@@ -60211,7 +60214,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/lite-help-wheel-verification.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "files:lite:frontend/src/services/__tests__/api.guidelineUnlink.test.ts": {
@@ -62388,7 +62392,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx": {
@@ -170677,7 +170682,8 @@
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
+        "inventory/r5-help-about-stage-parity.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": {
@@ -170689,7 +170695,8 @@
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-help-about-stage-parity.json"
+        "inventory/r5-help-about-stage-parity.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": {
@@ -170720,7 +170727,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
-        "inventory/r5-ui-declaration-absences.json"
+        "inventory/r5-ui-declaration-absences.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": {
@@ -180925,13 +180933,14 @@
     "ui_components:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx#TrappedDialog::6": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx#<module>::1": {
@@ -181108,7 +181117,8 @@
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#DialogFocusTrap:DialogFocusTrap:27": {
@@ -181120,7 +181130,8 @@
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#useDialogFocusTrap:useDialogFocusTrap:37": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useEscapeToClose.ts#<module>::1": {

@@ -78,7 +78,7 @@ LITE_FRONTEND_ADDITIONS = {
         "M09/A16", "Verify that the evaluated, blocked, and disabled completion gate stays visible with its effective configuration.",
     ),
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": (
-        "M13", "Exercise the Lite Quickstart while keeping the native Help entry points.",
+        "M13/A62", "Verify the Lite Quickstart, native Board default and responsive keyboard navigation in Help.",
     ),
     "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": (
         "K07", "Verify the original guideline unlink route and HTTP 204 response.",
@@ -286,7 +286,7 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {"<module>"},
     "frontend/src/components/specs/specValidationAvailability.ts": {"<module>"},
     "frontend/src/hooks/useDialogFocusTrap.ts": {"<module>", "useDialogFocusTrap"},
-    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {"<module>"},
+    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {"<module>", "TrappedDialog"},
     "frontend/src/components/traceability/lineageQueryTypes.ts": {"<module>", "LineagePathStep"},
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
@@ -4198,8 +4198,8 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06/K01/A62", "Verify Scenario authoring and the native Spec dialog's initial focus, keyboard cycle and focus restoration."),
     ("community", "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"): ("K01/A62", "Verify that the Spec title is a native button within the existing heading."),
-    ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): ("K01/A62", "Preserve deliberate focus already set inside a dialog and let its nested controls handle their own keys."),
-    ("community", "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"): ("K01/A62", "Verify that the dialog focus trap preserves an intentional initial focus target."),
+    ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): ("K01/A62", "Preserve deliberate focus and wrap Tab among visible controls, including in responsive dialogs."),
+    ("community", "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"): ("K01/A62", "Verify intentional initial focus, wrapping past hidden controls and restoration to the opener."),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
     ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
@@ -4249,7 +4249,7 @@ FILE_DELTAS = {
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
-    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13", "Document Lite operations, local agent credentials, board assignment and read-only guideline metric definitions."),
+    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13/A62", "Document Lite operations, local credentials, Board assignment, guideline metrics and the native scenario default. Keep keyboard focus in Help and restore the opener."),
     ("community", "frontend/src/components/guided-help/registry.ts"): (
         "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",
     ),

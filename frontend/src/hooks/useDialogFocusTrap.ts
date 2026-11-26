@@ -15,13 +15,36 @@ const FOCUSABLE_SELECTOR = [
 ].join(',');
 
 function focusableElements(container: HTMLElement): HTMLElement[] {
-  return Array.from(
-    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-  ).filter(
-    (element) =>
-      element.getAttribute('aria-hidden') !== 'true'
-      && !element.hasAttribute('hidden'),
-  );
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((element) => {
+    if (element.closest('[hidden], [inert], [aria-hidden="true"]')) return false;
+    const visibility = getComputedStyle(element).visibility;
+    if (visibility === 'hidden' || visibility === 'collapse') return false;
+    for (let ancestor: HTMLElement | null = element; ancestor && ancestor !== container; ancestor = ancestor.parentElement) {
+      if (getComputedStyle(ancestor).display === 'none') return false;
+    }
+    return true;
+  });
+}
+
+export function trapDialogTab(event: KeyboardEvent<HTMLDivElement>) {
+  const dialog = event.currentTarget;
+  if (event.key !== 'Tab' || event.defaultPrevented || !dialog.contains(event.target as Node)) return;
+  const focusables = focusableElements(dialog);
+  if (focusables.length === 0) {
+    event.preventDefault();
+    dialog.focus();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+  if (event.shiftKey && (active === first || active === dialog)) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 export interface DialogFocusTrap {
@@ -77,24 +100,5 @@ export function useDialogFocusTrap(
     };
   }, [active, initialFocusSelector, restoreFocusFallback]);
 
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Tab' || event.defaultPrevented || !dialogRef.current?.contains(event.target as Node)) return;
-    const focusables = focusableElements(dialogRef.current);
-    if (focusables.length === 0) {
-      event.preventDefault();
-      dialogRef.current.focus();
-      return;
-    }
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  };
-
-  return { dialogRef, onKeyDown };
+  return { dialogRef, onKeyDown: trapDialogTab };
 }

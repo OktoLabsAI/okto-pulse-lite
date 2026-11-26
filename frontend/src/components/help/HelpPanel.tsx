@@ -31,6 +31,7 @@ import { X, ChevronRight, Rocket, Lightbulb, FileText, LayoutList, Bug, BarChart
 import { MarkdownContent } from '@/components/shared/MarkdownContent';
 import { useOptionalGuidedHelp, type GuidedHelpSurface, type GuidedHelpTourProgressStatus } from '@/components/guided-help';
 import pulseIcon from '@/assets/pulse-icon.svg';
+import { trapDialogTab } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import type { HelpSectionId } from './contextualHelp';
 import { specValidationHelp } from '@/components/specs/validationHelp';
@@ -1582,7 +1583,7 @@ These flags bypass specific coverage checks for the entire board:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| \`max_scenarios_per_card\` | 5 | Maximum test scenarios per card (1–10) |
+| \`max_scenarios_per_card\` | 3 | Maximum test scenarios linked to a Test Card. Board Config offers 1–10. |
 | \`skip_cognitive_consolidation\` | false | Allow \`done\` transitions even when cognitive consolidation is pending — badges and KG Health pending lists remain visible |
 
 ### Per-spec overrides
@@ -1815,11 +1816,11 @@ export function HelpPanel({ onClose, initialSectionId }: HelpPanelProps) {
     ) ?? null;
     const openerAriaModal = openerDialog?.getAttribute('aria-modal') ?? null;
     const openerAriaHidden = openerDialog?.getAttribute('aria-hidden') ?? null;
+    dialogRef.current?.focus();
     if (openerDialog && openerDialog !== dialogRef.current) {
       openerDialog.removeAttribute('aria-modal');
       openerDialog.setAttribute('aria-hidden', 'true');
     }
-    dialogRef.current?.focus();
     return () => {
       if (openerDialog && openerDialog !== dialogRef.current) {
         if (openerAriaModal === null) {
@@ -1847,6 +1848,7 @@ export function HelpPanel({ onClose, initialSectionId }: HelpPanelProps) {
         tabIndex={-1}
         className="relative w-[90vw] max-w-5xl bg-white dark:bg-gray-900 rounded-xl shadow-2xl border border-gray-200 dark:border-gray-700 flex overflow-hidden"
         style={{ height: '85vh' }}
+        onKeyDown={trapDialogTab}
         onClick={e => e.stopPropagation()}
       >
         {/* Sidebar navigation */}

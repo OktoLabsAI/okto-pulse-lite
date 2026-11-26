@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 58,
-  "checked_declarations": 906,
+  "checked_files": 57,
+  "checked_declarations": 905,
   "checked_modules": 4,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -316,7 +316,7 @@
     },
     "frontend/src/components/help/HelpPanel.tsx": {
       "baseline_blob": "ed907ad643468517680c8659579988169407c2fc",
-      "candidate_blob": "62dd80ace43788f9afebe29036d561f4945b068c",
+      "candidate_blob": "e0bc99ac7cc770ac03c5798832265e029b98a5ae",
       "declarations": {
         "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_BASE_URL::16": "5180b42e5c6d0f8e9fbe2c2efb7c90f0da759035b0d07e5678656b480b0ac2d0",
         "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE::17": "b577370149898bfb56b04daf2a5f5adf7c36bbb4bc8334cdc7552a66cdc6aa4c",
@@ -675,16 +675,9 @@
         "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#SourceLineageResponse:SourceLineageResponse:9": "7d1f67b4ca33ff01f00400c7a9ecccd1980f015b9fd59c091d7fde6a64b6f03d"
       }
     },
-    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {
-      "baseline_blob": "8e2218a9877aacd01b92a0cfefd3df04c99a5cf4",
-      "candidate_blob": "bdeeaaeb0735d5aa89b128e66dd2f0f9b6bf3ba8",
-      "declarations": {
-        "ui_components:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx#TrappedDialog::6": "e7118045615e6f5e37ad96c75115d3f4037fd5493815ed43acba16d9a924741d"
-      }
-    },
     "frontend/src/hooks/useDialogFocusTrap.ts": {
       "baseline_blob": "9d26fbdbf42e5cdfdc2762e00fd99e202eab28ee",
-      "candidate_blob": "b6dac5fc0deef9ea58c8421ab8857948b7381a56",
+      "candidate_blob": "69f3672343a3bd8f84f56a83aa78fc3d601cdfff",
       "declarations": {
         "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#DialogFocusTrap:DialogFocusTrap:27": "d33911e699f210ac72128872d476e81486905fb042f65f6b105e14c8113e0bd8"
       }
