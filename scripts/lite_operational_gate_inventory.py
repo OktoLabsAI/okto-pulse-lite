@@ -25,6 +25,8 @@ class Gate:
     resulting_rule: str
     authority: str
     disposition: str = "KEEP"
+    scope: str = "Board"
+    spec_fields: tuple[str, ...] = ()
 
 
 AMBIGUITY = "services/ambiguity_assessment.py"
@@ -115,6 +117,31 @@ GATES = {
         "Evaluate Lite closeout from current scoped progress and keep the native delivery predicates for the retained path.",
         "M05/M08/R03/R05/A1-07", "MODIFY",
     ),
+    "task_validation_thresholds": Gate(
+        "Task", "validation submission",
+        "Apply the effective confidence and completeness minimums and drift maximum. A rejected recommendation or any threshold violation yields a failed validation.",
+        ("require_task_validation", "min_confidence", "min_completeness", "max_drift"),
+        (("domain/task_validation_policy.py", "resolve_task_validation_config"),
+         (MAIN, "CardService._resolve_validation_config"), (MAIN, "CardService.validation_config_for_card"),
+         (MAIN, "CardService.submit_task_validation")),
+        ("tests/test_task_validation_policy.py", "test_each_field_resolves_from_current_spec_then_board"),
+        "Native Card validation configuration, submission and history routes",
+        "Preserve field-by-field Spec precedence, inclusive thresholds, and the recorded outcome under the Board write fence.",
+        "DEFAULT KEEP/A1-07",
+        scope="Board and Spec",
+        spec_fields=("require_task_validation", "validation_min_confidence", "validation_min_completeness", "validation_max_drift"),
+    ),
+    "test_scenario_evidence": Gate(
+        "Spec Test Scenario", "scenario evidence write",
+        "Require structured evidence for passed, automated and failed scenarios. A changed verification claim must match its authenticated actor and semantic scope.",
+        ("skip_test_evidence_global",),
+        ((MAIN, "SpecService._enforce_test_scenario_evidence_gate"),
+         ("services/test_scenario_lifecycle.py", "validate_test_scenario_evidence")),
+        ("tests/test_test_scenario_lifecycle.py", "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate"),
+        "Native scenario evidence writer and the scoped scenario transition",
+        "Preserve missing-evidence refusal and audit the explicit Board bypass. A bypass does not publish verified delivery evidence.",
+        "DEFAULT KEEP/A1-07",
+    ),
 }
 
 # Each approved dispatch serves the Lite progress store and leaves the
@@ -170,16 +197,19 @@ def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) 
         policy_refs = sorted({ref for field in fields for ref in json.loads(field["ui_references"])})
         historical = dict.fromkeys(path for field in fields for path in field["test_evidence"].split("; "))
         test_file, test_name = gate.test
+        contract = {
+            "entity": gate.entity, "stage": gate.stage, "condition": gate.condition,
+            "scope": gate.scope, "board_settings": {
+                field["setting"]: json.loads(field["baseline_contract"])["default"] for field in fields
+            },
+            "declarations": [f"{CORE}/{path}#{symbol}" for path, symbol in gate.declarations],
+            "lite_action": gate.lite_action,
+        }
+        if gate.spec_fields:
+            contract["spec_overrides"] = gate.spec_fields
         rows.append({
             "id": f"gate_contract:{name}", "setting": name, "schema": sources[0],
-            "baseline_contract": json.dumps({
-                "entity": gate.entity, "stage": gate.stage, "condition": gate.condition,
-                "scope": "Board", "board_settings": {
-                    field["setting"]: json.loads(field["baseline_contract"])["default"] for field in fields
-                },
-                "declarations": [f"{CORE}/{path}#{symbol}" for path, symbol in gate.declarations],
-                "lite_action": gate.lite_action,
-            }, sort_keys=True),
+            "baseline_contract": json.dumps(contract, sort_keys=True),
             "ui_references": json.dumps(policy_refs),
             "service_reference_candidates": json.dumps(sources),
             "test_reference_candidates": json.dumps([tests.reference(test_file.removeprefix("tests/"), test_name)]),

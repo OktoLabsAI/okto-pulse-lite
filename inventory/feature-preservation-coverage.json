@@ -1,8 +1,8 @@
 {
-  "total_inventory": 30588,
+  "total_inventory": 30590,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26175,
+    "KEEP": 26177,
     "MODIFY": 4410,
     "REMOVE": 3
   },
@@ -70254,10 +70254,29 @@
         "inventory/r5-sdlc-transition-verification.json"
       ]
     },
+    "gate_contract:task_validation_thresholds": {
+      "disposition": "KEEP",
+      "evidence": [
+        "tests/test_lite_completion.py",
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-task-validation-thresholds-verification.json",
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
     "gate_contract:test_card_completion": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-gate-policy-verification.json"
+      ]
+    },
+    "gate_contract:test_scenario_evidence": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-scenario-evidence-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
       ]
     },
     "mcp_resource:community:okto-pulse://reference/card_types": {

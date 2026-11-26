@@ -10,7 +10,9 @@
     "gate_contract:impact_evidence",
     "gate_contract:critical_context",
     "gate_contract:mockup_design_system",
-    "gate_contract:delivery_evidence"
+    "gate_contract:delivery_evidence",
+    "gate_contract:task_validation_thresholds",
+    "gate_contract:test_scenario_evidence"
   ],
   "declarations": {
     "src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
@@ -112,6 +114,36 @@
       "baseline_sha256": "d4a5b8b6fbfb8422398b2f3954ed8df6ca0c6f540581b48bbe590fded5b281ee",
       "candidate_sha256": "f68efa531a843a3439f72b1a532bee76e32fd5d6d7ab9f33859a1a079d94f869",
       "comparison": "approved_lite_progress_dispatch"
+    },
+    "src/okto_pulse/core/domain/task_validation_policy.py#resolve_task_validation_config": {
+      "baseline_sha256": "41cc64884bf48a836d4c9661eb322fd54c0336d5ef555044fa93d3941229e19e",
+      "candidate_sha256": "41cc64884bf48a836d4c9661eb322fd54c0336d5ef555044fa93d3941229e19e",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService._resolve_validation_config": {
+      "baseline_sha256": "d98420641592f6af2465e2b498e4a18c38bd72c9e93d8b1b6771b5f8c1cd271f",
+      "candidate_sha256": "8804e4b2f83411c114b9bf3c335fc5919173794c9faba1bed2f34c498c204d82",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService.validation_config_for_card": {
+      "baseline_sha256": "afc86127b006a681b0b06709306cbe3926399a224c017d54d074744c234a7bb3",
+      "candidate_sha256": "afc86127b006a681b0b06709306cbe3926399a224c017d54d074744c234a7bb3",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#CardService.submit_task_validation": {
+      "baseline_sha256": "9d3c6449c510571bd59492ae6e650787a3edde4a8ae10a94d82b0de73ef347a1",
+      "candidate_sha256": "15faf756c476654817bf4abc66f1ee85c1adcc47ef3e47a282ba90aa78ad6698",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/main.py#SpecService._enforce_test_scenario_evidence_gate": {
+      "baseline_sha256": "4f75aa22dbdcdc99328e061e7757fc773395b1e52ebdd1c7a2218a5351a00a61",
+      "candidate_sha256": "4f75aa22dbdcdc99328e061e7757fc773395b1e52ebdd1c7a2218a5351a00a61",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/services/test_scenario_lifecycle.py#validate_test_scenario_evidence": {
+      "baseline_sha256": "df7142588fe7c915e9ded9cdebe6c369487aa08773926fbb3366a913b50f612f",
+      "candidate_sha256": "133b941c45113b51e161d402ca08cfbbc2c462e6d9b40fa8b775d6d10c732045",
+      "comparison": "preserved_after_namespace_relocation"
     }
   },
   "negative_controls": [
@@ -175,5 +207,131 @@
       }
     },
     "persisted_board_mode_and_restart": "inventory/r5-design-system-gate-settings-verification.json"
+  },
+  "native_validation_replay": {
+    "runtime": {
+      "candidate": "5ee9bb1df0419fd2a5e15a91ab8e8b4b8f40f5f4",
+      "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+      "wheel_sha256": "ce1b9cc3c5323a2b59537a8a9a8c65ba872bb0882395423874df7acb4f7b1c9f",
+      "same_baseline_and_wheel_results": true,
+      "native_contract": {
+        "task_policy_checks": 65536,
+        "task_policy_results_sha256": "36d526990bbef8cf4d9fa6debd0e5c3a7f284056607f824f715ba69852572cb4",
+        "task_board_fields": [
+          "require_task_validation",
+          "min_confidence",
+          "min_completeness",
+          "max_drift"
+        ],
+        "task_spec_fields": [
+          "require_task_validation",
+          "validation_min_confidence",
+          "validation_min_completeness",
+          "validation_max_drift"
+        ],
+        "task_defaults": [
+          true,
+          70,
+          80,
+          50
+        ],
+        "scenario_gated_statuses": [
+          "automated",
+          "failed",
+          "passed"
+        ]
+      },
+      "baseline_modules": {
+        "domain.task_validation_policy": {
+          "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/domain/task_validation_policy.py",
+          "sha256": "1c6dd443f22388fe077da3bd40eb6b36bff03c813b8b7a883bf199c10601d157"
+        },
+        "services.test_scenario_lifecycle": {
+          "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/validation/repos/okto-pulse-core/src/okto_pulse/core/services/test_scenario_lifecycle.py",
+          "sha256": "9456cd9b5095d4449cf448dfa5248a4d87ce28a765ae85d6d3e9f11600961d76"
+        }
+      },
+      "installed_modules": {
+        "domain.task_validation_policy": {
+          "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/domain/task_validation_policy.py",
+          "sha256": "1c6dd443f22388fe077da3bd40eb6b36bff03c813b8b7a883bf199c10601d157"
+        },
+        "services.test_scenario_lifecycle": {
+          "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/runtime/Lib/site-packages/core/services/test_scenario_lifecycle.py",
+          "sha256": "0ed85e769a0b0bfee63a3506dc9919a912e54cb077bd7037bec8cc2507ce4efe"
+        }
+      }
+    },
+    "installed_module_sha256": {
+      "core/services/main.py": "0dcd93cd75ff8ba8588a0e49822a642e22d22c42dc239646718338ca8c10b46d",
+      "core/services/test_scenario_lifecycle.py": "0ed85e769a0b0bfee63a3506dc9919a912e54cb077bd7037bec8cc2507ce4efe",
+      "core/domain/task_validation_policy.py": "1c6dd443f22388fe077da3bd40eb6b36bff03c813b8b7a883bf199c10601d157"
+    },
+    "matched_gate_declarations": 26,
+    "focused": {
+      "core": {
+        "candidate": "5ee9bb1df0419fd2a5e15a91ab8e8b4b8f40f5f4",
+        "exit_code": 0,
+        "counts": {
+          "passed": 106
+        },
+        "selectors": [
+          "upstream/core/tests/test_task_validation_policy.py",
+          "upstream/core/tests/test_task_validation_public_contract.py",
+          "upstream/core/tests/test_card_validation_config_read.py",
+          "upstream/core/tests/test_test_theater_gate.py",
+          "upstream/core/tests/test_test_scenario_lifecycle.py"
+        ],
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/core/junit.xml",
+            "sha256": "17fd79f1a5d1d6f82fed577de10c19d6971e40b6b2eedaafde40bb754cb30b6d"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/core/pytest.log",
+            "sha256": "307ec320b377a079ade934a887ecdf1cff0a7237915ec9c7eb1486e54fdc9b33"
+          }
+        }
+      },
+      "community": {
+        "candidate": "5ee9bb1df0419fd2a5e15a91ab8e8b4b8f40f5f4",
+        "exit_code": 0,
+        "counts": {
+          "passed": 8
+        },
+        "selectors": [
+          "tests/test_board_coverage_override_parity.py",
+          "tests/test_card_validation_config_read.py"
+        ],
+        "artifacts": {
+          "junit.xml": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/community/junit.xml",
+            "sha256": "c501502295b518c692b229e85825d4d1f77f75ac834a8e3973cf1e3e783d973c"
+          },
+          "pytest.log": {
+            "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/community/pytest.log",
+            "sha256": "029336296e0699c2c20816fe89fc9d94598b538f1dd3094b08a8a3da24b1f415"
+          }
+        }
+      }
+    },
+    "negative_controls": [
+      {
+        "declaration": "CardService.submit_task_validation",
+        "original": "if confidence < config[\"min_confidence\"]:",
+        "mutation": "if confidence <= config[\"min_confidence\"]:",
+        "rejected": true
+      },
+      {
+        "declaration": "SpecService._enforce_test_scenario_evidence_gate",
+        "original": "bool((board.settings or {}).get(\"skip_test_evidence_global\", False))",
+        "mutation": "True",
+        "rejected": true
+      }
+    ],
+    "inventory_rows": [
+      "gate_contract:task_validation_thresholds",
+      "gate_contract:test_scenario_evidence"
+    ]
   }
 }

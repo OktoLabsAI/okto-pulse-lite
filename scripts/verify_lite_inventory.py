@@ -657,11 +657,18 @@ def verify(root: Path) -> dict:
         pinned_source, [row for identity, row in gates.items() if identity.startswith("board_setting:")],
     )
     baseline_openapi = document("baseline-openapi.json")
-    board_fields = baseline_openapi["components"]["schemas"]["BoardSettings"]["properties"]
+    baseline_schemas = baseline_openapi["components"]["schemas"]
+    board_fields = baseline_schemas["BoardSettings"]["properties"]
     for row in operational_rows:
         require_fields(row["id"], gates[row["id"]], row)
-        for field, default in json.loads(row["baseline_contract"])["board_settings"].items():
+        contract = json.loads(row["baseline_contract"])
+        for field, default in contract["board_settings"].items():
             require_fields(f'{row["id"]} Board default for {field}', board_fields[field], {"default": default})
+        for schema in ("SpecUpdate", "SpecResponse"):
+            fields = baseline_schemas[schema]["properties"]
+            for field in contract.get("spec_overrides", ()):
+                if field not in fields:
+                    raise ValueError(f'{row["id"]} override {field} missing from {schema}')
     operational_sources = operational_gate_sources(pinned_source, lambda path: (root / path).read_bytes())
     require_fields("Operational gate evidence", document(Path(OPERATIONAL_GATE_EVIDENCE).name), {
         "baseline_core": pinned,

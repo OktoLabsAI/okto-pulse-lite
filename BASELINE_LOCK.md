@@ -86,7 +86,10 @@ evidence. Spec validation, decomposition and Checklist use the existing
 contract rows. Requirement Lint, Policy Compliance, Architecture and resource
 task coverage have dedicated entries. The native Bug regression gate is
 bound to the Board switch, severity threshold and execution predicates.
-The matrix has 28 gate contracts and 58 typed Board Settings paths.
+The matrix has 37 gate contracts and 58 typed Board Settings paths. The
+operational gate replay covers 26 Core declarations, including Task validation
+thresholds inherited from the Board and overridden by the Spec, and the
+separate evidence requirement when writing a Test Scenario.
 [Gate matrix](GATE_MATRIX.csv).
 
 ## Reproduction

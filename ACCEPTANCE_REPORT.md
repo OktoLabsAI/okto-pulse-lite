@@ -4814,6 +4814,22 @@ rules. The gate entry also links the earlier installed proof that the
 configured mode and blocking behavior survived restart.
 [Gate verification](inventory/r5-operational-gate-verification.json).
 
+### Task validation thresholds and scenario evidence
+
+The gate matrix records the four Board settings and matching Spec overrides
+for Task validation. The field-by-field resolver returned the same result
+for all 65,536 combinations tested against the pinned Core and the installed
+Lite wheel. The earlier installed replay also tested outcomes at the exact
+threshold and confirmed that different Board policies survived restart.
+[Installed Task validation](inventory/r5-task-validation-thresholds-verification.json).
+
+The scenario evidence gate covers writes for automated, failed and passed
+scenarios. The focused replay passed 106 Core and eight Community tests,
+including the Board bypass audit and its effect on verified delivery evidence.
+The source audit rejected two simulated regressions in the Task comparison
+and the scenario bypass. A16 remains partial across the wider gate inventory.
+[Gate verification](inventory/r5-operational-gate-verification.json).
+
 ### Community import-boundary oracle
 
 The first Community group at 5ff971bc found that the Architecture table
@@ -4887,7 +4903,7 @@ scenario, the logging filename helper and 47 matrix-classified test changes.
 The census links every exception to its existing evidence. Current runs of
 the standalone acceptance and digest methods are in progress.
 
-All 30,588 preservation index entries have evidence links. A03 remains
+All 30,590 preservation index entries have evidence links. A03 remains
 partial pending behavioral verification of the applicable entries. The
 collection census records selectors and planned runs. Passing outcomes
 remain in the separate test reports.
