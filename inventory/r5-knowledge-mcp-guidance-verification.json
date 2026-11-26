@@ -257,5 +257,31 @@
       "height": 844,
       "sha256": "c7783d19b26b4e3314d43db5b30519c7eaac85869a50275c462f5b285098da2d"
     }
+  },
+  "post_freeze_backend_replay": {
+    "standard_suite_frozen_source": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "changed_source_and_tests": [
+      "src/pulse_lite/inbound/lite_mcp_cards.py",
+      "src/pulse_lite/inbound/lite_mcp_errors.py",
+      "src/pulse_lite/inbound/lite_mcp_task_links.py",
+      "tests/test_lite_mcp_cards.py",
+      "tests/test_lite_task_link_transport.py"
+    ],
+    "candidate_wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+    "case_counts": {
+      "passed": 10
+    },
+    "verification": {
+      "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-guidance-wheel/terminal.json",
+      "sha256": "ce4d52d7ca6df2c742871fbfb86b330f4bca662a6b39d8c0036e9ae16adecff3"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-guidance-wheel/junit.xml",
+      "sha256": "01a242d8f7e0d8dd89ac5bfc26c6bf7ad7cac7a8a1393408cd25cc16a5b3da77"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/installed-backend-delta.log",
+      "sha256": "4a9e02babdd5279ba913993d74b4d1e9ab9ac1193c0af1bb447b9df14d0164ec"
+    }
   }
 }

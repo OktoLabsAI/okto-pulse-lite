@@ -5090,4 +5090,7 @@ than the driver allowed. A separate transport check confirmed the
 candidate after the browser returned its results and closing the
 test browser timed out.
 The full frontend suite passed 3,149 tests in 308 files.
+The wheel replay passed 10 MCP Card, Task link and host tests.
+It loaded all three adapter modules changed after the standard suite's
+frozen revision from the wheel installation.
 [Knowledge Graph guidance evidence](inventory/r5-knowledge-mcp-guidance-verification.json).
