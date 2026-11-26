@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 789 PNGs referenced by the 111 screenshot links in
+The Git tree contains all 791 PNGs referenced by the 112 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -799,3 +799,15 @@ help now records the native default of three scenarios per Test Card.
 The two sampled captures matched byte for byte between the wheels.
 [Desktop and mobile captures](output/playwright/r5-help-keyboard) ·
 [Installed verification](inventory/r5-help-keyboard-verification.json).
+
+### New Card keyboard navigation
+
+The New Card dialog focuses Title on opening, keeps Tab within the form
+and restores focus to Add card on Escape or after creation. At 1,440 and
+390 px, Chromium created a Task, a Test Card and a Bug on the Board with
+a limit of four scenarios, then created a Test Card on the Board with
+a limit of one. The dialog reported the count and enforced each Board's
+limit. The REST API returned 201 for all eight Cards and returned their
+saved fields on readback.
+[Desktop and mobile captures](output/playwright/r5-card-creation-keyboard) ·
+[Installed verification](inventory/r5-card-creation-keyboard-verification.json).

@@ -5039,3 +5039,30 @@ HTTP probe checked all 79 manifest entries and the source comparison
 verified 27 diagram modules. A62 remains partial for the rest of the
 interface.
 [Help keyboard verification](inventory/r5-help-keyboard-verification.json).
+
+### Installed New Card keyboard and scenario-limit verification
+
+The previous installed wheel focused the Title field, left its visible
+label unassociated, lost focus outside the dialog and refused a fourth
+scenario on a Board configured to allow four. Chromium reproduced these
+behaviors at 1,440 and 390 px. The corrected form associated the visible
+labels, restored focus to Add card on Escape or submit, and accepted up
+to each Board's limit. The eight keyboard submissions each returned
+201 and the stored Task, Test Card or Bug fields were read back through
+REST. The focused regression also lowered the limit with the form
+still open and confirmed that submission waited for the selection to
+be adjusted.
+
+The first installed replay reached a Task write, then the test driver
+failed on a relative readback URL. A second run timed out after Board
+navigation. The successful replay used an absolute URL and waited for
+the selected Board and its seeded Task to appear before opening the
+dialog.
+
+Three assertions failed against the previous form and all 28 focused
+tests passed after the correction. The full frontend suite passed 3,148
+tests in 308 files. The wheel comparison checked all non-frontend
+payload members for byte equality. The HTTP replay covered 79 manifest
+assets and verified 27 diagram modules. A16 and A62 remain partial for
+their wider acceptance scopes.
+[New Card verification](inventory/r5-card-creation-keyboard-verification.json).

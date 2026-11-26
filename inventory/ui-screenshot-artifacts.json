@@ -1012,6 +1012,10 @@
     "output/playwright/r5-help-keyboard": [
       "output/playwright/r5-help-keyboard/help-keyboard-1440.png",
       "output/playwright/r5-help-keyboard/help-keyboard-390.png"
+    ],
+    "output/playwright/r5-card-creation-keyboard": [
+      "output/playwright/r5-card-creation-keyboard/card-create-1440.png",
+      "output/playwright/r5-card-creation-keyboard/card-create-390.png"
     ]
   },
   "screenshots": {
@@ -4959,6 +4963,16 @@
       "sha256": "288bcfdcccaa0783e6a8c00424c85bba663965bea32e84b3303e5de127ad1f8c",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-card-creation-keyboard/card-create-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "051504286c86ca6836ce2a7cf50ad54fddbd96f6dcf45411ee1de0d1fd42a148"
+    },
+    "output/playwright/r5-card-creation-keyboard/card-create-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "6cb3b40e79c1ad0e76a0b0515dd17de9d6926c5d0b4a4c81c42865ede497f730"
     }
   }
 }

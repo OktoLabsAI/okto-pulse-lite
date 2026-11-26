@@ -439,5 +439,13 @@
         "sha256": "99f51561b7d569cd5321ff0150ad38f063f466a7c71f335cafa8a74858b0e3c6"
       }
     }
+  },
+  "frontend_creation_policy_replay": {
+    "report": "inventory/r5-card-creation-keyboard-verification.json",
+    "board_limits_exercised": [
+      4,
+      1
+    ],
+    "stale_form_submission_guard": true
   }
 }

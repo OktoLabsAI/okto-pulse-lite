@@ -1,0 +1,282 @@
+{
+  "scope": "Existing Kanban New Card form, focus and names, keyboard creation of Tasks, Test Cards and Bugs in two disposable Boards.",
+  "candidate": "7e0dc7885466813f37988eb1540a57bf8574aea4",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "setup": {
+    "original_stores_used": false,
+    "board_scenario_caps": [
+      4,
+      1
+    ],
+    "seeded_states": "The existing regression Spec and its origin Task were moved to in-progress and done directly in the isolated fixture."
+  },
+  "old_wheel": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/help-focus/package-lf/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "8edae0f0f76456bcb2f6f854afde7f7d6ac0ed603f0296c8aa14286422fbeec2"
+    },
+    "unit": {
+      "counts": {
+        "failure": 3,
+        "skipped": 13
+      },
+      "files": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/before.xml",
+        "sha256": "71074554827cc59b5c9cc7c93d31b465b4a8b3142f710959ec616d65b8e772ed"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/before.log",
+        "sha256": "c7c2aa8cdcd83ce209eff47ca920299223e28aea3bbb34322d2fa6be10e10fac"
+      }
+    },
+    "browser": [
+      {
+        "width": 1440,
+        "focus": {
+          "initialTitleFocus": true,
+          "named": false,
+          "forwardWrap": false,
+          "reverseWrap": false,
+          "escapeRestored": false
+        },
+        "fourthAllowed": false
+      },
+      {
+        "width": 390,
+        "focus": {
+          "initialTitleFocus": true,
+          "named": false,
+          "forwardWrap": false,
+          "reverseWrap": false,
+          "escapeRestored": false
+        },
+        "fourthAllowed": false
+      }
+    ],
+    "run": {
+      "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/browser-before/observations.json",
+      "sha256": "bc51ecc5fefefcce1917cec9e9f26e3a9587dd5a104848d82cf472eaf1547b70"
+    }
+  },
+  "current_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "9d444f4eb5bdb009c7209e402295a6b843e9c5479cdebe636516cec6faa89b8d",
+    "wheel_sha256": "e28b6068629e57b9f4fdf5b01b84f859defa26b8135c72db60a23335ef85d9b1",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "readback_url_recheck": {
+    "first_attempt": {
+      "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/browser-packaged/verify.log",
+      "sha256": "c030a045a6f65275cfb7e1d4e81ed47cb45015c6de8ded0d8ec65d15b0628474"
+    },
+    "cause": "The Playwright CLI fixture had no HTTP base URL for the REST readback."
+  },
+  "board_navigation_recheck": {
+    "first_attempt": {
+      "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/browser-corrected/verify.log",
+      "sha256": "6ae2586361bba31d63ffdb859d6ee494493eb60a4ee7256ffc0b5def069f04b6"
+    },
+    "setup": "The rerun awaited the selected Board in the header and the seeded card in Tasks before opening New Card."
+  },
+  "installed_browser": {
+    "observations": [
+      {
+        "width": 1440,
+        "focus": {
+          "initialTitleFocus": true,
+          "named": true,
+          "forwardWrap": true,
+          "reverseWrap": true,
+          "escapeRestored": true
+        },
+        "limits": [
+          4,
+          1
+        ],
+        "created": [
+          {
+            "type": "normal",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id"
+            ]
+          },
+          {
+            "type": "test",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id",
+              "test_scenario_ids"
+            ]
+          },
+          {
+            "type": "bug",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id",
+              "origin_task_id",
+              "expected_behavior",
+              "observed_behavior"
+            ]
+          },
+          {
+            "type": "test",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id",
+              "test_scenario_ids"
+            ]
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "focus": {
+          "initialTitleFocus": true,
+          "named": true,
+          "forwardWrap": true,
+          "reverseWrap": true,
+          "escapeRestored": true
+        },
+        "limits": [
+          4,
+          1
+        ],
+        "created": [
+          {
+            "type": "normal",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id"
+            ]
+          },
+          {
+            "type": "test",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id",
+              "test_scenario_ids"
+            ]
+          },
+          {
+            "type": "bug",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id",
+              "origin_task_id",
+              "expected_behavior",
+              "observed_behavior"
+            ]
+          },
+          {
+            "type": "test",
+            "status": 201,
+            "readback": [
+              "title",
+              "card_type",
+              "status",
+              "board_id",
+              "spec_id",
+              "test_scenario_ids"
+            ]
+          }
+        ]
+      }
+    ],
+    "run": {
+      "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/browser-verified/observations.json",
+      "sha256": "a6bdf658414e231229c7fdfeab137fb343423c9dd583f308be1855e70c31d828"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/browser-verified/verify.log",
+      "sha256": "aa9bd3d72a6d4b15d4343d69d4223526cd9b193ac235e3909f90d40ea878d0e4"
+    }
+  },
+  "frontend_tests": {
+    "focused": {
+      "counts": {
+        "passed": 28
+      },
+      "files": 4,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/focused.xml",
+        "sha256": "b9f158d91e0801ba0691ec2509e997fde1f631418c7638851a1b48ca717daaa9"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/focused.log",
+        "sha256": "ad75053b3daa96e20086555d9d0fc5d24744ee2633b221adce8e0fba4574be64"
+      }
+    },
+    "full": {
+      "counts": {
+        "passed": 3148
+      },
+      "files": 308,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/full.xml",
+        "sha256": "2dd93bcd296fc3971dc5d8fb5932c90367da4d0babb30fe544929a5d6e4b0dbc"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/full.log",
+        "sha256": "d7543bc083624daea1eaafeddb3c10d5debdac12ec430eb9d63c07b936f50be6"
+      },
+      "workers": 5,
+      "test_timeout_ms": 20000
+    }
+  },
+  "frontend_preservation": {
+    "backend_members_byte_identical": 1406,
+    "served_manifest_entries": 79,
+    "diagram_modules": 27,
+    "pinned_file_audit_good_reviews": 167,
+    "pinned_file_audit": {
+      "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/file-audit-reviewed.json",
+      "sha256": "b8c8532af7631c9ad3352f1881d2c3731ad56cd7daf1ccc4382b1f685f34cb1c"
+    },
+    "source_declaration_audit": "inventory/r5-ui-declaration-source-evidence.json"
+  },
+  "screenshots": {
+    "output/playwright/r5-card-creation-keyboard/card-create-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "051504286c86ca6836ce2a7cf50ad54fddbd96f6dcf45411ee1de0d1fd42a148"
+    },
+    "output/playwright/r5-card-creation-keyboard/card-create-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "6cb3b40e79c1ad0e76a0b0515dd17de9d6926c5d0b4a4c81c42865ede497f730"
+    }
+  }
+}
