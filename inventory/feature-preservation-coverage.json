@@ -2,8 +2,8 @@
   "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26157,
-    "MODIFY": 4452,
+    "KEEP": 26154,
+    "MODIFY": 4455,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32699,7 +32699,8 @@
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-mobile-knowledge-controls-verification.json"
+        "inventory/r5-mobile-knowledge-controls-verification.json",
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/NodeDetailModal.tsx": {
@@ -32871,11 +32872,11 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts": {
@@ -61549,10 +61550,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts": {
@@ -73301,7 +73303,7 @@
     "resource_candidates:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts": {
@@ -173060,7 +173062,8 @@
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-mobile-knowledge-controls-verification.json"
+        "inventory/r5-mobile-knowledge-controls-verification.json",
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#DEFAULT_FILTERS::72": {
@@ -173090,7 +173093,8 @@
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#KnowledgeGraphPage:KnowledgeGraphPage:156": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-mobile-knowledge-controls-verification.json"
+        "inventory/r5-mobile-knowledge-controls-verification.json",
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#Props::44": {
@@ -173446,9 +173450,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/MiniMapColor.test.ts#<module>::1": {

@@ -474,7 +474,7 @@
     },
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {
       "baseline_blob": "793d4078aeeb960d1efcbbabadb59657b5ab7590",
-      "candidate_blob": "24186960e4c68a4a40747d204d89fbb2e171d01d",
+      "candidate_blob": "0278c6c9601784210b4325fdea66fb0d7837ebbf",
       "declarations": {
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#Props::44": "26a426e1b5e2de4523900e8dc807b0329c5b1e3ef8ac176f65deaf425453ca3e",
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#resolveGraphTotalNodeCount:resolveGraphTotalNodeCount:48": "0013bdd32324fba839f33f24f2aada42113d1c0fa6948b160ca2cd70669b98bc",

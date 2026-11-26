@@ -86,6 +86,7 @@ const SIDEBAR_COLLAPSED_KEY = 'kg-sidebar-collapsed';
 const SIDEBAR_DEFAULT = 256;
 const SIDEBAR_MIN = 180;
 const SIDEBAR_MAX = 520;
+const SIDEBAR_KEYBOARD_STEP = 16;
 
 export function GraphVisibilityMismatchState({
   boardId,
@@ -227,7 +228,11 @@ export function KnowledgeGraphPage({ boardId }: Props) {
   const hideControlsButton = useRef<HTMLButtonElement>(null);
   const showControlsButton = useRef<HTMLButtonElement>(null);
   const restoreControlsFocus = useRef(false);
-  const dragState = useRef<{ startX: number; startWidth: number } | null>(null);
+  const dragState = useRef<{
+    startX: number;
+    startWidth: number;
+    width: number;
+  } | null>(null);
   const graphRequest = useRef(0);
   const diagnosticsRequest = useRef(0);
   const statsRequest = useRef(0);
@@ -442,7 +447,7 @@ export function KnowledgeGraphPage({ boardId }: Props) {
   // Width is clamped + persisted to localStorage so it survives reloads.
   const handleDividerMouseDown = useCallback(
     (e: React.MouseEvent) => {
-      dragState.current = { startX: e.clientX, startWidth: sidebarWidth };
+      dragState.current = { startX: e.clientX, startWidth: sidebarWidth, width: sidebarWidth };
       document.body.style.cursor = 'col-resize';
       document.body.style.userSelect = 'none';
     },
@@ -454,23 +459,56 @@ export function KnowledgeGraphPage({ boardId }: Props) {
       const drag = dragState.current;
       if (!drag) return;
       const delta = e.clientX - drag.startX;
-      const next = Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, drag.startWidth + delta));
-      setSidebarWidth(next);
+      drag.width = Math.max(SIDEBAR_MIN, Math.min(SIDEBAR_MAX, drag.startWidth + delta));
+      setSidebarWidth(drag.width);
     };
     const onUp = () => {
-      if (!dragState.current) return;
+      const drag = dragState.current;
+      if (!drag) return;
       dragState.current = null;
       document.body.style.cursor = '';
       document.body.style.userSelect = '';
-      window.localStorage.setItem(SIDEBAR_WIDTH_KEY, String(sidebarWidth));
+      window.localStorage.setItem(SIDEBAR_WIDTH_KEY, String(drag.width));
     };
     window.addEventListener('mousemove', onMove);
     window.addEventListener('mouseup', onUp);
     return () => {
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseup', onUp);
+      onUp();
     };
-  }, [sidebarWidth]);
+  }, []);
+
+  const setAndSaveSidebarWidth = (width: number) => {
+    setSidebarWidth(width);
+    window.localStorage.setItem(SIDEBAR_WIDTH_KEY, String(width));
+  };
+
+  const handleDividerKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    let next: number;
+    switch (event.key) {
+      case 'ArrowLeft':
+        next = Math.max(SIDEBAR_MIN, sidebarWidth - SIDEBAR_KEYBOARD_STEP);
+        break;
+      case 'ArrowRight':
+        next = Math.min(SIDEBAR_MAX, sidebarWidth + SIDEBAR_KEYBOARD_STEP);
+        break;
+      case 'Home':
+        next = SIDEBAR_MIN;
+        break;
+      case 'End':
+        next = SIDEBAR_MAX;
+        break;
+      case 'Enter':
+        next = SIDEBAR_DEFAULT;
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    setAndSaveSidebarWidth(next);
+  };
 
   const handleShowDetails = (node: KGNode) => {
     if (modalStack) modalStack.push({ type: 'kg_node', id: node.id, boardId });
@@ -584,17 +622,20 @@ export function KnowledgeGraphPage({ boardId }: Props) {
         role="separator"
         aria-orientation="vertical"
         aria-label="Resize controls panel"
+        aria-controls={sidebarId}
+        aria-valuemin={SIDEBAR_MIN}
+        aria-valuemax={SIDEBAR_MAX}
+        aria-valuenow={sidebarWidth}
+        aria-valuetext={`${sidebarWidth} pixels preferred`}
         aria-hidden={sidebarCollapsed}
+        tabIndex={sidebarCollapsed ? -1 : 0}
         data-testid="kg-sidebar-divider"
         onMouseDown={sidebarCollapsed ? undefined : handleDividerMouseDown}
-        onDoubleClick={() => {
-          if (sidebarCollapsed) return;
-          setSidebarWidth(SIDEBAR_DEFAULT);
-          window.localStorage.setItem(SIDEBAR_WIDTH_KEY, String(SIDEBAR_DEFAULT));
-        }}
-        title="Drag to resize (double-click to reset)"
+        onKeyDown={sidebarCollapsed ? undefined : handleDividerKeyDown}
+        onDoubleClick={sidebarCollapsed ? undefined : () => setAndSaveSidebarWidth(SIDEBAR_DEFAULT)}
+        title="Resize with arrow keys or drag. Press Enter or double-click to reset."
         style={{ width: sidebarCollapsed ? 0 : 4 }}
-        className="hidden shrink-0 cursor-col-resize overflow-hidden bg-gray-200 transition-[width,background-color] duration-300 ease-in-out hover:bg-blue-500 dark:bg-gray-700 dark:hover:bg-blue-500 motion-reduce:transition-none md:block"
+        className="hidden shrink-0 cursor-col-resize overflow-hidden bg-gray-200 transition-[width,background-color] duration-300 ease-in-out hover:bg-blue-500 focus-visible:bg-blue-500 dark:bg-gray-700 dark:hover:bg-blue-500 dark:focus-visible:bg-blue-500 motion-reduce:transition-none md:block"
       />
 
       {/* Re-open strip — width animates 0 → 28 when collapsed. Always in

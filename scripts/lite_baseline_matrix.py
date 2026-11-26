@@ -235,6 +235,7 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {"<module>"},
     "frontend/src/components/knowledge/EmptyState.tsx": {"<module>", "EmptyState"},
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {"<module>", "KnowledgeGraphPage"},
+    "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx": {"<module>"},
     "frontend/src/components/knowledge/NodeDetailModal.tsx": {"<module>", "NodeDetailModal", "Props", "ScopedNodeDetail"},
     "frontend/src/components/knowledge/GlobalSearchView.tsx": {"<module>", "BoardDiscoveryView"},
     "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {"<module>"},
@@ -4103,7 +4104,10 @@ FILE_DELTAS = {
         "K01/K09/A60/A62", "Keep the original empty graph guidance and action reachable on narrow screens.",
     ),
     ("community", "frontend/src/components/knowledge/KnowledgeGraphPage.tsx"): (
-        "K01/K09/A60/A62", "Stack the existing graph and controls on narrow screens and transfer keyboard focus when the controls toggle.",
+        "K01/K09/A60/A62", "Stack the graph and controls on narrow screens, transfer focus when the controls toggle, and provide keyboard resizing with the same stored width as dragging.",
+    ),
+    ("community", "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx"): (
+        "K01/K09/A62", "Verify the keyboard resize limits, reset, focus, and persisted width alongside the graph diagnostics.",
     ),
     ("community", "frontend/src/components/knowledge/NodeDetailModal.tsx"): (
         "K01/K09/K14/A62", "Keep keyboard focus within node details and restore the opener when the dialog closes.",
