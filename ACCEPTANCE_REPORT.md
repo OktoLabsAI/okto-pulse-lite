@@ -4825,3 +4825,27 @@ The Architecture table and its reviewed Git blob now match the audit.
 All 27 focused documentation and boundary cases passed with the corrected
 table. The frozen qualification run retains its original failed result.
 [Boundary recheck](inventory/r5-current-boundary-oracle-recheck.json).
+
+### Installed cross-surface replay
+
+On the wheel used for the frozen qualification run, the frontend audit found
+all 736 original paths and matched 906 retained declarations. The REST audit
+found 425 original registrations and 39 additions with recorded authority.
+The installed OpenAPI hash matched the previous installed audit. All 290
+native MCP names had a published destination or a formal removal, and the
+Lite endpoint exposed 19 tools and eight resources.
+
+The installed storage audit preserved all 1,043 SQLite objects from v408.
+It verified every copy upgrade through v411 and checked 1,662 files against
+the backup manifest after restore. The CLI refused to serve the v408
+fixture, and the database copy was byte-identical after refusal. The audit
+used disposable Board, Spec and Card data.
+
+The three Code Traceability opt-in cases, the complete graph pipeline and
+the 1,000-iteration release stress test passed. The stress test's JUnit is
+retained. A later reporting step found more than one evidence file, so
+individual execution counts per fault mode are absent from this replay.
+Installed recovery is still being retested after correcting the isolated
+checkout's line endings and moving the fixture environment outside the
+source workspace. A68 remains partial and A92 remains pending.
+[Replay evidence](inventory/r5-release-cross-surface-replay.json).
