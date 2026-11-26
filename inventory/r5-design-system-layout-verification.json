@@ -183,5 +183,7 @@
       "path": "output/playwright/r5-design-system-layout/previous-search-320.png",
       "sha256": "885381920c9ad48c5dd406cea4b285f484809701d4541f3c024242936f4cf966"
     }
-  ]
+  ],
+  "implementation_commit": "a5d724c1ad4a99272c79f689ecc3f638f4472d8a",
+  "source_component_git_blob": "bdeee57771acd23c33451b0bfd4e326f88e0fe5b"
 }

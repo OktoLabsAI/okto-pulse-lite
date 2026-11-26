@@ -1,8 +1,8 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "3d4fd28787e6cf0a5c2c729b73082cb9ec07d199",
-  "change_matrix_blob": "ea5150c2362c12c840c54e4f23db40979e5baafe",
+  "candidate_commit": "a5d724c1ad4a99272c79f689ecc3f638f4472d8a",
+  "change_matrix_blob": "157c2f92c25514d83bfa811ea785cd6a3ec3fa5f",
   "original_paths": 736,
   "unchanged_paths": 668,
   "modified_paths": 68,
@@ -66,7 +66,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/board/DesignSystemPanel.tsx",
-      "authority": "A1-14",
+      "authority": "K01/A1-14/A60/A62",
       "matrix_id": "files:community:frontend/src/components/board/DesignSystemPanel.tsx"
     },
     {
@@ -453,6 +453,5 @@
       "authority": "M05/M07/M09/A1-05/A16",
       "matrix_id": "files:lite:frontend/src/types/scope-progress.ts"
     }
-  ],
-  "scope": "Git paths and blob or mode changes under frontend/src. Behavioral and rendered evidence is tracked separately."
+  ]
 }
