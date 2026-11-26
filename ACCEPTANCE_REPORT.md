@@ -4380,3 +4380,19 @@ manifest, lock, source imports and wheel metadata. Core's Global Discovery
 scan also retained its diagnostics in both checkout layouts. The preservation
 ledger now has 224 evidence gaps.
 [Core and Community qualification](inventory/r5-boundary-and-adapter-qualification.json).
+
+The delivery and Board qualification passed 893 Python cases, including
+native completion, public mutation replay, active-scope progress, amendment
+coverage and Board default configuration. It links evidence to 41 runtime
+modules, 29 retained test files and four Lite additions. The matrix generator
+also applies the existing file review to 22 architecture entries that had
+the generic package relocation description.
+
+The unmodified installed runner verified all 58 pinned Board Settings paths
+after restarting the Windows wheel. It preserved the control board and
+unrelated fields, rejected a stale settings revision and rejected both invalid
+values. Two earlier runs timed out at 30 seconds creating the second board
+while the source suites were running. The diagnostic run measured 22.985
+seconds for that operation and completed the same settings exercise. Aggregate
+A16 remains partial. The preservation ledger has 123 evidence gaps.
+[Delivery and Board qualification](inventory/r5-delivery-and-board-qualification.json).

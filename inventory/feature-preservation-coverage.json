@@ -4083,7 +4083,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/relational_application.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/relational_effects.py": {
       "disposition": "MODIFY",
@@ -4237,7 +4239,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_architecture_persistence.py": {
       "disposition": "MODIFY",
@@ -4457,7 +4461,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_models.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_parent_artifact.py": {
       "disposition": "MODIFY",
@@ -4623,7 +4629,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py": {
       "disposition": "MODIFY",
@@ -4801,7 +4809,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/amendment_revisions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/analytics.py": {
       "disposition": "MODIFY",
@@ -4898,7 +4908,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/default_board_config.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/deps.py": {
       "disposition": "MODIFY",
@@ -6136,7 +6148,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/boards_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/bug_allocation_repair.py": {
       "disposition": "MODIFY",
@@ -6158,7 +6172,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/card_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/card_reference_context.py": {
       "disposition": "MODIFY",
@@ -6216,7 +6232,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/create_board.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/decision_impact.py": {
       "disposition": "MODIFY",
@@ -6370,11 +6388,15 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_collaboration.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_ideation_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py": {
       "disposition": "MODIFY",
@@ -6390,7 +6412,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_refinement_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py": {
       "disposition": "MODIFY",
@@ -6400,7 +6424,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_spec_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/missing_link_context.py": {
       "disposition": "MODIFY",
@@ -6410,7 +6436,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/move_ideation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mutation_permissions.py": {
       "disposition": "MODIFY",
@@ -6504,11 +6532,15 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/stories_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py": {
       "disposition": "MODIFY",
@@ -6716,7 +6748,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/delivery_inventory.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/delivery_progress.py": {
       "disposition": "MODIFY",
@@ -6966,7 +7000,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/permissions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/project_structure.py": {
       "disposition": "MODIFY",
@@ -6982,7 +7018,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/quality_canonicalization.py": {
       "disposition": "MODIFY",
@@ -7010,7 +7048,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/refinement_source_compatibility.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/requirement_lint.py": {
       "disposition": "MODIFY",
@@ -7044,7 +7084,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/sdlc_registry.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/spec_content_lock.py": {
       "disposition": "MODIFY",
@@ -7072,7 +7114,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/spec_planning_readiness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/spec_validation.py": {
       "disposition": "MODIFY",
@@ -8965,7 +9009,9 @@
     },
     "architecture:core:src/okto_pulse/core/ports/application_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/ports/application_services.py": {
       "disposition": "MODIFY",
@@ -9835,7 +9881,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/board_governance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/board_kg_analytics.py": {
       "disposition": "MODIFY",
@@ -9869,11 +9917,15 @@
     },
     "architecture:core:src/okto_pulse/core/services/bug_regression_scenarios.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/bug_workflow_remediation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/business_rule_coverage.py": {
       "disposition": "MODIFY",
@@ -9895,7 +9947,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/card_errors.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/card_operational_freeze.py": {
       "disposition": "MODIFY",
@@ -9947,7 +10001,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/code_traceability_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/code_traceability_observability.py": {
       "disposition": "MODIFY",
@@ -10017,15 +10073,21 @@
     },
     "architecture:core:src/okto_pulse/core/services/default_board_config_api.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/default_board_configuration.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/delivery_evidence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/delivery_readiness.py": {
       "disposition": "MODIFY",
@@ -10041,7 +10103,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/delivery_summary.py": {
       "disposition": "MODIFY",
@@ -10099,7 +10163,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/gate_contracts.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/governance_observability.py": {
       "disposition": "MODIFY",
@@ -10263,7 +10329,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/reviewer_separation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/settings_service.py": {
       "disposition": "MODIFY",
@@ -10297,7 +10365,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/spec_dependency.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/spec_dependency_observability.py": {
       "disposition": "MODIFY",
@@ -10337,7 +10407,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/spec_structured_entities.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/story_permissions.py": {
       "disposition": "MODIFY",
@@ -37453,7 +37525,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/relational_application.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/relational_effects.py": {
       "disposition": "MODIFY",
@@ -37607,7 +37681,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_architecture_persistence.py": {
       "disposition": "MODIFY",
@@ -38178,7 +38254,9 @@
     },
     "files:community:src/okto_pulse/community/api/amendment_revisions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/analytics.py": {
       "disposition": "MODIFY",
@@ -38278,7 +38356,9 @@
     },
     "files:community:src/okto_pulse/community/api/default_board_config.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/deps.py": {
       "disposition": "MODIFY",
@@ -38591,7 +38671,9 @@
     },
     "files:community:src/okto_pulse/community/config.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/data_home.py": {
       "disposition": "MODIFY",
@@ -39755,7 +39837,9 @@
     },
     "files:community:tests/test_amendment_storage_upgrade.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_analytics_a3_a4_transport.py": {
       "disposition": "MODIFY",
@@ -40197,11 +40281,15 @@
     },
     "files:community:tests/test_cli_init.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_cli_init_lock_capability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_cli_issue_closeout.py": {
       "disposition": "KEEP",
@@ -40229,7 +40317,9 @@
     },
     "files:community:tests/test_cli_storage_guidance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_cli_version.py": {
       "disposition": "MODIFY",
@@ -42517,11 +42607,15 @@
     },
     "files:community:tests/test_native_mixed_verification.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_native_operational_partial_failure.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_native_operational_remediation.py": {
       "disposition": "KEEP",
@@ -42597,7 +42691,9 @@
     },
     "files:community:tests/test_native_semantic_admission.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_native_semantic_graph_projection.py": {
       "disposition": "KEEP",
@@ -43069,7 +43165,9 @@
     },
     "files:community:tests/test_recovery_storage_references.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_refinement_ambiguity_gate_route.py": {
       "disposition": "KEEP",
@@ -43284,7 +43382,9 @@
     },
     "files:community:tests/test_seed_demo.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_semantic_subject_concurrent_qa_answers.py": {
       "disposition": "KEEP",
@@ -43306,7 +43406,9 @@
     },
     "files:community:tests/test_single_agent_spec_execution.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_ska_permission_lineage_adapter.py": {
       "disposition": "MODIFY",
@@ -43415,7 +43517,9 @@
     },
     "files:community:tests/test_skb_b11_default_guideline_community.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_skb_b12_guideline_import_export_persistence.py": {
       "disposition": "MODIFY",
@@ -43476,7 +43580,9 @@
     },
     "files:community:tests/test_skm_spec_dependency_schema.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_source_observation_budget.py": {
       "disposition": "KEEP",
@@ -43534,7 +43640,9 @@
     },
     "files:community:tests/test_spec_evaluation_reopen_characterization.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_spec_lineage_design_system_conformance.py": {
       "disposition": "KEEP",
@@ -43580,7 +43688,9 @@
     },
     "files:community:tests/test_spec_planning_policy_parity.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_spec_planning_resource_parity.py": {
       "disposition": "KEEP",
@@ -43723,7 +43833,9 @@
     },
     "files:community:tests/test_storage_upgrade_v043.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_structured_ir_preparation.py": {
       "disposition": "KEEP",
@@ -43817,7 +43929,9 @@
     },
     "files:community:tests/test_test_card_creation_surfaces.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:community:tests/test_ts2_delayed_event_tombstone_fence.py": {
       "disposition": "KEEP",
@@ -47821,7 +47935,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/boards_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/bug_allocation_repair.py": {
       "disposition": "MODIFY",
@@ -47843,7 +47959,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/card_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/card_reference_context.py": {
       "disposition": "MODIFY",
@@ -48065,7 +48183,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_ideation_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py": {
       "disposition": "MODIFY",
@@ -48081,7 +48201,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_refinement_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py": {
       "disposition": "MODIFY",
@@ -48091,7 +48213,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_spec_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/missing_link_context.py": {
       "disposition": "MODIFY",
@@ -48101,7 +48225,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/move_ideation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mutation_permissions.py": {
       "disposition": "MODIFY",
@@ -48202,11 +48328,15 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/stories_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py": {
       "disposition": "MODIFY",
@@ -48660,7 +48790,9 @@
     },
     "files:core:src/okto_pulse/core/domain/permissions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/project_structure.py": {
       "disposition": "MODIFY",
@@ -48676,7 +48808,9 @@
     },
     "files:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/quality_canonicalization.py": {
       "disposition": "MODIFY",
@@ -48740,7 +48874,9 @@
     },
     "files:core:src/okto_pulse/core/domain/sdlc_registry.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/spec_content_lock.py": {
       "disposition": "MODIFY",
@@ -48768,11 +48904,15 @@
     },
     "files:core:src/okto_pulse/core/domain/spec_planning_readiness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/spec_validation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/task_requirement_decision.py": {
       "disposition": "MODIFY",
@@ -48812,7 +48952,9 @@
     },
     "files:core:src/okto_pulse/core/domain/validation_cycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/verification_currentness.py": {
       "disposition": "MODIFY",
@@ -51008,7 +51150,9 @@
     },
     "files:core:src/okto_pulse/core/ports/application_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/ports/application_services.py": {
       "disposition": "MODIFY",
@@ -51878,7 +52022,9 @@
     },
     "files:core:src/okto_pulse/core/services/board_governance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/board_kg_analytics.py": {
       "disposition": "MODIFY",
@@ -51912,11 +52058,15 @@
     },
     "files:core:src/okto_pulse/core/services/bug_regression_scenarios.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/bug_workflow_remediation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/business_rule_coverage.py": {
       "disposition": "MODIFY",
@@ -51938,7 +52088,9 @@
     },
     "files:core:src/okto_pulse/core/services/card_errors.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/card_operational_freeze.py": {
       "disposition": "MODIFY",
@@ -51990,7 +52142,9 @@
     },
     "files:core:src/okto_pulse/core/services/code_traceability_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/code_traceability_observability.py": {
       "disposition": "MODIFY",
@@ -52060,15 +52214,21 @@
     },
     "files:core:src/okto_pulse/core/services/default_board_config_api.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/default_board_configuration.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/delivery_evidence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/delivery_readiness.py": {
       "disposition": "MODIFY",
@@ -52084,7 +52244,9 @@
     },
     "files:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/delivery_summary.py": {
       "disposition": "MODIFY",
@@ -52142,7 +52304,9 @@
     },
     "files:core:src/okto_pulse/core/services/gate_contracts.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/governance_observability.py": {
       "disposition": "MODIFY",
@@ -52251,7 +52415,9 @@
     },
     "files:core:src/okto_pulse/core/services/quality_assessment.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/quality_assessment_lifecycle.py": {
       "disposition": "MODIFY",
@@ -52309,7 +52475,9 @@
     },
     "files:core:src/okto_pulse/core/services/reviewer_separation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/settings_service.py": {
       "disposition": "MODIFY",
@@ -53099,7 +53267,9 @@
     },
     "files:core:tests/test_af23_allowed_transitions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_af23_guidelines_scope.py": {
       "disposition": "MODIFY",
@@ -53625,11 +53795,15 @@
     },
     "files:core:tests/test_board_governance_observability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_board_governance_settings.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_board_kg_analytics.py": {
       "disposition": "KEEP",
@@ -53676,7 +53850,9 @@
     },
     "files:core:tests/test_bug01_a2_confirm_consumability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_bug01_coverage_consumability.py": {
       "disposition": "KEEP",
@@ -53798,7 +53974,9 @@
     },
     "files:core:tests/test_bug_workflow_remediation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_business_rule_inherited_coverage.py": {
       "disposition": "KEEP",
@@ -54216,7 +54394,9 @@
     },
     "files:core:tests/test_code_traceability_settings_permissions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_cognitive_action_center_rest_s3_3.py": {
       "disposition": "MODIFY",
@@ -54542,7 +54722,9 @@
     },
     "files:core:tests/test_decision_review.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_decision_verification.py": {
       "disposition": "KEEP",
@@ -54576,7 +54758,9 @@
     },
     "files:core:tests/test_default_board_configuration.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_default_cognitive_policy_authority.py": {
       "disposition": "KEEP",
@@ -54718,7 +54902,9 @@
     },
     "files:core:tests/test_delivery_readiness_authorization.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_delivery_readiness_board_summary.py": {
       "disposition": "KEEP",
@@ -57500,7 +57686,9 @@
     },
     "files:core:tests/test_native_semantic_admission.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_native_semantic_history_application.py": {
       "disposition": "KEEP",
@@ -57582,7 +57770,9 @@
     },
     "files:core:tests/test_permission_namespace_introductions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_permission_policy_port_contract.py": {
       "disposition": "MODIFY",
@@ -59307,7 +59497,9 @@
     },
     "files:core:tests/test_spec_structured_entities.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_spec_takedown_ts17_ts27.py": {
       "disposition": "MODIFY",
@@ -59496,7 +59688,9 @@
     },
     "files:core:tests/test_task_reviewer_separation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:core:tests/test_task_validation_policy.py": {
       "disposition": "KEEP",
@@ -59712,7 +59906,9 @@
     },
     "files:lite:frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
       "disposition": "MODIFY",
@@ -59840,7 +60036,9 @@
     },
     "files:lite:scripts/verify_lite_board_settings_runtime.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:lite:scripts/verify_lite_file_delta.py": {
       "disposition": "MODIFY",
@@ -60029,7 +60227,9 @@
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_specs.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
       "disposition": "MODIFY",
@@ -60120,7 +60320,9 @@
     },
     "files:lite:tests/test_lite_mcp_specs.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ]
     },
     "files:lite:tests/test_lite_task_link_transport.py": {
       "disposition": "MODIFY",
