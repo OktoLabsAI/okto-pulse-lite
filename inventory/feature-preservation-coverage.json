@@ -2,8 +2,8 @@
   "total_inventory": 30591,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26177,
-    "MODIFY": 4411,
+    "KEEP": 26171,
+    "MODIFY": 4417,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32335,10 +32335,10 @@
       ]
     },
     "files:community:frontend/src/components/kanban/CreateCardModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/KanbanBoard.tsx": {
@@ -32428,11 +32428,11 @@
       ]
     },
     "files:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
@@ -61338,10 +61338,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx": {
@@ -72886,7 +72887,7 @@
     "resource_candidates:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/AuditLogView.tsx": {
@@ -171486,21 +171487,21 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModal:CreateCardModal:44": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModalProps::38": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#<module>::1": {
@@ -171803,9 +171804,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-card-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx#<module>::1": {

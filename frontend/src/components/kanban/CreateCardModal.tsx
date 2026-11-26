@@ -3,12 +3,13 @@ import { loadEffectiveResourceItems } from '@/services/effectiveResources';
  * CreateCardModal - Modal for creating new cards (normal or bug)
  */
 
-import React, { useEffect, useRef, useState, useMemo } from 'react';
+import React, { useEffect, useId, useRef, useState, useMemo } from 'react';
 import { X, Bug } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { v4 as uuidv4 } from 'uuid';
 import { useDashboardApi } from '@/services/api';
-import { useDashboardStore, useColumns } from '@/store/dashboard';
+import { useDashboardStore, useColumns, useCurrentBoard } from '@/store/dashboard';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 import { usePermissions } from '@/hooks/usePermissions';
 import type {
@@ -46,6 +47,12 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
   const permissions = usePermissions(boardId);
   const { addCardToColumn } = useDashboardStore();
   const columns = useColumns();
+  const currentBoard = useCurrentBoard();
+  const formId = useId();
+  const configuredLimit = currentBoard?.id === boardId
+    ? Math.trunc(currentBoard.settings?.max_scenarios_per_card ?? 3)
+    : 3;
+  const scenarioLimit = Number.isFinite(configuredLimit) ? Math.max(1, configuredLimit) : 3;
 
   // All board cards for origin task selection
   const allBoardCards = useMemo(() => Object.values(columns).flat(), [columns]);
@@ -62,6 +69,7 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
   const [boardMembers, setBoardMembers] = useState<{ id: string; name: string }[]>([]);
 
   useEscapeToClose(onClose, { canClose: !isLoading });
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(true, 'input[name="title"]');
 
   // Spec selection
   const [specs, setSpecs] = useState<SpecSummary[]>([]);
@@ -234,6 +242,10 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
       toast.error('Select at least one test scenario');
       return;
     }
+    if (cardType === 'test' && selectedScenarioIds.length > scenarioLimit) {
+      toast.error(`Max ${scenarioLimit} scenarios per card`);
+      return;
+    }
     if (cardType === 'bug') {
       if (!originTaskId) {
         toast.error('Origin task is required for bug cards');
@@ -343,14 +355,17 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
   return (
     <div className="modal-overlay" onClick={() => { if (!isLoading) onClose(); }}>
       <div
+        ref={dialogRef}
         className="modal-content max-w-lg max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={onKeyDown}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="create-card-title"
+        aria-labelledby={`${formId}-dialog-title`}
+        tabIndex={-1}
       >
         <div className="modal-header">
-          <h2 id="create-card-title" className="font-semibold text-lg">New Card</h2>
+          <h2 id={`${formId}-dialog-title`} className="font-semibold text-lg">New Card</h2>
           <button
             type="button"
             onClick={onClose}
@@ -367,13 +382,14 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
             {/* Card Type toggle */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <div id={`${formId}-type`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Type
-              </label>
-              <div className="flex gap-2">
+              </div>
+              <div className="flex gap-2" role="group" aria-labelledby={`${formId}-type`}>
                 <button
                   type="button"
                   onClick={() => setCardType('normal')}
+                  aria-pressed={cardType === 'normal'}
                   disabled={!canCreateStandardCard}
                   title={canCreateStandardCard ? 'Create a task card' : 'Missing permission: card.entity.create'}
                   className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium border transition-colors ${
@@ -387,6 +403,7 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                 <button
                   type="button"
                   onClick={() => setCardType('test')}
+                  aria-pressed={cardType === 'test'}
                   disabled={!canCreateTestCard}
                   title={canCreateTestCard ? 'Create a test card' : 'Missing permission: card.entity.create_test'}
                   className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium border transition-colors ${
@@ -400,6 +417,7 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                 <button
                   type="button"
                   onClick={() => setCardType('bug')}
+                  aria-pressed={cardType === 'bug'}
                   disabled={!canCreateStandardCard}
                   title={canCreateStandardCard ? 'Create a bug card' : 'Missing permission: card.entity.create'}
                   className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium border transition-colors inline-flex items-center justify-center gap-1.5 ${
@@ -416,10 +434,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
             {/* Spec selector */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label htmlFor={`${formId}-spec`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Spec *
               </label>
               <select
+                id={`${formId}-spec`}
                 value={selectedSpecId}
                 onChange={(e) => setSelectedSpecId(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"
@@ -458,10 +477,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
             {/* Test: Scenario selector */}
             {cardType === 'test' && selectedSpecId && (
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Test Scenarios * <span className="text-xs text-gray-400 font-normal">({selectedScenarioIds.length} selected, max 3)</span>
-                </label>
+              <div role="group" aria-labelledby={`${formId}-scenarios`}>
+                <div className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <span id={`${formId}-scenarios`}>Test Scenarios *</span>{' '}
+                  <span aria-live="polite" className="text-xs text-gray-400 font-normal">({selectedScenarioIds.length} selected, max {scenarioLimit})</span>
+                </div>
                 {testScenarios.length === 0 ? (
                   <p className="text-xs text-gray-400">No test scenarios in this spec</p>
                 ) : (
@@ -478,10 +498,10 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                           checked={selectedScenarioIds.includes(s.id)}
                           onChange={(e) => {
                             if (e.target.checked) {
-                              if (selectedScenarioIds.length < 3) {
+                              if (selectedScenarioIds.length < scenarioLimit) {
                                 setSelectedScenarioIds([...selectedScenarioIds, s.id]);
                               } else {
-                                toast.error('Max 3 scenarios per card');
+                                toast.error(`Max ${scenarioLimit} scenarios per card`);
                               }
                             } else {
                               setSelectedScenarioIds(selectedScenarioIds.filter((id) => id !== s.id));
@@ -500,10 +520,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
             {/* Bug: Origin Task selector */}
             {cardType === 'bug' && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label htmlFor={`${formId}-origin`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Origin Task *
                 </label>
                 <select
+                  id={`${formId}-origin`}
                   value={originTaskId}
                   onChange={(e) => setOriginTaskId(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"
@@ -525,27 +546,29 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
             {/* Title */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label htmlFor={`${formId}-title`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Title *
               </label>
               <input
+                id={`${formId}-title`}
+                name="title"
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value.slice(0, 200))}
                 maxLength={200}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"
                 placeholder={cardType === 'bug' ? 'E.g.: Login returns 500 with uppercase email' : 'E.g.: Implement feature X'}
-                autoFocus
               />
               <p className="text-xs text-gray-400 mt-0.5 text-right">{title.length}/200</p>
             </div>
 
             {/* Description */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label htmlFor={`${formId}-description`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Description
               </label>
               <textarea
+                id={`${formId}-description`}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 resize-none"
@@ -559,15 +582,16 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
               <>
                 {/* Severity */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <div id={`${formId}-severity`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Severity *
-                  </label>
-                  <div className="flex gap-2">
+                  </div>
+                  <div className="flex gap-2" role="group" aria-labelledby={`${formId}-severity`}>
                     {(['critical', 'major', 'minor'] as BugSeverity[]).map((sev) => (
                       <button
                         key={sev}
                         type="button"
                         onClick={() => setSeverity(sev)}
+                        aria-pressed={severity === sev}
                         className={`flex-1 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                           severity === sev
                             ? sev === 'critical' ? 'bg-red-500 text-white ring-2 ring-red-300'
@@ -584,10 +608,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
                 {/* Expected Behavior */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label htmlFor={`${formId}-expected`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Expected Behavior *
                   </label>
                   <textarea
+                    id={`${formId}-expected`}
                     value={expectedBehavior}
                     onChange={(e) => setExpectedBehavior(e.target.value)}
                     className="w-full px-3 py-2 border border-green-200 rounded-lg bg-green-50 dark:bg-green-900/10 dark:border-green-700/40 resize-none"
@@ -598,10 +623,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
                 {/* Observed Behavior */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label htmlFor={`${formId}-observed`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Observed Behavior *
                   </label>
                   <textarea
+                    id={`${formId}-observed`}
                     value={observedBehavior}
                     onChange={(e) => setObservedBehavior(e.target.value)}
                     className="w-full px-3 py-2 border border-red-200 rounded-lg bg-red-50 dark:bg-red-900/10 dark:border-red-700/40 resize-none"
@@ -612,10 +638,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
                 {/* Steps to Reproduce */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label htmlFor={`${formId}-reproduction`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Steps to Reproduce
                   </label>
                   <textarea
+                    id={`${formId}-reproduction`}
                     value={stepsToReproduce}
                     onChange={(e) => setStepsToReproduce(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600 resize-none"
@@ -626,10 +653,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
                 {/* Action Plan */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                  <label htmlFor={`${formId}-action`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Action Plan
                   </label>
                   <textarea
+                    id={`${formId}-action`}
                     value={actionPlan}
                     onChange={(e) => setActionPlan(e.target.value)}
                     className="w-full px-3 py-2 border border-blue-200 rounded-lg bg-blue-50 dark:bg-blue-900/10 dark:border-blue-700/40 resize-none"
@@ -643,10 +671,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
             {/* Status + Priority row */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label htmlFor={`${formId}-status`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Status
                 </label>
                 <select
+                  id={`${formId}-status`}
                   value={status}
                   onChange={(e) => setStatus(e.target.value as CardStatus)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"
@@ -657,10 +686,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label htmlFor={`${formId}-priority`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Priority
                 </label>
                 <select
+                  id={`${formId}-priority`}
                   value={priority}
                   onChange={(e) => setPriority(e.target.value as CardPriority)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"
@@ -675,10 +705,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
             {/* Assignee */}
             {boardMembers.length > 0 && (
               <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                <label htmlFor={`${formId}-assignee`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Assignee
                 </label>
                 <select
+                  id={`${formId}-assignee`}
                   value={assigneeId}
                   onChange={(e) => setAssigneeId(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg dark:bg-gray-700 dark:border-gray-600"
@@ -693,10 +724,11 @@ export function CreateCardModal({ boardId, initialStatus, onClose }: CreateCardM
 
             {/* Labels */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label htmlFor={`${formId}-labels`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                 Labels
               </label>
               <input
+                id={`${formId}-labels`}
                 type="text"
                 value={labels}
                 onChange={(e) => setLabels(e.target.value)}

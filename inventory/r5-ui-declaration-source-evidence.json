@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 57,
-  "checked_declarations": 905,
+  "checked_files": 58,
+  "checked_declarations": 906,
   "checked_modules": 4,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -390,6 +390,13 @@
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#Md::4555": "dfd31014fad82b16a551b6dcdb5c6c64a0597c15471aa432b59379a52c18ba38",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#MentionInput::4560": "2e41dba3c221ad8fc036dd66406ff07d798823d1fe5f92226e365a783d18e72c",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ChoiceBoardRenderer::4625": "f2b47faa2db8d6bca0e889160bdfe083986609262ed16c6f0baeee5f9f41582a"
+      }
+    },
+    "frontend/src/components/kanban/CreateCardModal.tsx": {
+      "baseline_blob": "5d872e438c41b352ccaba2068c51c8f021e38b40",
+      "candidate_blob": "20d5dbe49a38e7b29fcfdc8eeaae95b802fbb93c",
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/CreateCardModal.tsx#CreateCardModalProps::38": "4509b9811b4732a195c41429836563638ecbcf8fb7c7bd39326d4f1ae5afc143"
       }
     },
     "frontend/src/components/kanban/KanbanBoard.tsx": {
