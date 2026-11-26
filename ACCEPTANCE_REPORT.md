@@ -4875,3 +4875,20 @@ The Community failure was the import-count assertion with a passing recheck
 on the corrected documentation. A68 remains partial and A92 remains pending
 while the remaining groups and external installed recovery are qualified.
 [Release and browser evidence](inventory/r5-release-opt-in-replay.json).
+
+### Frozen test collection census
+
+The frozen pytest collection contains 23,817 variants across Core and
+Community, including 16 marked opt-ins. Matching the relocated file, class
+and test name accounts for 14,652 of the 14,763 pinned declarations. The
+111 exceptions include 58 standalone acceptance methods, one installed
+My Board journey, three native digest methods, the historical binary
+scenario, the logging filename helper and 47 matrix-classified test changes.
+The census links every exception to its existing evidence. Current runs of
+the standalone acceptance and digest methods are in progress.
+
+All 30,588 preservation index entries have evidence links. A03 remains
+partial pending behavioral verification of the applicable entries. The
+collection census records selectors and planned runs. Passing outcomes
+remain in the separate test reports.
+[Collection census](inventory/r5-current-pytest-collection-census.json).
