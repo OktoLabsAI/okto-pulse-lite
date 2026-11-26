@@ -1008,6 +1008,10 @@
     "output/playwright/r5-agents-keyboard": [
       "output/playwright/r5-agents-keyboard/agents-keyboard-1440.png",
       "output/playwright/r5-agents-keyboard/agents-keyboard-390.png"
+    ],
+    "output/playwright/r5-help-keyboard": [
+      "output/playwright/r5-help-keyboard/help-keyboard-1440.png",
+      "output/playwright/r5-help-keyboard/help-keyboard-390.png"
     ]
   },
   "screenshots": {
@@ -4943,6 +4947,16 @@
     },
     "output/playwright/r5-agents-keyboard/agents-keyboard-390.png": {
       "sha256": "8f573e570248068eab3790b25d4b7b8186de1973f1e43a391705142ceb5c2643",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-help-keyboard/help-keyboard-1440.png": {
+      "sha256": "66d7244a38538ab37b4c7f5247591cb4facf4023f5fef475726bb7ebd12cd4b3",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-help-keyboard/help-keyboard-390.png": {
+      "sha256": "288bcfdcccaa0783e6a8c00424c85bba663965bea32e84b3303e5de127ad1f8c",
       "width": 390,
       "height": 844
     }

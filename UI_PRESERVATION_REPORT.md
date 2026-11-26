@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 775 PNGs referenced by the 105 screenshot links in
+The Git tree contains all 789 PNGs referenced by the 111 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -787,3 +787,15 @@ remains available, and Escape returns focus to the Header menu. Chromium
 verified the flow at 1,440 and 390 px with a disposable Board.
 [Desktop and mobile captures](output/playwright/r5-agents-keyboard) ·
 [Installed verification](inventory/r5-agents-keyboard-verification.json).
+
+### Help Guide keyboard navigation
+
+At 1,440 and 390 px, the installed Help Guide wrapped focus within the
+visible controls from both the Header menu and the Board's contextual
+Checklist help. Escape closed Help and restored the opener. A second
+Escape closed the Board dialog and returned focus to the menu. The
+mobile topic selector was operable with the keyboard. Board Settings
+help now records the native default of three scenarios per Test Card.
+The two sampled captures matched byte for byte between the wheels.
+[Desktop and mobile captures](output/playwright/r5-help-keyboard) ·
+[Installed verification](inventory/r5-help-keyboard-verification.json).

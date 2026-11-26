@@ -5021,3 +5021,21 @@ census passed on the matched replay with the same selectors and launcher.
 All 58 methods have passing evidence at that revision. The standard suites
 and the full release acceptance remain open.
 [Pinned acceptance reconciliation](inventory/r5-release-opt-in-replay.json).
+
+### Installed Help Guide keyboard navigation
+
+The previous wheel failed to wrap focus in Help from both the Header and
+the Board's Checklist entry at 1,440 and 390 px. In the corrected wheel,
+focus wrapped among visible controls, Escape restored the opener, and the mobile topic
+selector could open Board Settings by keyboard. The guide now shows the
+native default of three scenarios per Test Card. The two wheels matched
+byte for byte across backend package members.
+
+Three regression assertions failed before the correction and all 85
+focused tests passed after it. The first full run recorded seven five-second
+timeouts. The full replay passed all 3,145 tests in 308 files with five
+workers and a 20-second timeout. Chromium used the installed wheel. The
+HTTP probe checked all 79 manifest entries and the source comparison
+verified 27 diagram modules. A62 remains partial for the rest of the
+interface.
+[Help keyboard verification](inventory/r5-help-keyboard-verification.json).

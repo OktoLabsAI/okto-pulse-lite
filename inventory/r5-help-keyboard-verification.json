@@ -1,0 +1,218 @@
+{
+  "scope": "Help Guide from the Header and from the Board Checklist configuration at 1440 and 390 pixels.",
+  "candidate": "c78ad5a2a3fa09dfa7bc31f1ed6b027395e0bcd4",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "95a7131eab078dcd79ab86d103daabc82ca217bb8915e6e09b9a6330e5f53de1",
+    "wheel_sha256": "8edae0f0f76456bcb2f6f854afde7f7d6ac0ed603f0296c8aa14286422fbeec2",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/help-focus/package-lf/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_comparison": {
+    "added_or_renamed": 29,
+    "removed_or_renamed": 29,
+    "backend_members_matched": 1406
+  },
+  "before": {
+    "installed_wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "9b5e510784d359938551f8bf2f4d8041af360440daf0b88db7941f060f91ccfb"
+    },
+    "cases": [
+      {
+        "width": 1440,
+        "main": {
+          "began": true,
+          "reverseFromDialog": false,
+          "forward": false,
+          "reverseFromFirst": false
+        },
+        "contextual": {
+          "began": true,
+          "reverseFromDialog": false,
+          "forward": false,
+          "reverseFromFirst": false
+        },
+        "mobileSelector": false,
+        "documentedDefault": "5",
+        "restoredHeader": true,
+        "restoredContextual": true,
+        "stacked": true,
+        "restoredBoard": true
+      },
+      {
+        "width": 390,
+        "main": {
+          "began": true,
+          "reverseFromDialog": false,
+          "forward": false,
+          "reverseFromFirst": false
+        },
+        "contextual": {
+          "began": true,
+          "reverseFromDialog": false,
+          "forward": false,
+          "reverseFromFirst": false
+        },
+        "mobileSelector": true,
+        "documentedDefault": "5",
+        "restoredHeader": true,
+        "restoredContextual": true,
+        "stacked": true,
+        "restoredBoard": true
+      }
+    ],
+    "browser_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/help-focus/browser-before/verify.log",
+      "sha256": "d176e0dae4ca45f2db079672c830bedd6c3d85462608cb5989ca6a4f4cf73c06"
+    },
+    "unit": {
+      "counts": {
+        "passed": 3,
+        "failure": 3
+      },
+      "files": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/before.xml",
+        "sha256": "713acb8d0136920814d183bff2261a64cbff212da7d65fe0b8162ed6fa5ec8bd"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/before.log",
+        "sha256": "ffeca794a9c7cf9c15324ba6d6c2071c35467128f8f4b494b1ee6a3446c0b6cf"
+      }
+    }
+  },
+  "current": {
+    "cases": [
+      {
+        "width": 1440,
+        "main": {
+          "began": true,
+          "reverseFromDialog": true,
+          "forward": true,
+          "reverseFromFirst": true
+        },
+        "contextual": {
+          "began": true,
+          "reverseFromDialog": true,
+          "forward": true,
+          "reverseFromFirst": true
+        },
+        "mobileSelector": false,
+        "documentedDefault": "3",
+        "restoredHeader": true,
+        "restoredContextual": true,
+        "stacked": true,
+        "restoredBoard": true
+      },
+      {
+        "width": 390,
+        "main": {
+          "began": true,
+          "reverseFromDialog": true,
+          "forward": true,
+          "reverseFromFirst": true
+        },
+        "contextual": {
+          "began": true,
+          "reverseFromDialog": true,
+          "forward": true,
+          "reverseFromFirst": true
+        },
+        "mobileSelector": true,
+        "documentedDefault": "3",
+        "restoredHeader": true,
+        "restoredContextual": true,
+        "stacked": true,
+        "restoredBoard": true
+      }
+    ],
+    "browser_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/help-focus/browser-packaged/verify.log",
+      "sha256": "38b1ecc0cc322976f356e9013af69136c4fc2683b19b5e8551937c657a1fd995"
+    },
+    "observations": {
+      "path": "D:/tmp/r5qa-5ff971bc/help-focus/browser-packaged/observations.json",
+      "sha256": "67c78c94ce08ef0e016071383a48df1664d74ee0b71b9e3765ea65e68ae913f0"
+    },
+    "focused": {
+      "counts": {
+        "passed": 85
+      },
+      "files": 18,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/focused.xml",
+        "sha256": "ae9c9292e521091864d79e5b84d33d6dae148cde18f4a9b5ea396915e5fb0118"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/focused.log",
+        "sha256": "fca319a78a208540c86babb79bced085de9f1a8d43320b69b3f59cffcacfa643"
+      }
+    },
+    "initial_full_frontend": {
+      "counts": {
+        "passed": 3138,
+        "failure": 7
+      },
+      "files": 308,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/full.xml",
+        "sha256": "d7a92b2ee21da6fdbc1121e411dcd76ad413a91b32a7080d309d5cc7a8b0c70a"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/full.log",
+        "sha256": "658d8eea3b01959d6b555d7ae6aa1f6c19440da33a9ce5c8fdd51bb47c82aa55"
+      }
+    },
+    "full_frontend": {
+      "counts": {
+        "passed": 3145
+      },
+      "files": 308,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/full-retry.xml",
+        "sha256": "b75ce9cc1e50042859db226ada002042bff306fb52b4ac7aabec5afa83f422df"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/help-focus/full-retry.log",
+        "sha256": "688cfb0d8bbe9155225045fd61129dd9f5e4ab364b9c0190a3bfe9618bcedccb"
+      },
+      "workers": 5,
+      "test_timeout_ms": 20000
+    }
+  },
+  "served_manifest_entries": 79,
+  "preserved_diagram_modules": 27,
+  "ui_audit": {
+    "file": "inventory/r5-ui-declaration-source-evidence.json",
+    "kept_declarations_verified": 905,
+    "kept_modules_verified": 4
+  },
+  "screenshots": {
+    "output/playwright/r5-help-keyboard/help-keyboard-1440.png": {
+      "sha256": "66d7244a38538ab37b4c7f5247591cb4facf4023f5fef475726bb7ebd12cd4b3",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-help-keyboard/help-keyboard-390.png": {
+      "sha256": "288bcfdcccaa0783e6a8c00424c85bba663965bea32e84b3303e5de127ad1f8c",
+      "width": 390,
+      "height": 844
+    }
+  },
+  "visual_comparison": {
+    "output/playwright/r5-help-keyboard/help-keyboard-1440.png": {
+      "previous_capture": "D:/tmp/r5qa-5ff971bc/help-focus/browser-before/help-keyboard-1440.png",
+      "sha256": "66d7244a38538ab37b4c7f5247591cb4facf4023f5fef475726bb7ebd12cd4b3",
+      "bytes_equal": true
+    },
+    "output/playwright/r5-help-keyboard/help-keyboard-390.png": {
+      "previous_capture": "D:/tmp/r5qa-5ff971bc/help-focus/browser-before/help-keyboard-390.png",
+      "sha256": "288bcfdcccaa0783e6a8c00424c85bba663965bea32e84b3303e5de127ad1f8c",
+      "bytes_equal": true
+    }
+  }
+}
