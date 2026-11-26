@@ -25,11 +25,11 @@
         "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
       },
       "expected_groups": 52,
-      "terminal_groups": 38,
+      "terminal_groups": 40,
       "expected_standard_cases": 15839,
       "opt_in_cases": 2,
       "observed_case_outcomes": {
-        "passed": 11609,
+        "passed": 12226,
         "skipped": 7,
         "error": 7,
         "failure": 15
@@ -69,6 +69,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "002": {
@@ -101,6 +102,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "003": {
@@ -130,6 +132,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "004": {
@@ -159,6 +162,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "005": {
@@ -188,6 +192,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "006": {
@@ -217,6 +222,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "007": {
@@ -246,6 +252,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "008": {
@@ -275,6 +282,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "009": {
@@ -304,6 +312,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "010": {
@@ -333,6 +342,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "011": {
@@ -362,6 +372,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "012": {
@@ -391,6 +402,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "013": {
@@ -420,6 +432,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "014": {
@@ -449,6 +462,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "015": {
@@ -478,6 +492,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "016": {
@@ -507,6 +522,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "017": {
@@ -541,6 +557,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "018": {
@@ -570,6 +587,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "019": {
@@ -599,6 +617,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "020": {
@@ -628,6 +647,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "021": {
@@ -657,6 +677,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "022": {
@@ -686,6 +707,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "023": {
@@ -715,6 +737,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "024": {
@@ -744,6 +767,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "025": {
@@ -773,6 +797,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "026": {
@@ -802,6 +827,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "027": {
@@ -831,6 +857,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "028": {
@@ -888,13 +915,14 @@
               ]
             }
           },
-          "qualified_by": null,
           "disk_full_replay": {
             "input": {
               "path": "standard-disk-full-replay/core/input.json",
               "sha256": "bbdc595ea4e91dba319374d3015bd8cd93f9a3b2b25d0b165bb6d0b75a33322a"
             }
-          }
+          },
+          "case_outcome_source": "original",
+          "qualified_by": null
         },
         "029": {
           "original": {
@@ -923,6 +951,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "030": {
@@ -959,6 +988,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "031": {
@@ -988,6 +1018,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "032": {
@@ -1017,6 +1048,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "033": {
@@ -1046,6 +1078,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "034": {
@@ -1075,6 +1108,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "035": {
@@ -1104,6 +1138,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "036": {
@@ -1136,6 +1171,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "037": {
@@ -1165,6 +1201,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "038": {
@@ -1194,6 +1231,67 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
+          "qualified_by": "original"
+        },
+        "039": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 309,
+            "terminal": {
+              "path": "core/039-terminal.json",
+              "sha256": "1cae5dbe4eb80f06f3591e274c0890cfa7f7855cee19c974046c78f2cc2f16ba"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/039.log",
+                "sha256": "d39c6c8f30c49103a36bdfa24cb71d25a1cc455ee30cb37021de6933ff9eacdf"
+              },
+              "junit": {
+                "path": "core/039.xml",
+                "sha256": "31b0cb5431658bec7b81816e93f4c3a1c1033498538f4d85024747e590d1404f"
+              }
+            },
+            "recorded_cases": 309,
+            "case_outcomes": {
+              "passed": 309
+            },
+            "nonpassing_cases": {},
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": "original"
+        },
+        "040": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 308,
+            "terminal": {
+              "path": "core/040-terminal.json",
+              "sha256": "c83e644ea73d40d43fe1815016ee8df34f36a4636d4c99f6494bf540d400b4d1"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/040.log",
+                "sha256": "53790a97dc40554690af3720173f36d03622f045648c9abb522df65c1b69cc54"
+              },
+              "junit": {
+                "path": "core/040.xml",
+                "sha256": "0479e12e60d164373a92a6487a7724edbe1e8fd335f5dc50d456b64572326705"
+              }
+            },
+            "recorded_cases": 308,
+            "case_outcomes": {
+              "passed": 308
+            },
+            "nonpassing_cases": {},
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         }
       }
@@ -1212,10 +1310,9 @@
       "expected_standard_cases": 7962,
       "opt_in_cases": 14,
       "observed_case_outcomes": {
-        "passed": 4638,
-        "failure": 6,
-        "skipped": 2,
-        "error": 23
+        "passed": 4663,
+        "failure": 4,
+        "skipped": 2
       },
       "unqualified_terminal_groups": [
         "001",
@@ -1255,6 +1352,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "002": {
@@ -1284,6 +1382,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "003": {
@@ -1313,6 +1412,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "004": {
@@ -1345,6 +1445,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "005": {
@@ -1377,6 +1478,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "006": {
@@ -1406,6 +1508,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "007": {
@@ -1435,6 +1538,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "008": {
@@ -1464,6 +1568,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "009": {
@@ -1496,6 +1601,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": null
         },
         "010": {
@@ -1525,6 +1631,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "011": {
@@ -1554,6 +1661,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "012": {
@@ -1583,6 +1691,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "013": {
@@ -1612,6 +1721,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         },
         "014": {
@@ -1671,13 +1781,44 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
-          "qualified_by": null,
           "disk_full_replay": {
             "input": {
               "path": "standard-disk-full-replay/community/input.json",
               "sha256": "ec0170b6b6d22ae52fcba0eb4b73ef47f6e6e753a5951a975c17a38bbffc1597"
+            },
+            "result": {
+              "exit_code": 1,
+              "expected_cases": 315,
+              "terminal": {
+                "path": "standard-disk-full-replay/community/014-terminal.json",
+                "sha256": "5c26148644f40bde9dc6152256a7c8097395f62edd50819c42da12b0807b7ed1"
+              },
+              "artifacts": {
+                "log": {
+                  "path": "standard-disk-full-replay/community/014.log",
+                  "sha256": "5e29db367678b96a6ef0a5e16ad61999acd67472e4d0217abc7ee2f4043d8d58"
+                },
+                "junit": {
+                  "path": "standard-disk-full-replay/community/014.xml",
+                  "sha256": "f3e467a315113db8d4f6cec5b7b0274848c197dd89a5293fcce37d07950ff064"
+                }
+              },
+              "recorded_cases": 315,
+              "case_outcomes": {
+                "passed": 313,
+                "failure": 2
+              },
+              "nonpassing_cases": {
+                "tests/test_health_route_observation.py::test_rest_route_metadata_cannot_block_the_event_loop": "failure",
+                "tests/test_joint_recovery_native_history.py::test_rollback_preserves_native_commit_history_and_original_cursors": "failure"
+              },
+              "missing_cases": [],
+              "unexpected_cases": [],
+              "repeated_observations": {}
             }
-          }
+          },
+          "case_outcome_source": "disk_full_replay",
+          "qualified_by": null
         },
         "015": {
           "original": {
@@ -1706,6 +1847,7 @@
             "unexpected_cases": [],
             "repeated_observations": {}
           },
+          "case_outcome_source": "original",
           "qualified_by": "original"
         }
       }

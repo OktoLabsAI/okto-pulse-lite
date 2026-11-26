@@ -108,9 +108,17 @@ def read_run(lab: Path, terminal: Path, expected: dict) -> dict:
     }
 
 
-def qualified(report: dict) -> bool:
-    return report["exit_code"] == 0 and report["case_outcomes"].get("passed", 0) == report["expected_cases"] and not (
+def complete_selection(report: dict) -> bool:
+    return report["exit_code"] in (0, 1) and not (
         report["unexpected_cases"] or report["missing_cases"] or report["repeated_observations"]
+    )
+
+
+def qualified(report: dict) -> bool:
+    return (
+        complete_selection(report)
+        and report["exit_code"] == 0
+        and report["case_outcomes"].get("passed", 0) == report["expected_cases"]
     )
 
 
@@ -150,14 +158,17 @@ def reconcile_edition(lab: Path, edition: str, launch: dict) -> dict:
         if not terminal.is_file():
             continue
         original = read_run(lab, terminal, cases)
-        selected = original
-        entry = {"original": original, "qualified_by": "original" if qualified(original) else None}
+        selected, outcome_source = original, "original"
+        entry = {"original": original}
         if replay_number == index:
             replay = read_replay(lab, replay_folder, launch, manifest["shards"][index - 1], cases, original)
             entry["disk_full_replay"] = replay
-            if "result" in replay and qualified(replay["result"]):
-                entry["qualified_by"] = "disk_full_replay"
-                selected = replay["result"]
+            # A complete replay supersedes the disk-full observations even
+            # when it reveals other failures. Keep the original as provenance.
+            if "result" in replay and complete_selection(replay["result"]):
+                selected, outcome_source = replay["result"], "disk_full_replay"
+        entry["case_outcome_source"] = outcome_source
+        entry["qualified_by"] = outcome_source if qualified(selected) else None
         totals.update(selected["case_outcomes"])
         groups[label] = entry
     return {

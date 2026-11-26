@@ -5108,16 +5108,23 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 16,307 distinct cases in 53
+78 groups. The current snapshot reconciles 16,924 distinct cases in 55
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
 while the disk was full. The reconciliation preserves both observations
 and counts the identity once as an error.
 
-The original results and the inputs to the two disk-full replays remain
-visible. The snapshot separates skipped cases from passes and leaves
-focused packaging, POSIX and documentation rechecks in their original
+The replay of Community group 014 matched all 315 case identities. It
+recorded 313 passes and two failures, one in the Health test's elapsed
+time assertion and one at the native history rollback deadline. The
+summary uses these replay outcomes and retains the original 288 passes,
+23 errors and four failures. The group remains unqualified. A replay
+with a missing, unexpected or duplicate identity or an interrupted run
+leaves the original outcomes in the summary.
+
+The snapshot separates skipped cases from passes. Focused packaging,
+POSIX and documentation rechecks remain linked to their original
 evidence. A68 remains partial.
 [Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
 
@@ -5128,6 +5135,11 @@ The current unified wheel passed the AF41 ownership ledger and the offline
 F14 install. The first AF41 invocation selected the legacy split-package
 profile through explicit arguments. The replay used Lite detection and
 checked the manifest, lock, source, ledger and wheel with zero findings.
+The register also records the focused results for both Community 014
+replay failures. All five Health tests passed. The rollback test
+restored the original commit history and cursor with the same 120-second
+restore budget. The focused results preserve the failures observed
+during the full-group replay.
 [Standard case follow-ups](inventory/r5-standard-case-followups.json).
 
 ### Architecture transport delegation recheck

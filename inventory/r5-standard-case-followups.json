@@ -318,5 +318,78 @@
         "detail": "Named handler delegation replaces the stale module text match. Core and Community architecture tests passed."
       }
     }
+  },
+  "disk_full_replay_residuals": {
+    "edition": "community",
+    "group": "014",
+    "input": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/input.json",
+      "sha256": "ec0170b6b6d22ae52fcba0eb4b73ef47f6e6e753a5951a975c17a38bbffc1597"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/014-terminal.json",
+      "sha256": "5c26148644f40bde9dc6152256a7c8097395f62edd50819c42da12b0807b7ed1"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/014.xml",
+      "sha256": "f3e467a315113db8d4f6cec5b7b0274848c197dd89a5293fcce37d07950ff064"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/community/014.log",
+      "sha256": "5e29db367678b96a6ef0a5e16ad61999acd67472e4d0217abc7ee2f4043d8d58"
+    },
+    "cases": {
+      "tests/test_health_route_observation.py::test_rest_route_metadata_cannot_block_the_event_loop": {
+        "outcome_in_group_replay": "failure",
+        "focused_outcome": "passed",
+        "focused_test_count": 5,
+        "candidate": "f4143a5a73045630bfa5191a7954d9472b6164d5",
+        "unchanged_source_paths": [
+          "tests/test_health_route_observation.py",
+          "src/pulse_lite/adapters/health_route_observation.py",
+          "src/pulse_lite/api/kg_health.py",
+          "src/core/services/kg_health_service.py"
+        ],
+        "elapsed_seconds": 33.17,
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/health-terminal.json",
+          "sha256": "048a0c4bf1902d7cd38d6360ab2ffd33865f22beb4ca32726fd388f047f11e22"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/health.xml",
+          "sha256": "6b8c09c42cfaf954c418a6918f3f6433ee1f726df37348cd55e46f76fc81a32d"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/health.log",
+          "sha256": "c8f22a2278d46871a5f2e4133e593dc1ef8ac8adea6604ff262e92fa1f9e2c3a"
+        },
+        "detail": "The shard exceeded the unchanged 0.7 second assertion. All five route-observation tests passed in the focused run."
+      },
+      "tests/test_joint_recovery_native_history.py::test_rollback_preserves_native_commit_history_and_original_cursors": {
+        "outcome_in_group_replay": "failure",
+        "focused_outcome": "passed",
+        "focused_test_count": 1,
+        "candidate": "f4143a5a73045630bfa5191a7954d9472b6164d5",
+        "unchanged_source_paths": [
+          "tests/test_joint_recovery_native_history.py",
+          "src/pulse_lite/adapters/joint_recovery_snapshot.py",
+          "src/pulse_lite/adapters/relational_recovery_snapshot.py"
+        ],
+        "elapsed_seconds": 138.94,
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/recovery-terminal.json",
+          "sha256": "b242e86950047d07f8ecc992b4ddc38c1c82def42b19fcfcad080e115a6e892f"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/recovery.xml",
+          "sha256": "c2053b5a25384851baf952fdbd74a731105a8509d58e6dfc765128bfb0f1f3a2"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/disk-replay-residuals/recovery.log",
+          "sha256": "79406481d18a100aba4308546638298e5114aab3cc71e2c94563e5359f86421b"
+        },
+        "detail": "The shard hit relational_snapshot_timeout. The focused run restored the original commit list and historical cursor with the same 120 second restore budget."
+      }
+    }
   }
 }
