@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Header } from './Header';
@@ -261,6 +262,29 @@ describe('Header Board settings resource automation', () => {
       ['board-1', { settings: { bug_test_gate_min_severity: 'major' } }],
       ['board-1', { settings: { require_test_task_for_bug: false } }],
     ]));
+  });
+
+  it('synchronizes Board dialog state for the menu, keyboard and banner entry point', () => {
+    const changes = vi.fn();
+    function ControlledHeader() {
+      const [open, setOpen] = useState(false);
+      return <Header boardSettingsOpen={open} onBoardSettingsOpenChange={(next) => {
+        changes(next);
+        setOpen(next);
+      }} />;
+    }
+    render(<ControlledHeader />);
+    openHeaderMenu();
+    fireEvent.click(screen.getByRole('button', { name: 'Board' }));
+    const close = screen.getByRole('button', { name: 'Close board settings' });
+    expect(changes.mock.calls).toEqual([[true]]);
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(screen.queryByTestId('board-settings-modal')).not.toBeInTheDocument();
+
+    act(() => window.dispatchEvent(new CustomEvent('okto:open-board-settings')));
+    expect(screen.getByRole('tab', { name: 'Board Config' })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Close board settings' }));
+    expect(changes.mock.calls).toEqual([[true], [false], [true], [false]]);
   });
 
   it.each(['About', 'Knowledge Graph'])(

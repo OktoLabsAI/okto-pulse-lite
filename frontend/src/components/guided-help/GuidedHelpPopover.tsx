@@ -34,6 +34,7 @@ export function GuidedHelpPopover({
   anchorRect,
   placement = 'bottom',
   progress,
+  hidden = false,
   canGoBack = false,
   onBack,
   onNext,
@@ -52,10 +53,12 @@ export function GuidedHelpPopover({
   const isLastStep = progress.current >= progress.total;
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.hidden) return;
     const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     primaryRef.current?.focus();
     return () => {
-      previouslyFocused?.focus();
+      if (!dialog.hidden) previouslyFocused?.focus();
     };
   }, [step.id]);
 
@@ -86,6 +89,7 @@ export function GuidedHelpPopover({
   return createPortal(
     <div
       ref={dialogRef}
+      hidden={hidden}
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}

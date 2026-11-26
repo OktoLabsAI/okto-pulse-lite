@@ -892,3 +892,13 @@ The controls use the native defaults of enabled and Minor. The native
 predicate applies the selected severity and above to Bug execution advances.
 Eligible direct scenarios and linked Test Cards supply regression coverage.
 [Installed verification](../inventory/r5-bug-regression-settings-ui-verification.json).
+
+## Guided Help while editing Board Settings
+
+The app shares the Board dialog's open state with Guided Help. While
+the Board dialog is active, the current popover is hidden and its anchor
+tracking pauses. The provider resumes the same step when the operator
+closes the dialog. The resumed popover leaves keyboard focus on the
+control that opened Board Settings. Contextual Help keeps its own
+surface when it opens from Board Settings.
+[Installed browser verification](../inventory/r5-board-tour-pause-verification.json).

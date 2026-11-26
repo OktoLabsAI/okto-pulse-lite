@@ -1,0 +1,118 @@
+{
+  "scope": "Suspend the current Guided Help step while Board Settings is active and preserve the opener focus on resume.",
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control": {
+    "source_commit": "13eb164f3f122e9e643812997bd651d8a733c7bd",
+    "wheel_sha256": "1f4777be122ec5253820a50c52895c4734b30c572799d689da932ef7cb12e6ec"
+  },
+  "candidate": {
+    "source_commit": "d086ec86913b445943b3f6adf79f05352e824a71",
+    "wheel": {
+      "path": "D:/tmp/r5-tour-a62-13eb/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "851578ed3d7a33b9d5e35982ffff547731452606e0444cf0bccb1a5cab233908"
+    },
+    "installed": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "89133dfd43bc0f9d742c0a89b539425b9209c1fc26a96dab4d360a18fa3d5bd4",
+      "wheel_sha256": "851578ed3d7a33b9d5e35982ffff547731452606e0444cf0bccb1a5cab233908",
+      "installed_member_count": 1486
+    }
+  },
+  "identical_members_outside_frontend_and_wheel_record": 1406,
+  "browser": {
+    "control": {
+      "width": 390,
+      "height": 844,
+      "step": "Move across work areas",
+      "guide_visible_over_board": true,
+      "global_default_pointer_intercepted": true
+    },
+    "candidate": {
+      "step": "Move across work areas",
+      "viewports": [
+        {
+          "width": 390,
+          "height": 844,
+          "activated_global_default": true,
+          "focus_restored": true,
+          "same_step": true
+        },
+        {
+          "width": 1440,
+          "height": 1000,
+          "activated_global_default": true,
+          "focus_restored": true,
+          "same_step": true
+        }
+      ],
+      "evidence_banner_opens_board_config": true,
+      "evidence_banner_focus_restored": true,
+      "evidence_policy_restored": true,
+      "tour_progress_preserved": true
+    },
+    "control_log": {
+      "path": "D:/tmp/r5-tour-a62-13eb/before-browser.log",
+      "sha256": "9563cb0f605d69d0b872ecc94f5ef6e27e6d638aaa471bb5bbbd2dbfee7a07bb"
+    },
+    "candidate_log": {
+      "path": "D:/tmp/r5-tour-a62-13eb/after-browser.log",
+      "sha256": "30bc379f4beb19c62b2e1cc39e272e80716a3f64b27ee3f218edacbd57bc4fce"
+    },
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-board-tour-pause/before-390.png",
+        "sha256": "b743aee10de6f96fceae5b841ac1090aea584e0642680e9aeb041f74a5039d1d"
+      },
+      {
+        "path": "output/playwright/r5-board-tour-pause/after-390.png",
+        "sha256": "e61e8152a5a5e52a5d76a277e74b978f36502235f600f95ad79548e7e13f8637"
+      },
+      {
+        "path": "output/playwright/r5-board-tour-pause/after-1440.png",
+        "sha256": "e0f7cf71d6479177fbfb56ddcf129b62c21222523f8a31ac7ef22a3225819107"
+      }
+    ]
+  },
+  "frontend": {
+    "control_regressions": {
+      "passed": 0,
+      "failure": 2,
+      "error": 0,
+      "skipped": 51,
+      "junit": {
+        "path": "D:/tmp/r5-tour-a62-13eb/unit-before.xml",
+        "sha256": "1aab1353dac6b77caa140006159576a8644a2a7ba13b7d4808ddcfa86b94a6f5"
+      }
+    },
+    "focused": {
+      "passed": 79,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-tour-a62-13eb/unit-final.xml",
+        "sha256": "583fd5462f5b928bf38f505ce6774cd783229f75e9f79d0c8112c986bfb57919"
+      }
+    },
+    "full": {
+      "passed": 3142,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "junit": {
+        "path": "D:/tmp/r5-tour-a62-13eb/frontend-full.xml",
+        "sha256": "c139256da9e9eb05360ee1187bd613add63d9cb5e5a68ca83b6f91a82fc15095"
+      }
+    }
+  },
+  "acceptance": {
+    "A04": "PARTIAL",
+    "A61": "PARTIAL",
+    "A62": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

@@ -217,6 +217,11 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/App.tsx": {"GuidedHelpRoot", "GuidedHelpRootProps"},
+    "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {"GuidedHelpProvider"},
+    "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {"GuidedHelpPopover"},
+    "frontend/src/components/guided-help/types.ts": {"GuidedHelpProviderProps", "GuidedHelpPopoverProps"},
+    "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {"<module>"},
     "frontend/src/components/knowledge/EmptyState.tsx": {"<module>", "EmptyState"},
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {"<module>", "KnowledgeGraphPage"},
     "frontend/src/components/shared/AccessibleTabs.tsx": {
@@ -2740,6 +2745,21 @@ SPEC_PLANNING_READINESS_DELTA = (
 LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
 FILE_DELTAS = {
+    ("community", "frontend/src/App.tsx"): (
+        "K01/K06/K10/A62", "Pause the active guided tour while the Board settings dialog takes focus.",
+    ),
+    ("community", "frontend/src/components/guided-help/GuidedHelpProvider.tsx"): (
+        "K01/K10/A62", "Suspend interaction and tracking during a pause. Retain the requested tour step for resumption.",
+    ),
+    ("community", "frontend/src/components/guided-help/GuidedHelpPopover.tsx"): (
+        "K01/K10/A62", "Hide the paused popover and preserve the dialog opener's restored keyboard focus on resume.",
+    ),
+    ("community", "frontend/src/components/guided-help/types.ts"): (
+        "K01/K10/A62", "Type the optional tour pause and hidden popover states.",
+    ),
+    ("community", "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx"): (
+        "K01/K10/A62", "Verify guide pause, same-step resumption and focus restoration without dismissal.",
+    ),
     ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): SPEC_PLANNING_READINESS_DELTA,
     ("community", "frontend/src/components/specs/SpecPlanningSummary.tsx"): SPEC_RESOURCE_STATUS_DELTA,
     ("community", "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"): SPEC_RESOURCE_STATUS_DELTA,
@@ -4176,7 +4196,7 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
     ("community", "frontend/src/components/layout/Header.tsx"): (
         "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
-        "Display stored Board policies including Bug regression, support Board settings keyboard navigation, fit About to short viewports and remove the agent preset menu item.",
+        "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
         "K01/A62",
@@ -4213,7 +4233,7 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
         "M08/M13/M14/R04/K06/A1-06/A1-07/A16/A62",
-        "Verify persisted Board policies including Bug regression, narrow setting updates, About attribution and keyboard navigation.",
+        "Verify persisted Board policies including Bug regression, synchronized dialog state, narrow updates, About attribution and keyboard navigation.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),
@@ -4951,6 +4971,7 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "ui_components:community:frontend/src/App.tsx#App::154": FILE_DELTAS["community", "frontend/src/App.tsx"],
     "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": (
         "M08/K06/A1-07/A16", "Type both retained Bug regression settings so the Board and template forms can edit them.",
     ),

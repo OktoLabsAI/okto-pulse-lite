@@ -146,6 +146,40 @@ describe('GuidedHelpProvider', () => {
     await waitFor(() => expect(screen.getByTestId('active-step')).toHaveTextContent('board.step.two'));
   });
 
+  it('pauses a requested tour without losing the step or moving restored focus on resume', async () => {
+    const tours: GuidedHelpRegistry = {
+      tours: [...registry.tours, { ...registry.tours[0], id: 'tasks.overview', surface: 'tasks' }],
+    };
+    function RequestTaskTour() {
+      const guidedHelp = useGuidedHelp();
+      return <button type="button" onClick={() => guidedHelp.startTour('tasks.overview')}>Start Task tour</button>;
+    }
+    const view = (paused: boolean) => (
+      <GuidedHelpProvider registry={tours} surface="board" paused={paused}>
+        <Probe />
+        <RequestTaskTour />
+        <button type="button">Board opener</button>
+      </GuidedHelpProvider>
+    );
+    const { rerender } = render(view(false));
+    fireEvent.click(screen.getByRole('button', { name: 'Start Task tour' }));
+    fireEvent.click(screen.getByTestId('probe-complete'));
+    const popover = await screen.findByRole('dialog', { name: 'Second board step' });
+
+    rerender(view(true));
+    expect(screen.getByTestId('active-step')).toHaveTextContent('none');
+    expect(popover).not.toBeVisible();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    const opener = screen.getByRole('button', { name: 'Board opener' });
+    opener.focus();
+    rerender(view(false));
+    expect(await screen.findByRole('dialog', { name: 'Second board step' })).toBe(popover);
+    expect(opener).toHaveFocus();
+    expect(screen.getByTestId('skipped-all')).toHaveTextContent('false');
+    expect(screen.getAllByTestId('guided-help-popover')).toHaveLength(1);
+  });
+
   it('safe-scrolls an initially unmeasurable anchor before using anchored placement', async () => {
     const anchor = document.createElement('button');
     anchor.dataset.tourId = 'board.one';

@@ -4674,3 +4674,19 @@ focused frontend tests and 11 native regression tests passed. The installed
 catalog exposed 19 tools and eight resources. A16 remains partial for the
 broader gate inventory and editor coverage.
 [Installed verification](inventory/r5-bug-regression-settings-ui-verification.json).
+
+### Board Settings and Guided Help
+
+The preceding wheel let the Board tour intercept the Global Default tab at
+390 px. The installed correction paused the guide while Board Settings was
+active. Global Default accepted a pointer click at 390 and 1,440 px. Reverse
+Tab stayed in the dialog and Escape restored focus to the menu button. The
+guide then showed the same step with its saved progress intact.
+
+The Evidence Gate banner also opened Board Config with the guide paused.
+Escape restored focus to the banner. The replay cleared the temporary
+setting through the same Board form. Two regression tests failed before the
+correction and all 79 focused cases passed afterward. The full frontend
+suite passed all 3,142 tests in 308 files. A62 remains partial for the
+rest of the interface.
+[Installed browser verification](inventory/r5-board-tour-pause-verification.json).

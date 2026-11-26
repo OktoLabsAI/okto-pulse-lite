@@ -995,6 +995,11 @@
     "output/playwright/r5-bug-regression-settings": [
       "output/playwright/r5-bug-regression-settings/board-major-1440.png",
       "output/playwright/r5-bug-regression-settings/template-draft-390.png"
+    ],
+    "output/playwright/r5-board-tour-pause": [
+      "output/playwright/r5-board-tour-pause/before-390.png",
+      "output/playwright/r5-board-tour-pause/after-390.png",
+      "output/playwright/r5-board-tour-pause/after-1440.png"
     ]
   },
   "screenshots": {
@@ -4897,6 +4902,21 @@
       "sha256": "9e0b022ace4233926e319e5a4e705514265751205d3ea05acc49b0c92ae7a367",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-board-tour-pause/before-390.png": {
+      "sha256": "b743aee10de6f96fceae5b841ac1090aea584e0642680e9aeb041f74a5039d1d",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-tour-pause/after-390.png": {
+      "sha256": "e61e8152a5a5e52a5d76a277e74b978f36502235f600f95ad79548e7e13f8637",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-board-tour-pause/after-1440.png": {
+      "sha256": "e0f7cf71d6479177fbfb56ddcf129b62c21222523f8a31ac7ef22a3225819107",
+      "width": 1440,
+      "height": 1000
     }
   }
 }

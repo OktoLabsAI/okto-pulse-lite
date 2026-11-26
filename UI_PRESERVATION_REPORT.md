@@ -758,3 +758,12 @@ staged and saved a Global Default template at 390 px. The mobile replay
 closed the existing guided tour and reopened the Board dialog before editing.
 [Board settings captures](output/playwright/r5-bug-regression-settings) ·
 [Installed verification](inventory/r5-bug-regression-settings-ui-verification.json).
+
+### Board Settings and the active tour
+
+The mobile control capture shows the tour covering Board Settings at 390 px.
+The corrected dialog opens Global Default on mobile and desktop while the
+guide is paused. Closing the dialog restores its opener's focus and reveals
+the same guide step. The Evidence Gate banner uses the same pause behavior.
+[Desktop and mobile captures](output/playwright/r5-board-tour-pause) ·
+[Installed verification](inventory/r5-board-tour-pause-verification.json).

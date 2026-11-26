@@ -2,7 +2,7 @@
  * Header component
  */
 
-import { useState, useRef, useEffect, useId } from 'react';
+import { useCallback, useState, useRef, useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
 import { authAdapter, portalAdapter } from '@/adapters';
 import { Plus, Users, Share2, RefreshCw, PanelLeftClose, PanelLeftOpen, Moon, Sun, Settings, BookOpen, BarChart3, Menu, ChevronDown, HelpCircle, Info, X, Network, Activity, Trash2, AlertTriangle, Palette } from 'lucide-react';
@@ -50,13 +50,15 @@ interface HeaderProps {
   onBoardUpdated?: () => void;
   onOpenAnalytics?: () => void;
   onOpenKGHealth?: () => void;
+  boardSettingsOpen?: boolean;
+  onBoardSettingsOpenChange?: (open: boolean) => void;
   helpOpen?: boolean;
   onHelpOpenChange?: (open: boolean) => void;
   knowledgeGraphOpen?: boolean;
   onKnowledgeGraphOpenChange?: (open: boolean) => void;
 }
 
-export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
+export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoard, onDeleteBoard, isRefreshing, sidebarOpen, onToggleSidebar, onBoardUpdated, onOpenAnalytics, onOpenKGHealth, boardSettingsOpen, onBoardSettingsOpenChange, helpOpen, onHelpOpenChange, knowledgeGraphOpen, onKnowledgeGraphOpenChange }: HeaderProps) {
   const { isSignedIn, isLoaded } = authAdapter.useAuth();
   const AdapterUserButton = authAdapter.UserButton;
   const currentBoard = useCurrentBoard();
@@ -115,7 +117,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const { theme, toggle: toggleTheme } = useTheme();
   const isLiteEdition = typeof __AUTH_MODE__ === 'undefined' || __AUTH_MODE__ !== 'clerk';
   const api = useDashboardApi();
-  const [showSettings, setShowSettings] = useState(false);
+  const [localBoardSettingsOpen, setLocalBoardSettingsOpen] = useState(false);
   const [boardSettingsTab, setBoardSettingsTab] = useState<'board' | 'global'>('board');
   const [showMetricsSettings, setShowMetricsSettings] = useState(false);
   const [showGuidelines, setShowGuidelines] = useState(false);
@@ -131,6 +133,11 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const boardSettingsTabsId = `${menuId}-board-settings`;
+  const showSettings = boardSettingsOpen ?? localBoardSettingsOpen;
+  const setShowSettings = useCallback((open: boolean) => {
+    if (boardSettingsOpen === undefined) setLocalBoardSettingsOpen(open);
+    onBoardSettingsOpenChange?.(open);
+  }, [boardSettingsOpen, onBoardSettingsOpenChange]);
   const showHelp = helpOpen ?? localShowHelp;
   const setShowHelp = (open: boolean) => {
     if (helpOpen === undefined) {
@@ -186,7 +193,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
-  }, [boardFocus.dialogRef, showSettings, showMenu]);
+  }, [boardFocus.dialogRef, setShowSettings, showSettings, showMenu]);
 
   // Open the Board panel
   // when the EvidenceGateSkipBanner link is clicked. The banner lives in
@@ -199,7 +206,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
     };
     window.addEventListener('okto:open-board-settings', handler);
     return () => window.removeEventListener('okto:open-board-settings', handler);
-  }, []);
+  }, [setShowSettings]);
 
   useEffect(() => {
     if (

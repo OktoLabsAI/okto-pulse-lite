@@ -2,8 +2,8 @@
   "total_inventory": 30579,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26185,
-    "MODIFY": 4391,
+    "KEEP": 26171,
+    "MODIFY": 4405,
     "REMOVE": 3
   },
   "surfaces": {
@@ -30598,11 +30598,11 @@
       ]
     },
     "files:community:frontend/src/App.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/adapters/auth/index.ts": {
@@ -31869,17 +31869,17 @@
       ]
     },
     "files:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx": {
@@ -31891,11 +31891,11 @@
       ]
     },
     "files:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/components/guided-help/__tests__/anchors.test.ts": {
@@ -31974,10 +31974,10 @@
       ]
     },
     "files:community:frontend/src/components/guided-help/types.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {
@@ -33075,7 +33075,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-board-tab-navigation-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
@@ -33087,7 +33088,8 @@
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-board-tab-navigation-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -61063,10 +61065,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/guided-help/__tests__/anchors.test.ts": {
@@ -61564,7 +61567,8 @@
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-frontend-v043-paired-results.json",
         "inventory/r5-board-tab-navigation-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -164738,53 +164742,52 @@
     "ui_components:community:frontend/src/App.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-help-about-stage-parity.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App::154": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App:default:697": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRoot::50": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRootProps::39": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#METRICS_PROMPT_DISMISSED_KEY::37": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#STAGE_TABS::106": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-dark-theme-pair-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#StageTab::84": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/adapters/auth/index.ts#<module>::1": {
@@ -168952,50 +168955,46 @@
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#GuidedHelpPopover:GuidedHelpPopover:32": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#<module>::1": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#GuidedHelpContext::20": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#GuidedHelpProvider:GuidedHelpProvider:83": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#ManualStepTarget::22": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#useGuidedHelp:useGuidedHelp:394": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#useOptionalGuidedHelp:useOptionalGuidedHelp:402": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/__tests__/GuidedHelpPopover.test.tsx#<module>::1": {
@@ -169005,15 +169004,15 @@
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx#Probe::37": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/__tests__/anchors.test.ts#<module>::1": {
@@ -169474,134 +169473,132 @@
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#<module>::1": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpContextValue:GuidedHelpContextValue:144": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpPlacement:GuidedHelpPlacement:7": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpPopoverProgress:GuidedHelpPopoverProgress:126": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpPopoverProps:GuidedHelpPopoverProps:131": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpProgressState:GuidedHelpProgressState:53": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpProviderProps:GuidedHelpProviderProps:116": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpRegistry:GuidedHelpRegistry:32": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpResolvedStep:GuidedHelpResolvedStep:75": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpStep:GuidedHelpStep:13": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpStepKind:GuidedHelpStepKind:5": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpStepProgressStatus:GuidedHelpStepProgressStatus:9": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpStorage:GuidedHelpStorage:82": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpStoredStepProgress:GuidedHelpStoredStepProgress:36": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpStoredTourProgress:GuidedHelpStoredTourProgress:44": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpSuppressWhen:GuidedHelpSuppressWhen:95": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpSurface:GuidedHelpSurface:3": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpTelemetryAdapter:GuidedHelpTelemetryAdapter:112": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpTelemetryEvent:GuidedHelpTelemetryEvent:104": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpTour:GuidedHelpTour:23": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpTourProgressStatus:GuidedHelpTourProgressStatus:11": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpTourSummary:GuidedHelpTourSummary:61": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx#<module>::1": {
@@ -173560,7 +173557,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#<module>::1": {
@@ -173570,7 +173568,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
@@ -173580,7 +173579,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
@@ -173589,7 +173589,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
-        "inventory/r5-bug-regression-settings-ui-verification.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json",
+        "inventory/r5-board-tour-pause-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
