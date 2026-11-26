@@ -234,8 +234,11 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {"<module>"},
     "frontend/src/components/knowledge/EmptyState.tsx": {"<module>", "EmptyState"},
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {"<module>", "KnowledgeGraphPage"},
+    "frontend/src/components/knowledge/NodeDetailModal.tsx": {"<module>", "NodeDetailModal", "Props", "ScopedNodeDetail"},
     "frontend/src/components/knowledge/GlobalSearchView.tsx": {"<module>", "BoardDiscoveryView"},
     "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {"<module>"},
+    "frontend/src/components/modals/ModalStackRenderer.tsx": {"ModalStackRenderer"},
+    "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {"<module>"},
     "frontend/src/components/shared/AccessibleTabs.tsx": {
         "<module>", "AccessibleTabItem", "AccessibleTabList", "AccessibleTabListProps",
         "PRIMARY_IDLE", "PRIMARY_SELECTED", "SECONDARY_IDLE", "SECONDARY_SELECTED",
@@ -4098,6 +4101,15 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/knowledge/KnowledgeGraphPage.tsx"): (
         "K01/K09/A60/A62", "Stack the existing graph and controls on narrow screens and transfer keyboard focus when the controls toggle.",
+    ),
+    ("community", "frontend/src/components/knowledge/NodeDetailModal.tsx"): (
+        "K01/K09/K14/A62", "Keep keyboard focus within node details and restore the opener when the dialog closes.",
+    ),
+    ("community", "frontend/src/components/modals/ModalStackRenderer.tsx"): (
+        "K01/K09/K14/A62", "Keep the existing Back action in the node details dialog's keyboard order.",
+    ),
+    ("community", "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx"): (
+        "K01/K09/K14/A62", "Exercise node details focus entry and restoration, Tab cycling and the existing Back action.",
     ),
     ("community", "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx"): ("A1-13", "Verify read-only legacy thresholds, preview requests and the preserved adoption workflow."),
     ("community", "frontend/src/components/guidelines/guidelineEditorShared.ts"): ("A1-13", "Remove entity choices that were specific to editing custom metric definitions."),

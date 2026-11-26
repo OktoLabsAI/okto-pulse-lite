@@ -2,8 +2,8 @@
   "total_inventory": 30610,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26172,
-    "MODIFY": 4435,
+    "KEEP": 26162,
+    "MODIFY": 4445,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32701,10 +32701,10 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/NodeDetailModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/NodeDetailPanel.tsx": {
@@ -33155,18 +33155,18 @@
       ]
     },
     "files:community:frontend/src/components/modals/ModalStackRenderer.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/onboarding/AssistantBindingSlide.tsx": {
@@ -61634,10 +61634,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {
@@ -73148,7 +73149,7 @@
     "resource_candidates:community:frontend/src/components/knowledge/NodeDetailModal.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/NodeDetailPanel.tsx": {
@@ -173117,27 +173118,27 @@
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#NodeDetailModal:NodeDetailModal:31": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#Props::21": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailModal.tsx#ScopedNodeDetail::35": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#<module>::1": {
@@ -174312,31 +174313,31 @@
     "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#ModalStackRenderer:ModalStackRenderer:39": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#Props::34": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-kg-detail-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx#OldLinkProbe::11": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/AssistantBindingSlide.tsx#<module>::1": {

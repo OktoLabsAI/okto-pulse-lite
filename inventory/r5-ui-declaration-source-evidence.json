@@ -1,9 +1,9 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 60,
-  "checked_declarations": 917,
-  "checked_modules": 4,
+  "checked_files": 62,
+  "checked_declarations": 919,
+  "checked_modules": 5,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
     "frontend/src/App.tsx": {
@@ -498,6 +498,24 @@
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#Tab::25": "65315ccc61c4a17449fc65fcc981a3cf24b756ee70abb083d2dedc5b49f0d94f",
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#MCP_CONSUMERS::27": "05317a00efd024ea88550ab1be23a895d0a9fd3f3e5015ec2090988d14216bcd",
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModalProps::65": "72f0f4d36bdde630c35497775d416f755fb8ed321251a94619d00e87bdbf66c4"
+      }
+    },
+    "frontend/src/components/modals/ModalStackRenderer.tsx": {
+      "baseline_blob": "6e52845aca79773dfe7e03e9de4d0c5ecdd1cd4e",
+      "candidate_blob": "9a44efe6ef6307b8a8cc7c0fb2fd3de033e136ab",
+      "declarations": {
+        "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#Props::34": "26a426e1b5e2de4523900e8dc807b0329c5b1e3ef8ac176f65deaf425453ca3e"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/modals/ModalStackRenderer.tsx#<module>::1",
+        "digest": "6d04025b0084e160192dbeab512ec600e24b4f0679db5f57f7b4e589779ab53f"
+      }
+    },
+    "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
+      "baseline_blob": "120a299094b17edebcabb950e9422817dbc1d455",
+      "candidate_blob": "4921194a7090a13ed9473662c04f6e7701ffab1c",
+      "declarations": {
+        "ui_components:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx#OldLinkProbe::11": "fb8723cfa96bf4f51f205e2a72afe33871aacc82336960e6955321c2e409e6a6"
       }
     },
     "frontend/src/components/quality/QualityPanel.tsx": {

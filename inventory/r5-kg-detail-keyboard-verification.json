@@ -1,0 +1,72 @@
+{
+  "scope": "Keyboard navigation from the Knowledge Graph preview and within node-details drill-down.",
+  "authority": [
+    "K01",
+    "K09",
+    "K14",
+    "A62"
+  ],
+  "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "initial_failures": {
+    "counts": {
+      "passed": 4,
+      "failure": 2
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/red.xml",
+      "sha256": "cfbbfec3a60f9cbfa975c98ebb6ab15f42e50154e1764386b7bff22573f84dc4"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/red.log",
+      "sha256": "02432586c652807573c3d005606e111eab7be6ffc4dc3fc89c33f61cde633b5a"
+    }
+  },
+  "focused_frontend": {
+    "counts": {
+      "passed": 48
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/green.xml",
+      "sha256": "2844f99627e92c3b4c017ffea1bf45844bb7407e2f7415a6d23e98204a8f2ca0"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/green.log",
+      "sha256": "2a9b73faa95d552d255ac1d57ebf04acb6236d9dbc20a97ec88faa7372b23df9"
+    }
+  },
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "eddc2204ef30ebb19e65cef6f2f4f0ddd693fff4dda804371463d797050d75a7",
+    "wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "comparison_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee"
+  },
+  "asset_and_package_review": {
+    "report": "inventory/r5-kg-detail-keyboard-verification.json",
+    "embedded_frontend_git_tree": "8494719ed172c391313875a130890b3ab8ec2846",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca",
+    "previous_wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee"
+  },
+  "retained_declarations": {
+    "files": 62,
+    "declarations": 919
+  },
+  "diagram_source": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/diagram-source.json",
+    "sha256": "dca1660f5032dbd3b052c55bd097913fc83c946bf3c9b0cfeff60a0f68022ce4"
+  },
+  "front_end_asset_verification": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/verify-dist.log",
+    "sha256": "83d458b355e2b3552101150d9d5df570c7c7e9da75464635e35c8b866d1dd679"
+  }
+}
