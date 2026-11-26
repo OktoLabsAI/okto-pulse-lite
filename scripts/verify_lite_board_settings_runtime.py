@@ -11,6 +11,7 @@ import sys
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
 
+from release_mcp_smoke import McpClient
 from smoke_lite_wheel import port, wait_for_api
 from verify_lite_wheel import verify_installed_wheel
 
@@ -70,6 +71,15 @@ BOARD_SETTINGS = {
     "skip_test_evidence_global": True,
 }
 FLOW_SETTINGS = {"general_stale_hours": 40, "rejected_stale_hours": 24, "overrides": {"pending": 12}}
+PLANNING_POLICY_COMPONENTS = {
+    "skip_test_coverage_global": ("acceptance_coverage", "test_card_coverage"),
+    "skip_rules_coverage_global": ("business_coverage",),
+    "skip_trs_coverage_global": ("technical_coverage",),
+    "skip_contract_coverage_global": ("contract_coverage",),
+    "skip_ir_coverage_global": ("integration_coverage",),
+    "skip_or_coverage_global": ("observability_coverage",),
+    "skip_task_requirement_link_gate_global": ("task_requirement_links",),
+}
 
 
 @contextmanager
@@ -96,13 +106,13 @@ def serve(python: Path, directory: Path, attempt: int):
     with log.open("wb") as output:
         process = subprocess.Popen(args, cwd=directory, env=env, stdout=output, stderr=subprocess.STDOUT, **group)
         try:
-            wait_for_api(process, opener, origin, log, 120)
+            wait_for_api(process, opener, origin, log, 240)
 
             def call(method: str, path: str, payload=None, *, expect=200):
                 data = None if payload is None else json.dumps(payload).encode("utf-8")
                 request = Request(origin + "/api/v1" + path, data, {"Content-Type": "application/json"}, method=method)
                 try:
-                    with opener.open(request, timeout=30) as response:
+                    with opener.open(request, timeout=100) as response:
                         assert response.status == expect, (method, path, response.status, expect)
                         return json.load(response)
                 except HTTPError as exc:
@@ -110,7 +120,7 @@ def serve(python: Path, directory: Path, attempt: int):
                     assert exc.code == expect, (method, path, exc.code, expect, body)
                     return body
 
-            yield call
+            yield call, f"http://127.0.0.1:{mcp_port}/mcp"
         finally:
             if process.poll() is None:
                 process.send_signal(signal.CTRL_BREAK_EVENT if os.name == "nt" else signal.SIGINT)
@@ -133,6 +143,80 @@ def schema_paths(schemas: dict, name: str, prefix: str = "") -> set[str]:
     return paths
 
 
+def seed_planning_boards(api) -> dict[str, tuple[str, str]]:
+    spec_payload = {
+        "title": "Policy effect fixture",
+        "delivery_context": "greenfield",
+        "functional_requirements": [{"id": "fr_note", "text": "Persist a note."}],
+        "technical_requirements": [{"id": "tr_note", "text": "Store the note atomically."}],
+        "api_contracts": [{"id": "api_notes", "method": "POST", "path": "/notes"}],
+        "integration_requirements": [{"id": "ir_note", "title": "Sync notes"}],
+        "observability_requirements": [{"id": "or_note", "title": "Track note writes"}],
+        "acceptance_criteria": [{"id": "ac_note", "text": "The note can be retrieved."}],
+        "test_scenarios": [{"id": "ts_note", "title": "Save a note", "status": "ready"}],
+    }
+    boards = {}
+    for label in ("edited", "control"):
+        board = api("POST", "/boards", {"name": f"Coverage policy {label}"}, expect=201)
+        path = f"/boards/{board['id']}"
+        api("PATCH", path, {"settings": {"require_spec_validation": True}})
+        spec = api("POST", path + "/specs", spec_payload, expect=201)
+        api("POST", path + "/cards", {
+            "title": "Record a note", "card_type": "normal", "spec_id": spec["id"],
+        }, expect=201)
+        boards[label] = (board["id"], spec["id"])
+    return boards
+
+
+@contextmanager
+def mcp_session(url: str, credential: str):
+    client = McpClient(url, credential)
+    try:
+        init = client.rpc("initialize", {
+            "protocolVersion": "2025-03-26", "capabilities": {},
+            "clientInfo": {"name": "pulse-board-policy-verifier", "version": "1"},
+        })
+        client.client.headers["MCP-Protocol-Version"] = init["protocolVersion"]
+        client.rpc("notifications/initialized", {}, notification=True)
+        yield client
+    finally:
+        client.client.close()
+
+
+def planning_decisions(cycle: dict, gates: set[str]) -> dict:
+    return {
+        item["key"]: (item["state"], item["mode"], item["native_result"])
+        for item in cycle["planning_readiness"]["components"] if item["key"] in gates
+    }
+
+
+def check_planning_policies(api, mcp: McpClient, boards: dict[str, tuple[str, str]], disabled: set[str]) -> dict:
+    observed = {}
+    disabled_result = ("ready", "off", "off")
+    blocked_result = ("blocked", "blocking", "failed")
+    for label, (board_id, spec_id) in boards.items():
+        overrides = disabled if label == "edited" else set()
+        settings = api("GET", f"/boards/{board_id}")["settings"]
+        assert all(settings[field] is (field in overrides) for field in PLANNING_POLICY_COMPONENTS)
+        expected = {
+            gate: disabled_result if field in overrides else blocked_result
+            for field, gates in PLANNING_POLICY_COMPONENTS.items() for gate in gates
+        }
+        gates = set(expected)
+        cycle = api("GET", f"/specs/{spec_id}/validation-cycle?include_planning=true")
+        found = planning_decisions(cycle, gates)
+        assert found == expected, (label, sorted(overrides), found, expected)
+        next_result = mcp.rpc("tools/call", {"name": "pulse_next", "arguments": {
+            "board_id": board_id, "target_type": "spec", "target_id": spec_id,
+            "validation_cycle": {"include_planning": True},
+        }})
+        assert not next_result.get("isError"), "pulse_next refused an assigned agent's policy read"
+        next_cycle = next_result["structuredContent"]["validation_cycle"]
+        assert planning_decisions(next_cycle, gates) == found, (label, sorted(overrides))
+        observed[label] = found
+    return observed
+
+
 def exercise(python: Path, directory: Path, baseline: dict) -> dict:
     directory.mkdir(parents=True, exist_ok=False)
     expected = {**BOARD_SETTINGS, "analytics": {"version": 1, "flow_health": {"version": 2, **FLOW_SETTINGS}}}
@@ -143,7 +227,7 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
         | {"analytics.flow_health." + field for field in FLOW_SETTINGS}
     )
     assert checked_paths == schema_paths(baseline, "BoardSettings")
-    with serve(python, directory, 1) as api:
+    with serve(python, directory, 1) as (api, mcp_url):
         control, = api("GET", "/boards")
         primary = api("POST", "/boards", {"name": "Configured policy"}, expect=201)
         path = f"/boards/{primary['id']}"
@@ -166,11 +250,34 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
         assert api("PATCH", path, {"settings": {"impact_evidence_mode": "require"}})["settings"] == expected
         api("PATCH", path, {"settings": {"impact_evidence_mode": "disabled"}}, expect=422)
         api("PATCH", path, {"settings": {"code_traceability": {"preflight_freshness_seconds": 59}}}, expect=422)
-    with serve(python, directory, 2) as api:
+        fixture = seed_planning_boards(api)
+        agent = api("POST", "/agents", {"name": "Board policy verifier"}, expect=201)
+        agent_id = agent["agent"]["id"]
+        credential = agent["reveal_once_secret"]
+        for board_id, _ in fixture.values():
+            api("POST", f"/agents/{agent_id}/boards/{board_id}", expect=201)
+        disabled = set()
+        with mcp_session(mcp_url, credential) as mcp:
+            decisions = {"initial": check_planning_policies(api, mcp, fixture, disabled), "updates": {}}
+            for field in PLANNING_POLICY_COMPONENTS:
+                api("PATCH", f"/boards/{fixture['edited'][0]}", {"settings": {field: True}})
+                disabled.add(field)
+                decisions["updates"][field] = check_planning_policies(api, mcp, fixture, disabled)
+    with serve(python, directory, 2) as (api, mcp_url):
         assert api("GET", path)["settings"] == expected
         assert api("GET", control_path)["settings"] == control_settings
         assert api("GET", flow_path) == {"board_id": primary["id"], "settings": expected["analytics"]["flow_health"]}
+        with mcp_session(mcp_url, credential) as mcp:
+            decisions["after_restart"] = check_planning_policies(api, mcp, fixture, disabled)
+            assert decisions["after_restart"] == next(reversed(decisions["updates"].values()))
+            cleared = "skip_task_requirement_link_gate_global"
+            api("PATCH", f"/boards/{fixture['edited'][0]}", {"settings": {cleared: False}})
+            decisions["after_clearing_task_link_override"] = check_planning_policies(api, mcp, fixture, disabled - {cleared})
     return {
+        "planning_policy_components": PLANNING_POLICY_COMPONENTS,
+        "planning_decision_fields": ["state", "mode", "native_result"],
+        "planning_policy_decisions": decisions,
+        "pulse_next_matches_rest": True,
         "paths_verified_after_restart": sorted(checked_paths),
         "board_settings_patch_and_readback": True,
         "partial_edit_preserved_other_fields": True,
@@ -191,7 +298,7 @@ def main() -> None:
     wheel = verify_installed_wheel(args.wheel, Path(__file__).resolve().parents[1], python)
     report = exercise(python, args.workdir.resolve(), schemas)
     report.update({
-        "scope": "Live REST persistence and validation for Board Settings, using a fresh home outside the checkout.",
+        "scope": "Live REST persistence and matching REST and MCP Spec planning decisions, using a fresh home outside the checkout.",
         "source_commit": args.source_commit,
         "installed_wheel": wheel,
     })

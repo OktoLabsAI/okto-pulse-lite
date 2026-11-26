@@ -4516,3 +4516,19 @@ default, board association, structured payload edit and versioned mockup
 consumption at the tested boundaries. The 1440 px captures match the
 preceding wheel in both themes. A62 stays partial for the remaining UI.
 [Design System verification](inventory/r5-design-system-layout-verification.json).
+
+### Board policy effects
+
+The previous installed Lite wheel returned Task allocation as blocking after
+the Board-wide exception disabled its predicate. The corrected projection
+reports Off and restores the native blocker when the exception is cleared.
+Individual Task exceptions retain their native behavior.
+
+The installed replay edited seven policy fields across eight planning checks.
+Two Boards used identical Specs and Tasks. REST and authenticated
+`pulse_next` agreed on state, mode and native result at every observation,
+including after restart. All 58 saved Board Settings paths were read back.
+The current candidate passed 87 Core cases, 23 validation transport cases
+and 20 Spec Validation panel cases. A16 remains partial while the audit
+covers the remaining gates and their operator-facing explanations.
+[Board policy effects](inventory/r5-board-gate-effect-verification.json).

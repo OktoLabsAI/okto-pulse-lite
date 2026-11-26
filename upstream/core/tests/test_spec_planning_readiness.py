@@ -400,6 +400,26 @@ async def test_disabled_quality_never_disables_other_planning_gates():
 
 
 @pytest.mark.asyncio
+async def test_board_task_link_override_is_off_and_restores_blocking_when_cleared():
+    inputs = rig()
+    settings = inputs["board"].settings
+    settings["skip_task_requirement_link_gate_global"] = True
+    check = inputs["cards"].check_task_requirement_links_for_spec
+    check.side_effect = ValueError("missing links")
+
+    planning = await read_spec_planning_readiness(**inputs)
+    disabled = by_key(planning)["task_requirement_links"]
+    assert (disabled.state, disabled.mode, disabled.native_result) == ("ready", "off", "off")
+    check.assert_not_awaited()
+
+    settings["skip_task_requirement_link_gate_global"] = False
+    planning = await read_spec_planning_readiness(**inputs)
+    required = by_key(planning)["task_requirement_links"]
+    assert (required.state, required.mode, required.native_result) == ("blocked", "blocking", "failed")
+    check.assert_awaited_once_with(inputs["spec"], inputs["board"])
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("invalid", [dict(edition=0), dict(edition=True),
     dict(exception_count=-1), dict(exception_count=True), dict(can_conclude=1),
     dict(subject_status="started"), dict(current_validation_edition=0),

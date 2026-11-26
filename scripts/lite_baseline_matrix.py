@@ -92,6 +92,7 @@ SPEC_VALIDATION_TEST_EVIDENCE = (
 SPEC_VALIDATION_REPLAY_EVIDENCE = "inventory/r5-native-spec-validation-replay.json"
 NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.json"
 SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
+BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
@@ -148,7 +149,9 @@ GATE_TEST_EVIDENCE = {
     },
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
     "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
-    "board_setting:skip_task_requirement_link_gate_global": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:skip_task_requirement_link_gate_global": (
+        f"{BOARD_POLICY_READBACK_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
+    ),
     "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
     "board_setting:max_scenarios_per_card": SCENARIO_LIMIT_BOARD_EVIDENCE,
     "board_setting:impact_evidence_mode": IMPACT_EVIDENCE_BOARD_EVIDENCE,
@@ -165,13 +168,13 @@ GATE_TEST_EVIDENCE = {
         )
     },
     **{
-        f"board_setting:{field}": BOARD_COVERAGE_OVERRIDE_EVIDENCE
+        f"board_setting:{field}": f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
         for field in (
             "skip_test_coverage_global", "skip_rules_coverage_global", "skip_trs_coverage_global",
-            "skip_code_evidence_coverage_global", "skip_contract_coverage_global",
-            "skip_ir_coverage_global", "skip_or_coverage_global",
+            "skip_contract_coverage_global", "skip_ir_coverage_global", "skip_or_coverage_global",
         )
     },
+    "board_setting:skip_code_evidence_coverage_global": BOARD_COVERAGE_OVERRIDE_EVIDENCE,
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}; "
@@ -2702,7 +2705,13 @@ REFINEMENT_AMBIGUITY_DOCS = {
     "src/okto_pulse/core/mcp/resources/workflows/refinements.md": REFINEMENT_AMBIGUITY_DELTA,
 }
 
+TASK_LINK_PLANNING_DELTA = (
+    "M01/K06/A16/A1-06",
+    "Show the saved Board-wide Task requirement-link override as Off in Spec planning readiness. Preserve the native predicate and per-Task exceptions.",
+)
+
 FILE_DELTAS = {
+    ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): TASK_LINK_PLANNING_DELTA,
     ("core", "tests/test_kg_global_discovery.py"): ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
     ("core", "tests/test_rkg04_connectivity_dlq_reprocess.py"): ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
     ("core", "tests/test_rkg07_replay_regression.py"): ("M01/M11/A39/A68", "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay."),
@@ -4447,6 +4456,15 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         resulting_rule='Require each scenario to link to an active same-board Task, Test or Bug.',
         test_evidence=f'{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE}',
     )
+    task_link_gate = next(row for row in rows if row["setting"] == "task_requirement_links")
+    task_link_gate.update(
+        disposition="MODIFY",
+        authority="K06/A16/A1-06",
+        resulting_rule=f'{purposes["task_requirement_links"]} Show Off when the Board-wide override is active.',
+    )
+    for row in rows:
+        if row["setting"] not in {"decision_verification", "code_evidence"}:
+            row["test_evidence"] += f"; {BOARD_GATE_EFFECT_EVIDENCE}"
     return rows
 
 
@@ -4887,13 +4905,19 @@ REVIEWED_SURFACE_DELTAS = {
         "M05/M08", "Add the current-scope completion check to the native readiness preview once the existing lifecycle checks pass.",
     )),
     **dict.fromkeys((
-        "files:core:tests/test_spec_planning_readiness.py",
         "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components",
         "test_baseline:core:tests/test_spec_planning_readiness.py#test_ready_to_conclude_does_not_grant_action_permission",
     ), (
         "M03/M08/R01",
         "Check readiness and separate submission authorization from Review and Approved while preserving the prevalidation invariant.",
     )),
+    "files:core:tests/test_spec_planning_readiness.py": (
+        "M03/M08/R01/K06/A16/A1-06",
+        "Check readiness and preserve prevalidation and action authorization. Verify that clearing the Board-wide Task-link override restores the native blocker.",
+    ),
+    "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": (
+        "K06/A16/A1-06", TASK_LINK_PLANNING_DELTA[1],
+    ),
     "domain:core:src/okto_pulse/core/domain/spec_dependency.py#transition_starts_spec_execution": (
         "M03/M08/K05", "Treat direct Review starts and Done reopens as execution starts for the native dependency fence.",
     ),

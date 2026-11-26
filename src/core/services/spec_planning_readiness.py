@@ -235,6 +235,8 @@ async def read_spec_planning_readiness(
         enabled = not (skip and (getattr(spec, skip, False) or settings.get(skip + "_global", False)))
         if key == "acceptance_coverage":
             enabled = enabled and quality_enabled
+        elif key == "task_requirement_links":
+            enabled = not settings.get("skip_task_requirement_link_gate_global", False)
         await observe(
             key, ("spec.entity.read", *_COVERAGE_READ_PERMISSIONS[key]),
             lambda method=method: getattr(cards, method)(spec, board),

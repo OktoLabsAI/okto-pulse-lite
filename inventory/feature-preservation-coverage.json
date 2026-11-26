@@ -2,8 +2,8 @@
   "total_inventory": 30574,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26243,
-    "MODIFY": 4328,
+    "KEEP": 26241,
+    "MODIFY": 4330,
     "REMOVE": 3
   },
   "surfaces": {
@@ -10434,7 +10434,7 @@
     "architecture:core:src/okto_pulse/core/services/spec_planning_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -11011,7 +11011,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "board_setting:skip_decisions_coverage_global": {
@@ -11026,35 +11027,40 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "board_setting:skip_or_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "board_setting:skip_rules_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "board_setting:skip_task_requirement_link_gate_global": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "board_setting:skip_test_coverage_global": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "board_setting:skip_test_evidence_global": {
@@ -11068,7 +11074,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "domain:community:src/okto_pulse/community/acceptance.py#acceptance_status": {
@@ -52717,7 +52724,7 @@
     "files:core:src/okto_pulse/core/services/spec_planning_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -59697,7 +59704,8 @@
     "files:core:tests/test_spec_planning_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "files:core:tests/test_spec_projection_known_removals.py": {
@@ -69719,9 +69727,9 @@
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
@@ -69952,13 +69960,15 @@
     "gate_contract:spec_planning_acceptance_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_business_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_code_evidence": {
@@ -69970,7 +69980,8 @@
     "gate_contract:spec_planning_contract_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_decision_verification": {
@@ -69983,32 +69994,37 @@
     "gate_contract:spec_planning_integration_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_observability_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-planning-structural-gate-verification.json"
+        "inventory/r5-spec-planning-structural-gate-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_technical_coverage": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_planning_test_card_coverage": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-spec-planning-structural-gate-verification.json"
+        "inventory/r5-spec-planning-structural-gate-verification.json",
+        "inventory/r5-board-gate-effect-verification.json"
       ]
     },
     "gate_contract:spec_qualitative_evaluation": {

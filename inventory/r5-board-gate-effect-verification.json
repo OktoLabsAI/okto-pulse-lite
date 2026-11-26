@@ -1,0 +1,211 @@
+{
+  "scope": "Installed Board Settings persistence and deterministic Spec planning decisions",
+  "acceptance": {
+    "A16": "PARTIAL",
+    "A17": "PASS",
+    "A50": "PASS",
+    "A68": "PARTIAL",
+    "A83": "PASS"
+  },
+  "baseline_tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "previous_lite_candidate": {
+    "commit": "c3633eca6d82793bf6739b9690f9ca3ac538e553",
+    "wheel_sha256": "777ab03f18e5f32022e8753130cf9908d84e5e06fce220cee4b8423f25268661",
+    "reproduced": {
+      "gate": "task_requirement_links",
+      "board_override": "skip_task_requirement_link_gate_global",
+      "observed": [
+        "ready",
+        "blocking"
+      ],
+      "expected": [
+        "ready",
+        "off"
+      ]
+    }
+  },
+  "corrected_lite_candidate": {
+    "source_basis": "c3633eca6d82793bf6739b9690f9ca3ac538e553+spec-planning-readiness:618f6948c42879c68d263fa6e28c6c063b2713b3",
+    "source_git_blob": "618f6948c42879c68d263fa6e28c6c063b2713b3",
+    "wheel_sha256": "59a60be7885033d076c5cafe8178f3e776fe74f294409e9e131dfbbcebf9e8c1",
+    "verified_installed_members": 1486,
+    "changed_wheel_members": [
+      "core/services/spec_planning_readiness.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "rest_vs_mcp": "matched at every observation",
+    "report_sha256": "4e65789ac45ce3817b15d7bca98220c850efc1dec53a98432e58c85b412987db",
+    "raw_runtime_report": "D:/tmp/r5-gate-matrix-c363/installed-policies-mcp-corrected.json"
+  },
+  "checks": {
+    "settings_persisted_after_restart": 58,
+    "sparse_patch_preserved_other_settings": true,
+    "settings_control_board_unchanged": true,
+    "rejected_stale_update": "flow_health_settings_version_conflict",
+    "rejected_invalid_values": [
+      "impact_evidence_mode",
+      "code_traceability.preflight_freshness_seconds"
+    ],
+    "identical_spec_and_card_fixtures_on_two_boards": true,
+    "fields_per_decision": [
+      "state",
+      "mode",
+      "native_result"
+    ],
+    "initial_and_unedited_control": [
+      "blocked",
+      "blocking",
+      "failed"
+    ],
+    "affected_gate_after_each_override_and_restart": [
+      "ready",
+      "off",
+      "off"
+    ],
+    "task_link_gate_after_clearing_override": [
+      "blocked",
+      "blocking",
+      "failed"
+    ],
+    "policy_components": {
+      "skip_test_coverage_global": [
+        "acceptance_coverage",
+        "test_card_coverage"
+      ],
+      "skip_rules_coverage_global": [
+        "business_coverage"
+      ],
+      "skip_trs_coverage_global": [
+        "technical_coverage"
+      ],
+      "skip_contract_coverage_global": [
+        "contract_coverage"
+      ],
+      "skip_ir_coverage_global": [
+        "integration_coverage"
+      ],
+      "skip_or_coverage_global": [
+        "observability_coverage"
+      ],
+      "skip_task_requirement_link_gate_global": [
+        "task_requirement_links"
+      ]
+    },
+    "observations_on_both_boards": 20,
+    "rest_endpoint": "GET /api/v1/specs/{spec_id}/validation-cycle?include_planning=true",
+    "mcp_transport": "pulse_next(validation_cycle={include_planning: true}) for an agent assigned to both boards"
+  },
+  "pytest": {
+    "regression_before_fix": {
+      "tests": 1,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "passed": 0,
+      "sha256": "6192f08df3a99c1010683b9cecafe6ca0b520c8a9220f9656aa0566d2fc84201",
+      "artifact": "D:/tmp/r5-gate-matrix-c363/task-link-red/junit.xml",
+      "test_files": [
+        "test_spec_planning_readiness"
+      ]
+    },
+    "task_link_and_spec_planning_after_fix": {
+      "tests": 87,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 87,
+      "sha256": "3703cb08a7afc3ac05376ef7d395e5abe9192c80613a26678e29baa65d27a3e9",
+      "artifact": "D:/tmp/r5-gate-matrix-c363/task-link-green/junit.xml",
+      "test_files": [
+        "test_spec_planning_readiness",
+        "test_task_requirement_link_gate"
+      ]
+    },
+    "wider_core_gate_run_started_before_fix": {
+      "tests": 90,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 90,
+      "sha256": "caf3e9203c03babedfc0608d606c2d447cd1a1ed41cdb1b86dd2c31f5c27c86d",
+      "artifact": "D:/tmp/r5-gate-matrix-c363/core-retry/junit.xml",
+      "test_files": [
+        "test_ambiguity_gate_board_settings",
+        "test_code_traceability_gate",
+        "test_decision_verification",
+        "test_r4_imp1_gate_contracts",
+        "test_r4_imp4_gate_readiness",
+        "test_r4_test2_test_card_gate_behavior",
+        "test_task_requirement_link_gate"
+      ]
+    },
+    "wider_community_gate_run_started_before_fix": {
+      "tests": 247,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 247,
+      "sha256": "525e6539f948e63118082b43e24544e1a97ab183925d5cdcf443fbc3aabc4792",
+      "artifact": "D:/tmp/r5-gate-matrix-c363/community-retry/junit.xml",
+      "test_files": [
+        "TestAcScenarioPrecheck",
+        "TestAppendOnlyHistory",
+        "TestBoardLevelConfig",
+        "TestContentLock",
+        "TestEdgeCases",
+        "TestFrCoverageMessageFormat",
+        "TestInputValidation",
+        "TestListValidations",
+        "TestLockRelease",
+        "TestRecommendationReject",
+        "TestStateGuard",
+        "TestThresholdFailAmbiguity",
+        "TestThresholdFailAssertiveness",
+        "TestThresholdFailConfidence",
+        "TestThresholdPass",
+        "TestValidationRecordStructure",
+        "test_board_coverage_override_parity",
+        "test_checklist_frozen_gate_characterization",
+        "test_delivery_readiness_authorization",
+        "test_kg_readiness_actor_binding",
+        "test_lite_completion",
+        "test_lite_mcp_allowed_transitions",
+        "test_lite_quality_assessment_transport",
+        "test_spec_planning_code_evidence_parity",
+        "test_spec_planning_dependency_parity",
+        "test_spec_planning_lint_parity",
+        "test_spec_planning_policy_parity",
+        "test_spec_planning_resource_parity"
+      ]
+    },
+    "validation_transport_after_fix": {
+      "tests": 23,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 23,
+      "sha256": "e39cadc36991bde0771283af628412dc858d23a78d62a2f476cdecad5d3d16bc",
+      "artifact": "D:/tmp/r5-gate-matrix-c363/transport-current/junit.xml",
+      "test_files": [
+        "test_lite_validation_transport",
+        "test_sqlalchemy_validation_cycle",
+        "test_validation_cycle_routes_authorization"
+      ]
+    }
+  },
+  "replay_script": "scripts/verify_lite_board_settings_runtime.py",
+  "remaining_a16_scope": "Qualify the remaining gate decisions and their operator-visible reasons across the full matrix.",
+  "vitest": {
+    "spec_validation_panel": {
+      "tests": 20,
+      "errors": 0,
+      "failures": 0,
+      "passed": 20,
+      "sha256": "22ab3f98a40d5e3665071b80b5772b5f706307b213680138af6179557192804c",
+      "artifact": "D:/tmp/r5-gate-matrix-c363/spec-validation-panel.xml"
+    }
+  }
+}
