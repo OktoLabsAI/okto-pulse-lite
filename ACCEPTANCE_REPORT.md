@@ -4396,3 +4396,23 @@ while the source suites were running. The diagnostic run measured 22.985
 seconds for that operation and completed the same settings exercise. Aggregate
 A16 remains partial. The preservation ledger has 123 evidence gaps.
 [Delivery and Board qualification](inventory/r5-delivery-and-board-qualification.json).
+
+The graph and release replays passed 1,193 distinct selected pytest cases after
+reruns. The Core test files ran separately after Community fixture teardown
+reset the shared database composition in the first combined run. The native
+architecture copy test now grants the permissions its handlers check and
+preserves the assertions for summary, full, invalid and cross-board requests.
+
+The exact Lite wheel passed the offline locked installation and the installed
+release gate on Windows, including the runtime matrix, graph activation for the
+starter and newly created boards, restart, and full backup restoration. On Linux
+the same wheel ran inside the verified local image with networking disabled
+and disposable data. It served the SPA and passed authenticated MCP project
+read, 19 tools, eight resources and all 38 input and output schemas. A separate
+BuildKit context replay excluded ten local-data fixtures and retained the
+four source, SPA and contract inputs in the fixture.
+
+This qualification links evidence to 81 inventory entries and leaves 42 gaps,
+including the pinned installed operator case. The production Compose target
+was verified through configuration.
+[Graph and release qualification](inventory/r5-graph-and-release-qualification.json).

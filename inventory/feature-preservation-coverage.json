@@ -4825,7 +4825,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/architecture.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/attachments.py": {
       "disposition": "MODIFY",
@@ -5188,7 +5190,9 @@
     },
     "architecture:community:src/okto_pulse/community/auth.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/cli.py": {
       "disposition": "MODIFY",
@@ -5252,7 +5256,9 @@
     },
     "architecture:community:src/okto_pulse/community/main.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/metrics_limits.py": {
       "disposition": "MODIFY",
@@ -5844,7 +5850,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/kg_runtime_access.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/kg_tick.py": {
       "disposition": "MODIFY",
@@ -6114,7 +6122,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/architecture_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/authorization.py": {
       "disposition": "MODIFY",
@@ -7846,11 +7856,15 @@
     },
     "architecture:core:src/okto_pulse/core/kg/grounding/__init__.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/grounding/grounding.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/grounding/llm_provider_bridges.py": {
       "disposition": "MODIFY",
@@ -7998,7 +8012,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/interfaces/graph_recovery.py": {
       "disposition": "MODIFY",
@@ -8336,7 +8352,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/query_contract.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/query_response_budget.py": {
       "disposition": "MODIFY",
@@ -8608,11 +8626,15 @@
     },
     "architecture:core:src/okto_pulse/core/kg/tier_power.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/tool_schemas.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/transaction.py": {
       "disposition": "MODIFY",
@@ -8646,7 +8668,9 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/__init__.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/bug_cluster_query.py": {
       "disposition": "MODIFY",
@@ -8680,7 +8704,9 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/copy_projection.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/decision_impact.py": {
       "disposition": "MODIFY",
@@ -8720,11 +8746,15 @@
     },
     "architecture:core:src/okto_pulse/core/mcp/kg_query_safety.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/kg_query_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/mcp/kg_tools.py": {
       "disposition": "MODIFY",
@@ -9847,7 +9877,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/architecture.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/architecture_adoption.py": {
       "disposition": "MODIFY",
@@ -10413,7 +10445,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/story_permissions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/task_delivery_summary.py": {
       "disposition": "MODIFY",
@@ -26765,7 +26799,9 @@
     },
     "files:community:.dockerignore": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:.gitattributes": {
       "disposition": "MODIFY",
@@ -26812,7 +26848,9 @@
     },
     "files:community:.github/workflows/release.yml": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:.gitignore": {
       "disposition": "MODIFY",
@@ -29918,7 +29956,9 @@
     },
     "files:community:Dockerfile": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:LICENSE": {
       "disposition": "KEEP",
@@ -29947,15 +29987,21 @@
     },
     "files:community:build.sh": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:docker-compose.prod.yml": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:docker-compose.yml": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md": {
       "disposition": "KEEP",
@@ -36514,7 +36560,9 @@
     },
     "files:community:pyproject.toml": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:scripts/benchmark_readiness_fixture.py": {
       "disposition": "MODIFY",
@@ -36540,7 +36588,9 @@
     },
     "files:community:scripts/build-community-release.sh": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:scripts/check_readiness_rollback.py": {
       "disposition": "MODIFY",
@@ -36560,7 +36610,9 @@
     },
     "files:community:scripts/measure_m4_non_public_vector_indexes.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:scripts/measure_mcp_fixture.py": {
       "disposition": "KEEP",
@@ -38273,7 +38325,9 @@
     },
     "files:community:src/okto_pulse/community/api/architecture.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/attachments.py": {
       "disposition": "MODIFY",
@@ -38637,7 +38691,9 @@
     },
     "files:community:src/okto_pulse/community/auth.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/banner.txt": {
       "disposition": "MODIFY",
@@ -39341,7 +39397,9 @@
     },
     "files:community:src/okto_pulse/community/main.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/metrics_limits.py": {
       "disposition": "MODIFY",
@@ -40193,7 +40251,9 @@
     },
     "files:community:tests/test_card9_takedown_telemetry.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_card9_takedown_telemetry_edges.py": {
       "disposition": "KEEP",
@@ -41041,7 +41101,9 @@
     },
     "files:community:tests/test_frontend_release_version.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_global_discovery_bootstrap_marker.py": {
       "disposition": "KEEP",
@@ -41772,7 +41834,9 @@
     },
     "files:community:tests/test_joint_recovery_snapshot.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_joint_recovery_window.py": {
       "disposition": "KEEP",
@@ -42214,7 +42278,9 @@
     },
     "files:community:tests/test_lineage_dependency_graph.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_lineage_query_read.py": {
       "disposition": "KEEP",
@@ -42224,7 +42290,9 @@
     },
     "files:community:tests/test_lineage_query_transport.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_logical_graph_file.py": {
       "disposition": "KEEP",
@@ -42270,7 +42338,9 @@
     },
     "files:community:tests/test_m4_non_public_vector_measurement_driver.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_m6_complete_bundle_conformance.py": {
       "disposition": "KEEP",
@@ -43137,7 +43207,9 @@
     },
     "files:community:tests/test_readiness_schema_upgrade.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_readiness_stress_fixture_cache.py": {
       "disposition": "KEEP",
@@ -43448,7 +43520,9 @@
     },
     "files:community:tests/test_skb3_semantic_policy_governance_rest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_skb3_semantic_subject_writer_bridge.py": {
       "disposition": "KEEP",
@@ -43464,7 +43538,9 @@
     },
     "files:community:tests/test_skb_b04_guideline_lifecycle_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_skb_b07_policy_compliance_persistence.py": {
       "disposition": "KEEP",
@@ -43523,11 +43599,15 @@
     },
     "files:community:tests/test_skb_b12_guideline_import_export_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_skb_b13_policy_governance_rest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:community:tests/test_skb_b14_binding_materialization.py": {
       "disposition": "KEEP",
@@ -44049,7 +44129,9 @@
     },
     "files:community:uv.lock": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:.github/CODEOWNERS": {
       "disposition": "KEEP",
@@ -47047,7 +47129,9 @@
     },
     "files:core:pyproject.toml": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:scripts/check_markdown_links.py": {
       "disposition": "KEEP",
@@ -47130,7 +47214,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/af35_s2_relational_residue_gate.py": {
       "disposition": "MODIFY",
@@ -47623,7 +47709,9 @@
     },
     "files:core:src/okto_pulse/core/application/kg_runtime_access.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/kg_tick.py": {
       "disposition": "MODIFY",
@@ -47901,7 +47989,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/architecture_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/authorization.py": {
       "disposition": "MODIFY",
@@ -49642,11 +49732,15 @@
     },
     "files:core:src/okto_pulse/core/kg/grounding/__init__.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/grounding/grounding.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/grounding/llm_provider_bridges.py": {
       "disposition": "MODIFY",
@@ -49794,7 +49888,9 @@
     },
     "files:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/interfaces/graph_recovery.py": {
       "disposition": "MODIFY",
@@ -50132,7 +50228,9 @@
     },
     "files:core:src/okto_pulse/core/kg/query_contract.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/query_response_budget.py": {
       "disposition": "MODIFY",
@@ -50406,11 +50504,15 @@
     },
     "files:core:src/okto_pulse/core/kg/tier_power.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/tool_schemas.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/transaction.py": {
       "disposition": "MODIFY",
@@ -50444,7 +50546,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/__init__.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/agent_instructions.md": {
       "disposition": "MODIFY",
@@ -50484,7 +50588,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/copy_projection.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/decision_impact.py": {
       "disposition": "MODIFY",
@@ -50530,7 +50636,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/kg_query_tools.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/kg_tools.py": {
       "disposition": "MODIFY",
@@ -51988,7 +52096,9 @@
     },
     "files:core:src/okto_pulse/core/services/architecture.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/architecture_adoption.py": {
       "disposition": "MODIFY",
@@ -52559,7 +52669,9 @@
     },
     "files:core:src/okto_pulse/core/services/story_permissions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/task_delivery_summary.py": {
       "disposition": "MODIFY",
@@ -53139,7 +53251,9 @@
     },
     "files:core:tests/test_activity_log_cursor_pagination.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_activity_log_summary.py": {
       "disposition": "KEEP",
@@ -53149,7 +53263,9 @@
     },
     "files:core:tests/test_add_business_rule_structured_fr.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_add_test_scenario_structured.py": {
       "disposition": "MODIFY",
@@ -53669,7 +53785,9 @@
     },
     "files:core:tests/test_architecture_mcp.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_architecture_negative_wiring.py": {
       "disposition": "MODIFY",
@@ -53709,11 +53827,15 @@
     },
     "files:core:tests/test_architecture_repository.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_architecture_rest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_architecture_rest_scope_hardening.py": {
       "disposition": "KEEP",
@@ -53904,7 +54026,9 @@
     },
     "files:core:tests/test_bug_flow_doc_reconciliation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_bug_learning_policy.py": {
       "disposition": "KEEP",
@@ -53992,7 +54116,9 @@
     },
     "files:core:tests/test_c11_mcp_pagination_goldens.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_c11_repository_checkout_resolution.py": {
       "disposition": "MODIFY",
@@ -54080,7 +54206,9 @@
     },
     "files:core:tests/test_card5_worker_snapshot_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_card6_delivery_ledger_contract.py": {
       "disposition": "KEEP",
@@ -54246,7 +54374,9 @@
     },
     "files:core:tests/test_card_scenario_invalidation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_card_scenario_reference_analysis.py": {
       "disposition": "KEEP",
@@ -55148,15 +55278,21 @@
     },
     "files:core:tests/test_e2e043_cognitive_transactions.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_e2e043_contracts.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_e2e043_kg_boundaries.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_e2e043_outbox_observability.py": {
       "disposition": "KEEP",
@@ -55854,7 +55990,9 @@
     },
     "files:core:tests/test_ir_or_requirements.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_issue_92_sequential_receipts.py": {
       "disposition": "KEEP",
@@ -55882,7 +56020,9 @@
     },
     "files:core:tests/test_kg_03a_3_outcome_validator.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_kg_03a_4_candidate_decision_store.py": {
       "disposition": "KEEP",
@@ -56180,7 +56320,9 @@
     },
     "files:core:tests/test_kg_decision_history_semantic.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_kg_decision_reconciliation_history.py": {
       "disposition": "KEEP",
@@ -56448,7 +56590,9 @@
     },
     "files:core:tests/test_kg_mcp_acl_safe_write.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_kg_mcp_list_cognitive_pending_items.py": {
       "disposition": "MODIFY",
@@ -57446,7 +57590,9 @@
     },
     "files:core:tests/test_mcp_context_projection.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_mcp_copy_architecture_projection.py": {
       "disposition": "MODIFY",
@@ -57469,7 +57615,9 @@
     },
     "files:core:tests/test_mcp_current_validation_context.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_mcp_dependency_warnings.py": {
       "disposition": "KEEP",
@@ -57839,7 +57987,9 @@
     },
     "files:core:tests/test_project_structure_agent_protocol.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_project_structure_service.py": {
       "disposition": "KEEP",
@@ -57995,7 +58145,9 @@
     },
     "files:core:tests/test_r01a_agents_crud_uow.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_r01a_analytics_board_detail_uow.py": {
       "disposition": "KEEP",
@@ -58223,7 +58375,9 @@
     },
     "files:core:tests/test_r01a_spec_crud_uow.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_r01a_specs_card_scenario_linking_uow.py": {
       "disposition": "KEEP",
@@ -58251,7 +58405,9 @@
     },
     "files:core:tests/test_r01a_stories_uow.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_r01a_teeth_negative_gates.py": {
       "disposition": "KEEP",
@@ -59189,7 +59345,9 @@
     },
     "files:core:tests/test_skb3_semantic_policy_transition_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_skb_b04_guideline_lifecycle.py": {
       "disposition": "KEEP",
@@ -59510,7 +59668,9 @@
     },
     "files:core:tests/test_spec_takedown_ts1_ts8.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:tests/test_spec_takedown_ts9_ts16.py": {
       "disposition": "KEEP",
@@ -59876,7 +60036,9 @@
     },
     "files:core:uv.lock": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-graph-and-release-qualification.json"
+      ]
     },
     "files:core:verification/e2e043_acceptance.py": {
       "disposition": "KEEP",
