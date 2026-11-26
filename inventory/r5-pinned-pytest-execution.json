@@ -3,7 +3,7 @@
   "evidence_root": "D:/tmp/r5qa-5ff971bc",
   "frozen_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
   "frozen_wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
-  "compared_commit": "d83bb9cd18fab235601484ac9eb7569cf51a2228",
+  "compared_commit": "2e33e0a1176aa68e5bac39c1b3625e6ac8da9dc6",
   "changed_backend_and_test_paths": [
     "src/pulse_lite/inbound/lite_mcp_cards.py",
     "src/pulse_lite/inbound/lite_mcp_errors.py",
@@ -432,31 +432,31 @@
       "pinned_declarations": 4567,
       "declaration_statuses": {
         "outside_collection": 80,
-        "all_standard_variants_verified": 3874,
+        "all_standard_variants_verified": 4040,
         "opt_in_only": 13,
-        "open_standard_variants": 600
+        "open_standard_variants": 434
       },
       "by_current_disposition": {
         "KEEP": {
           "outside_collection": 60,
-          "all_standard_variants_verified": 3775,
+          "all_standard_variants_verified": 3938,
           "opt_in_only": 5,
-          "open_standard_variants": 589
+          "open_standard_variants": 426
         },
         "MODIFY": {
           "outside_collection": 20,
-          "all_standard_variants_verified": 99,
+          "all_standard_variants_verified": 102,
           "opt_in_only": 8,
-          "open_standard_variants": 11
+          "open_standard_variants": 8
         }
       },
       "verified_standard_variants_at_pinned_selectors": {
-        "direct_pass": 6634,
+        "direct_pass": 6942,
         "passing_replay": 12
       },
-      "all_verified_standard_variants": 6867,
+      "all_verified_standard_variants": 7185,
       "all_expected_standard_variants": 7962,
-      "terminal_standard_groups": 22,
+      "terminal_standard_groups": 23,
       "expected_standard_groups": 26,
       "collection": {
         "path": "community/collection.json",
@@ -624,12 +624,19 @@
             "sha256": "a0b90aa8964924de1f0886b2da9f3c95c6698cb8746932eaa5943562eef26d8d"
           },
           "selected_outcomes": "original"
+        },
+        "023": {
+          "original": {
+            "path": "community/023-terminal.json",
+            "sha256": "64d85c038c853947ebe976c3ddc67b2e81b41c17c1b3354b4669a7bd6b2f830b"
+          },
+          "selected_outcomes": "original"
         }
       }
     }
   },
   "declaration_results": {
     "file": "r5-pinned-pytest-execution.csv",
-    "sha256": "74cfd152299ad32fb3da731f8a0dc576b3b7abbe0c02330c0bc45089563ab635"
+    "sha256": "41ab630612404637101c6cd99a40c5ed17c6d013ec4cf929c6f05df745b57f05"
   }
 }
