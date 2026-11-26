@@ -2,8 +2,8 @@
   "total_inventory": 30574,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26232,
-    "MODIFY": 4339,
+    "KEEP": 26220,
+    "MODIFY": 4351,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34368,7 +34368,8 @@
     "files:community:frontend/src/components/specs/SpecModal.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx": {
@@ -34392,11 +34393,11 @@
       ]
     },
     "files:community:frontend/src/components/specs/SpecsPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx": {
@@ -34636,7 +34637,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
@@ -34702,11 +34704,11 @@
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/TestScenarioPolicyCompliance.test.tsx": {
@@ -35040,11 +35042,11 @@
       ]
     },
     "files:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx": {
@@ -35168,10 +35170,10 @@
       ]
     },
     "files:community:frontend/src/hooks/useDialogFocusTrap.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useEscapeToClose.ts": {
@@ -62146,7 +62148,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
@@ -62206,10 +62209,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/TestScenarioPolicyCompliance.test.tsx": {
@@ -62319,10 +62323,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx": {
@@ -178626,7 +178631,8 @@
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#CARD_STATUS_COLORS::231": {
@@ -178704,7 +178710,8 @@
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a1-design-resources-verification.json"
+        "inventory/r5-a1-design-resources-verification.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": {
@@ -178846,65 +178853,65 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#DEFAULT_SPEC_GROUP_MODE::56": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_MODE_STORAGE_PREFIX::57": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_MODE_VALUES::58": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_OPTIONS::49": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_COLORS::101": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_ICON::91": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecGroupMode::47": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanel:SpecsPanel:111": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanelProps::43": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#<module>::1": {
@@ -179276,7 +179283,8 @@
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": {
@@ -179340,9 +179348,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/TestScenarioPolicyCompliance.test.tsx#<module>::1": {
@@ -180401,15 +180409,15 @@
       ]
     },
     "ui_components:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx#TrappedDialog::6": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/__tests__/useEscapeToClose.test.tsx#<module>::1": {
@@ -180584,21 +180592,21 @@
       ]
     },
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#DialogFocusTrap:DialogFocusTrap:27": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#useDialogFocusTrap:useDialogFocusTrap:37": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useEscapeToClose.ts#<module>::1": {

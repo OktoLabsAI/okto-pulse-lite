@@ -1,0 +1,200 @@
+{
+  "scope": "Keyboard navigation from the populated Specs list into the native detail dialog and back",
+  "acceptance": {
+    "A62": "PARTIAL",
+    "A61": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "authority": [
+    "K01",
+    "A62"
+  ],
+  "pinned_community_tag": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control": {
+    "source_commit": "520bb1d91d0529fd39f8a56d9d8a73b6f140e807",
+    "wheel": {
+      "path": "D:/tmp/r5-gate-explanations-e7a6/dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "2af7e30710ad5de02beb6078eab5c575a35375f28f7c5fa559a348772130fa76"
+    },
+    "browser": {
+      "before": {
+        "tag": "H3",
+        "titleButton": false,
+        "sequentiallyFocusable": false
+      },
+      "reachedByTab": false,
+      "focusInsideAfterPointerOpen": false,
+      "lineageReachable": true,
+      "log": {
+        "path": "D:/tmp/r5-spec-focus-520b/before-keyboard.log",
+        "sha256": "465d655df6ace197103908f92b6d63a8b0b2a1f0b69c1226a64ff4822834d426"
+      }
+    }
+  },
+  "candidate": {
+    "wheel": {
+      "path": "D:/tmp/r5-spec-focus-520b/wheels-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "34850fe4773515492bbf6655f9b01e686e59a3d9b5787f4c8b53cc3d95607a80"
+    },
+    "verified_installed_members": 1486,
+    "frontend_output_git_tree": "3c74cc00961b6ab227203c8d7042cc0b2b6f414d",
+    "wheel_member_diff": {
+      "modified": [
+        "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "pulse_lite/frontend_dist/index.html",
+        "pulse_lite/frontend_dist/pulse-frontend-contract.json"
+      ],
+      "added": [
+        "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-CECZNIXb.js",
+        "pulse_lite/frontend_dist/assets/chunk-727SXJPM-CYvv1gou.js",
+        "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-CUMwvXV_.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-B9vpKAi2.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-B9vpKAi2.js",
+        "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-C6-lnkWF.js",
+        "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-CfoP8Sit.js",
+        "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-B051Ev48.js",
+        "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-C8cY5m4D.js",
+        "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-BxKmvzSO.js",
+        "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-CNRzbtLd.js",
+        "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-CK6YLd2O.js",
+        "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-rqxTtJg7.js",
+        "pulse_lite/frontend_dist/assets/index-Dd2LLw4J.js",
+        "pulse_lite/frontend_dist/assets/index-GoJ0aIHS.css",
+        "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-DmMKv5ye.js",
+        "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-oTROJULZ.js",
+        "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-DLU4CJPa.js",
+        "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-DWI3Mcde.js",
+        "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-2Zo7VIDd.js",
+        "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-DekXNUXt.js",
+        "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-CMg8lUlG.js",
+        "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-Cm51e0Op.js",
+        "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-Cmr6oJl_.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-FyigdzmU.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-BzAD1ApZ.js",
+        "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-uBKC9rU9.js",
+        "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-gCGtsPUV.js",
+        "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-yjNcvhbA.js",
+        "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-BJ0bOXtY.js"
+      ],
+      "removed": [
+        "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-D778sbhh.js",
+        "pulse_lite/frontend_dist/assets/chunk-727SXJPM-L7xcLhgt.js",
+        "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-DNVa67Nv.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-CThS1EdY.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-CThS1EdY.js",
+        "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-DHY8k6kx.js",
+        "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-DwPKqfoC.js",
+        "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-Du5CRGFZ.js",
+        "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-CMyHdnBv.js",
+        "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-BML4e4bT.js",
+        "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-BB_lnsNR.js",
+        "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-BbQ71kom.js",
+        "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-D3RuHxln.js",
+        "pulse_lite/frontend_dist/assets/index-KG60kOSF.js",
+        "pulse_lite/frontend_dist/assets/index-eJtpKzxR.css",
+        "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-DB-NUYbv.js",
+        "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-Er1PfxdX.js",
+        "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-BWSiREI7.js",
+        "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-BjWllTWq.js",
+        "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-CeGPD4GW.js",
+        "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-vZ0wZdqu.js",
+        "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-pSLLleDp.js",
+        "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-CGW29YWM.js",
+        "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-C2YTFE3n.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-C4kP4g_S.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DS2pAa-s.js",
+        "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-B4AAdmpr.js",
+        "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-3ncp2CwV.js",
+        "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-Bvv57vgD.js",
+        "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-tVry50QQ.js"
+      ]
+    },
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "tabStepsToTitle": 15,
+          "enterOpened": true,
+          "initialFocus": "Close spec",
+          "reverseTabWrapped": true,
+          "tabWrapped": true,
+          "escapeRestoredTitle": true,
+          "outlineVisible": true,
+          "focusedLineageVisible": true
+        },
+        {
+          "width": 390,
+          "tabStepsToTitle": 15,
+          "enterOpened": true,
+          "initialFocus": "Close spec",
+          "reverseTabWrapped": true,
+          "tabWrapped": true,
+          "escapeRestoredTitle": true,
+          "outlineVisible": true,
+          "focusedLineageVisible": true
+        }
+      ],
+      "log": {
+        "path": "D:/tmp/r5-spec-focus-520b/after-keyboard.log",
+        "sha256": "abcd2735db340c488507f84f9401ed998424b67bedc8d45e90e46443b884a72c"
+      }
+    },
+    "screenshots": {
+      "output/playwright/r5-spec-keyboard/desktop-dialog.png": {
+        "sha256": "7f4fa3524fea8a5a36100e5e60ef0855d1e29a4afdd3aec181ff148b68a7ef56",
+        "width": 768,
+        "height": 810
+      },
+      "output/playwright/r5-spec-keyboard/mobile-restored-focus.png": {
+        "sha256": "a9c148dafa7dbf76aa87b550ed53448156c99358a02139ede64c3d3c8843c034",
+        "width": 358,
+        "height": 143
+      }
+    }
+  },
+  "tested_lifecycles": {
+    "fixture": "Equivalent Spec content created independently by REST in fresh local test homes",
+    "keyboard": "Microsoft Edge through Playwright CLI at 1440 and 390 CSS px. The mobile journey starts with the Board sidebar closed.",
+    "focus_integrity": "The shared modal hook preserves a deliberately focused native reference",
+    "junit": {
+      "red": {
+        "tests": 62,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 59,
+        "junit": {
+          "path": "D:/tmp/r5-spec-focus-520b/red.junit.xml",
+          "sha256": "a56cf7d2730fb3698fa593451b3850f8155e73a6efe740224835c7e2aa6959ab"
+        },
+        "files": {
+          "src/hooks/__tests__/useDialogFocusTrap.test.tsx": 2,
+          "src/components/specs/__tests__/SpecModal.activity.test.tsx": 49,
+          "src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": 11
+        }
+      },
+      "green-exact": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 177,
+        "junit": {
+          "path": "D:/tmp/r5-spec-focus-520b/green-exact.junit.xml",
+          "sha256": "43f038fe74f2102fda9f6be1370fb702f3bf731bf2d516eae666fc211e549e9e"
+        },
+        "files": {
+          "src/hooks/__tests__/useDialogFocusTrap.test.tsx": 2,
+          "src/components/modals/__tests__/ModalStackRenderer.test.tsx": 4,
+          "src/components/shared/__tests__/AccessibleTabs.test.tsx": 7,
+          "src/components/specs/__tests__/SpecModal.activity.test.tsx": 49,
+          "src/components/specs/__tests__/SpecModal.dependencies.test.tsx": 20,
+          "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+          "src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": 11
+        }
+      }
+    }
+  },
+  "remaining_scope": "Validate keyboard behavior and accessibility across the rest of the UI for A62."
+}

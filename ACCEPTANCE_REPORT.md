@@ -4571,3 +4571,15 @@ An authenticated MCP read succeeded and the host published the 19 Lite
 tools, 38 tool schemas and eight resources. A04, A61 and A68 remain partial.
 A92 remains pending for broader functional qualification.
 [Current cross-surface verification](inventory/r5-current-cross-surface-verification.json).
+
+### Spec keyboard navigation
+
+Three focused cases reproduced the inaccessible list title, missing initial
+focus in the loaded dialog and the focus hook replacing a deliberately
+focused control. The corrected frontend passed all 177 cases in the focused
+suite. The exact installed wheel opened the same Spec fixture by keyboard
+at 1,440 and 390 px, wrapped focus in both directions, and returned focus to
+the title on Escape. The 390 px replay used the collapsed Board sidebar.
+A62 remains partial pending keyboard and accessibility coverage across the
+rest of the interface.
+[Spec keyboard verification](inventory/r5-spec-keyboard-navigation-verification.json).

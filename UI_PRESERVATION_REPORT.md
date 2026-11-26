@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 766 PNGs referenced by the 101 screenshot links in
+The Git tree contains all 770 PNGs referenced by the 103 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -696,3 +696,15 @@ Help entry points, reveal-once agent credentials, Board access and
 keyboard navigation. The comparison covers declared symbols in the
 frontend source. A61 remains partial for wider behavioral coverage.
 [Reviewed declaration absences](inventory/r5-ui-declaration-absences.json).
+
+### Spec keyboard navigation
+
+The preceding installed wheel skipped the Spec title in the Tab order and
+left focus outside the detail dialog after pointer activation. In the
+corrected wheel, Chromium reached the title with Tab and opened the dialog
+with Enter. Focus moved to Close, stayed in the dialog in both directions and
+returned to the same title with Escape. The heading kept its announced name,
+and the adjacent lineage action became visible on focus. The replay covered
+1,440 and 390 px, with the Board sidebar collapsed at 390 px.
+[Spec keyboard captures](output/playwright/r5-spec-keyboard) ·
+[Installed wheel verification](inventory/r5-spec-keyboard-navigation-verification.json).

@@ -50,6 +50,7 @@ export function useDialogFocusTrap(
     const focusInitial = () => {
       const container = dialogRef.current;
       if (!container) return;
+      if (container.contains(document.activeElement)) return;
       const preferred = initialFocusSelector
         ? container.querySelector<HTMLElement>(initialFocusSelector)
         : null;
@@ -77,7 +78,7 @@ export function useDialogFocusTrap(
   }, [active, initialFocusSelector, restoreFocusFallback]);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Tab' || !dialogRef.current) return;
+    if (event.key !== 'Tab' || event.defaultPrevented || !dialogRef.current?.contains(event.target as Node)) return;
     const focusables = focusableElements(dialogRef.current);
     if (focusables.length === 0) {
       event.preventDefault();

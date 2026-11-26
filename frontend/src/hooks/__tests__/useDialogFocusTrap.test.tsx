@@ -19,6 +19,14 @@ function TrappedDialog() {
 }
 
 describe('useDialogFocusTrap', () => {
+  it('preserves focus deliberately set inside the dialog before the initial frame', async () => {
+    render(<TrappedDialog />);
+    const last = screen.getByRole('button', { name: 'Last' });
+    last.focus();
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    expect(last).toHaveFocus();
+  });
+
   it('sets initial focus, wraps Tab in both directions, and restores the opener', async () => {
     const opener = document.createElement('button');
     document.body.appendChild(opener);

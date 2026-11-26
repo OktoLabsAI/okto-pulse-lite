@@ -187,6 +187,13 @@ describe('SpecsPanel grouping modes', () => {
     expect(screen.getByText('Spec without parent')).toBeInTheDocument();
   });
 
+  it('exposes the Spec title as a keyboard-operable control within the heading', async () => {
+    render(<SpecsPanel boardId="board-1" />);
+    const title = await screen.findByRole('button', { name: 'Spec without parent' });
+    expect(title).toHaveAttribute('type', 'button');
+    expect(screen.getByRole('heading', { name: 'Spec without parent', level: 3 })).toContainElement(title);
+  });
+
   it('discovers a new Spec after a collection revision without resetting grouping or filters', async () => {
     render(<SpecsPanel boardId="board-1" />);
     await screen.findByText('Spec with refinement');

@@ -235,6 +235,28 @@ describe('SpecModal Activity tab', () => {
     expect(apiMock.updateSpec).not.toHaveBeenCalled();
   });
 
+  it('contains keyboard focus and returns it to the control that opened the Spec', async () => {
+    const opener = document.createElement('button');
+    document.body.appendChild(opener);
+    opener.focus();
+    const view = render(<SpecModal specId={spec.id} boardId={spec.board_id} onClose={vi.fn()} onChanged={vi.fn()} />);
+    try {
+      const dialog = await screen.findByRole('dialog', { name: spec.title });
+      await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Close spec' })).toHaveFocus());
+      const first = within(dialog).getByTitle('Open lineage graph');
+      const last = within(dialog).getByRole('button', { name: 'Close' });
+      first.focus();
+      fireEvent.keyDown(first, { key: 'Tab', shiftKey: true });
+      expect(last).toHaveFocus();
+      fireEvent.keyDown(last, { key: 'Tab' });
+      expect(first).toHaveFocus();
+      view.unmount();
+      expect(opener).toHaveFocus();
+    } finally {
+      opener.remove();
+    }
+  });
+
   it('edits the scenario method through the scoped writer without replacing the scenario list', async () => {
     const scenario: TestScenario = { id: 'ts-method', title: 'Observe the condition', given: 'G', when: 'W', then: 'T', scenario_type: 'manual', status: 'ready', notes: null, linked_criteria: [], linked_task_ids: [] };
     apiMock.getSpec.mockResolvedValueOnce({ ...spec, status: 'draft', test_scenarios: [scenario] }).mockResolvedValue({ ...spec, status: 'draft', version: spec.version + 1, test_scenarios: [{ ...scenario, verification_method: 'automated_test' }] });

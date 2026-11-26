@@ -142,6 +142,7 @@ import {
 import { ResourceGateDisclosure } from '@/components/resources/ResourceGateDisclosure';
 import { SpecKnowledgeResources } from './SpecKnowledgeResources';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useOptionalModalStack } from '@/contexts/ModalStackContext';
 import { openContextualHelp } from '@/components/help';
 import {
@@ -1456,13 +1457,12 @@ export function SpecModal({
   const currentSpecId = useRef(specId);
   currentSpecId.current = specId;
   const [activeTab, setActiveTab] = useState<ModalTab>(initialTab ?? 'details');
-  const nativeReferenceRoot = useRef<HTMLDivElement>(null);
+  const { dialogRef: nativeReferenceRoot, onKeyDown: trapFocus } = useDialogFocusTrap(
+    !loading && Boolean(spec),
+    '[aria-label="Close spec"]',
+  );
   const [readinessReference, setReadinessReference] = useState(focusReadinessRef);
   useNativeReferenceFocus(nativeReferenceRoot, readinessReference, `${specId}:${loading}:${activeTab}`);
-  useEffect(() => {
-    const origin = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    return () => { if (origin?.isConnected) origin.focus(); };
-  }, [specId]);
   const [resourceTab, setResourceTab] =
     useState<ResourceSubTab>('mockups');
   const [referenceTab, setReferenceTab] =
@@ -2227,6 +2227,8 @@ export function SpecModal({
         ref={nativeReferenceRoot}
         aria-modal="true"
         aria-labelledby={`spec-${spec.id}-title`}
+        tabIndex={-1}
+        onKeyDown={trapFocus}
         className={`bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full ${expanded ? 'max-w-[95vw] h-[95vh]' : 'max-w-3xl h-[90vh]'} flex flex-col`}
       >
         {/* Header */}

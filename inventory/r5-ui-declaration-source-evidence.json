@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 44,
-  "checked_declarations": 850,
+  "checked_files": 47,
+  "checked_declarations": 860,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -447,7 +447,7 @@
     },
     "frontend/src/components/specs/SpecModal.tsx": {
       "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
-      "candidate_blob": "da6b66299cd4ee6e1f0c60b2f1ac45f8d848608e",
+      "candidate_blob": "136c63fb29e1643656a5913bd32d6ac4f5228c95",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": "7d53729e2ed416a36ad6ba5e255c36fa29fc31a7407d5c7b2eb052eb76525228",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": "93fd710958d94edbef3d530c0b280931293f9a65dbfa3a9b822927af65b00e43",
@@ -479,9 +479,23 @@
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#PolicyCheckPresentation::201": "969f596721b7ee4eec4817f18813560435933b15a9d311233497a4af416210a9"
       }
     },
+    "frontend/src/components/specs/SpecsPanel.tsx": {
+      "baseline_blob": "644194f848a0f00acf6b35ba1fd9d2a684d44d03",
+      "candidate_blob": "8eec82afefe04fea60fe6199d16f450170af827a",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanelProps::43": "0cc5fe00091c41570f7b04d7b43f1dfab6ff50a7cdfb878ae09e622e52b98fb2",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecGroupMode::47": "cfcd561f9b49c5859afa4edbbbe4e6f1d34a3cda784ea3a22d3ba4fa185509ec",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_OPTIONS::49": "a6bc9ae9206f25da39dd0c6f4f3e99721ca468da5be6fb7256d2f83370faf988",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#DEFAULT_SPEC_GROUP_MODE::56": "f2dad7335dd2e8191cbfff991d1297c356f638536104e7656244b39a9fbab850",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_MODE_STORAGE_PREFIX::57": "c81ed5834a6e62aadeb32fdbc3d3c4bb5475f54f7f35425bc4902b5e17f6d697",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_MODE_VALUES::58": "dfa80ce7c7c41e9517c86d1958f12dfa5d5656be1173f420bb6fc8535b63db3f",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_ICON::91": "e94357ef2fd62aa14bf2db155dd5c314cfd4eb2c30485b543100feacf80b37af",
+        "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_COLORS::101": "466d3b72ca6ba1223266695b3f2c3b0e1252d60f0e02ee189142aa4876ccc3b9"
+      }
+    },
     "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
       "baseline_blob": "4c3c43675ed0bbe0dc32c79773bbc3208b4944c6",
-      "candidate_blob": "08c5baa6a92db7ad120f1268431cec85e9aa8bfe",
+      "candidate_blob": "4b96f0385b9821b8568fb743af02d130531b277b",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": "13763a4c4b3b9f6a5e430363e10947b0ad041fea0903d99e70c3fdeb616b650d"
       }
@@ -530,6 +544,20 @@
       "declarations": {
         "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineageQuery:LineageQuery:1": "de00924f6cd6888486ac9541c46f1a64c1550d276ba8810644af587cb926df60",
         "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#SourceLineageResponse:SourceLineageResponse:9": "7d1f67b4ca33ff01f00400c7a9ecccd1980f015b9fd59c091d7fde6a64b6f03d"
+      }
+    },
+    "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {
+      "baseline_blob": "8e2218a9877aacd01b92a0cfefd3df04c99a5cf4",
+      "candidate_blob": "bdeeaaeb0735d5aa89b128e66dd2f0f9b6bf3ba8",
+      "declarations": {
+        "ui_components:community:frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx#TrappedDialog::6": "e7118045615e6f5e37ad96c75115d3f4037fd5493815ed43acba16d9a924741d"
+      }
+    },
+    "frontend/src/hooks/useDialogFocusTrap.ts": {
+      "baseline_blob": "9d26fbdbf42e5cdfdc2762e00fd99e202eab28ee",
+      "candidate_blob": "b6dac5fc0deef9ea58c8421ab8857948b7381a56",
+      "declarations": {
+        "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#DialogFocusTrap:DialogFocusTrap:27": "d33911e699f210ac72128872d476e81486905fb042f65f6b105e14c8113e0bd8"
       }
     },
     "frontend/src/services/api.ts": {

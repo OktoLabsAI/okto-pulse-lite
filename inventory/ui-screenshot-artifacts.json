@@ -973,6 +973,10 @@
     "output/playwright/r5-board-gate-explanations": [
       "output/playwright/r5-board-gate-explanations/off.png",
       "output/playwright/r5-board-gate-explanations/required.png"
+    ],
+    "output/playwright/r5-spec-keyboard": [
+      "output/playwright/r5-spec-keyboard/desktop-dialog.png",
+      "output/playwright/r5-spec-keyboard/mobile-restored-focus.png"
     ]
   },
   "screenshots": {
@@ -4815,6 +4819,16 @@
       "sha256": "b3457291fbe2cd9ee2654ad7a0735ddf1577eae14efd5ca5e9e1a5de94c1c8fb",
       "width": 654,
       "height": 167
+    },
+    "output/playwright/r5-spec-keyboard/desktop-dialog.png": {
+      "sha256": "7f4fa3524fea8a5a36100e5e60ef0855d1e29a4afdd3aec181ff148b68a7ef56",
+      "width": 768,
+      "height": 810
+    },
+    "output/playwright/r5-spec-keyboard/mobile-restored-focus.png": {
+      "sha256": "a9c148dafa7dbf76aa87b550ed53448156c99358a02139ede64c3d3c8843c034",
+      "width": 358,
+      "height": 143
     }
   }
 }
