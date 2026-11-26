@@ -1,0 +1,248 @@
+{
+  "candidate": "5178ce1e72a9080087711325336437bae62508e5",
+  "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "scope": "Knowledge Graph Help and Global Discovery guidance, with native storage and transport behavior preserved.",
+  "release_artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "63501008f36343b8400710865df8ec9011fe85299b656ea627953259c588035c",
+    "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "comparison_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/card-create-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "e28b6068629e57b9f4fdf5b01b84f859defa26b8135c72db60a23335ef85d9b1"
+  },
+  "frontend_replay": {
+    "previous": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/before.xml",
+        "sha256": "c37a188ac6f1e8056987168b46887e2745b7cdef1d044f0935d83fa37623c99f"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/before.log",
+        "sha256": "43da8719830d6c93a5e2108cf3af5ac02be9791e585e15649fb293e9b03758e6"
+      },
+      "counts": {
+        "passed": 21,
+        "failure": 5
+      },
+      "files": 2
+    },
+    "first_focused": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/focused.xml",
+        "sha256": "350fba3c41f2e34c1b8b2ab517549852b111ca5df6d34ab5b4eccc2a8fea08ba"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/focused.log",
+        "sha256": "0f88be0035fc4c97e8c387bd8c8ab42516077a7f6ab088ee62829504367afd90"
+      },
+      "counts": {
+        "passed": 26,
+        "failure": 1
+      },
+      "files": 3
+    },
+    "focused_retry": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/focused-replay.xml",
+        "sha256": "cc7054048c203b00fae5d4adb631cd6026b313be1ddc4cc16f0359fb3fc0e1b4"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/focused-replay.log",
+        "sha256": "443f8824eb83c81373b4d99f2d357831170b5daed64c8e208894294f3ea1a37f"
+      },
+      "counts": {
+        "passed": 27
+      },
+      "files": 3
+    },
+    "full_suite": {
+      "status": "running"
+    },
+    "initial_timeout": "A separate Resource Gate Help test reached its five-second limit. The focused replay used a 20-second timeout."
+  },
+  "installed_protocol": {
+    "tools": [
+      "pulse_card_save",
+      "pulse_criterion_save",
+      "pulse_decision_save",
+      "pulse_discovery_save",
+      "pulse_knowledge_propose",
+      "pulse_knowledge_search",
+      "pulse_list",
+      "pulse_message_post",
+      "pulse_next",
+      "pulse_project_save",
+      "pulse_read",
+      "pulse_relation_save",
+      "pulse_report_progress",
+      "pulse_requirement_save",
+      "pulse_resource_save",
+      "pulse_retire",
+      "pulse_scenario_save",
+      "pulse_spec_save",
+      "pulse_transition"
+    ],
+    "resources": [
+      "pulse-lite://guides/bootstrap",
+      "pulse-lite://guides/discovery",
+      "pulse-lite://guides/execution",
+      "pulse-lite://guides/knowledge",
+      "pulse-lite://guides/progress",
+      "pulse-lite://guides/project-resources",
+      "pulse-lite://guides/recovery",
+      "pulse-lite://guides/specification"
+    ],
+    "matching_previous_catalog": true,
+    "openapi_operations": {
+      "/api/v1/kg/global/search": "get",
+      "/api/v1/kg/query/global": "post",
+      "/api/v1/kg/boards/{board_id}/consolidation/sessions": "post",
+      "/api/v1/kg/boards/{board_id}/cognitive-pending/items": "get",
+      "/api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}": "patch",
+      "/api/v1/kg/health/profile": "get"
+    },
+    "candidate": {
+      "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/browser-candidate-transport/transport.json",
+      "sha256": "2396dccab44cf1ebc8ca81c7f54f83dbae1cfb41e6fbdfb2c7c5c89bc30873a2"
+    },
+    "previous": {
+      "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/browser-before-transport/transport.json",
+      "sha256": "1fe6de0d18152d94ffdce9a1a45979dc50e36bbc396b00b07d71cd27a30ce466"
+    }
+  },
+  "browser": {
+    "existing_home_used": false,
+    "previous": [
+      {
+        "width": 1440,
+        "legacyToolCount": true,
+        "canonicalMcp": false,
+        "proposalMcp": false,
+        "ledgerRest": false,
+        "nativeSearchStatus": 200,
+        "nativeSearchLayer": "canonical",
+        "operationLabel": "Tool executed",
+        "nativeSearchGuidance": false,
+        "canonicalMcpQualification": false,
+        "legacyMcpEquivalent": true
+      },
+      {
+        "width": 390,
+        "legacyToolCount": true,
+        "canonicalMcp": false,
+        "proposalMcp": false,
+        "ledgerRest": false,
+        "nativeSearchStatus": 200,
+        "nativeSearchLayer": "canonical",
+        "operationLabel": "Tool executed",
+        "nativeSearchGuidance": false,
+        "canonicalMcpQualification": false,
+        "legacyMcpEquivalent": true
+      }
+    ],
+    "candidate": [
+      {
+        "width": 1440,
+        "legacyToolCount": false,
+        "canonicalMcp": true,
+        "proposalMcp": true,
+        "ledgerRest": true,
+        "nativeSearchStatus": 200,
+        "nativeSearchLayer": "canonical",
+        "operationLabel": "Application operation executed",
+        "nativeSearchGuidance": true,
+        "canonicalMcpQualification": true,
+        "legacyMcpEquivalent": false
+      },
+      {
+        "width": 390,
+        "legacyToolCount": false,
+        "canonicalMcp": true,
+        "proposalMcp": true,
+        "ledgerRest": true,
+        "nativeSearchStatus": 200,
+        "nativeSearchLayer": "canonical",
+        "operationLabel": "Application operation executed",
+        "nativeSearchGuidance": true,
+        "canonicalMcpQualification": true,
+        "legacyMcpEquivalent": false
+      }
+    ],
+    "logs": {
+      "previous": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/browser-before-reused/verify.log",
+        "sha256": "512b894a6008db40c1671449569756ffaa123c3e6d106e8df6f5c0a614d38ba4"
+      },
+      "candidate": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/browser-candidate/verify.log",
+        "sha256": "a76affdc821002d1ededb703f02e0489b1d42419df18bd427d82b3f39d1367bb"
+      }
+    },
+    "observations": "Canonical search and saved Board blockers ran against the installed REST API. A synthetic Working-layer row supplied a predictable non-empty result for the guidance snapshots.",
+    "recovery": "The previous wheel finished starting after the initial driver timeout. The browser used the same live server. The candidate emitted both browser observations before its Playwright close command timed out. A transport pass against the same live process captured its catalog and served asset digests."
+  },
+  "source_artifact_comparison": {
+    "report": "inventory/r5-knowledge-mcp-guidance-verification.json",
+    "embedded_frontend_git_tree": "b9377494934edc99cf4b67b6ecec962d1bd9c390",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+    "previous_wheel_sha256": "e28b6068629e57b9f4fdf5b01b84f859defa26b8135c72db60a23335ef85d9b1"
+  },
+  "retained_declarations": {
+    "files": 60,
+    "named_declarations": 917,
+    "modules": 4,
+    "classified_absences": 22,
+    "source": "inventory/r5-ui-declaration-source-evidence.json"
+  },
+  "screenshots": {
+    "output/playwright/r5-knowledge-mcp-guidance/before/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "764b251c7594be95812f03bb62e3b6f90e491da82aa191f198d0716621cbe2be"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "bdda2599529573696f4b8a4a0ef1f9dc3b81296ee50757f04317e6978802e831"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/discovery-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "eb18419ae6ad11a2379d6672c8a57cb0fe5dffe31e36870a2dccc7aebb846189"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/discovery-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "f9bc442f7a13cbd7905a5d61e41ec81901ad3a0c452a4f39ce273616f55bab37"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "e82ab8ad503cf61b8826bc6f8a2c39aede7a22d726c1e14744d18c67c14c9b39"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "7ccb15e88dcbf12d4fc42d12c48d5ce7eb4082deeb1f18d5a2360a190484caa5"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "653063d8056dc2e78261b1b3faa35c28cd385616d51c4ba81a44baebfa85a009"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "c7783d19b26b4e3314d43db5b30519c7eaac85869a50275c462f5b285098da2d"
+    }
+  }
+}

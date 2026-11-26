@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 791 PNGs referenced by the 112 screenshot links in
+The Git tree contains all 799 PNGs referenced by the 113 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -811,3 +811,15 @@ limit. The REST API returned 201 for all eight Cards and returned their
 saved fields on readback.
 [Desktop and mobile captures](output/playwright/r5-card-creation-keyboard) ·
 [Installed verification](inventory/r5-card-creation-keyboard-verification.json).
+
+### Knowledge Graph agent guidance
+
+The paired installed browser captures at 1,440 and 390 px show the
+Knowledge Graph Help topic and the Global Discovery result panel. The
+Help topic names the two public Knowledge tools and the native REST
+routes. Global Discovery names its search route and identifies the MCP
+option for canonical knowledge. The saved query still displays its
+application operation identity. The Working-layer example uses a
+controlled result row.
+[Desktop and mobile captures](output/playwright/r5-knowledge-mcp-guidance) ·
+[Installed verification](inventory/r5-knowledge-mcp-guidance-verification.json).

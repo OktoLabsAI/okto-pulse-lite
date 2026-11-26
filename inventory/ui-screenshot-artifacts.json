@@ -1016,6 +1016,16 @@
     "output/playwright/r5-card-creation-keyboard": [
       "output/playwright/r5-card-creation-keyboard/card-create-1440.png",
       "output/playwright/r5-card-creation-keyboard/card-create-390.png"
+    ],
+    "output/playwright/r5-knowledge-mcp-guidance": [
+      "output/playwright/r5-knowledge-mcp-guidance/before/help-1440.png",
+      "output/playwright/r5-knowledge-mcp-guidance/before/help-390.png",
+      "output/playwright/r5-knowledge-mcp-guidance/before/discovery-1440.png",
+      "output/playwright/r5-knowledge-mcp-guidance/before/discovery-390.png",
+      "output/playwright/r5-knowledge-mcp-guidance/lite/help-1440.png",
+      "output/playwright/r5-knowledge-mcp-guidance/lite/help-390.png",
+      "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-1440.png",
+      "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-390.png"
     ]
   },
   "screenshots": {
@@ -4973,6 +4983,46 @@
       "width": 390,
       "height": 844,
       "sha256": "6cb3b40e79c1ad0e76a0b0515dd17de9d6926c5d0b4a4c81c42865ede497f730"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "764b251c7594be95812f03bb62e3b6f90e491da82aa191f198d0716621cbe2be"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "bdda2599529573696f4b8a4a0ef1f9dc3b81296ee50757f04317e6978802e831"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/discovery-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "eb18419ae6ad11a2379d6672c8a57cb0fe5dffe31e36870a2dccc7aebb846189"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/before/discovery-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "f9bc442f7a13cbd7905a5d61e41ec81901ad3a0c452a4f39ce273616f55bab37"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "e82ab8ad503cf61b8826bc6f8a2c39aede7a22d726c1e14744d18c67c14c9b39"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "7ccb15e88dcbf12d4fc42d12c48d5ce7eb4082deeb1f18d5a2360a190484caa5"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "653063d8056dc2e78261b1b3faa35c28cd385616d51c4ba81a44baebfa85a009"
+    },
+    "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "c7783d19b26b4e3314d43db5b30519c7eaac85869a50275c462f5b285098da2d"
     }
   }
 }

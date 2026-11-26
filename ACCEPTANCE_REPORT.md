@@ -5066,3 +5066,27 @@ payload members for byte equality. The HTTP replay covered 79 manifest
 assets and verified 27 diagram modules. A16 and A62 remain partial for
 their wider acceptance scopes.
 [New Card verification](inventory/r5-card-creation-keyboard-verification.json).
+
+### Knowledge Graph Help and Global Discovery transport guidance
+
+The previous wheel advertised more than 25 MCP tools in the Knowledge
+Graph Help and identified a native operation as the Global Discovery MCP
+equivalent. The current wheel documents the available Lite tools and
+retained REST paths. At both viewport sizes, Chromium used the native
+REST search route and ran the saved Board blockers query. A controlled
+Working-layer row exercised the populated result panel.
+
+Both wheels returned the same 19 tools, eight resources, and six
+documented REST operations in the installed protocol checks. The
+package replay verified 79 served assets. The 1,406 non-frontend
+payload entries matched the previous wheel. The declaration audit
+found no changes among 917 retained frontend declarations in 60 files.
+
+Five assertions failed on the previous frontend. The first candidate
+test run hit a five-second timeout in a separate Resource Gate Help
+case. All 27 focused tests passed with the 20-second timeout. The
+browser reused the previous server after its startup took longer
+than the driver allowed. A separate transport check confirmed the
+candidate after the browser returned its results and closing the
+test browser timed out.
+[Knowledge Graph guidance evidence](inventory/r5-knowledge-mcp-guidance-verification.json).
