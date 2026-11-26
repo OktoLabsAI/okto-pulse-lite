@@ -75,6 +75,12 @@ definitions. The schema fingerprint matches the earlier disposable database
 probe. [Relational catalog](inventory/baseline-relational-domain.json) ·
 [Installed comparison](inventory/r5-relational-domain-verification.json).
 
+The native graph contract records the ordered node and relationship names,
+directed endpoint pairs, schema metadata and typed query vocabulary from
+the pinned Core. The installed replay preserves each definition and the
+resolver decisions for the full endpoint matrix.
+[Graph contract inventory](inventory/r5-current-graph-domain-contract.json).
+
 The gate matrix maps all 17 Spec planning components to their source and
 evidence. Spec validation, decomposition and Checklist use the existing
 contract rows. Requirement Lint, Policy Compliance, Architecture and resource

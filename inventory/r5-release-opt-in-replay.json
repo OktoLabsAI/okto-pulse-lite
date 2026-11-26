@@ -389,6 +389,249 @@
         "sha256": "d15272eb834163b9f3502987970031fabadf71414e6dac9c80e39fbc5b020f2c",
         "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R9AcknowledgementAcceptance/terminal.json"
       }
+    },
+    "R8ReproducibilityAcceptance": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "selector": "R8ReproducibilityAcceptance.test_complete_results_and_bounded_operational_logs",
+      "exit_code": 0,
+      "seconds": 1223.98,
+      "log_sha256": "2e32c28932ba1896bcb5896688d2b42ea118d68feb040468a4152ee1eab34711",
+      "diagnostic_states": [
+        "passed"
+      ],
+      "summaries": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8ReproducibilityAcceptance/pulse-r8-acceptance-artifacts-z1gqux5z/summary.json",
+          "sha256": "2e6438422528db8e158ba71d988223f4cde6b13f098bd5bfc8504f74c63f72a9"
+        }
+      ],
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8ReproducibilityAcceptance/terminal.json",
+        "sha256": "15a4e9d4991342d22f49ed585728e23cdd2538ff46fac35e37088a237e26bdcd"
+      },
+      "stage_counts": {
+        "population": 1,
+        "events": 1,
+        "faults": 16,
+        "commit-fence": 8,
+        "logs": 9
+      },
+      "passed_distinct_stage_cases": 35
+    }
+  },
+  "standard_suite_latest_checkpoint": {
+    "core": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/core/manifest.json",
+        "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
+      },
+      "standard_cases_selected": 15839,
+      "total_groups": 52,
+      "completed_groups": 19,
+      "completed_results": {
+        "passed": 5824,
+        "skipped": 2,
+        "error": 1
+      },
+      "groups": {
+        "001": {
+          "expected": 320,
+          "counts": {
+            "passed": 320
+          },
+          "junit_sha256": "2518dc0fda77901cb4c0bbd7c14f7563a81d21e9e10f2f5f9868289f1ebfc48e"
+        },
+        "002": {
+          "expected": 320,
+          "counts": {
+            "passed": 319,
+            "skipped": 1
+          },
+          "junit_sha256": "3590798f68e0438f84711d459b6dfee2f7fb19b9c939b5885e49cb383da9c644"
+        },
+        "003": {
+          "expected": 318,
+          "counts": {
+            "passed": 318
+          },
+          "junit_sha256": "132668da742c6b05a29c0e7fb5dd7dc6268ad707727ad652aa55340af8a9f16c"
+        },
+        "004": {
+          "expected": 315,
+          "counts": {
+            "passed": 315
+          },
+          "junit_sha256": "0eefd97ea858761c955b2891a4031ce8e8effa16d379d9eadd7c74aa0d8f3ace"
+        },
+        "005": {
+          "expected": 296,
+          "counts": {
+            "passed": 296
+          },
+          "junit_sha256": "49ff54c9d78235980fa79e8d68556eec461f9c81db4aeb886a6fdc1ec1aae9ff"
+        },
+        "006": {
+          "expected": 319,
+          "counts": {
+            "passed": 319
+          },
+          "junit_sha256": "291b089d895a483b0785ceab7b2780fa648df4eccc0197a6c17b84745f5f7d90"
+        },
+        "007": {
+          "expected": 292,
+          "counts": {
+            "passed": 292
+          },
+          "junit_sha256": "31663ea0b02058a64288b4db2c72fe55ab7476a825ab88f023e89fadf432adfb"
+        },
+        "008": {
+          "expected": 305,
+          "counts": {
+            "passed": 305
+          },
+          "junit_sha256": "433ebff5fb212872114fe00ce9548ce0e838cda47742d8249e5ec89e8c70eb96"
+        },
+        "009": {
+          "expected": 315,
+          "counts": {
+            "passed": 315
+          },
+          "junit_sha256": "15c02743d652bfeb82eab8a62035f5c2531b521e02ba45d114fcd4928dbaa402"
+        },
+        "010": {
+          "expected": 314,
+          "counts": {
+            "passed": 314
+          },
+          "junit_sha256": "44e77a137b9023d532caa6cd9a530105900ebd387d11b4ceaf81bd36cb460868"
+        },
+        "011": {
+          "expected": 319,
+          "counts": {
+            "passed": 319
+          },
+          "junit_sha256": "3bd1c9b1e04f6fa3666c1623d887c824e14c180515d6ecde3fd9331ce5821def"
+        },
+        "012": {
+          "expected": 282,
+          "counts": {
+            "passed": 282
+          },
+          "junit_sha256": "9345e32fa8c104d41925a9b3a273d8dfd721e1dd68023bb78a54a6a690305431"
+        },
+        "013": {
+          "expected": 312,
+          "counts": {
+            "passed": 312
+          },
+          "junit_sha256": "13ff69885b38ef0bc8ef448b67e518867ee7bf3be2702b753df8f0f4047003ef"
+        },
+        "014": {
+          "expected": 293,
+          "counts": {
+            "passed": 293
+          },
+          "junit_sha256": "93b516ec6c43f46f2e7758b2672f670e6d54832e931db84bcbabd09bffdeb311"
+        },
+        "015": {
+          "expected": 320,
+          "counts": {
+            "passed": 320
+          },
+          "junit_sha256": "9a151c1770f09e88761ddfd915d21d8e6a0cbb19249d4de972675e5bacfa023a"
+        },
+        "016": {
+          "expected": 303,
+          "counts": {
+            "passed": 303
+          },
+          "junit_sha256": "6b6aab79b43e7b4b1105718e0e375aca1de75e37779f64286cc12cbf6be1573b"
+        },
+        "017": {
+          "expected": 309,
+          "counts": {
+            "passed": 307,
+            "error": 1,
+            "skipped": 1
+          },
+          "junit_sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+        },
+        "018": {
+          "expected": 304,
+          "counts": {
+            "passed": 304
+          },
+          "junit_sha256": "25bdd694940adc6198c594f2b0ee37ebeebbf234adbffaccf60afa11264e9c8a"
+        },
+        "019": {
+          "expected": 271,
+          "counts": {
+            "passed": 271
+          },
+          "junit_sha256": "d55fd778a78fba388b64d1c6085d66627d082c0a37e6dcb97d435e31fa0234e0"
+        }
+      }
+    },
+    "community": {
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/community/manifest.json",
+        "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
+      },
+      "standard_cases_selected": 7962,
+      "total_groups": 26,
+      "completed_groups": 6,
+      "completed_results": {
+        "passed": 1862,
+        "failure": 2,
+        "skipped": 1
+      },
+      "groups": {
+        "001": {
+          "expected": 314,
+          "counts": {
+            "passed": 313,
+            "failure": 1
+          },
+          "junit_sha256": "f759bace0644b0afb9c52d15626bde6faabbc61b759fa74894e1ef81eaa6a0a7"
+        },
+        "002": {
+          "expected": 305,
+          "counts": {
+            "passed": 305
+          },
+          "junit_sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "003": {
+          "expected": 318,
+          "counts": {
+            "passed": 318
+          },
+          "junit_sha256": "f22bce844cf5abf5adfe33148aab8b3d638a11ef856633310287e7026ed30e8c"
+        },
+        "004": {
+          "expected": 304,
+          "counts": {
+            "passed": 303,
+            "failure": 1
+          },
+          "junit_sha256": "ee8aeddff570001c8f21b2bc329fdf502ba3de48fe8893309dcc70a40d64e60e"
+        },
+        "005": {
+          "expected": 308,
+          "counts": {
+            "passed": 307,
+            "skipped": 1
+          },
+          "junit_sha256": "df56e2a932e357d0de96fb7d95663a702b99f4afa7cb4415b4cec8761d1fab1a"
+        },
+        "006": {
+          "expected": 316,
+          "counts": {
+            "passed": 316
+          },
+          "junit_sha256": "333b5596714a9dd0ba60a03a3719a67e6d748f23cafa0cc330a41c514cc7fc01"
+        }
+      }
     }
   }
 }

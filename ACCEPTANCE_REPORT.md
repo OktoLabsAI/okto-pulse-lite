@@ -4922,8 +4922,9 @@ The frozen Community suite's fourth group flagged a missing paired Core
 path in the Card status scenario. SC18 passed after pointing the runner to
 the relocated Core in the same candidate checkout. The native digest
 population and acknowledgement methods also passed, including all 16
-fault variants and eight commit-fence cases. The combined digest method and
-the remaining standard suite groups are still running.
+fault variants and eight commit-fence cases. The combined digest method
+passed all 35 cases across five stages, including nine operational log
+checks. The remaining standard suite groups are still running.
 [Scenario and digest evidence](inventory/r5-release-opt-in-replay.json).
 
 ### Agents keyboard navigation
@@ -4931,7 +4932,8 @@ the remaining standard suite groups are still running.
 The control test opened Agents from the Header and found no named dialog.
 The corrected modal uses the shared focus trap and returns focus to the
 Header menu after Escape. All 60 focused frontend tests passed, including
-the credential and Board Access cases.
+the credential and Board Access cases. The complete frontend run passed
+all 3,143 tests across 308 files.
 
 Chromium exercised the exact installed wheel at 1,440 and 390 px. It opened
 Agents with Enter, checked the initial focus and both Tab boundaries,
@@ -4941,3 +4943,21 @@ matched the pinned definitions after import rebinding. The wheel comparison
 found 29 renamed build assets and byte-identical backend members. A62
 remains partial for the rest of the interface.
 [Agents keyboard evidence](inventory/r5-agents-keyboard-verification.json).
+
+### Native graph relationship contract
+
+The installed wheel matched the pinned Core's 11 node types, 16 relationship
+names and 85 directed endpoint pairs. The runtime comparison checked 2,448
+resolver cases, including missing hints and unknown relationship names.
+`precedes` retained the four Entity and Bug combinations. The cognitive
+`depends_on` relation retained its separate Decision-to-Decision endpoints.
+All 60 focused tests passed across dependency persistence and projection,
+physical Grafx layouts, related-context filters and native Spec relation
+parity.
+
+The current source audit replayed 1,280 pinned Python declarations and
+found zero unreviewed KEEP changes in its scope. The only stale comparison
+entry was the Git blob and line for the already classified Spec planning
+reader. A02 and A04 remain partial for their wider acceptance scopes.
+[Graph contract evidence](inventory/r5-current-graph-domain-contract.json) ·
+[Declaration comparison](inventory/r5-pinned-declaration-results.csv).

@@ -99,5 +99,23 @@
       "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/browser-board/verify.log",
       "sha256": "e0ae26eb880d3dded5b37c9e7fd81987ecf0acebe2bdca6a23c1d00ca32a13b6"
     }
+  },
+  "full_frontend": {
+    "test_files": 308,
+    "counts": {
+      "passed": 3143,
+      "failures": 0,
+      "skipped": 0
+    },
+    "max_workers": 2,
+    "test_timeout_ms": 15000,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/frontend-full.xml",
+      "sha256": "73008bd40e4465ea8b8d7d28c105ef91d65f665630fc50bdfe0340552c6fb8b2"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/agents-keyboard/frontend-full.log",
+      "sha256": "c04d1701d468b55b9d3b7e8fe464d8c42f893bfc23cae9b14781031a51c6a3bd"
+    }
   }
 }

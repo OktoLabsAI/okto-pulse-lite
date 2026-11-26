@@ -6929,7 +6929,8 @@
     "architecture:core:src/okto_pulse/core/domain/kg_ontology.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/domain/knowledge_fingerprint.py": {
@@ -8363,7 +8364,8 @@
     "architecture:core:src/okto_pulse/core/kg/query_contract.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/kg/query_response_budget.py": {
@@ -8573,7 +8575,8 @@
     "architecture:core:src/okto_pulse/core/kg/schema_contract.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/kg/schema_import_classification_gate.py": {
@@ -22019,7 +22022,8 @@
     "domain:core:src/okto_pulse/core/kg/query_contract.py#CognitiveOutcomeType": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-pinned-declaration-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "domain:core:src/okto_pulse/core/kg/query_rewrite/decompose.py#DecomposeRewriter": {
@@ -22829,13 +22833,15 @@
     "domain:core:src/okto_pulse/core/kg/schema_contract.py#relationship_endpoint_pairs": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "domain:core:src/okto_pulse/core/kg/schema_contract.py#resolve_relationship_endpoint_pair": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "domain:core:src/okto_pulse/core/kg/schema_import_classification_gate.py#ALLOWLIST_MIGRATION_CLI@17": {
@@ -48873,7 +48879,8 @@
     "files:core:src/okto_pulse/core/domain/kg_ontology.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "files:core:src/okto_pulse/core/domain/knowledge_fingerprint.py": {
@@ -50313,7 +50320,8 @@
     "files:core:src/okto_pulse/core/kg/query_contract.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "files:core:src/okto_pulse/core/kg/query_response_budget.py": {
@@ -50523,7 +50531,8 @@
     "files:core:src/okto_pulse/core/kg/schema_contract.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-current-graph-domain-contract.json"
       ]
     },
     "files:core:src/okto_pulse/core/kg/schema_import_classification_gate.py": {
