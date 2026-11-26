@@ -1,0 +1,44 @@
+<testsuites id="" name="" tests="20" failures="0" skipped="0" errors="0" time="43.443239999999996">
+<testsuite name="..\visual\r5-preservation.spec.ts" timestamp="2026-11-26T04:46:12.651Z" hostname="visual-regression" tests="20" failures="0" skipped="0" time="39.693" errors="0">
+<testcase name="desktop › stage order and navigation" classname="..\visual\r5-preservation.spec.ts" time="2.909">
+</testcase>
+<testcase name="desktop › keyboard theme toggle persists across reload" classname="..\visual\r5-preservation.spec.ts" time="2.025">
+</testcase>
+<testcase name="desktop › Agents preserves key setup and board access" classname="..\visual\r5-preservation.spec.ts" time="2.36">
+</testcase>
+<testcase name="desktop › header opens Board" classname="..\visual\r5-preservation.spec.ts" time="3.784">
+</testcase>
+<testcase name="desktop › header opens Guidelines" classname="..\visual\r5-preservation.spec.ts" time="1.344">
+</testcase>
+<testcase name="desktop › header opens Design System" classname="..\visual\r5-preservation.spec.ts" time="1.268">
+</testcase>
+<testcase name="desktop › header opens Knowledge Graph" classname="..\visual\r5-preservation.spec.ts" time="1.407">
+</testcase>
+<testcase name="desktop › header opens Analytics" classname="..\visual\r5-preservation.spec.ts" time="1.385">
+</testcase>
+<testcase name="desktop › header opens Help" classname="..\visual\r5-preservation.spec.ts" time="4.281">
+</testcase>
+<testcase name="desktop › header opens About" classname="..\visual\r5-preservation.spec.ts" time="1.829">
+</testcase>
+<testcase name="mobile › stage order and navigation" classname="..\visual\r5-preservation.spec.ts" time="2.52">
+</testcase>
+<testcase name="mobile › keyboard theme toggle persists across reload" classname="..\visual\r5-preservation.spec.ts" time="1.559">
+</testcase>
+<testcase name="mobile › Agents preserves key setup and board access" classname="..\visual\r5-preservation.spec.ts" time="1.448">
+</testcase>
+<testcase name="mobile › header opens Board" classname="..\visual\r5-preservation.spec.ts" time="2.358">
+</testcase>
+<testcase name="mobile › header opens Guidelines" classname="..\visual\r5-preservation.spec.ts" time="1.078">
+</testcase>
+<testcase name="mobile › header opens Design System" classname="..\visual\r5-preservation.spec.ts" time="1.065">
+</testcase>
+<testcase name="mobile › header opens Knowledge Graph" classname="..\visual\r5-preservation.spec.ts" time="1.379">
+</testcase>
+<testcase name="mobile › header opens Analytics" classname="..\visual\r5-preservation.spec.ts" time="1.23">
+</testcase>
+<testcase name="mobile › header opens Help" classname="..\visual\r5-preservation.spec.ts" time="2.682">
+</testcase>
+<testcase name="mobile › header opens About" classname="..\visual\r5-preservation.spec.ts" time="1.782">
+</testcase>
+</testsuite>
+</testsuites>

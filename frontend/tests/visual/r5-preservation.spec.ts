@@ -318,6 +318,9 @@ for (const [variant, viewport] of Object.entries(viewports)) {
         } else if (entry === 'Guidelines') {
           await expect(page.getByRole('heading', { name: /Guidelines/i }).first()).toBeVisible();
           await expect(page.getByText('No global guidelines yet', { exact: true })).toBeVisible();
+        } else if (entry === 'Design System') {
+          await expect(page.getByRole('heading', { name: 'Design System', exact: true })).toBeVisible();
+          await expect(page.getByText('No global Design Systems yet.', { exact: true })).toBeVisible();
         } else if (graphResponse) {
           const response = await graphResponse;
           expect(response.status()).toBe(200);

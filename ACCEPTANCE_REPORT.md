@@ -4488,3 +4488,13 @@ tree and the evidence paths for 58 Board settings and 23 gate contracts.
 The acceptance matrix still contains 82 passes, seven partial cases, two
 checkpoints and one pending case.
 [Current candidate audit](inventory/r5-current-candidate-audit.json).
+
+The current installed comparison verified the shipped Community and Lite
+bundles in light and dark modes, at 1440 × 1000 and 390 × 844. All 80
+primary and eight focused browser cases passed. It indexed 84 paired
+captures and eight additional Lite focus and scrolling captures. The
+settled Design System screenshots match pixel for pixel in each viewport.
+The mobile search field still extends past the visible panel in both
+editions. This comparison qualifies the covered states. Accessibility
+across the rest of the UI remains under review.
+[Current screenshot comparison](inventory/r5-installed-visual-comparison.json).

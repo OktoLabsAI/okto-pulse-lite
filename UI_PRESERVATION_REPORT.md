@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 489 PNGs referenced by the 96 screenshot links in
+The Git tree contains all 665 PNGs referenced by the 98 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -633,3 +633,18 @@ existing Board settings, Mermaid authoring, read-only historical guideline
 metrics, local Agent credentials, and Card and Spec delivery controls. The
 report links each declaration to the pinned source and the applicable tests.
 [UI declaration qualification](inventory/r5-remaining-ui-declaration-qualification.json).
+
+
+The current installed comparison ran all 80 combined Chromium cases against
+the Community tag and the exact Lite wheel in light and dark modes. It
+verified the bytes of all 77 tagged assets and 78 Lite assets served by the
+two local runtimes. There are 42 desktop pairs and 42 mobile pairs across
+the two themes, with 40 pixel-identical pairs. The focused Design System
+rerun added eight passing cases with the same settled catalog on both
+editions. It replaced the captures taken during the initial catalog load.
+The 390 px Design System images show the search control clipped in both
+editions. The largest other mobile differences occur where Analytics,
+Guidelines and Knowledge Graph controls fit the narrow layout in Lite.
+[Tagged captures](output/playwright/r5-installed-visual-current/baseline) ·
+[Lite captures](output/playwright/r5-installed-visual-current/lite) ·
+[Per-image comparison](inventory/r5-installed-visual-comparison.json).
