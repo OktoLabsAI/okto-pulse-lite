@@ -5317,3 +5317,21 @@ files and served all 79 assets. The registry replay
 preserved 464 REST registrations and 19 public MCP tools. A62 remains
 partial for the wider interface.
 [Knowledge Graph Help verification](inventory/r5-graph-help-keyboard-verification.json).
+
+### Graph controls resize and persistence
+
+Chromium reached the separator by Tab at 1440 × 1000. The divider
+exposed its preferred width and its relationship to the controls panel.
+Arrow keys changed the rendered width, Home and End enforced the 180
+and 520 px limits, and Enter restored the default 256 px. Reloading
+the installed app restored the keyboard-selected width. Both builds
+supported pointer resizing and double-click reset.
+
+At 390 × 844, collapse and expand transferred focus to the visible
+control and preserved the desktop width preference. A focused component
+case also verified persistence when the last mouse move and release
+arrived together. All 18 focused tests and all 3,153 frontend tests
+passed. The wheel matched 80 packaged frontend files and served 79 assets.
+The 464 REST registrations and 19 public MCP tools matched the preceding
+wheel. A62 remains partial for the wider interface.
+[Graph controls verification](inventory/r5-graph-sidebar-keyboard-verification.json).

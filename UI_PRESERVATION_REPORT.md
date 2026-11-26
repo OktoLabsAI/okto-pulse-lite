@@ -857,6 +857,20 @@ dialog width. The preceding installed build used 36% at that size.
 [Paired help captures](output/playwright/r5-graph-help-keyboard) ·
 [Installed verification](inventory/r5-graph-help-keyboard-verification.json).
 
+### Keyboard resizing in graph controls
+
+At 1440 × 1000 the separator receives visible focus by Tab. Left and
+Right adjust the width, Home and End reach the 180 and 520 px limits,
+and Enter restores 256 px. The rendered layout returned to the
+keyboard-selected width after reload. Both builds supported dragging
+and double-click reset.
+
+At 390 × 844 the stacked controls retain the desktop width preference.
+Focus moves to the matching button when the user collapses or expands
+the controls. The two captures at this size match byte for byte.
+[Paired controls captures](output/playwright/r5-graph-sidebar-keyboard) ·
+[Installed verification](inventory/r5-graph-sidebar-keyboard-verification.json).
+
 ### Knowledge Graph agent guidance
 
 The paired installed browser captures at 1,440 and 390 px show the
