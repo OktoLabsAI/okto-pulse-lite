@@ -5089,4 +5089,5 @@ browser reused the previous server after its startup took longer
 than the driver allowed. A separate transport check confirmed the
 candidate after the browser returned its results and closing the
 test browser timed out.
+The full frontend suite passed 3,149 tests in 308 files.
 [Knowledge Graph guidance evidence](inventory/r5-knowledge-mcp-guidance-verification.json).

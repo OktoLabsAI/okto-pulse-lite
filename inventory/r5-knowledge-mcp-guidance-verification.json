@@ -61,7 +61,20 @@
       "files": 3
     },
     "full_suite": {
-      "status": "running"
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/full.xml",
+        "sha256": "c800ceb7079591d20c30a5ed870e78ee502239a3230053ec8305d3ce85e7d788"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/full.log",
+        "sha256": "464071b0fd0f7098c59bca12c312eecd962ea2fc936d0f3b2fa881000617a540"
+      },
+      "counts": {
+        "passed": 3149
+      },
+      "files": 308,
+      "workers": 5,
+      "test_timeout_ms": 20000
     },
     "initial_timeout": "A separate Resource Gate Help test reached its five-second limit. The focused replay used a 20-second timeout."
   },
