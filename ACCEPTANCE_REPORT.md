@@ -4849,3 +4849,29 @@ Installed recovery is still being retested after correcting the isolated
 checkout's line endings and moving the fixture environment outside the
 source workspace. A68 remains partial and A92 remains pending.
 [Replay evidence](inventory/r5-release-cross-surface-replay.json).
+
+### Installed release and Delivery replay
+
+The release artifact test passed with the frozen Lite wheel and verified
+Grafx 0.0.8 in a fresh isolated environment installed offline. It checked
+wheel member identity, SQLite recovery after a crash and under concurrent
+initialization, five knowledge graph artifact families, init and restart,
+the authenticated project read, the Board graph, full backup restore and
+the public catalog of 19 tools and eight resources.
+
+Chromium ran the Delivery journey on the installed SPA. The JavaScript
+served by the runtime matched the wheel. The journey preserved four prior
+evidence records and added exactly one human test record under `local-user`.
+The disposable source fixture was byte-identical after the run. The browser
+case used a deterministic embedding stub.
+
+The PostgreSQL opt-in test passed against a disposable PostgreSQL 16.16
+container. It checked `REPEATABLE READ` before the first dependency query.
+The container was removed after the test.
+
+The standard suite snapshot recorded 3,432 Core passes and one skip in 11
+of 52 groups, and 618 Community passes and one failure in two of 26 groups.
+The Community failure was the import-count assertion with a passing recheck
+on the corrected documentation. A68 remains partial and A92 remains pending
+while the remaining groups and external installed recovery are qualified.
+[Release and browser evidence](inventory/r5-release-opt-in-replay.json).
