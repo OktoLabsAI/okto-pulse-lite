@@ -321,6 +321,24 @@ for (const [variant, viewport] of Object.entries(viewports)) {
         } else if (entry === 'Design System') {
           await expect(page.getByRole('heading', { name: 'Design System', exact: true })).toBeVisible();
           await expect(page.getByText('No global Design Systems yet.', { exact: true })).toBeVisible();
+          if (expectLiteHelp && variant === 'mobile') {
+            const panel = page.getByTestId('design-system-panel');
+            const search = panel.getByPlaceholder('Search', { exact: true });
+            for (const width of [320, viewport.width]) {
+              await page.setViewportSize({ ...viewport, width });
+              await expect.poll(() => search.evaluate(element => {
+                const { left, right, width } = element.getBoundingClientRect();
+                return width > 0 && left >= 0 && right <= window.innerWidth;
+              }), { message: `Design System search fits at ${width}px` }).toBe(true);
+            }
+            await panel.getByRole('button', { name: 'New design system', exact: true }).focus();
+            await page.keyboard.press('Tab');
+            await expect(search).toBeFocused();
+            await page.keyboard.type('Unmatched design system');
+            await expect(panel.getByText('No matching Design Systems', { exact: true })).toBeVisible();
+            await search.fill('');
+            await expect(panel.getByText('No global Design Systems yet.', { exact: true })).toBeVisible();
+          }
         } else if (graphResponse) {
           const response = await graphResponse;
           expect(response.status()).toBe(200);

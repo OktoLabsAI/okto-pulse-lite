@@ -2,7 +2,7 @@
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
   "checked_files": 44,
-  "checked_declarations": 851,
+  "checked_declarations": 850,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -128,11 +128,10 @@
     },
     "frontend/src/components/board/DesignSystemPanel.tsx": {
       "baseline_blob": "60d4610df284200c9e6ddc9ccc759f75f2213da0",
-      "candidate_blob": "09efbc8cfebb9e867ce353cdbe6dd55d92e605c5",
+      "candidate_blob": "bdeee57771acd23c33451b0bfd4e326f88e0fe5b",
       "declarations": {
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#Tab::35": "6dc3b41e9bbad9fdae1d3949bf3e401ab7b85ea6393a6f50e44c55d12f74936a",
-        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a",
-        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": "06982297128284bb3f4d07504c0036ad2b9e2a96e92fed6e90068ee8e257f5b9"
+        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a"
       }
     },
     "frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {

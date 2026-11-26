@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 761 PNGs referenced by the 100 screenshot links in
+The Git tree contains all 766 PNGs referenced by the 101 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -660,3 +660,14 @@ indicators.
 [Populated Community captures](output/playwright/r5-installed-populated-current/baseline) ·
 [Populated Lite captures](output/playwright/r5-installed-populated-current/lite) ·
 [Per-image comparison](inventory/r5-installed-visual-comparison.json).
+
+The installed Design System regression reproduced search clipping at 320 px
+on the preceding Lite wheel in both themes. On the corrected wheel, the
+same browser checks verified search width, keyboard focus and filtering at
+320 and 390 px. The desktop panels matched the preceding Lite wheel pixel
+for pixel in both themes. Chromium also exercised the populated catalog at
+320 px, saving a global default, associating the system with its board and
+editing its structured tokens before verifying the linked version in the
+native mockup preview.
+[Design System layout captures](output/playwright/r5-design-system-layout) ·
+[Wheel and browser evidence](inventory/r5-design-system-layout-verification.json).

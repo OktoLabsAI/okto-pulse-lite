@@ -4507,3 +4507,12 @@ partial and includes the clipped mobile Design System control.
 The overall matrix now records 84 passes, seven partial cases and one
 pending case.
 [Installed visual evidence](inventory/r5-installed-visual-comparison.json).
+
+The Design System search now fits at 320 and 390 px and responds to keyboard
+input in both themes. The corrected wheel passed the 40 visual cases and
+three installed Design System and mockup cases. The focused component
+suite passed 20 cases. The populated browser flow preserved the native
+default, board association, structured payload edit and versioned mockup
+consumption at the tested boundaries. The 1440 px captures match the
+preceding wheel in both themes. A62 stays partial for the remaining UI.
+[Design System verification](inventory/r5-design-system-layout-verification.json).

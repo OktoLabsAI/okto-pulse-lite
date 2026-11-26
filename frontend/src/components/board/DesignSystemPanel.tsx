@@ -474,7 +474,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40" data-testid="design-system-panel">
       <div className="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900">
-        <div className="flex shrink-0 items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-700">
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-gray-200 px-3 py-3 dark:border-gray-700 sm:flex-nowrap sm:gap-0 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2">
             <Palette size={20} className="text-blue-500" />
             <div>
@@ -482,7 +482,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
               <p className="text-xs text-gray-500 dark:text-gray-400">Catalog, board design system and assistant context</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap">
             <ImportExportButtons
               kind="design_systems"
               onExport={() => importExportRef.current.exportDesignSystems()}
@@ -511,9 +511,9 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
           </div>
         </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-[240px_minmax(0,1fr)]">
-          <aside className="border-r border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-950/30">
-            <nav className="space-y-1 text-sm">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto md:grid md:grid-cols-[240px_minmax(0,1fr)] md:overflow-visible">
+          <aside className="min-w-0 border-b border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-950/30 md:border-b-0 md:border-r md:p-4">
+            <nav aria-label="Design System views" className="space-y-1 text-sm">
               {([
                 { id: 'global' as Tab, label: 'Global Catalog', icon: <Globe size={14} />, count: globals.length, testId: 'dsp-tab-global' },
                 { id: 'board' as Tab, label: 'Board Design System', icon: <FileText size={14} />, count: boardDesignSystemCount, testId: 'dsp-tab-board' },
@@ -521,6 +521,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={activeTab === tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   data-testid={tab.testId}
                   className={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 font-medium transition-colors ${
@@ -556,7 +557,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
             </nav>
           </aside>
 
-          <main className="min-w-0 overflow-y-auto p-6 text-sm">
+          <main className="min-w-0 flex-1 p-3 text-sm md:overflow-y-auto md:p-6">
             {loading ? (
               <div data-testid="dsp-loading" className="text-center text-gray-400">Loading Design Systems...</div>
             ) : error ? (
@@ -579,7 +580,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                 {/* ==================== GLOBAL CATALOG ==================== */}
                 {activeTab === 'global' && (
                   <section className="space-y-4">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
                       <button
                         type="button"
                         disabled={!canCreateDesignSystem}
@@ -588,14 +589,15 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                       >
                         <Plus size={13} /> New design system
                       </button>
-                      <div className="relative flex-1">
-                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <div className="relative min-w-0 w-full sm:w-auto sm:flex-1">
+                        <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                         <input
                           type="text"
+                          aria-label="Search design systems"
                           value={globalSearch}
                           onChange={(e) => setGlobalSearch(e.target.value)}
                           placeholder="Search"
-                          className="w-full rounded-md border border-gray-300 bg-white py-1.5 pl-9 pr-3 text-xs text-gray-900 outline-none dark:border-gray-700 dark:bg-gray-950 dark:text-white"
+                          className="w-full rounded-md border border-gray-300 bg-white py-1.5 pl-9 pr-3 text-xs text-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-blue-300 dark:border-gray-700 dark:bg-gray-950 dark:text-white"
                         />
                       </div>
                     </div>
@@ -626,7 +628,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                           const isDefault = defaultId === d.id;
                           return (
                             <div key={d.id} data-testid={`dsp-global-${d.id}`} className="rounded-lg border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800/50">
-                              <div className="flex items-start justify-between gap-3">
+                              <div className="flex flex-col items-start justify-between gap-3 md:flex-row">
                                 <div className="min-w-0 flex-1">
                                   <div className="mb-1 flex items-center gap-2">
                                     <Globe size={14} className="shrink-0 text-blue-500" />
@@ -639,7 +641,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                                     {payloadSummary(d.payload, d.payload_available)}
                                   </p>
                                 </div>
-                                <div className="flex shrink-0 items-center gap-1">
+                                <div className="flex shrink-0 flex-wrap items-center gap-1 md:flex-nowrap">
                                   <ExportItemButton
                                     kind="design_systems"
                                     itemId={d.id}
@@ -726,7 +728,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                 {/* ==================== BOARD DESIGN SYSTEM ==================== */}
                 {activeTab === 'board' && (
                   <section className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 md:flex-nowrap">
                       <div>
                         <h3 className="font-semibold text-gray-900 dark:text-white">Board Design System</h3>
                         <p className="text-xs text-gray-500 dark:text-gray-400">The board's single effective Design System and its own inline systems.</p>
@@ -794,7 +796,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                           {inlines.map((d) => {
                             const linked = effective?.effective?.source === 'board_link' && effectiveId === d.id;
                             return (
-                              <div key={d.id} data-testid={`dsp-inline-${d.id}`} className="flex items-start justify-between gap-3 px-4 py-3">
+                              <div key={d.id} data-testid={`dsp-inline-${d.id}`} className="flex flex-col items-start justify-between gap-3 px-4 py-3 md:flex-row">
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-2">
                                     <FileText size={14} className="shrink-0 text-gray-400" />
@@ -806,7 +808,7 @@ export function DesignSystemPanel({ boardId, onClose }: { boardId: string; onClo
                                     {payloadSummary(d.payload, d.payload_available)}
                                   </div>
                                 </div>
-                                <div className="flex shrink-0 items-center gap-1">
+                                <div className="flex shrink-0 flex-wrap items-center gap-1 md:flex-nowrap">
                                   <ExportItemButton
                                     kind="design_systems"
                                     itemId={d.id}

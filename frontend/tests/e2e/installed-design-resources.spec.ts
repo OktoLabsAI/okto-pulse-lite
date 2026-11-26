@@ -2,6 +2,7 @@ import { expect, test, type APIResponse, type Page, type Response } from '@playw
 
 const enabled = process.env.PULSE_INSTALLED_DESIGN_RESOURCES_TEST === '1';
 const mixedEditor = process.env.PULSE_R5_EXPECT_MIXED_EDITOR === '1';
+const narrowCatalog = process.env.PULSE_R5_EXPECT_NARROW_DESIGN_SYSTEM === '1';
 const taggedMockupOriginLoss = process.env.PULSE_R5_EXPECT_TAGGED_MOCKUP_ORIGIN_LOSS === '1';
 const label = process.env.PULSE_R5_RESOURCE_CASE || 'Resource fixture';
 const exact = { exact: true } as const;
@@ -69,6 +70,8 @@ test('native design system and mockup preserve version, scope, editing and previ
   }), 201);
   const specPath = `/api/v1/specs/${spec.id}`;
   const panel = await openCatalog(page);
+  const desktopViewport = page.viewportSize()!;
+  if (narrowCatalog) await page.setViewportSize({ width: 320, height: 844 });
   await panel.getByRole('button', { name: 'New design system', ...exact }).click();
   await panel.getByTestId('dsp-new-title').fill(`${label} Design System`);
   await panel.getByTestId('dsp-new-content').fill(JSON.stringify(firstPayload, null, 2));
@@ -111,6 +114,17 @@ test('native design system and mockup preserve version, scope, editing and previ
     source: 'board_link', design_system_id: system.id, version: 2,
   });
 
+  if (narrowCatalog) {
+    const global = panel.getByTestId(`dsp-global-${system.id}`);
+    await expect.poll(() => global.getByRole('button').evaluateAll(buttons =>
+      buttons.every(button => {
+        const { left, right, width } = button.getBoundingClientRect();
+        return width > 0 && left >= 0 && right <= window.innerWidth;
+      }),
+    )).toBe(true);
+    await global.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: info.outputPath('design-system-mobile-catalog.png'), animations: 'disabled' });
+  }
   await panel.getByTestId('dsp-tab-board').click();
   await panel.getByRole('button', { name: 'Create Inline', ...exact }).click();
   await panel.getByTestId('dsp-new-title').fill(`${label} Inline`);
@@ -128,6 +142,7 @@ test('native design system and mockup preserve version, scope, editing and previ
   await panel.getByTestId(`dsp-delete-${inline.id}`).click();
   await expect(panel.getByTestId(`dsp-inline-${inline.id}`)).toHaveCount(0);
   await panel.getByRole('button', { name: 'Close Design System' }).click();
+  if (narrowCatalog) await page.setViewportSize(desktopViewport);
 
   const detail = await openResourceTabs(page, spec.title);
   await detail.getByRole('button', { name: 'Add Mockup', ...exact }).click();

@@ -60,8 +60,11 @@ LITE_FRONTEND_ADDITIONS = {
     "frontend/tests/e2e/installed-guidelines-parity.spec.ts": (
         "K01/A18/A59/A60/A62", "Verify the installed Guidelines catalog and board workflows, including narrow layout and keyboard access.",
     ),
+    "frontend/tests/e2e/installed-design-resources.spec.ts": (
+        "K01/K08/A1-14/A60/A62/A91", "Verify native Design System and mockup preservation, including catalog and board actions at 320 px.",
+    ),
     "frontend/tests/visual/r5-preservation.spec.ts": (
-        "K01/A59/A60/A62", "Compare desktop and mobile flows in light and dark themes, verify About scrolling, exercise keyboard tab navigation and measure Global Default action fit.",
+        "K01/A59/A60/A62", "Compare desktop and mobile flows in both themes, verify About scrolling, keyboard access and Global Default action fit, and exercise Design System search on narrow screens.",
     ),
     "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": (
         "A1-10", "Preview authored Mermaid source in the original architecture editor.",
@@ -259,7 +262,7 @@ UI_DELTA_SYMBOLS = {
         "<module>", "SpecValidationConclusionResponse", "SpecValidationSubmitResponse", "RequirementLintPreflight",
     },
     "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
-    "frontend/src/components/board/DesignSystemPanel.tsx": {"<module>"},
+    "frontend/src/components/board/DesignSystemPanel.tsx": {"<module>", "DesignSystemPanel"},
     "frontend/src/components/architecture/ArchitectureTab.tsx": {
         "<module>", "makeBlankDiagram", "ArchitectureTab",
     },
@@ -3811,7 +3814,10 @@ FILE_DELTAS = {
         CODE_ATTESTATION_DELTA[1] + " Check the mention route's Board assignment and bind global self-profile requests to the active agent.",
     ),
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
-    ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): ("A1-14", "Preserve structured tokens and rules when the editor loads a payload containing prose."),
+    ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): (
+        "K01/A1-14/A60/A62",
+        "Preserve mixed payload editing and keep native Design System search and actions reachable on narrow screens.",
+    ),
     ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
     ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
     ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and count the Card copy summary inside the copy transaction."),

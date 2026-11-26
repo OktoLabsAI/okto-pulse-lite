@@ -962,6 +962,13 @@
       "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-detail.png",
       "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-list.png",
       "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-qa.png"
+    ],
+    "output/playwright/r5-design-system-layout": [
+      "output/playwright/r5-design-system-layout/board-320.png",
+      "output/playwright/r5-design-system-layout/catalog-320.png",
+      "output/playwright/r5-design-system-layout/dark/search-390.png",
+      "output/playwright/r5-design-system-layout/light/search-390.png",
+      "output/playwright/r5-design-system-layout/previous-search-320.png"
     ]
   },
   "screenshots": {
@@ -4768,6 +4775,31 @@
     "output/playwright/r5-installed-populated-current/lite/light/mobile-tasks-qa.png": {
       "sha256": "ba2952584341721179db9308550c9db6ffea2af394779f8ba773b85181a297f8",
       "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-design-system-layout/board-320.png": {
+      "sha256": "f2c7a31d3cc4f3c5b4363c5c8f1dc03b1c1ca5a0468f120900d4d5022ac58d33",
+      "width": 320,
+      "height": 844
+    },
+    "output/playwright/r5-design-system-layout/catalog-320.png": {
+      "sha256": "b2c333c4b6fa53233d485b4a267f9f508d6d3403279f1d5625ca2e9ce8daac8a",
+      "width": 320,
+      "height": 844
+    },
+    "output/playwright/r5-design-system-layout/dark/search-390.png": {
+      "sha256": "1cc0be04db65d3cde0f02ec32791a8faf8f25c9faf8e65cbbeb857c860743d91",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-design-system-layout/light/search-390.png": {
+      "sha256": "c1be44ec6f8b3eaec8572957a0a89141d641c71c90f1eb82e71cb3c6baa327e7",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-design-system-layout/previous-search-320.png": {
+      "sha256": "885381920c9ad48c5dd406cea4b285f484809701d4541f3c024242936f4cf966",
+      "width": 320,
       "height": 844
     }
   }

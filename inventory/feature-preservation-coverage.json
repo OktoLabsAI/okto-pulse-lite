@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30573,
+  "total_inventory": 30574,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26244,
-    "MODIFY": 4326,
+    "KEEP": 26243,
+    "MODIFY": 4328,
     "REMOVE": 3
   },
   "surfaces": {
@@ -31172,7 +31172,8 @@
     "files:community:frontend/src/components/board/DesignSystemPanel.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-design-system-layout-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
@@ -60181,6 +60182,12 @@
         "inventory/r5-analytics-date-layout-verification.json"
       ]
     },
+    "files:lite:frontend/tests/e2e/installed-design-resources.spec.ts": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-design-system-layout-verification.json"
+      ]
+    },
     "files:lite:frontend/tests/e2e/installed-guidelines-parity.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
@@ -60232,7 +60239,8 @@
         "inventory/r5-board-tab-navigation-verification.json",
         "inventory/r5-global-default-responsive-verification.json",
         "inventory/r5-dark-theme-pair-verification.json",
-        "inventory/r5-settled-guidelines-agents-verification.json"
+        "inventory/r5-settled-guidelines-agents-verification.json",
+        "inventory/r5-design-system-layout-verification.json"
       ]
     },
     "files:lite:scripts/audit_lite_declarations.py": {
@@ -166955,13 +166963,14 @@
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-design-system-layout-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-design-system-layout-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": {
