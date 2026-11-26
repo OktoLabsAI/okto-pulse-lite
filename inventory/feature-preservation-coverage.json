@@ -3264,7 +3264,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/board_rebuild_ingestion.py": {
       "disposition": "MODIFY",
@@ -3334,7 +3336,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/core_import_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/credential_surface_gate.py": {
       "disposition": "MODIFY",
@@ -3350,7 +3354,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/current_relational_schema.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/current_schema_guards.py": {
       "disposition": "MODIFY",
@@ -3402,7 +3408,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/distribution_compatibility.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/embedding.py": {
       "disposition": "MODIFY",
@@ -3508,7 +3516,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_board_storage.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_board_vector_search.py": {
       "disposition": "MODIFY",
@@ -3813,7 +3823,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/historical_relational_schema.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/human_task_submissions.py": {
       "disposition": "MODIFY",
@@ -3971,7 +3983,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/package_version.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/permission_policy.py": {
       "disposition": "MODIFY",
@@ -4029,7 +4043,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/rebuild_effects.py": {
       "disposition": "MODIFY",
@@ -5140,7 +5156,9 @@
     },
     "architecture:community:src/okto_pulse/community/app.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/auth.py": {
       "disposition": "MODIFY",
@@ -5148,7 +5166,9 @@
     },
     "architecture:community:src/okto_pulse/community/cli.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/commands/__init__.py": {
       "disposition": "MODIFY",
@@ -5176,7 +5196,9 @@
     },
     "architecture:community:src/okto_pulse/community/data_home.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/inbound/__init__.py": {
       "disposition": "MODIFY",
@@ -5224,7 +5246,9 @@
     },
     "architecture:community:src/okto_pulse/community/seed.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/serve_lock.py": {
       "disposition": "MODIFY",
@@ -5294,7 +5318,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/adapter_provenance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py": {
       "disposition": "MODIFY",
@@ -5328,7 +5354,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/capstone_conformance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/cli.py": {
       "disposition": "MODIFY",
@@ -5356,15 +5384,21 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/composition_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/conformance_matrix.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/conformance_suite.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py": {
       "disposition": "MODIFY",
@@ -36534,7 +36568,8 @@
     "files:community:src/okto_pulse/community/adapters/amendment_storage_upgrade.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/board_rebuild_ingestion.py": {
@@ -36605,7 +36640,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/core_import_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/credential_surface_gate.py": {
       "disposition": "MODIFY",
@@ -36628,7 +36665,8 @@
     "files:community:src/okto_pulse/community/adapters/current_relational_schema.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/current_schema_guards.py": {
@@ -36682,7 +36720,8 @@
     "files:community:src/okto_pulse/community/adapters/distribution_compatibility.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/embedding.py": {
@@ -36802,7 +36841,8 @@
     "files:community:src/okto_pulse/community/adapters/grafx_board_storage.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_board_vector_search.py": {
@@ -37109,7 +37149,8 @@
     "files:community:src/okto_pulse/community/adapters/historical_relational_schema.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/human_task_submissions.py": {
@@ -37269,7 +37310,8 @@
     "files:community:src/okto_pulse/community/adapters/package_version.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/permission_policy.py": {
@@ -37329,7 +37371,8 @@
     "files:community:src/okto_pulse/community/adapters/rebuild_audit_storage.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/rebuild_effects.py": {
@@ -38452,7 +38495,8 @@
     "files:community:src/okto_pulse/community/app.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:community:src/okto_pulse/community/auth.py": {
@@ -38467,7 +38511,9 @@
     },
     "files:community:src/okto_pulse/community/cli.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/commands/__init__.py": {
       "disposition": "MODIFY",
@@ -38493,7 +38539,9 @@
     },
     "files:community:src/okto_pulse/community/data_home.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/frontend_dist/assets/arc-DA1FCpuC.js": {
       "disposition": "MODIFY",
@@ -39187,7 +39235,9 @@
     },
     "files:community:src/okto_pulse/community/seed.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/serve_lock.py": {
       "disposition": "MODIFY",
@@ -40285,7 +40335,9 @@
     },
     "files:community:tests/test_data_home_identity.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:community:tests/test_decision_impact_read.py": {
       "disposition": "KEEP",
@@ -46866,7 +46918,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/adapter_provenance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/adapter_readiness_inventory.py": {
       "disposition": "MODIFY",
@@ -46898,7 +46952,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/capstone_conformance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/cli.py": {
       "disposition": "MODIFY",
@@ -46927,17 +46983,21 @@
     "files:core:src/okto_pulse/core/application/boundary/composition_gate.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/boundary/conformance_matrix.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-runtime-storage-architecture-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/conformance_suite.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-runtime-storage-architecture-qualification.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py": {

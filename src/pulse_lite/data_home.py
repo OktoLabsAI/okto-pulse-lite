@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import stat
 from tempfile import NamedTemporaryFile
 from typing import Any
 
@@ -17,6 +18,24 @@ STORE_FORMAT = "pulse-lite-store/1"
 
 class IncompatibleDataHomeError(RuntimeError):
     """Raised before writing to an unowned or incompatible data home."""
+
+
+def _assert_private_sqlite_files(database: Path) -> None:
+    for suffix in ("", "-wal", "-shm", "-journal"):
+        candidate = database.with_name(database.name + suffix)
+        try:
+            info = candidate.lstat()
+        except FileNotFoundError:
+            continue
+        except OSError as exc:
+            raise IncompatibleDataHomeError(
+                f"STORE_INCOMPATIBLE: cannot inspect SQLite file {candidate.name}."
+            ) from exc
+        reparse = getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        if reparse or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+            raise IncompatibleDataHomeError(
+                f"STORE_INCOMPATIBLE: SQLite file is linked or not a regular file: {candidate.name}."
+            )
 
 
 def _identity(settings: Any, home: Path) -> dict[str, str]:
@@ -35,11 +54,15 @@ def _identity(settings: Any, home: Path) -> dict[str, str]:
     }
     identity = {"format": STORE_FORMAT}
     for name, path in paths.items():
-        resolved = path.expanduser().resolve()
+        configured = path.expanduser()
+        resolved = configured.resolve()
         if not resolved.is_relative_to(home) or (name == "database" and resolved == home):
             raise IncompatibleDataHomeError(
                 f"STORE_INCOMPATIBLE: {name} must resolve inside the selected Pulse Lite home."
             )
+        if name == "database":
+            # A copied ownership marker cannot prove ownership of a shared inode.
+            _assert_private_sqlite_files(configured)
         identity[name] = resolved.relative_to(home).as_posix()
     return identity
 

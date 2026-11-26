@@ -4343,3 +4343,19 @@ score and the Refinement kept its empty assessment history. Desktop and
 mobile captures show the disabled state in the existing panels.
 The 152 frontend and 30 native tests passed. Aggregate A16 remains partial.
 [Gate visibility and persistence](inventory/r5-ambiguity-gate-visibility-verification.json).
+
+The Lite home preflight now rejects a shared SQLite database, WAL, SHM or
+rollback journal before opening the database. All four hard-link regression
+cases failed before the change and passed afterward. The installed Windows
+wheel returned `STORE_INCOMPATIBLE` in all 12 combinations of linked file
+and command across `init`, `serve` and `storage backup`. The prior database
+rows, fixture bytes and directory entries stayed unchanged.
+
+The same wheel passed initialization, restart, SQLite and full backup, and
+restart from the restored copy. The live public MCP host listed 19 tools
+and eight resources. The installed OpenAPI generator retained all 12
+qualified schema IDs from the pinned baseline and resolved all 818 unique
+local component references. Across startup, storage, recovery and package
+boundaries, 528 tests passed across 40 files. The preservation ledger now
+has 427 evidence gaps, down by 25.
+[Runtime and storage qualification](inventory/r5-runtime-storage-architecture-qualification.json).

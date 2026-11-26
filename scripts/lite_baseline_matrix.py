@@ -3895,7 +3895,7 @@ FILE_DELTAS = {
     ("community", "README.md"): ("M01", "Link to the Lite install instructions, preserve upstream reference material and publish the monorepo F16 projection."),
     ("community", "frontend/scripts/sync-frontend-dist.mjs"): ("M01", "Use the new embedded frontend path."),
     ("community", "frontend/scripts/write-frontend-contract.mjs"): ("M01", "Load compatibility metadata from the relocated package."),
-    ("community", "src/okto_pulse/community/data_home.py"): ("M12", "Claim new Lite stores and refuse unmarked stores before mutations."),
+    ("community", "src/okto_pulse/community/data_home.py"): ("M12", "Claim new Lite stores and refuse unmarked stores or shared SQLite files before mutations."),
     ("community", "src/okto_pulse/community/config.py"): ("M01/M12", "Resolve the new data home and bundled distribution version."),
     ("community", "src/okto_pulse/community/cli.py"): ("M01/M11/M12", "Add the Lite command, home selection and backup. Complete pending starter graph setup during init."),
     ("community", "src/okto_pulse/community/app.py"): ("M01", "Preserve published OpenAPI component IDs after internal module relocation."),

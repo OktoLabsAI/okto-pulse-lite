@@ -86,6 +86,13 @@ that its storage paths stay inside the selected home. An unmarked SQLite
 fixture was refused and its bytes stayed unchanged. Initialization, restart
 and SQLite backup passed the [installed wheel smoke](../inventory/local-wheel-smoke.json).
 
+The Lite preflight refuses shared SQLite files even when the selected home
+has an ownership marker. The check covers the database and its WAL, SHM and
+rollback journal. The installed CLI returned `STORE_INCOMPATIBLE` from
+`init`, `serve` and `storage backup` for all four linked-file fixtures.
+The fixture paths, bytes and original database rows stayed unchanged.
+[Runtime and storage evidence](../inventory/r5-runtime-storage-architecture-qualification.json).
+
 The explicit 407 → 408 copy uses the frozen format 408 contract. Its 1,043
 SQLite definitions and digest match the pristine Community `v0.4.3` tag and
 the R5 transplant. The conversion validates the output before publishing

@@ -175,6 +175,30 @@ def test_existing_unmarked_database_is_refused_without_writes(tmp_path: Path) ->
     assert not (home / STORE_MARKER).exists()
 
 
+@pytest.mark.parametrize("suffix", ["", "-wal", "-shm", "-journal"], ids=["database", "wal", "shm", "journal"])
+def test_claimed_home_refuses_shared_sqlite_files(tmp_path: Path, suffix: str) -> None:
+    from pulse_lite.serve_lock import acquire_serve_lock
+
+    home = tmp_path / "lite"
+    settings = CommunitySettings(data_dir=str(home), _env_file=None)
+    with acquire_serve_lock(settings):
+        claim_lite_data_home(settings)
+    marker = (home / STORE_MARKER).read_bytes()
+
+    original = tmp_path / f"previous.db{suffix}"
+    original.write_bytes(b"previous store contents")
+    local = home / "data" / f"pulse.db{suffix}"
+    local.parent.mkdir()
+    local.hardlink_to(original)
+    assert local.lstat().st_nlink == 2
+
+    with pytest.raises(IncompatibleDataHomeError, match="STORE_INCOMPATIBLE: SQLite file is linked"):
+        assert_serve_data_home_ready(settings)
+
+    assert original.read_bytes() == b"previous store contents"
+    assert (home / STORE_MARKER).read_bytes() == marker
+
+
 def test_fresh_default_serve_claims_home_and_prints_identity_before_urls(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
