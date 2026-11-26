@@ -51,6 +51,27 @@ request. The preflight covered local inference and tool-call parsing.
 [Pinned model](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/tree/8d43d974efc48399cb58957ad49c8b26bf5a109c) ·
 [Runtime release](https://github.com/ggml-org/llama.cpp/releases/tag/b12556).
 
+## Current public catalog recount
+
+The authenticated Lite wheel at 5ff971bc advertised 19 tools and eight
+resources. All 19 input and output schemas matched the committed contracts.
+The pinned inventory records the original 290 tools and 54 resources.
+
+| Metric | Pinned 0.4.3 inventory | Installed Lite |
+|---|---:|---:|
+| Tools | 290 | 19 |
+| Resources | 54 | 8 |
+| Compact input-schema JSON bytes | 183,303 | 221,322 |
+| Tool name, description and input-schema JSON tokens | 52,728 | 52,685 |
+
+Both columns use tool-name order, compact sorted JSON and tiktoken 0.14.0
+with cl100k_base. The baseline column replays its captured inventory. The
+Lite column uses the authenticated tools/list result from the current wheel.
+The Lite initialize instruction uses 19 tokens. The input schemas occupy
+20.7% more bytes, and the serialized tool metadata uses 43 fewer tokens.
+Resource bodies, model prompt rendering and workflow traffic are outside the
+scope of this recount. [Current catalog evidence](inventory/r5-current-mcp-catalog-evaluation.json).
+
 ## Original local Story comparison
 
 Each scenario receives the same synthetic request to locate a Topic, save one

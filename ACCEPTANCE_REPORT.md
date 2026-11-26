@@ -4813,3 +4813,15 @@ blocking refusal before persistence, retained mockups and destination-Board
 rules. The gate entry also links the earlier installed proof that the
 configured mode and blocking behavior survived restart.
 [Gate verification](inventory/r5-operational-gate-verification.json).
+
+### Community import-boundary oracle
+
+The first Community group at 5ff971bc found that the Architecture table
+recorded 1,614 public imports while the executable boundary audit counted
+1,615. The extra import is a public Core contract used by the Lite MCP
+planning read. The audit recorded zero private reach-ins.
+
+The Architecture table and its reviewed Git blob now match the audit.
+All 27 focused documentation and boundary cases passed with the corrected
+table. The frozen qualification run retains its original failed result.
+[Boundary recheck](inventory/r5-current-boundary-oracle-recheck.json).
