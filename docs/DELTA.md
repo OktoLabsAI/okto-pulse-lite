@@ -902,3 +902,12 @@ closes the dialog. The resumed popover leaves keyboard focus on the
 control that opened Board Settings. Contextual Help keeps its own
 surface when it opens from Board Settings.
 [Installed browser verification](../inventory/r5-board-tour-pause-verification.json).
+
+## Spec coverage exception precedence
+
+The Spec validation summary counts a coverage exception when a planning
+component reports the Spec as the source of the effective bypass. A
+Board-wide bypass takes priority. When the operator clears it, the saved
+Spec exception applies again. Acceptance criteria and Test planning share
+one exception. The same count feeds the existing validation cycle projection.
+[Installed verification](../inventory/r5-planning-exception-precedence-verification.json).

@@ -450,15 +450,24 @@ async def test_validation_summary_rejects_invalid_authority_inputs(invalid):
 
 
 @pytest.mark.asyncio
-async def test_exception_count_counts_shared_skip_once_and_not_board_configuration():
+@pytest.mark.parametrize(
+    "board_settings, exception_count",
+    [
+        ({"skip_rules_coverage_global": True}, 1),
+        ({"skip_test_coverage_global": True}, 0),
+        ({"require_spec_validation": False}, 1),
+    ],
+    ids=["other-board-skip", "same-board-skip", "quality-off-only"],
+)
+async def test_exception_count_counts_shared_skip_once_and_not_board_configuration(board_settings, exception_count):
     inputs = rig()
     inputs['spec'].skip_test_coverage = True
-    inputs['board'].settings['skip_rules_coverage_global'] = True
+    inputs['board'].settings.update(board_settings)
     planning = await read_spec_planning_readiness(**inputs)
     assert count_effective_planning_exceptions(
         spec=inputs['spec'], board=inputs['board'], planning=planning,
         policy_counts=None, can_read_waivers=False,
-    ) == 1
+    ) == exception_count
 
 
 @pytest.mark.asyncio

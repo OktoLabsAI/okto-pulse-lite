@@ -1000,6 +1000,10 @@
       "output/playwright/r5-board-tour-pause/before-390.png",
       "output/playwright/r5-board-tour-pause/after-390.png",
       "output/playwright/r5-board-tour-pause/after-1440.png"
+    ],
+    "output/playwright/r5-planning-exception-precedence": [
+      "output/playwright/r5-planning-exception-precedence/board-policy.png",
+      "output/playwright/r5-planning-exception-precedence/spec-exception.png"
     ]
   },
   "screenshots": {
@@ -4917,6 +4921,16 @@
       "sha256": "e0f7cf71d6479177fbfb56ddcf129b62c21222523f8a31ac7ef22a3225819107",
       "width": 1440,
       "height": 1000
+    },
+    "output/playwright/r5-planning-exception-precedence/board-policy.png": {
+      "sha256": "4bfa2739ae8191a597e2716af68c27c3a0d34c2a07cc25b80b01a409866e4fe8",
+      "width": 768,
+      "height": 900
+    },
+    "output/playwright/r5-planning-exception-precedence/spec-exception.png": {
+      "sha256": "122de14c0b442ae8057100f510176cb4a2e833931b7f6d8d8920868a8f23f6a9",
+      "width": 768,
+      "height": 900
     }
   }
 }

@@ -767,3 +767,14 @@ guide is paused. Closing the dialog restores its opener's focus and reveals
 the same guide step. The Evidence Gate banner uses the same pause behavior.
 [Desktop and mobile captures](output/playwright/r5-board-tour-pause) ·
 [Installed verification](inventory/r5-board-tour-pause-verification.json).
+
+### Coverage exception precedence
+
+At 1,440 px, the installed browser saved the Board's Skip test coverage
+setting in both directions and reopened the Spec after each change. With
+the Board bypass active, both coverage checks showed Off with the Board
+reason. The validation summary displays an exception notice only when the
+Spec exception applies. Clearing the bypass displayed one exception and
+the Spec reason on both checks.
+[Planning captures](output/playwright/r5-planning-exception-precedence) ·
+[Installed verification](inventory/r5-planning-exception-precedence-verification.json).

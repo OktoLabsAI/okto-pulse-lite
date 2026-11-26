@@ -9,6 +9,8 @@ from core.domain.spec_validation import require_spec_validation_edition
 from core.domain.code_traceability import CodeTraceabilityContractError
 
 
+_SPEC_COVERAGE_EXCEPTION = "disabled_by_spec_exception"
+
 # Shared enumeration for the authoritative coverage writers and this projection.
 # AC coverage belongs to the enabled quality-validation prerequisite set.
 PLANNING_COVERAGE_CHECKS = (
@@ -38,8 +40,7 @@ def count_effective_planning_exceptions(*, spec, board, planning, policy_counts,
     components = {item.key: item for item in planning.components}
     skips = {
         skip for key, _method, skip, _field in PLANNING_COVERAGE_CHECKS
-        if skip and getattr(spec, skip, False) is True
-        and components[key].mode == "off"
+        if skip and _SPEC_COVERAGE_EXCEPTION in components[key].reason_codes
     }
     if (getattr(spec, "skip_qualitative_validation", False) is True
             and components["decomposition"].mode == "off"
@@ -245,7 +246,7 @@ async def read_spec_planning_readiness(
         elif board_flag and settings.get(board_flag, False):
             disabled_reason = "disabled_by_board_policy"
         elif skip and getattr(spec, skip, False):
-            disabled_reason = "disabled_by_spec_exception"
+            disabled_reason = _SPEC_COVERAGE_EXCEPTION
         code_evidence = key == "code_evidence"
         await observe(
             key, ("spec.entity.read", *_COVERAGE_READ_PERMISSIONS[key]),

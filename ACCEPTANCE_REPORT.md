@@ -4704,3 +4704,18 @@ statement and a duplicate declaration with an approved name. All 30,579
 matrix entries now have an evidence link. A03 remains partial pending
 functional qualification of the complete inventory.
 [Declaration and module evidence](inventory/r5-ui-declaration-source-evidence.json).
+
+### Spec coverage exception precedence
+
+The installed control counted one Spec exception when its Board-wide
+bypass already disabled both coverage checks. The corrected wheel reports
+zero on that Board and one on the otherwise identical control Board. After
+restart, clearing the Board-wide bypass restores the single Spec exception
+and keeps the original exception recorded. Both checks share that exception.
+
+REST and authenticated `pulse_next` returned the same coverage gate states
+and reasons. The fixture agent's read policy withholds Policy Compliance,
+which leaves its aggregate exception count unavailable. The regression failed
+on the preceding R5 source. All 73 Core and 78 transport cases passed
+with the correction. A16 remains partial across the wider gate inventory.
+[Installed exception precedence evidence](inventory/r5-planning-exception-precedence-verification.json).

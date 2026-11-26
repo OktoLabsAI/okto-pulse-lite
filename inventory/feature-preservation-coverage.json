@@ -2,8 +2,8 @@
   "total_inventory": 30579,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26171,
-    "MODIFY": 4405,
+    "KEEP": 26170,
+    "MODIFY": 4406,
     "REMOVE": 3
   },
   "surfaces": {
@@ -10437,7 +10437,8 @@
       "evidence": [
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -11070,7 +11071,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "board_setting:skip_test_evidence_global": {
@@ -52753,7 +52755,8 @@
       "evidence": [
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -59736,7 +59739,8 @@
       "evidence": [
         "inventory/r5-lifecycle-declaration-review.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "files:core:tests/test_spec_projection_known_removals.py": {
@@ -69776,7 +69780,8 @@
       "evidence": [
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
@@ -70017,7 +70022,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "gate_contract:spec_planning_architecture": {
@@ -70123,7 +70129,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-spec-planning-structural-gate-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "gate_contract:spec_qualitative_evaluation": {
@@ -161227,9 +161234,10 @@
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_exception_count_counts_shared_skip_once_and_not_board_configuration": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-planning-exception-precedence-verification.json"
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_exception_count_requires_current_readable_native_policy_counts": {

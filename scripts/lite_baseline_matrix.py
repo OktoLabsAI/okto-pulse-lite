@@ -94,6 +94,7 @@ NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.
 SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
+SPEC_COVERAGE_EXCEPTION_EVIDENCE = "inventory/r5-planning-exception-precedence-verification.json"
 SPEC_RESOURCE_STATUS_EVIDENCE = "inventory/r5-spec-planning-resource-status-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
@@ -175,10 +176,13 @@ GATE_TEST_EVIDENCE = {
     **{
         f"board_setting:{field}": f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
         for field in (
-            "skip_test_coverage_global", "skip_rules_coverage_global", "skip_trs_coverage_global",
+            "skip_rules_coverage_global", "skip_trs_coverage_global",
             "skip_contract_coverage_global", "skip_ir_coverage_global", "skip_or_coverage_global",
         )
     },
+    "board_setting:skip_test_coverage_global": (
+        f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}"
+    ),
     "board_setting:skip_code_evidence_coverage_global": BOARD_COVERAGE_OVERRIDE_EVIDENCE,
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
@@ -2740,7 +2744,8 @@ SPEC_PLANNING_READINESS_DELTA = (
     "M01/M08/K06/A16/A1-06",
     "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. "
     "Report the native Architecture N/A mark independently from disabled policy. "
-    "Preserve native predicates, per-Task exceptions and Code Evidence integrity checks.",
+    "Preserve native predicates, per-Task exceptions and Code Evidence integrity checks. "
+    "Count Spec coverage exceptions only when they determine an effective gate result.",
 )
 LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
@@ -4576,6 +4581,8 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         else:
             row["authority"] += "/K06/A16"
         row["resulting_rule"] += " Report the Board policy or Spec exception when disabled."
+        if key in {"acceptance_coverage", "test_card_coverage"}:
+            row["test_evidence"] += f"; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}"
         if key == "task_requirement_links":
             row["resulting_rule"] = (
                 f'{purposes[key]} Show Off for a Board-wide exception. '
@@ -5147,6 +5154,9 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": (
         "K06/A16/A1-06", "Verify the projected policy reason only after the native Code Evidence projection passes integrity checks.",
+    ),
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_exception_count_counts_shared_skip_once_and_not_board_configuration": (
+        "K06/A16/A1-06", "Check that a Board-wide bypass masks the matching Spec exception until the policy is restored.",
     ),
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_active_api_contract_still_requires_a_task_and_names_public_tool": (
         "M02/R08/A1-06", "Keep the API contract coverage blocker and confirm that it names the Lite Task link operation.",
