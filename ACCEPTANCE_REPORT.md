@@ -4583,3 +4583,16 @@ the title on Escape. The 390 px replay used the collapsed Board sidebar.
 A62 remains partial pending keyboard and accessibility coverage across the
 rest of the interface.
 [Spec keyboard verification](inventory/r5-spec-keyboard-navigation-verification.json).
+
+### Story, Ideation and Refinement keyboard navigation
+
+The preceding installed wheel left focus outside the three detail overlays
+on pointer opening and exposed their titles only as headings in the lists.
+The corrected wheel used native title buttons and named dialogs for all
+three stages. Three regression cases failed on the control source and all
+152 focused cases passed after the correction. The installed replay used
+equivalent saved data created through REST in independent homes. It verified
+initial focus, Tab wrapping and Escape return at 1,440 and 390 px. At 390 px
+the Board sidebar was collapsed and the visible Refinement title was
+truncated in the header. A62 stays partial for the remaining interface.
+[Stage keyboard verification](inventory/r5-stage-keyboard-navigation-verification.json).

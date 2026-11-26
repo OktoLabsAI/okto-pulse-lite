@@ -235,6 +235,21 @@ describe('StoriesPanel', () => {
     expect(screen.getByText('No screen mockups yet')).toBeInTheDocument();
   });
 
+  it('exposes the saved Story title as a button and returns focus on Escape', async () => {
+    render(<StoriesPanel boardId="board-1" />);
+    const name = 'Stories intake before ideation';
+    const title = await screen.findByRole('heading', { name, level: 3 });
+    const opener = within(title).getByRole('button', { name });
+
+    opener.focus();
+    fireEvent.click(opener);
+    const dialog = await screen.findByRole('dialog', { name });
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Close story' })).toHaveFocus());
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
   it('opens existing Story details in read mode before inline editing description', async () => {
     render(<StoriesPanel boardId="board-1" />);
 

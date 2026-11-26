@@ -2,8 +2,8 @@
   "total_inventory": 30574,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26220,
-    "MODIFY": 4351,
+    "KEEP": 26199,
+    "MODIFY": 4372,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32227,7 +32227,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx": {
@@ -32238,11 +32239,11 @@
       ]
     },
     "files:community:frontend/src/components/ideations/IdeationsPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {
@@ -32254,11 +32255,11 @@
       ]
     },
     "files:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": {
@@ -33549,7 +33550,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx": {
@@ -33567,11 +33569,11 @@
       ]
     },
     "files:community:frontend/src/components/refinements/RefinementsPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx": {
@@ -33606,11 +33608,11 @@
       ]
     },
     "files:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": {
@@ -34872,26 +34874,26 @@
       ]
     },
     "files:community:frontend/src/components/stories/StoriesPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/stories/StoryModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/stories/index.ts": {
@@ -61237,10 +61239,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": {
@@ -61745,10 +61748,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": {
@@ -62266,10 +62270,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
@@ -170482,7 +170487,8 @@
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ACTION_COLORS::162": {
@@ -170531,7 +170537,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModalProps::94": {
@@ -170656,47 +170663,47 @@
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#COMPLEXITY_COLORS::62": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanel:IdeationsPanel:91": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanelProps::40": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_COLORS::53": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_ICON::44": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#ScopeBadge::73": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx#<module>::1": {
@@ -170706,9 +170713,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx#<module>::1": {
@@ -175835,7 +175842,8 @@
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ACTION_COLORS::149": {
@@ -175902,7 +175910,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-refinement-detail-visual-verification.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModalProps::109": {
@@ -176021,41 +176030,41 @@
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#GroupedRefinement::60": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanel:RefinementsPanel:65": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanelProps::40": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_COLORS::52": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_ICON::44": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/ResearchDecisionPanel.tsx#<module>::1": {
@@ -176169,9 +176178,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx#<module>::1": {
@@ -179792,84 +179801,84 @@
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_COLORS::43": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_FILTERS::35": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanel:StoriesPanel:75": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanelProps::30": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#EDITABLE_IDEATION_STATUSES::68": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#STATUS_STYLES::54": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModal:StoryModal:92": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalProps::42": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalTab::52": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoryModal.tsx#TAB_LABELS::61": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/__tests__/StoriesPanel.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/index.ts#<module>::1": {

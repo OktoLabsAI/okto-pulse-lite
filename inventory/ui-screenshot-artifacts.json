@@ -977,6 +977,11 @@
     "output/playwright/r5-spec-keyboard": [
       "output/playwright/r5-spec-keyboard/desktop-dialog.png",
       "output/playwright/r5-spec-keyboard/mobile-restored-focus.png"
+    ],
+    "output/playwright/r5-stage-keyboard": [
+      "output/playwright/r5-stage-keyboard/story-1440.png",
+      "output/playwright/r5-stage-keyboard/ideation-1440.png",
+      "output/playwright/r5-stage-keyboard/refinement-390.png"
     ]
   },
   "screenshots": {
@@ -4829,6 +4834,21 @@
       "sha256": "a9c148dafa7dbf76aa87b550ed53448156c99358a02139ede64c3d3c8843c034",
       "width": 358,
       "height": 143
+    },
+    "output/playwright/r5-stage-keyboard/story-1440.png": {
+      "sha256": "fa1c1b09807270ff3d15e71e6bc856950acac04fd1cb94a5c4c7b127ceb4834e",
+      "width": 980,
+      "height": 780
+    },
+    "output/playwright/r5-stage-keyboard/ideation-1440.png": {
+      "sha256": "88db8dce701f8c996a0d2d58fa9e8dcf00a75084e6d7373f03c1fba3f06b58ac",
+      "width": 768,
+      "height": 810
+    },
+    "output/playwright/r5-stage-keyboard/refinement-390.png": {
+      "sha256": "9b2f468384dd41c4436b609b5299c04a040a398192a4855b1ba8375a7f8f3174",
+      "width": 358,
+      "height": 810
     }
   }
 }

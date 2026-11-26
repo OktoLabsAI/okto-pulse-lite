@@ -172,6 +172,27 @@ describe('IdeationModal report export', () => {
     markdownMock.exportIdeation.mockReturnValue('# ideation export');
   });
 
+  it('focuses the named detail dialog and restores the opener on dismissal', async () => {
+    const showDetail = (open: boolean) => (
+      <>
+        <button type="button">Open ideation</button>
+        {open && (
+          <IdeationModal ideationId="ideation-1" boardId="board-1" onClose={() => rerender(showDetail(false))} onChanged={vi.fn()} />
+        )}
+      </>
+    );
+    const { rerender } = render(showDetail(false));
+    const opener = screen.getByRole('button', { name: 'Open ideation' });
+    opener.focus();
+    rerender(showDetail(true));
+
+    const dialog = await screen.findByRole('dialog', { name: 'My Ideation' });
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Close ideation' })).toHaveFocus());
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'My Ideation' })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
   it('delegates export preparation to the canonical report service without client-side hydration', async () => {
     apiMock.getIdeation.mockResolvedValue({
       ...baseIdeation,

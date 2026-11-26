@@ -635,7 +635,18 @@ export function StoriesPanel({ boardId, refreshKey = 0 }: StoriesPanelProps) {
                           </span>
                         )}
                       </div>
-                      <h3 className="truncate text-sm font-semibold text-gray-900 dark:text-white">{story.title}</h3>
+                      <h3 aria-label={story.title} className="text-sm font-semibold text-gray-900 dark:text-white">
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSelectedStoryId(story.id);
+                          }}
+                          className="block max-w-full truncate rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                        >
+                          {story.title}
+                        </button>
+                      </h3>
                       <p className="mt-1 line-clamp-2 text-xs text-gray-500 dark:text-gray-400">
                         {sanitizePreview(story.description)}
                       </p>

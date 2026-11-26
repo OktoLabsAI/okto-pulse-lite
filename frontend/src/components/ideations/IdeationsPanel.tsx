@@ -316,8 +316,17 @@ export function IdeationsPanel({ boardId }: IdeationsPanelProps) {
                     />
                     <span className="text-xs text-gray-400">Edition {ideation.edition ?? 1}</span>
                   </div>
-                  <h3 className="font-medium text-gray-900 dark:text-white text-sm truncate">
-                    {ideation.title}
+                  <h3 aria-label={ideation.title} className="font-medium text-gray-900 dark:text-white text-sm">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        setSelectedIdeationId(ideation.id);
+                      }}
+                      className="block max-w-full truncate rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                    >
+                      {ideation.title}
+                    </button>
                   </h3>
                   {ideation.problem_statement && (
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
@@ -366,7 +375,7 @@ export function IdeationsPanel({ boardId }: IdeationsPanelProps) {
                       e.stopPropagation();
                       openLineageGraph('ideation', ideation.id);
                     }}
-                    className="p-1 text-gray-400 hover:text-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="p-1 text-gray-400 hover:text-cyan-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                     title="Open lineage graph"
                   >
                     <GitBranch size={14} />
@@ -385,7 +394,7 @@ export function IdeationsPanel({ boardId }: IdeationsPanelProps) {
                         loadIdeations();
                       } catch { toast.error('Failed'); }
                     }}
-                    className="p-1 text-gray-400 hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="p-1 text-gray-400 hover:text-blue-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                     title={ideation.archived ? 'Restore tree' : 'Archive tree'}
                   >
                     {ideation.archived ? <ArchiveRestore size={14} /> : <Archive size={14} />}

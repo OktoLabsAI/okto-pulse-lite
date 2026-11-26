@@ -317,8 +317,17 @@ export function RefinementsPanel({ boardId }: RefinementsPanelProps) {
                             badge={cognitiveBadges[`refinement:${refinement.id}`]}
                           />
                         </div>
-                        <h3 className="font-medium text-gray-900 dark:text-white text-sm truncate">
-                          {refinement.title}
+                        <h3 aria-label={refinement.title} className="font-medium text-gray-900 dark:text-white text-sm">
+                          <button
+                            type="button"
+                            onClick={(event) => {
+                              event.stopPropagation();
+                              setSelectedRefinementId(refinement.id);
+                            }}
+                            className="block max-w-full truncate rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                          >
+                            {refinement.title}
+                          </button>
                         </h3>
                         {refinement.description && (
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">
@@ -358,7 +367,7 @@ export function RefinementsPanel({ boardId }: RefinementsPanelProps) {
                             e.stopPropagation();
                             openLineageGraph('refinement', refinement.id);
                           }}
-                          className="p-1 text-gray-400 hover:text-cyan-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="p-1 text-gray-400 hover:text-cyan-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                           title="Open lineage graph"
                         >
                           <GitBranch size={14} />
@@ -377,7 +386,7 @@ export function RefinementsPanel({ boardId }: RefinementsPanelProps) {
                               loadRefinements();
                             } catch { toast.error('Failed'); }
                           }}
-                          className="p-1 text-gray-400 hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="p-1 text-gray-400 hover:text-blue-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                           title={refinement.archived ? 'Restore tree' : 'Archive tree'}
                         >
                           {refinement.archived ? <ArchiveRestore size={14} /> : <Archive size={14} />}

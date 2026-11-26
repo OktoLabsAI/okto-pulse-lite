@@ -6,6 +6,7 @@ import { loadEffectiveResourceItems } from '@/services/effectiveResources';
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react';
@@ -82,6 +83,7 @@ import {
 } from '@/components/shared/AccessibleTabs';
 import { AmbiguityGateSkipToggle } from '@/components/shared/AmbiguityGateSkipToggle';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { usePermissions } from '@/hooks/usePermissions';
 import { QualityPanel } from '@/components/quality';
 import {
@@ -1010,6 +1012,11 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
   const [savingAmbiguitySkip, setSavingAmbiguitySkip] = useState(false);
 
   useEscapeToClose(onEscape ?? onClose);
+  const headingId = useId();
+  const { dialogRef, onKeyDown: trapFocus } = useDialogFocusTrap(
+    !loading && Boolean(refinement),
+    '[aria-label="Close refinement"]',
+  );
 
   useEffect(() => {
     if (
@@ -1370,7 +1377,14 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full ${expanded ? 'max-w-[95vw] h-[95vh]' : 'max-w-3xl h-[90vh]'} flex flex-col`}>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={headingId}
+        tabIndex={-1}
+        onKeyDown={trapFocus}
+        className={`bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full ${expanded ? 'max-w-[95vw] h-[95vh]' : 'max-w-3xl h-[90vh]'} flex flex-col`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3 min-w-0">
@@ -1379,7 +1393,7 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
               {REFINEMENT_STATUS_LABELS[refinement.status]}
             </span>
             <DerivationPendingBadge label={getRefinementPendingDerivationLabel(refinement)} />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white truncate">{refinement.title}</h2>
+            <h2 id={headingId} className="text-lg font-semibold text-gray-900 dark:text-white truncate">{refinement.title}</h2>
             <span className="text-xs text-gray-400 shrink-0">Edition {refinement.edition ?? 1}</span>
           </div>
           <div className="flex items-center gap-1">
@@ -1403,7 +1417,7 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
             <button onClick={() => setExpanded(!expanded)} className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors" title={expanded ? 'Collapse' : 'Expand'}>
               {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
-            <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+            <button type="button" onClick={onClose} aria-label="Close refinement" className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
               <X size={20} />
             </button>
           </div>

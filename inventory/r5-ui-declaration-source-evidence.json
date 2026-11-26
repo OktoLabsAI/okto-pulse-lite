@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 47,
-  "checked_declarations": 860,
+  "checked_files": 51,
+  "checked_declarations": 877,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -262,7 +262,7 @@
     },
     "frontend/src/components/ideations/IdeationModal.tsx": {
       "baseline_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
-      "candidate_blob": "c286995e87bcad356a33dce7234eb679ffa56560",
+      "candidate_blob": "7e595661cb61ca5023bbeb64dfecfeae898210b2",
       "declarations": {
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModalProps::94": "54c804a3fffdd0d1c21be26282a2696e68ab06145aab547f508fcdd06f03a7f1",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ModalTab::102": "6cc4735374a3966814b2997678a3cd6d918a570964a67dd0a029ffc9d99de43d",
@@ -281,6 +281,17 @@
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ChoiceAnswerForm::552": "2685f982d8e4a517c4ab4fed82203992ce5bea9c7ff69057a8f13be7f662cba4",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#QATab:QATab:627": "67c43728aba4ad9dfcdc4c8b7844bec9cbf32076e71c8314fc6ce22f2b001a35",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ScopeScoreRing::920": "db0237d874a31fc56581e18e1027623a85cb618230498aded1a28f7352885ff4"
+      }
+    },
+    "frontend/src/components/ideations/IdeationsPanel.tsx": {
+      "baseline_blob": "30aecbe4b10cd0192d19740d7fb0598c9dba97e8",
+      "candidate_blob": "318fe8433984cdd92a24fba2812e3e901468bdee",
+      "declarations": {
+        "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanelProps::40": "4ce009ceab339e1aa5d7f201e61eebde5b829ecb2c6d110293730df8f0e72736",
+        "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_ICON::44": "cb750a411e064ed31679895f396977413427ce47fe4a6002833e6a628d6da66c",
+        "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#STATUS_COLORS::53": "1d870cef652e47f1a81e7ed40b520651f6437a65f4acc969fd66a69eb69e1e76",
+        "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#COMPLEXITY_COLORS::62": "7a54b6b9fdefe8fdc626e81f5552592644a1a8c0d30bf4baf822c9df29b4445a",
+        "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#ScopeBadge::73": "b0a513652e25dcc6cbef222fb8cff677d26ecad0a355f1c1c95f2b06662e1570"
       }
     },
     "frontend/src/components/kanban/CardModal.tsx": {
@@ -399,7 +410,7 @@
     },
     "frontend/src/components/refinements/RefinementModal.tsx": {
       "baseline_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
-      "candidate_blob": "953a1fcab298fb4c122aeb0a951cc4e884077c83",
+      "candidate_blob": "0db6921c5a39587ce7d52f260fcae2361ed15d17",
       "declarations": {
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModalProps::109": "9bc8d65ba31d00cefa1aa259a059ab652839c31b28663e12288a040e8d0f339c",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ModalTab::117": "e328755b21b2a92337fd1f9267cc5f7b34aaddd41b4c1fa7f78bd9752ff1d51c",
@@ -416,6 +427,16 @@
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#QATab:QATab:528": "5edc3fdfef87e4976fac505bbeae99a2857724025dc99c6a10367a50d1fa65df",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementEvidenceMatrixNavigation:RefinementEvidenceMatrixNavigation:817": "7f9cc804341ea1a3f5dc0fe21fde88ab1a5cb7b937d355349d05b3fdf07e2702",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementCodeEvidenceTabContent:RefinementCodeEvidenceTabContent:940": "0a55c96717d117296d5e612f513902084caedbf7551900a94c866d1cf1f40927"
+      }
+    },
+    "frontend/src/components/refinements/RefinementsPanel.tsx": {
+      "baseline_blob": "726faab6c41f4646b246b7881cda3b5b945b905d",
+      "candidate_blob": "56229c2912300184ad5c4328a67899c31befadb3",
+      "declarations": {
+        "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanelProps::40": "40d883a2356288c6d3e40f23cb0b441e6f30a2a89051d0ba1a9ba7e75ebb5440",
+        "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_ICON::44": "edae921c6c2ce96d4523979032a33edeb78db0892cf47017f404d975aee40e5f",
+        "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#STATUS_COLORS::52": "d4c2d5d861ac6f23b98f241e7347ca1cb3a40f629a47ab8c327a1b820e1c6fa0",
+        "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#GroupedRefinement::60": "0550da3fad62856d8992bef3346b7b5c6b83906ab34b2cdc085dc2d206245f0d"
       }
     },
     "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {
@@ -505,6 +526,26 @@
       "candidate_blob": "e7e7dfcd75dfb3414dc7f0c67d72dbccc6cde86a",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#isSpecValidationAvailable:isSpecValidationAvailable:10": "45cacf1954bb2a6f684c2c38a6d28dd4728993cda24e7fe3ab0d90c06111b10a"
+      }
+    },
+    "frontend/src/components/stories/StoriesPanel.tsx": {
+      "baseline_blob": "150b982b7f96bd3120757453049320897e95dc16",
+      "candidate_blob": "43692aa90f9e9f47fee1739d82cceb883b52ad00",
+      "declarations": {
+        "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanelProps::30": "f64164db58e9fe1b805c92ae6bfc2af48d80aa99df9447eb994ccf35b8b99402",
+        "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_FILTERS::35": "ed034c1e39c7f766e4282e5e96536ee4857da155381e1f8982b67b332f1783ad",
+        "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_COLORS::43": "7af0a62e74ac0f13b354d48ac9e1be92593b00c95f2e58a3f9d63836a68ed71b"
+      }
+    },
+    "frontend/src/components/stories/StoryModal.tsx": {
+      "baseline_blob": "1fa61250f9ca731790a1ff34eeb913be034b1868",
+      "candidate_blob": "988b2b0fbd66655c843a78d54d0de8e4ad8e5cca",
+      "declarations": {
+        "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalProps::42": "3e91905ad9f43c740094e4be790fce3433ec6fcf766c1838dfad33d79be0d4cd",
+        "ui_components:community:frontend/src/components/stories/StoryModal.tsx#StoryModalTab::52": "7b2e976b40b15e68e9ac5361bbdcabe1e03e502bf2f362082bd94df843684ef5",
+        "ui_components:community:frontend/src/components/stories/StoryModal.tsx#STATUS_STYLES::54": "2dfdd8de366ecf93321a62d27a683a6bf986177752c645a74c50681ef1ba563a",
+        "ui_components:community:frontend/src/components/stories/StoryModal.tsx#TAB_LABELS::61": "061b4b1940883a82d2b63a7bc24bf6618a34eebaa6803b98895840ccc016f6cc",
+        "ui_components:community:frontend/src/components/stories/StoryModal.tsx#EDITABLE_IDEATION_STATUSES::68": "d00d3aa3a8bde47b20b5d2042a472c3dab2eb6a90e4114e74a88b3bb02c09157"
       }
     },
     "frontend/src/components/traceability/LineageGraphModal.tsx": {

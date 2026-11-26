@@ -1,5 +1,5 @@
 import { workspaceItem, workspacePage } from '@/testFixtures/effectiveResources';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import toast from 'react-hot-toast';
 import { RefinementModal } from '../RefinementModal';
@@ -225,6 +225,27 @@ describe('RefinementModal handleMove error surfacing (AC1)', () => {
       ],
     });
     apiMock.getArchitectureDesign.mockResolvedValue(null);
+  });
+
+  it('focuses the named detail dialog and restores the opener on dismissal', async () => {
+    const showDetail = (open: boolean) => (
+      <>
+        <button type="button">Open refinement</button>
+        {open && (
+          <RefinementModal refinementId="refinement-1" boardId="board-1" onClose={() => rerender(showDetail(false))} onChanged={vi.fn()} />
+        )}
+      </>
+    );
+    const { rerender } = render(showDetail(false));
+    const opener = screen.getByRole('button', { name: 'Open refinement' });
+    opener.focus();
+    rerender(showDetail(true));
+
+    const dialog = await screen.findByRole('dialog', { name: 'My Refinement' });
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: 'Close refinement' })).toHaveFocus());
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'My Refinement' })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
   });
 
   it('shows backend detail string (not fallback) when moveRefinement rejects', async () => {

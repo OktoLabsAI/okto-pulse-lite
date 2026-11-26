@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import {
   Archive,
   ArchiveRestore,
@@ -38,6 +38,7 @@ import {
   STORY_STATUS_LABELS,
 } from '@/types';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 
 interface StoryModalProps {
   boardId: string;
@@ -122,6 +123,11 @@ export function StoryModal({
   const [mockups, setMockups] = useState<ScreenMockup[]>([]);
 
   useEscapeToClose(onEscape ?? onClose);
+  const headingId = useId();
+  const { dialogRef, onKeyDown: trapFocus } = useDialogFocusTrap(
+    true,
+    '[aria-label="Close story"]',
+  );
 
   const existing = Boolean(storyId);
   const persistedStatus = story?.status ?? 'draft';
@@ -762,6 +768,12 @@ export function StoryModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={headingId}
+        tabIndex={-1}
+        onKeyDown={trapFocus}
         className={`flex flex-col overflow-hidden rounded-xl bg-white shadow-2xl dark:bg-surface-800 ${
           expanded
             ? 'h-[min(900px,96vh)] w-[min(1400px,98vw)]'
@@ -772,7 +784,7 @@ export function StoryModal({
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <BookOpen size={18} className="text-blue-500" />
-              <h3 className="truncate text-lg font-semibold text-gray-900 dark:text-white">
+              <h3 id={headingId} className="truncate text-lg font-semibold text-gray-900 dark:text-white">
                 {existing ? title || 'Story' : 'New Story'}
               </h3>
               <span aria-label="Saved story status" className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLES[persistedStatus]}`}>
@@ -823,6 +835,7 @@ export function StoryModal({
               type="button"
               onClick={onClose}
               className="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 dark:hover:bg-gray-700 dark:hover:text-gray-200"
+              aria-label="Close story"
               title="Close"
             >
               <X size={18} />

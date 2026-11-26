@@ -230,8 +230,12 @@ UI_DELTA_SYMBOLS = {
     },
     "frontend/src/components/kanban/KanbanBoard.tsx": {"<module>", "KanbanBoard"},
     "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "IdeationModal"},
+    "frontend/src/components/ideations/IdeationsPanel.tsx": {"<module>", "IdeationsPanel"},
+    "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {"<module>"},
     "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {"<module>"},
     "frontend/src/components/refinements/RefinementModal.tsx": {"<module>", "RefinementModal"},
+    "frontend/src/components/refinements/RefinementsPanel.tsx": {"<module>", "RefinementsPanel"},
+    "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {"<module>"},
     "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {"<module>"},
     "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel", "QualityPanelProps"},
     "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {"<module>"},
@@ -254,6 +258,9 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {"<module>"},
     "frontend/src/components/layout/AgentsModal.tsx": {"<module>", "AgentsModal", "PermissionBaseReviewNotice"},
     "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal"},
+    "frontend/src/components/stories/StoriesPanel.tsx": {"<module>", "StoriesPanel"},
+    "frontend/src/components/stories/StoryModal.tsx": {"<module>", "StoryModal"},
+    "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {"<module>"},
     "frontend/src/components/specs/SpecsPanel.tsx": {"<module>", "SpecsPanel"},
     "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {"<module>"},
     "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {"<module>"},
@@ -3738,8 +3745,28 @@ FILE_DELTAS = {
         f"K06/{REFINEMENT_AMBIGUITY_DELTA[0]}/A16",
         f"{REFINEMENT_AMBIGUITY_DELTA[1]} {AMBIGUITY_GATE_VISIBILITY_DELTA[1]}",
     ),
-    ("community", "frontend/src/components/ideations/IdeationModal.tsx"): AMBIGUITY_GATE_VISIBILITY_DELTA,
-    ("community", "frontend/src/components/refinements/RefinementModal.tsx"): AMBIGUITY_GATE_VISIBILITY_DELTA,
+    **{
+        ("community", f"frontend/src/components/{folder}/{modal}.tsx"): (
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[0]}/K01/A62",
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus.",
+        )
+        for folder, modal in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"))
+    },
+    **{
+        ("community", f"frontend/src/components/{folder}/{panel}.tsx"): (
+            "K01/A62", "Open the retained detail from a native title button and make the title focus visible.",
+        )
+        for folder, panel in (("ideations", "IdeationsPanel"), ("refinements", "RefinementsPanel"), ("stories", "StoriesPanel"))
+    },
+    ("community", "frontend/src/components/stories/StoryModal.tsx"): (
+        "K01/A62", "Give the Story dialog a name and manage focus during opening, navigation and dismissal.",
+    ),
+    **{
+        ("community", f"frontend/src/components/{folder}/__tests__/{test}.test.tsx"): (
+            "K01/A62", "Verify the native detail dialog's name, initial focus and focus restoration.",
+        )
+        for folder, test in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"), ("stories", "StoriesPanel"))
+    },
     **{
         ("community", f"frontend/src/components/{folder}/__tests__/{modal}.ambiguity-gate.test.tsx"): (
             "K06/M08/A1-06/A16",

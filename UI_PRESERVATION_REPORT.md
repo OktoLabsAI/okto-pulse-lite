@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 770 PNGs referenced by the 103 screenshot links in
+The Git tree contains all 773 PNGs referenced by the 104 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -708,3 +708,15 @@ and the adjacent lineage action became visible on focus. The replay covered
 1,440 and 390 px, with the Board sidebar collapsed at 390 px.
 [Spec keyboard captures](output/playwright/r5-spec-keyboard) ·
 [Installed wheel verification](inventory/r5-spec-keyboard-navigation-verification.json).
+
+### Story, Ideation and Refinement keyboard navigation
+
+The installed wheel opened each saved detail from its list with Tab and
+Enter at 1,440 and 390 px. The named dialogs focused Close, wrapped Tab in
+both directions and returned focus to the exact title button on Escape.
+The Ideation and Refinement lineage and archive controls became visible on
+focus. The mobile replay used the collapsed Board sidebar. The full
+Refinement name remained available to assistive technology while the
+visible heading was truncated at 390 px.
+[Stage keyboard captures](output/playwright/r5-stage-keyboard) ·
+[Installed wheel verification](inventory/r5-stage-keyboard-navigation-verification.json).

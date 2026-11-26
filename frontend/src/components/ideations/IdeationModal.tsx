@@ -5,6 +5,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useRef,
   useState,
 } from 'react';
@@ -79,6 +80,7 @@ import { ArchitectureTab } from '@/components/architecture';
 import { ResourceGateDisclosure } from '@/components/resources/ResourceGateDisclosure';
 import { KnowledgeWorkspace } from '@/components/resources/KnowledgeWorkspace';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { usePermissions } from '@/hooks/usePermissions';
 import { QualityPanel } from '@/components/quality';
 import {
@@ -1005,6 +1007,11 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   const [cancelDialogOpen, setCancelDialogOpen] = useState(false);
 
   useEscapeToClose(onEscape ?? onClose);
+  const headingId = useId();
+  const { dialogRef, onKeyDown: trapFocus } = useDialogFocusTrap(
+    !loading && Boolean(ideation),
+    '[aria-label="Close ideation"]',
+  );
 
   useEffect(() => {
     if (evaluationSubTab === 'ambiguity' && !canAccessAmbiguityAssessment) {
@@ -1304,7 +1311,14 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full ${expanded ? 'max-w-[95vw] h-[95vh]' : 'max-w-3xl h-[90vh]'} flex flex-col overflow-hidden`}>
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={headingId}
+        tabIndex={-1}
+        onKeyDown={trapFocus}
+        className={`bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full ${expanded ? 'max-w-[95vw] h-[95vh]' : 'max-w-3xl h-[90vh]'} flex flex-col overflow-hidden`}>
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3 min-w-0">
@@ -1313,7 +1327,7 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
               {IDEATION_STATUS_LABELS[ideation.status]}
             </span>
             <DerivationPendingBadge label={getIdeationPendingDerivationLabel(ideation)} />
-            <h2 className="text-lg font-semibold text-gray-900 dark:text-white truncate">{ideation.title}</h2>
+            <h2 id={headingId} className="text-lg font-semibold text-gray-900 dark:text-white truncate">{ideation.title}</h2>
             <span className="text-xs text-gray-400 shrink-0">Edition {ideation.edition ?? 1}</span>
           </div>
           <div className="flex items-center gap-1">
@@ -1337,7 +1351,7 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
             <button onClick={() => setExpanded(!expanded)} className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors" title={expanded ? 'Collapse' : 'Expand'}>
               {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
-            <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+            <button type="button" onClick={onClose} aria-label="Close ideation" className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
               <X size={20} />
             </button>
           </div>

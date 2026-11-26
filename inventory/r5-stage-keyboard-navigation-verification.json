@@ -1,0 +1,287 @@
+{
+  "scope": "Keyboard navigation from populated board stage lists to saved Story, Ideation and Refinement detail dialogs",
+  "acceptance": {
+    "A61": "PARTIAL",
+    "A62": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "authority": [
+    "K01",
+    "A62"
+  ],
+  "pinned_community_tag": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control": {
+    "source_commit": "7f41a4be3dcca879038f46df537933dd8ac9e4be",
+    "wheel": {
+      "path": "D:/tmp/r5-spec-focus-520b/wheels-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "34850fe4773515492bbf6655f9b01e686e59a3d9b5787f4c8b53cc3d95607a80"
+    },
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "kind": "Story",
+          "nativeTitleButton": false,
+          "titleTabIndex": -1,
+          "pointerFocusedDetail": false,
+          "namedDialog": false
+        },
+        {
+          "width": 1440,
+          "kind": "Ideation",
+          "nativeTitleButton": false,
+          "titleTabIndex": -1,
+          "pointerFocusedDetail": false,
+          "namedDialog": false
+        },
+        {
+          "width": 1440,
+          "kind": "Refinement",
+          "nativeTitleButton": false,
+          "titleTabIndex": -1,
+          "pointerFocusedDetail": false,
+          "namedDialog": false
+        }
+      ],
+      "log": {
+        "path": "D:/tmp/r5-stage-keyboard-7f41/before-keyboard.log",
+        "sha256": "ec76bcfa794e7904b9d0a8df38bda32eae802666e19ca4d8b2f40de26a711563"
+      }
+    }
+  },
+  "candidate": {
+    "wheel": {
+      "path": "D:/tmp/r5-stage-keyboard-7f41/wheels/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "b877c4a899a76de73d65ef69a355d15786c3f9df10da874fce9576dd860c68d5"
+    },
+    "verified_installed_members": 1486,
+    "frontend_output_git_tree": "3b1fff96039177954cc84a8347b53677e7f20c2d",
+    "wheel_member_diff": {
+      "added": [
+        "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-jHrvgx-k.js",
+        "pulse_lite/frontend_dist/assets/chunk-727SXJPM-DLxvDTsk.js",
+        "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-BQaBAxcD.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-CWNdK8C_.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-CWNdK8C_.js",
+        "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-hIRIHxDD.js",
+        "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-CtkFLQn1.js",
+        "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-BWS5wpNz.js",
+        "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-DTEM7al4.js",
+        "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-T7j7B2Sj.js",
+        "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-DHF-u94e.js",
+        "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-DjNh7Dcp.js",
+        "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-BMR22m8M.js",
+        "pulse_lite/frontend_dist/assets/index-BzHyeyEK.js",
+        "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-Cta_EFQS.js",
+        "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-DoO5F7lq.js",
+        "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-DDtjqcDu.js",
+        "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-clWdIAq-.js",
+        "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-BXDSZxBY.js",
+        "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-C_H6_lmO.js",
+        "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cpe83-Ax.js",
+        "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-DqwvB-Wn.js",
+        "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-BISACgJq.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-D9l-TjQ3.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-VvXzDRtv.js",
+        "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-xkl5iJQ4.js",
+        "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-Dj_qL2nj.js",
+        "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DEgJnDt2.js",
+        "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-DXnuBmdR.js"
+      ],
+      "removed": [
+        "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-CECZNIXb.js",
+        "pulse_lite/frontend_dist/assets/chunk-727SXJPM-CYvv1gou.js",
+        "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-CUMwvXV_.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-B9vpKAi2.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-B9vpKAi2.js",
+        "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-C6-lnkWF.js",
+        "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-CfoP8Sit.js",
+        "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-B051Ev48.js",
+        "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-C8cY5m4D.js",
+        "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-BxKmvzSO.js",
+        "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-CNRzbtLd.js",
+        "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-CK6YLd2O.js",
+        "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-rqxTtJg7.js",
+        "pulse_lite/frontend_dist/assets/index-Dd2LLw4J.js",
+        "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-DmMKv5ye.js",
+        "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-oTROJULZ.js",
+        "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-DLU4CJPa.js",
+        "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-DWI3Mcde.js",
+        "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-2Zo7VIDd.js",
+        "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-DekXNUXt.js",
+        "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-CMg8lUlG.js",
+        "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-Cm51e0Op.js",
+        "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-Cmr6oJl_.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-FyigdzmU.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-BzAD1ApZ.js",
+        "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-uBKC9rU9.js",
+        "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-gCGtsPUV.js",
+        "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-yjNcvhbA.js",
+        "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-BJ0bOXtY.js"
+      ],
+      "modified": [
+        "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "pulse_lite/frontend_dist/index.html",
+        "pulse_lite/frontend_dist/pulse-frontend-contract.json"
+      ]
+    },
+    "browser": {
+      "results": [
+        {
+          "width": 1440,
+          "kind": "Story",
+          "titleSteps": 19,
+          "titleOutlineVisible": true,
+          "enterOpened": true,
+          "initialFocus": "Close story",
+          "reverseTabWrappedTo": "Save",
+          "forwardTabWrapped": true,
+          "escapeRestoredTitle": true,
+          "otherCardActionsVisibleOnFocus": false
+        },
+        {
+          "width": 1440,
+          "kind": "Ideation",
+          "titleSteps": 16,
+          "titleOutlineVisible": true,
+          "enterOpened": true,
+          "initialFocus": "Close ideation",
+          "reverseTabWrappedTo": "Close",
+          "forwardTabWrapped": true,
+          "escapeRestoredTitle": true,
+          "otherCardActionsVisibleOnFocus": true
+        },
+        {
+          "width": 1440,
+          "kind": "Refinement",
+          "titleSteps": 14,
+          "titleOutlineVisible": true,
+          "enterOpened": true,
+          "initialFocus": "Close refinement",
+          "reverseTabWrappedTo": "Close",
+          "forwardTabWrapped": true,
+          "escapeRestoredTitle": true,
+          "otherCardActionsVisibleOnFocus": true
+        },
+        {
+          "width": 390,
+          "kind": "Story",
+          "titleSteps": 19,
+          "titleOutlineVisible": true,
+          "enterOpened": true,
+          "initialFocus": "Close story",
+          "reverseTabWrappedTo": "Save",
+          "forwardTabWrapped": true,
+          "escapeRestoredTitle": true,
+          "otherCardActionsVisibleOnFocus": false
+        },
+        {
+          "width": 390,
+          "kind": "Ideation",
+          "titleSteps": 16,
+          "titleOutlineVisible": true,
+          "enterOpened": true,
+          "initialFocus": "Close ideation",
+          "reverseTabWrappedTo": "Close",
+          "forwardTabWrapped": true,
+          "escapeRestoredTitle": true,
+          "otherCardActionsVisibleOnFocus": true
+        },
+        {
+          "width": 390,
+          "kind": "Refinement",
+          "titleSteps": 14,
+          "titleOutlineVisible": true,
+          "enterOpened": true,
+          "initialFocus": "Close refinement",
+          "reverseTabWrappedTo": "Close",
+          "forwardTabWrapped": true,
+          "escapeRestoredTitle": true,
+          "otherCardActionsVisibleOnFocus": true
+        }
+      ],
+      "log": {
+        "path": "D:/tmp/r5-stage-keyboard-7f41/after-keyboard.log",
+        "sha256": "884b58451013cfada62103991a50c65c111177534365916a24e8fb8630d6aae9"
+      }
+    },
+    "screenshots": {
+      "output/playwright/r5-stage-keyboard/story-1440.png": {
+        "sha256": "fa1c1b09807270ff3d15e71e6bc856950acac04fd1cb94a5c4c7b127ceb4834e",
+        "width": 980,
+        "height": 780
+      },
+      "output/playwright/r5-stage-keyboard/ideation-1440.png": {
+        "sha256": "88db8dce701f8c996a0d2d58fa9e8dcf00a75084e6d7373f03c1fba3f06b58ac",
+        "width": 768,
+        "height": 810
+      },
+      "output/playwright/r5-stage-keyboard/refinement-390.png": {
+        "sha256": "9b2f468384dd41c4436b609b5299c04a040a398192a4855b1ba8375a7f8f3174",
+        "width": 358,
+        "height": 810
+      }
+    }
+  },
+  "fixtures": {
+    "method": "The installed REST API created equivalent Topic, Story, Ideation and Refinement content in fresh isolated homes.",
+    "native_admission": "The fixture marked the two unneeded Ideation resources not applicable and moved the Ideation through Evaluating to Done before creating the Refinement.",
+    "before": {
+      "Stories": {
+        "id": "5b9f4fe5-e207-42d0-9ad8-95b4ff4ce623",
+        "title": "Keyboard audit Story"
+      },
+      "Ideations": {
+        "id": "17dabcad-1023-435c-a6a7-a7abc1230842",
+        "title": "Keyboard audit Ideation"
+      },
+      "Refinements": {
+        "id": "6bc3a4f5-1ab0-469a-96ce-262caa3a858b",
+        "title": "Keyboard audit Refinement"
+      }
+    },
+    "after": {
+      "Stories": {
+        "id": "b035c450-4f8f-4753-9599-e564a1a25edb",
+        "title": "Keyboard audit Story"
+      },
+      "Ideations": {
+        "id": "41510d97-0b7e-47df-b466-792980adaab9",
+        "title": "Keyboard audit Ideation"
+      },
+      "Refinements": {
+        "id": "d6350e3b-8842-4127-ba60-e3507619c009",
+        "title": "Keyboard audit Refinement"
+      }
+    }
+  },
+  "tests": {
+    "red": {
+      "tests": 41,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 38,
+      "suite_count": 3,
+      "junit": {
+        "path": "D:/tmp/r5-stage-keyboard-7f41/red.junit.xml",
+        "sha256": "21eb20935b4fab359da1a499e384bcf6b03ae69d8fc78bcf1e77e19909a8c247"
+      }
+    },
+    "green": {
+      "tests": 152,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 152,
+      "suite_count": 16,
+      "junit": {
+        "path": "D:/tmp/r5-stage-keyboard-7f41/green.junit.xml",
+        "sha256": "d06f1659465937931637656a9774df226fab55f0ad45a76c3492b1519cde4fbc"
+      }
+    }
+  },
+  "browser_scope": "Microsoft Edge through Playwright CLI. Desktop was tested at 1440 CSS px. The candidate replay also used 390 CSS px with the Board sidebar collapsed.",
+  "remaining_scope": "The combined stage journey does not qualify the Tasks modal or the rest of the application for A62."
+}
