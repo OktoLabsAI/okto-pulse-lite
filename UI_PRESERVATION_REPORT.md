@@ -778,3 +778,12 @@ Spec exception applies. Clearing the bypass displayed one exception and
 the Spec reason on both checks.
 [Planning captures](output/playwright/r5-planning-exception-precedence) ·
 [Installed verification](inventory/r5-planning-exception-precedence-verification.json).
+
+### Agents keyboard navigation
+
+The installed Agents panel receives focus on its close button when opened
+by keyboard from the Header. Tab wraps in both directions, Board Access
+remains available, and Escape returns focus to the Header menu. Chromium
+verified the flow at 1,440 and 390 px with a disposable Board.
+[Desktop and mobile captures](output/playwright/r5-agents-keyboard) ·
+[Installed verification](inventory/r5-agents-keyboard-verification.json).

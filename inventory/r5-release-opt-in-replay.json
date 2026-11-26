@@ -244,7 +244,151 @@
   "status": {
     "A68": "PARTIAL",
     "A92": "PENDING",
-    "remaining": "Complete the standard Core and Community selections, the external installed recovery replay, and the remaining acceptance evidence.",
+    "remaining": "Complete the standard Core and Community selections and the remaining acceptance evidence.",
     "community_group_001_recheck": "inventory/r5-current-boundary-oracle-recheck.json"
+  },
+  "installed_recovery_external": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "exit_code": 1,
+    "expected": 8,
+    "collected_outcomes": 8,
+    "passed": 7,
+    "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+    "offline_install": true,
+    "log_sha256": "02b67b7eadc03669dda35dfadf83337b564f8dc57f47f1d566d42d78615cc117",
+    "xml_sha256": "e8b8615940db058cb595ad15af8c36534dc7d685f66758f7f9a27e48e3d3fbb9",
+    "cases": [
+      {
+        "case": "test_installed_runtime_paths_override_parent_campaign",
+        "outcome": "passed",
+        "seconds": 2.726
+      },
+      {
+        "case": "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+        "outcome": "passed",
+        "seconds": 0.114
+      },
+      {
+        "case": "test_installed_grafx_candidate_materializes_board_and_global_routes",
+        "outcome": "passed",
+        "seconds": 333.028
+      },
+      {
+        "case": "test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+        "outcome": "passed",
+        "seconds": 188.128
+      },
+      {
+        "case": "test_installed_internal_recovery_and_public_dlq_retirement",
+        "outcome": "passed",
+        "seconds": 945.066
+      },
+      {
+        "case": "test_installed_z2_unusable_worker_inputs_terminalize_failed[missing-recovery_worker_inputs_missing]",
+        "outcome": "passed",
+        "seconds": 206.578
+      },
+      {
+        "case": "test_installed_z2_unusable_worker_inputs_terminalize_failed[corrupt-recovery_worker_inputs_invalid]",
+        "outcome": "passed",
+        "seconds": 217.148
+      },
+      {
+        "case": "test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+        "outcome": "failure",
+        "seconds": 516.502
+      }
+    ],
+    "junit_path": "D:/tmp/r5qa-5ff971bc/installed-opt-in-external/recovery.xml",
+    "recheck_plan": "Re-run the hard-kill selector in an external disposable path with the required guard marker."
+  },
+  "installed_recovery_hard_kill_recheck": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "exit_code": 0,
+    "expected": 1,
+    "collected_outcomes": 1,
+    "passed": 1,
+    "sha256_lite": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "sha256_grafx": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+    "offline_install": true,
+    "log_sha256": "17db856f11f0448613ac14e3aa0d3b2f4b42d4496b2805d4298da54d6439257a",
+    "xml_sha256": "56a359f47fba9096f57c1e065e3596168194635821de79ac39111175690e79f0",
+    "case": "test_installed_hard_kill_at_building_is_adopted_charged_and_completes",
+    "seconds": 808.523,
+    "junit_path": "D:/tmp/r5qa-5ff971bc/installed-hard-kill-path-replay/recovery.xml",
+    "fixture_path_guard": "global-recovery-installed-e2e"
+  },
+  "installed_recovery_distinct_cases_passed": 8,
+  "community_group_004_recheck": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "core_source_is_relocated_in_same_candidate": true,
+    "selector": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history",
+    "exit_code": 0,
+    "passed": 1,
+    "junit_sha256": "4f09ebf6db5797c73006ca528ffb579eb86ceeb352d017aaf3c2a2ea185b2548",
+    "log_sha256": "db3ad39983e76352ba49e29f458be168b447003cff8e7c9f98bbb0bd64a5c4a3",
+    "original_group_failure": {
+      "sha256": "ee8aeddff570001c8f21b2bc329fdf502ba3de48fe8893309dcc70a40d64e60e",
+      "path": "D:/tmp/r5qa-5ff971bc/community/004.xml"
+    },
+    "unrelocated_tag_path_recheck": {
+      "sha256": "d6ed2e7412cd2ebc28746de1fe4b26e319d4847dca52746d7f4501c52ac71ada",
+      "path": "D:/tmp/r5qa-5ff971bc/sc18-paired-core/sc18.xml"
+    },
+    "junit": {
+      "sha256": "4f09ebf6db5797c73006ca528ffb579eb86ceeb352d017aaf3c2a2ea185b2548",
+      "path": "D:/tmp/r5qa-5ff971bc/sc18-paired-core/sc18-relocated-core.xml"
+    }
+  },
+  "native_digest_unittest_rechecks": {
+    "R8PopulationAcceptance": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "selector": "R8PopulationAcceptance.test_real_population_boundaries_and_invariance",
+      "exit_code": 0,
+      "seconds": 187.84,
+      "log_sha256": "fe9612d98c169011d9978a8b14f1a5e2622d4214ad530d268178fece167eeb5a",
+      "diagnostic_states": [
+        "passed"
+      ],
+      "summaries": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8PopulationAcceptance/pulse-r8-acceptance-artifacts-_6q75o4l/summary.json",
+          "sha256": "dff4bb65d8306f9931ebd4e6e5f7d9f33df5012310a669234419f1142314d327"
+        }
+      ],
+      "stage_counts": {
+        "population": 1
+      },
+      "terminal": {
+        "sha256": "cc801470016db8532af0abc68c6c08d7d576544a122fd26cf03b9abb0ddfc997",
+        "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R8PopulationAcceptance/terminal.json"
+      }
+    },
+    "R9AcknowledgementAcceptance": {
+      "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+      "selector": "R9AcknowledgementAcceptance.test_real_provider_acknowledgement_boundaries",
+      "exit_code": 0,
+      "seconds": 1090.45,
+      "log_sha256": "c525b63b5b90d33c07259681b1b08af1f1efd27915a0a49b849aa53b64d8344f",
+      "diagnostic_states": [
+        "passed"
+      ],
+      "summaries": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R9AcknowledgementAcceptance/pulse-r8-acceptance-artifacts-0af2qhfa/summary.json",
+          "sha256": "5d28af03eb85eb32d84a392fd7ccdda03ca36f5e3396a5810538883b831df1e4"
+        }
+      ],
+      "stage_counts": {
+        "events": 1,
+        "faults": 16,
+        "commit-fence": 8
+      },
+      "terminal": {
+        "sha256": "d15272eb834163b9f3502987970031fabadf71414e6dac9c80e39fbc5b020f2c",
+        "path": "D:/tmp/r5qa-5ff971bc/digest-native-opt-in/R9AcknowledgementAcceptance/terminal.json"
+      }
+    }
   }
 }

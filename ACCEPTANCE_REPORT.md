@@ -4892,3 +4892,52 @@ partial pending behavioral verification of the applicable entries. The
 collection census records selectors and planned runs. Passing outcomes
 remain in the separate test reports.
 [Collection census](inventory/r5-current-pytest-collection-census.json).
+
+### Installed Board Settings and planning policies
+
+The installed replay saved and read back all 58 pinned Board Settings paths
+after restart. The control Board retained its own settings. REST and the
+assigned agent's `pulse_next` agreed on all 17 planning components, including
+Policy Compliance, before and after restart. The replay exercised Board
+overrides, resource propagation, an explicit Architecture exception and the
+Task link remediation.
+
+The first attempt used the older redaction expectation for the assigned
+credential. The verifier now checks the full current projection. A16 remains
+partial across the wider gate inventory.
+[Installed policy replay](inventory/r5-current-board-policy-runtime-replay.json).
+
+### Installed recovery after an interrupted build
+
+The external installed recovery run passed seven of eight cases, including
+Grafx materialization, resource reads over HTTP and both unusable worker
+inputs. The hard-kill case stopped at its test-only directory guard before
+signaling the process. The same selector passed on the same wheels with the
+required path marker in an external disposable fixture. It verified that the
+restarted worker adopted the interrupted build, charged the attempt and
+completed recovery. All eight distinct cases now have passing results.
+[Recovery evidence](inventory/r5-release-opt-in-replay.json).
+
+The frozen Community suite's fourth group flagged a missing paired Core
+path in the Card status scenario. SC18 passed after pointing the runner to
+the relocated Core in the same candidate checkout. The native digest
+population and acknowledgement methods also passed, including all 16
+fault variants and eight commit-fence cases. The combined digest method and
+the remaining standard suite groups are still running.
+[Scenario and digest evidence](inventory/r5-release-opt-in-replay.json).
+
+### Agents keyboard navigation
+
+The control test opened Agents from the Header and found no named dialog.
+The corrected modal uses the shared focus trap and returns focus to the
+Header menu after Escape. All 60 focused frontend tests passed, including
+the credential and Board Access cases.
+
+Chromium exercised the exact installed wheel at 1,440 and 390 px. It opened
+Agents with Enter, checked the initial focus and both Tab boundaries,
+opened Board Access and returned to the Header on Escape. Every served
+frontend manifest entry was checked, and all 27 diagram modules still
+matched the pinned definitions after import rebinding. The wheel comparison
+found 29 renamed build assets and byte-identical backend members. A62
+remains partial for the rest of the interface.
+[Agents keyboard evidence](inventory/r5-agents-keyboard-verification.json).

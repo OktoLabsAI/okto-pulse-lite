@@ -462,7 +462,7 @@
     },
     "frontend/src/components/layout/AgentsModal.tsx": {
       "baseline_blob": "c6a62c74b129cbfd1fc9f13c1b8f8acae2a0c09a",
-      "candidate_blob": "0dd2051a91768ed9519c038d28522cadbf8d4da3",
+      "candidate_blob": "262fc92a4170e4aaf7dbc64931a9d3a8884b39ad",
       "declarations": {
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#McpFormat::24": "f457b9acf097e85627b2698cec773580f0e1ce3762d71a31e3ff06ac6186566b",
         "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#Tab::25": "65315ccc61c4a17449fc65fcc981a3cf24b756ee70abb083d2dedc5b49f0d94f",

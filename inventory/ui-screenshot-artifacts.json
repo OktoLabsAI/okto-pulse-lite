@@ -1004,6 +1004,10 @@
     "output/playwright/r5-planning-exception-precedence": [
       "output/playwright/r5-planning-exception-precedence/board-policy.png",
       "output/playwright/r5-planning-exception-precedence/spec-exception.png"
+    ],
+    "output/playwright/r5-agents-keyboard": [
+      "output/playwright/r5-agents-keyboard/agents-keyboard-1440.png",
+      "output/playwright/r5-agents-keyboard/agents-keyboard-390.png"
     ]
   },
   "screenshots": {
@@ -4931,6 +4935,16 @@
       "sha256": "122de14c0b442ae8057100f510176cb4a2e833931b7f6d8d8920868a8f23f6a9",
       "width": 768,
       "height": 900
+    },
+    "output/playwright/r5-agents-keyboard/agents-keyboard-1440.png": {
+      "sha256": "41775bb94cc25fa54f846047b27816387548d68d7a3c8fbc64630de6c7a11552",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-agents-keyboard/agents-keyboard-390.png": {
+      "sha256": "8f573e570248068eab3790b25d4b7b8186de1973f1e43a391705142ceb5c2643",
+      "width": 390,
+      "height": 844
     }
   }
 }
