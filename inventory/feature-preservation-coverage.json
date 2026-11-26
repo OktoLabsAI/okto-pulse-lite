@@ -10835,6 +10835,7 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-kg-query-timeout-verification.json",
         "inventory/r5-board-settings-runtime-verification.json"
       ]
     },

@@ -1,0 +1,204 @@
+{
+  "scope": "Coverage of the frozen standard cases, preserving separately reported direct outcomes and case-specific follow-ups.",
+  "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "followup_ledger": {
+    "path": "inventory/r5-standard-case-followups.json",
+    "sha256": "7241718590679953e1e7abe0523f1a85ac05dca40dcecebe8f3a0dad807ee67c"
+  },
+  "editions": {
+    "core": {
+      "verified_cases": 15839,
+      "expected_cases": 15839,
+      "terminal_groups": 52,
+      "expected_groups": 52,
+      "verified_followups_by_basis": {
+        "authorized_replacement": 9,
+        "passing_replay": 6,
+        "adapter_counterpart": 5
+      },
+      "open_terminal_groups": {},
+      "reviewed_followup_groups": {
+        "002": {
+          "direct_passes": 319,
+          "verified_followups": {
+            "upstream/core/tests/test_af41_mcp_runner_ownership.py::test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": "authorized_replacement"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 0
+        },
+        "017": {
+          "direct_passes": 307,
+          "verified_followups": {
+            "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant": "passing_replay",
+            "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "028": {
+          "direct_passes": 301,
+          "verified_followups": {
+            "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears": "passing_replay",
+            "upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "030": {
+          "direct_passes": 313,
+          "verified_followups": {
+            "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": "adapter_counterpart",
+            "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json": "adapter_counterpart",
+            "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": "adapter_counterpart",
+            "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": "adapter_counterpart",
+            "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers": "adapter_counterpart"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 0
+        },
+        "036": {
+          "direct_passes": 310,
+          "verified_followups": {
+            "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "041": {
+          "direct_passes": 300,
+          "verified_followups": {
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg": "authorized_replacement",
+            "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse": "authorized_replacement"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 0
+        },
+        "043": {
+          "direct_passes": 302,
+          "verified_followups": {
+            "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        }
+      },
+      "complete": true
+    },
+    "community": {
+      "verified_cases": 5299,
+      "expected_cases": 7962,
+      "terminal_groups": 17,
+      "expected_groups": 26,
+      "verified_followups_by_basis": {
+        "passing_replay": 7
+      },
+      "open_terminal_groups": {},
+      "reviewed_followup_groups": {
+        "001": {
+          "direct_passes": 313,
+          "verified_followups": {
+            "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "004": {
+          "direct_passes": 303,
+          "verified_followups": {
+            "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "005": {
+          "direct_passes": 307,
+          "verified_followups": {
+            "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 0
+        },
+        "009": {
+          "direct_passes": 317,
+          "verified_followups": {
+            "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 0
+        },
+        "014": {
+          "direct_passes": 313,
+          "verified_followups": {
+            "tests/test_health_route_observation.py::test_rest_route_metadata_cannot_block_the_event_loop": "passing_replay",
+            "tests/test_joint_recovery_native_history.py::test_rollback_preserves_native_commit_history_and_original_cursors": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "017": {
+          "direct_passes": 312,
+          "verified_followups": {
+            "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        }
+      },
+      "complete": false
+    }
+  },
+  "verifier_negative_controls": {
+    "path": "D:/tmp/r5qa-5ff971bc/acceptance-gate-audit/followup-negative-controls.json",
+    "sha256": "660b31b295d26f3ce0dd6a3ba606d202feb028e6e2f8bab11cba4d8954b8ebae",
+    "outcomes": {
+      "changed_original_junit_hash": "rejected",
+      "different_passing_adapter_test": "rejected",
+      "missing_adapter_followup": "unresolved"
+    }
+  }
+}

@@ -111,7 +111,7 @@ EXTENDED_POLICY_STEPS = (
 
 
 @contextmanager
-def serve(python: Path, directory: Path, attempt: int):
+def serve(python: Path, directory: Path, attempt: int, *, entry_point=("-m", "pulse_lite.cli")):
     api_port, mcp_port = port(), port()
     while api_port == mcp_port:
         mcp_port = port()
@@ -126,7 +126,7 @@ def serve(python: Path, directory: Path, attempt: int):
     env.update(KG_EMBEDDING_MODE="stub", KG_CLEANUP_ENABLED="false", OKTO_PULSE_NO_BANNER="1", PYTHONIOENCODING="utf-8")
     log = directory / f"serve-{attempt}.log"
     args = [
-        str(python), "-I", "-B", "-u", "-m", "pulse_lite.cli", "serve",
+        str(python), "-I", "-B", "-u", *entry_point, "serve",
         "--home", str(directory / "lite-home"), "--accept-terms",
         "--api-port", str(api_port), "--mcp-port", str(mcp_port),
     ]
@@ -137,15 +137,16 @@ def serve(python: Path, directory: Path, attempt: int):
             wait_for_api(process, opener, origin, log, 240)
 
             def call(method: str, path: str, payload=None, *, expect=200):
+                expected_statuses = (expect,) if isinstance(expect, int) else expect
                 data = None if payload is None else json.dumps(payload).encode("utf-8")
                 request = Request(origin + "/api/v1" + path, data, {"Content-Type": "application/json"}, method=method)
                 try:
                     with opener.open(request, timeout=100) as response:
-                        assert response.status == expect, (method, path, response.status, expect)
+                        assert response.status in expected_statuses, (method, path, response.status, expect)
                         return json.load(response)
                 except HTTPError as exc:
                     body = json.load(exc)
-                    assert exc.code == expect, (method, path, exc.code, expect, body)
+                    assert exc.code in expected_statuses, (method, path, exc.code, expect, body)
                     return body
 
             yield call, f"http://127.0.0.1:{mcp_port}/mcp"

@@ -5108,12 +5108,21 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 20,625 distinct cases in 67
+78 groups. The current snapshot reconciles 21,138 distinct cases in 69
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
 while the disk was full. The reconciliation preserves both observations
 and counts the identity once as an error.
+
+All 52 Core groups are terminal. The standard outcomes record 15,819
+direct passes. The follow-up audit verified six passing replays, five
+Community writer-adapter counterparts and nine authorized unified-wheel
+replacements. These cover all 15,839 frozen Core cases. The Community
+census has evidence for all 5,299 cases in its first 17 groups. The
+verifier rejects changed JUnit hashes and unrelated passing selectors.
+With a replay removed, it identifies the exact unresolved case.
+[Standard follow-up reconciliation](inventory/r5-standard-followup-reconciliation.json).
 
 The Core 028 replay matched all 303 selected case identities and
 recorded 301 passes and two Health failures. The two assertions also
@@ -5245,4 +5254,21 @@ bindings bring the reviewed census to 62 declarations across 42
 screenshots. A02 and A62 remain partial.
 [Search verification](inventory/r5-global-search-keyboard-verification.json) ·
 [Tagged capture bindings](inventory/ui-baseline-captures.json).
+
+### Persisted graph query deadlines
+
+The installed Grafx Analytics route ran the same read on two disposable
+Boards. After editing one Board to 100 ms, it returned the tagged
+`graph_query_timeout` problem under a controlled 250 ms elapsed clock.
+The control Board kept its 1,200 ms budget and completed the query.
+Requesting 30 seconds could not widen either Board's limit. Requesting
+100 ms on the control Board produced the same timeout. Both settings
+and outcomes persisted across restart. Restoring the edited Board's
+longer budget restored the successful read. A zero budget returned 422
+and preserved the valid value.
+
+The shipped route and error mapping matched the pinned Community
+declarations. Ten focused transport tests passed using the installed
+packages. A16 remains partial for the wider gate inventory.
+[Installed graph deadline verification](inventory/r5-kg-query-timeout-verification.json).
 [Node details verification](inventory/r5-kg-detail-keyboard-verification.json).

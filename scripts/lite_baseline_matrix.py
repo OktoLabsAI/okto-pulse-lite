@@ -105,6 +105,7 @@ SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
 DECLARED_SCENARIO_EVIDENCE = "inventory/r5-lite-declared-scenario-authority.json"
 BOARD_POLICY_READBACK_EVIDENCE = "inventory/r5-board-policy-controls-verification.json"
+KG_QUERY_TIMEOUT_EVIDENCE = "inventory/r5-kg-query-timeout-verification.json"
 RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verification.json"
 BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verification.json"
 BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.json"
@@ -158,7 +159,7 @@ GATE_TEST_EVIDENCE = {
         )
     },
     "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
-    "board_setting:kg_query_timeout_ms": BOARD_POLICY_READBACK_EVIDENCE,
+    "board_setting:kg_query_timeout_ms": f"{BOARD_POLICY_READBACK_EVIDENCE}; {KG_QUERY_TIMEOUT_EVIDENCE}",
     "board_setting:skip_task_requirement_link_gate_global": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
     ),
