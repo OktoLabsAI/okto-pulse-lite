@@ -79838,7 +79838,8 @@
     "test_baseline:community:tests/test_card_status_frontend_scenario_runner.py#CardStatusFrontendScenarios.test_sc17_rejected_transition_and_refresh": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-resource-policy-test-verification.json"
+        "inventory/r5-retained-resource-policy-test-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_card_status_frontend_scenario_runner.py#CardStatusFrontendScenarios.test_sc18_types_docs_and_history": {
@@ -80402,13 +80403,15 @@
     "test_baseline:community:tests/test_code_traceability_kg_rebuild_e2e.py#test_full_rebuild_materializes_traceability_with_zero_orphan_endpoints": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_code_traceability_kg_rebuild_e2e.py#test_rebuild_closes_historical_evidence_chain_without_counting_it_as_canonical": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_code_traceability_kg_rest_authorization.py#test_cypher_complete_ct_grant_bypasses_materialization_guard": {
@@ -80606,7 +80609,8 @@
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_agent_start_has_rest_mcp_mutation_event_activity_and_error_parity": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_code_traceability_transport_parity.py#test_all_19_capabilities_have_closed_rest_mcp_input_and_core_use_case_parity": {
@@ -80804,7 +80808,8 @@
     "test_baseline:community:tests/test_completion_authenticated_delivery.py#test_signed_test_closeout_separates_product_proof_from_projection": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_completion_readiness_surfaces.py#test_projection_cannot_hide_expired_skip_in_transport_annotations": {
@@ -81476,7 +81481,8 @@
     "test_baseline:community:tests/test_delivery_batch.py#test_native_rest_mcp_batch_replay_and_entry_errors": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_batch.py#test_progress_and_real_accepted_implementation_share_transaction": {
@@ -81506,7 +81512,8 @@
     "test_baseline:community:tests/test_delivery_contributions.py#test_mixed_declarations_persist_and_gate_matches_rollup": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_contributions.py#test_partial_replay_does_not_upgrade_and_explicit_complete_is_new_history": {
@@ -81863,7 +81870,8 @@
     "test_baseline:community:tests/test_delivery_progress.py#test_dirty_progress_durable_replay_no_credit_or_version_change": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_progress.py#test_frozen_progress_has_no_persisted_record": {
@@ -81887,7 +81895,8 @@
     "test_baseline:community:tests/test_delivery_progress.py#test_rest_and_mcp_share_progress_writer_and_replay": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_progress.py#test_scope_version_targets_and_sources_are_not_trusted": {
@@ -82024,7 +82033,8 @@
     "test_baseline:community:tests/test_delivery_readiness_authorization.py#test_authority_batch_query_count_is_independent_of_card_count": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_readiness_authorization.py#test_authority_capacity_cannot_be_returned_as_authorized_unknown": {
@@ -82366,7 +82376,8 @@
     "test_baseline:community:tests/test_delivery_readiness_rejections.py#test_selected_test_preserves_unresolved_or_ambiguous_scenario": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_readiness_rejections.py#test_target_revision_invalidation_keeps_exact_cause": {
@@ -82750,7 +82761,8 @@
     "test_baseline:community:tests/test_delivery_selection.py#test_known_scope_change_preserves_history_and_keeps_rollup_readable": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_omitting_material_checkpoint_cannot_restore_selected_proof": {
@@ -82762,7 +82774,8 @@
     "test_baseline:community:tests/test_delivery_selection.py#test_real_card_report_and_delivery_store_share_manifest_and_gate": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_selection.py#test_reopened_spec_projects_old_done_card_as_zero_current_proof": {
@@ -83595,7 +83608,8 @@
     "test_baseline:community:tests/test_execution_contract_integration.py#test_scopes_persist_and_signed_test_completes_shared_rollup": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_executor_reviewer_handoff.py#test_executor_and_reviewer_handoff_preserves_report_and_grant_boundaries": {
@@ -83715,7 +83729,8 @@
     "test_baseline:community:tests/test_f01_community_orm_ownership.py#test_community_metadata_matches_complete_current_schema_contract": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_f01_community_orm_ownership.py#test_community_source_has_zero_private_core_reach_ins": {
@@ -83889,7 +83904,8 @@
     "test_baseline:community:tests/test_f09_graph_adapters.py#test_f09_community_owns_graph_ddl_pool_and_concrete_search_adapter": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_f09_graph_adapters.py#test_f09_global_runtime_exposes_typed_contract_without_native_openers": {
@@ -84157,7 +84173,8 @@
     "test_baseline:community:tests/test_frontend_release_version.py#test_about_version_is_injected_from_authoritative_pyproject": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_frontend_release_version.py#test_frontend_manifest_and_python_distribution_share_release_version": {
@@ -84271,7 +84288,8 @@
     "test_baseline:community:tests/test_global_discovery_recovery_lifespan.py#test_combined_lifespan_orders_recovery_before_graph_and_database_close": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_lifespan.py#test_real_community_lifespan_publishes_then_resets_control_plane": {
@@ -84967,7 +84985,8 @@
     "test_baseline:community:tests/test_global_discovery_recovery_runtime_composition.py#test_source_revision_installs_the_exact_closed_trigger_manifest": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_global_discovery_recovery_runtime_composition.py#test_worker_renewal_exhaustion_after_physical_work_terminalizes_partial": {
@@ -85177,7 +85196,8 @@
     "test_baseline:community:tests/test_governed_artifact_deletion_persistence.py#test_deletion_tombstone_participates_in_schema_and_revision_manifests": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_governed_artifact_deletion_persistence.py#test_governed_deletion_conflicts_fail_closed": {
@@ -87861,7 +87881,8 @@
     "test_baseline:community:tests/test_grafx_projection_active_set.py#test_the_provider_under_test_is_this_worktree": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_grafx_projection_active_set.py#test_the_rdl_route_refuses_an_out_of_scope_intent": {
@@ -89494,13 +89515,15 @@
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_credential_surface_gate_real_tree_allows_only_governed_surfaces": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lite-credential-surface-verification.json"
+        "inventory/r5-lite-credential-surface-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_hnd2_credential_surface_gate.py#test_hnd2_init_requires_primary_delivery_without_recovering_returned_key": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lite-credential-surface-verification.json"
+        "inventory/r5-lite-credential-surface-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_human_task_delivery_report.py#test_human_report_reuses_existing_assessment_without_new_technical_claim": {
@@ -89674,7 +89697,8 @@
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_acceptance_uses_settings_data_home": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lite-credential-surface-verification.json"
+        "inventory/r5-lite-credential-surface-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_issue_84_88_regressions.py#test_cors_configuration_is_honored": {
@@ -90358,7 +90382,8 @@
     "test_baseline:community:tests/test_kg_events_adapter.py#test_local_reader_does_not_reach_into_core_database_infrastructure": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_kg_events_adapter.py#test_queue_snapshot_excludes_maintenance_coordinators": {
@@ -90376,7 +90401,8 @@
     "test_baseline:community:tests/test_kg_events_hub_wiring.py#test_combined_lifespan_registers_and_shutdowns_kg_events_hub": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_kg_events_poll.py#test_community_poll_delegates_to_registered_provider": {
@@ -90981,7 +91007,8 @@
     "test_baseline:community:tests/test_kgd01_wal_only_recovery.py#test_s6_static_no_new_destructive_main_call_sites": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_kgd01_wal_only_recovery.py#test_s6_static_scanner_detects_synthetic_regression": {
@@ -93631,7 +93658,8 @@
     "test_baseline:community:tests/test_native_br_verification_reuse.py#test_blocking_condition_reuses_one_test_card_and_authenticated_run": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_native_bug_proxy_parity.py#test_bug_proxy_retraction_matches_identical_native_snapshot": {
@@ -94094,14 +94122,16 @@
     "test_baseline:community:tests/test_native_verification_applicability.py#test_commit_b_requires_applicable_scope_despite_recent_receipt_in_same_edition": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_native_verification_context.py#test_inherited_br_promoted_ir_and_partial_work_remain_distinct": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-community-sharded-qualification.json",
-        "inventory/r5-native-delivery-canvas-verification.json"
+        "inventory/r5-native-delivery-canvas-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_offset_int64_rest_boundaries.py#test_rest_lists_accept_the_maximum_valid_offset": {
@@ -94958,7 +94988,8 @@
     "test_baseline:community:tests/test_r05b_community_adapters.py#test_ts_2b099962_deferred_adapters_not_physically_moved": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_r05b_community_adapters.py#test_ts_34ab1390_cross_encoder_registrable_and_fallback": {
@@ -95312,7 +95343,8 @@
     "test_baseline:community:tests/test_r08c_worker_registry.py#test_r08c_worker_boundary_real_core_and_community_trees_pass": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_r08c_worker_registry.py#test_worker_relational_scope_returns_checkout_after_hard_cancel": {
@@ -95726,19 +95758,22 @@
     "test_baseline:community:tests/test_readiness_diagnostic_scenarios.py#CommunityReadinessDiagnosticScenarios.test_sc25_instrumentation_samples_and_parity": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_readiness_diagnostic_scenarios.py#CommunityReadinessDiagnosticScenarios.test_sc26_overload_and_resource_isolation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_readiness_diagnostic_scenarios.py#CommunityReadinessDiagnosticScenarios.test_sc27_safe_diagnostics": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_readiness_gc.py#test_gc_finds_expired_generation_beyond_many_active_scopes": {
@@ -96672,7 +96707,8 @@
     "test_baseline:community:tests/test_release_credential_handoff.py#test_init_preflight_rejects_existing_handoff_before_database_init": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_release_credential_handoff.py#test_publication_race_preserves_destination_and_complete_pending_secret": {
@@ -96961,7 +96997,8 @@
     "test_baseline:community:tests/test_retired_public_rebuild.py#test_removed_modules_and_console_entrypoint_are_not_distributed": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_retired_public_rebuild.py#test_removed_permissions_are_absent_from_registry_and_presets": {
@@ -97954,13 +97991,15 @@
     "test_baseline:community:tests/test_scenario_readiness_currentness.py#test_scenario_status_writer_invalidates_passing_rollup_without_spec_version_bump": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_real_http_replay_receipt_binds_method_and_rejects_reinterpretation": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_scenario_verification_method.py#test_rest_edit_authority_and_board_scope_are_preserved": {
@@ -98278,7 +98317,8 @@
     "test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_ska_tests_import_core_from_the_active_sibling_checkout": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_ska_permission_lineage_adapter.py#test_unrecognized_direct_agent_requires_owner_review_across_adapters": {
@@ -98458,7 +98498,8 @@
     "test_baseline:community:tests/test_skb3_semantic_guideline_persistence.py#test_canonical_resource_agent_journey_reassesses_same_edition_subject": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_skb3_semantic_guideline_persistence.py#test_composite_revision_adoption_assessment_cas_and_replay": {
@@ -100221,7 +100262,8 @@
     "test_baseline:community:tests/test_spec_takedown_ts17_ts27.py#test_ts21_second_serve_instance_fails_before_worker_or_queue_touch": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-community-sharded-qualification.json"
+        "inventory/r5-community-sharded-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:community:tests/test_spec_takedown_ts17_ts27.py#test_ts23_committed_2xx_boundary_survives_reopen_and_drains_delivered": {
@@ -108764,7 +108806,8 @@
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_all_boundary_consumers_fail_closed_on_ambiguous_wheel": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_boundary_wheel_metadata_input.py#test_cli_commands_accept_the_same_wheel_archive": {
@@ -109806,7 +109849,8 @@
     "test_baseline:core:tests/test_bug_workflow_remediation.py#test_builder_formats_path_b_coverage_pending_without_path_a_guidance": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-manifest-regeneration.json"
+        "inventory/r5-native-manifest-regeneration.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_bug_workflow_remediation.py#test_builder_formats_path_b_for_unrelated_scenario": {
@@ -112057,7 +112101,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_card_resequence.py#test_position_below_minus_one_is_rejected_without_writes": {
@@ -112070,7 +112115,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_card_resequence.py#test_same_column_reposition_is_dense_and_ordered": {
@@ -112119,7 +112165,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_card_resequence_contract.py#test_position_collision_resolved_by_id_desc": {
@@ -112816,7 +112863,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_application.py#test_blocking_rejected_card_allows_preflight_and_resolution_only": {
@@ -113081,7 +113129,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_contracts.py#test_receipt_currentness_is_pure_ledger_classification": {
@@ -113262,7 +113311,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_events_kg.py#test_event_schemas_have_no_operational_code_or_secret_fields": {
@@ -113551,7 +113601,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_mcp_surface.py#test_update_target_closed_input_keeps_omitted_fields_out_of_patch": {
@@ -113718,7 +113769,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_s3_1.py#test_rest_invalid_filter_400": {
@@ -113743,7 +113795,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_s3_1.py#test_source_failure_raises_503": {
@@ -113756,14 +113809,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_s3_1.py#test_ts_95b27c55_skip_valid_vs_expired": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_s3_1.py#test_ts_c66892f6_debt_terminal_dlq": {
@@ -113776,14 +113831,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_s3_1.py#test_ts_ee91c90f_card_bug_aliases_one_precedence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_action_center_sections.py#test_section_filter_precedes_pagination_and_preserves_service_verdict_and_audit": {
@@ -113970,14 +114027,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_advisory_default_does_not_instantiate_readiness_service": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_blocking_active_fails_closed_when_readiness_service_errors": {
@@ -114002,7 +114061,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_board_policy_defaults_to_advisory": {
@@ -114015,7 +114075,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_bug_without_regression_cannot_reach_cognitive_closeout": {
@@ -114028,21 +114089,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_done_preserves_validation_with_only_projection_debt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_move_card_done_blocks_task_and_test_before_status_mutation": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closeout_service_wiring.py#test_spec_done_blocks_on_active_decision_child_cognitive_item": {
@@ -114061,7 +114125,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_closure_store_s1.py#test_incomplete_persisted_item_refused_without_defaults": {
@@ -114201,7 +114266,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_effectiveness_inventory_rkg01.py#test_ts3_no_material_not_a_failure": {
@@ -114234,7 +114300,8 @@
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
         "inventory/r5-kg-cognitive-readiness-evaluation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_list_invalid_filter_400_via_mcp": {
@@ -114247,14 +114314,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_revisit_required_needs_future_revisit_at": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_skip_blocked_by_open_debt_409": {
@@ -114267,49 +114336,56 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_ts_9862838e_list_all_signals": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_ts_d3ae61b3_mcp_all_tiers_task_advisory": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_ts_d5d8b99e_bug_twin_in_catalog": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_ts_e1b66ffa_skip_blocked_by_dlq_409_no_write": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_ts_ee91c90f_mcp_aliases_one_precedence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_mcp_tools_s3_2.py#test_would_block_done_enforcement": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-core-qualification-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_cognitive_policy_preservation.py#test_board_service_roundtrip_keeps_existing_blocking_policy": {
@@ -114975,7 +115051,8 @@
     "test_baseline:core:tests/test_conformance_suite_15.py#test_conformance_suite_reports_per_axis": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-recovery-policy-and-catalog.json"
+        "inventory/r5-retained-recovery-policy-and-catalog.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_conformance_suite_15.py#test_conformance_suite_singleton_axis_honours_source_root": {
@@ -120316,7 +120393,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-execution.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_not_applicable_api_contract_does_not_block_spec_coverage": {
@@ -121155,14 +121233,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_execution_use_case_passes_inline_replay_as_opaque_transport": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_execution_use_case_requires_exactly_one_replay_source": {
@@ -121181,28 +121261,32 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_mcp_busy_diagnosis_never_reexecutes_or_mutates_scenario": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_mcp_evidence_adapter_routes_inline_replay_without_filesystem_input": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_mcp_status_adapter_projects_service_verification_status": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_rest_execution_rejects_foreign_spec_before_trusted_runtime": {
@@ -121215,7 +121299,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_evidence_v2_mcp_boundary.py#test_tool_resource_documents_inline_mode_and_status_projection": {
@@ -121401,7 +121486,8 @@
     "test_baseline:core:tests/test_f01_repository_domain_ports.py#test_f01_repository_ports_use_pure_domain_entities": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f01_repository_domain_ports.py#test_f01_repository_protocols_accept_standard_library_fakes": {
@@ -121425,7 +121511,8 @@
     "test_baseline:core:tests/test_f02_fake_saas_uow.py#test_f02_fake_uow_has_no_orm_or_local_first_dependency": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f02_fake_saas_uow.py#test_f02_fake_uow_rolls_back_each_modeled_failure": {
@@ -121745,7 +121832,8 @@
     "test_baseline:core:tests/test_f06_rebuild_processor.py#test_f06_processor_has_no_local_runtime_primitives": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f06_rebuild_processor.py#test_f06_quarantine_failure_does_not_enqueue_or_promote": {
@@ -121861,7 +121949,8 @@
     "test_baseline:core:tests/test_f10_worker_processor_boundary.py#test_processor_resource_packaging_paths_exist": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f10_worker_processor_boundary.py#test_retry_policy_is_deterministic_and_fail_closed": {
@@ -121911,7 +122000,8 @@
     "test_baseline:core:tests/test_f12_thin_inbound_boundaries.py#test_f12_mcp_uses_public_uow_catalog_and_removed_legacy_scopes": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f12_thin_inbound_boundaries.py#test_f12_rest_and_mcp_have_zero_relational_access": {
@@ -122040,7 +122130,8 @@
     "test_baseline:core:tests/test_f15_persistence_edition_gate.py#test_f15_real_core_persistence_contracts_are_edition_neutral": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f16_f17_health_aware_gates.py#test_completion_gate_does_not_depend_on_backpressure_predicate": {
@@ -122168,7 +122259,8 @@
     "test_baseline:core:tests/test_f16_saas_closure_report.py#test_f16_zero_compatibility_budget_cannot_hide_backend_surface_violation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f3_critical_context_retirement.py#test_real_assignment_still_requires_its_own_permission": {
@@ -122199,13 +122291,15 @@
     "test_baseline:core:tests/test_f3_done_spec_admission.py#test_done_spec_execution_preview_matches_mutation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f3_done_spec_admission.py#test_done_spec_normal_card_keeps_collaboration_and_reads": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f3_done_spec_admission.py#test_done_spec_normative_content_requires_revision_before_any_write": {
@@ -122261,7 +122355,8 @@
     "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_normal_start_preview_and_mutation_need_no_sprint": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_f3_native_execution_admission.py#test_native_spec_completion_keeps_pending_task_gate": {
@@ -122298,7 +122393,8 @@
     "test_baseline:core:tests/test_fcc01b2_amendment_revision_api_port.py#test_amendment_revision_api_service_has_no_direct_relational_imports": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_fcc01b2_amendment_revision_api_port.py#test_create_runs_with_fake_backend_without_relational_session": {
@@ -122346,13 +122442,15 @@
     "test_baseline:core:tests/test_fcc02a_rebuild_ledger_and_ports.py#test_fcc02a_preserves_current_raw_adapter_placement": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_fcc02a_rebuild_ledger_and_ports.py#test_fcc02a_rebuild_contract_module_is_pure_and_importable": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_fcc02a_rebuild_ledger_and_ports.py#test_fcc02a_rebuild_ledger_entries_are_unique_and_reconciled": {
@@ -124364,7 +124462,8 @@
     "test_baseline:core:tests/test_governed_queue_worker_card4.py#test_delete_between_extraction_and_publish_blocks_commit": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_governed_queue_worker_card4.py#test_deletion_rechecks_prepared_journal_after_reserving_sqlite_writer": {
@@ -124559,7 +124658,8 @@
     "test_baseline:core:tests/test_governed_queue_worker_card4.py#test_exact_post_commit_error_is_part_of_public_port_contract": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_governed_queue_worker_card4.py#test_exact_pre_acquire_lock_contention_is_retryable_and_unchanged": {
@@ -125793,7 +125893,8 @@
     "test_baseline:core:tests/test_inbound_adapters_09.py#test_mcp_submit_spec_validation_missing_spec_envelope": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_inbound_adapters_09.py#test_move_ideation_rest_equivalent": {
@@ -125864,7 +125965,8 @@
     "test_baseline:core:tests/test_ir_or_contract_not_applicable.py#test_ac6_machinery_unchanged": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_ir_or_requirements.py#test_add_integration_requirement_accepts_external_service_mcp": {
@@ -129019,13 +129121,15 @@
     "test_baseline:core:tests/test_kg_decay_tick_resilience.py#test_ac7_events_types_docstring_no_cron_utc": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_decay_tick_resilience.py#test_ac7_module_docstring_no_cron_utc": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_decay_tick_resilience.py#test_tick_fanout_publishes_per_real_board_never_star": {
@@ -129169,7 +129273,8 @@
     "test_baseline:core:tests/test_kg_decisions.py#test_context_markdown_is_not_converted_into_decisions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_decisions.py#test_ts5_decision_defaults": {
@@ -129205,7 +129310,8 @@
     "test_baseline:core:tests/test_kg_decisions.py#test_ts9_process_spec_emits_formalized_decisions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_dedup_nc8.py#test_automatic_confidence_one_is_not_a_human_curated_override": {
@@ -129232,13 +129338,15 @@
     "test_baseline:core:tests/test_kg_dedup_nc8.py#test_decision_same_title_semantic_change_creates_supersedence_trail": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_dedup_nc8.py#test_kgdet_multi_item_refs_preserve_siblings_on_reprocess": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_dedup_nc8.py#test_tc3_reconsolidation_counts_and_audits_merge": {
@@ -129428,7 +129536,8 @@
     "test_baseline:core:tests/test_kg_derived_draft_bootstrap.py#test_refinement_derived_draft_is_acked_without_dead_letter": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_derived_draft_bootstrap.py#test_true_orphan_entity_remains_rejected_by_connectivity_guard": {
@@ -131007,7 +131116,8 @@
     "test_baseline:core:tests/test_kg_global_discovery_recovery.py#test_workflow_adds_candidate_before_similarity_and_proposal": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_global_discovery_reindex.py#test_adapter_pending_with_store_failure_yields_failed_outcome": {
@@ -131705,7 +131815,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_health.py#test_apply_decay_reorder_handles_edge_cases": {
@@ -131735,7 +131846,8 @@
     "test_baseline:core:tests/test_kg_health.py#test_cypher_templates_order_by_relevance_score_unchanged": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_health.py#test_dead_letter_metric_reflects_dlq_rows": {
@@ -132575,25 +132687,29 @@
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_mcp_get_related_context_default_canonical_no_leak": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_mcp_invalid_graph_layer_returns_structured_error": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_mcp_query_global_default_canonical_no_leak": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_query_global_all_preserves_authorized_board_boundary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_query_global_default_and_canonical_no_working_leak": {
@@ -132605,7 +132721,8 @@
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_query_global_filters_stale_digest_ids": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_layer_propagation.py#test_query_global_working_only_and_all_both": {
@@ -133197,7 +133314,8 @@
     "test_baseline:core:tests/test_kg_memory_pressure_proxy.py#test_proxy_drives_correlation_e2e": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_metrics_endpoint.py#test_metrics_empty_board": {
@@ -133241,7 +133359,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-decision-identity-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_native_generation.py#test_fresh_bootstrap_has_generation_on_all_node_types": {
@@ -134226,7 +134345,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kg-contradictions-schema-preservation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_query_contract_v1.py#test_runtime_models_share_the_canonical_node_edge_and_outcome_enums": {
@@ -134724,7 +134844,8 @@
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_digest_verifier_rejects_cross_board_or_unstable_contains_edge": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_learning_evidence_aggregates_above_cap_and_keyset_paginates_relations": {
@@ -134760,7 +134881,8 @@
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_collapses_duplicate_contains_without_replacing_digest": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_does_not_skip_existing_digest_present_in_add_refs": {
@@ -134796,19 +134918,22 @@
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_removes_cross_board_outgoing_edge_then_links_correct_digest": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_repairs_duplicate_digest_identity_and_verifies_readback": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_reconcile_restores_missing_board_digest_edge_without_republish": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp1.py#test_resolver_canonical_learning_uses_r7_rule": {
@@ -134994,7 +135119,8 @@
     "test_baseline:core:tests/test_kg_r2_imp3.py#test_worker_post_commit_chain_triggers_replay": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r2_imp4.py#test_board_graph_stale_exposed_read_only": {
@@ -135282,7 +135408,8 @@
     "test_baseline:core:tests/test_kg_r7_imp3.py#test_rebuild_maintenance_does_not_close_debt_with_working_evidence": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r7_imp3.py#test_rebuild_wrapper_accepts_mixed_like_normal_commit": {
@@ -137849,7 +137976,8 @@
     "test_baseline:core:tests/test_kg_rest_api.py#TestEndpointRegistration.test_endpoint_count": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_rest_api.py#TestHistoricalEndpoints.test_start_cancel_progress_are_absent": {
@@ -139104,13 +139232,15 @@
     "test_baseline:core:tests/test_kg_spec_draft_canonical_leak.py#test_done_spec_materializes_canonical_positive_control": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_spec_draft_canonical_leak.py#test_non_final_spec_never_materializes_canonical": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-scenario-and-canonical-qualification.json"
+        "inventory/r5-core-scenario-and-canonical-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_kg_spec_source_manifest_v2.py#test_current_projection_change_is_manifest_drift": {
@@ -141129,7 +141259,8 @@
     "test_baseline:core:tests/test_learning_closeout_characterization.py#test_characterize_empty_queue_bug_done_without_learning": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_learning_materialization_basis.py#test_binding_presence_or_convenient_other_capture_is_insufficient": {
@@ -141231,13 +141362,15 @@
     "test_baseline:core:tests/test_learning_partition_reconciliation_scope.py#test_partition_reconciliation_preserves_mixed_restrictions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_learning_partition_reconciliation_scope.py#test_partition_requires_matching_current_evidence": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_learning_public_intents.py#test_absent_intent_preserves_create_and_the_existing_compound_digest": {
@@ -141513,7 +141646,8 @@
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_boundary_gate_real_tree_has_no_new_blocking": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_boundary_gate_register_before_remove": {
@@ -141549,7 +141683,8 @@
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_lifecycle_fallback_gate_real_tree_passes": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_replay_accepted_exclusion_is_not_unexpected_but_rogue_is": {
@@ -141622,7 +141757,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-community-sharded-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_lifespan_replay_boundary_03b.py#test_runtime_worker_registry_retains_handle_on_native_drain_timeout": {
@@ -143131,7 +143267,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_consolidated_list_tools_are_registered": {
@@ -143684,7 +143821,8 @@
     "test_baseline:core:tests/test_mcp_gap_core_authorization.py#test_migrated_mcp_handlers_have_no_coarse_adapter_precheck": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_gap_core_authorization.py#test_retired_token_is_denied_before_the_business_boundary": {
@@ -143761,7 +143899,8 @@
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_mockups_copy_lists_board_scope.py#test_list_mockups_defaults_to_bounded_summary_and_pages_stably": {
@@ -143776,7 +143915,8 @@
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_mockups_copy_lists_board_scope.py#test_screen_mockup_crud_contains_every_mutable_parent": {
@@ -143982,7 +144122,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_payload_budget.py#test_budget_violation_emits_canonical_and_compat_metrics": {
@@ -145258,14 +145399,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_native_projection_preparation.py#test_live_admission_preserves_source_dates_and_root_metadata": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_native_projection_preparation.py#test_terminal_refinement_cleans_only_its_owned_set_without_reviving_root": {
@@ -145439,7 +145582,8 @@
     "test_baseline:core:tests/test_open_qa_count_badges.py#test_inherited_answered_qa_does_not_inflate_open_qa_count": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_open_qa_count_badges.py#test_spec_open_qa_count": {
@@ -145764,13 +145908,15 @@
     "test_baseline:core:tests/test_permission_policy_port_contract.py#test_permission_domain_module_has_only_stdlib_and_canonical_domain_imports": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_permission_policy_port_contract.py#test_retired_permission_facade_and_constants_are_absent": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_permission_preset_reconciliation.py#test_planner_emits_catalog_ordered_inserts_for_empty_state": {
@@ -146219,7 +146365,8 @@
     "test_baseline:core:tests/test_presets.py#test_reporter_preset_exists": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-resource-policy-test-verification.json"
+        "inventory/r5-retained-resource-policy-test-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_presets.py#test_reporter_write_flags": {
@@ -146351,13 +146498,15 @@
     "test_baseline:core:tests/test_project_metadata.py#test_dev_extra_contains_the_standard_contributor_tooling": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_project_metadata.py#test_public_project_urls_point_to_expected_https_destinations": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_project_structure.py#test_batch_failure_does_not_mutate_input_or_apply_partial_change": {
@@ -147588,21 +147737,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_quality_resources_proposed_questions_doc.py#test_quality_tool_docs_drops_never_create_or_mutate_claim": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_quality_resources_proposed_questions_doc.py#test_resources_state_questions_are_materialized": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-and-opt-in-qualification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_quality_taxonomy.py#test_catalog_and_manifest_are_recursively_immutable": {
@@ -148700,7 +148852,8 @@
     "test_baseline:core:tests/test_r01a_cards_knowledge_activity_uow.py#test_download_knowledge_200_markdown": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_cards_knowledge_activity_uow.py#test_download_knowledge_404s": {
@@ -148718,7 +148871,8 @@
     "test_baseline:core:tests/test_r01a_cards_knowledge_activity_uow.py#test_get_knowledge_200_and_404s": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_cards_knowledge_activity_uow.py#test_get_knowledge_use_case_entity_type_discrimination": {
@@ -148736,7 +148890,8 @@
     "test_baseline:core:tests/test_r01a_cards_knowledge_activity_uow.py#test_list_knowledge_200_envelope": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_cards_knowledge_activity_uow.py#test_list_knowledge_404_missing_card": {
@@ -149405,7 +149560,8 @@
       "evidence": [
         "inventory/r5-card-dependency-read-rest.json",
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_card_uow.py#test_move_tool_rejects_started_without_mutating_card": {
@@ -149478,7 +149634,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_consolidation_uow.py#test_consolidation_via_use_cases_persists_canonical": {
@@ -149629,7 +149786,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-collaboration-analytics-field-parity.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_ideation_uow.py#test_scope_score_accepts_only_in_range_ascii_integers": {
@@ -149853,7 +150011,8 @@
       "evidence": [
         "inventory/r5-collaboration-analytics-field-parity.json",
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-f16-public-transport-qualification.json"
+        "inventory/r5-f16-public-transport-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_refinement_uow.py#test_refinement_context_projects_traceability_and_refuses_retired_profile": {
@@ -150009,13 +150168,15 @@
     "test_baseline:core:tests/test_r01a_mcp_spec_uow.py#test_spec_evaluation_same_board_read_and_delete": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_spec_uow.py#test_spec_knowledge_same_board_lifecycle": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_mcp_spec_uow.py#test_spec_parent_operations_fail_closed_cross_board_without_audit": {
@@ -150640,7 +150801,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_answer_success_when_asker_differs": {
@@ -150700,7 +150862,8 @@
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_knowledge_lifecycle_create_get_list_delete": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_list_evaluations_200_and_missing_404": {
@@ -150724,7 +150887,8 @@
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_spec_governance_round_trip_and_invalid_write": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py#test_spec_qa_wrong_parent_same_board_fails_closed_without_audit": {
@@ -151138,7 +151302,8 @@
     "test_baseline:core:tests/test_r01c_imp1_ownership_contracts.py#test_core_database_has_no_dormant_schema_lifecycle_sql_residue": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01c_imp1_ownership_contracts.py#test_enum_serialized_value_parity": {
@@ -151210,7 +151375,8 @@
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_gate_green_on_real_core_tree": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_module_alias_bypasses_are_detected": {
@@ -151222,7 +151388,8 @@
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_new_consumer_outside_allowlist_fails": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01c_imp2_core_orm_import_gate.py#test_orm_definition_names_excludes_agnostic_enums": {
@@ -151276,7 +151443,8 @@
     "test_baseline:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py#test_verify_migrated_detects_still_coupled": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01c_imp2_orm_consumer_split_inventory.py#test_verify_migrated_happy_path_for_vanished_file": {
@@ -151294,13 +151462,15 @@
     "test_baseline:core:tests/test_r01c_imp2_relational_lifecycle_decomposition.py#test_parity_catches_concrete_runtime_reintroduction": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01c_imp2_relational_lifecycle_decomposition.py#test_parity_catches_missing_startup_api": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r01c_imp2_relational_lifecycle_decomposition.py#test_provider_and_lifecycle_are_disjoint": {
@@ -151912,7 +152082,8 @@
     "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_community_wheel_metadata_entrypoint_and_content": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-unified-offline-install-verification.json"
+        "inventory/r5-unified-offline-install-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r05e_imp2_build_reinstall_smoke.py#TestArtifactDistributionContract.test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": {
@@ -152015,7 +152186,8 @@
     "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_2411ba5b_real_core_has_no_new_credential_violations": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_3ce862a7_agent_contracts_unchanged": {
@@ -152141,7 +152313,8 @@
     "test_baseline:core:tests/test_r08c_facade_migration.py#test_ts_3e57f597_inventory_of_migrated_call_sites": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r08d_auth_replay_gates.py#test_ts_336479f7_overlapping_concurrency_no_identity_leak": {
@@ -152291,7 +152464,8 @@
     "test_baseline:core:tests/test_r10b_rebuild_ingestion_port.py#test_community_entrypoints_share_configure_community_kg_registry": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r10b_telemetry_event_store.py#test_ts01_port_pure_import_and_separation": {
@@ -153405,7 +153579,8 @@
     "test_baseline:core:tests/test_r1_budget_gate.py#test_r1_uses_shared_scanner_tool_descriptions_profile_and_live_passes": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r1_budget_gate.py#test_safety_topics_remain_discoverable": {
@@ -153496,7 +153671,8 @@
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_live_tool_description_budget_passes_after_compaction": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_no_silent_enum_narrowing": {
@@ -153516,21 +153692,24 @@
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_safety_guidance_discoverable_after_compaction": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_tool_docs_resources_registered_and_nonempty": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r1_tool_compaction.py#test_tool_names_stable_after_compaction": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r3_bug_architecture_warning_ack.py#test_copy_from_parent_blocks_warning_bearing_source": {
@@ -153848,7 +154027,8 @@
     "test_baseline:core:tests/test_r3a_schema_honesty.py#test_ac8_scope_guard_no_sweep_strict_mode_intact": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r3a_schema_honesty.py#test_card_multi_value_errors_use_uniform_envelope": {
@@ -153866,7 +154046,8 @@
     "test_baseline:core:tests/test_r3b_canonical_id.py#test_no_requirement_migration_in_write_surfaces": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_builders_emit_normalized_envelope": {
@@ -154011,7 +154192,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-card-context-transport-parity.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r4_imp4_gate_readiness.py#test_spec_validation_gate_absent_when_not_required": {
@@ -154204,7 +154386,8 @@
     "test_baseline:core:tests/test_r5_imp1_human_only_skip.py#test_clear_cognitive_skip_mcp_is_human_only": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp1_human_only_skip.py#test_evaluate_bug_create_learning_branch_stays_agent_facing": {
@@ -154231,13 +154414,15 @@
     "test_baseline:core:tests/test_r5_imp1_human_only_skip.py#test_record_cognitive_skip_mcp_is_human_only": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_cognitive_skip_does_not_mask_open_canonical_debt": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_ideation_ambiguity_skip_override_via_real_service": {
@@ -154255,19 +154440,22 @@
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_spec_cognitive_skip_expired_when_revisit_past": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_spec_cognitive_skip_override_full_fields": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp2_skip_overrides.py#test_spec_skip_filters_to_spec_cards": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_ambiguity_human_apply_and_remove_are_audited": {
@@ -154287,7 +154475,8 @@
     "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_cognitive_human_apply_and_remove_are_audited": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_mcp_skip_surfaces_still_refuse_after_imp1": {
@@ -154330,13 +154519,15 @@
     "test_baseline:core:tests/test_r5_imp4_human_only_remediation_text.py#test_ideation_tool_doc_skip_section_is_human_only": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp5_technical_blockers_and_metric.py#test_ambiguity_skip_does_not_mask_cognitive_technical_blocker": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp5_technical_blockers_and_metric.py#test_counter_increments_on_four_mcp_refusals_with_bounded_labels": {
@@ -154356,7 +154547,8 @@
     "test_baseline:core:tests/test_r5_imp5_technical_blockers_and_metric.py#test_counter_not_incremented_on_human_rest_skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp5_technical_blockers_and_metric.py#test_human_rest_skip_blocked_by_open_debt_is_technical_not_human_control": {
@@ -154369,7 +154561,8 @@
     "test_baseline:core:tests/test_r5_imp5_technical_blockers_and_metric.py#test_skip_never_masks_open_debt_in_verdict": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl1_choice_option_fields.py#test_ac1_choice_option_fields_present": {
@@ -154466,14 +154659,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_qa_service_flag_off_same_principal_accepted": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted": {
@@ -154486,28 +154681,32 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_refinement_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac9_spec_qa_service_flag_on_same_principal_rejected": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_board_settings_refuses_retired_role_separation": {
@@ -154520,21 +154719,24 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_mcp_card_qa_answer_returns_typed_self_answering_denial": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_rest_card_qa_answer_returns_typed_self_answering_denial": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_evaluate_bug_evaluate_and_create_learning_not_refused": {
@@ -154546,19 +154748,22 @@
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_4eee7e88_clear_cognitive_skip_mcp_fails_closed_ledger_unchanged": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_4eee7e88_evaluate_bug_skip_actions_fail_closed_ledger_unchanged": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_4eee7e88_record_cognitive_skip_mcp_fails_closed_ledger_unchanged": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test1_mcp_skip_fails_closed.py#test_ts_c9d10fb7_ambiguity_skip_mcp_fails_closed_no_state_change": {
@@ -154582,7 +154787,8 @@
     "test_baseline:core:tests/test_r5_test2_context_skip_overrides_readonly.py#test_ts_62759ca4_spec_context_exposes_cognitive_skip_override": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test2_context_skip_overrides_readonly.py#test_ts_af750802_override_is_read_only_and_agent_skip_refused": {
@@ -154594,19 +154800,22 @@
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_85e18262_dlq_visible_and_blocking_with_active_skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_85e18262_human_skip_cannot_mark_debt_resolved": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_85e18262_open_debt_visible_and_blocking_with_active_skip": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_9455d0bf_human_ambiguity_apply_and_remove_audited": {
@@ -154618,7 +154827,8 @@
     "test_baseline:core:tests/test_r5_test3_human_controls_and_blocker_visibility.py#test_ts_9455d0bf_human_cognitive_apply_and_remove_audited": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp1_idempotent_propagation_prefix.py#test_multihop_chain_applies_prefix_once_and_preserves_metadata": {
@@ -154690,13 +154900,15 @@
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_get_related_context_accepts_typed_uuid_refs": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_get_related_context_echoes_and_fails_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_get_related_context_raw_uuid_survives_real_fastmcp_transport": {
@@ -154708,7 +154920,8 @@
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_get_related_context_rejects_raw_uuid_before_graph_lookup": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_label_properties_map_per_label": {
@@ -154720,19 +154933,22 @@
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_query_global_all_recovers_working_via_linear_fallback": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_query_global_echoes_applied_graph_layer": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_query_global_invalid_graph_layer_fails_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp3_schema_safe_and_graph_layer_echo.py#test_schema_info_includes_label_properties": {
@@ -154751,7 +154967,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_imp4_lineage_root_immediate_and_counts.py#test_multihop_preserves_root_and_tracks_immediate_parent": {
@@ -154851,14 +155068,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_test1_kb_propagation_context_counts.py#test_ts_3c459332_spec_context_lineage_counts_unambiguous": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r6_test2_kg_health_active_queue_vs_dlq.py#test_ts_096b61b1_active_queue_distinct_from_dlq_and_debt": {
@@ -154888,13 +155107,15 @@
     "test_baseline:core:tests/test_r_p2_01_sqlite_raw_ledger.py#test_community_rebuild_ingestion_owns_raw_sqlite_adapter": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r_p2_01_sqlite_raw_ledger.py#test_core_rebuild_contract_no_longer_uses_raw_sqlite": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r_p2_01_sqlite_raw_ledger.py#test_rebuild_ingestion_adapter_is_registered_as_community_owned": {
@@ -154984,7 +155205,8 @@
     "test_baseline:core:tests/test_r_p2_06b_scheduler_extraction.py#test_settings_service_does_not_reach_singleton_or_adapter": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r_p2_06c_settings_effects_contract.py#test_coordination_has_no_retired_tuning_registration_or_exports": {
@@ -154996,7 +155218,8 @@
     "test_baseline:core:tests/test_r_p2_06c_settings_effects_contract.py#test_startup_boundary_gate_passes_real_facade": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_r_p2_06c_settings_effects_contract.py#test_startup_boundary_rejects_hidden_writers_aliases_and_effects": {
@@ -155181,7 +155404,8 @@
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc24_read_rollback_and_previous_binary_refusal": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-readiness-scenario-verification.json"
+        "inventory/r5-readiness-scenario-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_readiness_native_scenarios.py#PersistedReadinessNativeScenarios.test_sc25_instrumentation_samples_and_parity": {
@@ -155258,7 +155482,8 @@
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_core_readme_live_counters_match_mechanical_sources": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_guard_requires_live_section_not_historical_counters": {
@@ -156432,7 +156657,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_coverage_delegates_to_resolver_obligations": {
@@ -156495,7 +156721,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_resource_lineage_service.py#test_direct_resource_has_no_invented_source_revision": {
@@ -156903,7 +157130,8 @@
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-pipeline-release-verification.json"
+        "inventory/r5-kg-pipeline-release-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts3_persistent_failure_stays_visible": {
@@ -156975,7 +157203,8 @@
     "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts1_classification_no_material_not_applicable_skipped": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts1_spec_replay_persists_alternative_and_assumption_queryable": {
@@ -156987,13 +157216,15 @@
     "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts2_candidate_without_persistence_is_extractor_triggered_but_not_persisted": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_rkg07_replay_regression.py#test_ts3_dlq_reprocess_drains_to_graph_and_preserves_cognition": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-pipeline-release-verification.json"
+        "inventory/r5-kg-pipeline-release-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_runtime_composition_03.py#test_composition_module_is_composition_layer": {
@@ -157216,19 +157447,22 @@
     "test_baseline:core:tests/test_s01_fake_saas_relational_adapter.py#test_s01_saas_adapter_exposes_quality_assessment_seam_fail_closed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s01_fake_saas_relational_adapter.py#test_s01_saas_fake_has_no_local_first_or_orm_dependency": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s02_rest_uow_boundary.py#test_s02_generic_events_hub_has_no_sqlalchemy_or_database_factory": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s02_rest_uow_boundary.py#test_s02_migrated_rest_handlers_do_not_import_raw_session_dependencies": {
@@ -157240,13 +157474,15 @@
     "test_baseline:core:tests/test_s02_rest_uow_boundary.py#test_s02_uow_context_bridge_is_absent": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_auth_registration_seam_has_no_fastapi_ast_import": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s03_auth_boundary.py#test_board_access_denial_is_not_found_without_a_mutation": {
@@ -157293,13 +157529,15 @@
     "test_baseline:core:tests/test_s04_mcp_uow_session_boundary.py#test_mcp_catalog_has_no_direct_database_scope_openers": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s04_mcp_uow_session_boundary.py#test_mcp_host_calls_are_absent_from_the_core_catalog": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s04_mcp_uow_session_boundary.py#test_mcp_legacy_database_scope_is_physically_removed": {
@@ -157311,7 +157549,8 @@
     "test_baseline:core:tests/test_s05_cursor_codec_boundary.py#test_cursor_codec_has_no_framework_or_persistence_imports": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_s05_cursor_codec_boundary.py#test_invalid_cursor_is_a_typed_value_error": {
@@ -157481,7 +157720,8 @@
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_real_fastmcp_transport_rejects_invalid_value_and_type_alias": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-legacy-scenario-fence-verification.json"
+        "inventory/r5-legacy-scenario-fence-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_body_refuses_invalid_existing_type": {
@@ -157501,13 +157741,15 @@
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_changing_legacy_to_invalid_rejected": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-legacy-scenario-fence-verification.json"
+        "inventory/r5-legacy-scenario-fence-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_changing_legacy_to_valid_ok": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-legacy-scenario-fence-verification.json"
+        "inventory/r5-legacy-scenario-fence-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_new_invalid_scenario_rejected": {
@@ -157527,13 +157769,15 @@
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_omitted_type_refuses_unknown_stored_value": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-legacy-scenario-fence-verification.json"
+        "inventory/r5-legacy-scenario-fence-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_spec_refuses_unchanged_invalid_type": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-legacy-scenario-fence-verification.json"
+        "inventory/r5-legacy-scenario-fence-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_scenario_type_fail_closed.py#test_update_valid_scenario_type_persists": {
@@ -158034,7 +158278,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-manifest-regeneration.json",
-        "inventory/r5-native-bootstrap-budget-verification.json"
+        "inventory/r5-native-bootstrap-budget-verification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_ska_tool_manifest.py#test_ska_tool_manifest_drift_fails_closed": {
@@ -158253,7 +158498,8 @@
     "test_baseline:core:tests/test_skb3_semantic_guideline_assessment_domain.py#test_domain_vertical_has_no_transport_persistence_or_model_provider_import": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_skb3_semantic_guideline_assessment_domain.py#test_metric_evidence_is_required_for_passes_and_failures": {
@@ -158835,7 +159081,8 @@
     "test_baseline:core:tests/test_skb_b10_policy_transition_transport.py#test_mcp_mutations_catch_policy_rejection_before_value_error": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_skb_b10_policy_transition_transport.py#test_policy_transition_rejection_projection_is_complete_and_stable": {
@@ -159763,7 +160010,8 @@
     "test_baseline:core:tests/test_skb_guideline_domain_contract.py#test_domain_module_is_stdlib_only_and_active_public_surface_is_v2": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_skb_guideline_domain_contract.py#test_guideline_identity_is_contextual_and_board_scope_is_closed": {
@@ -159823,7 +160071,8 @@
     "test_baseline:core:tests/test_skb_guideline_policy_port_contract.py#test_port_is_runtime_checkable_and_framework_free": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_skb_guideline_policy_port_contract.py#test_queries_fail_closed_on_invalid_windows_and_enum_filters": {
@@ -160281,7 +160530,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-gate-test-authority-verification.json",
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_coverage_degraded_graph.py#test_caller_deadline_clips_all_phases_and_never_resets": {
@@ -161092,7 +161342,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-evaluation-transport-parity.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_evaluation_rest_parity.py#test_evaluation_validates_scores_and_recommendation": {
@@ -161123,7 +161374,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-evaluation-transport-parity.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_evaluation_rest_parity.py#test_planner_without_evaluation_grant_cannot_approve_via_rest": {
@@ -161353,7 +161605,8 @@
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_prevalidation_status_never_becomes_validated_from_green_components": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_previous_missing_or_failed_result_cannot_validate": {
@@ -161684,7 +161937,8 @@
     "test_baseline:core:tests/test_spec_rest_scope_hardening.py#test_viewer_reads_but_representative_writes_are_hidden": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_structured_entities.py#test_ack_token_is_single_use_and_version_scoped": {
@@ -161937,31 +162191,36 @@
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_spec_delete_mints_only_spec_takedown_without_sprint_lookup": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts1_spec_done_rolls_back_at_each_uow_phase": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts45_targeted_intent_crash_retry_is_order_independent": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest": {
@@ -163043,42 +163302,48 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_allows_human_card_skip": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_allows_structured_fr_link": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_start_requires_direct_requirement_link": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_card_without_spec_id_is_out_of_scope_for_requirement_gate": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_cross_spec_requirement_link_does_not_satisfy_card_gate": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_default_board_config_create_materializes_current_default": {
@@ -163115,7 +163380,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_settings_patch_materializes_current_default": {
@@ -163385,7 +163651,8 @@
     "test_baseline:core:tests/test_telemetry_event_contract.py#test_wired_types_have_real_emitter_and_live_aggregate": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-core-relocated-test-qualification.json"
+        "inventory/r5-core-relocated-test-qualification.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_telemetry_failure_state.py#test_initial_status_does_not_invent_a_previous_outcome": {
@@ -163757,7 +164024,8 @@
     "test_baseline:core:tests/test_test_card_creation_atomicity.py#test_foreign_scenario_refuses_whole_create_even_with_valid_first_id": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_card_verification_context.py#test_full_keeps_resolved_plan_and_summary_marks_truncation": {
@@ -163812,7 +164080,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_draft_reopen_allows_update_and_delete_after_previous_validation": {
@@ -163849,7 +164118,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_semantic_edit_invalidates_evidence_cosmetic_preserves": {
@@ -163868,28 +164138,32 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_allowed_on_locked_spec_when_scenario_has_executable_test_card": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_path_does_not_call_update_spec": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_path_preserves_non_target_scenarios": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_status_rejects_gated_without_evidence": {
@@ -164144,7 +164418,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_update_delete_test_scenario_mcp.py#test_delete_tool_allows_draft_reopen_after_previous_validation": {
@@ -164451,14 +164726,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_validation_gates_unchanged.py#TestValidationGatesUnchanged.test_versioned_baseline_hashes_are_unchanged": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-start-validation-reconciliation.json",
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-current-historical-failure-replay.json"
       ]
     },
     "test_baseline:core:tests/test_validation_override_schema_contract.py#test_spec_response_exposes_validation_overrides": {

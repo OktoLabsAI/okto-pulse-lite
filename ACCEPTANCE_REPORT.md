@@ -4767,3 +4767,33 @@ the ambiguity threshold, reference refusal and Card delivery scope.
 The 70 Core and 14 transport tests passed. A02 and A16 remain partial
 across the remaining inventory and policy scenarios.
 [Operational gate verification](inventory/r5-operational-gate-verification.json).
+
+### Current replay of historical failures
+
+The replay at d74155d4 covers all 275 pinned declarations with a recorded
+failure or setup error and no passing result in the consolidated recheck
+index. Of 262 retained selectors, 260 passed after the documented rechecks.
+All 16 replacement selectors passed across 13 authorized test changes.
+The first eight groups produced 393 passes, five failures, one setup error
+and one skip across 400 variants.
+
+Four Community cases passed after adding the nested Python dependencies
+and using a disposable checkout for the frontend test. SC24 passed with
+the historical Community wheel and the matching Core 0.4.2 wheel rebuilt
+offline from the recorded Git commit. Both wheel hashes matched their
+earlier qualification. The old two-wheel metadata test remained skipped.
+Its M01/R07 replacement verified the installed Lite console entrypoint,
+the shared contents of the Core and Community packages, and the absence
+of separate Pulse distributions and asyncpg requirements.
+
+TS8 passed in isolation and failed in each grouped run. The two failures
+occurred at different digest creation steps. The report retains both
+failures and the isolated pass. Three additional Community
+Code Traceability end-to-end cases passed as a separate run. These
+rechecks used the locked pytest stack for the targeted Core and
+Code Traceability runs. The initial groups and Community fixture rechecks
+used pytest 9.2.0 and pytest-asyncio 1.5.0.
+
+The selection, JUnit and logs are recorded with hashes. A68 remains partial
+and A92 remains pending for qualification of the complete candidate.
+[Current test evidence](inventory/r5-current-historical-failure-replay.json).
