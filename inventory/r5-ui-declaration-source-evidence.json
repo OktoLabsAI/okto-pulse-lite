@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 62,
-  "checked_declarations": 919,
+  "checked_files": 63,
+  "checked_declarations": 920,
   "checked_modules": 5,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -463,6 +463,13 @@
         "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SelectorLoadState::93": "c7080cd3946536d4cf5e082a51f821f7883b8752556121e072725c5ed24fb7ed",
         "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SelectorUiState::95": "dcb945604b8d0053bb3e125bfa9e80c3163d46cdc890fc560e581201bae36556",
         "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#GlobalSearchView:GlobalSearchView:177": "c88859f850b8bf458ff4859ad43389bdf5aefaabbf181096fac52b0875eea19f"
+      }
+    },
+    "frontend/src/components/knowledge/KGHelpModal.tsx": {
+      "baseline_blob": "9563df47d55538b3d5c694316168ea4c0c46922d",
+      "candidate_blob": "f2696d83c4d0f9f6ef4e2f34f92ef268b4d97879",
+      "declarations": {
+        "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModalProps::19": "e20e28071b2823c8b3115b1d0f876e0bef14935043169140a889487c691ddcd1"
       }
     },
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {

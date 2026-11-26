@@ -238,6 +238,8 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/knowledge/NodeDetailModal.tsx": {"<module>", "NodeDetailModal", "Props", "ScopedNodeDetail"},
     "frontend/src/components/knowledge/GlobalSearchView.tsx": {"<module>", "BoardDiscoveryView"},
     "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {"<module>"},
+    "frontend/src/components/knowledge/KGHelpModal.tsx": {"<module>", "KGHelpModal"},
+    "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {"<module>"},
     "frontend/src/components/modals/ModalStackRenderer.tsx": {"ModalStackRenderer"},
     "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {"<module>"},
     "frontend/src/components/shared/AccessibleTabs.tsx": {
@@ -4294,6 +4296,12 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx"): (
         "M02/R08/K17/A62", "Verify retained search, saved-query provenance, Lite guidance and accessible controls that open result details on the originating board.",
+    ),
+    ("community", "frontend/src/components/knowledge/KGHelpModal.tsx"): (
+        "M13/K10/A62", "Keep all graph help topics and the schema label, make the dialog usable on narrow screens and keep focus in the active help layer.",
+    ),
+    ("community", "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx"): (
+        "M13/K10/A62", "Verify the help topic control, inactive graph, Escape ownership and focus restoration alongside the retained schema guidance.",
     ),
     ("community", "frontend/src/components/guided-help/registry.ts"): (
         "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",

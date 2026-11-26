@@ -2,8 +2,8 @@
   "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26163,
-    "MODIFY": 4446,
+    "KEEP": 26157,
+    "MODIFY": 4452,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32667,10 +32667,10 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/KGHelpModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/KGQueueProgressToast.tsx": {
@@ -32847,11 +32847,11 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx": {
@@ -61527,10 +61527,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx": {
@@ -73138,7 +73139,7 @@
     "resource_candidates:community:frontend/src/components/knowledge/KGHelpModal.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/KGQueueProgressToast.tsx": {
@@ -73282,7 +73283,7 @@
     "resource_candidates:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx": {
@@ -172978,21 +172979,21 @@
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModalProps::19": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGQueueProgressToast.tsx#<module>::1": {
@@ -173427,9 +173428,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-graph-help-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/KGQueueProgressToast.test.tsx#<module>::1": {
