@@ -1,9 +1,9 @@
 {
   "scope": "Follow-ups on nonpassing frozen standard cases. Original JUnit outcomes are preserved in the standard report.",
   "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
-  "case_count": 21,
+  "case_count": 23,
   "original_outcome_counts": {
-    "failure": 3,
+    "failure": 5,
     "skipped": 17,
     "error": 1
   },
@@ -546,6 +546,68 @@
           "pip-check",
           "installed-smoke"
         ]
+      }
+    },
+    "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal": {
+      "original": {
+        "edition": "core",
+        "group": "043",
+        "node": "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/043.xml",
+          "sha256": "c834676788766534fb7fc61149671ac37436dcc6f1b075943ba491b6b32b0230"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay_with_declared_fixture",
+        "executed_node": "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/sc24-current-predecessor/sc24.xml",
+          "sha256": "16170706c294079867bca7a0e0aa2ef5f3ce4e894c54281c612b371e53d06405"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/sc24-current-predecessor/sc24.log",
+          "sha256": "37d1260256b326fa13f745b168ad37221f6ce0ed9ff2535b7b7af394de54b529"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/sc24-current-predecessor/terminal.json",
+          "sha256": "b46fb0474425454d3db4d4f659e3a09626122fa7b46dd4a1f1f2f0c27906e722"
+        },
+        "reference": "inventory/r5-readiness-scenario-verification.json",
+        "detail": "The frozen run omitted the companion Core package. The same SC24 case passed with both legacy v0.4.2 wheels and verified the upgraded copy stayed unchanged."
+      }
+    },
+    "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": {
+      "original": {
+        "edition": "community",
+        "group": "017",
+        "node": "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/017.xml",
+          "sha256": "46610b8e1cec96280c06ca1283426fe2f26a07e5bde7c14545b18e7159fe74ee"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay_with_declared_fixture",
+        "executed_node": "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/grafx-source-lookup-replay/grafx-source-lookup.xml",
+          "sha256": "a8c5caf7efb25d5a38714cd46804e2faa0742d967bc4b148eb710ada0ad9e879"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/grafx-source-lookup-replay/grafx-source-lookup.log",
+          "sha256": "18f5fabeba7f4053d2e62b4ff9ec4ab94580eb81334a4e26c68ea9d8e602af0b"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/grafx-source-lookup-replay/terminal.json",
+          "sha256": "eb44829ed23b002c5a196784fa142a46b4c5f84b453d5eafdacad4da20556313"
+        },
+        "reference": "inventory/r5-graph-and-release-qualification.json",
+        "detail": "Set the existing Grafx source checkout input. The check-only driver passed from a separate working directory with PYTHONPATH scrubbed."
       }
     }
   },

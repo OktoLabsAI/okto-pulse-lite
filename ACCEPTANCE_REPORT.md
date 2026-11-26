@@ -5108,7 +5108,7 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 17,867 distinct cases in 58
+78 groups. The current snapshot reconciles 18,483 distinct cases in 60
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
@@ -5145,7 +5145,7 @@ POSIX and documentation rechecks remain linked to their original
 evidence. A68 remains partial.
 [Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
 
-The follow-up register links 21 original nonpassing cases to their verified
+The follow-up register links 23 original nonpassing cases to their verified
 results without changing the frozen JUnit outcomes. Five Core filesystem
 cases have passing counterparts in the pinned Community adapter suite.
 The current unified wheel passed the AF41 ownership ledger and the offline
@@ -5157,6 +5157,9 @@ replay failures. All five Health tests passed. The rollback test
 restored the original commit history and cursor with the same 120-second
 restore budget. The focused results preserve the failures observed
 during the full-group replay.
+Core 043's rollback scenario passed with the two legacy v0.4.2 packages.
+Community 017's dependency check passed with the declared Grafx source
+checkout. Both rechecks executed the original frozen selectors.
 [Standard case follow-ups](inventory/r5-standard-case-followups.json).
 
 ### Current release artifact across UI, REST, MCP and storage
@@ -5203,3 +5206,20 @@ The Community cases round-tripped architecture and mockup data through
 the retained transports, including edits, stored revisions, diagram
 payloads, propagation and readback.
 [Architecture delegation evidence](inventory/r5-architecture-delegation-replay.json).
+
+### Knowledge Graph node details keyboard navigation
+
+Two regressions reproduced the focus remaining behind the node dialog
+and Back sitting outside its Tab cycle. The focused frontend replay
+passed all 48 tests after the correction. Chromium at widths of 1,440
+and 390 px verified focus on open, forward and reverse Tab, Back to
+the preceding node and return to Show more on Escape. The browser
+used reproducible synthetic graph nodes in the graph list view.
+
+The packaged frontend rebuilt successfully. All 1,406 other wheel
+members covered by the comparison are byte-identical, and the source
+audit verified 919 retained declarations and 27 diagram modules.
+The full frontend run passed all 3,151 cases. Installed OpenAPI
+registrations and the MCP crosswalk matched the preceding wheel.
+A62 remains partial for the wider interface.
+[Node details verification](inventory/r5-kg-detail-keyboard-verification.json).

@@ -25,14 +25,14 @@
         "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
       },
       "expected_groups": 52,
-      "terminal_groups": 42,
+      "terminal_groups": 43,
       "expected_standard_cases": 15839,
       "opt_in_cases": 2,
       "observed_case_outcomes": {
-        "passed": 12862,
+        "passed": 13164,
         "skipped": 15,
         "error": 1,
-        "failure": 3
+        "failure": 4
       },
       "unqualified_terminal_groups": [
         "002",
@@ -40,7 +40,8 @@
         "028",
         "030",
         "036",
-        "041"
+        "041",
+        "043"
       ],
       "groups": {
         "001": {
@@ -1394,6 +1395,39 @@
           },
           "case_outcome_source": "original",
           "qualified_by": "original"
+        },
+        "043": {
+          "original": {
+            "exit_code": 1,
+            "expected_cases": 303,
+            "terminal": {
+              "path": "core/043-terminal.json",
+              "sha256": "47dcfbfd66d734cb0060a1fe2ca5d6b2c8c8031186c509eeacfd3abeae07224f"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/043.log",
+                "sha256": "df9e466a7ab50bb2e836cd85ea091c29e85f8a1d08d43cd9c32f8fda6a45131a"
+              },
+              "junit": {
+                "path": "core/043.xml",
+                "sha256": "c834676788766534fb7fc61149671ac37436dcc6f1b075943ba491b6b32b0230"
+              }
+            },
+            "recorded_cases": 303,
+            "case_outcomes": {
+              "passed": 302,
+              "failure": 1
+            },
+            "nonpassing_cases": {
+              "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal": "failure"
+            },
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": null
         }
       }
     },
@@ -1407,12 +1441,12 @@
         "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
       },
       "expected_groups": 26,
-      "terminal_groups": 16,
+      "terminal_groups": 17,
       "expected_standard_cases": 7962,
       "opt_in_cases": 14,
       "observed_case_outcomes": {
-        "passed": 4980,
-        "failure": 4,
+        "passed": 5292,
+        "failure": 5,
         "skipped": 2
       },
       "unqualified_terminal_groups": [
@@ -1420,7 +1454,8 @@
         "004",
         "005",
         "009",
-        "014"
+        "014",
+        "017"
       ],
       "groups": {
         "001": {
@@ -1980,6 +2015,39 @@
           },
           "case_outcome_source": "original",
           "qualified_by": "original"
+        },
+        "017": {
+          "original": {
+            "exit_code": 1,
+            "expected_cases": 313,
+            "terminal": {
+              "path": "community/017-terminal.json",
+              "sha256": "5b8a5abd1c7de1f07624a02bd2becc6e3e4668a17e88c92c0a1f3c92c9d55262"
+            },
+            "artifacts": {
+              "log": {
+                "path": "community/017.log",
+                "sha256": "6a0c74747896f0b937c980b910a3488891834cc72483e0eddc78d7e46d629ba5"
+              },
+              "junit": {
+                "path": "community/017.xml",
+                "sha256": "46610b8e1cec96280c06ca1283426fe2f26a07e5bde7c14545b18e7159fe74ee"
+              }
+            },
+            "recorded_cases": 313,
+            "case_outcomes": {
+              "passed": 312,
+              "failure": 1
+            },
+            "nonpassing_cases": {
+              "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": "failure"
+            },
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": null
         }
       }
     }

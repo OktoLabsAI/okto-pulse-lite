@@ -1038,6 +1038,12 @@
       "output/playwright/r5-sigma-interactions/lite/sigma-node-detail.png",
       "output/playwright/r5-sigma-interactions/lite/sigma-tooltip.png",
       "output/playwright/r5-sigma-interactions/lite/sigma-node-preview.png"
+    ],
+    "output/playwright/r5-kg-detail-keyboard": [
+      "output/playwright/r5-kg-detail-keyboard/previous/nested-1440.png",
+      "output/playwright/r5-kg-detail-keyboard/previous/nested-390.png",
+      "output/playwright/r5-kg-detail-keyboard/candidate/nested-1440.png",
+      "output/playwright/r5-kg-detail-keyboard/candidate/nested-390.png"
     ]
   },
   "screenshots": {
@@ -5065,6 +5071,26 @@
       "sha256": "8f05e13fe23ad678b60f3729c9df358b99f7f5d631e522d15a22d4a6e640ba0f",
       "width": 320,
       "height": 250
+    },
+    "output/playwright/r5-kg-detail-keyboard/previous/nested-1440.png": {
+      "sha256": "2696095340eed27246d82cea1f644aeff716dd483b6562315479c7b992a89e55",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-kg-detail-keyboard/previous/nested-390.png": {
+      "sha256": "fc9caa4bda4a64a032aeb9d7febd479caa8e29de4ad4e6a3406a35ae826c5abd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-kg-detail-keyboard/candidate/nested-1440.png": {
+      "sha256": "38cd11c46a8b02da7463b4e3f149f3c1ef6ea694b155b9a737861e90d39726fb",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-kg-detail-keyboard/candidate/nested-390.png": {
+      "sha256": "daf51beb187624929736a9a62e4b50c9d644ac2f24ccf930c402ebe90328a764",
+      "width": 390,
+      "height": 844
     }
   }
 }

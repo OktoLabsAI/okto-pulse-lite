@@ -823,6 +823,15 @@ graph rows and live-stream frames to reproduce the UI states.
 [Lite captures](output/playwright/r5-sigma-interactions/lite) ·
 [Interaction evidence](inventory/r5-sigma-interactions-and-snapshots.json).
 
+### Keyboard navigation in node details
+
+The node preview opens details with Enter. Focus moves to the details
+dialog and cycles through its controls. Back stays reachable when a
+related node is open. Back shows the original node, and Escape restores
+focus to the preview's Show more button.
+[Desktop and mobile captures](output/playwright/r5-kg-detail-keyboard) ·
+[Keyboard verification](inventory/r5-kg-detail-keyboard-verification.json).
+
 ### Knowledge Graph agent guidance
 
 The paired installed browser captures at 1,440 and 390 px show the

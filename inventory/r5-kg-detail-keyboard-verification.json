@@ -68,5 +68,123 @@
   "front_end_asset_verification": {
     "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/verify-dist.log",
     "sha256": "83d458b355e2b3552101150d9d5df570c7c7e9da75464635e35c8b866d1dd679"
+  },
+  "product_commit": "8313343a2516f6a96c2aba80d29dd2f5718e78ca",
+  "installed_contract_replay": {
+    "rest": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/rest-contract.json",
+        "sha256": "b07f12ac1a917148704263bf00ef7ad07918a496fa88ecce029a9740854eac75"
+      },
+      "same_contract_as_previous_wheel": true
+    },
+    "mcp": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/mcp-registry.json",
+        "sha256": "9d1e051aef49c8b7d92a790a971066677959ddee4d890f41c3beec481348992a"
+      },
+      "same_contract_as_previous_wheel": true
+    }
+  },
+  "full_frontend": {
+    "counts": {
+      "passed": 3151
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/full.xml",
+      "sha256": "d5088526d4be0cdbbdce3977443230cf7268e735530b05306760bb75588ccf0e"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/full.log",
+      "sha256": "b6c1e4e443d9e77c1118cae1038714872cad622720b847037a3ec2fddf7cf079"
+    }
+  },
+  "browser": {
+    "scope": "Real Chromium keyboard actions against installed packages with synthetic graph nodes and a deliberately selected graph list fallback.",
+    "previous": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/browser-control-final/observations.json",
+        "sha256": "f0548bb441cc74f1c6f2f515cd2ccb16a98ac08bdda294c32e88db14e289fe1d"
+      },
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "observations": [
+        {
+          "width": 1440,
+          "focusedInside": false,
+          "openerRestored": false,
+          "backInside": false,
+          "previousNodeRestored": true
+        },
+        {
+          "width": 390,
+          "focusedInside": false,
+          "openerRestored": false,
+          "backInside": false,
+          "previousNodeRestored": true
+        }
+      ],
+      "verification_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/browser-control-final/verify.log",
+        "sha256": "1950c7722c461e30c93cdefecfa3b2549a28ca2c95975dce32ba05c9484c7ffc"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/browser-control-final/server.log",
+        "sha256": "9203385ca2e69c2bf528fe3f2b8b68e91652533426dae964ca679b45a2c1cfbf"
+      }
+    },
+    "candidate": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/browser-candidate/observations.json",
+        "sha256": "53de85ff89f724edab71e1c14b54a65fd4099dfc35c7cfff940f6a7ce8ef828e"
+      },
+      "wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca",
+      "observations": [
+        {
+          "width": 1440,
+          "focusedInside": true,
+          "openerRestored": true,
+          "backInside": true,
+          "previousNodeRestored": true
+        },
+        {
+          "width": 390,
+          "focusedInside": true,
+          "openerRestored": true,
+          "backInside": true,
+          "previousNodeRestored": true
+        }
+      ],
+      "verification_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/browser-candidate/verify.log",
+        "sha256": "7fa1044c2955fc25e218c4379ea44b845f3dd83e907b87d30d054ce73f54e242"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/browser-candidate/server.log",
+        "sha256": "cb6a227502c1f1d5a443bde82887e7a15758e6cb7b2d8f407d7c56c5e1ab180f"
+      }
+    },
+    "validation": "Tab and Shift+Tab stay in the top dialog; after Back and Escape focus returns to the originating Show more button."
+  },
+  "screenshots": {
+    "output/playwright/r5-kg-detail-keyboard/previous/nested-1440.png": {
+      "sha256": "2696095340eed27246d82cea1f644aeff716dd483b6562315479c7b992a89e55",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-kg-detail-keyboard/previous/nested-390.png": {
+      "sha256": "fc9caa4bda4a64a032aeb9d7febd479caa8e29de4ad4e6a3406a35ae826c5abd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-kg-detail-keyboard/candidate/nested-1440.png": {
+      "sha256": "38cd11c46a8b02da7463b4e3f149f3c1ef6ea694b155b9a737861e90d39726fb",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-kg-detail-keyboard/candidate/nested-390.png": {
+      "sha256": "daf51beb187624929736a9a62e4b50c9d644ac2f24ccf930c402ebe90328a764",
+      "width": 390,
+      "height": 844
+    }
   }
 }
