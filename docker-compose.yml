@@ -6,9 +6,8 @@
 #   docker compose logs -f        # stream logs
 #   docker compose down           # stop and remove container
 #
-# After first boot, export the MCP discovery file for Claude Code / Cursor:
-#   docker compose exec pulse-lite pulse-lite init --agents claude
-#   docker compose cp pulse-lite:/app/.mcp.json ./.mcp.json
+# After first boot, open http://localhost:8100 and use Agents to issue a local
+# credential and copy the MCP configuration for your client.
 
 services:
   pulse-lite:
