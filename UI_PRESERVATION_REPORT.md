@@ -606,3 +606,11 @@ REST reset and fresh association of both results. Both Cards showed both rows
 as Implemented and Verified.
 [Payment restored](output/playwright/r5-installed-two-basis/live-restored-payment.png) ·
 [Authorization restored](output/playwright/r5-installed-two-basis/live-restored-authorization.png).
+
+Chromium moved an In Progress Card to Validation through the human delivery
+report on the installed Lite service. The form accepted the declaration
+and remaining work. My Board displayed the saved declaration and kept
+the technical verification still pending visible.
+[Completed form](output/playwright/r5-installed-two-basis/human-report-form.png) ·
+[Saved delivery](output/playwright/r5-installed-two-basis/human-report-submitted.png) ·
+[Native receipt and restart](inventory/r5-installed-two-basis-readback.json).

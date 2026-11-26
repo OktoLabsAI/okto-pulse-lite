@@ -3861,7 +3861,14 @@ accepted results and five exact associations. It preserved the independent
 basis during a failure, withheld credit from fresh unassociated results,
 and restored both bases after the reset. All preexisting ledger records
 matched their original hashes. Chromium reopened both restored matrices.
-The pinned operator-fixture journey and its delivery submission remain open.
+A separate installed Lite home exercised the human delivery form in
+Chromium with a current technical assessment already recorded. The browser
+received HTTP 201 and moved the Card from In Progress to Validation. The
+native ledger linked one human receipt to the new report and preserved the
+historical assessment and its selected proof. After restart, the same exact
+intent returned HTTP 200 with the original receipt and stable Card and ledger
+reads. The pinned operator fixture remains pending. Its original Card is
+already Done, and the archived run qualified the paired distributions.
 [Installed two-basis readback](inventory/r5-installed-two-basis-readback.json).
 
 The fast release gate now runs the full catalog comparison against the

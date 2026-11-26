@@ -664,6 +664,12 @@
     ],
     "output/playwright/r5-installed-two-basis/live-restored-authorization.png": [
       "output/playwright/r5-installed-two-basis/live-restored-authorization.png"
+    ],
+    "output/playwright/r5-installed-two-basis/human-report-form.png": [
+      "output/playwright/r5-installed-two-basis/human-report-form.png"
+    ],
+    "output/playwright/r5-installed-two-basis/human-report-submitted.png": [
+      "output/playwright/r5-installed-two-basis/human-report-submitted.png"
     ]
   },
   "screenshots": {
@@ -3081,6 +3087,16 @@
       "sha256": "0d1fd6d0942758cfe6a603cc05431783066c802eba08b15a5967fd47ece75707",
       "width": 844,
       "height": 173
+    },
+    "output/playwright/r5-installed-two-basis/human-report-form.png": {
+      "width": 846,
+      "height": 354,
+      "sha256": "9b815286c3d6b0eb5770c6a022830ade4230741d593620ab3922d801f4e9411a"
+    },
+    "output/playwright/r5-installed-two-basis/human-report-submitted.png": {
+      "width": 1440,
+      "height": 960,
+      "sha256": "c5703fce8e9693bb6744fd8dc3b30e96751791b09bfb4b9d4d130ef2bf0bdcaf"
     }
   }
 }

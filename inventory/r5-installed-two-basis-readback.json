@@ -1122,5 +1122,130 @@
       }
     },
     "operator_originals_used": false
+  },
+  "human_delivery_report": {
+    "scope": "A separate installed Lite home with a synthetic in-progress Card and an existing technical assessment.",
+    "wheel_source_commit": "4b5318eb2c9b3ace3e9cad404533d9ee3904f614",
+    "fixture": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-human-delivery-v2/fixture.json",
+      "sha256": "97581672e73fd2ff8305eecec5fe19ce1c80447631a1b519599e5bdbcc745cde"
+    },
+    "browser_and_native_readback": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-human-delivery-v2/serve-human/human-report-contract.json",
+      "sha256": "195ec218bdc7eaf25ef2d0237fe5b2ecb1a286e5442e6a403b354881d7d26cd0"
+    },
+    "restart_and_replay": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-human-delivery-v2/serve-human/restart-delivery-contract.json",
+      "sha256": "69aca588192f9470699e466a1fd1779581ee60cc9af8c13359b46decd0e0c563"
+    },
+    "submitted": {
+      "scope": {
+        "board_id": "b",
+        "spec_id": "s",
+        "card_id": "c",
+        "spec_edition": 1
+      },
+      "browser_submission": {
+        "status": 201,
+        "route": "/api/v1/boards/b/cards/c/human-submissions",
+        "server_log_line": 435,
+        "content": "Parser delivery reviewed by the local operator.",
+        "remaining": "No work remaining for this delivery."
+      },
+      "persisted_card_status": "validation",
+      "native_receipt": {
+        "contract_version": "human-submission-receipt/v1",
+        "kind": "human_submission",
+        "authority": "human_declaration",
+        "origin": "human_task_submission",
+        "id": "human_receipt_db0e520d557c49578d06f58e4239bb83",
+        "submission_id": "human_submission_44e5e84ccea54701be748bc128ad814c",
+        "board_id": "b",
+        "card_id": "c",
+        "spec_id": "s",
+        "spec_edition": 1,
+        "actor_id": "local-user",
+        "actor_kind": "human",
+        "received_at": "2026-11-26T00:20:43.717507Z",
+        "action": "delivery_report",
+        "before_card_version": 1,
+        "after_card_version": 1,
+        "content_sha256": "17c3816f8eed2b44c4343a98270aa24ff1475ead551501b45d192f99f0b29b6e",
+        "intent_sha256": "a6f87e4421a2e52838e9604b3fc2d345e9a3c651b95d2c6138d7c69bab0a600f",
+        "supersedes_submission_id": null
+      },
+      "receipt_count": 1,
+      "historical_technical_report_preserved": true,
+      "reused_technical_evidence_id": "card_delivery_370b005070524689a82e135e6686ccb5",
+      "report_link": {
+        "index": 1,
+        "manifest_sha256": "1fcef40221ed8c1b5b40f0b78f40636a0ffe2708947e60910660e78df69d97fb"
+      },
+      "initial_snapshot_unchanged": true,
+      "reads": {
+        "/api/v1/cards/c": {
+          "status": 200,
+          "response_sha256": "38c4d58a58f60ba066d5fc2469ee988efde98ed581ef7d0b3a6edf89533f76d1"
+        },
+        "/api/v1/boards/b/specs/s/delivery-evidence?view=ledger&card_id=c&edition=1&limit=20": {
+          "status": 200,
+          "response_sha256": "56045af4be1a92d23b09df4e76130af915a009b8c73378dbe41d0db56e39275f"
+        },
+        "/api/v1/boards/b/specs/s/delivery-evidence?view=ledger&card_id=c&edition=1&limit=20&record_id=human_submission_44e5e84ccea54701be748bc128ad814c": {
+          "status": 200,
+          "response_sha256": "2576569be6eebfee669b61a5a07f9a7b65c588e658d8d094cb26be2dc830d818"
+        },
+        "/api/v1/boards/b/specs/s/delivery-evidence?view=ledger&card_id=c&edition=1&limit=20&record_id=card_delivery_370b005070524689a82e135e6686ccb5": {
+          "status": 200,
+          "response_sha256": "56ed8b954bfd3db4876356d4536cb0f11b20893369f2e17df180c409adbf7c51"
+        }
+      }
+    },
+    "restart": {
+      "restart_healthy": true,
+      "restart_receipt_preserved": true,
+      "same_intent_status": 200,
+      "identical_receipt_replayed": true,
+      "persisted_card_status": "validation",
+      "response_sha256": "8246b9f8b90f71c24b8f5be8bb45033f761bcc995710d56a4b988f0b0a7aa6e6",
+      "before_replay": {
+        "card_sha256": "38c4d58a58f60ba066d5fc2469ee988efde98ed581ef7d0b3a6edf89533f76d1",
+        "record_response_sha256": "2576569be6eebfee669b61a5a07f9a7b65c588e658d8d094cb26be2dc830d818",
+        "receipt_id": "human_receipt_db0e520d557c49578d06f58e4239bb83",
+        "conclusion_count": 2
+      },
+      "after_replay": {
+        "card_sha256": "38c4d58a58f60ba066d5fc2469ee988efde98ed581ef7d0b3a6edf89533f76d1",
+        "record_response_sha256": "2576569be6eebfee669b61a5a07f9a7b65c588e658d8d094cb26be2dc830d818",
+        "receipt_id": "human_receipt_db0e520d557c49578d06f58e4239bb83",
+        "conclusion_count": 2
+      }
+    },
+    "captures": {
+      "form": {
+        "screenshot": {
+          "path": "output/playwright/r5-installed-two-basis/human-report-form.png",
+          "width": 846,
+          "height": 354,
+          "sha256": "9b815286c3d6b0eb5770c6a022830ade4230741d593620ab3922d801f4e9411a"
+        },
+        "snapshot": {
+          "path": "output/playwright/r5-installed-two-basis/human-report-form.yml",
+          "sha256": "97276b2151a404a33f6eab242e02bd3b757a31c0ebdd40c290c6f0b345e6e3a1"
+        }
+      },
+      "submitted": {
+        "screenshot": {
+          "path": "output/playwright/r5-installed-two-basis/human-report-submitted.png",
+          "width": 1440,
+          "height": 960,
+          "sha256": "c5703fce8e9693bb6744fd8dc3b30e96751791b09bfb4b9d4d130ef2bf0bdcaf"
+        },
+        "snapshot": {
+          "path": "output/playwright/r5-installed-two-basis/human-report-submitted.yml",
+          "sha256": "2e62163c49872a2982045cc6d3e03a0ec84fd46f0cb961065c29981967ce2f84"
+        }
+      }
+    }
   }
 }
