@@ -2,8 +2,8 @@
   "total_inventory": 30578,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26188,
-    "MODIFY": 4387,
+    "KEEP": 26186,
+    "MODIFY": 4389,
     "REMOVE": 3
   },
   "surfaces": {
@@ -43840,9 +43840,9 @@
       ]
     },
     "files:community:tests/test_spec_planning_resource_parity.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "files:community:tests/test_spec_takedown_ts17_ts27.py": {
@@ -73818,7 +73818,7 @@
     "resource_candidates:community:tests/test_spec_planning_resource_parity.py": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "resource_candidates:community:tests/test_ts_2215bcca_b7_selector_resource_gate_evidence.py": {
@@ -100096,9 +100096,10 @@
       ]
     },
     "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "test_baseline:community:tests/test_spec_takedown_ts17_ts27.py#test_ts18_sweep_intent_uses_the_controlled_batch_clock": {

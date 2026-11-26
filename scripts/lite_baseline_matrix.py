@@ -372,6 +372,7 @@ CORE_RELOCATED_SOURCE_TESTS = {
 
 
 TEST_DELTA_SYMBOLS = {
+    "tests/test_spec_planning_resource_parity.py": {"test_native_resource_readiness_matches_public_promotions"},
     "tests/test_grafx_global_recovery_batch.py": {"test_materializer_uses_bounded_batches_instead_of_per_digest_commits"},
     "tests/test_global_discovery_recovery_installed_e2e.py": {
         "test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
@@ -2737,6 +2738,10 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): SPEC_PLANNING_READINESS_DELTA,
     ("community", "frontend/src/components/specs/SpecPlanningSummary.tsx"): SPEC_RESOURCE_STATUS_DELTA,
     ("community", "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"): SPEC_RESOURCE_STATUS_DELTA,
+    ("community", "tests/test_spec_planning_resource_parity.py"): (
+        SPEC_RESOURCE_STATUS_DELTA[0],
+        "Verify the Board disablement reason and the native Architecture N/A mark before promotion through REST and MCP.",
+    ),
     ("core", "tests/test_kg_global_discovery.py"): ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
     ("core", "tests/test_rkg04_connectivity_dlq_reprocess.py"): ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
     ("core", "tests/test_rkg07_replay_regression.py"): ("M01/M11/A39/A68", "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay."),
