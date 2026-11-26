@@ -1,0 +1,322 @@
+{
+  "scope": "Follow-ups on nonpassing frozen standard cases. Original JUnit outcomes are preserved in the standard report.",
+  "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "case_count": 13,
+  "original_outcome_counts": {
+    "error": 1,
+    "skipped": 9,
+    "failure": 3
+  },
+  "cases": {
+    "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report": {
+      "original": {
+        "edition": "community",
+        "group": "001",
+        "node": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/001.xml",
+          "sha256": "f759bace0644b0afb9c52d15626bde6faabbc61b759fa74894e1ef81eaa6a0a7"
+        }
+      },
+      "verification": {
+        "basis": "corrected_documentation_replay",
+        "executed_node": "tests/test_af25_docs_truthfulness.py::test_af42_boundary_oracle_matches_executable_report",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/boundary.xml",
+          "sha256": "9bce56876fa25b2251ba4228420a91e6cc426bb329bc1120eb99e99d15ce0ecb"
+        },
+        "reference": "inventory/r5-current-boundary-oracle-recheck.json",
+        "detail": "Replayed the executable import oracle after aligning the documentation count."
+      }
+    },
+    "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history": {
+      "original": {
+        "edition": "community",
+        "group": "004",
+        "node": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/004.xml",
+          "sha256": "ee8aeddff570001c8f21b2bc329fdf502ba3de48fe8893309dcc70a40d64e60e"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_card_status_frontend_scenario_runner.py::CardStatusFrontendScenarios::test_sc18_types_docs_and_history",
+        "outcome": "passed",
+        "junit": {
+          "sha256": "4f09ebf6db5797c73006ca528ffb579eb86ceeb352d017aaf3c2a2ea185b2548",
+          "path": "D:/tmp/r5qa-5ff971bc/sc18-paired-core/sc18-relocated-core.xml"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "Resolved the relocated Core source within the same frozen checkout."
+      }
+    },
+    "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted": {
+      "original": {
+        "edition": "community",
+        "group": "005",
+        "node": "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/005.xml",
+          "sha256": "df56e2a932e357d0de96fb7d95663a702b99f4afa7cb4415b4cec8761d1fab1a"
+        }
+      },
+      "verification": {
+        "basis": "isolated_posix_replay",
+        "executed_node": "tests/test_community_local_secrets.py::test_existing_key_permissions_are_restricted",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/posix-key-permissions/isolated/junit.xml",
+          "sha256": "c3a02c4f9a18694e8c03080cfb4f887ef71cc39b9ede44168f9e780d53c127a5"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "The real filesystem permission test ran on POSIX with unchanged test and module sources."
+      }
+    },
+    "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata": {
+      "original": {
+        "edition": "community",
+        "group": "009",
+        "node": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/009.xml",
+          "sha256": "f4ae00dd0e2a1d424f565cf7b807181b20c341a597f561c57fca0f813e246698"
+        }
+      },
+      "verification": {
+        "basis": "offline_current_wheel_opt_in",
+        "executed_node": "tests/test_f14_distribution_packaging.py::test_lite_wheel_builds_the_local_app_from_declared_metadata",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/community-f14.xml",
+          "sha256": "923264ec76755feadfa7f0dbf48b0878612ede7ae7153ecace9f0e90469725d4"
+        },
+        "reference": "inventory/r5-distribution-file-qualification.json",
+        "detail": "Installed every locked dependency offline and loaded the Lite REST application.",
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/terminal.json",
+          "sha256": "41657d05f7a7d3d6fdafec11a3b780679b39478a3d82e65c5aa13905381e2d98"
+        }
+      }
+    },
+    "upstream/core/tests/test_af41_mcp_runner_ownership.py::test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
+      "original": {
+        "edition": "core",
+        "group": "002",
+        "node": "upstream/core/tests/test_af41_mcp_runner_ownership.py::test_af41_core_dist_wheel_metadata_does_not_require_server_runtime",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/002.xml",
+          "sha256": "3590798f68e0438f84711d459b6dfee2f7fb19b9c939b5885e49cb383da9c644"
+        }
+      },
+      "verification": {
+        "basis": "authorized_unified_distribution_replacement",
+        "outcome": "passed",
+        "authority": "M01/R07",
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/af41-current.json",
+          "sha256": "19388d106bd324164d0098a68353a3318fc4cddc89802ccf055280ed10ea9a0a"
+        },
+        "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+        "reference": "inventory/r5-boundary-declaration-review.json",
+        "initial_audit": {
+          "report": {
+            "path": "D:/tmp/r5qa-5ff971bc/standard-wheel-qualification/af41.json",
+            "sha256": "f683a4eb0d2ece76ad1fb43d8e7dd3d94f74eb04e2807a9bc8765f218c0b9a42"
+          },
+          "diagnosis": "Explicit legacy overrides selected the split Core gate. Replay used unified distribution detection."
+        }
+      }
+    },
+    "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant": {
+      "original": {
+        "edition": "core",
+        "group": "017",
+        "node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant",
+        "outcome": "error",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/017.xml",
+          "sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/f14.xml",
+          "sha256": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "Specified the CPython 3.12.12 build interpreter and installed the wheel offline."
+      }
+    },
+    "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes": {
+      "original": {
+        "edition": "core",
+        "group": "017",
+        "node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/017.xml",
+          "sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/f14.xml",
+          "sha256": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3"
+        },
+        "reference": "inventory/r5-release-opt-in-replay.json",
+        "detail": "Specified the CPython 3.12.12 build interpreter and installed the wheel offline."
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem recovery-lock concurrency belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "local filesystem manifest format belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem stale-recovery CAS belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem recovery-lock stale handling belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers": {
+      "original": {
+        "edition": "core",
+        "group": "030",
+        "node": "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers",
+        "outcome": "skipped",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/030.xml",
+          "sha256": "3f0c4586c6fcb593a5d7ccc58ca2a8ea6bd50470559aedfdfbaefccebb0082bc"
+        }
+      },
+      "verification": {
+        "basis": "pinned_community_adapter_counterpart",
+        "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_recovery_lock_serializes_fresh_holder",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/002.xml",
+          "sha256": "ddb1c7854d242aeba381026a25a6ca8ad6759031cbdcbfac0444b0697126ef01"
+        },
+        "reference": "inventory/r5-retained-writer-adapter-verification.json",
+        "detail": "filesystem recovery-lock serialization belongs to the Community WriteLockPort adapter parity suite"
+      }
+    },
+    "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services": {
+      "original": {
+        "edition": "core",
+        "group": "036",
+        "node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/core/036.xml",
+          "sha256": "b5f13a23a4ec5faa5d00372852fca0cb563394aa18a8f70f7a16ba1e9a01a46e"
+        }
+      },
+      "verification": {
+        "basis": "named_handler_contract_replay",
+        "executed_node": "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/architecture-delegation-replay/core.xml",
+          "sha256": "3d0eab1518eec8531cb47bb1de18c2af90a6a5b8616c7ef06fb04a2007c3cc64"
+        },
+        "reference": "inventory/r5-architecture-delegation-replay.json",
+        "detail": "Named handler delegation replaces the stale module text match. Core and Community architecture tests passed."
+      }
+    }
+  }
+}

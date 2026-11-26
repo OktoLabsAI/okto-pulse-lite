@@ -5108,7 +5108,7 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 15,373 distinct cases in 50
+78 groups. The current snapshot reconciles 16,307 distinct cases in 53
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
@@ -5120,6 +5120,15 @@ visible. The snapshot separates skipped cases from passes and leaves
 focused packaging, POSIX and documentation rechecks in their original
 evidence. A68 remains partial.
 [Standard qualification reconciliation](inventory/r5-current-standard-qualification.json).
+
+The follow-up register links 13 original nonpassing cases to their verified
+results without changing the frozen JUnit outcomes. Five Core filesystem
+cases have passing counterparts in the pinned Community adapter suite.
+The current unified wheel passed the AF41 ownership ledger and the offline
+F14 install. The first AF41 invocation selected the legacy split-package
+profile through explicit arguments. The replay used Lite detection and
+checked the manifest, lock, source, ledger and wheel with zero findings.
+[Standard case follow-ups](inventory/r5-standard-case-followups.json).
 
 ### Architecture transport delegation recheck
 

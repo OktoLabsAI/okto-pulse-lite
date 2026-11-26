@@ -25,20 +25,21 @@
         "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
       },
       "expected_groups": 52,
-      "terminal_groups": 35,
+      "terminal_groups": 38,
       "expected_standard_cases": 15839,
       "opt_in_cases": 2,
       "observed_case_outcomes": {
-        "passed": 10676,
+        "passed": 11609,
         "skipped": 7,
         "error": 7,
-        "failure": 14
+        "failure": 15
       },
       "unqualified_terminal_groups": [
         "002",
         "017",
         "028",
-        "030"
+        "030",
+        "036"
       ],
       "groups": {
         "001": {
@@ -1097,6 +1098,96 @@
             "recorded_cases": 309,
             "case_outcomes": {
               "passed": 309
+            },
+            "nonpassing_cases": {},
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "qualified_by": "original"
+        },
+        "036": {
+          "original": {
+            "exit_code": 1,
+            "expected_cases": 311,
+            "terminal": {
+              "path": "core/036-terminal.json",
+              "sha256": "3580340323d286446cf05da9cd5c7ff9d66c6638e06bccd64dbe34f71c6ac81a"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/036.log",
+                "sha256": "ae239115541f793f65b23796c7515144b9d403f6ae30c8c9b8ce51df069bbb25"
+              },
+              "junit": {
+                "path": "core/036.xml",
+                "sha256": "b5f13a23a4ec5faa5d00372852fca0cb563394aa18a8f70f7a16ba1e9a01a46e"
+              }
+            },
+            "recorded_cases": 311,
+            "case_outcomes": {
+              "passed": 310,
+              "failure": 1
+            },
+            "nonpassing_cases": {
+              "upstream/core/tests/test_mcp_rest_parity.py::TestDelegationContract::test_architecture_rest_and_mcp_share_core_services": "failure"
+            },
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "qualified_by": null
+        },
+        "037": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 317,
+            "terminal": {
+              "path": "core/037-terminal.json",
+              "sha256": "e565b90dd571a32d3c01d8abac7f10b6d7601fe21cfa944d8305e4755bd5ff26"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/037.log",
+                "sha256": "16799bdf11f39a0ad00ca6c1091021e947ae4fd15a938e91b30fa5b4d6af5bb6"
+              },
+              "junit": {
+                "path": "core/037.xml",
+                "sha256": "2bf497ef00e4920822925a44c154d8d71b62a214c00f290c678951357b01bde5"
+              }
+            },
+            "recorded_cases": 317,
+            "case_outcomes": {
+              "passed": 317
+            },
+            "nonpassing_cases": {},
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "qualified_by": "original"
+        },
+        "038": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 306,
+            "terminal": {
+              "path": "core/038-terminal.json",
+              "sha256": "273ae36d85f502ec7a1466fe243e92454c85f429d2085c3c66496ee30bd711f2"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/038.log",
+                "sha256": "4941b1b599d3ae5dcbb8b0ee8d0b5370b6e6a185cc312b05576eed3e907755ff"
+              },
+              "junit": {
+                "path": "core/038.xml",
+                "sha256": "6f658b2e9702a3eab8fa202cf0d6a98c7d1a935b8ab49238a72c1a8fef0958e1"
+              }
+            },
+            "recorded_cases": 306,
+            "case_outcomes": {
+              "passed": 306
             },
             "nonpassing_cases": {},
             "missing_cases": [],

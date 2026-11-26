@@ -76886,7 +76886,8 @@
       "evidence": [
         "inventory/r5-retained-rest-boundary-verification.json",
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:community:tests/test_af25_docs_truthfulness.py#test_dockerfile_uses_community_mcp_host_without_patching_core": {
@@ -80030,7 +80031,8 @@
     "test_baseline:community:tests/test_card_status_frontend_scenario_runner.py#CardStatusFrontendScenarios.test_sc18_types_docs_and_history": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:community:tests/test_card_status_migration_return.py#test_migrated_card_can_return_once_before_new_execution": {
@@ -80966,7 +80968,8 @@
     "test_baseline:community:tests/test_community_local_secrets.py#test_existing_key_permissions_are_restricted": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:community:tests/test_community_local_secrets.py#test_first_boot_persists_key_and_restart_reuses_it": {
@@ -84184,7 +84187,8 @@
     "test_baseline:community:tests/test_f14_distribution_packaging.py#test_community_wheel_builds_the_local_app_from_declared_metadata": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:community:tests/test_f15_sqlite_only_boundary.py#test_f15_audit_blocks_server_database_markers_in_source_and_metadata": {
@@ -105058,7 +105062,8 @@
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_dist_wheel_metadata_does_not_require_server_runtime": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-boundary-declaration-review.json"
+        "inventory/r5-boundary-declaration-review.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_af41_mcp_runner_ownership.py#test_af41_core_manifest_and_lock_do_not_directly_declare_server_runtime": {
@@ -122241,13 +122246,15 @@
     "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_core_wheel_imports_in_clean_environment_without_edition_runtimes": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-test-replacements.json"
+        "inventory/r5-retained-test-replacements.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_f14_contract_and_all_distribution_surfaces_are_conformant": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_f14_distribution_dependency_ownership.py#test_f14_dependency_graph_rejects_core_to_community_edge": {
@@ -139159,7 +139166,8 @@
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-writer-adapter-verification.json"
+        "inventory/r5-retained-writer-adapter-verification.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_distinct_boards_have_independent_locks": {
@@ -139207,7 +139215,8 @@
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_manifest_file_is_human_readable_json": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-writer-adapter-verification.json"
+        "inventory/r5-retained-writer-adapter-verification.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_release_still_executes_when_telemetry_inspection_fails": {
@@ -139279,19 +139288,22 @@
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-writer-adapter-verification.json"
+        "inventory/r5-retained-writer-adapter-verification.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-writer-adapter-verification.json"
+        "inventory/r5-retained-writer-adapter-verification.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_stale_recovery_lock_serialises_recoverers": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-writer-adapter-verification.json"
+        "inventory/r5-retained-writer-adapter-verification.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_single_writer_lock.py#test_unguarded_write_outside_lifecycle_is_blocked_in_strict_mode": {
@@ -144893,7 +144905,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-architecture-delegation-replay.json"
+        "inventory/r5-architecture-delegation-replay.json",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_mcp_rest_parity.py#TestDelegationContract.test_mcp_re_exports_decisions_helpers": {
