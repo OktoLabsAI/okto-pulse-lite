@@ -4416,3 +4416,26 @@ This qualification links evidence to 81 inventory entries and leaves 42 gaps,
 including the pinned installed operator case. The production Compose target
 was verified through configuration.
 [Graph and release qualification](inventory/r5-graph-and-release-qualification.json).
+
+The Readiness and packaged-guide replay added evidence for 40 inventory
+entries. The two-Spec benchmark completed both read modes. The persisted
+REST fixture returned ten current reads and passed post-load parity. The
+historical 0.4.2 binary refused the upgraded copy without changing the
+database or its auxiliary files. The rollback command rejected a fixture
+with newer authoritative writes.
+
+All 12 reviewed Core guides match the exact installed wheel and load through
+the native resource catalog. The Chromium lineage case used the packaged SPA
+and a fixture API. The Guidelines revision fixture passed through the REST
+contract and all seven editor tests. Installed OpenAPI contained all 22
+operations from the five reviewed router groups.
+
+The pinned operator journey remains pending. The seven inspected archives
+had the original Card in Done and two historical trigger definitions
+different from the recognized schema 408. A disposable copy was aligned
+to the canonical trigger definitions without changing its rows and passed
+the installed copy-upgrade chain through format 411. Read-only checks found
+both original Targets and executions in the migrated copy. Both Cards are
+still Done. The original archive was opened read-only and its hash matched
+after preparation.
+[Readiness and packaged guides](inventory/r5-readiness-and-packaged-guides-qualification.json).

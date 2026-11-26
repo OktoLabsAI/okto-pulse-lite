@@ -1,0 +1,2350 @@
+{
+  "scope": "Native Readiness migration tools, packaged resources, frontend and preserved service contracts.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "source_commit": "216d90142f4009dcfd512642a72ba40ebc80d375",
+  "frozen_lite_wheel_sha256": "607cc0ba980782e0058833033aec5a72e2ce860efddcbd3499cc3e82f9dffcf8",
+  "tests": {
+    "native-resources": {
+      "outcomes": {
+        "passed": 188
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/native-resources-selection.json",
+        "sha256": "942cf1e7d493509b7253f6f5b23c87e3a02f6a660434c658079489e5dceb3c1f"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/native-resources-junit.xml",
+        "sha256": "2499df19644a9fb46ad3c1f9e558b45c7e89c451f11cbf51e5e50ee4a2b39535"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/native-resources-pytest.log",
+        "sha256": "1425da4d6ff9e562c3222fab9d1d85edf254c940b4d7e26fac7f76dcd9093334"
+      }
+    },
+    "community-contracts": {
+      "outcomes": {
+        "passed": 75
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/community-contracts-selection.json",
+        "sha256": "8640146af4228fa3295ba08a4c7bd52af30d4e47ccb74a9c3c02ddfa0539d2cc"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/community-contracts-junit.xml",
+        "sha256": "2dabb1077fb21eb2d64ef772bd78a9637fbe8b6ad546d400030bf81bf2f82749"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/community-contracts-pytest.log",
+        "sha256": "6840323cc27766b84c8afed2081c1ae1e404cf3666c2c1db04815a68b40d4ef1"
+      }
+    },
+    "predecessor-replay": {
+      "outcomes": {
+        "passed": 1
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/predecessor-replay-selection.json",
+        "sha256": "94fb9143d66181fb7f097d8181fc32bb02020e4d0ed8e5133a2e7ec0d45c8435"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/predecessor-replay-junit.xml",
+        "sha256": "26f304007c26f6d67b3bb348a9ad6821240e645733f5a122ed627bad5d45d7a6"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/predecessor-replay-pytest.log",
+        "sha256": "f58be0e18f1fb950cc81fe82fd0a34ab6a16f7afe3258447a9f6acd9a5e9e756"
+      }
+    },
+    "tail-core": {
+      "outcomes": {
+        "passed": 139
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/tail-core-selection.json",
+        "sha256": "59557c0b1a571b3167a19bc5d1d82f919bdb103e2907f54ab44e3da7c345ed3e"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/tail-core-junit.xml",
+        "sha256": "edde308a23ac5fbba52d4ccb860f5e1a6121c69239eccd1648a8496c24eae798"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/tail-core-pytest.log",
+        "sha256": "0ebc9bde9d67e5c34bfd33d5cba3450ef6c804061f277d31e2c99bb6dbf75441"
+      }
+    },
+    "tail-community": {
+      "outcomes": {
+        "passed": 32
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/tail-community-selection.json",
+        "sha256": "7e88b52f2e34d9f8b804787aefb87f0e54ca65b3bf8559c83c49497b47a604be"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/tail-community-junit.xml",
+        "sha256": "11d0ce3426bfdb96a948e1c43dc6821306bf23b9511b2d7a3b464e6957c14d56"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/tail-community-pytest.log",
+        "sha256": "1455098886e418ddc1578eddbffaa42dee008f5bcbb9a0b0b85340de178d3364"
+      }
+    },
+    "r2-retained-fixtures": {
+      "outcomes": {
+        "passed": 8
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/r2-retained-fixtures-selection.json",
+        "sha256": "566acaf6ff7de842e05720b5cb8a39821365dc4adc975d0423cfd1c01acf7cb1"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/r2-retained-fixtures-junit.xml",
+        "sha256": "a77fa7250379443e169d5f540ff324904f0e8de41f0cb8ca246a1aee87a31c23"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/r2-retained-fixtures-pytest.log",
+        "sha256": "847d154cb348cf32b01001c6834f57125c14278d98b04ecdfbc36473939a5cdd"
+      }
+    },
+    "cognitive-rest-audit": {
+      "outcomes": {
+        "passed": 10
+      },
+      "selection": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/cognitive-rest-audit-selection.json",
+        "sha256": "ef704175d7363c8ae278a2d7744d3e75bd1ff186e5a4f95187440dfdcddcc623"
+      },
+      "junit": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/cognitive-rest-audit-junit.xml",
+        "sha256": "c7e3f4c47e56cea73bb1a4f1f71cde8ec49e3de3bf8f03a151fcb694771a0381"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/cognitive-rest-audit-pytest.log",
+        "sha256": "6247e36d3ec81e923a9d0b8306d1b8f5847ff7e2d11a64b1f23de2ae2b7ca9ea"
+      }
+    }
+  },
+  "tools": {
+    "benchmark": {
+      "log": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/benchmark.log",
+        "sha256": "126ebf4a053cb237523137394e7d9affa397698fce7f0140203361c7a86b5a2f"
+      },
+      "reads_per_mode": 3,
+      "fixture": {
+        "cards_per_spec": 4,
+        "facts_per_spec": 12,
+        "history_per_spec": 2,
+        "obligations_per_spec": 6,
+        "profile": "simple",
+        "scenarios_per_spec": 8,
+        "specs": 2
+      }
+    },
+    "stress": {
+      "result": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/readiness-stress.json",
+        "sha256": "8918b8802ce2d14abf69e6161a46785a09de886588292425e1542ae60f7ba3de"
+      },
+      "freshness": {
+        "current": 10
+      },
+      "post_load_parity": {
+        "drained_publications": 0,
+        "scopes": 2,
+        "status": "pass"
+      },
+      "error_count": 0
+    },
+    "predecessor": {
+      "historical_core_source": {
+        "source": "git archive",
+        "commit": "59c9b180c1f27906d0d5a47af56af1bbf8eef6e5",
+        "archive_sha256": "e7403a26cd511b9f7924c1744ef5b660ebcff08bd74064aa6a63317d3b484e08",
+        "wheel_sha256": "726ae6a2d045fecf7927e530dfdc2cea3459b53c6f8d5afbc268c75b00e4f988"
+      },
+      "historical_community_wheel_sha256": "4141bf77c93ce0a2ebc266540eac158d00918f1504c2bc8a07e30eb9649b971b",
+      "old_schema_version": 401,
+      "upgraded_schema_version": 405,
+      "refused_unchanged": true
+    },
+    "mermaid_assets": {
+      "path": "D:/tmp/r5-igr/readiness-release-216d9014/mermaid-assets-verify.log",
+      "sha256": "8fa26293653d03076baa5a4a9292809c207394dc1df5075642751a215a2d6e49"
+    },
+    "repository_layout": {
+      "path": "D:/tmp/r5-igr/readiness-release-216d9014/repository-layout.json",
+      "sha256": "e1e110b53edeaac5b9c2b5b4bbdf82fe3e013cc811b246cd7880a4361141ac47"
+    },
+    "lineage_browser": {
+      "result": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/lineage-packaged-browser.json",
+        "sha256": "c998f8c4556671375f67ac8cbebbe2a5778dbe46ec4db750aad933518a37b465"
+      },
+      "cases_passed": 1,
+      "frontend_source": "Exact installed wheel SPA served locally",
+      "backend_scope": "Intercepted fixture API"
+    },
+    "guideline_editor": {
+      "result": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/guideline-editor-junit.xml",
+        "sha256": "1498550390e720511c8cc03e071fc5f3b9e74d180081fc9dddd870fbd29a56ce"
+      },
+      "cases_passed": 7
+    }
+  },
+  "installed_native_guides": {
+    "path": "D:/tmp/r5-igr/readiness-release-216d9014/installed-native-docs.json",
+    "sha256": "74e6711a8b7d9ab1cd949f7cd893453d84d8d54952c55d2c80d0ed58b921f9c9"
+  },
+  "qualified": {
+    "files:core:src/okto_pulse/core/mcp/resources/reference/errors.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "0a3888ebf7e9ad626b8ceded975ea5290e38e4ad",
+      "candidate_blob": "e98235c0b1b804fa3d3a886572f65620798b7a02",
+      "candidate_path": "src/core/mcp/resources/reference/errors.md",
+      "wheel_member": "core/mcp/resources/reference/errors.md",
+      "payload_sha256": "41237986699d3f1d3d2e3c83e65181d92544cd0b3ef4da56e464afccb4fb45e5",
+      "normalized_text_delta": [
+        "@@ -76,8 +76,9 @@",
+        "-| `task_validation_policy_conflict` | The Board policy could not be fenced for the validation transaction | Reload gate context and retry only after current Board access and policy are available. No validation or status change is admitted. Policy is reloaded under the Board fence; a newly enforced independence rule returns `reviewer_separation_required`. |",
+        "+| `task_validation_policy_conflict` | The Board policy could not be fenced for the validation transaction | Reload gate context and retry after current Board access and policy are available. No validation or status change is admitted. Policy is reloaded under the Board fence. |",
+        "-| `reviewer_separation_required` | `reviewer_separation_mode=\"enforce\"` and the task validator is also the card creator, current assignee, or executor-report author | This is an `action_required` outcome, not a transient retry. Follow remediation `request_independent_task_validator`: have a different authorized principal read `okto_pulse_get_task_context(..., profile=\"full\", context_scope=\"gate\")` and submit the validation. The blocked attempt persists neither a validation nor a status change. |",
+        "-",
+        "-An omitted `reviewer_separation_mode` uses `enforce` with `source=\"board_default\"`. Invalid values are refused without conversion; explicit `off`/`warn` decisions retain their conflicts and source for auditability.",
+        "+| `reviewer_separation_policy_invalid` | The stored reviewer mode is outside the accepted contract | Review the board settings before submitting another validation. |",
+        "+| `reviewer_separation_conclusion_invalid` | The stored executor history contains an incompatible authorship record | Report the card and incompatible record to the operator. The refused attempt persists neither a validation nor a status change. |",
+        "+",
+        "+An omitted `reviewer_separation_mode` uses `warn` with `source=\"board_default\"`. A stored `enforce` resolves to `warn` with `source=\"legacy_board_settings\"`. Admitted `off` and `warn` decisions retain their conflicts and source for audit."
+      ],
+      "native_uri": "okto-pulse://reference/errors",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md": {
+      "authority": "M03/M08/R02",
+      "baseline_blob": "47826caa15661ef74807d402500aabc81fddc448",
+      "candidate_blob": "cbbee24dd831edd7bcfce3f54d353838cc3e20d4",
+      "candidate_path": "src/core/mcp/resources/reference/policy-compliance.md",
+      "wheel_member": "core/mcp/resources/reference/policy-compliance.md",
+      "payload_sha256": "ead4acb1b052c3125130de505eff1186eafb0386eb7484b706cdddc9af584e5f",
+      "normalized_text_delta": [
+        "@@ -74,5 +74,4 @@",
+        "-assessment with sufficient confidence; `assessor_separation_required` requires",
+        "-an independent assessor. The response deliberately exposes no editor or",
+        "-assessor identity.",
+        "+assessment with sufficient confidence. The response deliberately exposes no",
+        "+editor or assessor identity.",
+        "@@ -123,4 +122,4 @@",
+        "-- Blocking assessment requires an assessor independent from the subject's last",
+        "-  semantic editor. Advisory evidence does not require separation.",
+        "+- The subject's editor can also submit an assessment in blocking and advisory",
+        "+  modes. Assessment history records the submitting actor."
+      ],
+      "native_uri": "okto-pulse://reference/policy-compliance",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "c434ea2faf407cf0b70c1155a1c46335a612b8bc",
+      "candidate_blob": "92a98a932c8c8fbee3affbaeed524a2928808c37",
+      "candidate_path": "src/core/mcp/resources/reference/projection_profiles.md",
+      "wheel_member": "core/mcp/resources/reference/projection_profiles.md",
+      "payload_sha256": "58b6ccf87743b9a4c9bb9a025828c471d7aff61fa09091a80c392f5a096b93f2",
+      "normalized_text_delta": [
+        "@@ -21,4 +21,4 @@",
+        "-  do not interpret `retryable=true` as permission to repeat unchanged or bypass",
+        "-  an independent reviewer/human approval.",
+        "+  use `retryable=true` to determine whether to retry after addressing the",
+        "+  reported blocker."
+      ],
+      "native_uri": "okto-pulse://reference/projection-profiles",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "baseline_blob": "204488ee268f8e77513dce4f0696c3ec1fd17294",
+      "candidate_blob": "0a0d4ecc82bfe96e55f9c5f9848ef4bda376feef",
+      "candidate_path": "src/core/mcp/resources/reference/quality-assessments.md",
+      "wheel_member": "core/mcp/resources/reference/quality-assessments.md",
+      "payload_sha256": "191127366d2138a7caf259ae720d53e7350746defaf515d99f8d25ec0f2b7c17",
+      "normalized_text_delta": [
+        "@@ -23,4 +23,4 @@",
+        "-| Refinement | `ambiguity` | REST/MCP ambiguity command | `approved` |",
+        "-| Spec | `requirement_lint` | REST/MCP external agent command | `approved` |",
+        "+| Refinement | `ambiguity` | REST/MCP ambiguity command | `review`, `approved` |",
+        "+| Spec | `requirement_lint` | REST/MCP external agent command | `review`, `approved` |",
+        "@@ -28,4 +28,4 @@",
+        "-Requirement Lint is independently recorded by the agent at `approved`;",
+        "-Core and Community never inspect a local repository or run internal cognition.",
+        "+The agent independently records Requirement Lint while the Spec is in",
+        "+`review` or `approved`. Pulse validates and records the submitted assessment."
+      ],
+      "native_uri": "okto-pulse://reference/quality-assessments",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "b47bd817ecee48dbbb3df1811a20a5a4dc57da81",
+      "candidate_blob": "01d21ecadf485f185c4d5eaf989753f4e5e582be",
+      "candidate_path": "src/core/mcp/resources/reference/spec_gates.md",
+      "wheel_member": "core/mcp/resources/reference/spec_gates.md",
+      "payload_sha256": "4b481dd1e676d75f869432cc02c16a64fe6d3d8f794ddd4083f7daccfb9886ed",
+      "normalized_text_delta": [
+        "@@ -550,3 +550,3 @@",
+        "-When the **Task Validation Gate** is enabled (`validation_config.required == true`), cards must pass through an independent validation before moving to `done`.",
+        "+When the **Task Validation Gate** is enabled (`validation_config.required == true`), cards must satisfy the configured validation before moving to `done`. The implementor can also submit the validation.",
+        "@@ -573,3 +573,3 @@",
+        "-**Independent reviewer policy:** `reviewer_separation_mode` is resolved from the board before any task-validation mutation. The full task context projects the current caller's `reviewer_separation` decision against card creator, assignee, and executor identities. `enforce` blocks with the action-required code `reviewer_separation_required`; `warn` and `off` proceed and persist the decision in the append-only validation. Omitted settings use the current `enforce` default with `source=board_default`; invalid policy values are refused. Community bootstrap Boards explicitly select `off`; authored Boards and new default-board template versions use `enforce` unless configured otherwise.",
+        "+The board's reviewer policy is resolved before a task-validation mutation. Full task context compares the caller with the card creator, assignee, and executor. The append-only validation records that decision. `warn` flags conflicts and `off` records them without a warning. An omitted setting uses `warn` with `source=\"board_default\"`. A stored `enforce` resolves to `warn` with `source=\"legacy_board_settings\"`. Invalid policy values and malformed executor history are refused."
+      ],
+      "native_uri": "okto-pulse://reference/spec_gates",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "c80d32e28bdb8ff7a61016d686b650f7a3c36057",
+      "candidate_blob": "7d9c1d16c73c8f2cb33f17fdd695bb0057bf6548",
+      "candidate_path": "src/core/mcp/resources/reference/tool-docs/board.md",
+      "wheel_member": "core/mcp/resources/reference/tool-docs/board.md",
+      "payload_sha256": "d23bfbea7f9fe546d30fea1bc608b6aba3df205f7fa2e0a2827f27d7ba5bb82b",
+      "normalized_text_delta": [
+        "@@ -99,8 +99,6 @@",
+        "-(single-active is enforced). New versions default",
+        "-`reviewer_separation_mode=\"enforce\"`; pass `warn` or `off` explicitly only when",
+        "-that is the intended policy. An omitted setting uses the current `enforce`",
+        "-default; invalid policy values are refused without conversion.",
+        "-The same `enforce` default is materialized when a new board is created before",
+        "-any active template exists; an explicitly supplied `warn`/`off` is preserved.",
+        "+(single-active is enforced). New versions and boards created without an active",
+        "+template default to `reviewer_separation_mode=\"warn\"`. An explicit `off` is",
+        "+preserved. A stored legacy `enforce` resolves to advisory `warn` when used.",
+        "+Invalid policy values are refused without conversion."
+      ],
+      "native_uri": "okto-pulse://reference/tool-docs/board",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "6ec86f1d8bd2b38b6b0c6c8f23f665e47bf2e834",
+      "candidate_blob": "a787d412924fe5f2d783457d5f8ac6b2656359c6",
+      "candidate_path": "src/core/mcp/resources/reference/tool-docs/code-traceability.md",
+      "wheel_member": "core/mcp/resources/reference/tool-docs/code-traceability.md",
+      "payload_sha256": "7a07e39e0727f19b8c868555743d11dfaacee7aed366600233df6eb6905718c0",
+      "normalized_text_delta": [
+        "@@ -114,5 +114,6 @@",
+        "-Reviewer separation follows the Board's off/warn/enforce setting and checks",
+        "-native Decision authors and scope executors; unknown authorship cannot prove",
+        "-independence. Both selected obligation proof and inspection must pass. Results",
+        "+Reviewer attribution follows the Board's `off` or `warn` policy. A stored",
+        "+`enforce` resolves to `warn`. The check records native Decision authors,",
+        "+scope executors and unknown authorship as applicable. Both selected obligation",
+        "+proof and inspection must pass. Results"
+      ],
+      "native_uri": "okto-pulse://reference/tool-docs/code-traceability",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "c3990e7d161570625f007cfe481f31c4cdff4855",
+      "candidate_blob": "906d495d8e90303d63a06cb9cae242db686e3a01",
+      "candidate_path": "src/core/mcp/resources/reference/tool-docs/misc.md",
+      "wheel_member": "core/mcp/resources/reference/tool-docs/misc.md",
+      "payload_sha256": "c451796fc4db67f9de430562b09fbc38c01ae2efe238f1de36267b076724ba5f",
+      "normalized_text_delta": [
+        "@@ -334,7 +334,6 @@",
+        "-executor conflicts. `enforce` returns the action-required code",
+        "-`reviewer_separation_required` with remediation",
+        "-`request_independent_task_validator` before any mutation. `warn` and `off`",
+        "-continue and persist/return `reviewer_separation`. An omitted setting uses",
+        "-`enforce` with `source=board_default`; invalid values are refused.",
+        "+executor conflicts. `warn` flags conflicts, and `off` still records",
+        "+attribution. An omitted setting uses `warn` with `source=\"board_default\"`.",
+        "+A stored `enforce` resolves to `warn` with `source=\"legacy_board_settings\"`.",
+        "+Invalid policy values and malformed executor history are refused before mutation.",
+        "@@ -378,5 +377,4 @@",
+        "-    `reviewer_separation`, and card routing. Under `enforce`, a reviewer",
+        "-    conflict returns `outcome=action_required` in MCP Outcome V2 with code,",
+        "-    conflicts/source facts, and remediation; no validation is persisted.",
+        "+    `reviewer_separation`, and card routing. The admitted validation persists",
+        "+    the effective policy, warning, conflicts and source."
+      ],
+      "native_uri": "okto-pulse://reference/tool-docs/misc",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "baseline_blob": "e9075fe070b34591a76d49372c4f1e0ca5abe4e0",
+      "candidate_blob": "ab396c568f43dacefc70e0232e57b9ca8a33bf6a",
+      "candidate_path": "src/core/mcp/resources/reference/tool-docs/quality.md",
+      "wheel_member": "core/mcp/resources/reference/tool-docs/quality.md",
+      "payload_sha256": "dff1e5a4c90a3a2df1f94095865c5b021adc713d0e048593924d0cdd4d088548",
+      "normalized_text_delta": [
+        "@@ -19,4 +19,4 @@",
+        "-- Spec: externally recorded `requirement_lint` at `approved`. Native Spec",
+        "-  Validation history is read through the Validation surface.",
+        "+- Spec: externally recorded `requirement_lint` in `review` or `approved`. Read",
+        "+  native Spec Validation history through the Validation surface.",
+        "@@ -55,4 +55,4 @@",
+        "-An Ideation accepts this write only in `evaluating`; a Refinement accepts it",
+        "-only in `approved`. Perform clarification and semantic edits earlier, then use",
+        "+An Ideation accepts this write in `evaluating`. A Refinement accepts it in",
+        "+`review` or `approved`. Perform clarification and semantic edits earlier, then use",
+        "@@ -157,4 +157,5 @@",
+        "-agent for the current Spec edition. The Spec must be `approved`; Pulse Core and",
+        "-Community do not inspect a local repository or run an internal analyzer.",
+        "+agent for the current Spec edition. The Spec can be in `review` or `approved`.",
+        "+Repository inspection and lint analysis run exclusively in the external",
+        "+agent. Pulse validates and records the submitted assessment.",
+        "@@ -190,6 +191,7 @@",
+        "-Read the approved Spec's edition-pinned Requirement Lint anchors, ruleset",
+        "-identity, and submission fence. This tool never analyzes repository content",
+        "-and never opens a writable unit of work. After a Current result exists, its",
+        "-ruleset remains pinned until the Spec returns to Draft.",
+        "+Read the edition-pinned Requirement Lint anchors, ruleset identity, and",
+        "+submission fence for a Spec in `review` or `approved`. This tool reads stored",
+        "+projection data without analyzing repository content or opening a writable unit",
+        "+of work. After a Current result exists, its ruleset remains pinned until the",
+        "+Spec returns to Draft."
+      ],
+      "native_uri": "okto-pulse://reference/tool-docs/quality",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/workflows/cards.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "cf128788403002926426a05ba7910ef67ff691db",
+      "candidate_blob": "f0a60089ecc61dfd011066ffd8fb896ce411bd2f",
+      "candidate_path": "src/core/mcp/resources/workflows/cards.md",
+      "wheel_member": "core/mcp/resources/workflows/cards.md",
+      "payload_sha256": "86fcc36bdaded5f8e20c5e03983e781c5f0821ab3446c3365e3e2b6d5a767656",
+      "normalized_text_delta": [
+        "@@ -303,5 +303,5 @@",
+        "-## 2.11 Task Validation Workflow — Independent Quality Checkpoint",
+        "-",
+        "-When the **Task Validation Gate** is enabled, cards must pass through an independent validation before moving to `done`.",
+        "+## 2.11 Task Validation Workflow — Quality Checkpoint",
+        "+",
+        "+When the **Task Validation Gate** is enabled, cards must satisfy the configured validation before moving to `done`. The implementor can also submit the validation.",
+        "@@ -382,3 +382,3 @@",
+        "-freshness checks and independent review remain mandatory. Lost responses use",
+        "+freshness checks and applicable validation gates still apply. Lost responses use",
+        "@@ -454,3 +454,3 @@",
+        "-3. Analyze the work — review implementation against card description and spec requirements. When `reviewer_separation.mode=\"enforce\"` and `allowed=false`, hand the validation to an independent principal instead of retrying.",
+        "+3. Analyze the work against the card description and Spec requirements. The current agent can submit the validation. The recorded reviewer decision identifies any creator, assignee, or executor conflicts.",
+        "@@ -468,3 +468,3 @@",
+        "-| `enforce` | Creator, assignee, or executor conflicts fail closed with `reviewer_separation_required` and remediation `request_independent_task_validator`. No validation or status change is persisted. |",
+        "+| `enforce` | A stored legacy setting resolves to `warn` with `source=\"legacy_board_settings\"`. |",
+        "@@ -472,3 +472,3 @@",
+        "-New boards (including the no-active-template fallback) and new default-board template versions materialize `enforce` unless `warn`/`off` is explicitly selected. An omitted setting uses `enforce` with `source=\"board_default\"`. Invalid policy values are refused. Community bootstrap Boards explicitly select `off`.",
+        "+New boards and default-board template versions default to `warn`. A board without a stored setting uses `warn` with `source=\"board_default\"`. Invalid policy values and malformed executor history are refused. The Lite example board explicitly selects `off`."
+      ],
+      "native_uri": "okto-pulse://workflows/cards",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md": {
+      "authority": "M08/R02",
+      "baseline_blob": "84f05d4acba8cf92114f29c8be19986cbed5ba1b",
+      "candidate_blob": "0fcf8f50ca92a5593a67387d94f491b0d2c7a3fb",
+      "candidate_path": "src/core/mcp/resources/workflows/preflight.md",
+      "wheel_member": "core/mcp/resources/workflows/preflight.md",
+      "payload_sha256": "ee62b1368669aa9cc79b355e63c78cc51b9a6e7a72a6e9fdbb54e11d71f2de83",
+      "normalized_text_delta": [
+        "@@ -17,3 +17,3 @@",
+        "-| Validate/complete | Full gate context; current evidence/head/binding; independent reviewer where required | Submit the type-specific gate; re-read status and blockers | An accepted submission is not automatically an approved delivery |",
+        "+| Validate/complete | Full gate context, current evidence/head/binding and reviewer attribution | Submit the type-specific gate; re-read status and blockers | An accepted submission is not automatically an approved delivery |"
+      ],
+      "native_uri": "okto-pulse://workflows/preflight",
+      "installed_loader_matches": true
+    },
+    "files:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "baseline_blob": "ac0f0197c06434a4a851b429d0fd1f6586baa803",
+      "candidate_blob": "b4cc5dd3c85dd90ee5d5364bca48fcdd50451aef",
+      "candidate_path": "src/core/mcp/resources/workflows/refinements.md",
+      "wheel_member": "core/mcp/resources/workflows/refinements.md",
+      "payload_sha256": "f3062862ede203e9a6aebb1eecae071e3acd7d2dc65d0076a4925af122cb6b2f",
+      "normalized_text_delta": [
+        "@@ -44,4 +44,4 @@",
+        "-general prose judgment. It is written only in `approved` and gates",
+        "-`approved → done` when the board enables",
+        "+general prose judgment. Record it in `review` or `approved`. It gates",
+        "+completion from either state when the board enables",
+        "@@ -53,3 +53,3 @@",
+        "-   Q&A in `draft`; resolve review feedback before returning to `approved`.",
+        "+   Q&A in `draft`. Resolve review feedback before completing the assessment."
+      ],
+      "native_uri": "okto-pulse://workflows/refinements",
+      "installed_loader_matches": true
+    },
+    "files:community:docs/READINESS_PERSISTED_UPGRADE_PLAN.md": {
+      "baseline_blob": "ba055d7257c0dc53542d32ed1739be2f49a9323f",
+      "candidate_blob": "583e1501c5cf3d485607de3bda98e155d8abd790",
+      "candidate_path": "docs/READINESS_PERSISTED_UPGRADE_PLAN.md",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          36,
+          1,
+          36,
+          1
+        ]
+      ],
+      "verified_behavior": "The isolated predecessor exercise refused schema 405 with the retained Community wheel and Core 0.4.2. Both temporary upgrade and backup checks passed.",
+      "evidence": [
+        "inventory/r5-readiness-scenario-verification.json"
+      ],
+      "authority": "M01/M12"
+    },
+    "files:community:scripts/benchmark_readiness_fixture.py": {
+      "baseline_blob": "30d7a46f399516ed985311d20155a1266134c9b3",
+      "candidate_blob": "66e521eccb023fde40f08c879330d344af7cffee",
+      "candidate_path": "scripts/benchmark_readiness_fixture.py",
+      "normalized_delta_hunks": [],
+      "verified_behavior": "A fresh two-Spec fixture completed initial projection and both read modes.",
+      "evidence": [
+        "benchmark"
+      ],
+      "authority": "M01/K17"
+    },
+    "files:community:scripts/stress_readiness_fixture.py": {
+      "baseline_blob": "9eb5e0787a7cff049387940e92c181fc91ec1f04",
+      "candidate_blob": "2a3610830b1e46e06c35cdb041fc80dc5ec71cf8",
+      "candidate_path": "scripts/stress_readiness_fixture.py",
+      "normalized_delta_hunks": [],
+      "verified_behavior": "The persisted REST fixture returned ten current reads with zero errors and passed post-load parity across both scopes.",
+      "evidence": [
+        "stress"
+      ],
+      "authority": "M01/K17"
+    },
+    "files:community:scripts/check_readiness_rollback.py": {
+      "baseline_blob": "93ab5e04bf9be267f654199b03b47fa3f7695b9c",
+      "candidate_blob": "dd53e7fd93b847cc32e10ebcd4ff0e5e43d0973c",
+      "candidate_path": "scripts/check_readiness_rollback.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          15,
+          3,
+          15,
+          2
+        ]
+      ],
+      "verified_behavior": "The native test invoked the rollback command and checked refusal after source writes or revision advance.",
+      "evidence": [
+        "community-contracts"
+      ],
+      "authority": "M01/K17"
+    },
+    "files:community:scripts/verify_readiness_previous_binary.py": {
+      "baseline_blob": "74baae6054de57612434adb2dd5c5430fff3dc42",
+      "candidate_blob": "25b399998096148af3531b2a8b95e2f304d8896b",
+      "candidate_path": "scripts/verify_readiness_previous_binary.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          21,
+          3,
+          21,
+          2
+        ],
+        [
+          "insert",
+          31,
+          0,
+          30,
+          1
+        ],
+        [
+          "replace",
+          36,
+          2,
+          36,
+          2
+        ],
+        [
+          "replace",
+          41,
+          1,
+          41,
+          1
+        ],
+        [
+          "insert",
+          52,
+          0,
+          52,
+          1
+        ],
+        [
+          "insert",
+          93,
+          0,
+          94,
+          1
+        ]
+      ],
+      "verified_behavior": "The historical Community binary rejected the upgraded disposable copy before changing its SQLite bytes or auxiliary files.",
+      "evidence": [
+        "predecessor-replay"
+      ],
+      "authority": "M01/M12"
+    },
+    "files:community:tests/local_readiness_previous_binary.py": {
+      "baseline_blob": "a0d6cc60cedc99085eb28c84735a7fe3d0cd5a00",
+      "candidate_blob": "31bee867433507ef3d280762d74f67ea082915e2",
+      "candidate_path": "tests/local_readiness_previous_binary.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          26,
+          0,
+          26,
+          1
+        ]
+      ],
+      "verified_behavior": "The opt-in pinned test checked the SHA of the retained historical Community wheel and exercised Core 0.4.2.",
+      "evidence": [
+        "predecessor-replay"
+      ],
+      "authority": "M01/M12"
+    },
+    "files:community:frontend/package.json": {
+      "baseline_blob": "700a6d190ba749a4fea3c2110a88feca5dba30d8",
+      "candidate_blob": "0b89b7f6721b0e0ee011ca10c10095c60ec3ced8",
+      "candidate_path": "frontend/package.json",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          8,
+          2,
+          8,
+          3
+        ],
+        [
+          "insert",
+          13,
+          0,
+          14,
+          1
+        ]
+      ],
+      "verified_behavior": "The unchanged build script configuration matches the previous full build. The current parser and preview bundles regenerated byte-for-byte in verify mode.",
+      "evidence": [
+        "mermaid_assets",
+        "inventory/r5-current-embedded-frontend-verification.json"
+      ],
+      "authority": "M01/R07/A1-10"
+    },
+    "files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts": {
+      "baseline_blob": "5e4dc0dc722cfdb7a8e2dea581258c56da22110d",
+      "candidate_blob": "cc6e419ac2d99cc36a821a3e43f36096df6f751a",
+      "candidate_path": "frontend/tests/e2e/lineage-without-sprints.spec.ts",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          5,
+          1,
+          5,
+          1
+        ],
+        [
+          "insert",
+          31,
+          0,
+          31,
+          12
+        ],
+        [
+          "insert",
+          76,
+          0,
+          88,
+          1
+        ],
+        [
+          "insert",
+          92,
+          0,
+          105,
+          1
+        ]
+      ],
+      "verified_behavior": "Chromium read the graph from the packaged frontend, followed the Spec-to-Task edge and opened task details under the recorded mock transport.",
+      "evidence": [
+        "lineage_browser"
+      ],
+      "authority": "K03/K04/K17/A1-11"
+    },
+    "files:community:tests/conftest.py": {
+      "baseline_blob": "baa45f0cbce4c2304cd07b359420d006fa3845e0",
+      "candidate_blob": "98d4c2a44fe12a5692ada79a6aaf1bf12d09a3b2",
+      "candidate_path": "tests/conftest.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          18,
+          3,
+          18,
+          1
+        ]
+      ],
+      "verified_behavior": "Community tests exercised the unified repository paths and normal composition/teardown in separate source runs.",
+      "evidence": [
+        "community-contracts"
+      ],
+      "authority": "M01/K17"
+    },
+    "files:community:tests/repo_layout.py": {
+      "baseline_blob": "dc4a48b3c507a1db6de2c8b40db7eafb88a07775",
+      "candidate_blob": "72ec0667fa284cabd405876667566762a8a2a77b",
+      "candidate_path": "tests/repo_layout.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          24,
+          0,
+          24,
+          1
+        ],
+        [
+          "replace",
+          35,
+          3,
+          36,
+          2
+        ]
+      ],
+      "verified_behavior": "The helper resolved the unified default and honored the explicit historical Core source archive.",
+      "evidence": [
+        "repository_layout"
+      ],
+      "authority": "M01/K17"
+    },
+    "files:community:tests/fixtures/guideline_revision_editor_contract.json": {
+      "baseline_blob": "c9a5ea66320d14e8436c5efa595ecffcb2954857",
+      "candidate_blob": "aa8338f6971801e9365e0ec45e3e69fc86f239db",
+      "candidate_path": "tests/fixtures/guideline_revision_editor_contract.json",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          6,
+          15,
+          6,
+          1
+        ]
+      ],
+      "verified_behavior": "The exact fixture passed the native REST contract assertion and all seven editor cases in Vitest.",
+      "evidence": [
+        "community-contracts",
+        "guideline_editor"
+      ],
+      "authority": "A1-13"
+    },
+    "architecture:community:src/okto_pulse/community/api/analytics_transport.py": {
+      "baseline_blob": "2c41624500a68fff860df52101e26d0b228961bf",
+      "candidate_blob": "a79ec31a066b6ef3b930622a160e26b0cf2db6e7",
+      "candidate_path": "src/pulse_lite/api/analytics_transport.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          185,
+          0,
+          185,
+          2
+        ]
+      ],
+      "verified_behavior": "Coverage responses preserve current decision proof references and decisions keep their native coverage semantics.",
+      "passing_cases": [
+        "test_decisions_use_effective_adherence_without_task_credit_or_skip",
+        "test_board_decision_coverage_preserves_current_proof_and_legacy_skip"
+      ],
+      "existing_evidence": [
+        "inventory/r5-decision-coverage-transport-verification.json"
+      ],
+      "authority": "M10/K17"
+    },
+    "architecture:core:src/okto_pulse/core/application/use_cases/admin_catalog.py": {
+      "baseline_blob": "7f878d29c1c5c9411b128030b05cdf2c188b68da",
+      "candidate_blob": "6685412d95af867a5b95712e20508714f23cba8d",
+      "candidate_path": "src/core/application/use_cases/admin_catalog.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          922,
+          1,
+          922,
+          2
+        ],
+        [
+          "replace",
+          931,
+          1,
+          932,
+          1
+        ],
+        [
+          "replace",
+          945,
+          1,
+          946,
+          3
+        ],
+        [
+          "replace",
+          948,
+          1,
+          951,
+          2
+        ],
+        [
+          "replace",
+          954,
+          1,
+          958,
+          2
+        ],
+        [
+          "replace",
+          974,
+          1,
+          979,
+          1
+        ]
+      ],
+      "verified_behavior": "The scoped design-system binding and unlink preserve authorized board state and reject incomplete project mutations before commit.",
+      "passing_cases": [
+        "test_project_save_is_atomic_and_shares_native_board_state",
+        "test_board_design_system_reads_allow_viewer_and_writes_require_editor"
+      ],
+      "existing_evidence": [
+        "inventory/r5-delivery-and-board-qualification.json"
+      ],
+      "authority": "M02/M09/R08/K08/K15"
+    },
+    "architecture:core:src/okto_pulse/core/application/service_catalog.py": {
+      "baseline_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+      "candidate_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+      "candidate_path": "src/core/application/service_catalog.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          1142,
+          0,
+          1142,
+          1
+        ],
+        [
+          "insert",
+          1158,
+          0,
+          1159,
+          1
+        ]
+      ],
+      "verified_behavior": "The propagation service passes the native knowledge selector from Spec authoring and the source port preserves its optional argument.",
+      "passing_cases": [
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "test_native_resource_readiness_matches_public_promotions"
+      ],
+      "existing_evidence": [],
+      "authority": "M02/M03/K09"
+    },
+    "files:core:src/okto_pulse/core/application/service_catalog.py": {
+      "baseline_blob": "c1f83409eb183b7ec21251742ff2fdf04a93691f",
+      "candidate_blob": "78401e620d9d579076b3bed3f90e53a2d171d00c",
+      "candidate_path": "src/core/application/service_catalog.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          1142,
+          0,
+          1142,
+          1
+        ],
+        [
+          "insert",
+          1158,
+          0,
+          1159,
+          1
+        ]
+      ],
+      "verified_behavior": "The propagation service passes the native knowledge selector from Spec authoring and the source port preserves its optional argument.",
+      "passing_cases": [
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "test_native_resource_readiness_matches_public_promotions"
+      ],
+      "existing_evidence": [],
+      "authority": "M02/M03/K09"
+    },
+    "architecture:core:src/okto_pulse/core/ports/application_services.py": {
+      "baseline_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb",
+      "candidate_blob": "ab9ac921ffe336542d85c1d5e7ad73083dd7ff1c",
+      "candidate_path": "src/core/ports/application_services.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          308,
+          0,
+          308,
+          1
+        ]
+      ],
+      "verified_behavior": "The propagation service passes the native knowledge selector from Spec authoring and the source port preserves its optional argument.",
+      "passing_cases": [
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "test_native_resource_readiness_matches_public_promotions"
+      ],
+      "existing_evidence": [],
+      "authority": "M02/M03/K09"
+    },
+    "files:core:src/okto_pulse/core/ports/application_services.py": {
+      "baseline_blob": "a45bf412b8cbd959760b92567a7cb79b27f5b8cb",
+      "candidate_blob": "ab9ac921ffe336542d85c1d5e7ad73083dd7ff1c",
+      "candidate_path": "src/core/ports/application_services.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          308,
+          0,
+          308,
+          1
+        ]
+      ],
+      "verified_behavior": "The propagation service passes the native knowledge selector from Spec authoring and the source port preserves its optional argument.",
+      "passing_cases": [
+        "test_spec_save_preserves_native_authoring_and_snapshot_fences",
+        "test_native_resource_readiness_matches_public_promotions"
+      ],
+      "existing_evidence": [],
+      "authority": "M02/M03/K09"
+    },
+    "architecture:community:src/okto_pulse/community/api/router.py": {
+      "baseline_blob": "b3d3a95aa7ff3d0f8592068e9107d525975408be",
+      "candidate_blob": "07fd8fbbace9c1d04c2b59158df38075dc931b58",
+      "candidate_path": "src/pulse_lite/api/router.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          5,
+          0,
+          5,
+          1
+        ],
+        [
+          "insert",
+          30,
+          0,
+          31,
+          2
+        ],
+        [
+          "insert",
+          48,
+          0,
+          51,
+          1
+        ],
+        [
+          "insert",
+          68,
+          0,
+          72,
+          1
+        ],
+        [
+          "insert",
+          104,
+          0,
+          109,
+          1
+        ],
+        [
+          "insert",
+          107,
+          0,
+          113,
+          2
+        ],
+        [
+          "insert",
+          118,
+          0,
+          126,
+          1
+        ],
+        [
+          "insert",
+          128,
+          0,
+          137,
+          1
+        ]
+      ],
+      "verified_behavior": "Every method/path from the five retained router additions is visible in the exact installed OpenAPI.",
+      "installed_route_contract": {
+        "groups": {
+          "board_activity": [
+            "GET /api/v1/boards/{board_id}/activity"
+          ],
+          "kg_agent_workflows": [
+            "POST /api/v1/kg/boards/{board_id}/query/natural",
+            "POST /api/v1/kg/boards/{board_id}/query/cypher",
+            "POST /api/v1/kg/query/global",
+            "GET /api/v1/kg/boards/{board_id}/export/jsonld",
+            "GET /api/v1/kg/boards/{board_id}/related-context",
+            "POST /api/v1/kg/boards/{board_id}/query/reflective",
+            "GET /api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate",
+            "GET /api/v1/kg/boards/{board_id}/cognitive-pending/items",
+            "PATCH /api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
+          ],
+          "kg_consolidation": [
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges",
+            "GET /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort"
+          ],
+          "resource_actions": [
+            "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations",
+            "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+            "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+          ],
+          "scope_progress": [
+            "GET /api/v1/boards/{board_id}/scope-progress",
+            "GET /api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
+          ]
+        },
+        "operations": 22
+      },
+      "authority": "M05/A1-05/M02/R08/K09/K17/A1-09"
+    },
+    "files:community:src/okto_pulse/community/api/router.py": {
+      "baseline_blob": "b3d3a95aa7ff3d0f8592068e9107d525975408be",
+      "candidate_blob": "07fd8fbbace9c1d04c2b59158df38075dc931b58",
+      "candidate_path": "src/pulse_lite/api/router.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          5,
+          0,
+          5,
+          1
+        ],
+        [
+          "insert",
+          30,
+          0,
+          31,
+          2
+        ],
+        [
+          "insert",
+          48,
+          0,
+          51,
+          1
+        ],
+        [
+          "insert",
+          68,
+          0,
+          72,
+          1
+        ],
+        [
+          "insert",
+          104,
+          0,
+          109,
+          1
+        ],
+        [
+          "insert",
+          107,
+          0,
+          113,
+          2
+        ],
+        [
+          "insert",
+          118,
+          0,
+          126,
+          1
+        ],
+        [
+          "insert",
+          128,
+          0,
+          137,
+          1
+        ]
+      ],
+      "verified_behavior": "Every method/path from the five retained router additions is visible in the exact installed OpenAPI.",
+      "installed_route_contract": {
+        "groups": {
+          "board_activity": [
+            "GET /api/v1/boards/{board_id}/activity"
+          ],
+          "kg_agent_workflows": [
+            "POST /api/v1/kg/boards/{board_id}/query/natural",
+            "POST /api/v1/kg/boards/{board_id}/query/cypher",
+            "POST /api/v1/kg/query/global",
+            "GET /api/v1/kg/boards/{board_id}/export/jsonld",
+            "GET /api/v1/kg/boards/{board_id}/related-context",
+            "POST /api/v1/kg/boards/{board_id}/query/reflective",
+            "GET /api/v1/kg/boards/{board_id}/cognitive-readiness/evaluate",
+            "GET /api/v1/kg/boards/{board_id}/cognitive-pending/items",
+            "PATCH /api/v1/kg/boards/{board_id}/cognitive-pending/generations/{kg_generation_id}/items/{item_id}"
+          ],
+          "kg_consolidation": [
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/edges",
+            "GET /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/nodes/{candidate_id}/similar",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/reconciliation",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/commit",
+            "POST /api/v1/kg/boards/{board_id}/consolidation/sessions/{session_id}/abort"
+          ],
+          "resource_actions": [
+            "POST /api/v1/boards/{board_id}/{entity_type}/{entity_id}/screen-mockups/{screen_id}/annotations",
+            "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-mockups",
+            "POST /api/v1/boards/{board_id}/specs/{spec_id}/cards/{card_id}/copy-answered-qa"
+          ],
+          "scope_progress": [
+            "GET /api/v1/boards/{board_id}/scope-progress",
+            "GET /api/v1/boards/{board_id}/specs/{spec_id}/scope-progress"
+          ]
+        },
+        "operations": 22
+      },
+      "authority": "M05/A1-05/M02/R08/K09/K17/A1-09"
+    },
+    "architecture:core:src/okto_pulse/core/kg/primitives.py": {
+      "baseline_blob": "ca0d724175d1a5ca82fd9e36ec61405c7ace217e",
+      "candidate_blob": "7c0455095d891677fe025f881924bd2c6bb43fd9",
+      "candidate_path": "src/core/kg/primitives.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          451,
+          0,
+          451,
+          1
+        ],
+        [
+          "replace",
+          454,
+          1,
+          455,
+          1
+        ]
+      ],
+      "verified_behavior": "Consolidation rejects cross-board session reuse and preserves atomic commit and rollback through both transports.",
+      "passing_cases": [
+        "test_rest_consolidation_session_persists_and_hides_foreign_sessions",
+        "test_mcp_relational_commit_failure_compensates_graph_before_returning"
+      ],
+      "existing_evidence": [
+        "inventory/r5-consolidation-field-parity.json"
+      ],
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "files:core:src/okto_pulse/core/kg/primitives.py": {
+      "baseline_blob": "ca0d724175d1a5ca82fd9e36ec61405c7ace217e",
+      "candidate_blob": "7c0455095d891677fe025f881924bd2c6bb43fd9",
+      "candidate_path": "src/core/kg/primitives.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          451,
+          0,
+          451,
+          1
+        ],
+        [
+          "replace",
+          454,
+          1,
+          455,
+          1
+        ]
+      ],
+      "verified_behavior": "Consolidation rejects cross-board session reuse and preserves atomic commit and rollback through both transports.",
+      "passing_cases": [
+        "test_rest_consolidation_session_persists_and_hides_foreign_sessions",
+        "test_mcp_relational_commit_failure_compensates_graph_before_returning"
+      ],
+      "existing_evidence": [
+        "inventory/r5-consolidation-field-parity.json"
+      ],
+      "authority": "M01/M02/M11/R08/K15/K17"
+    },
+    "architecture:core:src/okto_pulse/core/kg/rebuild_audit.py": {
+      "baseline_blob": "594995ae05bb720b526c695bb8fe92e06623918e",
+      "candidate_blob": "cfb5110ba8e3ed2a66c37bcc75a64e7b9d839e29",
+      "candidate_path": "src/core/kg/rebuild_audit.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          1479,
+          0,
+          1479,
+          1
+        ]
+      ],
+      "verified_behavior": "The REST cognitive update shares native validation, refuses unsafe content and preserves the protected hold and unchanged ledger on refusal.",
+      "passing_cases": [
+        "test_cognitive_pending_rest_matches_native_validation_and_persists_one_item"
+      ],
+      "existing_evidence": [
+        "inventory/r5-kg-cognitive-field-parity.json"
+      ],
+      "authority": "M11/R08/K15"
+    },
+    "architecture:core:src/okto_pulse/core/models/schemas.py": {
+      "baseline_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "candidate_blob": "ef551e7d1da160296e43aff65dd7cdbd5a512aa1",
+      "candidate_path": "src/core/models/schemas.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          3575,
+          1,
+          3575,
+          1
+        ],
+        [
+          "replace",
+          3579,
+          1,
+          3579,
+          1
+        ],
+        [
+          "replace",
+          3583,
+          1,
+          3583,
+          1
+        ],
+        [
+          "replace",
+          4166,
+          1,
+          4166,
+          1
+        ],
+        [
+          "replace",
+          4481,
+          3,
+          4481,
+          3
+        ],
+        [
+          "replace",
+          4487,
+          2,
+          4487,
+          2
+        ]
+      ],
+      "verified_behavior": "The retained models support review-stage assessments, advisory reviewer attribution, and same-actor answers with their stored metadata preserved.",
+      "passing_cases": [
+        "test_requirement_lint_keeps_native_scale_receipt_and_replay",
+        "test_same_actor_can_validate_with_original_attribution",
+        "test_existing_self_answering_setting_is_retained_and_admission_is_permitted"
+      ],
+      "existing_evidence": [
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ],
+      "authority": "M03/M08/R01/R02/A1-06"
+    },
+    "files:core:src/okto_pulse/core/models/schemas.py": {
+      "baseline_blob": "9d16c3c16dc36f6626902618a2f4cfb810aa8628",
+      "candidate_blob": "ef551e7d1da160296e43aff65dd7cdbd5a512aa1",
+      "candidate_path": "src/core/models/schemas.py",
+      "normalized_delta_hunks": [
+        [
+          "replace",
+          3575,
+          1,
+          3575,
+          1
+        ],
+        [
+          "replace",
+          3579,
+          1,
+          3579,
+          1
+        ],
+        [
+          "replace",
+          3583,
+          1,
+          3583,
+          1
+        ],
+        [
+          "replace",
+          4166,
+          1,
+          4166,
+          1
+        ],
+        [
+          "replace",
+          4481,
+          3,
+          4481,
+          3
+        ],
+        [
+          "replace",
+          4487,
+          2,
+          4487,
+          2
+        ]
+      ],
+      "verified_behavior": "The retained models support review-stage assessments, advisory reviewer attribution, and same-actor answers with their stored metadata preserved.",
+      "passing_cases": [
+        "test_requirement_lint_keeps_native_scale_receipt_and_replay",
+        "test_same_actor_can_validate_with_original_attribution",
+        "test_existing_self_answering_setting_is_retained_and_admission_is_permitted"
+      ],
+      "existing_evidence": [
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-native-gate-outcomes-verification.json"
+      ],
+      "authority": "M03/M08/R01/R02/A1-06"
+    },
+    "files:core:tests/repository_checkout_testing.py": {
+      "baseline_blob": "f1168f5fd4a7f3a3b15d7a87ce4ce69ef1ce0102",
+      "candidate_blob": "08ebf7677b461553003542d4b259164fbdd810f0",
+      "candidate_path": "upstream/core/tests/repository_checkout_testing.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          8,
+          0,
+          8,
+          1
+        ],
+        [
+          "replace",
+          22,
+          1,
+          23,
+          1
+        ],
+        [
+          "replace",
+          25,
+          1,
+          26,
+          7
+        ]
+      ],
+      "verified_behavior": "The Core helper resolved both packages in the unified checkout.",
+      "probe": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/core-checkout-helper.json",
+        "sha256": "c9db4b6945b8e658b423515592944d9b5e0ffc2c9828a3b5866a13cb758438bc"
+      },
+      "authority": "M01/R07"
+    },
+    "files:core:tests/sqlalchemy_application_persistence.py": {
+      "baseline_blob": "9fc2d0e9332ceb677bc650bf89ede27401546206",
+      "candidate_blob": "93d1489c4740d766ce245241fa3f924ebdde482c",
+      "candidate_path": "upstream/core/tests/sqlalchemy_application_persistence.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          250,
+          0,
+          250,
+          2
+        ]
+      ],
+      "verified_behavior": "The SQLite fixture performs case-insensitive matching and treats percent and underscore literally.",
+      "probe": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/sqlalchemy-fixture-filter.json",
+        "sha256": "a05e85ccbcd0dfaa6e088fbc85bcfbaa4fd31036a405c0c40854f1005f7449cb"
+      },
+      "authority": "M01/M02/M14/R08/K17"
+    },
+    "files:core:tests/r2_scenario_helpers.py": {
+      "baseline_blob": "210a6f565d8c249af1173b341bccbafa2d2b294b",
+      "candidate_blob": "b9cc1f362a3ed0e8c9e397bcd65b482388bfef8f",
+      "candidate_path": "upstream/core/tests/r2_scenario_helpers.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          41,
+          0,
+          41,
+          1
+        ],
+        [
+          "insert",
+          84,
+          0,
+          85,
+          10
+        ],
+        [
+          "replace",
+          90,
+          2,
+          101,
+          1
+        ],
+        [
+          "insert",
+          96,
+          0,
+          106,
+          1
+        ],
+        [
+          "replace",
+          100,
+          2,
+          111,
+          2
+        ]
+      ],
+      "verified_behavior": "Canonicalized Spec requirements are seeded through the relocated R2 helpers; the sweep and rebuild cases passed.",
+      "evidence": [
+        "r2-retained-fixtures"
+      ],
+      "authority": "M01/K15/K17"
+    },
+    "architecture:core:src/okto_pulse/core/services/main.py": {
+      "baseline_blob": "8d0ba3faed22c88c4dc6edf3b1c8ef4e00599076",
+      "candidate_blob": "1e909ced5b701ed47f7a0e43a06b22284682d4e9",
+      "candidate_path": "src/core/services/main.py",
+      "normalized_delta_hunks": [
+        [
+          "insert",
+          6,
+          0,
+          6,
+          1
+        ],
+        [
+          "insert",
+          103,
+          0,
+          104,
+          1
+        ],
+        [
+          "insert",
+          169,
+          0,
+          171,
+          1
+        ],
+        [
+          "insert",
+          221,
+          0,
+          224,
+          1
+        ],
+        [
+          "replace",
+          226,
+          1,
+          230,
+          1
+        ],
+        [
+          "replace",
+          1571,
+          1,
+          1575,
+          1
+        ],
+        [
+          "replace",
+          1575,
+          12,
+          1579,
+          9
+        ],
+        [
+          "insert",
+          1588,
+          0,
+          1589,
+          1
+        ],
+        [
+          "insert",
+          1603,
+          0,
+          1605,
+          1
+        ],
+        [
+          "replace",
+          1650,
+          1,
+          1653,
+          1
+        ],
+        [
+          "insert",
+          1988,
+          0,
+          1991,
+          19
+        ],
+        [
+          "insert",
+          2018,
+          0,
+          2040,
+          17
+        ],
+        [
+          "replace",
+          2649,
+          1,
+          2688,
+          3
+        ],
+        [
+          "insert",
+          2673,
+          0,
+          2714,
+          1
+        ],
+        [
+          "replace",
+          2675,
+          1,
+          2717,
+          1
+        ],
+        [
+          "replace",
+          2685,
+          1,
+          2727,
+          1
+        ],
+        [
+          "replace",
+          2695,
+          1,
+          2737,
+          1
+        ],
+        [
+          "replace",
+          2708,
+          1,
+          2750,
+          1
+        ],
+        [
+          "insert",
+          2723,
+          0,
+          2765,
+          2
+        ],
+        [
+          "insert",
+          2753,
+          0,
+          2797,
+          1
+        ],
+        [
+          "replace",
+          2778,
+          1,
+          2823,
+          1
+        ],
+        [
+          "insert",
+          2806,
+          0,
+          2851,
+          1
+        ],
+        [
+          "replace",
+          2827,
+          1,
+          2873,
+          1
+        ],
+        [
+          "insert",
+          2934,
+          0,
+          2980,
+          2
+        ],
+        [
+          "replace",
+          2936,
+          1,
+          2984,
+          2
+        ],
+        [
+          "replace",
+          3002,
+          1,
+          3051,
+          1
+        ],
+        [
+          "replace",
+          3018,
+          1,
+          3067,
+          1
+        ],
+        [
+          "insert",
+          4334,
+          0,
+          4383,
+          18
+        ],
+        [
+          "delete",
+          4351,
+          2,
+          4418,
+          0
+        ],
+        [
+          "replace",
+          4365,
+          1,
+          4430,
+          1
+        ],
+        [
+          "insert",
+          4387,
+          0,
+          4452,
+          2
+        ],
+        [
+          "replace",
+          4390,
+          2,
+          4457,
+          2
+        ],
+        [
+          "replace",
+          5408,
+          1,
+          5475,
+          1
+        ],
+        [
+          "replace",
+          5412,
+          1,
+          5479,
+          1
+        ],
+        [
+          "replace",
+          5435,
+          1,
+          5502,
+          1
+        ],
+        [
+          "replace",
+          5737,
+          1,
+          5804,
+          1
+        ],
+        [
+          "replace",
+          5748,
+          14,
+          5815,
+          12
+        ],
+        [
+          "replace",
+          5763,
+          24,
+          5828,
+          17
+        ],
+        [
+          "replace",
+          5792,
+          1,
+          5850,
+          1
+        ],
+        [
+          "replace",
+          5794,
+          3,
+          5852,
+          1
+        ],
+        [
+          "insert",
+          6193,
+          0,
+          6249,
+          5
+        ],
+        [
+          "replace",
+          6366,
+          3,
+          6427,
+          6
+        ],
+        [
+          "insert",
+          6380,
+          0,
+          6444,
+          1
+        ],
+        [
+          "delete",
+          6580,
+          1,
+          6645,
+          0
+        ],
+        [
+          "replace",
+          6589,
+          1,
+          6653,
+          1
+        ],
+        [
+          "replace",
+          6592,
+          1,
+          6656,
+          4
+        ],
+        [
+          "replace",
+          6627,
+          11,
+          6694,
+          1
+        ],
+        [
+          "replace",
+          6658,
+          10,
+          6715,
+          2
+        ],
+        [
+          "insert",
+          7040,
+          0,
+          7089,
+          11
+        ],
+        [
+          "replace",
+          7043,
+          1,
+          7103,
+          1
+        ],
+        [
+          "insert",
+          8159,
+          0,
+          8219,
+          1
+        ],
+        [
+          "insert",
+          8171,
+          0,
+          8232,
+          1
+        ],
+        [
+          "insert",
+          9703,
+          0,
+          9765,
+          1
+        ],
+        [
+          "replace",
+          9845,
+          1,
+          9908,
+          2
+        ],
+        [
+          "insert",
+          9868,
+          0,
+          9932,
+          31
+        ],
+        [
+          "replace",
+          9892,
+          15,
+          9987,
+          1
+        ],
+        [
+          "replace",
+          9922,
+          6,
+          10003,
+          2
+        ],
+        [
+          "insert",
+          10133,
+          0,
+          10210,
+          13
+        ],
+        [
+          "insert",
+          10365,
+          0,
+          10455,
+          4
+        ],
+        [
+          "replace",
+          10373,
+          3,
+          10467,
+          3
+        ],
+        [
+          "delete",
+          10394,
+          3,
+          10488,
+          0
+        ],
+        [
+          "replace",
+          10403,
+          1,
+          10494,
+          13
+        ],
+        [
+          "replace",
+          10406,
+          4,
+          10509,
+          5
+        ],
+        [
+          "replace",
+          10429,
+          5,
+          10533,
+          10
+        ],
+        [
+          "insert",
+          10882,
+          0,
+          10991,
+          14
+        ],
+        [
+          "replace",
+          10996,
+          2,
+          11119,
+          3
+        ],
+        [
+          "replace",
+          11000,
+          1,
+          11124,
+          2
+        ],
+        [
+          "insert",
+          11026,
+          0,
+          11151,
+          3
+        ],
+        [
+          "insert",
+          11032,
+          0,
+          11160,
+          16
+        ],
+        [
+          "insert",
+          11065,
+          0,
+          11209,
+          2
+        ],
+        [
+          "insert",
+          11117,
+          0,
+          11263,
+          15
+        ],
+        [
+          "replace",
+          11789,
+          2,
+          11950,
+          6
+        ],
+        [
+          "replace",
+          11799,
+          4,
+          11964,
+          1
+        ],
+        [
+          "insert",
+          11812,
+          0,
+          11974,
+          1
+        ],
+        [
+          "replace",
+          11827,
+          7,
+          11990,
+          4
+        ],
+        [
+          "replace",
+          11867,
+          1,
+          12027,
+          1
+        ],
+        [
+          "delete",
+          11871,
+          2,
+          12031,
+          0
+        ],
+        [
+          "replace",
+          11897,
+          1,
+          12055,
+          3
+        ],
+        [
+          "insert",
+          11908,
+          0,
+          12068,
+          1
+        ],
+        [
+          "insert",
+          11912,
+          0,
+          12073,
+          2
+        ],
+        [
+          "replace",
+          11975,
+          1,
+          12138,
+          5
+        ],
+        [
+          "replace",
+          12307,
+          1,
+          12474,
+          1
+        ],
+        [
+          "replace",
+          12386,
+          1,
+          12553,
+          1
+        ],
+        [
+          "replace",
+          12388,
+          1,
+          12555,
+          1
+        ],
+        [
+          "replace",
+          12973,
+          1,
+          13140,
+          1
+        ],
+        [
+          "replace",
+          12987,
+          1,
+          13154,
+          1
+        ],
+        [
+          "replace",
+          12989,
+          1,
+          13156,
+          1
+        ],
+        [
+          "replace",
+          13958,
+          1,
+          14125,
+          4
+        ],
+        [
+          "replace",
+          14147,
+          4,
+          14317,
+          3
+        ],
+        [
+          "replace",
+          14245,
+          1,
+          14414,
+          2
+        ],
+        [
+          "replace",
+          14257,
+          1,
+          14427,
+          1
+        ],
+        [
+          "replace",
+          14260,
+          1,
+          14430,
+          1
+        ],
+        [
+          "replace",
+          14769,
+          4,
+          14939,
+          3
+        ],
+        [
+          "replace",
+          14978,
+          1,
+          15147,
+          1
+        ],
+        [
+          "replace",
+          16199,
+          4,
+          16368,
+          3
+        ],
+        [
+          "insert",
+          17698,
+          0,
+          17866,
+          1
+        ],
+        [
+          "insert",
+          17739,
+          0,
+          17908,
+          12
+        ],
+        [
+          "insert",
+          17837,
+          0,
+          18018,
+          7
+        ],
+        [
+          "replace",
+          17843,
+          3,
+          18031,
+          1
+        ],
+        [
+          "delete",
+          17849,
+          4,
+          18035,
+          0
+        ],
+        [
+          "insert",
+          17892,
+          0,
+          18074,
+          1
+        ],
+        [
+          "replace",
+          17983,
+          1,
+          18166,
+          3
+        ],
+        [
+          "insert",
+          17990,
+          0,
+          18175,
+          8
+        ],
+        [
+          "replace",
+          18623,
+          1,
+          18816,
+          10
+        ],
+        [
+          "insert",
+          18626,
+          0,
+          18828,
+          1
+        ],
+        [
+          "replace",
+          18814,
+          1,
+          19017,
+          3
+        ],
+        [
+          "insert",
+          18824,
+          0,
+          19029,
+          1
+        ],
+        [
+          "replace",
+          19051,
+          1,
+          19257,
+          1
+        ],
+        [
+          "replace",
+          19096,
+          1,
+          19302,
+          1
+        ],
+        [
+          "replace",
+          19111,
+          2,
+          19317,
+          2
+        ],
+        [
+          "replace",
+          19127,
+          2,
+          19333,
+          2
+        ],
+        [
+          "replace",
+          19143,
+          2,
+          19349,
+          2
+        ],
+        [
+          "replace",
+          19161,
+          2,
+          19367,
+          2
+        ]
+      ],
+      "scope": "Authorized service changes checked against their existing feature-specific tests and published runtime evidence.",
+      "source_history": {
+        "path": "D:/tmp/r5-igr/readiness-release-216d9014/main-service-authorization-history.json",
+        "sha256": "3300e9bf53a9dc35bfa54f7bf1e952afed93033f7befda13c5dda4e80d839093"
+      },
+      "feature_evidence": {
+        "Critical-context denial audit": [
+          "inventory/r5-lite-critical-context-denial-verification.json"
+        ],
+        "Board writes, Checklist bindings and attribution": [
+          "inventory/r5-delivery-and-board-qualification.json",
+          "inventory/r5-checklist-transport-parity.json"
+        ],
+        "Delivery, amendment coverage and scope revisions": [
+          "inventory/r5-native-scenario-scope-progress-verification.json",
+          "inventory/r5-amendment-coverage-verification.json",
+          "inventory/r5-bug-regression-severity-verification.json",
+          "inventory/r5-legacy-scenario-fence-verification.json"
+        ],
+        "Review-stage Spec validation and evaluation": [
+          "inventory/r5-review-validation-and-settings-verification.json",
+          "inventory/r5-spec-evaluation-transport-parity.json"
+        ],
+        "Comment and Story scope, Topics and mentions": [
+          "inventory/r5-topic-discussion-transport-parity.json",
+          "inventory/r5-agent-activity-field-parity.json"
+        ],
+        "Mockup collection ancestry": [
+          "inventory/r5-a1-mockup-ancestry-verification.json"
+        ],
+        "Guideline revisions, adoption and native thresholds": [
+          "inventory/r5-a1-guideline-overrides-verification.json",
+          "inventory/r5-a1-guideline-revision-verification.json"
+        ],
+        "Archive, revert and tree-board scope": [
+          "inventory/r5-native-activity-preservation.json",
+          "inventory/r5-mcp-archive-receipt-verification.json"
+        ]
+      },
+      "authority": "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13"
+    }
+  },
+  "operator_installed_case": {
+    "state": "pending",
+    "operator_source_A_and_B_available": true,
+    "archives_inspected_read_only": 7,
+    "normal_card_state_in_all_reviewed_archives": "done",
+    "read_only_storage_probe": {
+      "archived_card_states": {
+        "done": 7
+      },
+      "opened_read_only": true,
+      "r5_storage_admission": {
+        "schema_fingerprint": 7
+      },
+      "sqlite_user_version": 408
+    },
+    "initial_copy_command_result": "The installed upgrade-copy command refused schema_fingerprint before creating a destination.",
+    "disposable_copy": {
+      "scope": "Only two canonical trigger definitions were aligned, on the SQLite backup. No row was changed in this preparation.",
+      "preflight": {
+        "source_archive_unchanged": true,
+        "canonical_copy_schema_version": 408,
+        "trigger_definitions_aligned": 2,
+        "row_modifications_during_schema_preparation": 0,
+        "operator_card_state": "done",
+        "archived_package_plan_preserved": true
+      },
+      "installed_upgrade_chain": {
+        "passes": [
+          {
+            "target": 409,
+            "preserved_table_count": 168,
+            "source": 408
+          },
+          {
+            "target": 410,
+            "preserved_table_count": 170,
+            "source": 409
+          },
+          {
+            "target": 411,
+            "preserved_table_count": 171,
+            "source": 410
+          }
+        ]
+      },
+      "read_only_current_format_check": {
+        "version": 411,
+        "cards": {
+          "normal": "done",
+          "test": "done"
+        },
+        "bases": {
+          "A": {
+            "target_present": true,
+            "execution_present": true
+          },
+          "B": {
+            "target_present": true,
+            "execution_present": true
+          }
+        },
+        "sqlite_integrity_and_foreign_keys": "passed"
+      }
+    },
+    "required_initial_card_state": "in_progress",
+    "original_config_targets_the_paired_runtime": true,
+    "historical_config_or_database_changes": false
+  },
+  "evidence_gaps": {
+    "before": {
+      "architecture": 9,
+      "files": 32,
+      "test_baseline": 1
+    },
+    "after": {
+      "files": 1,
+      "test_baseline": 1
+    }
+  }
+}

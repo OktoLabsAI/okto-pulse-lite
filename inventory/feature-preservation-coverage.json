@@ -4821,7 +4821,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/analytics_transport.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/architecture.py": {
       "disposition": "MODIFY",
@@ -5118,7 +5120,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/router.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/screen_mockups.py": {
       "disposition": "MODIFY",
@@ -6054,7 +6058,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/service_catalog.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/startup.py": {
       "disposition": "MODIFY",
@@ -6082,7 +6088,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/admin_catalog.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/agent_crud.py": {
       "disposition": "MODIFY",
@@ -8246,7 +8254,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/primitives.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/projection_journal_records.py": {
       "disposition": "MODIFY",
@@ -8418,7 +8428,9 @@
     },
     "architecture:core:src/okto_pulse/core/kg/rebuild_audit.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/kg/rebuild_confirmation.py": {
       "disposition": "MODIFY",
@@ -8951,7 +8963,9 @@
     },
     "architecture:core:src/okto_pulse/core/models/schemas.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/models/spec_coverage_query.py": {
       "disposition": "MODIFY",
@@ -9045,7 +9059,9 @@
     },
     "architecture:core:src/okto_pulse/core/ports/application_services.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/ports/architecture_classification.py": {
       "disposition": "MODIFY",
@@ -10255,7 +10271,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/main.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/missing_link_gate.py": {
       "disposition": "MODIFY",
@@ -30281,7 +30299,9 @@
     },
     "files:community:docs/READINESS_PERSISTED_UPGRADE_PLAN.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:docs/REFINEMENT_CITATIONS_SQLITE_DIAGNOSIS_2026_09_14.md": {
       "disposition": "KEEP",
@@ -30508,7 +30528,9 @@
     },
     "files:community:frontend/package.json": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:frontend/playwright.architecture.config.ts": {
       "disposition": "KEEP",
@@ -36100,7 +36122,9 @@
     },
     "files:community:frontend/tests/e2e/lineage-without-sprints.spec.ts": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:frontend/tests/e2e/onboarding.spec.ts": {
       "disposition": "MODIFY",
@@ -36566,7 +36590,9 @@
     },
     "files:community:scripts/benchmark_readiness_fixture.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:scripts/benchmark_write_overhead.py": {
       "disposition": "KEEP",
@@ -36594,7 +36620,9 @@
     },
     "files:community:scripts/check_readiness_rollback.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:scripts/compare_mcp_measurements.py": {
       "disposition": "KEEP",
@@ -36676,7 +36704,9 @@
     },
     "files:community:scripts/stress_readiness_fixture.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:scripts/upgrade_readiness_schema.py": {
       "disposition": "KEEP",
@@ -36692,7 +36722,9 @@
     },
     "files:community:scripts/verify_readiness_previous_binary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/__init__.py": {
       "disposition": "MODIFY",
@@ -38618,7 +38650,9 @@
     },
     "files:community:src/okto_pulse/community/api/router.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/screen_mockups.py": {
       "disposition": "MODIFY",
@@ -39475,7 +39509,9 @@
     },
     "files:community:tests/conftest.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:tests/current_grafx_index_fixture.py": {
       "disposition": "KEEP",
@@ -39509,7 +39545,9 @@
     },
     "files:community:tests/fixtures/guideline_revision_editor_contract.json": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:tests/fixtures/m_pulse_7_acceptance_gate_v3.json": {
       "disposition": "KEEP",
@@ -39585,7 +39623,9 @@
     },
     "files:community:tests/local_readiness_previous_binary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:tests/logical_transfer_matrix_support.py": {
       "disposition": "KEEP",
@@ -39613,7 +39653,9 @@
     },
     "files:community:tests/repo_layout.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:community:tests/spec_validation_fixtures.py": {
       "disposition": "KEEP",
@@ -47919,7 +47961,9 @@
     },
     "files:core:src/okto_pulse/core/application/service_catalog.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/startup.py": {
       "disposition": "MODIFY",
@@ -50122,7 +50166,9 @@
     },
     "files:core:src/okto_pulse/core/kg/primitives.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/kg/projection_journal_records.py": {
       "disposition": "MODIFY",
@@ -50714,7 +50760,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/errors.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/examples/semantic-guideline-assessment-v2.json": {
       "disposition": "MODIFY",
@@ -50748,7 +50796,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/policy-compliance.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/project_structure.md": {
       "disposition": "MODIFY",
@@ -50758,15 +50808,21 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/projection_profiles.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/quality-assessments.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/spec_gates.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/activity.md": {
       "disposition": "MODIFY",
@@ -50806,7 +50862,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/board.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/business-rule.md": {
       "disposition": "MODIFY",
@@ -50822,7 +50880,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/code-traceability.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/comment.md": {
       "disposition": "MODIFY",
@@ -50868,7 +50928,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/misc.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/mockup.md": {
       "disposition": "MODIFY",
@@ -50890,7 +50952,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/quality.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/reference/tool-docs/refinement.md": {
       "disposition": "MODIFY",
@@ -50980,7 +51044,9 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/cards.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/ideations.md": {
       "disposition": "MODIFY",
@@ -50996,11 +51062,15 @@
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/preflight.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/refinements.md": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/mcp/resources/workflows/specs.md": {
       "disposition": "MODIFY",
@@ -51170,7 +51240,9 @@
     },
     "files:core:src/okto_pulse/core/models/schemas.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/models/spec_coverage_query.py": {
       "disposition": "MODIFY",
@@ -51264,7 +51336,9 @@
     },
     "files:core:src/okto_pulse/core/ports/application_services.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/ports/architecture_classification.py": {
       "disposition": "MODIFY",
@@ -52987,7 +53061,9 @@
     },
     "files:core:tests/r2_scenario_helpers.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:tests/r3_scenario_helpers.py": {
       "disposition": "KEEP",
@@ -52997,7 +53073,9 @@
     },
     "files:core:tests/repository_checkout_testing.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:tests/semantic_spec_testing.py": {
       "disposition": "KEEP",
@@ -53043,7 +53121,9 @@
     },
     "files:core:tests/sqlalchemy_application_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+      ]
     },
     "files:core:tests/sqlalchemy_architecture_persistence.py": {
       "disposition": "KEEP",
