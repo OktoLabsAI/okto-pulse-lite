@@ -48,6 +48,18 @@ describe('HelpPanel after maintenance CLI retirement', () => {
     expect(dialog).not.toHaveTextContent(/cognitive_llm_config|provider \+ model \+ API key|cognitive extractors \(opt-in\)/i);
   });
 
+  it('guides Lite agents to callable MCP tools and retained graph operations', () => {
+    render(<HelpPanel initialSectionId="knowledge-graph" onClose={vi.fn()} />);
+    const dialog = screen.getByRole('dialog', { name: 'Help Guide' });
+
+    expect(dialog).toHaveTextContent('pulse_knowledge_search');
+    expect(dialog).toHaveTextContent('pulse_knowledge_propose');
+    expect(dialog).toHaveTextContent('POST /api/v1/kg/query/global');
+    expect(dialog).toHaveTextContent('POST /api/v1/kg/boards/{board_id}/consolidation/sessions');
+    expect(dialog).toHaveTextContent('GET /api/v1/kg/boards/{board_id}/cognitive-pending/items');
+    expect(dialog).not.toHaveTextContent(/25\+ tools|kg_query_global|kg_commit_consolidation|kg_update_cognitive_pending_item/);
+  });
+
   it('falls back from the retired Sprint help deep link without offering Sprint actions', () => {
     render(<HelpPanel initialSectionId="sprints" onClose={vi.fn()} />);
     expect(screen.queryByRole('button', { name: 'Sprints' })).not.toBeInTheDocument();

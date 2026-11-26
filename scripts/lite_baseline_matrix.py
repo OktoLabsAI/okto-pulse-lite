@@ -233,6 +233,8 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {"<module>"},
     "frontend/src/components/knowledge/EmptyState.tsx": {"<module>", "EmptyState"},
     "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {"<module>", "KnowledgeGraphPage"},
+    "frontend/src/components/knowledge/GlobalSearchView.tsx": {"<module>", "BoardDiscoveryView"},
+    "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {"<module>"},
     "frontend/src/components/shared/AccessibleTabs.tsx": {
         "<module>", "AccessibleTabItem", "AccessibleTabList", "AccessibleTabListProps",
         "PRIMARY_IDLE", "PRIMARY_SELECTED", "SECONDARY_IDLE", "SECONDARY_SELECTED",
@@ -268,6 +270,7 @@ UI_DELTA_SYMBOLS = {
     },
     "frontend/src/components/board/BoardSettingsForm.tsx": {"<module>", "BoardSettingsForm"},
     "frontend/src/components/help/HelpPanel.tsx": {"<module>", "HelpPanel", "MCP_URL_EXAMPLE_KEY"},
+    "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {"<module>"},
     "frontend/src/components/kanban/CardModal.tsx": {
         "<module>", "ActivityTab", "CardLineagePanel", "CardModal", "CommentsTab",
@@ -4253,7 +4256,16 @@ FILE_DELTAS = {
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
-    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M13/M14/R04/A1-13/A62", "Document Lite operations, local credentials, Board assignment, guideline metrics and the native scenario default. Keep keyboard focus in Help and restore the opener."),
+    ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M02/M13/M14/R04/R08/A1-13/A62", "Document Lite operations, retained Knowledge Graph REST routes, local credentials, Board assignment, guideline metrics and the native scenario default. Keep keyboard focus in Help and restore the opener."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx"): (
+        "M02/M13/R08", "Verify that Knowledge Graph Help names the callable Lite tools and the retained REST paths.",
+    ),
+    ("community", "frontend/src/components/knowledge/GlobalSearchView.tsx"): (
+        "M02/R08/K17", "Describe Global Discovery's retained REST operation and distinguish it from canonical MCP knowledge search. Keep application operation provenance.",
+    ),
+    ("community", "frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx"): (
+        "M02/R08/K17", "Verify retained search, saved-query provenance and Lite guidance for the available transports.",
+    ),
     ("community", "frontend/src/components/guided-help/registry.ts"): (
         "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",
     ),

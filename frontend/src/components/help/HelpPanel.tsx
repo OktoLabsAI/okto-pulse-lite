@@ -1509,7 +1509,7 @@ Structural nodes (Decision, Requirement, TestScenario…) are re-derivable mecha
 
 - After a rebuild, every consolidable artifact (spec, decision, refinement, task, test, bug) gets a \`pending\` item
 - Eligible entities show a **"Pending cognitive consolidation" badge** on their list cards until the item reaches a terminal status
-- Agents work the ledger via MCP: open a consolidation session (\`kg_begin_consolidation\` → add candidates → \`kg_commit_consolidation\`), then close the item with \`kg_update_cognitive_pending_item\` — \`consolidated\` **requires a real committed session id** (anti-theater), \`skipped\`/\`failed\` require a reason
+- Assigned agents use the consolidation and cognitive-pending REST routes to open a session, add candidates, commit, and update the ledger item. \`consolidated\` **requires a committed session ID**. \`skipped\` and \`failed\` require a reason.
 - The **KG Health → Cognitive Pending** panel shows per-status counts and the item list for the current generation
 - Promising insights can become **candidate decisions**, reviewed and promoted to formal spec decisions (or dismissed) from the candidate-decisions panel
 
@@ -1525,15 +1525,15 @@ These workflows do not require a server-side LLM configuration. Health reports a
 
 ### AI agent integration
 
-MCP agents can query **and curate** the Knowledge Graph via 25+ tools:
+Use \`pulse_knowledge_search\` for canonical graph knowledge and effective entity resources in the Lite MCP catalog. Use \`pulse_knowledge_propose\` to submit a knowledge proposal with its source and scope.
 
-**Query** — \`kg_get_decision_history\`, \`kg_find_contradictions\`, \`kg_find_similar_decisions\`, \`kg_explain_constraint\`, \`kg_get_supersedence_chain\`, \`kg_get_learning_from_bugs\`, \`kg_list_alternatives\`, \`kg_get_related_context\`, \`kg_query_cypher\` (read-only, safety-railed), \`kg_query_natural\`, \`kg_query_global\` (cross-board), \`kg_query_reflective\`, \`kg_verify_grounding\`
+**Native queries.** Discovery provides the interactive search. Assigned agents can use \`POST /api/v1/kg/query/global\` for native cross-Board digest search with a graph layer. The Board KG REST API retains decision history, contradictions, similar decisions, constraint context, supersedence, Bug learnings, alternatives, related context, read-only Cypher, natural and reflective queries, and grounding checks.
 
-**Consolidate** — \`kg_begin_consolidation\` → \`kg_add_node_candidate\` / \`kg_add_edge_candidate\` → \`kg_get_similar_nodes\` / \`kg_propose_reconciliation\` → \`kg_commit_consolidation\` (or \`kg_abort_consolidation\`)
+**Consolidation.** Start with \`POST /api/v1/kg/boards/{board_id}/consolidation/sessions\`. Use the session routes to add node or edge candidates, find similar nodes, propose reconciliation, and commit or abort.
 
-**Cognitive ledger** — \`kg_list_cognitive_pending_items\`, \`kg_update_cognitive_pending_item\`
+**Cognitive ledger.** List items with \`GET /api/v1/kg/boards/{board_id}/cognitive-pending/items\`. Update status through the generation-specific item route using the same ledger rules shown above.
 
-**Observe** — \`kg_health\` reports availability and limitations. Health is not an alternate path to migrate, backfill, or repair storage.
+**Observe.** KG Health and \`GET /api/v1/kg/health/profile\` report component availability and limitations.
 `,
     },
     {

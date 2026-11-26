@@ -928,3 +928,18 @@ also applies to an agent's subsequent requests after its grant is revoked.
 The native projections retain per-component visibility checks for limited
 actors.
 [Installed verification](../inventory/r5-mcp-planning-board-read-verification.json).
+
+## Knowledge Graph agent guidance
+
+The Knowledge Graph Help topic listed the Core tool names for query,
+consolidation and the cognitive ledger. It now points to callable Lite MCP
+tools for canonical knowledge and proposals, and to the retained REST
+operations for native graph queries, consolidation, ledger status and health.
+
+The Global Discovery result panel now names the REST search route and
+identifies canonical knowledge search as the MCP option. Saved query results
+still include the application operation identity and parameters. The
+discovery catalog, request data, result rows, graph type filters and
+drill-down keep their existing contracts.
+
+[MCP guidance verification](../inventory/r5-knowledge-mcp-guidance-verification.json).

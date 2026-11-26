@@ -2,8 +2,8 @@
   "total_inventory": 30591,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26171,
-    "MODIFY": 4417,
+    "KEEP": 26162,
+    "MODIFY": 4426,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32103,7 +32103,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-help-keyboard-verification.json"
+        "inventory/r5-help-keyboard-verification.json",
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
@@ -32153,11 +32154,11 @@
       ]
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
@@ -32615,10 +32616,10 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/GlobalSearchView.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/GraphCanvas.tsx": {
@@ -32787,11 +32788,11 @@
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "files:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
@@ -61223,10 +61224,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
@@ -61465,10 +61467,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
@@ -72941,7 +72944,7 @@
     "resource_candidates:community:frontend/src/components/knowledge/GlobalSearchView.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/GraphCanvas.tsx": {
@@ -73085,7 +73088,7 @@
     "resource_candidates:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx": {
@@ -170684,7 +170687,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-help-keyboard-verification.json"
+        "inventory/r5-help-keyboard-verification.json",
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": {
@@ -170697,7 +170701,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-help-keyboard-verification.json"
+        "inventory/r5-help-keyboard-verification.json",
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": {
@@ -170729,7 +170734,8 @@
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
         "inventory/r5-ui-declaration-absences.json",
-        "inventory/r5-help-keyboard-verification.json"
+        "inventory/r5-help-keyboard-verification.json",
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": {
@@ -170781,9 +170787,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#<module>::1": {
@@ -172218,75 +172224,75 @@
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#BoardDiscoveryView::183": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#CATEGORY_LABELS::59": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#GRAPH_LAYER_OPTIONS::53": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#GlobalSearchView:GlobalSearchView:177": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#IntentParamValue::88": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#Props::38": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SPEC_CHILD_TYPE_LABELS::77": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SPEC_CHILD_TYPE_OPTIONS::66": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SearchResult::42": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SelectorLoadState::93": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GlobalSearchView.tsx#SelectorUiState::95": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#<module>::1": {
@@ -173178,15 +173184,15 @@
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-knowledge-mcp-guidance-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/GlobalSearchView.test.tsx#BOARD::41": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/__tests__/GraphCanvas.selection.test.tsx#<module>::1": {

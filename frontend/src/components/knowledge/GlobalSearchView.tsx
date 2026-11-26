@@ -1122,7 +1122,7 @@ function BoardDiscoveryView({ boardId }: Props) {
             </div>
             <div className="mb-3 rounded-md bg-gray-100 dark:bg-gray-800/60 p-3 text-xs">
               <div className="text-gray-500 dark:text-gray-400 mb-1">
-                {intentWarning ? 'Tool requested' : 'Tool executed'}
+                {intentWarning ? 'Application operation requested' : 'Application operation executed'}
               </div>
               <code className="text-blue-600 dark:text-cyan-300 font-mono text-[11px] break-all">
                 {intentResult.tool_binding}(
@@ -1550,19 +1550,14 @@ function BoardDiscoveryView({ boardId }: Props) {
                     </div>
                     <div className="mt-3 rounded-md bg-gray-100 dark:bg-gray-800/60 p-3 text-xs">
                       <div className="text-gray-500 dark:text-gray-400 mb-1">
-                        MCP equivalent
+                        Global Discovery API
                       </div>
                       <code className="text-blue-600 dark:text-cyan-300 font-mono text-[11px] break-all">
-                        {activeIntent
-                          ? `${activeIntent.tool_binding}(${
-                              activeIntent.params_schema
-                                ? Object.keys(activeIntent.params_schema)
-                                    .map((k) => `${k}=…`)
-                                    .join(', ')
-                                : ''
-                            })`
-                          : `okto_pulse_kg_query_global(q="${query.trim().slice(0, 40)}${query.trim().length > 40 ? '…' : ''}")`}
+                        GET /api/v1/kg/global/search
                       </code>
+                      <p className="mt-1 text-gray-500 dark:text-gray-400">
+                        For canonical knowledge in MCP, use <code>pulse_knowledge_search</code>.
+                      </p>
                     </div>
                   </div>
                 </div>

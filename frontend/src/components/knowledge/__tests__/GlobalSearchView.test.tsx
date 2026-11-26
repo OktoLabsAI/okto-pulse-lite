@@ -158,6 +158,8 @@ describe('GlobalSearchView typed Discovery params', () => {
     fireEvent.click(await screen.findByTestId('discovery-intent-blocked_cards'));
     expect(await screen.findByText('Explicitly paused')).toBeInTheDocument();
     expect(discoveryApi.executeIntent).toHaveBeenCalledWith(blockers.id, BOARD, {});
+    expect(screen.getByText('Application operation executed')).toBeInTheDocument();
+    expect(screen.getByText(`${blockers.tool_binding}()`)).toBeInTheDocument();
     expect(screen.queryByText(/sprint/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('discovery-intent-row-0-open'));
     expect(mocks.openCardModal).toHaveBeenCalledWith('card-1');
@@ -173,6 +175,10 @@ describe('GlobalSearchView typed Discovery params', () => {
     fireEvent.change(screen.getByTestId('discovery-search-input'), { target: { value: 'remote decision' } });
     fireEvent.click(screen.getByTestId('discovery-search-submit'));
     const result = await screen.findByTestId('global-search-result-remote-node');
+    expect(screen.getByText('Global Discovery API')).toBeInTheDocument();
+    expect(screen.getByText('GET /api/v1/kg/global/search')).toBeInTheDocument();
+    expect(screen.getByText('pulse_knowledge_search')).toBeInTheDocument();
+    expect(screen.queryByText(/MCP equivalent|okto_pulse_kg_query_global/)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /\+\s*sprint/i })).not.toBeInTheDocument();
     fireEvent.click(result);
     expect(mocks.pushModal).toHaveBeenCalledWith({ type: 'kg_node', id: 'remote-node', boardId: 'other-board' });
@@ -206,7 +212,8 @@ describe('GlobalSearchView typed Discovery params', () => {
         hasPartialRows ? 'Results may be incomplete' : 'Query could not be completed',
       );
       expect(screen.queryByText(/tool ran successfully/i)).not.toBeInTheDocument();
-      expect(screen.queryByText('Tool executed')).not.toBeInTheDocument();
+      expect(screen.getByText('Application operation requested')).toBeInTheDocument();
+      expect(screen.queryByText('Application operation executed')).not.toBeInTheDocument();
       if (hasPartialRows) {
         expect(screen.getByText('Available decision')).toBeInTheDocument();
         expect(screen.getByTestId('discovery-intent-result')).toHaveTextContent(
