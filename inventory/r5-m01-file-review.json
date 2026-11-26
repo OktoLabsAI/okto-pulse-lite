@@ -1127,7 +1127,7 @@
       "review": "Update the entry point to the rebuilt, verified embedded frontend assets.",
       "baseline_mode": "100644",
       "candidate_mode": "100644",
-      "generated_dist_git_tree": "5248f52d92e3ff94b03509b04a6de30a25a22ed7"
+      "generated_dist_git_tree": "3c74cc00961b6ab227203c8d7042cc0b2b6f414d"
     },
     {
       "id": "files:community:src/okto_pulse/community/frontend_dist/pulse-frontend-contract.json",
@@ -1139,7 +1139,7 @@
       "review": "Regenerate the distribution contract from the rebuilt frontend content and exact asset digests.",
       "baseline_mode": "100644",
       "candidate_mode": "100644",
-      "generated_dist_git_tree": "5248f52d92e3ff94b03509b04a6de30a25a22ed7"
+      "generated_dist_git_tree": "3c74cc00961b6ab227203c8d7042cc0b2b6f414d"
     },
     {
       "id": "files:community:tests/test_f15_sqlite_only_boundary.py",
