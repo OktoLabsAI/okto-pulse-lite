@@ -93,6 +93,7 @@ SPEC_VALIDATION_REPLAY_EVIDENCE = "inventory/r5-native-spec-validation-replay.js
 NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.json"
 SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
+BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
@@ -2707,8 +2708,9 @@ REFINEMENT_AMBIGUITY_DOCS = {
 
 TASK_LINK_PLANNING_DELTA = (
     "M01/K06/A16/A1-06",
-    "Show the saved Board-wide Task requirement-link override as Off in Spec planning readiness. Preserve the native predicate and per-Task exceptions.",
+    "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. Preserve native predicates, per-Task exceptions and Code Evidence integrity checks.",
 )
+LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
 FILE_DELTAS = {
     ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): TASK_LINK_PLANNING_DELTA,
@@ -4456,15 +4458,25 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
         resulting_rule='Require each scenario to link to an active same-board Task, Test or Bug.',
         test_evidence=f'{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE}',
     )
-    task_link_gate = next(row for row in rows if row["setting"] == "task_requirement_links")
-    task_link_gate.update(
-        disposition="MODIFY",
-        authority="K06/A16/A1-06",
-        resulting_rule=f'{purposes["task_requirement_links"]} Show Off when the Board-wide override is active.',
-    )
     for row in rows:
-        if row["setting"] not in {"decision_verification", "code_evidence"}:
+        key = row["setting"]
+        if key == "decision_verification":
+            continue
+        if key != "code_evidence":
             row["test_evidence"] += f"; {BOARD_GATE_EFFECT_EVIDENCE}"
+        row["test_evidence"] += f"; {BOARD_GATE_EXPLANATIONS}"
+        if row["disposition"] == "KEEP":
+            row.update(disposition="MODIFY", authority="K06/A16/A1-06")
+        else:
+            row["authority"] += "/K06/A16"
+        row["resulting_rule"] += " Report the Board policy or Spec exception when disabled."
+        if key == "task_requirement_links":
+            row["resulting_rule"] = (
+                f'{purposes[key]} Show Off for a Board-wide exception. '
+                "Direct blocked callers to the Lite Task link action."
+            )
+        if key == "code_evidence":
+            row["resulting_rule"] += " Report an exception after native projection integrity is verified."
     return rows
 
 
@@ -4680,8 +4692,9 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     rows.extend(code_traceability_gate_rows(snapshots / "okto-pulse-core", board_rows))
     for row in rows:
         if row["id"] == "gate_contract:spec_validation":
-            row.update(disposition="MODIFY", authority="M03/M04/M08/R01",
-                       resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured.")
+            row.update(disposition="MODIFY", authority="M03/M04/M08/R01/K06/A16",
+                       resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured. Identify the Board policy when technical validation is disabled.")
+            row["test_evidence"] += f"; {BOARD_GATE_EXPLANATIONS}"
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)
@@ -4913,7 +4926,13 @@ REVIEWED_SURFACE_DELTAS = {
     )),
     "files:core:tests/test_spec_planning_readiness.py": (
         "M03/M08/R01/K06/A16/A1-06",
-        "Check readiness and preserve prevalidation and action authorization. Verify that clearing the Board-wide Task-link override restores the native blocker.",
+        "Check readiness, coverage policy explanations and retained Code Evidence integrity. Verify that clearing the Board-wide Task-link override restores the native blocker.",
+    ),
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": (
+        "K06/A16/A1-06", "Verify the projected policy reason only after the native Code Evidence projection passes integrity checks.",
+    ),
+    "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_active_api_contract_still_requires_a_task_and_names_public_tool": (
+        "M02/R08/A1-06", "Keep the API contract coverage blocker and confirm that it names the Lite Task link operation.",
     ),
     "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": (
         "K06/A16/A1-06", TASK_LINK_PLANNING_DELTA[1],
@@ -5399,7 +5418,6 @@ REVIEWED_SURFACE_DELTAS = {
         "Document advisory attribution and share native copy outcomes, default-board version pages, Spec dependency audits and Card dependency reads across transports.",
     ),
     **dict.fromkeys((
-        "architecture:core:src/okto_pulse/core/services/main.py",
         "domain:core:src/okto_pulse/core/services/main.py#SpecService.set_test_scenario_status",
     ), (
         "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A1-06/A1-09/A1-13",
@@ -5407,6 +5425,12 @@ REVIEWED_SURFACE_DELTAS = {
         "board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and "
         "inherited Guidelines thresholds. Treat agent names as literal text in mention searches.",
     )),
+    "architecture:core:src/okto_pulse/core/services/main.py": (
+        "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K17/A16/A1-06/A1-09/A1-13",
+        "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, "
+        "board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and "
+        f"inherited Guidelines thresholds. Treat agent names as literal text in mention searches. {LINK_GUIDANCE_DELTA}",
+    ),
     "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_version_history_uses_bounded_adjacent_pages": (
         "M02/R08/K17",
         "Verify native history pagination through the REST destination while keeping the existing unpaged response.",
@@ -5496,6 +5520,9 @@ def apply_source_delta(entry: dict) -> None:
         }
     ):
         entry.update(disposition="MODIFY", authority=semantic[0], justification=semantic[1])
+        if path == "src/okto_pulse/core/services/main.py" and entry["id"].startswith("files:"):
+            entry["authority"] += "/A16"
+            entry["justification"] += f" {LINK_GUIDANCE_DELTA}"
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/M14/K12/K15"
             entry["justification"] += (

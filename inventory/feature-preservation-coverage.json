@@ -2,8 +2,8 @@
   "total_inventory": 30574,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26241,
-    "MODIFY": 4330,
+    "KEEP": 26232,
+    "MODIFY": 4339,
     "REMOVE": 3
   },
   "surfaces": {
@@ -10272,7 +10272,8 @@
     "architecture:core:src/okto_pulse/core/services/main.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-readiness-and-packaged-guides-qualification.json"
+        "inventory/r5-readiness-and-packaged-guides-qualification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -10434,7 +10435,8 @@
     "architecture:core:src/okto_pulse/core/services/spec_planning_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -52562,7 +52564,8 @@
         "inventory/r5-native-scenario-scope-progress-verification.json",
         "inventory/r5-topic-discussion-transport-parity.json",
         "inventory/r5-legacy-scenario-fence-verification.json",
-        "inventory/r5-lite-critical-context-denial-verification.json"
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -52724,7 +52727,8 @@
     "files:core:src/okto_pulse/core/services/spec_planning_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -55411,7 +55415,8 @@
     "files:core:tests/test_e2e_contract_friction_repairs.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "files:core:tests/test_e2e_regression_hardening.py": {
@@ -59705,7 +59710,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-lifecycle-declaration-review.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "files:core:tests/test_spec_projection_known_removals.py": {
@@ -69729,7 +69735,8 @@
     "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
@@ -69958,30 +69965,34 @@
       ]
     },
     "gate_contract:spec_planning_acceptance_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_business_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_code_evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-coverage-override-verification.json"
+        "inventory/r5-board-coverage-override-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_contract_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_decision_verification": {
@@ -69992,31 +70003,35 @@
       ]
     },
     "gate_contract:spec_planning_integration_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_observability_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-planning-structural-gate-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_technical_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_planning_test_card_coverage": {
@@ -70024,7 +70039,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-spec-planning-structural-gate-verification.json",
-        "inventory/r5-board-gate-effect-verification.json"
+        "inventory/r5-board-gate-effect-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:spec_qualitative_evaluation": {
@@ -70045,7 +70061,8 @@
         "tests/test_spec_planning_policy_parity.py",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-checklist-gate-board-settings-verification.json",
-        "inventory/r5-public-gate-remediation-verification.json"
+        "inventory/r5-public-gate-remediation-verification.json",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "gate_contract:state_transition": {
@@ -120123,9 +120140,10 @@
       ]
     },
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_active_api_contract_still_requires_a_task_and_names_public_tool": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "test_baseline:core:tests/test_e2e_contract_friction_repairs.py#test_legacy_decision_gate_fallback_is_enforced_and_names_public_tool": {
@@ -161081,9 +161099,10 @@
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_complete_readiness_keeps_native_ids_and_has_no_combined_score": {

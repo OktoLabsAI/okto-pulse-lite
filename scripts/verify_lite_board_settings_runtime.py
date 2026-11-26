@@ -143,7 +143,7 @@ def schema_paths(schemas: dict, name: str, prefix: str = "") -> set[str]:
     return paths
 
 
-def seed_planning_boards(api) -> dict[str, tuple[str, str]]:
+def seed_planning_boards(api) -> dict[str, tuple[str, str, str]]:
     spec_payload = {
         "title": "Policy effect fixture",
         "delivery_context": "greenfield",
@@ -161,10 +161,10 @@ def seed_planning_boards(api) -> dict[str, tuple[str, str]]:
         path = f"/boards/{board['id']}"
         api("PATCH", path, {"settings": {"require_spec_validation": True}})
         spec = api("POST", path + "/specs", spec_payload, expect=201)
-        api("POST", path + "/cards", {
+        card = api("POST", path + "/cards", {
             "title": "Record a note", "card_type": "normal", "spec_id": spec["id"],
         }, expect=201)
-        boards[label] = (board["id"], spec["id"])
+        boards[label] = (board["id"], spec["id"], card["card"]["id"])
     return boards
 
 
@@ -185,34 +185,55 @@ def mcp_session(url: str, credential: str):
 
 def planning_decisions(cycle: dict, gates: set[str]) -> dict:
     return {
-        item["key"]: (item["state"], item["mode"], item["native_result"])
+        item["key"]: (
+            item["state"], item["mode"], item["native_result"], tuple(item["reason_codes"]),
+        )
         for item in cycle["planning_readiness"]["components"] if item["key"] in gates
     }
 
 
-def check_planning_policies(api, mcp: McpClient, boards: dict[str, tuple[str, str]], disabled: set[str]) -> dict:
+def call_tool(mcp: McpClient, name: str, arguments: dict) -> dict:
+    result = mcp.rpc("tools/call", {"name": name, "arguments": arguments})
+    assert not result.get("isError"), (name, result.get("structuredContent", {}).get("error"))
+    return result["structuredContent"]
+
+
+def check_planning_policies(
+    api, mcp: McpClient, boards: dict[str, tuple[str, str, str]],
+    disabled: set[str], *, task_linked=False,
+) -> dict:
     observed = {}
-    disabled_result = ("ready", "off", "off")
-    blocked_result = ("blocked", "blocking", "failed")
-    for label, (board_id, spec_id) in boards.items():
+    disabled_result = ("ready", "off", "off", ("disabled_by_board_policy",))
+    for label, (board_id, spec_id, _) in boards.items():
         overrides = disabled if label == "edited" else set()
         settings = api("GET", f"/boards/{board_id}")["settings"]
         assert all(settings[field] is (field in overrides) for field in PLANNING_POLICY_COMPONENTS)
         expected = {
-            gate: disabled_result if field in overrides else blocked_result
+            gate: disabled_result if field in overrides else ("blocked", "blocking", "failed", (f"{gate}_required",))
             for field, gates in PLANNING_POLICY_COMPONENTS.items() for gate in gates
         }
+        if label == "edited" and task_linked:
+            expected["task_requirement_links"] = ("ready", "blocking", "passed", ())
         gates = set(expected)
         cycle = api("GET", f"/specs/{spec_id}/validation-cycle?include_planning=true")
         found = planning_decisions(cycle, gates)
         assert found == expected, (label, sorted(overrides), found, expected)
-        next_result = mcp.rpc("tools/call", {"name": "pulse_next", "arguments": {
+        next_cycle = call_tool(mcp, "pulse_next", {
             "board_id": board_id, "target_type": "spec", "target_id": spec_id,
             "validation_cycle": {"include_planning": True},
-        }})
-        assert not next_result.get("isError"), "pulse_next refused an assigned agent's policy read"
-        next_cycle = next_result["structuredContent"]["validation_cycle"]
+        })["validation_cycle"]
         assert planning_decisions(next_cycle, gates) == found, (label, sorted(overrides))
+        for transport in (cycle, next_cycle):
+            items = {item["key"]: item for item in transport["planning_readiness"]["components"]}
+            for gate, kind in (
+                ("technical_coverage", "technical_requirement"), ("contract_coverage", "api_contract"),
+                ("integration_coverage", "integration_requirement"), ("observability_coverage", "observability_requirement"),
+                ("task_requirement_links", "functional_requirement"),
+            ):
+                if items[gate]["state"] == "blocked":
+                    message = items[gate]["message"]
+                    assert "pulse_relation_save" in message and "relation_type=link_task" in message
+                    assert kind in message and "okto_pulse_link_task" not in message
         observed[label] = found
     return observed
 
@@ -254,7 +275,7 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
         agent = api("POST", "/agents", {"name": "Board policy verifier"}, expect=201)
         agent_id = agent["agent"]["id"]
         credential = agent["reveal_once_secret"]
-        for board_id, _ in fixture.values():
+        for board_id, _, _ in fixture.values():
             api("POST", f"/agents/{agent_id}/boards/{board_id}", expect=201)
         disabled = set()
         with mcp_session(mcp_url, credential) as mcp:
@@ -273,11 +294,25 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
             cleared = "skip_task_requirement_link_gate_global"
             api("PATCH", f"/boards/{fixture['edited'][0]}", {"settings": {cleared: False}})
             decisions["after_clearing_task_link_override"] = check_planning_policies(api, mcp, fixture, disabled - {cleared})
+            board_id, spec_id, card_id = fixture["edited"]
+            spec = api("GET", f"/specs/{spec_id}")
+            task = call_tool(mcp, "pulse_next", {"board_id": board_id, "target_type": "task", "target_id": card_id})
+            call_tool(mcp, "pulse_relation_save", {
+                "board_id": board_id, "source": {"type": "task", "id": card_id},
+                "target": {"type": "functional_requirement", "id": "fr_note"}, "spec_id": spec_id,
+                "relation_type": "link_task", "operation": "add", "request_id": "verify-task-allocation-link",
+                "expected_revision": spec["version"], "expected_edition": spec["edition"],
+                "expected_card_revision": task["revision"],
+            })
+            decisions["after_adding_task_link"] = check_planning_policies(
+                api, mcp, fixture, disabled - {cleared}, task_linked=True,
+            )
     return {
         "planning_policy_components": PLANNING_POLICY_COMPONENTS,
-        "planning_decision_fields": ["state", "mode", "native_result"],
+        "planning_decision_fields": ["state", "mode", "native_result", "reason_codes"],
         "planning_policy_decisions": decisions,
         "pulse_next_matches_rest": True,
+        "task_link_remediation_accepted": True,
         "paths_verified_after_restart": sorted(checked_paths),
         "board_settings_patch_and_readback": True,
         "partial_edit_preserved_other_fields": True,

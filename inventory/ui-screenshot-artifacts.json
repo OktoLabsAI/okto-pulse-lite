@@ -969,6 +969,10 @@
       "output/playwright/r5-design-system-layout/dark/search-390.png",
       "output/playwright/r5-design-system-layout/light/search-390.png",
       "output/playwright/r5-design-system-layout/previous-search-320.png"
+    ],
+    "output/playwright/r5-board-gate-explanations": [
+      "output/playwright/r5-board-gate-explanations/off.png",
+      "output/playwright/r5-board-gate-explanations/required.png"
     ]
   },
   "screenshots": {
@@ -4801,6 +4805,16 @@
       "sha256": "885381920c9ad48c5dd406cea4b285f484809701d4541f3c024242936f4cf966",
       "width": 320,
       "height": 844
+    },
+    "output/playwright/r5-board-gate-explanations/off.png": {
+      "sha256": "38274585020a909cc808dd59dcc851c4ec8a6745f1c65c805a378e74abd04a7f",
+      "width": 654,
+      "height": 57
+    },
+    "output/playwright/r5-board-gate-explanations/required.png": {
+      "sha256": "b3457291fbe2cd9ee2654ad7a0735ddf1577eae14efd5ca5e9e1a5de94c1c8fb",
+      "width": 654,
+      "height": 167
     }
   }
 }

@@ -51,8 +51,10 @@ async def test_active_api_contract_still_requires_a_task_and_names_public_tool()
         await CardService(None).check_contract_coverage(spec, _board())  # type: ignore[arg-type]
 
     message = str(exc_info.value)
-    assert "okto_pulse_link_task(target_type='contract'" in message
-    assert "okto_pulse_link_task_to_contract" not in message
+    assert "pulse_relation_save" in message
+    assert "relation_type=link_task" in message
+    assert "api_contract" in message
+    assert "okto_pulse_link_task" not in message
 
 
 @pytest.mark.asyncio

@@ -671,3 +671,11 @@ editing its structured tokens before verifying the linked version in the
 native mockup preview.
 [Design System layout captures](output/playwright/r5-design-system-layout) ·
 [Wheel and browser evidence](inventory/r5-design-system-layout-verification.json).
+
+### Task allocation explanations
+
+The installed Spec validation panel showed the Task allocation gate as Off
+with its Board policy reason. The operator cleared the exception in Board
+Settings and reopened the same Spec. The gate showed Required and named the
+Lite Task link action. The saved override read back as false through REST.
+[Task allocation gate captures](output/playwright/r5-board-gate-explanations).

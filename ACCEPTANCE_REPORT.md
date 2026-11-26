@@ -4532,3 +4532,21 @@ The current candidate passed 87 Core cases, 23 validation transport cases
 and 20 Spec Validation panel cases. A16 remains partial while the audit
 covers the remaining gates and their operator-facing explanations.
 [Board policy effects](inventory/r5-board-gate-effect-verification.json).
+
+### Gate explanations and Task link remediation
+
+Planning coverage now identifies the Board policy or the Spec exception
+that disabled a check. Acceptance coverage also identifies when the Board
+disabled Spec validation. Code Evidence continues to require a complete
+native projection before reporting an exception.
+
+REST and authenticated `pulse_next` agreed on the reasons for eight planning
+checks on the installed wheel, including after restart. The Task allocation
+blocker named `pulse_relation_save`. Following that guidance resolved the
+blocker on the edited Board. The identical control Board remained blocked.
+The installed UI showed Off with its Board policy reason. Clearing the
+exception in Board Settings persisted the change, and reopening the Spec
+showed Required with the Lite action. Pass counts were 94 Core and eight
+transport cases. A16 remains partial for the gates outside this replay
+and their explanations.
+[Gate explanations and remediation](inventory/r5-board-gate-explanations-verification.json).

@@ -1287,11 +1287,11 @@
     {
       "id": "files:core:tests/test_e2e_contract_friction_repairs.py",
       "candidate_path": "upstream/core/tests/test_e2e_contract_friction_repairs.py",
-      "authority": "M01/R08",
+      "authority": "M01/R08/A1-06",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "d76760e32ab0fc257a4b40594bbfa1966d0b76f0",
-      "candidate_blob": "530e8a91d90cc9e1142af3a979b95b96178822d8",
-      "review": "Exercise the tagged Decision verification rule with complete legacy records in the transplanted test.",
+      "candidate_blob": "3ca5a20095eb21ad8bd9f401f3ec5fab45bd7da0",
+      "review": "Exercise the tagged Decision verification rule with complete legacy records in the transplanted test. Check the current Lite link operation in the API contract coverage message.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },

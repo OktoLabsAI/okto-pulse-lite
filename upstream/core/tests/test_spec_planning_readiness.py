@@ -286,6 +286,9 @@ async def test_code_evidence_summary_preserves_native_integrity_even_with_skip(m
         assert component.state == "ready"
         assert component.mode == ("blocking" if skip == "none" else "off")
         assert component.native_result == ("passed" if skip == "none" else "off")
+        assert component.reason_codes == {
+            "none": (), "spec": ("disabled_by_spec_exception",), "board": ("disabled_by_board_policy",),
+        }[skip]
         await require_planning_coverage(inputs["cards"], inputs["spec"], inputs["board"], quality_enabled=True)
     else:
         assert component.state == "unavailable"
@@ -410,6 +413,7 @@ async def test_board_task_link_override_is_off_and_restores_blocking_when_cleare
     planning = await read_spec_planning_readiness(**inputs)
     disabled = by_key(planning)["task_requirement_links"]
     assert (disabled.state, disabled.mode, disabled.native_result) == ("ready", "off", "off")
+    assert disabled.reason_codes == ("disabled_by_board_policy",)
     check.assert_not_awaited()
 
     settings["skip_task_requirement_link_gate_global"] = False
@@ -417,6 +421,22 @@ async def test_board_task_link_override_is_off_and_restores_blocking_when_cleare
     required = by_key(planning)["task_requirement_links"]
     assert (required.state, required.mode, required.native_result) == ("blocked", "blocking", "failed")
     check.assert_awaited_once_with(inputs["spec"], inputs["board"])
+
+
+@pytest.mark.asyncio
+async def test_coverage_explains_which_configuration_disabled_the_check():
+    inputs = rig()
+    inputs["spec"].skip_test_coverage = True
+    inputs["board"].settings.update(require_spec_validation=False, skip_test_coverage_global=True)
+    components = by_key(await read_spec_planning_readiness(**inputs))
+    assert components["acceptance_coverage"].reason_codes == ("spec_validation_disabled_by_board_policy",)
+    assert components["test_card_coverage"].reason_codes == ("disabled_by_board_policy",)
+    assert components["spec_validation"].reason_codes == ("spec_validation_disabled_by_board_policy",)
+
+    inputs["board"].settings.update(require_spec_validation=True, skip_test_coverage_global=False)
+    components = by_key(await read_spec_planning_readiness(**inputs))
+    assert components["acceptance_coverage"].reason_codes == ("disabled_by_spec_exception",)
+    assert components["test_card_coverage"].reason_codes == ("disabled_by_spec_exception",)
 
 
 @pytest.mark.asyncio

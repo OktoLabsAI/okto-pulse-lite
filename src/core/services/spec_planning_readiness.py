@@ -91,17 +91,19 @@ async def read_spec_planning_readiness(
     """
     settings = (getattr(board, "settings", None) or {}) if board else {}
     quality_enabled = bool(settings.get("require_spec_validation", True))
+    quality_disabled_reason = None if quality_enabled else "spec_validation_disabled_by_board_policy"
     results: dict[str, SpecPlanningComponent] = {}
 
     def action(permission: str, name: str) -> str | None:
         return name if can_act(permission) else None
 
     async def observe(key, permission, callback, *, enabled=True, applicable=True,
-                      next_action=None, interpret=None):
+                      next_action=None, interpret=None, disabled_reason=None):
         if not enabled or not applicable:
             results[key] = SpecPlanningComponent(
                 key, "ready", "off" if not enabled else "blocking", applicable,
                 native_result="off" if not enabled else "not_applicable",
+                reason_codes=(disabled_reason,) if not enabled and disabled_reason else (),
             )
             return
         permissions = (permission,) if isinstance(permission, str) else permission
@@ -162,7 +164,7 @@ async def read_spec_planning_readiness(
         )
 
     await observe("spec_validation", "spec.validation.read", quality_result,
-                  enabled=quality_enabled, interpret=interpret_quality)
+                  enabled=quality_enabled, interpret=interpret_quality, disabled_reason=quality_disabled_reason)
 
     async def decomposition_result():
         return specs.spec_decomposition_verdict(spec, board)
@@ -184,6 +186,7 @@ async def read_spec_planning_readiness(
                   interpret=interpret_decomposition)
     await observe("requirement_lint", "spec.quality.read",
                   lambda: specs.require_planning_lint(spec), enabled=quality_enabled,
+                  disabled_reason=quality_disabled_reason,
                   interpret=lambda current: SpecPlanningComponent(
                       "requirement_lint", "ready", "blocking", True,
                       native_result="accepted", result_ids=(current[0].id,),
@@ -222,27 +225,36 @@ async def read_spec_planning_readiness(
 
     await observe("policy_compliance", "guidelines.assessments.read", policy, interpret=interpret_policy)
 
-    def interpret_code_evidence(evaluation):
+    def interpret_code_evidence(evaluation, disabled_reason):
         # The native predicate checks projection integrity even when the human
         # coverage skip applies. Only its successful result may report Off.
         skipped = getattr(evaluation, "evidence_coverage_skipped", False) is True
         return SpecPlanningComponent(
             "code_evidence", "ready", "off" if skipped else "blocking", True,
             native_result="off" if skipped else "passed",
+            reason_codes=(disabled_reason,) if skipped and disabled_reason else (),
         )
 
     for key, method, skip, field in PLANNING_COVERAGE_CHECKS:
-        enabled = not (skip and (getattr(spec, skip, False) or settings.get(skip + "_global", False)))
-        if key == "acceptance_coverage":
-            enabled = enabled and quality_enabled
-        elif key == "task_requirement_links":
-            enabled = not settings.get("skip_task_requirement_link_gate_global", False)
+        board_flag = f"{skip}_global" if skip else None
+        if key == "task_requirement_links":
+            board_flag = "skip_task_requirement_link_gate_global"
+        disabled_reason = None
+        if key == "acceptance_coverage" and not quality_enabled:
+            disabled_reason = quality_disabled_reason
+        elif board_flag and settings.get(board_flag, False):
+            disabled_reason = "disabled_by_board_policy"
+        elif skip and getattr(spec, skip, False):
+            disabled_reason = "disabled_by_spec_exception"
+        code_evidence = key == "code_evidence"
         await observe(
             key, ("spec.entity.read", *_COVERAGE_READ_PERMISSIONS[key]),
             lambda method=method: getattr(cards, method)(spec, board),
-            enabled=enabled or key == "code_evidence", applicable=bool(getattr(spec, field, None)) if field else True,
+            enabled=disabled_reason is None or code_evidence,
+            disabled_reason=disabled_reason, applicable=bool(getattr(spec, field, None)) if field else True,
             next_action=action("spec.entity.edit_fields", "review_planning_content"),
-            interpret=interpret_code_evidence if key == "code_evidence" else None,
+            interpret=(lambda evaluation, reason=disabled_reason: interpret_code_evidence(evaluation, reason))
+            if code_evidence else None,
         )
     await observe(
         "architecture", ("spec.entity.read", "spec.architecture.read"),

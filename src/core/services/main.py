@@ -3371,6 +3371,9 @@ async def _reset_v2_knowledge_for_relink(
     return True
 
 
+_LINK_TASK_MCP_GUIDANCE = "Use pulse_relation_save with relation_type=link_task and operation=add"
+
+
 class CardService:
     """Service for card operations."""
 
@@ -5929,9 +5932,8 @@ class CardService:
                 f"in spec '{spec.title}' have no linked task cards or complete inherited responsibility "
                 f"({titles}{suffix}). "
                 f"REQUIRED ACTION: Resolve the qualified FR contribution and the BR criteria, "
-                f"or link task cards directly to each business rule via "
-                f"okto_pulse_link_task(target_type='rule', target_id=<rule_id>, "
-                f"card_id=<card_id>, spec_id=<spec_id>). "
+                f"or link task cards directly to each business rule. "
+                f"{_LINK_TASK_MCP_GUIDANCE} for a business_rule target. "
                 f"Alternatively, enable 'skip rules coverage' on the spec or board."
             )
 
@@ -5960,9 +5962,8 @@ class CardService:
                 f"Cannot validate spec: {len(unlinked_trs)} technical requirement(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({previews}{suffix}). "
-                f"REQUIRED ACTION: Link task cards to each TR via "
-                f"okto_pulse_link_task(target_type='tr', target_id=<tr_id>, "
-                f"card_id=<card_id>, spec_id=<spec_id>). "
+                f"REQUIRED ACTION: Link task cards to each technical requirement. "
+                f"{_LINK_TASK_MCP_GUIDANCE} for a technical_requirement target. "
                 f"Alternatively, enable 'skip TRs coverage' on the spec or board."
             )
 
@@ -5995,9 +5996,8 @@ class CardService:
                 f"Cannot validate spec: {len(unlinked)} API contract(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({previews}{suffix}). "
-                f"REQUIRED ACTION: Link task cards to each API contract via "
-                f"okto_pulse_link_task(target_type='contract', "
-                f"target_id=<contract_id>, card_id=<card_id>, spec_id=<spec_id>). "
+                f"REQUIRED ACTION: Link task cards to each API contract. "
+                f"{_LINK_TASK_MCP_GUIDANCE} for an api_contract target. "
                 f"Alternatively, enable 'skip contract coverage' on the spec or board."
             )
 
@@ -6027,9 +6027,8 @@ class CardService:
                 f"Cannot validate spec: {len(unlinked)} integration requirement(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({titles}{suffix}). "
-                f"REQUIRED ACTION: Link task cards to each IR via "
-                f"okto_pulse_link_task(target_type='ir', target_id=<ir_id>, "
-                f"card_id=<card_id>, spec_id=<spec_id>). "
+                f"REQUIRED ACTION: Link task cards to each integration requirement. "
+                f"{_LINK_TASK_MCP_GUIDANCE} for an integration_requirement target. "
                 f"Alternatively, enable 'skip IR coverage' on the spec or board."
             )
 
@@ -6059,9 +6058,8 @@ class CardService:
                 f"Cannot validate spec: {len(unlinked)} observability requirement(s) "
                 f"in spec '{spec.title}' have no linked task cards "
                 f"({titles}{suffix}). "
-                f"REQUIRED ACTION: Link task cards to each OR via "
-                f"okto_pulse_link_task(target_type='or', target_id=<or_id>, "
-                f"card_id=<card_id>, spec_id=<spec_id>). "
+                f"REQUIRED ACTION: Link task cards to each observability requirement. "
+                f"{_LINK_TASK_MCP_GUIDANCE} for an observability_requirement target. "
                 f"Alternatively, enable 'skip OR coverage' on the spec or board."
             )
 
@@ -6179,9 +6177,10 @@ class CardService:
             raise ValueError(
                 f"Cannot validate spec: {len(orphaned)} normal task card(s) "
                 f"in spec '{spec.title}' have no direct FR/TR/BR/IR/OR link "
-                f"({previews}{suffix}). REQUIRED ACTION: Link each task via "
-                f"okto_pulse_link_task(target_type='fr'|'tr'|'rule'|'ir'|'or', ...), "
-                f"or use the human-only card/board skip in the UI."
+                f"({previews}{suffix}). REQUIRED ACTION: Link each task to a covered requirement. "
+                f"{_LINK_TASK_MCP_GUIDANCE} with a functional_requirement, technical_requirement, "
+                f"business_rule, integration_requirement or observability_requirement target. "
+                f"The operator can also apply an explicit Card or Board exception in the UI."
             )
 
     async def check_decisions_coverage(
@@ -6760,7 +6759,7 @@ class CardService:
                 if not test_task:
                     raise ValueError(
                         f"Linked test task '{test_task_id}' not found. "
-                        f"Remove it from linked_test_task_ids using okto_pulse_update_card "
+                        f"Remove it from linked_test_task_ids using pulse_card_save "
                         f"and link a valid test task instead."
                     )
 
@@ -6777,9 +6776,7 @@ class CardService:
                     raise ValueError(
                         f"Linked test task '{test_task.title}' has no test_scenario_ids. "
                         f"A test task must be linked to at least one test scenario. "
-                        f"Use okto_pulse_link_task(target_type='scenario', "
-                        f"target_id=<scenario_id>, card_id=<test_card_id>, "
-                        f"spec_id=<spec_id>) to link the test task to a scenario, "
+                        f"{_LINK_TASK_MCP_GUIDANCE} for a test_scenario target, "
                         f"or create a new test task with test_scenario_ids set."
                     )
 

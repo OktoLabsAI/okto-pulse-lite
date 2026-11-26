@@ -1,0 +1,194 @@
+{
+  "acceptance": {
+    "A16": "PARTIAL",
+    "A50": "PASS",
+    "A68": "PARTIAL",
+    "A83": "PASS"
+  },
+  "scope": "Reason and remediation for Spec planning coverage gates",
+  "authority": [
+    "M02",
+    "R08",
+    "K06",
+    "A16",
+    "A1-06"
+  ],
+  "runtime": {
+    "source_basis": "e7a614511b2707e48a0e8de0ed9a3e53b9066886+spec-readiness:41631240be7343e87235ce1d63dd61a9dbb733fc+card-service:7bc07537194b59acabc60a61927aa08e97896f96",
+    "wheel_sha256": "2af7e30710ad5de02beb6078eab5c575a35375f28f7c5fa559a348772130fa76",
+    "previous_wheel_sha256": "59a60be7885033d076c5cafe8178f3e776fe74f294409e9e131dfbbcebf9e8c1",
+    "installed_member_count": 1486,
+    "changed_wheel_members": [
+      "core/services/main.py",
+      "core/services/spec_planning_readiness.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "fixture": "New isolated SQLite home with identical Spec and unlinked Task content on two Boards",
+    "replay": "scripts/verify_lite_board_settings_runtime.py",
+    "raw_report": "D:/tmp/r5-gate-explanations-e7a6/runtime-report.json",
+    "raw_report_sha256": "ae96b2388af84a24bd305b58c9c06622971b0c4ea728f29985baf3b0ac375e39",
+    "board_settings_paths_after_restart": 58
+  },
+  "observations": {
+    "policy_components": {
+      "skip_test_coverage_global": [
+        "acceptance_coverage",
+        "test_card_coverage"
+      ],
+      "skip_rules_coverage_global": [
+        "business_coverage"
+      ],
+      "skip_trs_coverage_global": [
+        "technical_coverage"
+      ],
+      "skip_contract_coverage_global": [
+        "contract_coverage"
+      ],
+      "skip_ir_coverage_global": [
+        "integration_coverage"
+      ],
+      "skip_or_coverage_global": [
+        "observability_coverage"
+      ],
+      "skip_task_requirement_link_gate_global": [
+        "task_requirement_links"
+      ]
+    },
+    "matched_transports": [
+      "REST validation-cycle",
+      "MCP pulse_next"
+    ],
+    "fields": [
+      "state",
+      "mode",
+      "native_result",
+      "reason_codes"
+    ],
+    "both_boards_observations_per_transport": 22,
+    "disabled_reason": [
+      "disabled_by_board_policy"
+    ],
+    "task_link_after_restoring_policy": [
+      "blocked",
+      "blocking",
+      "failed",
+      [
+        "task_requirement_links_required"
+      ]
+    ],
+    "task_link_after_following_the_mcp_action": [
+      "ready",
+      "blocking",
+      "passed",
+      []
+    ],
+    "task_link_control_remained_blocked": [
+      "blocked",
+      "blocking",
+      "failed",
+      [
+        "task_requirement_links_required"
+      ]
+    ],
+    "verified_link_guidance": [
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links"
+    ],
+    "remediation": {
+      "tool": "pulse_relation_save",
+      "relation_type": "link_task",
+      "operation": "add",
+      "target_type": "functional_requirement"
+    }
+  },
+  "unit_coverage": {
+    "effective_reason_precedence": [
+      "Spec validation disabled by Board policy",
+      "Board coverage override",
+      "Spec exception"
+    ],
+    "code_evidence": "Verify native projection integrity before showing the Board override or Spec exception; preserve unavailable and permission-denied outcomes.",
+    "junit": {
+      "red": {
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 0,
+        "junit_sha256": "01eab89c556b44c14045f74ec7a9ab1c362366803c330fbac8e050405b48dddb",
+        "file": "D:/tmp/r5-gate-explanations-e7a6/red/junit.xml",
+        "test_files": [
+          "test_e2e_contract_friction_repairs",
+          "test_spec_planning_readiness"
+        ]
+      },
+      "core": {
+        "tests": 94,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 94,
+        "junit_sha256": "bd4943698a2a764f691e7b0724c0c1a7c6917f607b1ed6caf44b8e9da536147a",
+        "file": "D:/tmp/r5-gate-explanations-e7a6/core-green/junit.xml",
+        "test_files": [
+          "test_e2e_contract_friction_repairs",
+          "test_r4_test2_test_card_gate_behavior",
+          "test_spec_planning_readiness",
+          "test_task_requirement_link_gate"
+        ]
+      },
+      "transport": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "passed": 8,
+        "junit_sha256": "97d32d3d303e5948a6fc9a7d0bdf2e3b6b40047acbd5efbee73fb1b5da4ea777",
+        "file": "D:/tmp/r5-gate-explanations-e7a6/transport-green/junit.xml",
+        "test_files": [
+          "test_lite_task_link_transport",
+          "test_lite_validation_transport"
+        ]
+      }
+    }
+  },
+  "remaining_a16_scope": "Certify the other gates and their effective configuration and operator-facing explanations.",
+  "browser": {
+    "platform": "Windows",
+    "browser": "Microsoft Edge through Playwright CLI",
+    "fixture": "An isolated installed runtime with one Spec and one unlinked normal Task",
+    "before": {
+      "row": "Task allocation",
+      "state": "Off",
+      "reason": "disabled by board policy"
+    },
+    "native_board_settings_action": "Turned off Skip task requirement link gate",
+    "rest_readback": {
+      "skip_task_requirement_link_gate_global": false
+    },
+    "after_reopening_same_spec": {
+      "row": "Task allocation",
+      "state": "Required",
+      "action": "pulse_relation_save"
+    },
+    "screenshots": {
+      "output/playwright/r5-board-gate-explanations/off.png": {
+        "sha256": "38274585020a909cc808dd59dcc851c4ec8a6745f1c65c805a378e74abd04a7f",
+        "width": 654,
+        "height": 57
+      },
+      "output/playwright/r5-board-gate-explanations/required.png": {
+        "sha256": "b3457291fbe2cd9ee2654ad7a0735ddf1577eae14efd5ca5e9e1a5de94c1c8fb",
+        "width": 654,
+        "height": 167
+      }
+    },
+    "other_browser_responses": [
+      "503 during runtime activation",
+      "422 on the Spec checklist binding read"
+    ]
+  }
+}
