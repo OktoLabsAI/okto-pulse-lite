@@ -844,6 +844,19 @@ controls and the Refresh action to their original declarations.
 [Keyboard verification](inventory/r5-global-search-keyboard-verification.json) ·
 [Tagged capture bindings](inventory/ui-baseline-captures.json).
 
+### Knowledge Graph Help keyboard and mobile layout
+
+The graph toolbar, empty-state help button, and question-mark shortcut
+open the same titled dialog. The graph's controls stop receiving input
+while help is open. Tab and Shift+Tab cycle through the help controls.
+Escape or the Close help button returns focus to the opener.
+
+The desktop topic list and schema label remain visible. At 390 × 844,
+the topic selector sits above the text, which occupies 99% of the
+dialog width. The preceding installed build used 36% at that size.
+[Paired help captures](output/playwright/r5-graph-help-keyboard) ·
+[Installed verification](inventory/r5-graph-help-keyboard-verification.json).
+
 ### Knowledge Graph agent guidance
 
 The paired installed browser captures at 1,440 and 390 px show the

@@ -1050,6 +1050,12 @@
       "output/playwright/r5-global-search-keyboard/candidate/result-390.png",
       "output/playwright/r5-global-search-keyboard/previous/result-1440.png",
       "output/playwright/r5-global-search-keyboard/previous/result-390.png"
+    ],
+    "output/playwright/r5-graph-help-keyboard": [
+      "output/playwright/r5-graph-help-keyboard/candidate/help-1440.png",
+      "output/playwright/r5-graph-help-keyboard/candidate/help-390.png",
+      "output/playwright/r5-graph-help-keyboard/previous/help-1440.png",
+      "output/playwright/r5-graph-help-keyboard/previous/help-390.png"
     ]
   },
   "screenshots": {
@@ -5117,6 +5123,26 @@
       "width": 390,
       "height": 844,
       "sha256": "00041a8681d097fe3911cd38abfa8e134899e4898ae803f8171dcfe167f0854a"
+    },
+    "output/playwright/r5-graph-help-keyboard/candidate/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "edc49a08362c1ffb4f0174171a65f4af19b26fdedb60fe3b36722aeefbefc4a8"
+    },
+    "output/playwright/r5-graph-help-keyboard/candidate/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "69a7785f7ce649acf752def1c72c6e6936c3e2b25404218a33924f24da91ddb1"
+    },
+    "output/playwright/r5-graph-help-keyboard/previous/help-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "70456d8f4722b33cc3eedbb76e1ee1711618774d0fa255441364ae3ded35fceb"
+    },
+    "output/playwright/r5-graph-help-keyboard/previous/help-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "6048759e462d097cd08fa977865a2541554463401dbc9e83ac0c719a4fc976b2"
     }
   }
 }

@@ -5299,3 +5299,21 @@ MCP mutations. The installed Spec replay used the repository's async
 fixture configuration. The wider inventory and gate acceptances remain
 partial.
 [Operational gate verification](inventory/r5-operational-gate-verification.json).
+
+### Knowledge Graph Help keyboard and mobile layout
+
+Chromium at 1440 × 1000 and 390 × 844 exercised the graph toolbar,
+the empty-state help button, and the question-mark shortcut. The titled
+dialog takes focus, disables the graph's controls, and contains the Tab
+cycle. Closing help restores the opener. The next Escape closes the
+graph. Topic selection works by keyboard on both layouts. The mobile
+reading area measured 99% of the dialog width, up from 36% in the
+preceding wheel. The preceding build's dialog source matches the
+Community tag. Both builds ran on disposable Boards.
+
+All 18 focused tests passed, and the full frontend suite passed all
+3,152 cases. The installed wheel matched the 80 packaged frontend
+files and served all 79 assets. The registry replay
+preserved 464 REST registrations and 19 public MCP tools. A62 remains
+partial for the wider interface.
+[Knowledge Graph Help verification](inventory/r5-graph-help-keyboard-verification.json).
