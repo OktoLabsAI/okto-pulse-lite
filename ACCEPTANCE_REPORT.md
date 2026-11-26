@@ -4690,3 +4690,17 @@ correction and all 79 focused cases passed afterward. The full frontend
 suite passed all 3,142 tests in 308 files. A62 remains partial for the
 rest of the interface.
 [Installed browser verification](inventory/r5-board-tour-pause-verification.json).
+
+### Frontend module preservation
+
+The TypeScript replay compared 906 KEEP declarations and the top-level
+statements of four changed modules whose module entry is KEEP. Those four
+modules are App, GuidedHelpProvider, GuidedHelpPopover and the Guided Help
+types. The comparison checks imports, declarations outside the approved
+delta and statement order against the pinned Community tag.
+
+Three negative controls rejected a removed import, an added top-level
+statement and a duplicate declaration with an approved name. All 30,579
+matrix entries now have an evidence link. A03 remains partial pending
+functional qualification of the complete inventory.
+[Declaration and module evidence](inventory/r5-ui-declaration-source-evidence.json).

@@ -276,24 +276,38 @@ def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
         "checked_files": len(files),
     })
     identities = set()
+    modules = set()
     for path, file in files.items():
         baseline_blob = file["baseline_blob"]
         candidate_blob = file["candidate_blob"]
         declarations = file["declarations"]
-        if not declarations or baseline_blob == candidate_blob or not all(
+        module = file.get("module")
+        if (not declarations and not module) or baseline_blob == candidate_blob or not all(
             re.fullmatch(r"[0-9a-f]{40}", blob) for blob in (baseline_blob, candidate_blob)
         ):
             raise ValueError(f"Invalid changed UI source comparison for {path}")
         for identity, digest in declarations.items():
-            if identity in identities or identity not in ui or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            if (identity in identities or identity not in ui or ui[identity]["symbol"] == "<module>"
+                    or not re.fullmatch(r"[0-9a-f]{64}", digest)):
                 raise ValueError(f"Invalid UI declaration source witness for {identity}")
             require_fields(identity, ui[identity], {"path": path, "git_blob": baseline_blob})
             require_fields(identity, entries[identity], {"disposition": "KEEP"})
             identities.add(identity)
-    require_fields("UI declaration source evidence", report, {"checked_declarations": len(identities)})
+        if module:
+            identity = module["id"]
+            if identity != f"ui_components:community:{path}#<module>::1" or not re.fullmatch(
+                r"[0-9a-f]{64}", module["digest"]
+            ):
+                raise ValueError(f"Invalid UI module source witness for {path}")
+            require_fields(identity, ui[identity], {"path": path, "symbol": "<module>", "git_blob": baseline_blob})
+            require_fields(identity, entries[identity], {"disposition": "KEEP"})
+            modules.add(identity)
+    require_fields("UI declaration source evidence", report, {
+        "checked_declarations": len(identities), "checked_modules": len(modules),
+    })
     linked = {identity for identity, entry in entries.items() if UI_DECLARATION_EVIDENCE.as_posix() in entry["evidence"]}
-    same_ids("UI declaration source evidence links", identities, linked)
-    return {"checked_files": len(files), "checked_declarations": len(identities)}
+    same_ids("UI declaration and module source evidence links", identities | modules, linked)
+    return {"checked_files": len(files), "checked_declarations": len(identities), "checked_modules": len(modules)}
 
 
 def verify_packaged_diagram_resources(root: Path, candidates: dict, entries: dict) -> dict:

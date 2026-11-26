@@ -1,9 +1,10 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 57,
+  "checked_files": 58,
   "checked_declarations": 906,
-  "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
+  "checked_modules": 4,
+  "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
     "frontend/src/App.tsx": {
       "baseline_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
@@ -13,6 +14,10 @@
         "ui_components:community:frontend/src/App.tsx#StageTab::84": "7c9680aea70bdca79bea42850326ea4225430b13d25429263ff9fcc20b108a9f",
         "ui_components:community:frontend/src/App.tsx#STAGE_TABS::106": "ad3c31a2417905804e0283ba43f4d215e2e33a673f2ed8d638734affca84e800",
         "ui_components:community:frontend/src/App.tsx#App:default:697": "9b1c5e45a305523763a5ac8ffe6d38f4bb0bf81751f7b481541cc24cab9866ee"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/App.tsx#<module>::1",
+        "digest": "5941775107cd343fdab43f2656b26836b0a17aaca09eb9e0e5bcfd74b31b4cd5"
       }
     },
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -159,6 +164,15 @@
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseState::17": "8927ef51552fe74ab2484b3be1983fc7751617d5efb3f9387b6775b7a3b49a5b"
       }
     },
+    "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {
+      "baseline_blob": "c6c04e37399c8336e1539186fe24507fe7fdabae",
+      "candidate_blob": "0183240184174cdd2863aca1ede6281d58f3d7b8",
+      "declarations": {},
+      "module": {
+        "id": "ui_components:community:frontend/src/components/guided-help/GuidedHelpPopover.tsx#<module>::1",
+        "digest": "b4101cfb50322d69ee84b96797ab6ba2a0c851fccdf179923addaf1919462a14"
+      }
+    },
     "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {
       "baseline_blob": "142a2e17334ce94d2b3a44c029ca1a0e652ad55c",
       "candidate_blob": "77db0e464156f29dd2cb11787581f5880d1808c6",
@@ -167,6 +181,10 @@
         "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#ManualStepTarget::22": "12dc75de146c0eb19684d583bb6e937a4e120b6bd3f8c7d60f7693f054b859c4",
         "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#useGuidedHelp:useGuidedHelp:394": "1f9cd9ed1da9dd4ca7a61295c26143f5687a08c8adeaca8148c1c3cdb41cfac7",
         "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#useOptionalGuidedHelp:useOptionalGuidedHelp:402": "c77873c7e7655b3b215ff127a60e215851171e30d1192d4c56c284936ef38662"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/guided-help/GuidedHelpProvider.tsx#<module>::1",
+        "digest": "c8cc61724a72be3e66ff1b91a88d8854d1145a4d1da38a36bec51041cef4ed68"
       }
     },
     "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx": {
@@ -208,6 +226,10 @@
         "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpTelemetryAdapter:GuidedHelpTelemetryAdapter:112": "d0de48b77b0d0faf42c0dff672cce8b453cc4006a2139747775084256a1ecd82",
         "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpPopoverProgress:GuidedHelpPopoverProgress:126": "8819f0ba68c8648a2586e51ee12ff34a814d16e1b638f72ffdc31acb18dd4bca",
         "ui_components:community:frontend/src/components/guided-help/types.ts#GuidedHelpContextValue:GuidedHelpContextValue:144": "7fb93fa96a72f7402b02f5e71645ae728c1730192b13acd737be0e83ff506ea1"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/guided-help/types.ts#<module>::1",
+        "digest": "4b572ba1b9967171a063d14ad329c5c5562aedaa22229785727f32085b72ce8d"
       }
     },
     "frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {

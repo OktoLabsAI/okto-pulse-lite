@@ -40,19 +40,36 @@ function sources(ref) {
   return files;
 }
 
-function declarations(path, blob) {
+function source(path, blob) {
   const tree = ts.createSourceFile(path, git('cat-file', 'blob', blob), ts.ScriptTarget.Latest, true);
   if (tree.parseDiagnostics.length) {
     throw new Error(`TypeScript parser rejected ${path}: ${tree.parseDiagnostics[0].messageText}`);
   }
+  return tree;
+}
+
+function declarations(path, tree) {
   const groups = new Map();
   for (const item of topLevelSymbols(ts, tree)) {
     const key = JSON.stringify([item.symbol, item.exported_as]);
     const id = `ui_components:community:${path}#${item.symbol}:${item.exported_as}:${item.line}`;
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ id, signature: declarationSignature(ts, printer, tree, item) });
+    groups.get(key).push({ id, ...item, signature: declarationSignature(ts, printer, tree, item) });
   }
   return groups;
+}
+
+function moduleSignature(tree, groups, mutable) {
+  const exempt = new Map();
+  for (const key of mutable) {
+    for (const { node, owner } of groups.get(key) ?? []) {
+      // Only a declaration that owns the entire statement can exempt it.
+      // A single binding or export specifier cannot exempt its neighbors.
+      if (node === owner) exempt.set(owner, [key, node.kind]);
+    }
+  }
+  return JSON.stringify(tree.statements
+    .map(statement => exempt.get(statement) ?? printer.printNode(ts.EmitHint.Unspecified, statement, tree)));
 }
 
 const baseline = commit(baselineRef);
@@ -68,13 +85,17 @@ const absentDeclarations = new Set();
 const files = {};
 let checkedFiles = 0;
 let checkedDeclarations = 0;
+let checkedModules = 0;
 
 for (const [path, blob] of sources(baseline)) {
   const currentBlob = candidateFiles.get(path);
   if (blob === currentBlob) continue;
-  const original = declarations(path, blob);
-  const current = currentBlob ? declarations(path, currentBlob) : new Map();
+  const baselineTree = source(path, blob);
+  const currentTree = currentBlob ? source(path, currentBlob) : undefined;
+  const original = declarations(path, baselineTree);
+  const current = currentTree ? declarations(path, currentTree) : new Map();
   const matched = {};
+  const mutable = [];
   const record = ({ id, signature }) => {
     matched[id] = createHash('sha256').update(signature).digest('hex');
   };
@@ -88,7 +109,10 @@ for (const [path, blob] of sources(baseline)) {
       if (!entry) throw new Error(`Missing inventory entry: ${id}`);
       return entry.disposition === 'KEEP';
     });
-    if (!kept.length) continue;
+    if (!kept.length) {
+      mutable.push(key);
+      continue;
+    }
     checkedFile = true;
     checkedDeclarations += kept.length;
     const signatures = (current.get(key) ?? []).map(item => item.signature);
@@ -113,9 +137,22 @@ for (const [path, blob] of sources(baseline)) {
       }
     }
   }
-  checkedFiles += Number(checkedFile);
-  if (checkedFile) {
-    files[path] = { baseline_blob: blob, candidate_blob: currentBlob, declarations: matched };
+  const evidence = { baseline_blob: blob, candidate_blob: currentBlob, declarations: matched };
+  const moduleId = `ui_components:community:${path}#<module>::1`;
+  const moduleEntry = coverage[moduleId];
+  if (!moduleEntry) throw new Error(`Missing inventory entry: ${moduleId}`);
+  if (moduleEntry.disposition === 'KEEP') {
+    const signature = moduleSignature(baselineTree, original, mutable);
+    if (!currentTree || moduleSignature(currentTree, current, mutable) !== signature) {
+      differences.push(moduleId);
+    } else {
+      evidence.module = { id: moduleId, digest: createHash('sha256').update(signature).digest('hex') };
+    }
+    checkedModules += 1;
+  }
+  if (checkedFile || evidence.module) {
+    checkedFiles += 1;
+    files[path] = evidence;
   }
 }
 
@@ -132,11 +169,11 @@ if (unreviewed.length || stale.length || keptAbsences.length) {
 }
 
 console.log(JSON.stringify({
-  baseline, candidate, typescript: ts.version, checkedFiles, checkedDeclarations,
+  baseline, candidate, typescript: ts.version, checkedFiles, checkedDeclarations, checkedModules,
   reviewedAbsences: reviewedAbsences.size, differences,
 }));
 if (differences.length) {
-  console.error(`Changed or missing UI declarations classified KEEP: ${differences.length}`);
+  console.error(`Changed or missing UI declarations or modules classified KEEP: ${differences.length}`);
   process.exitCode = 1;
 } else {
   const evidence = {
@@ -144,7 +181,8 @@ if (differences.length) {
     typescript: ts.version,
     checked_files: checkedFiles,
     checked_declarations: checkedDeclarations,
-    scope: 'Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.',
+    checked_modules: checkedModules,
+    scope: 'Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.',
     files,
   };
   if (output) {
