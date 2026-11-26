@@ -4614,3 +4614,26 @@ rerun used a 20-second test limit after three foreign-Spec context cases
 exceeded the initial five-second limit. A62 remains partial elsewhere in the
 interface.
 [Task board keyboard verification](inventory/r5-task-keyboard-navigation-verification.json).
+
+### Spec planning gate census and Board policy effects
+
+All 17 components in the pinned Core planning registry have explicit
+matrix bindings. The four added rows cover Requirement Lint, Policy
+Compliance, Architecture and resource task coverage. The matrix now has
+27 gate contracts and 58 typed Board Settings paths.
+
+The installed wheel replayed seven policy changes across two equivalent
+Boards and read back all 58 settings paths after restart. REST and
+authenticated `pulse_next` agreed on state, mode, native result and reason
+codes for 16 components. Policy Compliance returned the operator decision
+in REST. The assigned agent received `read_access_required`, with semantic
+assessment details reserved for the operator surface.
+
+The replay checked the technical validation and Requirement Lint policy,
+resource task coverage, Architecture propagation and Code Evidence. Mockup
+propagation created a Task attachment that persisted after the policy was
+disabled and the server restarted. Marking Architecture inapplicable on
+the Draft cleared that blocker while retaining Task resource coverage.
+All 152 retained native tests passed. A02 and A16 remain partial for
+the broader inventory and operator-facing gate explanations.
+[Installed planning gate census](inventory/r5-installed-planning-gate-census.json).

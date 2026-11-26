@@ -4422,6 +4422,30 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
     return rows
 
 
+PLANNING_REGISTRY_PATH = "src/okto_pulse/core/domain/spec_planning_readiness.py"
+PLANNING_GATE_PREFIX = "gate_contract:spec_planning_"
+PLANNING_GATE_ALIASES = {
+    "spec_validation": "gate_contract:spec_validation",
+    "decomposition": "gate_contract:spec_qualitative_evaluation",
+    "curated_checklist": "gate_contract:spec_checklist",
+}
+INSTALLED_PLANNING_GATES_EVIDENCE = "inventory/r5-installed-planning-gate-census.json"
+
+
+def pinned_planning_components(source: bytes) -> dict[str, int]:
+    declaration = next(
+        node.value for node in ast.parse(source).body
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "PLANNING_COMPONENTS"
+            for target in node.targets
+        )
+    )
+    components = {ast.literal_eval(entry): entry.lineno for entry in declaration.elts}
+    if len(components) != len(declaration.elts):
+        raise ValueError("Duplicate key in the pinned planning registry")
+    return components
+
+
 def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> list[dict]:
     readiness_path = "src/okto_pulse/core/services/spec_planning_readiness.py"
     service_path = "src/okto_pulse/core/services/main.py"
@@ -4516,6 +4540,56 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
             )
         if key == "code_evidence":
             row["resulting_rule"] += " Report an exception after native projection integrity is verified."
+
+    registry = pinned_planning_components((core_snapshot / PLANNING_REGISTRY_PATH).read_bytes())
+    observations = {
+        call.args[0].value: call.lineno
+        for call in ast.walk(readiness)
+        if isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "observe"
+        and call.args and isinstance(call.args[0], ast.Constant)
+    }
+    additional = {
+        "requirement_lint": (
+            ("require_spec_validation", "lint_languages"),
+            "Require accepted Requirement Lint for the current edition when technical validation is enabled.",
+            ("tests/test_spec_planning_lint_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
+        ),
+        "policy_compliance": (
+            (), "Apply the native transition requirements from adopted Guideline metrics and current policy evidence.",
+            ("tests/test_spec_planning_policy_parity.py",),
+        ),
+        "architecture": (
+            ("auto_derive_spec_resources_enabled", "auto_derive_spec_resource_types"),
+            "Require a provided or explicitly inapplicable Architecture resource when Board propagation requires it.",
+            ("tests/test_spec_planning_resource_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
+        ),
+        "resource_coverage": (
+            ("require_spec_validation", "require_spec_resource_task_coverage"),
+            "Require task coverage of effective Architecture and Mockups at configured technical validation.",
+            ("tests/test_spec_planning_resource_parity.py", RESOURCE_COVERAGE_BOARD_EVIDENCE, INSTALLED_PLANNING_GATES_EVIDENCE),
+        ),
+    }
+    for key, (fields, purpose, evidence_paths) in additional.items():
+        field_defaults = {field: json.loads(settings_by_field[field]["baseline_contract"]).get("default") for field in fields}
+        ui_refs = sorted({ref for field in fields for ref in json.loads(settings_by_field[field]["ui_references"])})
+        rows.append({
+            "id": PLANNING_GATE_PREFIX + key,
+            "setting": key,
+            "schema": f"core:{PLANNING_REGISTRY_PATH}:{registry[key]}",
+            "baseline_contract": json.dumps({
+                "entity": "Spec", "stage": "planning admission", "purpose": purpose, "board_settings": field_defaults,
+                "preview": "Spec planning readiness", "lite_action": "pulse_transition validate or start",
+            }, ensure_ascii=False, sort_keys=True),
+            "ui_references": json.dumps(ui_refs),
+            "service_reference_candidates": json.dumps([f"core:{readiness_path}:{observations[key]}"]),
+            "test_reference_candidates": "[]",
+            "disposition": "KEEP",
+            "authority": "DEFAULT KEEP/A1-06",
+            "resulting_rule": purpose,
+            "test_evidence": "; ".join(evidence_paths),
+        })
+    if {row["setting"] for row in rows} | PLANNING_GATE_ALIASES.keys() != registry.keys():
+        raise ValueError("Planning gate rows do not cover the pinned component registry")
     return rows
 
 
@@ -4734,6 +4808,17 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             row.update(disposition="MODIFY", authority="M03/M04/M08/R01/K06/A16",
                        resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured. Identify the Board policy when technical validation is disabled.")
             row["test_evidence"] += f"; {BOARD_GATE_EXPLANATIONS}"
+        if row["id"] == "board_setting:analytics" or row["id"].startswith((
+            "board_setting:analytics.version", "board_setting:analytics.flow_health",
+        )):
+            row["test_evidence"] += "; inventory/r5-flow-health-policy-verification.json"
+        if row["id"] in {
+            "gate_contract:spec_validation", "gate_contract:resource_gate", "gate_contract:spec_planning_code_evidence",
+            "board_setting:require_spec_validation", "board_setting:require_spec_resource_task_coverage",
+            "board_setting:auto_derive_spec_resources_enabled", "board_setting:auto_derive_spec_resource_types",
+            "board_setting:skip_code_evidence_coverage_global",
+        }:
+            row["test_evidence"] += f"; {INSTALLED_PLANNING_GATES_EVIDENCE}"
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
     write_csv(ROOT / "GATE_MATRIX.csv", " ".join(rows[0]), rows)

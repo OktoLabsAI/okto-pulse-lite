@@ -1,0 +1,1384 @@
+{
+  "scope": "Pinned storage-independent Spec planning component registry and installed Board policy effects.",
+  "acceptance": {
+    "A02": "PARTIAL",
+    "A16": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "baseline_core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "registry_keys": [
+    "spec_validation",
+    "decomposition",
+    "requirement_lint",
+    "curated_checklist",
+    "policy_compliance",
+    "acceptance_coverage",
+    "test_card_coverage",
+    "business_coverage",
+    "technical_coverage",
+    "contract_coverage",
+    "integration_coverage",
+    "observability_coverage",
+    "task_requirement_links",
+    "decision_verification",
+    "code_evidence",
+    "architecture",
+    "resource_coverage"
+  ],
+  "component_bindings": {
+    "spec_validation": "gate_contract:spec_validation",
+    "decomposition": "gate_contract:spec_qualitative_evaluation",
+    "requirement_lint": "gate_contract:spec_planning_requirement_lint",
+    "curated_checklist": "gate_contract:spec_checklist",
+    "policy_compliance": "gate_contract:spec_planning_policy_compliance",
+    "acceptance_coverage": "gate_contract:spec_planning_acceptance_coverage",
+    "test_card_coverage": "gate_contract:spec_planning_test_card_coverage",
+    "business_coverage": "gate_contract:spec_planning_business_coverage",
+    "technical_coverage": "gate_contract:spec_planning_technical_coverage",
+    "contract_coverage": "gate_contract:spec_planning_contract_coverage",
+    "integration_coverage": "gate_contract:spec_planning_integration_coverage",
+    "observability_coverage": "gate_contract:spec_planning_observability_coverage",
+    "task_requirement_links": "gate_contract:spec_planning_task_requirement_links",
+    "decision_verification": "gate_contract:spec_planning_decision_verification",
+    "code_evidence": "gate_contract:spec_planning_code_evidence",
+    "architecture": "gate_contract:spec_planning_architecture",
+    "resource_coverage": "gate_contract:spec_planning_resource_coverage"
+  },
+  "added_matrix_rows": [
+    "gate_contract:spec_planning_requirement_lint",
+    "gate_contract:spec_planning_policy_compliance",
+    "gate_contract:spec_planning_architecture",
+    "gate_contract:spec_planning_resource_coverage"
+  ],
+  "candidate": {
+    "source_commit": "358f4c1b71f52758cca705abbcfe8473f6abb648",
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "ff00dfd155e85b92d79ad70fd227c46c2454cab230a213d971bbd5735418097c",
+      "wheel_sha256": "74f17e1070ab2f9050db50cf4cbe324a41c5e1d31a1b691d2581908695c7d61a",
+      "installed_member_count": 1486
+    },
+    "wheel": {
+      "path": "D:/tmp/r5-task-keyboard-0a4f/wheels-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "74f17e1070ab2f9050db50cf4cbe324a41c5e1d31a1b691d2581908695c7d61a"
+    }
+  },
+  "restart_registry_keys": {
+    "edited": [
+      "spec_validation",
+      "decomposition",
+      "requirement_lint",
+      "curated_checklist",
+      "policy_compliance",
+      "acceptance_coverage",
+      "test_card_coverage",
+      "business_coverage",
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links",
+      "decision_verification",
+      "code_evidence",
+      "architecture",
+      "resource_coverage"
+    ],
+    "control": [
+      "spec_validation",
+      "decomposition",
+      "requirement_lint",
+      "curated_checklist",
+      "policy_compliance",
+      "acceptance_coverage",
+      "test_card_coverage",
+      "business_coverage",
+      "technical_coverage",
+      "contract_coverage",
+      "integration_coverage",
+      "observability_coverage",
+      "task_requirement_links",
+      "decision_verification",
+      "code_evidence",
+      "architecture",
+      "resource_coverage"
+    ]
+  },
+  "transport_checks": {
+    "shared_projection_components": 16,
+    "fields_per_component": [
+      "state",
+      "mode",
+      "native_result",
+      "reason_codes"
+    ],
+    "operator_policy_compliance": [
+      "ready",
+      "off",
+      "not_applicable",
+      []
+    ],
+    "assigned_agent_policy_compliance": [
+      "unavailable",
+      null,
+      null,
+      [
+        "read_access_required"
+      ]
+    ],
+    "semantic_assessment_reads": "REST/UI retained. The assigned Lite agent receives unavailable without message, actions or result IDs."
+  },
+  "persisted_board_policy_assertions": {
+    "auto_derive_spec_resources_enabled": false,
+    "auto_derive_spec_resource_types": [
+      "mockup"
+    ],
+    "require_spec_resource_task_coverage": true,
+    "require_spec_validation": false,
+    "skip_code_evidence_coverage_global": true
+  },
+  "settings_paths_verified_after_restart": [
+    "allow_agent_self_answering",
+    "analytics",
+    "analytics.flow_health",
+    "analytics.flow_health.general_stale_hours",
+    "analytics.flow_health.overrides",
+    "analytics.flow_health.rejected_stale_hours",
+    "analytics.flow_health.version",
+    "analytics.version",
+    "auto_derive_spec_resource_types",
+    "auto_derive_spec_resources_enabled",
+    "bug_learning_closeout",
+    "bug_test_gate_min_severity",
+    "code_traceability",
+    "code_traceability.accepted_attestor_policy",
+    "code_traceability.evidence_attestation",
+    "code_traceability.minimum_trust",
+    "code_traceability.mode",
+    "code_traceability.observed_state_policy",
+    "code_traceability.overlap_policy",
+    "code_traceability.preflight_freshness_seconds",
+    "code_traceability.receipt_content",
+    "code_traceability.target_resolution",
+    "delivery_evidence_gate",
+    "design_system_gate_mode",
+    "impact_evidence_mode",
+    "kg_query_timeout_ms",
+    "lint_languages",
+    "max_drift",
+    "max_ideation_ambiguity",
+    "max_refinement_ambiguity",
+    "max_scenarios_per_card",
+    "max_spec_ambiguity",
+    "min_completeness",
+    "min_confidence",
+    "min_spec_assertiveness",
+    "min_spec_clarity",
+    "min_spec_confidence",
+    "min_spec_decidability",
+    "missing_link_gate",
+    "require_full_context_for_critical_actions",
+    "require_ideation_ambiguity_gate",
+    "require_refinement_ambiguity_gate",
+    "require_spec_resource_task_coverage",
+    "require_spec_validation",
+    "require_task_validation",
+    "require_test_task_for_bug",
+    "reviewer_separation_mode",
+    "skip_code_evidence_coverage_global",
+    "skip_cognitive_consolidation",
+    "skip_contract_coverage_global",
+    "skip_decisions_coverage_global",
+    "skip_ir_coverage_global",
+    "skip_or_coverage_global",
+    "skip_rules_coverage_global",
+    "skip_task_requirement_link_gate_global",
+    "skip_test_coverage_global",
+    "skip_test_evidence_global",
+    "skip_trs_coverage_global"
+  ],
+  "fixture": {
+    "boards": [
+      "edited",
+      "control"
+    ],
+    "native_seed": "Independent REST-created Specs with the same content and an uncovered Mockup.",
+    "architecture_exception": "Native operator N/A marked on the edited Draft; the control and Mockup coverage remained unchanged."
+  },
+  "observations": {
+    "initial": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "require_architecture": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_missing_architecture"
+            ]
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "disable_resource_coverage": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_missing_architecture"
+            ]
+          ],
+          "resource_coverage": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": false,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "reenable_resource_coverage": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_missing_architecture"
+            ]
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "derive_mockups_only": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "disable_resource_automation": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "disable_spec_validation": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "ready",
+            "off",
+            "off",
+            [
+              "spec_validation_disabled_by_board_policy"
+            ]
+          ],
+          "requirement_lint": [
+            "ready",
+            "off",
+            "off",
+            [
+              "spec_validation_disabled_by_board_policy"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "skip_code_evidence": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "ready",
+            "off",
+            "off",
+            [
+              "spec_validation_disabled_by_board_policy"
+            ]
+          ],
+          "requirement_lint": [
+            "ready",
+            "off",
+            "off",
+            [
+              "spec_validation_disabled_by_board_policy"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "off",
+            "off",
+            [
+              "disabled_by_board_policy"
+            ]
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "after_restart": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "ready",
+            "off",
+            "off",
+            [
+              "spec_validation_disabled_by_board_policy"
+            ]
+          ],
+          "requirement_lint": [
+            "ready",
+            "off",
+            "off",
+            [
+              "spec_validation_disabled_by_board_policy"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "off",
+            "off",
+            [
+              "disabled_by_board_policy"
+            ]
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "after_restoring_policies": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_missing_architecture"
+            ]
+          ],
+          "resource_coverage": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    },
+    "after_architecture_not_applicable": {
+      "edited": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ],
+          "resource_coverage": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [
+          "Note screen"
+        ],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": true,
+          "advisory": [],
+          "uncovered": []
+        }
+      },
+      "control": {
+        "decisions": {
+          "spec_validation": [
+            "blocked",
+            "blocking",
+            "missing",
+            [
+              "spec_validation_required"
+            ]
+          ],
+          "requirement_lint": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "requirement_lint_required"
+            ]
+          ],
+          "architecture": [
+            "ready",
+            "off",
+            "off",
+            []
+          ],
+          "resource_coverage": [
+            "blocked",
+            "blocking",
+            "failed",
+            [
+              "resource_gate_spec_task_coverage"
+            ]
+          ],
+          "code_evidence": [
+            "ready",
+            "blocking",
+            "passed",
+            []
+          ]
+        },
+        "materialized_task_mockups": [],
+        "native_resource_coverage": {
+          "enabled": true,
+          "allowed": false,
+          "advisory": [],
+          "uncovered": [
+            {
+              "type": "mockup",
+              "id": "sm_note",
+              "title": "Note screen"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "retained_native_tests": {
+    "tests": 152,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "cases_by_module": {
+      "tests.test_spec_planning_lint_parity": 26,
+      "tests.test_spec_planning_policy_parity": 31,
+      "tests.test_spec_planning_resource_parity": 16,
+      "tests.test_board_coverage_override_parity": 3,
+      "tests.test_code_evidence_coverage_gate_persistence": 5,
+      "upstream.core.tests.test_spec_planning_readiness": 71
+    },
+    "junit": {
+      "path": "D:/tmp/r5-planning-census-358f/planning-tests.xml",
+      "sha256": "d929bb99ea07b60956c53d7e360fece5f895dc023e3706b9de1f358672c3b20a"
+    }
+  },
+  "raw_runner_output": {
+    "path": "D:/tmp/r5-planning-census-358f/installed-planning.json",
+    "sha256": "94fbc935a6a21863464858b699e2706cdbfd349b0cf478040a5558d846bedd1f"
+  }
+}

@@ -26,11 +26,16 @@ from index_retained_pytest_results import (
     RESULTS_FILE,
     SUMMARY_FILE,
 )
-from lite_baseline_inventory import BASELINES, ROOT, write_json
+from lite_baseline_inventory import BASELINES, ROOT, git, write_json
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
+    INSTALLED_PLANNING_GATES_EVIDENCE,
+    PLANNING_GATE_ALIASES,
+    PLANNING_GATE_PREFIX,
+    PLANNING_REGISTRY_PATH,
     TRACEABILITY_PHASE_INVENTORY_EVIDENCE,
     build_matrix,
+    pinned_planning_components,
 )
 from lite_relational_domain_inventory import verify_relational_domain
 from verify_lite_file_delta import (
@@ -87,6 +92,39 @@ def same_ids(label: str, expected, actual) -> None:
 def require_fields(label: str, recorded: dict, expected: dict) -> None:
     if any(recorded.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{label} disagrees with {expected}")
+
+
+def verify_planning_gate_inventory(gates: dict[str, dict], installed: dict, pinned_core: str) -> int:
+    components = pinned_planning_components(git("show", f"{pinned_core}:{PLANNING_REGISTRY_PATH}"))
+    bindings = {key: PLANNING_GATE_ALIASES.get(key, PLANNING_GATE_PREFIX + key) for key in components}
+    same_ids("Pinned Spec planning gates", bindings.values(), (
+        identity for identity in gates
+        if identity.startswith(PLANNING_GATE_PREFIX) or identity in PLANNING_GATE_ALIASES.values()
+    ))
+    require_fields("Installed Spec planning gate census", installed, {
+        "baseline_core": pinned_core, "component_bindings": bindings,
+        "registry_keys": list(components),
+    })
+    require_fields("Installed Spec planning gate census after restart", installed, {
+        "restart_registry_keys": {label: list(components) for label in ("edited", "control")},
+    })
+    require_fields("Spec planning transport boundary", installed["transport_checks"], {
+        "shared_projection_components": len(components) - 1,
+        "assigned_agent_policy_compliance": ["unavailable", None, None, ["read_access_required"]],
+    })
+    for key, identity in bindings.items():
+        gate = gates[identity]
+        setting = identity.removeprefix("gate_contract:") if key in PLANNING_GATE_ALIASES else key
+        require_fields(identity, gate, {"setting": setting})
+        if not json.loads(gate["service_reference_candidates"]) or not gate["test_evidence"]:
+            raise ValueError(f"Missing planning gate evidence for {identity}")
+        if gate["schema"].startswith(f"core:{PLANNING_REGISTRY_PATH}:"):
+            require_fields(identity, gate, {"schema": f"core:{PLANNING_REGISTRY_PATH}:{components[key]}"})
+            for field, default in json.loads(gate["baseline_contract"])["board_settings"].items():
+                board_setting = gates.get(f"board_setting:{field}")
+                if board_setting is None or json.loads(board_setting["baseline_contract"]).get("default") != default:
+                    raise ValueError(f"Missing or changed Board setting {field} for {identity}")
+    return len(components)
 
 
 def verify_rest_contracts(routes: dict[str, dict], openapi: dict) -> dict:
@@ -592,6 +630,9 @@ def verify(root: Path) -> dict:
     resources = indexed_csv(root, INVENTORY / "resources.csv")
     ui = indexed_csv(root, INVENTORY / "ui_components.csv")
     gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
+    planning_gate_count = verify_planning_gate_inventory(
+        gates, document(Path(INSTALLED_PLANNING_GATES_EVIDENCE).name), origins["core"]["git_commit"],
+    )
     phase_report = document(Path(TRACEABILITY_PHASE_INVENTORY_EVIDENCE).name)["phase_selector"]
     phase_prefix = "gate_contract:code_traceability_"
     same_ids(
@@ -771,6 +812,7 @@ def verify(root: Path) -> dict:
             **rest_contracts,
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
+            "spec_planning_gate_components": planning_gate_count,
             **ui_captures,
             **ui_screenshots,
             **relational_domain,

@@ -81,6 +81,32 @@ PLANNING_POLICY_COMPONENTS = {
     "skip_task_requirement_link_gate_global": ("task_requirement_links",),
 }
 
+OFF = ("ready", "off", "off", ())
+PASSED = ("ready", "blocking", "passed", ())
+QUALITY_OFF = ("ready", "off", "off", ("spec_validation_disabled_by_board_policy",))
+EXTENDED_INITIAL = {
+    "spec_validation": ("blocked", "blocking", "missing", ("spec_validation_required",)),
+    "requirement_lint": ("blocked", "blocking", "failed", ("requirement_lint_required",)),
+    "architecture": OFF,
+    "resource_coverage": ("blocked", "blocking", "failed", ("resource_gate_spec_task_coverage",)),
+    "code_evidence": PASSED,
+}
+ARCHITECTURE_REQUIRED = ("blocked", "blocking", "failed", ("resource_gate_spec_missing_architecture",))
+EXTENDED_POLICY_STEPS = (
+    ("require_architecture", {"auto_derive_spec_resources_enabled": True, "auto_derive_spec_resource_types": ["architecture"]},
+     {"architecture": ARCHITECTURE_REQUIRED}),
+    ("disable_resource_coverage", {"require_spec_resource_task_coverage": False}, {"resource_coverage": OFF}),
+    ("reenable_resource_coverage", {"require_spec_resource_task_coverage": True},
+     {"resource_coverage": EXTENDED_INITIAL["resource_coverage"]}),
+    ("derive_mockups_only", {"auto_derive_spec_resource_types": ["mockup"]},
+     {"architecture": OFF, "resource_coverage": PASSED}),
+    ("disable_resource_automation", {"auto_derive_spec_resources_enabled": False}, {}),
+    ("disable_spec_validation", {"require_spec_validation": False},
+     {"spec_validation": QUALITY_OFF, "requirement_lint": QUALITY_OFF, "resource_coverage": OFF}),
+    ("skip_code_evidence", {"skip_code_evidence_coverage_global": True},
+     {"code_evidence": ("ready", "off", "off", ("disabled_by_board_policy",))}),
+)
+
 
 @contextmanager
 def serve(python: Path, directory: Path, attempt: int):
@@ -154,6 +180,7 @@ def seed_planning_boards(api) -> dict[str, tuple[str, str, str]]:
         "observability_requirements": [{"id": "or_note", "title": "Track note writes"}],
         "acceptance_criteria": [{"id": "ac_note", "text": "The note can be retrieved."}],
         "test_scenarios": [{"id": "ts_note", "title": "Save a note", "status": "ready"}],
+        "screen_mockups": [{"id": "sm_note", "title": "Note screen", "html_content": "<main>Note</main>"}],
     }
     boards = {}
     for label in ("edited", "control"):
@@ -238,6 +265,50 @@ def check_planning_policies(
     return observed
 
 
+def check_extended_planning_policies(api, mcp, boards, expected, *, mockup_propagated=False):
+    observed = {}
+    for label, (board_id, spec_id, card_id) in boards.items():
+        rest = api("GET", f"/specs/{spec_id}/validation-cycle?include_planning=true")
+        mcp_cycle = call_tool(mcp, "pulse_next", {
+            "board_id": board_id, "target_type": "spec", "target_id": spec_id,
+            "validation_cycle": {"include_planning": True},
+        })["validation_cycle"]
+        keys = [component["key"] for component in rest["planning_readiness"]["components"]]
+        assert keys == [component["key"] for component in mcp_cycle["planning_readiness"]["components"]]
+        decisions = planning_decisions(rest, set(keys))
+        mcp_decisions = planning_decisions(mcp_cycle, set(keys))
+        # The public Lite workflow does not grant agents semantic Guideline
+        # assessment reads. The native gate still exists in both registries.
+        agent_assessment = mcp_decisions["policy_compliance"]
+        assert agent_assessment == ("unavailable", None, None, ("read_access_required",))
+        assert decisions["policy_compliance"] == ("ready", "off", "not_applicable", ())
+        hidden = next(item for item in mcp_cycle["planning_readiness"]["components"] if item["key"] == "policy_compliance")
+        assert not hidden["result_ids"] and hidden["message"] is None and hidden["next_action"] is None
+        assert len(decisions) == len(keys) and mcp_decisions == {**decisions, "policy_compliance": agent_assessment}, {
+            key: {"rest": decisions[key], "mcp": mcp_decisions.get(key)}
+            for key in decisions if key != "policy_compliance" and decisions[key] != mcp_decisions.get(key)
+        }
+        wanted = expected if label == "edited" else EXTENDED_INITIAL
+        assert {key: decisions[key] for key in wanted} == wanted, (label, decisions, wanted)
+
+        coverage = api("GET", f"/resource-gate/specs/{spec_id}/task-coverage?board_id={board_id}")
+        settings = api("GET", f"/boards/{board_id}")["settings"]
+        enabled = settings["require_spec_resource_task_coverage"]
+        card = api("GET", f"/cards/{card_id}")
+        copied_mockups = [item["title"] for item in (card["screen_mockups"] or [])]
+        expects_mockup = label == "edited" and mockup_propagated
+        assert copied_mockups == (["Note screen"] if expects_mockup else []), (label, copied_mockups)
+        requires_manual_coverage = enabled and not expects_mockup
+        assert coverage["enabled"] is enabled and coverage["allowed"] is (not requires_manual_coverage), coverage
+        uncovered = coverage["uncovered_resources"]
+        assert [entry["resource_title"] for entry in uncovered] == (["Note screen"] if requires_manual_coverage else []), uncovered
+        observed[label] = {
+            "keys": keys, "decisions": decisions, "agent_assessment": agent_assessment,
+            "native_resource_coverage": coverage, "materialized_task_mockups": copied_mockups,
+        }
+    return observed
+
+
 def exercise(python: Path, directory: Path, baseline: dict) -> dict:
     directory.mkdir(parents=True, exist_ok=False)
     expected = {**BOARD_SETTINGS, "analytics": {"version": 1, "flow_health": {"version": 2, **FLOW_SETTINGS}}}
@@ -284,17 +355,54 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
                 api("PATCH", f"/boards/{fixture['edited'][0]}", {"settings": {field: True}})
                 disabled.add(field)
                 decisions["updates"][field] = check_planning_policies(api, mcp, fixture, disabled)
+            settings_patch = {}
+            expected_extended = EXTENDED_INITIAL.copy()
+            extended = {"initial": check_extended_planning_policies(api, mcp, fixture, expected_extended), "updates": {}}
+            mockup_propagated = False
+            for label, changes, expected_changes in EXTENDED_POLICY_STEPS:
+                updated = api("PATCH", f"/boards/{fixture['edited'][0]}", {"settings": changes})["settings"]
+                settings_patch.update(changes)
+                assert all(updated[field] == value for field, value in settings_patch.items())
+                expected_extended.update(expected_changes)
+                mockup_propagated = mockup_propagated or label == "derive_mockups_only"
+                extended["updates"][label] = check_extended_planning_policies(
+                    api, mcp, fixture, expected_extended, mockup_propagated=mockup_propagated,
+                )
     with serve(python, directory, 2) as (api, mcp_url):
         assert api("GET", path)["settings"] == expected
         assert api("GET", control_path)["settings"] == control_settings
         assert api("GET", flow_path) == {"board_id": primary["id"], "settings": expected["analytics"]["flow_health"]}
         with mcp_session(mcp_url, credential) as mcp:
+            board_id, spec_id, card_id = fixture["edited"]
+            settings = api("GET", f"/boards/{board_id}")["settings"]
+            assert all(settings[field] == value for field, value in settings_patch.items())
+            extended["after_restart"] = check_extended_planning_policies(
+                api, mcp, fixture, expected_extended, mockup_propagated=True,
+            )
+            assert extended["after_restart"] == next(reversed(extended["updates"].values()))
+            restored = {
+                "require_spec_validation": True, "auto_derive_spec_resources_enabled": True,
+                "auto_derive_spec_resource_types": ["architecture"],
+                "skip_code_evidence_coverage_global": False,
+            }
+            updated = api("PATCH", f"/boards/{board_id}", {"settings": restored})["settings"]
+            assert all(updated[field] == value for field, value in restored.items())
+            expected_extended = {**EXTENDED_INITIAL, "architecture": ARCHITECTURE_REQUIRED, "resource_coverage": PASSED}
+            extended["after_restoring_policies"] = check_extended_planning_policies(
+                api, mcp, fixture, expected_extended, mockup_propagated=True,
+            )
+            api("POST", f"/resource-gate/spec/{spec_id}/not-applicable?board_id={board_id}", {
+                "resource_type": "architecture", "source_channel": "ui",
+                "justification": "The fixture only changes existing text and requires no architecture.",
+            })
+            extended["after_architecture_not_applicable"] = check_extended_planning_policies(
+                api, mcp, fixture, {**expected_extended, "architecture": PASSED}, mockup_propagated=True,
+            )
             decisions["after_restart"] = check_planning_policies(api, mcp, fixture, disabled)
             assert decisions["after_restart"] == next(reversed(decisions["updates"].values()))
             cleared = "skip_task_requirement_link_gate_global"
             api("PATCH", f"/boards/{fixture['edited'][0]}", {"settings": {cleared: False}})
             decisions["after_clearing_task_link_override"] = check_planning_policies(api, mcp, fixture, disabled - {cleared})
-            board_id, spec_id, card_id = fixture["edited"]
             spec = api("GET", f"/specs/{spec_id}")
             task = call_tool(mcp, "pulse_next", {"board_id": board_id, "target_type": "task", "target_id": card_id})
             call_tool(mcp, "pulse_relation_save", {
@@ -311,6 +419,7 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
         "planning_policy_components": PLANNING_POLICY_COMPONENTS,
         "planning_decision_fields": ["state", "mode", "native_result", "reason_codes"],
         "planning_policy_decisions": decisions,
+        "extended_planning_policy_decisions": extended,
         "pulse_next_matches_rest": True,
         "task_link_remediation_accepted": True,
         "paths_verified_after_restart": sorted(checked_paths),

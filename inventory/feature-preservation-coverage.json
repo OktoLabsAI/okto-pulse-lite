@@ -1,8 +1,8 @@
 {
-  "total_inventory": 30574,
+  "total_inventory": 30578,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26193,
+    "KEEP": 26197,
     "MODIFY": 4378,
     "REMOVE": 3
   },
@@ -10703,14 +10703,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "board_setting:auto_derive_spec_resources_enabled": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "board_setting:bug_learning_closeout": {
@@ -10953,7 +10955,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "board_setting:require_spec_validation": {
@@ -10965,7 +10968,8 @@
         "tests/test_spec_planning_policy_parity.py",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-checklist-gate-board-settings-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "board_setting:require_task_validation": {
@@ -10999,7 +11003,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "board_setting:skip_cognitive_consolidation": {
@@ -69917,34 +69922,34 @@
       ]
     },
     "gate_contract:code_traceability_card_execution": {
-        "disposition": "KEEP",
-        "evidence": [
-            "inventory/r5-code-traceability-phase-inventory.json",
-            "upstream/core/tests/test_code_traceability_gate.py",
-            "inventory/r5-board-traceability-mode-verification.json"
-        ]
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "upstream/core/tests/test_code_traceability_gate.py",
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "gate_contract:code_traceability_card_target": {
-        "disposition": "KEEP",
-        "evidence": [
-            "inventory/r5-code-traceability-phase-inventory.json",
-            "inventory/r5-board-traceability-mode-verification.json"
-        ]
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "gate_contract:code_traceability_refinement_evidence": {
-        "disposition": "MODIFY",
-        "evidence": [
-            "inventory/r5-code-traceability-phase-inventory.json",
-            "inventory/r5-board-traceability-mode-verification.json"
-        ]
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "inventory/r5-board-traceability-mode-verification.json"
+      ]
     },
     "gate_contract:code_traceability_spec_evidence_disposition": {
-        "disposition": "MODIFY",
-        "evidence": [
-            "inventory/r5-code-traceability-phase-inventory.json",
-            "inventory/r5-board-coverage-override-verification.json",
-            "tests/test_spec_validation_lifecycle_gate.py"
-        ]
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-code-traceability-phase-inventory.json",
+        "inventory/r5-board-coverage-override-verification.json",
+        "tests/test_spec_validation_lifecycle_gate.py"
+      ]
     },
     "gate_contract:cognitive_readiness": {
       "disposition": "KEEP",
@@ -69963,7 +69968,8 @@
       "evidence": [
         "inventory/r5-resource-coverage-board-verification.json",
         "inventory/r5-a1-resource-gate-verification.json",
-        "inventory/r5-gate-policy-verification.json"
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "gate_contract:spec_checklist": {
@@ -69987,6 +69993,13 @@
         "inventory/r5-board-gate-explanations-verification.json"
       ]
     },
+    "gate_contract:spec_planning_architecture": {
+      "disposition": "KEEP",
+      "evidence": [
+        "tests/test_spec_planning_resource_parity.py",
+        "inventory/r5-installed-planning-gate-census.json"
+      ]
+    },
     "gate_contract:spec_planning_business_coverage": {
       "disposition": "MODIFY",
       "evidence": [
@@ -69999,7 +70012,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "gate_contract:spec_planning_contract_coverage": {
@@ -70031,6 +70045,27 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json"
+      ]
+    },
+    "gate_contract:spec_planning_policy_compliance": {
+      "disposition": "KEEP",
+      "evidence": [
+        "tests/test_spec_planning_policy_parity.py"
+      ]
+    },
+    "gate_contract:spec_planning_requirement_lint": {
+      "disposition": "KEEP",
+      "evidence": [
+        "tests/test_spec_planning_lint_parity.py",
+        "inventory/r5-installed-planning-gate-census.json"
+      ]
+    },
+    "gate_contract:spec_planning_resource_coverage": {
+      "disposition": "KEEP",
+      "evidence": [
+        "tests/test_spec_planning_resource_parity.py",
+        "inventory/r5-resource-coverage-board-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
@@ -70077,7 +70112,8 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-checklist-gate-board-settings-verification.json",
         "inventory/r5-public-gate-remediation-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-installed-planning-gate-census.json"
       ]
     },
     "gate_contract:state_transition": {
