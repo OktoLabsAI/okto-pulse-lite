@@ -1,0 +1,945 @@
+{
+  "scope": "Installed REST verification for two synthetic immutable bases; the historical My Board demonstration and human form replay remain separate.",
+  "source_commit": "67f4e600594d2b008c24160744819a2dfae3eb15",
+  "installed_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "5f49ad6cd9cb5e6f7f708c283463581683115e0761c70ac6204b63611432c78c",
+    "wheel_sha256": "68b0bb6177c1a1f0df01e6f4afa151ebd0c2e4636e3074917781c6c0217c6451",
+    "installed_member_count": 1486
+  },
+  "native_observations": {
+    "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/native-authority-lifecycle/observation.json",
+    "sha256": "29a881db530ddd379699e27f848d86a530ff3c0e47ddb95c8ff6b92728fdd465"
+  },
+  "original_stores_used": false,
+  "routes": [
+    "POST /api/v1/specs/{spec}/scenarios/{scenario}/evidence/reports",
+    "PATCH /api/v1/specs/{spec}/scenarios/{scenario}/status",
+    "POST /api/v1/boards/{board}/cards/{card}/specs/{spec}/delivery-evidence",
+    "GET /api/v1/boards/{board}/specs/{spec}/delivery-readiness-projection"
+  ],
+  "fixture": {
+    "seed_sha256": "1ede8f74b9c50a6d9542662fe8461d3c8ba68c376d2206028344f0ccb0326cff",
+    "seed_database_unchanged": true,
+    "test_source": {
+      "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/test_fixture.py",
+      "sha256": "57013a6467aded5d1e00c0cec1eca32195b127dc3363fb9d887fc3188506a708"
+    },
+    "seed_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/seed-native-authority-junit.xml",
+      "sha256": "4be4b3273c5206fa0942f4a4d5f12d1dd181fd47abfa5c06c534c131d285580b",
+      "passed": 1
+    },
+    "semantic_authority_setup": "The synthetic Spec and scenario use the native semantic subject writer before the server starts.",
+    "implementation_records_preserved": 2
+  },
+  "checkpoints": {
+    "initial": {
+      "generation_id": "ee9ed7827f0143ee9294bd883c783807",
+      "source_revision": 21,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 4,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 0,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 0,
+          "reason_codes": [
+            "verification_not_run"
+          ],
+          "satisfied": 0,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 4,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "missing",
+        "ac:ac-ui": "missing",
+        "fr:fr-auth": "missing",
+        "fr:fr-ui": "missing"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "missing",
+          "fr:fr-ui": "missing"
+        },
+        "authorization": {
+          "ac:ac-auth": "missing",
+          "fr:fr-auth": "missing"
+        }
+      }
+    },
+    "a_only": {
+      "generation_id": "de8afe159b1941679db26933b3d132d8",
+      "source_revision": 24,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 2,
+            "stale": 2,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 50,
+          "reason_codes": [
+            "verification_base_mismatch"
+          ],
+          "satisfied": 2,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 2,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "stale",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "stale",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "stale",
+          "fr:fr-auth": "stale"
+        }
+      }
+    },
+    "both_initial": {
+      "generation_id": "97925476d7304f499f023882a5ed4f2a",
+      "source_revision": 27,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "satisfied",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "satisfied",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "satisfied",
+          "fr:fr-auth": "satisfied"
+        }
+      }
+    },
+    "b_failed": {
+      "generation_id": "484b0a779bfb4f5a972cfdd1a6149979",
+      "source_revision": 29,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 2,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 2,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 50,
+          "reason_codes": [
+            "verification_failed"
+          ],
+          "satisfied": 2,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 2,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "failed",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "failed",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "failed",
+          "fr:fr-auth": "failed"
+        }
+      }
+    },
+    "b_fresh_unassociated": {
+      "generation_id": "869e5f97ff1c40ec82ff1b5ae592cc7c",
+      "source_revision": 31,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 2,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 2,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 50,
+          "reason_codes": [
+            "verification_association_missing"
+          ],
+          "satisfied": 2,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 2,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "missing",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "missing",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "missing",
+          "fr:fr-auth": "missing"
+        }
+      }
+    },
+    "both_recovered": {
+      "generation_id": "fc3c8d84e0eb4fcdb914516d9ea185a9",
+      "source_revision": 32,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "satisfied",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "satisfied",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "satisfied",
+          "fr:fr-auth": "satisfied"
+        }
+      }
+    },
+    "reset_all": {
+      "generation_id": "ed4a983522274178803dbf4077618485",
+      "source_revision": 33,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 4,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 0,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 0,
+          "reason_codes": [
+            "verification_not_run"
+          ],
+          "satisfied": 0,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 4,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "missing",
+        "ac:ac-ui": "missing",
+        "fr:fr-auth": "missing",
+        "fr:fr-ui": "missing"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "missing",
+          "fr:fr-ui": "missing"
+        },
+        "authorization": {
+          "ac:ac-auth": "missing",
+          "fr:fr-auth": "missing"
+        }
+      }
+    },
+    "a_fresh_unassociated": {
+      "generation_id": "3cd59fdb25a64a34832e06527048567a",
+      "source_revision": 35,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 2,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 0,
+            "stale": 2,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 0,
+          "reason_codes": [
+            "verification_association_missing",
+            "verification_base_mismatch"
+          ],
+          "satisfied": 0,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 4,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "stale",
+        "ac:ac-ui": "missing",
+        "fr:fr-auth": "stale",
+        "fr:fr-ui": "missing"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "missing",
+          "fr:fr-ui": "missing"
+        },
+        "authorization": {
+          "ac:ac-auth": "stale",
+          "fr:fr-auth": "stale"
+        }
+      }
+    },
+    "a_restored_only": {
+      "generation_id": "331ce67166144859ba99500b3b195f44",
+      "source_revision": 36,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 2,
+            "stale": 2,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 50,
+          "reason_codes": [
+            "verification_base_mismatch"
+          ],
+          "satisfied": 2,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 2,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "stale",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "stale",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "stale",
+          "fr:fr-auth": "stale"
+        }
+      }
+    },
+    "b_after_reset_unassociated": {
+      "generation_id": "bf9023096da540d78cc90089884a5c09",
+      "source_revision": 38,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 2,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 2,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 50,
+          "reason_codes": [
+            "verification_association_missing"
+          ],
+          "satisfied": 2,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 2,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "missing",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "missing",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "missing",
+          "fr:fr-auth": "missing"
+        }
+      }
+    },
+    "both_after_reset": {
+      "generation_id": "2836b41260cf4c348eeaf5ae9e723451",
+      "source_revision": 39,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "satisfied",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "satisfied",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "satisfied",
+          "fr:fr-auth": "satisfied"
+        }
+      }
+    },
+    "after_restart": {
+      "generation_id": "2836b41260cf4c348eeaf5ae9e723451",
+      "source_revision": 39,
+      "global": {
+        "implementation": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        },
+        "verification": {
+          "applicable": 4,
+          "counts_by_state": {
+            "conflict": 0,
+            "failed": 0,
+            "missing": 0,
+            "not_applicable": 0,
+            "partial": 0,
+            "satisfied": 4,
+            "stale": 0,
+            "unknown": 0,
+            "waived": 0
+          },
+          "known_counts": null,
+          "not_applicable": 0,
+          "percent": 100,
+          "reason_codes": [],
+          "satisfied": 4,
+          "status": "known",
+          "total": 4,
+          "unit": "obligation",
+          "unknown": 0,
+          "unresolved": 0,
+          "waived": 0
+        }
+      },
+      "requirements": {
+        "ac:ac-auth": "satisfied",
+        "ac:ac-ui": "satisfied",
+        "fr:fr-auth": "satisfied",
+        "fr:fr-ui": "satisfied"
+      },
+      "cards": {
+        "task": {
+          "ac:ac-ui": "satisfied",
+          "fr:fr-ui": "satisfied"
+        },
+        "authorization": {
+          "ac:ac-auth": "satisfied",
+          "fr:fr-auth": "satisfied"
+        }
+      }
+    }
+  },
+  "stored_state_after_restart": {
+    "native_verification_acceptances": 6,
+    "test_associations": 5,
+    "distinct_basis_digests": 2,
+    "acceptances_across_generations": {
+      "1": 4,
+      "2": 2
+    }
+  },
+  "raw_backend_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/backend-junit.xml",
+    "sha256": "fe6efce588723f903b994c3d317a9c753f6f5bdc4b7fc248f4b34f81055adb58",
+    "passed": 4
+  },
+  "raw_frontend_junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/delivery-ui.xml",
+    "sha256": "c8779ab1127fc45b8307442bfc55972829485fbc9ece70c58a0e90168f101c60",
+    "passed": 113
+  },
+  "rest_driver": {
+    "path": "D:/tmp/r5qa-5ff971bc/my-board-two-basis/run-native-lifecycle.py",
+    "sha256": "ee181445ffd6494abe383f197ebc33aebbcd07d66545cfe399f10fa2ba51fa9b"
+  },
+  "historical_journey_status": "Open for the unified wheel. The historical A/B Git provenance and human form observations require their own replay."
+}

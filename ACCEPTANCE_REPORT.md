@@ -4952,6 +4952,17 @@ completed historical journal describes a split Core and Community build.
 The configured historical process has ended. The R5 replay requires the
 unified wheel and an isolated fixture for the same journey.
 
+The installed R5 server exercised the two-basis verification sequence on a
+generated Board, one shared scenario and four implementation obligations.
+All 12 REST checkpoints matched the global and per-Card projections. A
+failure on the second basis preserved the first basis. New passing results
+restored credit only after association. Reset cleared current credit and
+advanced the scenario generation. Both fresh associations retained their
+credit after restart. SQLite readback confirmed six native acceptances,
+five test associations and both original implementation records. Four
+installed backend and 113 focused frontend cases passed.
+[Installed two-basis Delivery replay](inventory/r5-installed-two-basis-delivery.json).
+
 ### Frozen test collection census
 
 The frozen pytest collection contains 23,817 variants across Core and
