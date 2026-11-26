@@ -508,7 +508,7 @@ describe('IdeationModal Max ambiguity gate panel', () => {
     );
   });
 
-  it('keeps quality readable but removes the gate wrapper and skip control when the board gate is disabled', async () => {
+  it('shows the disabled board gate alongside quality without an override control', async () => {
     boardState.currentBoard = {
       id: 'board-1',
       owner_id: 'owner-1',
@@ -532,7 +532,26 @@ describe('IdeationModal Max ambiguity gate panel', () => {
     await screen.findByText('My Ideation');
     openAmbiguityAssessment();
     expect(await screen.findByTestId('quality-panel')).toBeInTheDocument();
-    expect(screen.queryByTestId('ambiguity-gate-panel')).not.toBeInTheDocument();
+    expect(screen.getByTestId('ambiguity-gate-policy-status')).toHaveTextContent(
+      'Ambiguity gate disabled by board policy',
+    );
+    expect(screen.getByTestId('ambiguity-gate-policy-status')).toHaveTextContent(
+      'The workflow can proceed without an ambiguity result when its other gates pass.',
+    );
+    expect(screen.queryByTestId('toggle-skip-ambiguity-gate')).not.toBeInTheDocument();
+  });
+
+  it('keeps the ambiguity gate status scoped to the selected entity board', async () => {
+    boardState.currentBoard = {
+      id: 'unrelated-board', owner_id: 'owner-1', agents: [],
+      settings: { require_ideation_ambiguity_gate: true },
+    };
+    render(<IdeationModal ideationId="ideation-1" boardId="board-1" onClose={vi.fn()} onChanged={vi.fn()} />);
+
+    await screen.findByText('My Ideation');
+    openAmbiguityAssessment();
+    expect(await screen.findByTestId('quality-panel')).toBeInTheDocument();
+    expect(screen.queryByTestId('ambiguity-gate-policy-status')).not.toBeInTheDocument();
     expect(screen.queryByTestId('toggle-skip-ambiguity-gate')).not.toBeInTheDocument();
   });
 

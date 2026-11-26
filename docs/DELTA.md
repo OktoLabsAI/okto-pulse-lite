@@ -247,6 +247,14 @@ path remains available for optional review. Both Review and Approved accept
 Refinement ambiguity assessments. The configured threshold and the current
 assessment apply to either completion path.
 
+The Ideation and Refinement modals show Board policy when the loaded
+settings belong to the entity's Board. The shared Quality panel shows
+why a disabled gate permits progression, including an edition with no
+recorded assessment. The installed replay verifies blocked transitions at
+threshold 3 and successful transitions after disabling the gates and
+restarting the store.
+[Ambiguity gate visibility](../inventory/r5-ambiguity-gate-visibility-verification.json).
+
 A completed Spec can resume execution in its current edition. The transition
 checks planning coverage, evaluation, execution readiness and dependencies
 under the existing fences. The prior review remains available in history.

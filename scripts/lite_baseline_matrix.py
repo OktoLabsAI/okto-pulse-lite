@@ -28,6 +28,7 @@ ADDENDUM_GATE_AUTHORITIES = {
 }
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
+AMBIGUITY_GATE_VISIBILITY_EVIDENCE = "inventory/r5-ambiguity-gate-visibility-verification.json"
 LITE_FRONTEND_ADDITIONS = {
     "frontend/playwright.root-smoke.config.ts": (
         "M01/K14",
@@ -185,10 +186,10 @@ GATE_TEST_EVIDENCE = {
         f"{GATE_POLICY_VERIFICATION}; inventory/r5-native-scenario-scope-progress-verification.json; "
         f"{DECLARED_SCENARIO_EVIDENCE}; {BUG_REGRESSION_SEVERITY_EVIDENCE}"
     ),
-    "board_setting:require_ideation_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
-    "board_setting:max_ideation_ambiguity": AMBIGUITY_GATE_VERIFICATION,
-    "board_setting:require_refinement_ambiguity_gate": AMBIGUITY_GATE_VERIFICATION,
-    "board_setting:max_refinement_ambiguity": AMBIGUITY_GATE_VERIFICATION,
+    **dict.fromkeys((
+        "board_setting:require_ideation_ambiguity_gate", "board_setting:max_ideation_ambiguity",
+        "board_setting:require_refinement_ambiguity_gate", "board_setting:max_refinement_ambiguity",
+    ), f"{AMBIGUITY_GATE_VERIFICATION}; {AMBIGUITY_GATE_VISIBILITY_EVIDENCE}"),
     "gate_contract:spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
         f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_VALIDATION_REPLAY_EVIDENCE}"
@@ -221,7 +222,11 @@ UI_DELTA_SYMBOLS = {
         "<module>", "useBoardDeliveryReadiness",
     },
     "frontend/src/components/kanban/KanbanBoard.tsx": {"<module>", "KanbanBoard"},
-    "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel"},
+    "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "IdeationModal"},
+    "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {"<module>"},
+    "frontend/src/components/refinements/RefinementModal.tsx": {"<module>", "RefinementModal"},
+    "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {"<module>"},
+    "frontend/src/components/quality/QualityPanel.tsx": {"<module>", "QualityPanel", "QualityPanelProps"},
     "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {"<module>"},
     "frontend/src/components/guided-help/registry.ts": {"<module>"},
@@ -2667,6 +2672,10 @@ REFINEMENT_AMBIGUITY_DELTA = (
     "M03/M04/M08/R01/A1-06",
     "Accept a Refinement's ambiguity assessment in Review or Approved and retain the configured completion gate.",
 )
+AMBIGUITY_GATE_VISIBILITY_DELTA = (
+    "K06/M08/A1-06/A16",
+    "Show the disabled ambiguity gate in the authorized assessment panel using its own Board policy.",
+)
 QUALITY_REVIEW_DELTA = (
     "M03/M04/M08/R01/A1-06",
     "Accept native Spec validation and Refinement ambiguity assessment from Review. Retain Approved as an optional path.",
@@ -3694,7 +3703,19 @@ FILE_DELTAS = {
     },
     ("core", "src/okto_pulse/core/services/quality_assessment.py"): QUALITY_REVIEW_DELTA,
     **{("core", path): delta for path, delta in REFINEMENT_AMBIGUITY_DOCS.items()},
-    ("community", "frontend/src/components/quality/QualityPanel.tsx"): REFINEMENT_AMBIGUITY_DELTA,
+    ("community", "frontend/src/components/quality/QualityPanel.tsx"): (
+        f"K06/{REFINEMENT_AMBIGUITY_DELTA[0]}/A16",
+        f"{REFINEMENT_AMBIGUITY_DELTA[1]} {AMBIGUITY_GATE_VISIBILITY_DELTA[1]}",
+    ),
+    ("community", "frontend/src/components/ideations/IdeationModal.tsx"): AMBIGUITY_GATE_VISIBILITY_DELTA,
+    ("community", "frontend/src/components/refinements/RefinementModal.tsx"): AMBIGUITY_GATE_VISIBILITY_DELTA,
+    **{
+        ("community", f"frontend/src/components/{folder}/__tests__/{modal}.ambiguity-gate.test.tsx"): (
+            "K06/M08/A1-06/A16",
+            "Verify visible disabled gate status and preserve assessment and override permissions.",
+        )
+        for folder, modal in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"))
+    },
     ("community", "frontend/src/components/quality/__tests__/QualityPanel.test.tsx"): REFINEMENT_AMBIGUITY_DELTA,
     ("community", "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx"): (
         "M03/M08/M13/A1-06", "Verify Help describes manual Refinement assessment in Review and Approved.",

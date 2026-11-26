@@ -544,13 +544,18 @@ describe('RefinementModal ambiguity gate', () => {
     expect(toggle).toHaveAttribute('aria-checked', 'false');
   });
 
-  it('hides the panel when the board policy is disabled', async () => {
+  it('shows the disabled board gate even when the current edition has no assessment', async () => {
     boardState.currentBoard = {
       id: 'board-1',
       owner_id: 'owner-1',
       agents: [],
       settings: { require_refinement_ambiguity_gate: false },
     };
+    const loadCycle = apiMock.getValidationCycle.getMockImplementation()!;
+    apiMock.getValidationCycle.mockImplementation(async () => ({
+      ...await loadCycle(),
+      current_result: null,
+    }));
     render(
       <RefinementModal
         refinementId="refinement-1"
@@ -562,8 +567,12 @@ describe('RefinementModal ambiguity gate', () => {
 
     await screen.findByText('My Refinement');
     fireEvent.click(screen.getByRole('tab', { name: 'Validation' }));
-    expect(screen.queryByTestId('refinement-ambiguity-gate-panel')).not.toBeInTheDocument();
     expect(await screen.findByTestId('quality-panel')).toBeInTheDocument();
+    expect(await screen.findByText('No result for Edition 1')).toBeInTheDocument();
+    expect(screen.getByTestId('ambiguity-gate-policy-status')).toHaveTextContent(
+      'Ambiguity gate disabled by board policy',
+    );
+    expect(screen.queryByTestId('toggle-skip-ambiguity-gate')).not.toBeInTheDocument();
   });
 
   it('keeps Validation available for a required board gate without Quality read permission', async () => {

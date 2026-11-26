@@ -1,0 +1,169 @@
+- generic [ref=e31]:
+  - banner [ref=e32]:
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - button "Hide sidebar" [ref=e35] [cursor=pointer]
+        - img "Okto Pulse" [ref=e40]
+        - generic [ref=e59]: / My Board
+      - generic [ref=e60]:
+        - button "Refresh board" [ref=e61] [cursor=pointer]
+        - button "Board and application menu" [ref=e68] [cursor=pointer]
+  - generic [ref=e41]:
+    - complementary [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e45]:
+          - heading "Boards" [level=2] [ref=e46]
+          - button "New board" [ref=e47] [cursor=pointer]
+        - navigation [ref=e49]:
+          - generic [ref=e50]:
+            - heading "My Boards" [level=3] [ref=e51]
+            - list [ref=e72]:
+              - listitem [ref=e73]:
+                - button "My Board" [ref=e74] [cursor=pointer]
+    - main [ref=e54]:
+      - group "Board views" [ref=e81]:
+        - button "Stories" [ref=e82] [cursor=pointer]
+        - button "Ideations" [pressed] [ref=e86] [cursor=pointer]
+        - button "Refinements" [ref=e89] [cursor=pointer]
+        - button "Specs" [ref=e94] [cursor=pointer]
+        - button "Tasks" [ref=e99] [cursor=pointer]
+      - generic [ref=e295]:
+        - generic [ref=e296]:
+          - generic [ref=e297]:
+            - heading "Ideations" [level=2] [ref=e298]
+            - generic [ref=e299]: (2 of 2)
+          - generic [ref=e300]:
+            - textbox "Search ideations…" [ref=e302]
+            - group "View mode" [ref=e303]:
+              - button "List view" [pressed] [ref=e304] [cursor=pointer]
+              - button "Grid view" [ref=e306] [cursor=pointer]
+            - button "New Ideation" [ref=e312] [cursor=pointer]
+        - generic [ref=e314]:
+          - button "All" [ref=e315] [cursor=pointer]
+          - button "Draft" [ref=e316] [cursor=pointer]
+          - button "Review" [ref=e317] [cursor=pointer]
+          - button "Approved" [ref=e318] [cursor=pointer]
+          - button "Evaluating" [ref=e319] [cursor=pointer]
+          - button "Done" [ref=e320] [cursor=pointer]
+          - button "No derivation" [ref=e321] [cursor=pointer]
+          - button "Show archived" [ref=e326] [cursor=pointer]
+        - generic [ref=e327]:
+          - generic [ref=e329] [cursor=pointer]:
+            - generic [ref=e330]:
+              - generic [ref=e331]:
+                - generic [ref=e332]: Done
+                - generic [ref=e336]: Edition 1
+              - heading "Ambiguity gate fixture parent" [level=3] [ref=e337]
+              - 'generic "Ambiguity: no current result · Edition 1; 0 previous results" [ref=e339]':
+                - generic [ref=e340]: Ambiguity
+                - strong [ref=e341]: Not assessed
+            - generic [ref=e342]:
+              - button "Open lineage graph" [ref=e343]
+              - button "Archive tree" [ref=e348]
+          - generic [ref=e355] [cursor=pointer]:
+            - generic [ref=e356]:
+              - generic [ref=e357]:
+                - generic [ref=e358]: Evaluating
+                - generic [ref=e361]: Edition 1
+              - heading "Ambiguity gate Ideation" [level=3] [ref=e362]
+              - 'generic "Ambiguity: 4 (0–5) · Edition 1" [ref=e364]':
+                - generic [ref=e365]: Ambiguity
+                - strong [ref=e366]: "4"
+            - generic [ref=e367]:
+              - button "Open lineage graph" [ref=e368]
+              - button "Archive tree" [ref=e373]
+        - generic [ref=e379]:
+          - status [ref=e380]: Showing 1–2 of 2 matching. 2 overall. Page 1 of 1.
+          - generic [ref=e381]:
+            - generic [ref=e382]:
+              - generic [ref=e383]: Items per page
+              - combobox "Items per page" [ref=e384]:
+                - option "25" [selected]
+                - option "50"
+                - option "100"
+            - navigation "Ideations pagination" [ref=e385]:
+              - generic [ref=e386]:
+                - button "Previous page" [disabled] [ref=e387]: Previous
+                - button "Page 1" [disabled] [ref=e388]: "1"
+                - button "Next page" [disabled] [ref=e389]: Next
+        - generic [ref=e392]:
+          - generic [ref=e393]:
+            - generic [ref=e394]:
+              - generic [ref=e395]: Evaluating
+              - heading "Ambiguity gate Ideation" [level=2] [ref=e398]
+              - generic [ref=e399]: Edition 1
+            - generic [ref=e400]:
+              - button "Open lineage graph" [ref=e401] [cursor=pointer]
+              - button "Export report" [ref=e406] [cursor=pointer]
+              - button "Refresh" [ref=e410] [cursor=pointer]
+              - button "Expand" [ref=e416] [cursor=pointer]
+              - button [ref=e422] [cursor=pointer]
+          - generic [ref=e426]:
+            - generic [ref=e427]: "Move to:"
+            - button "Draft" [ref=e428] [cursor=pointer]
+            - button "Approved" [ref=e431] [cursor=pointer]
+            - button "Done" [ref=e434] [cursor=pointer]
+            - button "Cancelled" [ref=e437] [cursor=pointer]
+          - tablist "Ideation sections" [ref=e442]:
+            - tab "Details" [ref=e443] [cursor=pointer]
+            - tab "Resources" [ref=e448] [cursor=pointer]
+            - tab "Q&A" [ref=e452] [cursor=pointer]
+            - tab "Evaluation" [selected] [ref=e457] [cursor=pointer]
+            - tab "References" [ref=e462] [cursor=pointer]
+            - tab "Versions" [ref=e467] [cursor=pointer]
+            - tab "Activity" [ref=e472] [cursor=pointer]
+          - tabpanel "Evaluation" [ref=e511]:
+            - generic [ref=e512]:
+              - tablist "Ideation evaluation" [ref=e514]:
+                - tab "Evaluation" [ref=e515] [cursor=pointer]
+                - tab "Ambiguity Assessment" [active] [selected] [ref=e517] [cursor=pointer]
+                - tab "Policy Compliance" [ref=e519] [cursor=pointer]
+              - tabpanel "Ambiguity Assessment" [ref=e533]:
+                - generic [ref=e534]:
+                  - generic [ref=e535]:
+                    - generic [ref=e536]:
+                      - generic [ref=e537]:
+                        - heading "Ambiguity assessment" [level=3] [ref=e538]
+                        - generic [ref=e543]: Edition 1
+                      - paragraph [ref=e544]: One current ambiguity result is kept for each lifecycle edition.
+                    - button "Refresh" [ref=e545] [cursor=pointer]
+                  - paragraph [ref=e551]:
+                    - strong [ref=e552]: Ambiguity gate disabled by board policy.
+                    - text: The workflow can proceed without an ambiguity result when its other gates pass.
+                  - generic [ref=e553]:
+                    - generic [ref=e554]:
+                      - generic [ref=e555]:
+                        - paragraph [ref=e556]: Current assessment
+                        - heading "Ambiguity gate is disabled" [level=4] [ref=e557]
+                      - generic [ref=e558]: Passed
+                    - generic [ref=e562]:
+                      - img "Ambiguity score 4 out of 5" [ref=e563]:
+                        - generic [aria-hidden] [ref=e564]: 4/5
+                      - generic [ref=e565]:
+                        - paragraph [ref=e566]: Maximum accepted score 5
+                        - paragraph [ref=e567]: Evaluated 25/11/2026, 22:09:47 by local-user
+                        - paragraph [ref=e568]: The status label wording remains ambiguous.
+                  - generic [ref=e570]:
+                    - generic [ref=e571]:
+                      - heading "New assessment" [level=3] [ref=e572]
+                      - paragraph [ref=e573]: Records a new result for Edition 1.
+                    - button "Record assessment" [ref=e574] [cursor=pointer]
+                  - button "Findings Open the findings only when you need the detailed observations." [ref=e578] [cursor=pointer]:
+                    - generic [ref=e579]:
+                      - generic [ref=e580]: Findings
+                      - generic [ref=e581]: Open the findings only when you need the detailed observations.
+                  - button "Previous results 0 Earlier attempts and completed editions remain available for reference." [ref=e585] [cursor=pointer]:
+                    - generic [ref=e592]:
+                      - generic [ref=e593]:
+                        - text: Previous results
+                        - generic [ref=e594]: "0"
+                      - generic [ref=e595]: Earlier attempts and completed editions remain available for reference.
+                  - button "Technical audit Immutable identifiers and processing metadata for diagnostics." [ref=e599] [cursor=pointer]:
+                    - generic [ref=e604]:
+                      - generic [ref=e605]: Technical audit
+                      - generic [ref=e606]: Immutable identifiers and processing metadata for diagnostics.
+          - generic [ref=e503]:
+            - button "Delete ideation" [ref=e504] [cursor=pointer]
+            - generic [ref=e505]:
+              - button "Evaluate" [ref=e506] [cursor=pointer]
+              - button "Close" [ref=e510] [cursor=pointer]

@@ -614,3 +614,14 @@ the technical verification still pending visible.
 [Completed form](output/playwright/r5-installed-two-basis/human-report-form.png) ·
 [Saved delivery](output/playwright/r5-installed-two-basis/human-report-submitted.png) ·
 [Native receipt and restart](inventory/r5-installed-two-basis-readback.json).
+
+The existing Ideation Evaluation and Refinement Validation panels show
+the disabled ambiguity gate with its Board policy and effect, including
+when there is no current assessment. The installed UI retains the existing
+assessment and override permissions. The desktop captures use the
+same disposable Board before editing and after restarting the CLI. The
+mobile captures show the same policy after the native transitions.
+[Desktop Ideation](output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-after-restart.png) ·
+[Desktop Refinement](output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.png) ·
+[Mobile Ideation](output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.png) ·
+[Mobile Refinement](output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.png).

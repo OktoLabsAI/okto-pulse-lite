@@ -4331,3 +4331,15 @@ JUnit results and execution trace with the tested source blobs. The Resource
 inventory has evidence links for every row. The full preservation ledger
 has 455 evidence gaps.
 [Native Resource module qualification](inventory/r5-native-resource-module-qualification.json).
+
+The Ideation and Refinement assessment panels show when their Board
+disables the ambiguity gate, including an edition without an assessment.
+Chromium enabled the gates at threshold 3 from Board settings. The
+installed service rejected the Ideation with score 4 and the Refinement
+with no assessment. Both returned HTTP 400 with unchanged entity versions.
+After Chromium disabled both gates and restarted the same disposable store,
+both native transitions returned HTTP 200. The Ideation kept its recorded
+score and the Refinement kept its empty assessment history. Desktop and
+mobile captures show the disabled state in the existing panels.
+The 152 frontend and 30 native tests passed. Aggregate A16 remains partial.
+[Gate visibility and persistence](inventory/r5-ambiguity-gate-visibility-verification.json).

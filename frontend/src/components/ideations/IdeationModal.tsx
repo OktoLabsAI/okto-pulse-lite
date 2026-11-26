@@ -977,9 +977,9 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
   const canReadPolicyCompliance = perms.has(
     'guidelines.assessments.read',
   );
-  const ambiguityGateRequired = Boolean(
-    currentBoard?.settings?.require_ideation_ambiguity_gate,
-  );
+  const hasBoardSettings = currentBoard?.id === _boardId;
+  const ambiguityGateRequired = hasBoardSettings
+    && currentBoard.settings?.require_ideation_ambiguity_gate === true;
   const canAccessAmbiguityAssessment = canReadQuality || ambiguityGateRequired;
   const [ideation, setIdeation] = useState<Ideation | null>(null);
   const [loading, setLoading] = useState(true);
@@ -1705,6 +1705,7 @@ export function IdeationModal({ ideationId, boardId: _boardId, onClose, onEscape
                       canRead={canReadQuality}
                       canAssess={canAssessQuality}
                       canProposeQuestions={canProposeQualityQuestions}
+                      ambiguityGateDisabled={hasBoardSettings}
                       onAssessmentRecorded={() => {
                         void loadIdeation();
                         onChanged();

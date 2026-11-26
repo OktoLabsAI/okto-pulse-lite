@@ -16,6 +16,18 @@
       "output/playwright/r5-ambiguity-gates/strict-after-restart.png",
       "output/playwright/r5-ambiguity-gates/strict-before-restart.png"
     ],
+    "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-after-restart.png": [
+      "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-after-restart.png"
+    ],
+    "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.png": [
+      "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.png"
+    ],
+    "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.png": [
+      "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.png"
+    ],
+    "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.png": [
+      "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.png"
+    ],
     "output/playwright/r5-analytics-preservation/baseline": [
       "output/playwright/r5-analytics-preservation/baseline/coverage.png",
       "output/playwright/r5-analytics-preservation/baseline/overview.png",
@@ -702,6 +714,26 @@
       "sha256": "fa1f34ac9088a24204fae43c29ad06d55ebea11d5c7e8f7f0fc2312eed766040",
       "width": 1440,
       "height": 1000
+    },
+    "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-after-restart.png": {
+      "sha256": "09c0b08e09c3e957aa544a117c9b8f967d4ef8c4de70a85856da2eefa75a8ece",
+      "width": 1280,
+      "height": 720
+    },
+    "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.png": {
+      "sha256": "651758ec6516eea62638e2db7beb8d4e82472892642749b86456ca99de68b13f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.png": {
+      "sha256": "d4eea4380e339f49605098398e12e37df7bd4438f23e8dc8e33e8ffbd753916a",
+      "width": 1280,
+      "height": 720
+    },
+    "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.png": {
+      "sha256": "1475cb1d8ed7e9efb78c0100d7309c01b7a04dd396f05afb7f533cad6be123dc",
+      "width": 390,
+      "height": 844
     },
     "output/playwright/r5-analytics-preservation/baseline/coverage.png": {
       "sha256": "6ffacf05467d97229e220df4904e2deb3e3abf323fd13da2dc8d967d8f1805a9",

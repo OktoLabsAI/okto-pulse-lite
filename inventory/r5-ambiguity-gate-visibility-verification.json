@@ -1,0 +1,290 @@
+{
+  "scope": "Disabled ambiguity policy visibility on Ideation and Refinement detail, and Board settings joined to native transitions across restart.",
+  "authority": [
+    "K06",
+    "M08",
+    "A1-06",
+    "A16"
+  ],
+  "previous_source_commit": "7e2048b8d97a8cd1198377f4383673ff49fb8fb4",
+  "installed": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "aa62094b44a18c3a36863594d15ea3608f7e8393f04f690cf81d5a7236fd3dc2",
+    "record_path": "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "wheel_sha256": "44266d8196c9b83ed920c89dd7775b215a49307be4634960b9de1f33a1f57325",
+    "installed_frontend_members": 80,
+    "files": {
+      "frontend/src/components/ideations/IdeationModal.tsx": "c286995e87bcad356a33dce7234eb679ffa56560",
+      "frontend/src/components/refinements/RefinementModal.tsx": "953a1fcab298fb4c122aeb0a951cc4e884077c83",
+      "frontend/src/components/quality/QualityPanel.tsx": "e525d5877d4ec5019830a267a9e0b6ed20aed9fc"
+    },
+    "artifact": {
+      "path": "D:/tmp/r5-igr/ambiguity-gate-visibility/candidate/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "44266d8196c9b83ed920c89dd7775b215a49307be4634960b9de1f33a1f57325"
+    },
+    "archive_proof": {
+      "path": "D:/tmp/r5-igr/ambiguity-gate-visibility/installed-proof.json",
+      "sha256": "6c425e32afb2cc6e1b1723146fa9da80aeda1234b09941a8559decd2911840b4"
+    },
+    "build_log": {
+      "path": "D:/tmp/r5-igr/ambiguity-gate-visibility/frontend-build-lf.log",
+      "sha256": "6705c5c01fd270e441e01c9b0f8e85cde291ac606a415a358b57e7019427c761"
+    }
+  },
+  "frontend_tests": {
+    "before": {
+      "path": "D:/tmp/r5-igr/ambiguity-gate-visibility/before.json",
+      "sha256": "0f70c9eeebe86d87ada877e350e755ddcd4bb6d6e72564c5a8c4c94134064a4a"
+    },
+    "after": {
+      "path": "D:/tmp/r5-igr/ambiguity-gate-visibility/after.json",
+      "sha256": "d2eb4aa8178160b5f7ba1c558747d4301229a3a0057d289612fb3506aa1bd5ce"
+    },
+    "reproduced_regressions": [
+      "keeps the ambiguity gate status scoped to the selected entity board",
+      "shows the disabled board gate alongside quality without an override control",
+      "shows the disabled board gate even when the current edition has no assessment"
+    ],
+    "passed": 152
+  },
+  "native_tests": {
+    "junit": {
+      "path": "D:/tmp/r5-igr/ambiguity-gate-visibility/native.xml",
+      "sha256": "790a9ece6402f72ced1d9aba6835bf9dadacb1e1b0f16c10ec8b9cf43e352929"
+    },
+    "passed": 30
+  },
+  "behavior": {
+    "enabled": {
+      "policy": {
+        "require_ideation_ambiguity_gate": true,
+        "require_refinement_ambiguity_gate": true,
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 3
+      },
+      "subjects": {
+        "ideation": {
+          "assessment_http": 200,
+          "assessment_id": "qar_88774024d64c4af2bd5f6270c20089dd",
+          "native_preview": {
+            "applicable": true,
+            "enabled": true,
+            "allowed": false,
+            "reason_code": "ambiguity_score_exceeds_threshold",
+            "threshold": 3,
+            "score": 4.0,
+            "skipped": false
+          },
+          "transition_http": 400,
+          "state_before": "evaluating",
+          "state_after": "evaluating",
+          "edition": 1,
+          "version_before": 2,
+          "version_after": 2,
+          "error": {
+            "detail": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+          }
+        },
+        "refinement": {
+          "assessment_http": 404,
+          "assessment_id": null,
+          "native_preview": null,
+          "transition_http": 400,
+          "state_before": "review",
+          "state_after": "review",
+          "edition": 1,
+          "version_before": 2,
+          "version_after": 2,
+          "error": {
+            "detail": "Ambiguity gate failed: no current ambiguity assessment exists. Run the ambiguity assessment and resolve its pinpointed Q&A. If a skip is required, request a human decision."
+          }
+        }
+      }
+    },
+    "after_disabling_and_restarting": {
+      "policy": {
+        "require_ideation_ambiguity_gate": false,
+        "require_refinement_ambiguity_gate": false,
+        "max_ideation_ambiguity": 3,
+        "max_refinement_ambiguity": 3
+      },
+      "subjects": {
+        "ideation": {
+          "assessment_http": 200,
+          "assessment_id": "qar_88774024d64c4af2bd5f6270c20089dd",
+          "native_preview": {
+            "applicable": true,
+            "enabled": false,
+            "allowed": true,
+            "reason_code": "ambiguity_gate_disabled",
+            "threshold": 3,
+            "score": 4.0,
+            "skipped": false
+          },
+          "transition_http": 200,
+          "state_before": "evaluating",
+          "state_after": "done",
+          "edition": 1,
+          "version_before": 2,
+          "version_after": 3
+        },
+        "refinement": {
+          "assessment_http": 404,
+          "assessment_id": null,
+          "native_preview": null,
+          "transition_http": 200,
+          "state_before": "review",
+          "state_after": "done",
+          "edition": 1,
+          "version_before": 2,
+          "version_after": 3
+        }
+      }
+    },
+    "browser": {
+      "ideation-disabled-before-settings": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-before-settings.yml",
+          "sha256": "9380755b3879a1b05042f58a4e070d6bb31e79b5fab5d3125320272958f1f66b"
+        },
+        "screenshot": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-before-settings.png",
+          "sha256": "cf3205fec8f56358c8e1f672439a891fecf952bde8141f70cfd76b55598e07e1"
+        },
+        "size": [
+          1440,
+          1000
+        ]
+      },
+      "ideation-disabled-after-restart": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-after-restart.yml",
+          "sha256": "6673930fb8e35e375b047fa2b4c0cea4b1664c7e64ae5fb4cb068e77289787ac"
+        },
+        "screenshot": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-after-restart.png",
+          "sha256": "09c0b08e09c3e957aa544a117c9b8f967d4ef8c4de70a85856da2eefa75a8ece"
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "ideation-disabled-mobile": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.yml",
+          "sha256": "7ce6d03665b65cfd7767e22914078e2dad3d6105d7379c292f8da0f788a69f48"
+        },
+        "screenshot": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.png",
+          "sha256": "651758ec6516eea62638e2db7beb8d4e82472892642749b86456ca99de68b13f"
+        },
+        "size": [
+          390,
+          844
+        ]
+      },
+      "refinement-disabled-before-settings": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-before-settings.yml",
+          "sha256": "cb199342b11ce92e0682f295b76f50e22d65b4a546dc75d679aadf9f64cc4acc"
+        },
+        "screenshot": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-before-settings.png",
+          "sha256": "35b4a0b5d79e8f8ee6c5e9a0e26fa1f7ccccd2839e533c409d87040065339196"
+        },
+        "size": [
+          1440,
+          1000
+        ]
+      },
+      "refinement-disabled-after-restart": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.yml",
+          "sha256": "0d5d71487d8e36b1fe026bb6028112082eacf27f084aed22fbf36ac1cf774306"
+        },
+        "screenshot": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.png",
+          "sha256": "d4eea4380e339f49605098398e12e37df7bd4438f23e8dc8e33e8ffbd753916a"
+        },
+        "size": [
+          1280,
+          720
+        ]
+      },
+      "refinement-disabled-mobile": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.yml",
+          "sha256": "ba5c435cfd2f91d62853ad542c9f1baa4868d5061afc111ba5dd66c07304cc30"
+        },
+        "screenshot": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.png",
+          "sha256": "1475cb1d8ed7e9efb78c0100d7309c01b7a04dd396f05afb7f533cad6be123dc"
+        },
+        "size": [
+          390,
+          844
+        ]
+      },
+      "enabled-board-settings": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/enabled-board-settings.yml",
+          "sha256": "3b6cb3f0b443e2eacb2bd8ec88a4a4f5a6fd48e15cb7aa6fc388a115c68f719f"
+        }
+      },
+      "disabled-board-settings-after-restart": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/disabled-board-settings-after-restart.yml",
+          "sha256": "fa9a0e9eacebee581669b57694727a17abf0a207a83b4333e700b1c7edab961c"
+        }
+      },
+      "refinement-enabled": {
+        "state": {
+          "path": "output/playwright/r5-ambiguity-gate-visibility/refinement-enabled.yml",
+          "sha256": "fe6169812194d676225f15dd9b682ae88f6a25d6c0244ece6dd48bc7a08ae476"
+        }
+      }
+    },
+    "unbound_checklist_diagnostic": {
+      "fixture_status": 422,
+      "reason_code": "checklist_board_binding_missing"
+    }
+  },
+  "source_preservation": {
+    "changed_classifications": [
+      "files:community:frontend/src/components/ideations/IdeationModal.tsx",
+      "files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+      "files:community:frontend/src/components/quality/QualityPanel.tsx",
+      "files:community:frontend/src/components/refinements/RefinementModal.tsx",
+      "files:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx",
+      "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+      "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx",
+      "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970",
+      "ui_components:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:QualityPanel:962",
+      "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanel:default:1731",
+      "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#QualityPanelProps:QualityPanelProps:905",
+      "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#<module>::1",
+      "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModal:RefinementModal:967",
+      "ui_components:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx#<module>::1"
+    ],
+    "board_setting_evidence": [
+      "board_setting:max_ideation_ambiguity",
+      "board_setting:max_refinement_ambiguity",
+      "board_setting:require_ideation_ambiguity_gate",
+      "board_setting:require_refinement_ambiguity_gate"
+    ],
+    "unchanged_ui_declarations_in_changed_modules_checked_globally": 775,
+    "verified_ui_declaration_changes": [
+      "frontend/src/components/ideations/IdeationModal.tsx",
+      "frontend/src/components/quality/QualityPanel.tsx",
+      "frontend/src/components/refinements/RefinementModal.tsx",
+      "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx"
+    ]
+  },
+  "remaining_preservation_evidence_gaps": 452
+}

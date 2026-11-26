@@ -978,8 +978,9 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
   const canReadPolicyCompliance = perms.has(
     'guidelines.assessments.read',
   );
-  const requiresAmbiguityGate =
-    currentBoard?.settings?.require_refinement_ambiguity_gate ?? false;
+  const hasBoardSettings = currentBoard?.id === _boardId;
+  const requiresAmbiguityGate = hasBoardSettings
+    && currentBoard.settings?.require_refinement_ambiguity_gate === true;
   const canAccessAmbiguityAssessment =
     canReadQuality || requiresAmbiguityGate;
   const canViewValidation =
@@ -1707,6 +1708,7 @@ export function RefinementModal({ refinementId, boardId: _boardId, onClose, onEs
                         canRead={canReadQuality}
                         canAssess={canAssessQuality}
                         canProposeQuestions={canProposeQualityQuestions}
+                        ambiguityGateDisabled={hasBoardSettings}
                         onAssessmentRecorded={() => {
                           void loadRefinement();
                           onChanged();

@@ -913,6 +913,7 @@ export interface QualityPanelProps {
   canRead: boolean;
   canAssess: boolean;
   canProposeQuestions: boolean;
+  ambiguityGateDisabled?: boolean;
   /**
    * Requirement text by stable structured-child id (fr_/ac_/tr_...). When
    * provided, each anchored finding quotes the actual requirement instead
@@ -969,6 +970,7 @@ export function QualityPanel({
   canRead,
   canAssess,
   canProposeQuestions,
+  ambiguityGateDisabled = false,
   anchorTexts,
   onAssessmentRecorded,
   onOpenHelp,
@@ -1421,6 +1423,17 @@ export function QualityPanel({
           </button>
         )}
       />}
+
+      {kind === 'ambiguity' && ambiguityGateDisabled && (
+        <p
+          className="rounded-lg border border-surface-200 bg-surface-50 p-3 text-xs text-surface-700 dark:border-surface-700 dark:bg-surface-900/40 dark:text-surface-200"
+          data-testid="ambiguity-gate-policy-status"
+          data-state="disabled"
+        >
+          <strong>Ambiguity gate disabled by board policy.</strong>{' '}
+          The workflow can proceed without an ambiguity result when its other gates pass.
+        </p>
+      )}
 
       {error && (
         <div
