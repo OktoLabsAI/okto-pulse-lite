@@ -728,5 +728,62 @@
       "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/results.json",
       "sha256": "f33483bf4b464be471be879c0da726af77f050cd02d0bda4e8c7894cc2044a40"
     }
+  },
+  "pinned_acceptance_reconciliation": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "baseline_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "runner_sha256": "76b653cfe79663b5f7ae20aaae2feec6de05b46ba085e1fb1f71875f3ed317a8",
+    "sources_verified_equal": true,
+    "wrapper_methods": {
+      "executed": 58,
+      "passed_initially": 57,
+      "passed_on_matched_replay": 1,
+      "qualified": 58
+    },
+    "opt_in_fixture_methods": [
+      "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
+    ],
+    "child_runs": {
+      "selected": 88,
+      "passed_initially": 87,
+      "matched_successful_replay": 1,
+      "observations_by_role": {
+        "community": {
+          "passed": 985,
+          "other": 0
+        },
+        "frontend": {
+          "passed": 920,
+          "other": 380
+        },
+        "core": {
+          "passed": 645,
+          "other": 0
+        }
+      }
+    },
+    "failed_method_reconciliation": {
+      "method": "ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority",
+      "initial_group": "034-community",
+      "initial_status": "execution_error",
+      "replacement_group": "002-community",
+      "selectors_equal": true,
+      "launcher_equal": true,
+      "replacement_observed": {
+        "passed": 129,
+        "other": 0
+      }
+    },
+    "result_files": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-acceptance-opt-in/results.json",
+        "sha256": "94e8640d3ea9d6e4e0ccdc2ff2c98fb120ec2ef673caeb50618573de416e9dae"
+      },
+      "replay": {
+        "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/results.json",
+        "sha256": "f33483bf4b464be471be879c0da726af77f050cd02d0bda4e8c7894cc2044a40"
+      }
+    },
+    "scope": "Frozen pinned acceptance wrapper methods and their child runs. Standard and other opt-in qualification are separate."
   }
 }

@@ -4918,8 +4918,8 @@ and test name accounts for 14,652 of the 14,763 pinned declarations. The
 111 exceptions include 58 standalone acceptance methods, one installed
 My Board journey, three native digest methods, the historical binary
 scenario, the logging filename helper and 47 matrix-classified test changes.
-The census links every exception to its existing evidence. Current runs of
-the standalone acceptance and digest methods are in progress.
+The census links every exception to its existing evidence. The release
+qualification report records the standalone acceptance and digest outcomes.
 
 All 30,591 preservation index entries have evidence links. A03 remains
 partial pending behavioral verification of the applicable entries. The
@@ -5012,3 +5012,12 @@ The pinned planning census wrapper passed on replay after its Community
 child had timed out in the broader run. Its two child reports contain 73
 Core passes and 129 Community passes.
 [Qualification rechecks](inventory/r5-release-opt-in-replay.json).
+
+### Complete replay of the pinned acceptance methods
+
+The run at `5ff971bc` executed all 58 pinned acceptance methods across 88
+child runs. Fifty-seven methods passed on the first run. The planning
+census passed on the matched replay with the same selectors and launcher.
+All 58 methods have passing evidence at that revision. The standard suites
+and the full release acceptance remain open.
+[Pinned acceptance reconciliation](inventory/r5-release-opt-in-replay.json).
