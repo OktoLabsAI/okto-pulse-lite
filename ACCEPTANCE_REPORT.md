@@ -4315,3 +4315,19 @@ traceability replay passed all 52 cases, including direct and inherited
 refresh, historical bytes and supersession. The preservation ledger
 has 475 evidence gaps.
 [Inherited Knowledge refresh](inventory/r5-inherited-knowledge-refresh-verification.json).
+
+The updated Lite wheel matched all 1,482 source payload members. From
+an outside-checkout installation, all 20 Knowledge adapter cases passed,
+including the inherited snapshot refresh. The running CLI served the UI,
+REST and the authenticated MCP registry with exactly 19 tools and eight
+resources. It initialized a disposable home and shut down cleanly.
+[Installed Knowledge replay](inventory/r5-inherited-knowledge-refresh-verification.json).
+
+The remaining seven Resource modules now link their source deltas and
+runtime paths to 218 passing cases covering Guideline unlink and confidence,
+Card Knowledge creation and replay, Story revision, governed Mockup copy,
+and effective Spec propagation. The report reconciles the scoped collection,
+JUnit results and execution trace with the tested source blobs. The Resource
+inventory has evidence links for every row. The full preservation ledger
+has 455 evidence gaps.
+[Native Resource module qualification](inventory/r5-native-resource-module-qualification.json).

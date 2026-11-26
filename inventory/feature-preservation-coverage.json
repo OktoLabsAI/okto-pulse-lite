@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26188,
-    "MODIFY": 4382,
+    "KEEP": 26181,
+    "MODIFY": 4389,
     "REMOVE": 3
   },
   "surfaces": {
@@ -4385,7 +4385,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_kg_cognitive_source.py": {
       "disposition": "MODIFY",
@@ -6202,7 +6204,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/human_task_submission.py": {
       "disposition": "MODIFY",
@@ -6248,7 +6252,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/learning_capture.py": {
       "disposition": "MODIFY",
@@ -6296,7 +6302,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_profile_activity.py": {
       "disposition": "MODIFY",
@@ -6310,7 +6318,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/mcp_spec_crud.py": {
       "disposition": "MODIFY",
@@ -6724,7 +6734,9 @@
     },
     "architecture:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/domain/guideline_semantic_currentness.py": {
       "disposition": "MODIFY",
@@ -9987,7 +9999,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/effective_resource_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/flow_health.py": {
       "disposition": "MODIFY",
@@ -37667,7 +37681,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_kg_cognitive_source.py": {
       "disposition": "MODIFY",
@@ -47779,7 +47795,8 @@
     "files:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-m01-file-review.json"
+        "inventory/r5-m01-file-review.json",
+        "inventory/r5-native-resource-module-qualification.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/human_task_submission.py": {
@@ -47826,7 +47843,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/learning_capture.py": {
       "disposition": "MODIFY",
@@ -47877,7 +47896,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_profile_activity.py": {
       "disposition": "MODIFY",
@@ -47891,7 +47912,9 @@
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/mcp_spec_crud.py": {
       "disposition": "MODIFY",
@@ -48308,7 +48331,9 @@
     },
     "files:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/domain/guideline_semantic_currentness.py": {
       "disposition": "MODIFY",
@@ -51920,7 +51945,9 @@
     },
     "files:core:src/okto_pulse/core/services/effective_resource_propagation.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/flow_health.py": {
       "disposition": "MODIFY",
@@ -72615,8 +72642,10 @@
       ]
     },
     "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_knowledge_propagation.py": {
       "disposition": "MODIFY",
@@ -73146,20 +73175,28 @@
       ]
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/guidelines_crud.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/knowledge_propagation.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/mcp_resource_stories.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/application/use_cases/semantic_guideline_governance.py": {
       "disposition": "KEEP",
@@ -73204,8 +73241,10 @@
       ]
     },
     "resource_candidates:core:src/okto_pulse/core/domain/guideline_semantic_assessment.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/domain/guideline_semantic_currentness.py": {
       "disposition": "KEEP",
@@ -73696,8 +73735,10 @@
       ]
     },
     "resource_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-resource-module-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/services/knowledge_governance_projection.py": {
       "disposition": "KEEP",

@@ -42,5 +42,32 @@
     "resource_candidates:community:tests/test_knowledge_propagation_adapter.py",
     "test_baseline:community:tests/test_knowledge_propagation_adapter.py#test_snapshot_refresh_and_global_drop_round_trip_temporal_history"
   ],
-  "remaining_preservation_evidence_gaps": 475
+  "remaining_preservation_evidence_gaps": 475,
+  "installed": {
+    "wheel": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/candidate/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "48d8c1be3a895fcdf36858702eabdc61bbe1428fdef054da4212f1fcd5aaca5a"
+    },
+    "origin_proof": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/installed-identity.json",
+      "sha256": "b446ec28c33ff4a745a2309a4004552faa961499681bff67fa0b3b88641fd30d"
+    },
+    "replay": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/installed.xml",
+      "sha256": "318c521a65b89458248bc12eec1ae1e4c5b38d43e96a38505403fbf9dd941af1"
+    },
+    "adapter_cases_passed": 20,
+    "runtime": {
+      "path": "D:/tmp/r5-igr/ancestor-snapshot-regression/installed-live/result.json",
+      "sha256": "7c2e9f50f5ef7b774757e6b35501b46fe2b2b9180d5ad3de19087e95adc2ee63"
+    },
+    "observed_registry": {
+      "version": "0.4.3",
+      "ui_rest_health_verified": true,
+      "authenticated_project_read": true,
+      "tools": 19,
+      "resources": 8,
+      "home_contains_isolated_store": true
+    }
+  }
 }

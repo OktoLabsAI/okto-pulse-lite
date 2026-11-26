@@ -3967,6 +3967,10 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/use_cases/mcp_card_crud.py"): ("M02/M06/M07/R08/K17", "Keep native Card authoring in the Lite writer's transaction and share the native dependency response with REST."),
     ("community", "src/okto_pulse/community/api/boards.py"): ("M01/M02/M14/R08/K15/K17", "Preserve native Card dependency readiness for an assigned Board agent."),
     ("core", "src/okto_pulse/core/application/use_cases/card_crud.py"): ("M02/M06/K04", "Keep native Card dependency writes in the Lite writer's transaction."),
+    ("core", "src/okto_pulse/core/application/use_cases/guidelines_crud.py"): (
+        "M02/M09/R08/K07/K15",
+        "Allow native Guideline unlink to participate in the aggregate project transaction while keeping the standalone commit as the default.",
+    ),
     ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"): ("M02/M06/K09", "Keep governed Card Knowledge creation in the Lite writer's transaction."),
     ("core", "src/okto_pulse/core/kg/tier_power.py"): ("M02/M11", "Read active source details for ranked hits and exact proposal citations."),
     ("core", "src/okto_pulse/core/kg/interfaces/graph_query_execution.py"): ("M02/M11", "Declare the existing-only query option used by Lite search."),
@@ -5355,6 +5359,18 @@ REVIEWED_SURFACE_DELTAS = {
     "resource_candidates:community:tests/test_knowledge_propagation_adapter.py": FILE_DELTAS[
         "community", "tests/test_knowledge_propagation_adapter.py"
     ],
+    **{
+        f"resource_candidates:{edition}:{path}": FILE_DELTAS[edition, path]
+        for edition, path in (
+            ("community", "src/okto_pulse/community/adapters/sqlalchemy_guideline_policy.py"),
+            ("core", "src/okto_pulse/core/application/use_cases/guidelines_crud.py"),
+            ("core", "src/okto_pulse/core/application/use_cases/knowledge_propagation.py"),
+            ("core", "src/okto_pulse/core/application/use_cases/mcp_mockups_copy_lists.py"),
+            ("core", "src/okto_pulse/core/application/use_cases/mcp_resource_stories.py"),
+            ("core", "src/okto_pulse/core/domain/guideline_semantic_assessment.py"),
+            ("core", "src/okto_pulse/core/services/effective_resource_propagation.py"),
+        )
+    },
     (
         "test_baseline:community:tests/test_knowledge_propagation_adapter.py"
         "#test_snapshot_refresh_and_global_drop_round_trip_temporal_history"
