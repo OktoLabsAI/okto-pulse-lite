@@ -5108,7 +5108,7 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 18,483 distinct cases in 60
+78 groups. The current snapshot reconciles 20,625 distinct cases in 67
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
@@ -5222,4 +5222,27 @@ audit verified 919 retained declarations and 27 diagram modules.
 The full frontend run passed all 3,151 cases. Installed OpenAPI
 registrations and the MCP crosswalk matched the preceding wheel.
 A62 remains partial for the wider interface.
+
+### Global Discovery result navigation
+
+The installed search has a named query field and a focusable title in
+each semantic result row. At 1440 × 1000 and 390 × 844, Tab reached the
+title with a visible focus indicator. Enter and Space opened one node
+dialog per activation, and Escape returned focus to the title. Both
+installed builds opened the node through a click on its row. The
+result and node details used controlled responses. A separate query
+reached the real Global Discovery REST endpoint in both builds and
+returned HTTP 200. The component test opened a result in its own board
+and kept the query. All 27 focused tests and all 3,151 frontend tests
+passed.
+
+The wheel audit verified the 80 packaged frontend files, all 79 served
+assets and 27 diagram modules. The 1,406 package members outside the
+frontend and wheel record matched the preceding wheel byte for byte.
+The installed registry replay checked 464 REST registrations and 19
+public MCP tools. The tagged Graph Controls and Refresh capture
+bindings bring the reviewed census to 62 declarations across 42
+screenshots. A02 and A62 remain partial.
+[Search verification](inventory/r5-global-search-keyboard-verification.json) ·
+[Tagged capture bindings](inventory/ui-baseline-captures.json).
 [Node details verification](inventory/r5-kg-detail-keyboard-verification.json).

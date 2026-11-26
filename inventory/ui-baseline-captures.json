@@ -61,6 +61,10 @@
     "sigma_interactions": {
       "report": "inventory/r5-sigma-interactions-and-snapshots.json",
       "commit_pointer": "/baseline_commits/community"
+    },
+    "tagged_graph_controls": {
+      "report": "inventory/r5-kg-cold-visual-verification.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -378,6 +382,16 @@
       "source": "sigma_interactions",
       "path_pointer": "/screenshots/tag/3/path",
       "sha256_pointer": "/screenshots/tag/3/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/GraphControlsPanel.tsx#GraphControlsPanel:GraphControlsPanel:95": {
+      "path": "output/playwright/r5-kg-cold-visual/baseline/desktop-knowledge-graph.png",
+      "source": "tagged_graph_controls",
+      "sha256_pointer": "/raw_captures/sha256/baseline/desktop-knowledge-graph.png"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGRefreshButton.tsx#KGRefreshButton:KGRefreshButton:23": {
+      "path": "output/playwright/r5-kg-cold-visual/baseline/desktop-knowledge-graph.png",
+      "source": "tagged_graph_controls",
+      "sha256_pointer": "/raw_captures/sha256/baseline/desktop-knowledge-graph.png"
     }
   }
 }

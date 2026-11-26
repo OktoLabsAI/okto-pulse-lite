@@ -1,0 +1,189 @@
+{
+  "product_commit": "4bcce671f8d82641c916da18c640fe469485159d",
+  "scope": "Global Discovery semantic search keyboard and pointer navigation in installed Lite, including cross-board node dispatch at the component boundary.",
+  "authority": [
+    "A62"
+  ],
+  "installed_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "56057998af75dac3f0ac2c020a9e0207880de28b4255646069b492a3a44c3f58",
+    "wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+    "installed_member_count": 1486
+  },
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-detail-focus/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca"
+  },
+  "embedded_bundle_equivalence": {
+    "report": "inventory/r5-global-search-keyboard-verification.json",
+    "embedded_frontend_git_tree": "14f470c265e33af5cc6674f4adaad8e1a79887d8",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+    "previous_wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca"
+  },
+  "use_of_test_data": "The browser also sends an unmodified semantic search to native REST. A separate query and its node details use a controlled response so the interaction can be repeated.",
+  "browser": {
+    "candidate": {
+      "observations": [
+        {
+          "width": 1440,
+          "height": 1000,
+          "namedInput": true,
+          "hasTitleButton": true,
+          "visibleKeyboardFocus": true,
+          "keyboardOpens": 2,
+          "restoredFocus": true,
+          "pointerOpens": true,
+          "nativeSearchStatus": 200,
+          "nativeSearchLayer": "canonical"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "namedInput": true,
+          "hasTitleButton": true,
+          "visibleKeyboardFocus": true,
+          "keyboardOpens": 2,
+          "restoredFocus": true,
+          "pointerOpens": true,
+          "nativeSearchStatus": 200,
+          "nativeSearchLayer": "canonical"
+        }
+      ],
+      "wheel_sha256": "f44555f3011eac7b1cd376a351769a5ba50b9a4ea5592140b6e7587bdb1bb910",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/browser-candidate/observations.json",
+        "sha256": "76956cc6d3c17981b2997117531e0234ebb3c2fb5083b964d0eadf8fb454b1ab"
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/browser-candidate/verify.log",
+        "sha256": "4e8a2deef903a82b789ca2e5fcd43bde2fc08c86d178e0bd39849a077c9bfc1b"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/browser-candidate/server.log",
+        "sha256": "d9ef2ef6df30c2d3d1e61c0b1275c3171637f0eebba9cd314438ab80918fee13"
+      }
+    },
+    "previous": {
+      "observations": [
+        {
+          "width": 1440,
+          "height": 1000,
+          "namedInput": false,
+          "hasTitleButton": false,
+          "visibleKeyboardFocus": false,
+          "keyboardOpens": 0,
+          "restoredFocus": false,
+          "pointerOpens": true,
+          "nativeSearchStatus": 200,
+          "nativeSearchLayer": "canonical"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "namedInput": false,
+          "hasTitleButton": false,
+          "visibleKeyboardFocus": false,
+          "keyboardOpens": 0,
+          "restoredFocus": false,
+          "pointerOpens": true,
+          "nativeSearchStatus": 200,
+          "nativeSearchLayer": "canonical"
+        }
+      ],
+      "wheel_sha256": "0b1eff3ccd42e6f630e54d1f89b9cc04f2d3411ad1ee5be367078d441c50c1ca",
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/browser-previous/observations.json",
+        "sha256": "dfa8458bc13cf8d56632bac5e39917d22dab1de605f0dcde40a58d3492d83cc4"
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/browser-previous/verify.log",
+        "sha256": "14b6ab4af66f29c9da2730fca0d3c26a9846c5df71c8bc60c730bbb540cce5ae"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/browser-previous/server.log",
+        "sha256": "0c1645f468879963546f574bd91324353c388568187b20e2e1de202e5a398dcf"
+      }
+    }
+  },
+  "contract_registry_recheck": {
+    "rest": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/rest-contract.json",
+        "sha256": "f9715ce4be2f369c15f48f1455ccfe60afe5a6cfd43b8a013e15af3a3790a2fa"
+      },
+      "same_contract_as_previous": true,
+      "installed_registrations": 464
+    },
+    "mcp": {
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/mcp-registry.json",
+        "sha256": "f995aa5b1d0ac5c5308b838a8f58bbaa509b3d7fb07be6aaa748b22c1f8c93a0"
+      },
+      "same_contract_as_previous": true,
+      "pinned_tool_names": 290,
+      "public_tools": 19
+    }
+  },
+  "unit_tests": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/focused-before.log",
+      "sha256": "350383a218230bb9398972fd064ba6caf494356e2e29a81eb8947bb024a909e3"
+    },
+    "focused": {
+      "counts": {
+        "passed": 27
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/focused.xml",
+        "sha256": "098ff97f6c8d55d4ecd78cdb9db0c471f402e3fc77a1987887090abb4b12f4dc"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/focused.log",
+        "sha256": "3c96f3ee00f19c94b78abfccac0a1951b8b2e85f2feb577567b529a0368686c1"
+      }
+    },
+    "full": {
+      "counts": {
+        "passed": 3151
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/full.xml",
+        "sha256": "50a25d81a22fb0a6b3843ddc2ac737f2c1aa5d8335a07b52eb9625f9421c8c0a"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/full.log",
+        "sha256": "0954ee485337303a18274143588e79a4c7e765189d3ec963e403d4a4bd6a7609"
+      }
+    }
+  },
+  "screenshots": {
+    "output/playwright/r5-global-search-keyboard/candidate/result-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0cb5ed27fff96dd4cacbaeefd9805d1417c4531acca9c84421df15a6a6335e64"
+    },
+    "output/playwright/r5-global-search-keyboard/candidate/result-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "ef8f4892f3fe686d61be295017ab0948f21e39c5504fdcce81aca97ed14fe486"
+    },
+    "output/playwright/r5-global-search-keyboard/previous/result-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "67e10cfde302af08548451804c4f80d62382ad66d58d26fa6dae1782a8dad2ab"
+    },
+    "output/playwright/r5-global-search-keyboard/previous/result-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "00041a8681d097fe3911cd38abfa8e134899e4898ae803f8171dcfe167f0854a"
+    }
+  }
+}

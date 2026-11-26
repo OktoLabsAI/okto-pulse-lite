@@ -832,6 +832,18 @@ focus to the preview's Show more button.
 [Desktop and mobile captures](output/playwright/r5-kg-detail-keyboard) ·
 [Keyboard verification](inventory/r5-kg-detail-keyboard-verification.json).
 
+### Keyboard navigation in Global Discovery
+
+The search field has an accessible name. Tab moves to the title in the
+result table, where Enter and Space open its node details. Escape returns
+focus to that title. Both installed builds open details when the user
+clicks a result row. The desktop and mobile captures use the same
+controlled search result. The tagged graph capture also binds the sidebar
+controls and the Refresh action to their original declarations.
+[Search captures](output/playwright/r5-global-search-keyboard) ·
+[Keyboard verification](inventory/r5-global-search-keyboard-verification.json) ·
+[Tagged capture bindings](inventory/ui-baseline-captures.json).
+
 ### Knowledge Graph agent guidance
 
 The paired installed browser captures at 1,440 and 390 px show the

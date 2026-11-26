@@ -1044,6 +1044,12 @@
       "output/playwright/r5-kg-detail-keyboard/previous/nested-390.png",
       "output/playwright/r5-kg-detail-keyboard/candidate/nested-1440.png",
       "output/playwright/r5-kg-detail-keyboard/candidate/nested-390.png"
+    ],
+    "output/playwright/r5-global-search-keyboard": [
+      "output/playwright/r5-global-search-keyboard/candidate/result-1440.png",
+      "output/playwright/r5-global-search-keyboard/candidate/result-390.png",
+      "output/playwright/r5-global-search-keyboard/previous/result-1440.png",
+      "output/playwright/r5-global-search-keyboard/previous/result-390.png"
     ]
   },
   "screenshots": {
@@ -5091,6 +5097,26 @@
       "sha256": "daf51beb187624929736a9a62e4b50c9d644ac2f24ccf930c402ebe90328a764",
       "width": 390,
       "height": 844
+    },
+    "output/playwright/r5-global-search-keyboard/candidate/result-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0cb5ed27fff96dd4cacbaeefd9805d1417c4531acca9c84421df15a6a6335e64"
+    },
+    "output/playwright/r5-global-search-keyboard/candidate/result-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "ef8f4892f3fe686d61be295017ab0948f21e39c5504fdcce81aca97ed14fe486"
+    },
+    "output/playwright/r5-global-search-keyboard/previous/result-1440.png": {
+      "width": 1440,
+      "height": 1000,
+      "sha256": "67e10cfde302af08548451804c4f80d62382ad66d58d26fa6dae1782a8dad2ab"
+    },
+    "output/playwright/r5-global-search-keyboard/previous/result-390.png": {
+      "width": 390,
+      "height": 844,
+      "sha256": "00041a8681d097fe3911cd38abfa8e134899e4898ae803f8171dcfe167f0854a"
     }
   }
 }
