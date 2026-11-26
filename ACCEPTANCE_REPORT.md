@@ -4290,3 +4290,18 @@ The shared Guideline fixture also passed the closed REST request boundary.
 Sixteen resource rows now link to this evidence. The preservation ledger
 has 484 evidence gaps.
 [Resource qualification](inventory/r5-resource-file-test-qualification.json).
+
+The installed SK-A manifest reproduced all 13 pinned internal tool names,
+schemas, permissions and documentation references. The wheel verifier
+recomputed the updated implementation digests. The Knowledge Graph empty
+state and page still match the source blobs verified in the paired
+installed captures. The structured Knowledge model matches the tested
+derivation source. Four more resource rows now have evidence. The
+preservation ledger has 480 evidence gaps.
+[Retained resource artifacts](inventory/r5-retained-resource-artifact-qualification.json).
+
+Two Guideline resource rows now record the A1-13 authoring delta. All
+retained exports match the frozen source. The 22 focused cases verify
+historical metrics, fixed Confidence, text-only revisions and the
+fenced binding policy. The preservation ledger has 478 evidence gaps.
+[Guideline resource scope](inventory/r5-guideline-resource-scope-verification.json).

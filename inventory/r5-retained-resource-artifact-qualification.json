@@ -1,0 +1,73 @@
+{
+  "wheel": {
+    "path": "D:/tmp/r5-igr/board-batch-dist/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "cfe31c271eca29a04467aa02b975918681769c46e7120254b5a2a19dcaea91b7"
+  },
+  "native_ska_tools": {
+    "original_path": "src/okto_pulse/core/mcp/resources/ska_tool_manifest.json",
+    "baseline_blob": "6ec736340aaa48ce811bcb0d02679e15ce329fc6",
+    "candidate_path": "src/core/mcp/resources/ska_tool_manifest.json",
+    "candidate_blob": "5b5ed8e5b459d50d55855b794fc06c22e943c3dd",
+    "tool_count": 13,
+    "names": [
+      "okto_pulse_append_research_decision",
+      "okto_pulse_get_checklist_binding",
+      "okto_pulse_get_checklist_receipt",
+      "okto_pulse_get_current_quality_assessment",
+      "okto_pulse_get_quality_assessment_receipt",
+      "okto_pulse_get_requirement_lint_preflight",
+      "okto_pulse_list_quality_assessments",
+      "okto_pulse_list_quality_findings",
+      "okto_pulse_list_research_decisions",
+      "okto_pulse_record_ambiguity_assessment",
+      "okto_pulse_record_requirement_lint",
+      "okto_pulse_start_checklist_execution",
+      "okto_pulse_submit_checklist_execution"
+    ],
+    "schemas_permissions_and_documentation_uris_unchanged": true,
+    "packaged_proof": {
+      "path": "D:/tmp/r5-igr-installed/final-r5-release-matrix/venv/Lib/site-packages/core/mcp/resources/ska_tool_manifest.json",
+      "sha256": "8c208e3e7beb37fc62542770de5b632f5ceb483f012db4d8d7f4f7a8a0d6d43b"
+    }
+  },
+  "graph_sources": {
+    "frontend/src/components/knowledge/EmptyState.tsx": {
+      "baseline_blob": "47b63544b7aebe077e437a5656fe22e7b5daf055",
+      "candidate_blob": "646ee376606e1e4ec29ac55e392db9f4e7eabfc0",
+      "paired_installed_evidence": "inventory/r5-mobile-knowledge-controls-verification.json"
+    },
+    "frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {
+      "baseline_blob": "793d4078aeeb960d1efcbbabadb59657b5ab7590",
+      "candidate_blob": "24186960e4c68a4a40747d204d89fbb2e171d01d",
+      "paired_installed_evidence": "inventory/r5-mobile-knowledge-controls-verification.json"
+    }
+  },
+  "knowledge_model": {
+    "id": "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#DeriveSpecKnowledgeRequest",
+    "baseline_blob": "81cb180aa778996c2868ea615507a517797b165d",
+    "baseline_line": "149",
+    "candidate_path": "src/core/models/knowledge_propagation.py",
+    "candidate_blob": "10f7ba7c1b410109bebeba356a7f289cf22dfb41",
+    "candidate_line": "149",
+    "observed": "changed_declaration",
+    "authority": "M02/K09/K12/A1-08/A1-09",
+    "justification": "Expose native optional Mockup and Architecture selection alongside the preserved Knowledge envelope."
+  },
+  "linked_resource_candidates": {
+    "resource_candidates:core:src/okto_pulse/core/mcp/resources/ska_tool_manifest.json": [
+      "inventory/r5-retained-resource-artifact-qualification.json",
+      "inventory/r5-native-manifest-regeneration.json"
+    ],
+    "resource_candidates:community:frontend/src/components/knowledge/EmptyState.tsx": [
+      "inventory/r5-mobile-knowledge-controls-verification.json"
+    ],
+    "resource_candidates:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx": [
+      "inventory/r5-mobile-knowledge-controls-verification.json"
+    ],
+    "resource_candidates:core:src/okto_pulse/core/models/knowledge_propagation.py": [
+      "inventory/r5-planning-derivation-field-parity.json",
+      "inventory/r5-resource-file-test-qualification.json"
+    ]
+  },
+  "remaining_preservation_evidence_gaps": 480
+}

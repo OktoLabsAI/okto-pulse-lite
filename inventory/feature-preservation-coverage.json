@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26194,
-    "MODIFY": 4376,
+    "KEEP": 26192,
+    "MODIFY": 4378,
     "REMOVE": 3
   },
   "surfaces": {
@@ -71927,8 +71927,10 @@
       ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/guidelineEditorShared.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-guideline-resource-scope-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/guidelineImpactModel.ts": {
       "disposition": "KEEP",
@@ -71943,8 +71945,10 @@
       ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts": {
-      "disposition": "KEEP",
-      "evidence": []
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-guideline-resource-scope-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/help/__tests__/HelpPanel.resourceGate.test.tsx": {
       "disposition": "KEEP",
@@ -72014,7 +72018,9 @@
     },
     "resource_candidates:community:frontend/src/components/knowledge/EmptyState.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mobile-knowledge-controls-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/GlobalKGActivityIndicator.tsx": {
       "disposition": "KEEP",
@@ -72090,7 +72096,9 @@
     },
     "resource_candidates:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-mobile-knowledge-controls-verification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/knowledge/NodeDetailModal.tsx": {
       "disposition": "KEEP",
@@ -73567,7 +73575,10 @@
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/ska_tool_manifest.json": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-retained-resource-artifact-qualification.json",
+        "inventory/r5-native-manifest-regeneration.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/mcp/resources/workflows/README.md": {
       "disposition": "KEEP",
@@ -73625,7 +73636,10 @@
     },
     "resource_candidates:core:src/okto_pulse/core/models/knowledge_propagation.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-planning-derivation-field-parity.json",
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:src/okto_pulse/core/ports/design_system.py": {
       "disposition": "KEEP",

@@ -4626,6 +4626,9 @@ def resource_inventory() -> list[dict]:
         "symbol": "", "kind": "file or application capability", "uri": "",
         "baseline_proof": row["git_blob"], "disposition": "KEEP", "authority": "DEFAULT KEEP",
     } for row in files]
+    for row in rows:
+        if delta := REVIEWED_SURFACE_DELTAS.get(row["id"]):
+            row.update(disposition="MODIFY", authority=delta[0])
     resources = read_json(INVENTORY / "baseline-mcp-resources.json")
     for uri, item in resources.items():
         rows.append({
@@ -5332,6 +5335,12 @@ REVIEWED_SURFACE_DELTAS = {
     "test_baseline:core:tests/test_default_board_config_api.py#test_mcp_version_history_uses_bounded_adjacent_pages": (
         "M02/R08/K17",
         "Verify native history pagination through the REST destination while keeping the existing unpaged response.",
+    ),
+    "resource_candidates:community:frontend/src/components/guidelines/guidelineEditorShared.ts": (
+        "A1-13", "Retain the Guideline client identity helper and remove the custom metric target picker list.",
+    ),
+    "resource_candidates:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts": (
+        "A1-13", "Remove custom metric authoring drafts and preserve system Confidence and historical metric code validation.",
     ),
 }
 
