@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30579,
+  "total_inventory": 30580,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26170,
-    "MODIFY": 4406,
+    "MODIFY": 4407,
     "REMOVE": 3
   },
   "surfaces": {
@@ -60311,6 +60311,13 @@
         "inventory/r5-schema-regeneration-verification.json"
       ]
     },
+    "files:lite:scripts/lite_sdlc_transition_census.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
+      ]
+    },
     "files:lite:scripts/lite_ui_symbols.mjs": {
       "disposition": "MODIFY",
       "evidence": [
@@ -70162,7 +70169,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-gate-outcomes-verification.json",
-        "inventory/r5-public-gate-metadata-verification.json"
+        "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-sdlc-transition-census.json",
+        "inventory/r5-sdlc-transition-verification.json"
       ]
     },
     "gate_contract:test_card_completion": {

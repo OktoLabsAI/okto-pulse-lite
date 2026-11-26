@@ -4735,3 +4735,19 @@ transport parity, Policy Compliance redaction for limited actors and native
 historical waiver handling. A16 still requires qualification across the
 remaining gates.
 [Installed verification](inventory/r5-mcp-planning-board-read-verification.json).
+
+### SDLC transition registry census
+
+The pinned Core defines 78 transitions across six entities, with 51 edges
+using one of 18 named registry gates. The installed Lite registry matches
+the complete metadata and relative order of those transitions. The six Lite
+additions match their authorized templates, including the original gate
+preconditions for Review and reopen paths. The gate matrix links the state
+transition entry to this census.
+
+Four negative controls rejected a missing subtype-specific edge, a weakened
+completion gate, a missing dependency precondition and an unapproved
+direct start. The 77 Core and seven transport cases passed. A02 remains
+partial for inventory coverage outside the SDLC registry.
+[Registry census](inventory/r5-sdlc-transition-census.json) ·
+[Installed and test verification](inventory/r5-sdlc-transition-verification.json).

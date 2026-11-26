@@ -38,6 +38,7 @@ from lite_baseline_matrix import (
     pinned_planning_components,
 )
 from lite_relational_domain_inventory import verify_relational_domain
+from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
 from verify_lite_file_delta import (
     SOURCE_PROOF_FIELDS,
     SOURCE_PROOFS,
@@ -644,6 +645,11 @@ def verify(root: Path) -> dict:
     resources = indexed_csv(root, INVENTORY / "resources.csv")
     ui = indexed_csv(root, INVENTORY / "ui_components.csv")
     gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
+    sdlc_census = transition_census(root, origins["core"]["git_commit"])
+    if json.loads((root / SDLC_TRANSITION_CENSUS).read_bytes()) != sdlc_census:
+        raise ValueError("SDLC transition census differs from the pinned registry replay")
+    if SDLC_TRANSITION_CENSUS not in gates["gate_contract:state_transition"]["test_evidence"].split("; "):
+        raise ValueError("The state transition gate is missing its registry census")
     planning_gate_count = verify_planning_gate_inventory(
         gates, document(Path(INSTALLED_PLANNING_GATES_EVIDENCE).name), origins["core"]["git_commit"],
     )
@@ -827,6 +833,7 @@ def verify(root: Path) -> dict:
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             "spec_planning_gate_components": planning_gate_count,
+            "sdlc_transition_counts": sdlc_census["transition_counts"],
             **ui_captures,
             **ui_screenshots,
             **relational_domain,

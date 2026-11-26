@@ -1,0 +1,115 @@
+{
+  "scope": "Compare all native SDLC transition contracts between the pinned Community Core and the installed Lite registry.",
+  "candidate": "accb31b43212e86cc251dd0684d3bc7fc6d73b00",
+  "census": {
+    "path": "inventory/r5-sdlc-transition-census.json",
+    "sha256": "62179096f4c559dbc195953d7e79f38720f3964494c5f64229a1b3bac47cbfbc"
+  },
+  "negative_controls": [
+    {
+      "mutation": "remove retained Test and Bug migration return",
+      "rejected": true,
+      "diagnostic": "Pinned SDLC transitions removed or changed: ['card:in_progress->not_started:test,bug']"
+    },
+    {
+      "mutation": "remove Policy Compliance from a retained completion",
+      "rejected": true,
+      "diagnostic": "Pinned SDLC transitions removed or changed: ['card:in_progress->done']"
+    },
+    {
+      "mutation": "remove dependency admission from the approved Review start",
+      "rejected": true,
+      "diagnostic": "Unexpected contract for approved SDLC transition spec:review->in_progress"
+    },
+    {
+      "mutation": "add an unapproved direct start",
+      "rejected": true,
+      "diagnostic": "SDLC transition additions differ from the authorized inventory"
+    }
+  ],
+  "installed": {
+    "verified_registry_edges": 84,
+    "verified_states": {
+      "story": [
+        "draft",
+        "triage",
+        "ready",
+        "converted"
+      ],
+      "ideation": [
+        "draft",
+        "review",
+        "approved",
+        "evaluating",
+        "done",
+        "cancelled"
+      ],
+      "refinement": [
+        "draft",
+        "review",
+        "approved",
+        "done",
+        "cancelled"
+      ],
+      "spec": [
+        "draft",
+        "review",
+        "approved",
+        "validated",
+        "in_progress",
+        "done",
+        "cancelled"
+      ],
+      "card": [
+        "not_started",
+        "started",
+        "in_progress",
+        "validation",
+        "rejected",
+        "on_hold",
+        "done",
+        "cancelled"
+      ],
+      "test_scenario": [
+        "draft",
+        "ready",
+        "automated",
+        "passed",
+        "failed"
+      ]
+    },
+    "source_hashes": {
+      "core/domain/enums.py": "62493bff3402ee15f99d2174fb53073f523756f1ef1e05ffa705f7d60a9b658e",
+      "core/domain/sdlc_registry.py": "de76c71233a1229bd071c17697c28b4d7d2ad2adb275d36f572bc7e339bfad1f"
+    },
+    "source_paths": {
+      "enums": "D:\\tmp\\r5-mcp-planning-read-1b31\\runtime\\Lib\\site-packages\\core\\domain\\enums.py",
+      "sdlc_registry": "D:\\tmp\\r5-mcp-planning-read-1b31\\runtime\\Lib\\site-packages\\core\\domain\\sdlc_registry.py"
+    },
+    "wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
+    "wheel": "D:/tmp/r5-mcp-planning-read-1b31/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "functional_tests": {
+    "core": {
+      "passed": 77,
+      "junit": {
+        "path": "D:/tmp/r5-sdlc-census-accb/core.xml",
+        "sha256": "beab1e8a3a4c5a1294827932e0de4b6aee6c15367c4aa3d6eb9de67918a8e2b5"
+      }
+    },
+    "transport": {
+      "passed": 7,
+      "junit": {
+        "path": "D:/tmp/r5-sdlc-census-accb/transport.xml",
+        "sha256": "2c0446f0e2bf19efb29e07649a19b407abf3585829f014969160eaa6506276dc"
+      }
+    }
+  },
+  "acceptance": {
+    "A02": "PARTIAL",
+    "A03": "PARTIAL",
+    "A04": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}
