@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 823 PNGs referenced by the 121 screenshot links in
+The Git tree contains all 825 PNGs referenced by the 123 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -891,3 +891,13 @@ implemented and verified rows and separate 100% progress bars. The first
 capture includes the graph availability notice from the disposable fixture.
 [Payment Task](output/playwright/r5-installed-two-basis-delivery/payment.png) and
 [Authorization Task](output/playwright/r5-installed-two-basis-delivery/authorization.png).
+
+### Human Task submissions in the installed Delivery tab
+
+Chromium submitted the native update and delivery forms from the copied
+Board. Both forms exposed two text fields and used the original Community
+form declaration. The server generated the audit receipts and retained
+them after restart. The captures include the graph availability notice
+from the disposable fixture.
+[Update form](output/playwright/r5-installed-human-delivery/human-update.png) and
+[Delivery form](output/playwright/r5-installed-human-delivery/human-report.png).

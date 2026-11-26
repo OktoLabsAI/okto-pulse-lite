@@ -4971,6 +4971,17 @@ wheel. Board graph activation returned HTTP 503 on the fixture, and the
 first capture shows the Graph information notice.
 [Task matrix captures and readback](inventory/r5-installed-two-basis-delivery.json).
 
+On a separate copy of the two-basis fixture, Chromium submitted both native
+human forms from the Task's Delivery tab. Each form exposed the description
+and optional remaining work. Both writes returned HTTP 201 and generated
+an audit receipt for the local human actor. The receipt hashes matched the
+submitted content and intent. Exact replays returned the original receipts.
+The update kept the Task in execution, and the delivery report moved it to
+Validation using the existing technical assessment. Both receipts were
+read back after restart. The prior Delivery records and verification
+acceptances were unchanged. Two backend and 38 frontend tests passed.
+[Installed human forms and receipts](inventory/r5-installed-human-delivery-verification.json).
+
 ### Frozen test collection census
 
 The frozen pytest collection contains 23,817 variants across Core and

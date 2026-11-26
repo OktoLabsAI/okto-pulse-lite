@@ -1068,6 +1068,12 @@
     ],
     "output/playwright/r5-installed-two-basis-delivery/authorization.png": [
       "output/playwright/r5-installed-two-basis-delivery/authorization.png"
+    ],
+    "output/playwright/r5-installed-human-delivery/human-update.png": [
+      "output/playwright/r5-installed-human-delivery/human-update.png"
+    ],
+    "output/playwright/r5-installed-human-delivery/human-report.png": [
+      "output/playwright/r5-installed-human-delivery/human-report.png"
     ]
   },
   "screenshots": {
@@ -5185,6 +5191,16 @@
       "width": 846,
       "height": 507,
       "sha256": "cf90e0e6bcd865467cbe894117c976ffa6105d9b076026177e9cda954dee4d0a"
+    },
+    "output/playwright/r5-installed-human-delivery/human-update.png": {
+      "width": 846,
+      "height": 354,
+      "sha256": "36a15f7e4a480e2be6058523b08299c6a34ed52ce2f80fdc298bcac117e22266"
+    },
+    "output/playwright/r5-installed-human-delivery/human-report.png": {
+      "width": 846,
+      "height": 354,
+      "sha256": "2835a320d9f4359643acf09eb736219724c8df833db4f3f73ab246a738f09ae9"
     }
   }
 }
