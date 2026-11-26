@@ -244,6 +244,8 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
         skip_cognitive_consolidation: currentBoard.settings.skip_cognitive_consolidation ?? false,
         missing_link_gate: currentBoard.settings.missing_link_gate,
         bug_learning_closeout: currentBoard.settings.bug_learning_closeout,
+        require_test_task_for_bug: currentBoard.settings.require_test_task_for_bug,
+        bug_test_gate_min_severity: currentBoard.settings.bug_test_gate_min_severity,
         kg_query_timeout_ms: currentBoard.settings.kg_query_timeout_ms,
         allow_agent_self_answering: currentBoard.settings.allow_agent_self_answering ?? true,
         require_full_context_for_critical_actions: currentBoard.settings.require_full_context_for_critical_actions ?? true,

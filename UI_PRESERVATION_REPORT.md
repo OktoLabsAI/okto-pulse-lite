@@ -748,3 +748,13 @@ showed Not applicable for the operator throughout. The browser verified the
 changed view at 1,440 and 390 px with the Board sidebar collapsed at 390 px.
 [Planning captures](output/playwright/r5-gate-status) ·
 [Installed verification](inventory/r5-spec-planning-resource-status-verification.json).
+
+### Bug regression policy
+
+The Board form displays the current minimum severity alongside the regression
+switch. With the gate off, the saved threshold stays visible in the disabled
+control. The installed browser changed the Board policy at 1,440 px and
+staged and saved a Global Default template at 390 px. The mobile replay
+closed the existing guided tour and reopened the Board dialog before editing.
+[Board settings captures](output/playwright/r5-bug-regression-settings) ·
+[Installed verification](inventory/r5-bug-regression-settings-ui-verification.json).

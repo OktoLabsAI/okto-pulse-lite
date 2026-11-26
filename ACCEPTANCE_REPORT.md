@@ -4656,3 +4656,21 @@ passed 152 tests and the frontend suite passed 79. The checklist response
 was `checklist_board_binding_missing` for the fixture Board without a
 binding, which the client handles as its unbound state. A16 remains partial.
 [Installed verification](inventory/r5-spec-planning-resource-status-verification.json).
+
+### Bug regression settings
+
+Board Config and Global Default now expose the native regression switch and
+minimum Bug severity. The installed Board form persisted each field through
+its own PATCH. Raising the minimum to Critical allowed a Major Bug to start
+and kept the Critical Bug blocked. Disabling the gate then allowed the
+Critical Bug to start. The control Board kept its Major threshold and its
+equivalent Bug returned HTTP 409 before and after restart.
+
+The mobile Global Default editor saved the staged values in one version.
+After restart, a new Board inherited those values and both existing Boards
+retained their own policies. The first mobile attempt resumed after the
+operator dismissed the guided tour and reopened Board Settings. All 131
+focused frontend tests and 11 native regression tests passed. The installed
+catalog exposed 19 tools and eight resources. A16 remains partial for the
+broader gate inventory and editor coverage.
+[Installed verification](inventory/r5-bug-regression-settings-ui-verification.json).

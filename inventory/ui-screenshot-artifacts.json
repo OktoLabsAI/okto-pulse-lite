@@ -991,6 +991,10 @@
       "output/playwright/r5-gate-status/desktop-active-policy.png",
       "output/playwright/r5-gate-status/desktop-policy-off.png",
       "output/playwright/r5-gate-status/mobile-active-policy.png"
+    ],
+    "output/playwright/r5-bug-regression-settings": [
+      "output/playwright/r5-bug-regression-settings/board-major-1440.png",
+      "output/playwright/r5-bug-regression-settings/template-draft-390.png"
     ]
   },
   "screenshots": {
@@ -4883,6 +4887,16 @@
       "sha256": "db9bf6f511df692347d0fcf90f1387cfb983c3110daf0a65fd56eb366124af9f",
       "width": 278,
       "height": 795
+    },
+    "output/playwright/r5-bug-regression-settings/board-major-1440.png": {
+      "sha256": "4a3ce4419146268a4a95fe08edcda74150896f44a5ba4150247d1ffb5c7e2e11",
+      "width": 1440,
+      "height": 1000
+    },
+    "output/playwright/r5-bug-regression-settings/template-draft-390.png": {
+      "sha256": "9e0b022ace4233926e319e5a4e705514265751205d3ea05acc49b0c92ae7a367",
+      "width": 390,
+      "height": 844
     }
   }
 }

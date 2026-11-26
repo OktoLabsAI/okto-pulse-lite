@@ -104,6 +104,9 @@ RESOURCE_COVERAGE_BOARD_EVIDENCE = "inventory/r5-resource-coverage-board-verific
 BOARD_COVERAGE_OVERRIDE_EVIDENCE = "inventory/r5-board-coverage-override-verification.json"
 BOARD_SCENARIO_EVIDENCE = "inventory/r5-board-scenario-evidence-verification.json"
 BUG_REGRESSION_SEVERITY_EVIDENCE = "inventory/r5-bug-regression-severity-verification.json"
+BUG_REGRESSION_SETTINGS_EVIDENCE = "inventory/r5-bug-regression-settings-ui-verification.json"
+BUG_REGRESSION_BOARD_AUTHORITY = "M07/M08/R06/K06/A1-07/A16"
+BUG_REGRESSION_BOARD_FIELDS = ("require_test_task_for_bug", "bug_test_gate_min_severity")
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
 IMPACT_EVIDENCE_BOARD_EVIDENCE = "inventory/r5-impact-evidence-board-verification.json"
@@ -2658,10 +2661,12 @@ POLICY_DELTAS = {
         "M08/R01", "Require current passing scenario results when configured. Keep review thresholds for optional execution reviews.",
     ),
     "require_test_task_for_bug": (
-        "M07/M08/R06", "Stop using a Test Card as a mandatory step. Preserve Test Cards and their scenario validation.",
+        BUG_REGRESSION_BOARD_AUTHORITY,
+        "Expose the native Bug regression policy in Board Settings. Accept eligible direct scenarios as well as retained Test Cards.",
     ),
     "bug_test_gate_min_severity": (
-        "M07/M08/R06", "Remove the mandatory Test Card requirement while preserving historical severity configuration.",
+        BUG_REGRESSION_BOARD_AUTHORITY,
+        "Expose the persisted minimum severity for Bug regression coverage. Apply the native minor, major and critical ordering.",
     ),
     "skip_test_evidence_global": (
         "M08/R05", "Keep checks on explicit validation results and remove any requirement for a formal collector.",
@@ -4133,7 +4138,8 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M02/M03/M08/M10/M11/K15", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot. Preserve only the native denial audit after a critical action rolls back."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
-        "M03/M05/M08/R01/R02/A1-06", "Describe progress validation and the Refinement ambiguity gate for Review and Approved.",
+        "M03/M05/M08/R01/R02/R06/K06/A1-06/A1-07/A16",
+        "Describe progress validation and Refinement ambiguity. Expose the Bug regression policy and minimum severity.",
     ),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K01/K17/A1-05/A16/A62", "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision. Name the Card dialog and manage keyboard focus."),
     ("community", "frontend/src/components/kanban/KanbanCard.tsx"): ("K01/A62", "Expose separate native controls for opening the Card and starting the retained drag action."),
@@ -4157,18 +4163,20 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): (
-        "M08/R02", "Exercise the updated author-separation controls and Code Traceability receipt settings.",
+        "M08/R02/K06/A1-07/A16", "Exercise the updated review, Code Traceability and Bug regression controls.",
     ),
     ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): (
-        "M03/M08/R02/K01/A62",
-        "Use current authorship and reviewer defaults for new templates and allow the existing actions to wrap on narrow screens.",
+        "M03/M08/R02/K01/K06/A1-07/A16/A62",
+        "Use current authorship defaults, carry the stored Bug regression policy into the shared form, and allow actions to wrap.",
     ),
-    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): ("M03/M08/R02", "Test current authorship defaults and versioned reviewer settings."),
+    ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): (
+        "M03/M08/R02/K06/A1-07/A16", "Test current authorship defaults and versioned reviewer and Bug regression policies.",
+    ),
     ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
     ("community", "frontend/src/components/layout/Header.tsx"): (
-        "M03/M08/M13/M14/R02/R04/A1-06/A62",
-        "Display stored Board policies, provide keyboard navigation for the Board settings tabs, fit About to short viewports and remove the former agent preset menu item.",
+        "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
+        "Display stored Board policies including Bug regression, support Board settings keyboard navigation, fit About to short viewports and remove the agent preset menu item.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
         "K01/A62",
@@ -4204,8 +4212,8 @@ FILE_DELTAS = {
         "M04/M13/R02", "Describe execution evidence and self-review under the Board policy in the Tasks tour.",
     ),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
-        "M08/M13/M14/R04/A1-06/A62",
-        "Verify persisted Board policies, narrow setting updates, About attribution, keyboard tab navigation and focus return.",
+        "M08/M13/M14/R04/K06/A1-06/A1-07/A16/A62",
+        "Verify persisted Board policies including Bug regression, narrow setting updates, About attribution and keyboard navigation.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),
@@ -4827,6 +4835,37 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
                 "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
             })
     board_rows = [row for row in rows if row["id"].startswith("board_setting:")]
+    bug_gate_path = "src/okto_pulse/core/domain/card_transition.py"
+    bug_gate_tree = ast.parse((snapshots / "okto-pulse-core" / bug_gate_path).read_bytes())
+    bug_gate_methods = {
+        node.name: node.lineno for node in bug_gate_tree.body
+        if isinstance(node, ast.FunctionDef)
+    }
+    bug_gate_settings = [row for row in board_rows if row["setting"] in BUG_REGRESSION_BOARD_FIELDS]
+    assert len(bug_gate_settings) == len(BUG_REGRESSION_BOARD_FIELDS)
+    for row in bug_gate_settings:
+        row["ui_references"] = json.dumps([f"{ui_path}#BoardSettingsForm"])
+        row["test_evidence"] += f"; {BUG_REGRESSION_SETTINGS_EVIDENCE}"
+    rows.append({
+        "id": "gate_contract:bug_regression", "setting": "bug_regression",
+        "schema": f"core:{bug_gate_path}:{bug_gate_methods['bug_regression_gate_applies']}",
+        "baseline_contract": json.dumps({
+            "entity": "Bug", "scope": "board", "stage": "execution advances",
+            "board_settings": {row["setting"]: json.loads(row["baseline_contract"])["default"] for row in bug_gate_settings},
+            "blocker": "missing_regression_test_task",
+        }, sort_keys=True),
+        "ui_references": json.dumps([f"{ui_path}#BoardSettingsForm"]),
+        "service_reference_candidates": json.dumps([
+            f"core:{bug_gate_path}:{bug_gate_methods[method]}"
+            for method in ("bug_regression_gate_applies", "bug_regression_evidence_block")
+        ]),
+        "test_reference_candidates": json.dumps(sorted({
+            ref for row in bug_gate_settings for ref in json.loads(row["test_reference_candidates"])
+        })),
+        "disposition": "MODIFY", "authority": BUG_REGRESSION_BOARD_AUTHORITY,
+        "resulting_rule": "Apply the configured Board minimum severity on execution advances, with direct regression scenarios or linked Test evidence.",
+        "test_evidence": "; ".join((BUG_REGRESSION_SEVERITY_EVIDENCE, BUG_REGRESSION_SETTINGS_EVIDENCE)),
+    })
     rows.extend(spec_planning_gate_rows(snapshots / "okto-pulse-core", board_rows))
     rows.extend(code_traceability_gate_rows(snapshots / "okto-pulse-core", board_rows))
     for row in rows:
@@ -4912,6 +4951,13 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": (
+        "M08/K06/A1-07/A16", "Type both retained Bug regression settings so the Board and template forms can edit them.",
+    ),
+    "files:community:frontend/src/types/index.ts": (
+        f"{SPEC_VALIDATION_DELTA[0]}/K06/A1-07/A16",
+        f"{SPEC_VALIDATION_DELTA[1]} Type both native Bug regression settings for the shared Board form.",
+    ),
     "test_baseline:community:tests/test_release_artifact_gate.py#test_fresh_wheels_install_and_serve_from_isolated_venv": ("M01/M02/R07/R08", "Qualify one Lite wheel with native manifests, installed provenance, the retained runtime matrix and the exact public catalog. Keep the historical paired release contract."),
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
     "test_baseline:core:tests/test_rkg04_connectivity_dlq_reprocess.py#test_ts2_connectivity_dlq_drains_to_graph": ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),

@@ -144,6 +144,10 @@ function toBoardSettings(raw: Record<string, unknown>): BoardSettings {
       : undefined,
     skip_decisions_coverage_global: bool('skip_decisions_coverage_global', false),
     skip_cognitive_consolidation: bool('skip_cognitive_consolidation', false),
+    require_test_task_for_bug: bool('require_test_task_for_bug', true),
+    bug_test_gate_min_severity: typeof raw.bug_test_gate_min_severity === 'string'
+      ? raw.bug_test_gate_min_severity
+      : undefined,
     allow_agent_self_answering: bool('allow_agent_self_answering', true),
     require_full_context_for_critical_actions: bool('require_full_context_for_critical_actions', true),
     reviewer_separation_mode: raw.reviewer_separation_mode as BoardSettings['reviewer_separation_mode'],

@@ -249,6 +249,11 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
 
   const autoDeriveEnabled = settings.auto_derive_spec_resources_enabled ?? false;
   const autoDeriveResourceTypes = settings.auto_derive_spec_resource_types ?? [];
+  const requireBugRegression = settings.require_test_task_for_bug ?? true;
+  const savedBugSeverity = settings.bug_test_gate_min_severity;
+  const minimumBugSeverity = savedBugSeverity === 'major' || savedBugSeverity === 'critical'
+    ? savedBugSeverity
+    : 'minor';
 
   const toggleSpecResourceAutomation = () => {
     const next = !autoDeriveEnabled;
@@ -488,6 +493,26 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
           >
             <option value="advisory">Advisory</option>
             <option value="blocking">Blocking</option>
+          </select>
+        </SettingRow>
+        <SettingRow label="Require Bug regression coverage" description="Check regression coverage when a Bug advances. Eligible direct scenarios and linked Test Cards can supply coverage.">
+          <SettingsToggle
+            checked={requireBugRegression}
+            onChange={() => onChange({ require_test_task_for_bug: !requireBugRegression })}
+            ariaLabel="Require Bug regression coverage"
+          />
+        </SettingRow>
+        <SettingRow label="Minimum Bug severity" description="Apply the regression coverage gate at this severity and above.">
+          <select
+            aria-label="Minimum Bug severity for regression coverage"
+            value={minimumBugSeverity}
+            disabled={!requireBugRegression}
+            onChange={(event) => onChange({ bug_test_gate_min_severity: event.target.value })}
+            className="rounded border border-gray-300 bg-transparent px-2 py-1 text-xs disabled:opacity-50 dark:border-gray-600"
+          >
+            <option value="minor">Minor</option>
+            <option value="major">Major</option>
+            <option value="critical">Critical</option>
           </select>
         </SettingRow>
         <SettingRow label="Skip cognitive closeout" description="Allow done transitions even when cognitive consolidation is pending. This does not waive the Bug Learning capture policy. Badges and KG Health pending lists remain visible.">

@@ -718,6 +718,33 @@ describe('DefaultBoardConfigPanel', () => {
     expect(apiMock.createDefaultBoardConfigVersion).not.toHaveBeenCalled();
   });
 
+  it('versions the stored Bug regression policy and severity together in Global Default', async () => {
+    apiMock.getActiveDefaultBoardConfig.mockResolvedValueOnce({
+      scope: 'global',
+      active: tmpl({ settings_payload: { require_test_task_for_bug: false, bug_test_gate_min_severity: 'major', min_confidence: 73 } }),
+    });
+    render(<DefaultBoardConfigPanel boardId="b1" />);
+    const toggle = await screen.findByRole('switch', { name: 'Require Bug regression coverage' });
+    const severity = screen.getByRole('combobox', { name: 'Minimum Bug severity for regression coverage' });
+    expect(toggle).not.toBeChecked();
+    expect(severity).toHaveValue('major');
+    expect(severity).toBeDisabled();
+
+    fireEvent.click(toggle);
+    fireEvent.change(severity, { target: { value: 'critical' } });
+    expect(apiMock.createDefaultBoardConfigVersion).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('dbc-save-template'));
+    await waitFor(() => expect(apiMock.createDefaultBoardConfigVersion).toHaveBeenCalledTimes(1));
+    expect(apiMock.createDefaultBoardConfigVersion).toHaveBeenCalledWith(expect.objectContaining({
+      activate: true,
+      settings_payload: expect.objectContaining({
+        require_test_task_for_bug: true,
+        bug_test_gate_min_severity: 'critical',
+        min_confidence: 73,
+      }),
+    }));
+  });
+
   it('versions the reviewer attribution setting in Global Default', async () => {
     render(<DefaultBoardConfigPanel boardId="b1" />);
 

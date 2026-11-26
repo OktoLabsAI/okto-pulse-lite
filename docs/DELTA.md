@@ -878,3 +878,17 @@ or `spec_validation_disabled_by_board_policy`, according to the effective
 Board setting. The validation panel renders both reasons alongside Off and
 labels a native inapplicable Policy Compliance result as Not applicable.
 [Installed verification](../inventory/r5-spec-planning-resource-status-verification.json).
+
+## Bug regression settings
+
+Board Config exposes the saved regression flag and minimum Bug severity.
+Each edit sends only `require_test_task_for_bug` or
+`bug_test_gate_min_severity` through the existing Board patch. With the
+gate off, the selected threshold remains visible and becomes editable again
+when the operator enables the gate. Global Default stages the two fields
+in its existing draft and saves them in an immutable template version.
+
+The controls use the native defaults of enabled and Minor. The native
+predicate applies the selected severity and above to Bug execution advances.
+Eligible direct scenarios and linked Test Cards supply regression coverage.
+[Installed verification](../inventory/r5-bug-regression-settings-ui-verification.json).

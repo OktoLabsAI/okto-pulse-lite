@@ -2,7 +2,7 @@
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
   "checked_files": 53,
-  "checked_declarations": 879,
+  "checked_declarations": 878,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -96,7 +96,7 @@
     },
     "frontend/src/components/board/BoardSettingsForm.tsx": {
       "baseline_blob": "d5df7b8e99cd330f8f740310a8b4f2d189992146",
-      "candidate_blob": "96f9962be4cbd0bb3911c80721ce3ff85c17f79a",
+      "candidate_blob": "83b10cc082f6c6488c2a60f0aaf2c0b3fa6aa881",
       "declarations": {
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggleProps::29": "6335171701c6375900f5d1e27c9390abedf5ba7cc34ac4affe201c41fbd20ee5",
         "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggle:SettingsToggle:37": "b2af2c3913ee601fd6fb95468690c481a471ca2628ec096555488e6ffb44f0a8",
@@ -119,7 +119,7 @@
     },
     "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
       "baseline_blob": "fca6b387e8dfb4e2b58cd03474b0e7e9686e1763",
-      "candidate_blob": "a9c42589ba114e9427dd7d0ab7413554b75ef7da",
+      "candidate_blob": "691c4a883fba7b651e3f24f3bbb612042c9e4859",
       "declarations": {
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#GateMode::45": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a",
         "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#VERSION_PAGE_SIZE::48": "2d74d13d404b9e8eb47d83a2d0f9ad407e44f6f4204e60fe987a3f147f82e1d8",
@@ -645,7 +645,7 @@
     },
     "frontend/src/types/index.ts": {
       "baseline_blob": "704f9df37151581b1a76ad163c828fcb4e2a990e",
-      "candidate_blob": "6b0378908ddc3cacda22424fc70124a7e2191747",
+      "candidate_blob": "c1a393846daf5a9aa18faf2243627eecffec7f7a",
       "declarations": {
         "ui_components:community:frontend/src/types/index.ts#CardStatus:CardStatus:13": "fa553592a77f43e0c6be25a7f865968e0ccf02b88f7190c9303f8411a1b6fe01",
         "ui_components:community:frontend/src/types/index.ts#CARD_STATUSES:CARD_STATUSES:22": "f928d1de27eb5f0612357cfc7a0d5e2dddb04311114f4ed96da2cb02062502ca",
@@ -952,7 +952,6 @@
         "ui_components:community:frontend/src/types/index.ts#ImplementationTargetExecutionRecordProjection:ImplementationTargetExecutionRecordProjection:3148": "8c0fb8feded872d4c6915aea21b67bcdd22b357746b3ade1150db8d30434bfbb",
         "ui_components:community:frontend/src/types/index.ts#ImplementationOverlapProjection:ImplementationOverlapProjection:3169": "3af6a9a6432b201f378f8033f7434c96320ab28c6c6da893991e7e6a629de825",
         "ui_components:community:frontend/src/types/index.ts#CodeTraceabilityProjection:CodeTraceabilityProjection:3181": "0b100429e18837e4a8839833dd468413399b961e9ca571c83188ba2651576cc0",
-        "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": "5d9714bfe96d1c283da89459cf15f4027b69d2ff08e7264605532763a286dc3d",
         "ui_components:community:frontend/src/types/index.ts#LintLanguageCode:LintLanguageCode:3333": "4223d8bbf4174c4f2677485e0906a7455f16f49ca2121465a4de574f99ddff6f",
         "ui_components:community:frontend/src/types/index.ts#SpecValidationMetric:SpecValidationMetric:3336": "322852c5e1d95382311a19f74cbf0d616128c8596d4b899eb2f4cdde3ba3f245",
         "ui_components:community:frontend/src/types/index.ts#SpecValidationPinpoint:SpecValidationPinpoint:3343": "d831d55d47556cd3b22d5a3090c07363e7feb241df60d9c4cd484bd5237e3324",

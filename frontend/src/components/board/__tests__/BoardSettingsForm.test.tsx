@@ -82,6 +82,35 @@ describe('BoardSettingsForm — Bug Learning policy', () => {
   });
 });
 
+describe('BoardSettingsForm — Bug regression policy', () => {
+  it('uses the native defaults and sends only the changed setting', () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<BoardSettingsForm settings={baseSettings} onChange={onChange} />);
+    const toggle = screen.getByRole('switch', { name: 'Require Bug regression coverage' });
+    const severity = screen.getByRole('combobox', { name: 'Minimum Bug severity for regression coverage' });
+
+    expect(toggle).toBeChecked();
+    expect(severity).toHaveValue('minor');
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.change(severity, { target: { value: 'major' } });
+    fireEvent.click(toggle);
+    expect(onChange.mock.calls).toEqual([
+      [{ bug_test_gate_min_severity: 'major' }],
+      [{ require_test_task_for_bug: false }],
+    ]);
+
+    rerender(<BoardSettingsForm settings={{ ...baseSettings, require_test_task_for_bug: false, bug_test_gate_min_severity: 'critical' }} onChange={onChange} />);
+    expect(toggle).not.toBeChecked();
+    expect(severity).toBeDisabled();
+    expect(severity).toHaveValue('critical');
+    rerender(<BoardSettingsForm settings={{ ...baseSettings, bug_test_gate_min_severity: 'legacy' }} onChange={onChange} />);
+    expect(severity).toBeEnabled();
+    expect(severity).toHaveValue('minor');
+    expect(onChange).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('BoardSettingsForm — coverage overrides', () => {
   it('configures the Board-wide Code Evidence Matrix skip independently', () => {
     const onChange = vi.fn();

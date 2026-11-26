@@ -248,6 +248,21 @@ describe('Header Board settings resource automation', () => {
     );
   });
 
+  it('reads the Bug regression policy from the current Board and patches only the edited field', async () => {
+    boardState.currentBoard = boardWith({ require_test_task_for_bug: true, bug_test_gate_min_severity: 'critical' });
+    renderOpenHeader();
+    const severity = screen.getByRole('combobox', { name: 'Minimum Bug severity for regression coverage' });
+    expect(severity).toHaveValue('critical');
+    expect(apiMock.updateBoard).not.toHaveBeenCalled();
+
+    fireEvent.change(severity, { target: { value: 'major' } });
+    fireEvent.click(screen.getByRole('switch', { name: 'Require Bug regression coverage' }));
+    await waitFor(() => expect(apiMock.updateBoard.mock.calls).toEqual([
+      ['board-1', { settings: { bug_test_gate_min_severity: 'major' } }],
+      ['board-1', { settings: { require_test_task_for_bug: false } }],
+    ]));
+  });
+
   it.each(['About', 'Knowledge Graph'])(
     'shows Grafx attribution in %s independently of graph loading',
     (entry) => {

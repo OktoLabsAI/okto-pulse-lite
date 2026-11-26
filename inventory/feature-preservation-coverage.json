@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30578,
+  "total_inventory": 30579,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26186,
-    "MODIFY": 4389,
+    "KEEP": 26185,
+    "MODIFY": 4391,
     "REMOVE": 3
   },
   "surfaces": {
@@ -10728,7 +10728,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "board_setting:code_traceability": {
@@ -10990,7 +10991,8 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-native-scenario-scope-progress-verification.json",
         "inventory/r5-lite-declared-scenario-authority.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "board_setting:reviewer_separation_mode": {
@@ -31152,7 +31154,8 @@
     "files:community:frontend/src/components/board/BoardSettingsForm.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/BoardStageContent.tsx": {
@@ -31181,7 +31184,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-global-default-responsive-verification.json"
+        "inventory/r5-global-default-responsive-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/DesignSystemPanel.tsx": {
@@ -31196,7 +31200,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
@@ -31219,7 +31224,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
@@ -33068,7 +33074,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
@@ -33079,7 +33086,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -35967,7 +35975,8 @@
     "files:community:frontend/src/types/index.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "files:community:frontend/src/types/knowledge-graph.ts": {
@@ -60810,7 +60819,8 @@
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx": {
@@ -60831,7 +60841,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
@@ -61552,7 +61563,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-board-tab-navigation-verification.json"
+        "inventory/r5-board-tab-navigation-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -69923,6 +69935,13 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "gate_contract:bug_regression": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-bug-regression-severity-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "gate_contract:code_traceability_card_execution": {
@@ -166848,13 +166867,15 @@
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsFormProps:BoardSettingsFormProps:220": {
@@ -167024,19 +167045,22 @@
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-global-default-responsive-verification.json"
+        "inventory/r5-global-default-responsive-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DEFAULT_TEMPLATE_SETTINGS::50": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-global-default-responsive-verification.json"
+        "inventory/r5-global-default-responsive-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#DefaultBoardConfigPanel:DefaultBoardConfigPanel:207": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-global-default-responsive-verification.json"
+        "inventory/r5-global-default-responsive-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/DefaultBoardConfigPanel.tsx#GateMode::45": {
@@ -167085,7 +167109,8 @@
     "ui_components:community:frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/__tests__/BoardStageContent.test.tsx#<module>::1": {
@@ -167115,7 +167140,8 @@
     "ui_components:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx#<module>::1": {
@@ -173533,7 +173559,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
-        "inventory/r5-header-keyboard-verification.json"
+        "inventory/r5-header-keyboard-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#<module>::1": {
@@ -173542,7 +173569,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-about-scroll-verification.json"
+        "inventory/r5-about-scroll-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
@@ -173551,7 +173579,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-about-scroll-verification.json"
+        "inventory/r5-about-scroll-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
@@ -173559,7 +173588,8 @@
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
-        "inventory/r5-about-scroll-verification.json"
+        "inventory/r5-about-scroll-verification.json",
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
@@ -183827,9 +183857,9 @@
       ]
     },
     "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-bug-regression-settings-ui-verification.json"
       ]
     },
     "ui_components:community:frontend/src/types/index.ts#BoardShare:BoardShare:4168": {

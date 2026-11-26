@@ -78,8 +78,10 @@ probe. [Relational catalog](inventory/baseline-relational-domain.json) ·
 The gate matrix maps all 17 Spec planning components to their source and
 evidence. Spec validation, decomposition and Checklist use the existing
 contract rows. Requirement Lint, Policy Compliance, Architecture and resource
-task coverage have dedicated entries. The matrix has 27 gate contracts and
-58 typed Board Settings paths. [Gate matrix](GATE_MATRIX.csv).
+task coverage have dedicated entries. The native Bug regression gate is
+bound to the Board switch, severity threshold and execution predicates.
+The matrix has 28 gate contracts and 58 typed Board Settings paths.
+[Gate matrix](GATE_MATRIX.csv).
 
 ## Reproduction
 
