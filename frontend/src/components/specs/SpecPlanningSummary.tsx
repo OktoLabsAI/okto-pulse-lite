@@ -13,6 +13,12 @@ const labels: Record<string, string> = {
   code_evidence: 'Code evidence', architecture: 'Architecture', resource_coverage: 'Resource allocation',
 };
 const humanize = (value: string) => value.replace(/_/g, ' ');
+const reasonDescriptions = new Map([
+  ['architecture_not_required_by_board_policy', 'Board policy does not require Architecture for Spec validation.'],
+  ['architecture_marked_not_applicable', 'Architecture was marked not applicable on this Spec.'],
+  ['resource_task_coverage_disabled_by_board_policy', 'The Board has disabled resource task coverage.'],
+  ['spec_validation_disabled_by_board_policy', 'The Board has disabled Spec validation.'],
+]);
 
 export function SpecValidationSummaryCard({ summary, edition, loading, onAction, actionLabel }: {
   summary?: SpecValidationSummary;
@@ -90,13 +96,15 @@ export function SpecPlanningSummary({ readiness, loading, onReview }: {
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs">
             <span className="font-medium text-surface-800 dark:text-surface-100">{labels[item.key] ?? humanize(item.key)}</span>
             <span className={item.state === 'ready' ? 'text-emerald-700 dark:text-emerald-300' : 'text-amber-700 dark:text-amber-300'}>
-              {item.mode === 'off' ? 'Off' : item.applicable === false ? 'Not applicable'
+              {item.applicable === false && item.native_result !== 'off' ? 'Not applicable' : item.mode === 'off' ? 'Off'
                 : item.state === 'unavailable' ? 'Unavailable' : item.state === 'blocked' ? 'Required'
                   : item.mode === 'advisory' ? 'Advisory' : 'Satisfied'}
             </span>
           </summary>
           <div className="mt-2 space-y-2 pl-3 text-xs text-surface-600 dark:text-surface-300">
-            <p>{item.message || (item.reason_codes.length ? item.reason_codes.map(humanize).join('; ') : humanize(item.native_result ?? item.state))}</p>
+            <p>{item.message || (item.reason_codes.length
+              ? item.reason_codes.map(reason => reasonDescriptions.get(reason) ?? humanize(reason)).join(' · ')
+              : humanize(item.native_result ?? item.state))}</p>
             {item.next_action && onReview?.[item.key] && <button type="button" className="btn btn-secondary text-xs"
               onClick={onReview[item.key]}>Review {labels[item.key] ?? humanize(item.key)}</button>}
           </div>
