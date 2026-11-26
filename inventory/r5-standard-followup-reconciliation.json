@@ -3,7 +3,7 @@
   "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
   "followup_ledger": {
     "path": "inventory/r5-standard-case-followups.json",
-    "sha256": "7241718590679953e1e7abe0523f1a85ac05dca40dcecebe8f3a0dad807ee67c"
+    "sha256": "b3003298587a5b14e69670a004c9f0a837004eba04e8e1adcc6801549863d577"
   },
   "editions": {
     "core": {
@@ -112,12 +112,12 @@
       "complete": true
     },
     "community": {
-      "verified_cases": 5299,
+      "verified_cases": 5617,
       "expected_cases": 7962,
-      "terminal_groups": 17,
+      "terminal_groups": 18,
       "expected_groups": 26,
       "verified_followups_by_basis": {
-        "passing_replay": 7
+        "passing_replay": 8
       },
       "open_terminal_groups": {},
       "reviewed_followup_groups": {
@@ -181,6 +181,17 @@
           "direct_passes": 312,
           "verified_followups": {
             "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": "passing_replay"
+          },
+          "unresolved": {},
+          "missing_cases": [],
+          "unexpected_cases": [],
+          "unresolved_repeated_cases": [],
+          "runner_exit_code": 1
+        },
+        "018": {
+          "direct_passes": 317,
+          "verified_followups": {
+            "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]": "passing_replay"
           },
           "unresolved": {},
           "missing_cases": [],

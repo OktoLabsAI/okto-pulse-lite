@@ -1,9 +1,9 @@
 {
   "scope": "Follow-ups on nonpassing frozen standard cases. Original JUnit outcomes are preserved in the standard report.",
   "standard_candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
-  "case_count": 23,
+  "case_count": 24,
   "original_outcome_counts": {
-    "failure": 5,
+    "failure": 6,
     "skipped": 17,
     "error": 1
   },
@@ -608,6 +608,37 @@
         },
         "reference": "inventory/r5-graph-and-release-qualification.json",
         "detail": "Set the existing Grafx source checkout input. The check-only driver passed from a separate working directory with PYTHONPATH scrubbed."
+      }
+    },
+    "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]": {
+      "original": {
+        "edition": "community",
+        "group": "018",
+        "node": "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]",
+        "outcome": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/community/018.xml",
+          "sha256": "e71341893f26d239557f90dcd1fc18009803487b875c3bf2fbc3f4d4839fcef1"
+        }
+      },
+      "verification": {
+        "basis": "frozen_checkout_replay",
+        "executed_node": "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]",
+        "outcome": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/case.xml",
+          "sha256": "6499ed2463e5092967721a1ca9680d6e415fcb65ceeba14b6ac3b4347e1dea81"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/case.log",
+          "sha256": "6c444790687f5ff60ab3c153ca274b9f35a987c93f8097e7332346e91de27614"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/global-search-keyboard/community-018-candidate-replay/observations.json",
+          "sha256": "b60fa69a86b00ddc88022b1ffc02c900869d198ca0d504289f0b91860bbd57e9"
+        },
+        "reference": "inventory/r5-card-children-native-parity-recheck.json",
+        "detail": "The originals record a materialization-health probe deadline and deferred graph connectivity validation. The isolated case used the same frozen checkout, wheel, marker expression and launcher environment."
       }
     }
   },

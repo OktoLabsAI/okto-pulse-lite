@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30610,
+  "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26162,
-    "MODIFY": 4445,
+    "KEEP": 26163,
+    "MODIFY": 4446,
     "REMOVE": 3
   },
   "surfaces": {
@@ -69989,6 +69989,15 @@
         "inventory/r5-pinned-declaration-results.csv"
       ]
     },
+    "gate_contract:bug_learning_closeout": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-board-policy-controls-verification.json",
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
     "gate_contract:bug_regression": {
       "disposition": "MODIFY",
       "evidence": [
@@ -70049,6 +70058,12 @@
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-evidence-v2-currentness-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-operational-gate-verification.json"
+      ]
+    },
+    "gate_contract:guideline_semantic_transition": {
+      "disposition": "MODIFY",
+      "evidence": [
         "inventory/r5-operational-gate-verification.json"
       ]
     },

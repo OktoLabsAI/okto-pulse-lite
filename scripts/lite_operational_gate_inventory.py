@@ -27,6 +27,7 @@ class Gate:
     disposition: str = "KEEP"
     scope: str = "Board"
     spec_fields: tuple[str, ...] = ()
+    configuration_ui: tuple[str, ...] = ()
 
 
 AMBIGUITY = "services/ambiguity_assessment.py"
@@ -156,6 +157,38 @@ GATES = {
         "Preserve the Board-local limit, typed refusal before either side of a link changes, and existing links after a policy edit.",
         "DEFAULT KEEP/K06/A1-07",
     ),
+    "bug_learning_closeout": Gate(
+        "Bug Card", "closeout to done",
+        "Blocking mode requires a valid durable Learning capture for a Bug. The transition preview exposes the required input.",
+        ("bug_learning_closeout",),
+        (("domain/bug_learning_policy.py", "requires_bug_learning_capture"),
+         ("domain/bug_learning_policy.py", "bug_learning_closeout_mode"),
+         ("application/use_cases/allowed_transitions.py", "ListAllowedTransitionsUseCase.execute")),
+        ("tests/test_bug_learning_policy.py", "test_preview_keeps_required_learning_as_request_input_without_writing"),
+        "Native Bug completion report and read-only allowed-transition preview",
+        "Preserve Advisory and Blocking, the independent cognitive skip, and atomic persistence of the Learning binding with Bug closeout.",
+        "DEFAULT KEEP/K11/A1-07",
+    ),
+    "guideline_semantic_transition": Gate(
+        "Ideation, Refinement, Spec, Card and Test Scenario", "transitions with policy compliance",
+        "Evaluate enforced Board guideline bindings against current subject evidence and exact-scope waivers.",
+        (),
+        (("domain/guideline_semantic_transition.py", "evaluate_policy_transition"),
+         ("domain/guideline_semantic_transition.py", "raise_for_policy_transition"),
+         (MAIN, "GuidelineService._evaluate_policy_transition"),
+         (MAIN, "GuidelineService.enforce_policy_transition"),
+         (MAIN, "GuidelineService.preview_policy_transition")),
+        ("tests/test_skb3_semantic_policy_transition_gate.py", "test_threshold_failure_blocks_but_exact_current_waiver_unblocks"),
+        "Native transition preview and mutation, including retained Lite transitions",
+        "Preserve the assessment and waiver predicates and apply them on the additional authorized Refinement and Spec edges.",
+        "M03/M04/M08/R01/K07/A1-06",
+        disposition="MODIFY",
+        scope="Effective Board guideline bindings and current subject edition",
+        configuration_ui=(
+            "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:639",
+            "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:1082",
+        ),
+    ),
 }
 
 # Each approved dispatch serves the Lite progress store and leaves the
@@ -208,7 +241,9 @@ def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) 
     for name, gate in GATES.items():
         sources = [core.reference(*declaration) for declaration in gate.declarations]
         fields = [settings[field] for field in gate.fields]
-        policy_refs = sorted({ref for field in fields for ref in json.loads(field["ui_references"])})
+        policy_refs = sorted(set(gate.configuration_ui).union(
+            ref for field in fields for ref in json.loads(field["ui_references"])
+        ))
         historical = dict.fromkeys(path for field in fields for path in field["test_evidence"].split("; "))
         test_file, test_name = gate.test
         contract = {

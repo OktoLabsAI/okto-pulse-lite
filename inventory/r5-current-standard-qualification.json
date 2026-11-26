@@ -1711,12 +1711,12 @@
         "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
       },
       "expected_groups": 26,
-      "terminal_groups": 17,
+      "terminal_groups": 18,
       "expected_standard_cases": 7962,
       "opt_in_cases": 14,
       "observed_case_outcomes": {
-        "passed": 5292,
-        "failure": 5,
+        "passed": 5609,
+        "failure": 6,
         "skipped": 2
       },
       "unqualified_terminal_groups": [
@@ -1725,7 +1725,8 @@
         "005",
         "009",
         "014",
-        "017"
+        "017",
+        "018"
       ],
       "groups": {
         "001": {
@@ -2311,6 +2312,39 @@
             },
             "nonpassing_cases": {
               "tests/test_m4_non_public_vector_measurement_driver.py::test_driver_dependency_check_is_independent_of_cwd_and_pythonpath": "failure"
+            },
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": null
+        },
+        "018": {
+          "original": {
+            "exit_code": 1,
+            "expected_cases": 318,
+            "terminal": {
+              "path": "community/018-terminal.json",
+              "sha256": "46638c42a60fdd96f3900647c4dbf5210d2119a999c3f2ae088ac28378775f77"
+            },
+            "artifacts": {
+              "log": {
+                "path": "community/018.log",
+                "sha256": "8246a2cf85d70314c770682ab619eecea13cd8e254ccbafffa860f6713fc2c13"
+              },
+              "junit": {
+                "path": "community/018.xml",
+                "sha256": "e71341893f26d239557f90dcd1fc18009803487b875c3bf2fbc3f4d4839fcef1"
+              }
+            },
+            "recorded_cases": 318,
+            "case_outcomes": {
+              "passed": 317,
+              "failure": 1
+            },
+            "nonpassing_cases": {
+              "tests/test_native_card_children_parity.py::test_all_card_child_families_match_identical_native_snapshot[test]": "failure"
             },
             "missing_cases": [],
             "unexpected_cases": [],
