@@ -790,5 +790,17 @@
     "embedded_frontend_git_tree": "5248f52d92e3ff94b03509b04a6de30a25a22ed7",
     "verified_file_reviews": 167,
     "verified_ui_keep_declarations": 850
+  },
+  "agents_bundle_replay": {
+    "candidate_commit": "3170b9f6d0b9d72b8829b1461bb0cc0828cac57c",
+    "change_matrix_git_blob": "994ff9bbcd5170fd795ce02c28861f157d493147",
+    "embedded_frontend_git_tree": "baebc6b4f25bd69a2b6ff692ff94d758b3dc9d9c",
+    "pinned_git_files": 5338,
+    "verified_file_reviews": 167,
+    "keep_files_requiring_review": 0,
+    "m01_files_requiring_review_beyond_namespace_rewrite": 0,
+    "stale_file_reviews": 0,
+    "result_sha256": "6d463fda473e6b84957fea70acfa0281488102c3c498b32d909471023cd1da32",
+    "report": "inventory/r5-agents-keyboard-verification.json"
   }
 }
