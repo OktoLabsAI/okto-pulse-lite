@@ -8142,5 +8142,51 @@
         ]
       }
     }
+  },
+  "ts8_diagnostics": {
+    "classification": "Mixed repeated outcomes; retain the two uninstrumented grouped failures.",
+    "observation": "Enable native worker INFO logging and read the existing test outbox if a digest operation returns zero. Both diagnostic runs passed before any failure state could be observed.",
+    "pytest": "9.1.1",
+    "pytest_asyncio": "1.4.0",
+    "runners": {
+      "core-ts8-diagnostic": {
+        "passed": 2,
+        "test_variants": [
+          "test_ts7_three_delete_uows_converge_independent_intents",
+          "test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest"
+        ],
+        "log": {
+          "path": "D:/tmp/r5r74/core-ts8-diagnostic.log",
+          "sha256": "9c863d32c99b0e1e2551807ca7e56d8b4fc28c29fd624d685ffbdb15e7baf2c3"
+        },
+        "junit": {
+          "path": "D:/tmp/r5r74/core-ts8-diagnostic.xml",
+          "sha256": "cc2341251f5ba4e39d5703eed0f438e424b131d3c60dbbd6d804d4066e6ec683"
+        }
+      },
+      "core-ts8-diagnostic-group": {
+        "passed": 10,
+        "test_variants": [
+          "test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+          "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_unlink]",
+          "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_discard]",
+          "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_tombstone]",
+          "test_ts1_spec_done_rolls_back_at_each_uow_phase[after_intent]",
+          "test_ts1_spec_done_rolls_back_at_each_uow_phase[before_commit]",
+          "test_ts45_targeted_intent_crash_retry_is_order_independent",
+          "test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
+          "test_ts7_three_delete_uows_converge_independent_intents",
+          "test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest"
+        ],
+        "log": {
+          "path": "D:/tmp/r5r74/core-ts8-diagnostic-group.log",
+          "sha256": "5267d2db0e6242657b448b50931615b57bd76c60a487f9eae618effa91c3bed2"
+        },
+        "junit": {
+          "path": "D:/tmp/r5r74/core-ts8-diagnostic-group.xml",
+          "sha256": "d94976eaedbae117a29948c323d2813a258af1bb7cd208130a7580b00f92da31"
+        }
+      }
+    }
   }
 }

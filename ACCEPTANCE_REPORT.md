@@ -4787,7 +4787,8 @@ the shared contents of the Core and Community packages, and the absence
 of separate Pulse distributions and asyncpg requirements.
 
 TS8 passed in isolation and failed in each grouped run. The two failures
-occurred at different digest creation steps. The report retains both
+occurred at different digest creation steps. Two diagnostic runs with
+worker logging enabled passed all 12 test variants. The report retains both
 failures and the isolated pass. Three additional Community
 Code Traceability end-to-end cases passed as a separate run. These
 rechecks used the locked pytest stack for the targeted Core and
