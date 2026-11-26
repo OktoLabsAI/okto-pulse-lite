@@ -189,7 +189,11 @@ def _stub_ctx(board_id: str):
             "agent_id": USER_ID,
             "agent_name": USER_ID,
             "board_id": board_id,
-            "permissions": ["board:read", "cards:update", "specs:update"],
+            "permissions": [
+                "board.read",
+                "spec.architecture.create",
+                "card.copy_from_spec.architecture",
+            ],
         },
     )()
 
@@ -244,7 +248,7 @@ async def test_copy_architecture_handler_summary_full_and_unsupported():
 
     with patch.object(
         mcp_server, "_get_agent_ctx", AsyncMock(return_value=_stub_ctx(board_id))
-    ), patch.object(mcp_server, "check_permission", return_value=None):
+    ):
         # Seed two architecture designs on the spec.
         for i in (1, 2):
             created = await _call(
