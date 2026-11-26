@@ -25,21 +25,22 @@
         "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
       },
       "expected_groups": 52,
-      "terminal_groups": 40,
+      "terminal_groups": 41,
       "expected_standard_cases": 15839,
       "opt_in_cases": 2,
       "observed_case_outcomes": {
-        "passed": 12226,
-        "skipped": 7,
-        "error": 7,
-        "failure": 15
+        "passed": 12544,
+        "skipped": 15,
+        "error": 1,
+        "failure": 3
       },
       "unqualified_terminal_groups": [
         "002",
         "017",
         "028",
         "030",
-        "036"
+        "036",
+        "041"
       ],
       "groups": {
         "001": {
@@ -919,9 +920,39 @@
             "input": {
               "path": "standard-disk-full-replay/core/input.json",
               "sha256": "bbdc595ea4e91dba319374d3015bd8cd93f9a3b2b25d0b165bb6d0b75a33322a"
+            },
+            "result": {
+              "exit_code": 1,
+              "expected_cases": 303,
+              "terminal": {
+                "path": "standard-disk-full-replay/core/028-terminal.json",
+                "sha256": "a8e1f55232c00e4cf8bf4298bf3b34f5cf287bc4c06d995e6ba5d56534cbdb8f"
+              },
+              "artifacts": {
+                "log": {
+                  "path": "standard-disk-full-replay/core/028.log",
+                  "sha256": "ed4985924d4d71c40d2294776da2ee0dd23ae46728308735d526a17a8e33343a"
+                },
+                "junit": {
+                  "path": "standard-disk-full-replay/core/028.xml",
+                  "sha256": "07c2c4890e06af5672adcc902fb721ee0f0dfcf68b4b5a1bd7c05dbf50baf745"
+                }
+              },
+              "recorded_cases": 303,
+              "case_outcomes": {
+                "passed": 301,
+                "failure": 2
+              },
+              "nonpassing_cases": {
+                "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears": "failure",
+                "upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt": "failure"
+              },
+              "missing_cases": [],
+              "unexpected_cases": [],
+              "repeated_observations": {}
             }
           },
-          "case_outcome_source": "original",
+          "case_outcome_source": "disk_full_replay",
           "qualified_by": null
         },
         "029": {
@@ -1293,6 +1324,46 @@
           },
           "case_outcome_source": "original",
           "qualified_by": "original"
+        },
+        "041": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 308,
+            "terminal": {
+              "path": "core/041-terminal.json",
+              "sha256": "daa39959560c5fb1c8c17f270c23b1e37f85e67e509f069adad92a4f4079a5c7"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/041.log",
+                "sha256": "8eac34eb96a58394034afcab783e9dbde0aed234884e43315220447352701b92"
+              },
+              "junit": {
+                "path": "core/041.xml",
+                "sha256": "0d0e99a8242c4af56d91a790a0e0d8e24efa1df560f1733915c3256e6a0dafc2"
+              }
+            },
+            "recorded_cases": 308,
+            "case_outcomes": {
+              "passed": 300,
+              "skipped": 8
+            },
+            "nonpassing_cases": {
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_combined_core_community_wheels_clean_install_offline": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_artifact_installs_and_entrypoint_runs": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_community_wheel_metadata_entrypoint_and_content": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_auditor_fails_closed_when_built_wheel_metadata_reintroduces_asyncpg": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_clean_venv_reinstall_imports_without_asyncpg": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_includes_cleanup_modules": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_core_wheel_metadata_omits_removed_asyncpg": "skipped",
+              "upstream/core/tests/test_r05e_imp2_build_reinstall_smoke.py::TestArtifactDistributionContract::test_offline_install_from_wheelhouse": "skipped"
+            },
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": null
         }
       }
     },
@@ -1306,11 +1377,11 @@
         "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
       },
       "expected_groups": 26,
-      "terminal_groups": 15,
+      "terminal_groups": 16,
       "expected_standard_cases": 7962,
       "opt_in_cases": 14,
       "observed_case_outcomes": {
-        "passed": 4663,
+        "passed": 4980,
         "failure": 4,
         "skipped": 2
       },
@@ -1841,6 +1912,36 @@
             "recorded_cases": 313,
             "case_outcomes": {
               "passed": 313
+            },
+            "nonpassing_cases": {},
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": "original"
+        },
+        "016": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 317,
+            "terminal": {
+              "path": "community/016-terminal.json",
+              "sha256": "0f1f4d8d64f924b89d3802296995e6fa1bf813159126948ce99d36e5a8ed02d9"
+            },
+            "artifacts": {
+              "log": {
+                "path": "community/016.log",
+                "sha256": "fe48c7fb51db862f4e014544ee8a444b8cbc1c6cf8dbc3cee20755c3b5d9e225"
+              },
+              "junit": {
+                "path": "community/016.xml",
+                "sha256": "79a6e7d6bea62198d37864e46acb4c80720184815da8e06a4cb31e1b9a9942e5"
+              }
+            },
+            "recorded_cases": 317,
+            "case_outcomes": {
+              "passed": 317
             },
             "nonpassing_cases": {},
             "missing_cases": [],

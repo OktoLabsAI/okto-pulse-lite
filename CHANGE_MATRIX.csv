@@ -9184,7 +9184,7 @@ files:core:tests/test_kg_query_safety.py,core,tests/test_kg_query_safety.py,,KEE
 files:core:tests/test_kg_query_temporal_filter.py,core,tests/test_kg_query_temporal_filter.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_query_temporal_source.py,core,tests/test_kg_query_temporal_source.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r1_imp1.py,core,tests/test_kg_r1_imp1.py,,MODIFY,M01/K17,Align graph fixtures with the tagged inbound inventory and distinguish repairable source duplicates from ambiguous primary keys.
-files:core:tests/test_kg_r1_imp2.py,core,tests/test_kg_r1_imp2.py,,KEEP,DEFAULT KEEP,Baseline preservation
+files:core:tests/test_kg_r1_imp2.py,core,tests/test_kg_r1_imp2.py,,MODIFY,M01/K09/A68,"Wait for a fresh evaluated Health probe before asserting native mismatch, reconciliation and cause precedence."
 files:core:tests/test_kg_r2_imp1.py,core,tests/test_kg_r2_imp1.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp2.py,core,tests/test_kg_r2_imp2.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_kg_r2_imp3.py,core,tests/test_kg_r2_imp3.py,,MODIFY,M01/K17,"Give the real worker structured Spec children and the edition adapter, and verify queue acknowledgement and canonical debt replay."
@@ -21935,8 +21935,8 @@ test_baseline:core:tests/test_kg_r1_imp1.py#test_source_inventory_rejects_same_l
 test_baseline:core:tests/test_kg_r1_imp1.py#test_source_without_embedding_is_not_required_for_set_parity,core,tests/test_kg_r1_imp1.py,test_source_without_embedding_is_not_required_for_set_parity,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp2.py#test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts,core,tests/test_kg_r1_imp2.py,test_collector_uses_board_type_for_mixed_duplicate_rows_and_skips_ghosts,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp2.py#test_detector_finds_stale_digest_then_reconcile_clears,core,tests/test_kg_r1_imp2.py,test_detector_finds_stale_digest_then_reconcile_clears,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_r1_imp2.py#test_health_surfaces_mismatch_with_fields_then_clears,core,tests/test_kg_r1_imp2.py,test_health_surfaces_mismatch_with_fields_then_clears,KEEP,DEFAULT KEEP,Baseline preservation
-test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt,core,tests/test_kg_r1_imp2.py,test_mismatch_does_not_override_canonical_debt,KEEP,DEFAULT KEEP,Baseline preservation
+test_baseline:core:tests/test_kg_r1_imp2.py#test_health_surfaces_mismatch_with_fields_then_clears,core,tests/test_kg_r1_imp2.py,test_health_surfaces_mismatch_with_fields_then_clears,MODIFY,M01/K09/A68,"Wait for a fresh evaluated Health probe before asserting native mismatch, reconciliation and cause precedence."
+test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt,core,tests/test_kg_r1_imp2.py,test_mismatch_does_not_override_canonical_debt,MODIFY,M01/K09/A68,"Wait for a fresh evaluated Health probe before asserting native mismatch, reconciliation and cause precedence."
 test_baseline:core:tests/test_kg_r1_imp2.py#test_query_global_layer_coherence,core,tests/test_kg_r1_imp2.py,test_query_global_layer_coherence,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp2.py#test_seed_only_digest_rejected_by_pipeline,core,tests/test_kg_r1_imp2.py,test_seed_only_digest_rejected_by_pipeline,KEEP,DEFAULT KEEP,Baseline preservation
 test_baseline:core:tests/test_kg_r1_imp2.py#test_unavailable_parity_is_preserved_as_not_evaluated,core,tests/test_kg_r1_imp2.py,test_unavailable_parity_is_preserved_as_not_evaluated,KEEP,DEFAULT KEEP,Baseline preservation

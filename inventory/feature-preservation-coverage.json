@@ -2,8 +2,8 @@
   "total_inventory": 30610,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26175,
-    "MODIFY": 4432,
+    "KEEP": 26172,
+    "MODIFY": 4435,
     "REMOVE": 3
   },
   "surfaces": {
@@ -56989,9 +56989,9 @@
       ]
     },
     "files:core:tests/test_kg_r1_imp2.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "files:core:tests/test_kg_r2_imp1.py": {
@@ -135189,15 +135189,17 @@
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_health_surfaces_mismatch_with_fields_then_clears": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-standard-case-followups.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_query_global_layer_coherence": {

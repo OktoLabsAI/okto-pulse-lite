@@ -5108,12 +5108,23 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 16,924 distinct cases in 55
+78 groups. The current snapshot reconciles 17,549 distinct cases in 57
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
 while the disk was full. The reconciliation preserves both observations
 and counts the identity once as an error.
+
+The Core 028 replay matched all 303 selected case identities and
+recorded 301 passes and two Health failures. The two assertions also
+failed in a focused run. Tracing the native probes showed the test
+could receive an unevaluated read or a previously cached observation.
+The test now waits for an evaluated probe completed during the lookup.
+All seven native parity tests passed, including the two failure cases.
+The native 0.3-second probe deadline is preserved.
+Core 041 reported 300 passes and eight skips in the legacy split-wheel
+and offline wheelhouse cases. The unified distribution evidence is
+recorded separately.
 
 The replay of Community group 014 matched all 315 case identities. It
 recorded 313 passes and two failures, one in the Health test's elapsed
@@ -5141,6 +5152,27 @@ restored the original commit history and cursor with the same 120-second
 restore budget. The focused results preserve the failures observed
 during the full-group replay.
 [Standard case follow-ups](inventory/r5-standard-case-followups.json).
+
+### Current release artifact across UI, REST, MCP and storage
+
+The audit matched all 1,486 installed wheel members byte for byte.
+The frontend retains all 736 original source paths and 917 unchanged
+declarations in changed modules. The full frontend replay reported
+3,149 passes. The three backend members changed after the frozen
+standard run have 10 focused installed-wheel passes.
+
+All 425 original REST registrations remained present. The 464 application
+registrations and OpenAPI contract matched the frozen wheel, as did the
+crosswalk for 290 native MCP tools. The live smoke confirmed 19 public
+tools, eight resources and an authenticated Project read on the current
+wheel after restart and after a full restore.
+
+The same run verified 1,681 backup files. Its SQLite replay preserved
+all 1,043 tagged schema objects through three copy upgrades and found
+the 15 classified additions. Startup declined the disposable v408 store
+without changing its database or file list. The audit used disposable
+homes throughout. A92 remains pending for the full functional audit.
+[Release cross-surface replay](inventory/r5-release-cross-surface-replay.json).
 
 ### Architecture transport delegation recheck
 

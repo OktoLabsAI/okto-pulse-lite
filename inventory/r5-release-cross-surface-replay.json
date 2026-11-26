@@ -364,5 +364,127 @@
       "sha256": "246226c87b61286b4c7911dcf9ca3bcd6be675f0307469f9492dd1d07e22707e"
     },
     "result": "Full current-candidate test and functional qualification remains open."
+  },
+  "current_payload_replay": {
+    "scope": "Exact current installed wheel with pinned declarations and the previously frozen contract measurement.",
+    "source_commit": "5178ce1e72a9080087711325336437bae62508e5",
+    "reviewed_checkout": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "63501008f36343b8400710865df8ec9011fe85299b656ea627953259c588035c",
+      "wheel_sha256": "1a40586220538fd1e2812a11496002dfcb47a8856a8ee0a04531e81bf2208aee",
+      "installed_member_count": 1486,
+      "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "changes_since_frozen_package": {
+      "non_frontend_members_byte_identical": 1399,
+      "changed_non_frontend_members": [
+        "pulse_lite/inbound/lite_mcp_cards.py",
+        "pulse_lite/inbound/lite_mcp_errors.py",
+        "pulse_lite/inbound/lite_mcp_task_links.py"
+      ],
+      "installed_focused_replay": {
+        "passed": 10,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-validation-gates/scenario-limit-guidance-wheel/junit.xml",
+          "sha256": "01a242d8f7e0d8dd89ac5bfc26c6bf7ad7cac7a8a1393408cd25cc16a5b3da77"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/installed-backend-delta.log",
+          "sha256": "4a9e02babdd5279ba913993d74b4d1e9ab9ac1193c0af1bb447b9df14d0164ec"
+        }
+      }
+    },
+    "frontend": {
+      "original_paths": 736,
+      "unchanged_paths": 643,
+      "modified_paths": 93,
+      "added_paths": 6,
+      "removed_paths": 0,
+      "pinned_changed_files_checked": 60,
+      "retained_declarations_checked": 917,
+      "approved_or_reviewed_absences": 22,
+      "files_report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/ui-files.json",
+        "sha256": "4f9b8e79616c25d18836fcd326aa03aa03ddf2847af887815ae90e5df60aa09f"
+      },
+      "declarations_report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/ui-declarations.json",
+        "sha256": "5ec851e8cf3375151c93222c7a94d1a9542c74d42a4011b95102b0c750b48873"
+      },
+      "full_suite": {
+        "passed": 3149,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/full.xml",
+          "sha256": "c800ceb7079591d20c30a5ed870e78ee502239a3230053ec8305d3ce85e7d788"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/mcp-discovery-guidance/full.log",
+          "sha256": "464071b0fd0f7098c59bca12c312eecd962ea2fc936d0f3b2fa881000617a540"
+        }
+      }
+    },
+    "rest": {
+      "baseline_route_registrations": 425,
+      "installed_route_registrations": 464,
+      "removed_operations": [],
+      "canonical_openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "same_contract_report_as_frozen_wheel": true,
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/rest.json",
+        "sha256": "6fbc82da48a96f0ae8e58d3ea6cb0749a519a44987ee464bd7c39ec2e7573a48"
+      }
+    },
+    "mcp": {
+      "native_tools": 290,
+      "public_tools": 19,
+      "same_crosswalk_report_as_frozen_wheel": true,
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/mcp.json",
+        "sha256": "2002b4857e45f9ca3390b0804ca76daa317c501e373a7209d5b24464cff439dc"
+      }
+    },
+    "runtime_and_storage": {
+      "disposable_homes_only": true,
+      "tested_public_resources": 8,
+      "authenticated_project_read": true,
+      "restarted_and_restarted_from_restored_backup": true,
+      "backup_files_checked": 1681,
+      "baseline_sqlite_objects_preserved": 1043,
+      "installed_sqlite_objects": 1058,
+      "copy_upgrade_versions": [
+        [
+          408,
+          409
+        ],
+        [
+          409,
+          410
+        ],
+        [
+          410,
+          411
+        ]
+      ],
+      "startup_refusal": {
+        "exit_code": 2,
+        "reason": "STORE_INCOMPATIBLE",
+        "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+        "home_paths_before_and_after": [
+          "data",
+          "data/pulse.db"
+        ]
+      },
+      "installed_smoke": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/smoke.json",
+        "sha256": "a7bfa36b7ae73d2493858e8c4715a8da0b1a2f82690fd376f6d5b00fcc021641"
+      },
+      "sqlite_comparison": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-cross-surface-1a405862/storage.json",
+        "sha256": "233100a229d5ac1f3b4e52f745b65b9718e53004302b6a435b2a5eb6f5e5976e"
+      }
+    }
   }
 }

@@ -805,6 +805,10 @@ TEST_DELTA_SYMBOLS = {
     "tests/test_mcp_copy_architecture_projection.py": {"test_copy_architecture_handler_summary_full_and_unsupported"},
     "tests/test_mcp_rest_parity.py": {"TestDelegationContract.test_architecture_rest_and_mcp_share_core_services"},
     "tests/test_kg_graph_export.py": {"test_s7_surfaces_contract"},
+    "tests/test_kg_r1_imp2.py": {
+        "test_health_surfaces_mismatch_with_fields_then_clears",
+        "test_mismatch_does_not_override_canonical_debt",
+    },
     "tests/test_skb_b12_guideline_import_export_use_case.py": {
         "test_metric_import_requires_author_capability_before_adapter_access",
         "test_same_id_changed_import_appends_a_new_revision_without_overwrite",
@@ -3762,6 +3766,9 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_kg_graph_export.py"): (
         "M02/M11/R08/K17", "Verify the native export contract and the assigned-agent REST destination.",
+    ),
+    ("core", "tests/test_kg_r1_imp2.py"): (
+        "M01/K09/A68", "Wait for a fresh evaluated Health probe before asserting native mismatch, reconciliation and cause precedence.",
     ),
     ("core", "src/okto_pulse/core/kg/query_contract.py"): (
         "M01/M02/R08/K17", "Share the native related-context relationship filter parser across transports.",

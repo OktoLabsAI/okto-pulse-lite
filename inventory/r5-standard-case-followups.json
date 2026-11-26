@@ -391,5 +391,124 @@
         "detail": "The shard hit relational_snapshot_timeout. The focused run restored the original commit list and historical cursor with the same 120 second restore budget."
       }
     }
+  },
+  "core_disk_full_replay_residuals": {
+    "edition": "core",
+    "group": "028",
+    "input": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/core/input.json",
+      "sha256": "bbdc595ea4e91dba319374d3015bd8cd93f9a3b2b25d0b165bb6d0b75a33322a"
+    },
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/core/028.xml",
+      "sha256": "07c2c4890e06af5672adcc902fb721ee0f0dfcf68b4b5a1bd7c05dbf50baf745"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-disk-full-replay/core/028.log",
+      "sha256": "ed4985924d4d71c40d2294776da2ee0dd23ae46728308735d526a17a8e33343a"
+    },
+    "cases": {
+      "upstream/core/tests/test_kg_r1_imp2.py::test_health_surfaces_mismatch_with_fields_then_clears": {
+        "group_replay": "failure",
+        "focused_before": "failure",
+        "focused_after": "passed"
+      },
+      "upstream/core/tests/test_kg_r1_imp2.py::test_mismatch_does_not_override_canonical_debt": {
+        "group_replay": "failure",
+        "focused_before": "failure",
+        "focused_after": "passed"
+      }
+    },
+    "focused_original": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 82.0,
+      "exit_code": 1,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-terminal.json",
+        "sha256": "3dfde26e2dfed62a6574b91c00451ec9398c365cb8fbfdb1fc01485405ccfbc7"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health.xml",
+        "sha256": "241d71a30a26ab9c847f5dd204628e243c9b7bc984fad393d5754c3d879c3fda"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health.log",
+        "sha256": "caf42a9ebff22958567ac62b956d65821cd0be5b1444069c7f13ae7dacab0105"
+      }
+    },
+    "diagnostic": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 90.86,
+      "exit_code": 1,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-diagnostic-terminal.json",
+        "sha256": "a5765e71ee22c6ab278baec0da1470c822b77e2918db147cd2c47fc95dfc6f71"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-diagnostic.xml",
+        "sha256": "16b06419653676f8a5bdfc710ea4e3a77a3a082db694c95241892c546a76f84e"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-diagnostic.log",
+        "sha256": "2bfb38cd6b80b2acc2e78de911f9903ac00e937580f050fb479c9a6a2aba118e"
+      }
+    },
+    "availability_only_experiment": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 102.77,
+      "exit_code": 1,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-retry-experiment-terminal.json",
+        "sha256": "bd0339989fb369f153a3d2c6f613c69a8a9869713d99709905f96f1538347cdc"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-retry-experiment.xml",
+        "sha256": "e0d68248e94d75c39d2fae1457a8e3c4f209449e72efe4ee90b627ba5a7e8cfa"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-retry-experiment.log",
+        "sha256": "6721086ff160037008491525df45411bf4a5b0c2db50b3d803a5087e62072c2d"
+      }
+    },
+    "availability_and_freshness_experiment": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 96.09,
+      "exit_code": 0,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-fresh-experiment-terminal.json",
+        "sha256": "f6fc892fc1c74522daa66a5040e0f9a3fd5839f533565355bf8d5bd2ac69a3b6"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-fresh-experiment.xml",
+        "sha256": "c559a230b18be06f9559f52a5320460cb131d4b799a4c098512f631376e9fd65"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-fresh-experiment.log",
+        "sha256": "75310ab3d283280859ca75c63d6f6b86e6ae3e232331100c1a9dc020a83ca2d9"
+      }
+    },
+    "retained_test_module": {
+      "candidate": "b9c76eaf4a83d1bc258ac72990f6caf325f151a8",
+      "elapsed_seconds": 188.44,
+      "exit_code": 0,
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-verified-terminal.json",
+        "sha256": "1f5f0d8541fcdf662f6ff4ea740aab7e8390f2eab9ed49fdfd08d17c4793d8af"
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-verified.xml",
+        "sha256": "f3bac48440dee3c42db872381127f4d573712e29f94b599e50926c337bbd86f2"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/disk-replay-core-residuals/health-verified.log",
+        "sha256": "189e2a3a660c4dc55715b2678fc20a1437caed2343cf0cc29539baeb7af28512"
+      },
+      "source": {
+        "path": "upstream/core/tests/test_kg_r1_imp2.py",
+        "sha256": "bd4da741f0f4ad6c9cc42b7e2d6252861c45ffed8054d8b924d26e558c24c76a"
+      },
+      "passed": 7
+    },
+    "detail": "The bounded native probe can leave Health unevaluated or returning a cached observation after reconciliation. The retained tests await a completed, evaluated observation and retain the original mismatch, reconciliation and precedence assertions. The runtime deadline and implementation are unchanged."
   }
 }
