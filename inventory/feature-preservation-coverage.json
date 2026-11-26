@@ -3693,7 +3693,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_query_execution.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_query_values.py": {
       "disposition": "MODIFY",
@@ -3949,7 +3951,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/mcp_auth.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/mcp_host.py": {
       "disposition": "MODIFY",
@@ -4285,7 +4289,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py": {
       "disposition": "MODIFY",
@@ -4349,7 +4355,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_design_system.py": {
       "disposition": "MODIFY",
@@ -4483,7 +4491,9 @@
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_queue_health.py": {
       "disposition": "MODIFY",
@@ -4815,7 +4825,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/auth_deps.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/boards.py": {
       "disposition": "MODIFY",
@@ -4856,7 +4868,9 @@
     },
     "architecture:community:src/okto_pulse/community/api/code_traceability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/api/cognitive_action_center.py": {
       "disposition": "MODIFY",
@@ -5242,7 +5256,9 @@
     },
     "architecture:community:src/okto_pulse/community/saas_closure.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:community:src/okto_pulse/community/seed.py": {
       "disposition": "MODIFY",
@@ -5402,7 +5418,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/core_test_suite_import_gate.py": {
       "disposition": "MODIFY",
@@ -5412,7 +5430,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/dependency_conformance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/dependency_ledger.py": {
       "disposition": "MODIFY",
@@ -5422,7 +5442,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/distribution_dependency_ownership.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/final_clean_core_focused_suites.py": {
       "disposition": "MODIFY",
@@ -5456,11 +5478,15 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/global_discovery_consumer_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/import_matrix.py": {
       "disposition": "MODIFY",
@@ -5476,11 +5502,15 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/layer_resolver.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/lifespan_replay.py": {
       "disposition": "MODIFY",
@@ -5496,7 +5526,9 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/mcp_runtime_ownership_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/packaging_ownership_gate.py": {
       "disposition": "MODIFY",
@@ -5590,11 +5622,15 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/saas_closure_report.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/service_ownership.py": {
       "disposition": "MODIFY",
@@ -5604,15 +5640,21 @@
     },
     "architecture:core:src/okto_pulse/core/application/boundary/singleton_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/application/boundary/telemetry_dependency_audit.py": {
       "disposition": "MODIFY",
@@ -37018,7 +37060,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/grafx_query_execution.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_query_values.py": {
       "disposition": "MODIFY",
@@ -37275,7 +37319,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/mcp_auth.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/mcp_host.py": {
       "disposition": "MODIFY",
@@ -37613,7 +37659,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_checklist.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_code_traceability.py": {
       "disposition": "MODIFY",
@@ -37677,7 +37725,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_design_system.py": {
       "disposition": "MODIFY",
@@ -37813,7 +37863,9 @@
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_queue_health.py": {
       "disposition": "MODIFY",
@@ -38153,7 +38205,9 @@
     },
     "files:community:src/okto_pulse/community/api/auth_deps.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/boards.py": {
       "disposition": "MODIFY",
@@ -38194,7 +38248,9 @@
     },
     "files:community:src/okto_pulse/community/api/code_traceability.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
       "disposition": "MODIFY",
@@ -39231,7 +39287,9 @@
     },
     "files:community:src/okto_pulse/community/saas_closure.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:src/okto_pulse/community/seed.py": {
       "disposition": "MODIFY",
@@ -39569,7 +39627,9 @@
     },
     "files:community:tests/test_af09_mcp_trace_sink_adapter.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_af12_content_ingestion_adapter.py": {
       "disposition": "KEEP",
@@ -39677,7 +39737,9 @@
     },
     "files:community:tests/test_af41_serving_boundary.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_amendment_delivery_attribution_integration.py": {
       "disposition": "KEEP",
@@ -39800,7 +39862,9 @@
     },
     "files:community:tests/test_architecture_start_transition.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_attachment_storage_compensation.py": {
       "disposition": "KEEP",
@@ -39907,7 +39971,9 @@
     },
     "files:community:tests/test_c5_list_routes_pagination.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_c6_columns_pagination.py": {
       "disposition": "KEEP",
@@ -40215,7 +40281,9 @@
     },
     "files:community:tests/test_code_traceability_persistence.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_code_traceability_rest.py": {
       "disposition": "MODIFY",
@@ -40225,7 +40293,9 @@
     },
     "files:community:tests/test_code_traceability_transport_parity.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_cognitive_closeout_source_observation.py": {
       "disposition": "KEEP",
@@ -40247,7 +40317,9 @@
     },
     "files:community:tests/test_community_cold_start_atomic_publication.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_community_grafx_only.py": {
       "disposition": "KEEP",
@@ -40474,7 +40546,9 @@
     },
     "files:community:tests/test_delivery_readiness_batch.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_delivery_readiness_closeout.py": {
       "disposition": "KEEP",
@@ -40737,7 +40811,9 @@
     },
     "files:community:tests/test_executor_reviewer_handoff.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_external_test_delivery_binding.py": {
       "disposition": "KEEP",
@@ -40815,7 +40891,9 @@
     },
     "files:community:tests/test_f16_saas_closure.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_f3_application_persistence_retirement.py": {
       "disposition": "KEEP",
@@ -41724,7 +41802,9 @@
     },
     "files:community:tests/test_kg_query_policy_transports.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_kg_read_dispatch.py": {
       "disposition": "KEEP",
@@ -42164,7 +42244,9 @@
     },
     "files:community:tests/test_mcp_host_adapter.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_mcp_installed_inventory_smoke.py": {
       "disposition": "MODIFY",
@@ -42797,7 +42879,9 @@
     },
     "files:community:tests/test_r08a_mcp_auth_adapter.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_r08b_auth_context_registration.py": {
       "disposition": "KEEP",
@@ -42945,7 +43029,9 @@
     },
     "files:community:tests/test_readiness_projection_worker.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_readiness_requeue_route.py": {
       "disposition": "KEEP",
@@ -42993,7 +43079,9 @@
     },
     "files:community:tests/test_reflective_query_adapters.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_relational_application_adapter.py": {
       "disposition": "KEEP",
@@ -43526,7 +43614,9 @@
     },
     "files:community:tests/test_spec_validation_lifecycle_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_spec_validation_native_gate.py": {
       "disposition": "KEEP",
@@ -43572,7 +43662,9 @@
     },
     "files:community:tests/test_sqlalchemy_checklist.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:community:tests/test_sqlalchemy_database_lifecycle_lock.py": {
       "disposition": "KEEP",
@@ -47002,7 +47094,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/core_settings_defaults_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/core_test_suite_import_gate.py": {
       "disposition": "MODIFY",
@@ -47012,7 +47106,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/dependency_conformance.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/dependency_ledger.py": {
       "disposition": "MODIFY",
@@ -47064,7 +47160,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/graph_runtime_surface_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/import_matrix.py": {
       "disposition": "MODIFY",
@@ -47080,7 +47178,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/layer_resolver.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py": {
       "disposition": "MODIFY",
@@ -47199,11 +47299,15 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/saas_closure_report.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/scheduler_control_symbol_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/service_ownership.py": {
       "disposition": "MODIFY",
@@ -47213,7 +47317,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/singleton_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/source_read_consumer_gate.py": {
       "disposition": "MODIFY",
@@ -47223,7 +47329,9 @@
     },
     "files:core:src/okto_pulse/core/application/boundary/storage_bypass_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/application/boundary/telemetry_dependency_audit.py": {
       "disposition": "MODIFY",
@@ -58227,7 +58335,9 @@
     },
     "files:core:tests/test_r17_core_settings_defaults_gate.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-boundary-and-adapter-qualification.json"
+      ]
     },
     "files:core:tests/test_r1_budget_gate.py": {
       "disposition": "MODIFY",

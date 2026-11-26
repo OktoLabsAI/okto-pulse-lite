@@ -324,11 +324,11 @@ attached the source mockup to an existing Task and satisfied the gate.
 [Installed evidence](inventory/r5-resource-coverage-board-verification.json).
 
 The source verifier compared the pinned Community tag with R5 commit
-`abff0099` and its change matrix. All 736 original paths under
-`frontend/src` are present. It found 673 identical files, 63 modifications and
-6 classified additions. The per-path evidence includes the governing matrix
-row. Paired visual and behavioral checks cover the exercised workflows under
-A61.
+`3d4fd287` and its change matrix. All 736 original paths under
+`frontend/src` are present. It found 668 identical files, 68 authorized
+modifications and six classified additions. The per-path evidence includes
+the governing matrix row. Paired visual and behavioral checks cover the
+exercised workflows under A61.
 [Frontend source audit](inventory/ui-preservation-source.json).
 
 The current declaration audit verified 740 KEEP declarations in 28

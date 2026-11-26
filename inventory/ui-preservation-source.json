@@ -1,11 +1,11 @@
 {
   "baseline": "refs/tags/upstream/community/v0.4.3",
   "baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
-  "candidate_commit": "abff0099978a20ec255d74056c1ca9aaa0217e0a",
-  "change_matrix_blob": "d793922eee38632eb2a0d5b082f01db0f472d7b4",
+  "candidate_commit": "3d4fd28787e6cf0a5c2c729b73082cb9ec07d199",
+  "change_matrix_blob": "ea5150c2362c12c840c54e4f23db40979e5baafe",
   "original_paths": 736,
-  "unchanged_paths": 673,
-  "modified_paths": 63,
+  "unchanged_paths": 668,
+  "modified_paths": 68,
   "added_paths": 6,
   "removed_paths": 0,
   "changes": [
@@ -131,6 +131,12 @@
     },
     {
       "change": "M",
+      "path": "frontend/src/components/guided-help/registry.ts",
+      "authority": "M04/M13/R02",
+      "matrix_id": "files:community:frontend/src/components/guided-help/registry.ts"
+    },
+    {
+      "change": "M",
       "path": "frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
       "authority": "A1-13",
       "matrix_id": "files:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx"
@@ -215,6 +221,18 @@
     },
     {
       "change": "M",
+      "path": "frontend/src/components/ideations/IdeationModal.tsx",
+      "authority": "K06/M08/A1-06/A16",
+      "matrix_id": "files:community:frontend/src/components/ideations/IdeationModal.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+      "authority": "K06/M08/A1-06/A16",
+      "matrix_id": "files:community:frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx"
+    },
+    {
+      "change": "M",
       "path": "frontend/src/components/kanban/CardModal.tsx",
       "authority": "M02/M05/M07/M08/R02/R05/R08/K17/A1-05/A16",
       "matrix_id": "files:community:frontend/src/components/kanban/CardModal.tsx"
@@ -288,7 +306,7 @@
     {
       "change": "M",
       "path": "frontend/src/components/quality/QualityPanel.tsx",
-      "authority": "M03/M04/M08/R01/A1-06",
+      "authority": "K06/M03/M04/M08/R01/A1-06/A16",
       "matrix_id": "files:community:frontend/src/components/quality/QualityPanel.tsx"
     },
     {
@@ -296,6 +314,18 @@
       "path": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
       "authority": "M03/M04/M08/R01/A1-06",
       "matrix_id": "files:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/refinements/RefinementModal.tsx",
+      "authority": "K06/M08/A1-06/A16",
+      "matrix_id": "files:community:frontend/src/components/refinements/RefinementModal.tsx"
+    },
+    {
+      "change": "M",
+      "path": "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx",
+      "authority": "K06/M08/A1-06/A16",
+      "matrix_id": "files:community:frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx"
     },
     {
       "change": "M",

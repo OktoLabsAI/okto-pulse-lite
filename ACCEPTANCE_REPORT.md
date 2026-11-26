@@ -4368,3 +4368,15 @@ The application type-check and all 1,950 selected frontend tests passed
 across 183 component and service files. Every UI declaration in the inventory
 now has an evidence link. The preservation ledger has 279 other evidence gaps.
 [UI declaration qualification](inventory/r5-remaining-ui-declaration-qualification.json).
+
+The current frontend source audit found all 736 Community paths. It matched
+68 modified paths and six additions to the approved matrix. No original
+source path was removed. [Frontend source audit](inventory/ui-preservation-source.json).
+
+The native replay passed 686 cases and recorded two opt-in skips. The isolated
+distribution test passed after clearing the inherited Python home inside the
+test process. The current Lite wheel passed ownership checks across its
+manifest, lock, source imports and wheel metadata. Core's Global Discovery
+scan also retained its diagnostics in both checkout layouts. The preservation
+ledger now has 224 evidence gaps.
+[Core and Community qualification](inventory/r5-boundary-and-adapter-qualification.json).
