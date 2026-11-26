@@ -112,9 +112,9 @@
       "complete": true
     },
     "community": {
-      "verified_cases": 7185,
+      "verified_cases": 7473,
       "expected_cases": 7962,
-      "terminal_groups": 23,
+      "terminal_groups": 24,
       "expected_groups": 26,
       "verified_followups_by_basis": {
         "passing_replay": 13
