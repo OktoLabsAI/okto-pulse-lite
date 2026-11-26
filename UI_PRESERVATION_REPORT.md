@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 665 PNGs referenced by the 98 screenshot links in
+The Git tree contains all 761 PNGs referenced by the 100 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -647,4 +647,16 @@ editions. The largest other mobile differences occur where Analytics,
 Guidelines and Knowledge Graph controls fit the narrow layout in Lite.
 [Tagged captures](output/playwright/r5-installed-visual-current/baseline) ·
 [Lite captures](output/playwright/r5-installed-visual-current/lite) ·
+[Per-image comparison](inventory/r5-installed-visual-comparison.json).
+
+The populated replay used matching native REST fixtures in both installed
+editions. Chromium opened the five stage lists and details, Task Comments
+and Task Q&A, at both viewport sizes in both themes. The native mobile
+sidebar control opened the full board workspace before navigation. This
+added 48 pairs, of which 24 were pixel-identical. The Spec details show
+the Lite Reference gate above the preserved sections. The raw pixel
+counts also retain transient graph notices and in-flight progress
+indicators.
+[Populated Community captures](output/playwright/r5-installed-populated-current/baseline) ·
+[Populated Lite captures](output/playwright/r5-installed-populated-current/lite) ·
 [Per-image comparison](inventory/r5-installed-visual-comparison.json).

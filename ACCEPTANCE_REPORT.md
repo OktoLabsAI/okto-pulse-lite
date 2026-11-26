@@ -4498,3 +4498,12 @@ The mobile search field still extends past the visible panel in both
 editions. This comparison qualifies the covered states. Accessibility
 across the rest of the UI remains under review.
 [Current screenshot comparison](inventory/r5-installed-visual-comparison.json).
+
+The populated installed replay added 24 desktop and 24 mobile comparisons.
+Both editions opened all five seeded stage lists and details, plus the
+Task Comments and Q&A tabs, in both themes. A59 and A60 pass with 66
+pairs in each viewport across the empty and populated runs. A62 remains
+partial and includes the clipped mobile Design System control.
+The overall matrix now records 84 passes, seven partial cases and one
+pending case.
+[Installed visual evidence](inventory/r5-installed-visual-comparison.json).
