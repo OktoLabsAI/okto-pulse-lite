@@ -88,13 +88,15 @@ export function GuidedHelpProvider({
   storage,
   telemetryAdapter,
   enabled = true,
+  paused = false,
 }: GuidedHelpProviderProps) {
   const storageApi = useMemo(() => storage ?? createGuidedHelpStorage(), [storage]);
   const [progress, setProgress] = useState(() => storageApi.read());
   const [requestedTourId, setRequestedTourId] = useState<string | null>(null);
   const [manualStepTarget, setManualStepTarget] = useState<ManualStepTarget | null>(null);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
-  const isSuppressed = !enabled || hasSuppression(suppressWhen);
+  const isBlocked = !enabled || hasSuppression(suppressWhen);
+  const isSuppressed = isBlocked || paused;
   const tours = registry.tours;
 
   useEffect(() => {
@@ -107,22 +109,23 @@ export function GuidedHelpProvider({
     setProgress(storageApi.read());
   }, [storageApi]);
 
-  const activeResolved = useMemo(() => {
-    if (isSuppressed) return null;
+  const resolved = useMemo(() => {
+    if (isBlocked) return null;
     const manual = resolveManualStep(registry, manualStepTarget);
     if (manual) return manual;
     const requested = requestedTourId
       ? resolveFirstEligibleStep(progress, tours, { tourId: requestedTourId })
       : null;
     return requested ?? resolveFirstEligibleStep(progress, tours, { surface });
-  }, [isSuppressed, manualStepTarget, progress, registry, requestedTourId, surface, tours]);
+  }, [isBlocked, manualStepTarget, progress, registry, requestedTourId, surface, tours]);
+  const activeResolved = paused ? null : resolved;
 
   useEffect(() => {
-    if (!requestedTourId) return;
+    if (isSuppressed || !requestedTourId) return;
     if (!activeResolved || activeResolved.tour.id !== requestedTourId) {
       setRequestedTourId(null);
     }
-  }, [activeResolved, requestedTourId]);
+  }, [activeResolved, isSuppressed, requestedTourId]);
 
   useEffect(() => {
     if (!activeResolved) {
@@ -373,13 +376,14 @@ export function GuidedHelpProvider({
   return (
     <GuidedHelpContext.Provider value={contextValue}>
       {children}
-      {activeResolved && (
+      {resolved && (
         <GuidedHelpPopover
-          step={activeResolved.step}
+          step={resolved.step}
           anchorRect={anchorRect}
-          placement={activeResolved.step.placement}
-          progress={{ current: activeResolved.stepIndex + 1, total: activeResolved.totalSteps }}
-          canGoBack={activeResolved.stepIndex > 0}
+          placement={resolved.step.placement}
+          progress={{ current: resolved.stepIndex + 1, total: resolved.totalSteps }}
+          canGoBack={resolved.stepIndex > 0}
+          hidden={paused}
           onBack={backStep}
           onNext={() => completeStep()}
           onDone={() => completeStep()}

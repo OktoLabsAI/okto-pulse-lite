@@ -43,6 +43,7 @@ interface GuidedHelpRootProps {
   onboardingOpen: boolean;
   metricsPromptOpen: boolean;
   modalOpen: boolean;
+  boardSettingsActive: boolean;
   analyticsOpen: boolean;
   kgHealthOpen: boolean;
 }
@@ -54,6 +55,7 @@ function GuidedHelpRoot({
   onboardingOpen,
   metricsPromptOpen,
   modalOpen,
+  boardSettingsActive,
   analyticsOpen,
   kgHealthOpen,
 }: GuidedHelpRootProps) {
@@ -67,6 +69,7 @@ function GuidedHelpRoot({
     <GuidedHelpProvider
       registry={guidedHelpRegistry}
       surface={surface}
+      paused={boardSettingsActive}
       suppressWhen={{
         termsOpen,
         onboardingOpen,
@@ -206,6 +209,7 @@ function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [createBoardOpen, setCreateBoardOpen] = useState(false);
+  const [boardSettingsOpen, setBoardSettingsOpen] = useState(false);
   const [agentsModalOpen, setAgentsModalOpen] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
   const [helpPanelOpen, setHelpPanelOpen] = useState(false);
@@ -499,6 +503,7 @@ function App() {
       onboardingOpen={onboardingOpen}
       metricsPromptOpen={metricsPromptOpen}
       modalOpen={createBoardOpen || agentsModalOpen || shareModalOpen || knowledgeGraphOpen}
+      boardSettingsActive={boardSettingsOpen && !helpPanelOpen}
       analyticsOpen={showAnalytics}
       kgHealthOpen={showKGHealth}
     >
@@ -535,6 +540,8 @@ function App() {
         onBoardUpdated={refreshBoard}
         onOpenAnalytics={openAnalytics}
         onOpenKGHealth={canReadKGHealth ? openKGHealth : undefined}
+        boardSettingsOpen={boardSettingsOpen}
+        onBoardSettingsOpenChange={setBoardSettingsOpen}
         helpOpen={helpPanelOpen}
         onHelpOpenChange={setHelpPanelOpen}
         knowledgeGraphOpen={knowledgeGraphOpen}
