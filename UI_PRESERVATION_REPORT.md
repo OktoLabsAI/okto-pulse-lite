@@ -625,3 +625,11 @@ mobile captures show the same policy after the native transitions.
 [Desktop Refinement](output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-after-restart.png) ·
 [Mobile Ideation](output/playwright/r5-ambiguity-gate-visibility/ideation-disabled-mobile.png) ·
 [Mobile Refinement](output/playwright/r5-ambiguity-gate-visibility/refinement-disabled-mobile.png).
+
+The declaration comparison against Community `v0.4.3` now covers the remaining
+148 entries. The source replay records 76 unchanged `KEEP` declarations in
+edited files. The reviewed changes include Analytics date controls, the
+existing Board settings, Mermaid authoring, read-only historical guideline
+metrics, local Agent credentials, and Card and Spec delivery controls. The
+report links each declaration to the pinned source and the applicable tests.
+[UI declaration qualification](inventory/r5-remaining-ui-declaration-qualification.json).

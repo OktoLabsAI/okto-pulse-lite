@@ -4359,3 +4359,12 @@ local component references. Across startup, storage, recovery and package
 boundaries, 528 tests passed across 40 files. The preservation ledger now
 has 427 evidence gaps, down by 25.
 [Runtime and storage qualification](inventory/r5-runtime-storage-architecture-qualification.json).
+
+The Community `v0.4.3` declaration replay identified 76 unchanged declarations
+that were classified with their modified modules. Each now records `KEEP` and
+has a normalized TypeScript source comparison. The other 72 reviewed
+declarations have evidence for the authorized behavior changes or removals.
+The application type-check and all 1,950 selected frontend tests passed
+across 183 component and service files. Every UI declaration in the inventory
+now has an evidence link. The preservation ledger has 279 other evidence gaps.
+[UI declaration qualification](inventory/r5-remaining-ui-declaration-qualification.json).

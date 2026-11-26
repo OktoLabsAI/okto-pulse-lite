@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 32,
-  "checked_declarations": 775,
+  "checked_files": 44,
+  "checked_declarations": 851,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -94,6 +94,29 @@
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureValidationPanel:ArchitectureValidationPanel:202": "23154b8f93fe8e7a3cce79a602c27a3aea6cf32f2d38981ec987b2c60e136625"
       }
     },
+    "frontend/src/components/board/BoardSettingsForm.tsx": {
+      "baseline_blob": "d5df7b8e99cd330f8f740310a8b4f2d189992146",
+      "candidate_blob": "96f9962be4cbd0bb3911c80721ce3ff85c17f79a",
+      "declarations": {
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggleProps::29": "6335171701c6375900f5d1e27c9390abedf5ba7cc34ac4affe201c41fbd20ee5",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggle:SettingsToggle:37": "b2af2c3913ee601fd6fb95468690c481a471ca2628ec096555488e6ffb44f0a8",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsSection::63": "ca0eab58b97f07a5b95a805e356bb8190c7f4350d2e493ea0978eb073255fa55",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#QueryTimeoutSetting::94": "f2fc7a900362823ba9eec7c8170b3cbead864252835b3fd2de7345253b4e5dbd",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingRow::120": "029bb24a6864adad57cfa27043a8b98f1417ee3e4e7803669405a37c674c6054",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsSelect::144": "d200dea9252376163e73593a4c2f86e2cd885a7c05ced754fa9ae41f6a42eb24",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SPEC_RESOURCE_OPTIONS::167": "8ec37300f6f0a932850091f3e614a423cc5444d7f9dabd9c1a75e430a23e732e",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#DEFAULT_SPEC_RESOURCE_TYPES::178": "413078a336553d9ca560d367839274fa112924e0b63732743d2a3d2c333a7503",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#LINT_LANGUAGE_OPTIONS::180": "2f63af33e1d7e9b03e63dd64bf4b762ae06ff01a2c36a6d8230f2cdfb71b3a9a",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#IMPACT_EVIDENCE_MODES:IMPACT_EVIDENCE_MODES:191": "480c1abe6b3ff075b06b3bb5e7c641a859f22ea6c382d8e0b818bc6d21444769",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#ImpactEvidenceMode:ImpactEvidenceMode:192": "a99b17a6c3d27b93c1e15ee3f01ffe6c666cfdf3d33bd23fc4b09c979ad59d6d",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#resolveImpactEvidenceMode:resolveImpactEvidenceMode:194": "18c7380e468e1111a5374ad44806fe782589741f66bf965dab75cdf9f8a8fe93",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#DESIGN_SYSTEM_GATE_MODES:DESIGN_SYSTEM_GATE_MODES:201": "567d4b046a2eb5ea5ee1946debbb428c68e19def718c23b16a6cf78957dedc15",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#DesignSystemGateMode:DesignSystemGateMode:202": "2fb4513cf97d8f6f96edaa167e15b82d0daf1f4861b089afc009653bf9ed9296",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#normalizeDesignSystemGateMode:normalizeDesignSystemGateMode:204": "e851314570466ec905cf9d0264a0a34d170add3bd48a90e931a65a88cb212f3b",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#NumericSettingKey::210": "e699fadce175e0ff0748c51e71438156e744955353ef6584074de799464bc144",
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsFormProps:BoardSettingsFormProps:220": "96cf8378bc4c80c0c7fd19d3d30aa78242e50f29e39355c6386b08327fa3ae05"
+      }
+    },
     "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
       "baseline_blob": "fca6b387e8dfb4e2b58cd03474b0e7e9686e1763",
       "candidate_blob": "a9c42589ba114e9427dd7d0ab7413554b75ef7da",
@@ -108,7 +131,8 @@
       "candidate_blob": "09efbc8cfebb9e867ce353cdbe6dd55d92e605c5",
       "declarations": {
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#Tab::35": "6dc3b41e9bbad9fdae1d3949bf3e401ab7b85ea6393a6f50e44c55d12f74936a",
-        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a"
+        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a",
+        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": "06982297128284bb3f4d07504c0036ad2b9e2a96e92fed6e90068ee8e257f5b9"
       }
     },
     "frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {
@@ -217,6 +241,26 @@
         "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SYSTEM_CONFIDENCE_METRIC:SYSTEM_CONFIDENCE_METRIC:49": "7d33b9ba6d85896894e23830655dfc5e4b91d1257c775d861ed850eb79184e3c"
       }
     },
+    "frontend/src/components/help/HelpPanel.tsx": {
+      "baseline_blob": "ed907ad643468517680c8659579988169407c2fc",
+      "candidate_blob": "62dd80ace43788f9afebe29036d561f4945b068c",
+      "declarations": {
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_BASE_URL::16": "5180b42e5c6d0f8e9fbe2c2efb7c90f0da759035b0d07e5678656b480b0ac2d0",
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE::17": "b577370149898bfb56b04daf2a5f5adf7c36bbb4bc8334cdc7552a66cdc6aa4c",
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_PORT::25": "26f577fd56f4af99ed2d32f0daf0d010fb04f5c1f759203413891f6c5a5cab6e",
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#WEB_URL::26": "964a9c647176da9cd570c8e16dccc218f4b3767d9872a449f4ab2393dc61981a",
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": "8b023c74951ec39ad15b0adbfc3ba5f0088f23799fe3acb8d76dc60ca6b1117a",
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": "3590fbbe073337dd8c2feeb634eb4f247cecd92755f26edf5168bf776af9f63a",
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": "1dcce303054b3ab91fe189e68eb48f07f350f1ce13add5d357f0a8e0c5d46c91"
+      }
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
+      "baseline_blob": "9cec12228f4776049eacddc71071414d3d4bab5b",
+      "candidate_blob": "eace7fc40e5ce21783aac0f155e3d9535ef8ac36",
+      "declarations": {
+        "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#NestedHelpHarness::8": "dfbe2df37955a711d195a5382ff6ed0e4198eb0bfc6b441e26b99a747733064c"
+      }
+    },
     "frontend/src/components/ideations/IdeationModal.tsx": {
       "baseline_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
       "candidate_blob": "c286995e87bcad356a33dce7234eb679ffa56560",
@@ -240,6 +284,30 @@
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ScopeScoreRing::920": "db0237d874a31fc56581e18e1027623a85cb618230498aded1a28f7352885ff4"
       }
     },
+    "frontend/src/components/kanban/CardModal.tsx": {
+      "baseline_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+      "candidate_blob": "7bec41959222c6f13b9dbd81dbd614569e967c30",
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardTestsTab::132": "7573736492e683722241352dc4aca1ca43df92a312467a1572ba0063a7b07d18",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardReferencesTab::136": "55f08f700ea4f5d6bc2a32da605cf89dfb7f539e64707f761ded545c7b4628fd",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardValidationTab::140": "14224444d7c8824fc287955751ffa7bb5992b381ff6a30eb6a5e2d1d3c2e0a68",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TEST_EVIDENCE_FIELDS::145": "6a949884d04dc34ba9a1e4965892e6d36e90a5e3d42bad04572582d294d0beb1",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#BugWorkflowRemediationPanel::202": "b5a3a28da2439ce3fe08e31b1f05add92112b51836ea4cd26fc17302d08149bc",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModalProps::323": "6a59bb78a24e5fb66024c9e519fd3e1a0b76b36bc9c8cb412e42b4336d2a7306",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TaskValidationHierarchySnapshot::333": "8121fe63d9f25d11bb218de149d4c1e52e7f0d7a626bccbfaf5fbadcb7945f05",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ExecutionReportsPanel:ExecutionReportsPanel:2996": "017f73e2b266a403d08ca50ef45ca95208b96b492bb65474ff2ca5c44c154558",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestEvidenceTab:TestEvidenceTab:3198": "f0e045a0acb1c31c4f8862a2c3049eee6747e2d7cba873424017f4feca87f898",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#LinkedSpecItemsSection::3457": "c4fe5b859c0ebb75ec12f44c61a1bda5bb9c56705cd61edf159c7671b94c8d94",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenRecord::3675": "3ec42408394c7dddf9e56a9300c046905e4763ec8922eb8cd01d2cac3be7b0cb",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenMap::3676": "4840bdd31cd48d88a0c6ee7dfb73ec1207738c4b23f4548ea8136899467da6b7",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenByIndicator::3678": "d74d39441e27b31ead05d2a9805082ae368424686e46f47b5497cf8b30ae15da",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationMetricInput::3847": "3de7bfd5cf497bb89df931a42324cb1e154660dec8a301db96d254f83d5d9d0b",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationHistoryMetric::3915": "0a98599cd7fdc1e7708d450f6718460e636cd510c534f49bc859b2fb034fb414",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#Md::4555": "dfd31014fad82b16a551b6dcdb5c6c64a0597c15471aa432b59379a52c18ba38",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#MentionInput::4560": "2e41dba3c221ad8fc036dd66406ff07d798823d1fe5f92226e365a783d18e72c",
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ChoiceBoardRenderer::4625": "f2b47faa2db8d6bca0e889160bdfe083986609262ed16c6f0baeee5f9f41582a"
+      }
+    },
     "frontend/src/components/kanban/KanbanBoard.tsx": {
       "baseline_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
       "candidate_blob": "b88ca315c9b8d4572a35949d6cfbc85f2904f71a",
@@ -249,6 +317,31 @@
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#REJECTED_CARD_TYPE_FILTERS::74": "2a6e7a648f42520bd2e9c9c421589c6322f366de34ab4874342b7552bdaf6537",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KANBAN_COLUMN_LIMIT::75": "df724ccebc086f697d27254cb32daa0b56086b547ce9d752087384d32b255ce5",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CardTypeFiltersByStatus::77": "620b2111cbc53d50cb9f3d6a7c9a7c14bdd5eac9b995bd9eb564e3207b73c2df"
+      }
+    },
+    "frontend/src/components/kanban/PathBRemediationPanel.tsx": {
+      "baseline_blob": "880243c179d6f8da431ec6059afc9d69fe92436b",
+      "candidate_blob": "44cb16f7306b626a8415b99ff3b89605bd4ee20a",
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#Tone::17": "1328cadacabd1b43eb91ad387e3d7d1866991b938bac8b1437066e584d2b7856",
+        "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#TONE_CLASS::19": "dcfe889870a75f812bb2afb030d54f3ac5569215a4d00f6bcc81182f73a2a822",
+        "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#Badge::44": "6d14239a5369236687db50b6549f8c2c7aecb83c683959ad0fa265017ce2f40e",
+        "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathConcept::55": "0533f21002f528d321b00f16743011480896985364aa97cffb02d3ee1279bc54"
+      }
+    },
+    "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
+      "baseline_blob": "55b0bd19d373dee167efb374010887152f3fba62",
+      "candidate_blob": "31d45245b9224c993b1b6d6e934656c5b37cfeb7",
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#STATUS_LABELS_FOR_TEST::354": "6a32520d34aa296c44ffa2dc74657b0271f8a54517b6b68519a0725cb7e7d100"
+      }
+    },
+    "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
+      "baseline_blob": "936941dae8e27885487dfc2a1b44c8855d321b23",
+      "candidate_blob": "a61ea70718b25743a36afa00030ee3cdb2aad895",
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#PATH_B_PREVIEW::39": "a795b83f93edf2f9b331203806ba49131292180b8bedc3faddf2bb74f3ad9ee9",
+        "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#PATH_A_PREVIEW::46": "cfb8e4b05c0c13fc553b56decea34fbe63bed89275b26f391615cf66170019af"
       }
     },
     "frontend/src/components/knowledge/EmptyState.tsx": {
@@ -274,6 +367,16 @@
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#SIDEBAR_MIN::87": "05e5fb5d121e70b6c927893d5fbbe91fea026ef7affd9f77d38b4d5c07252b20",
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#SIDEBAR_MAX::88": "544f525dbddca0f7f1deba9dca6deb7df6afdad54fcdf6374e8eeca2551e6837",
         "ui_components:community:frontend/src/components/knowledge/KnowledgeGraphPage.tsx#GraphVisibilityMismatchState:GraphVisibilityMismatchState:90": "69749bb2a201fcdfecadf31c0cb63db01ed03dfaf899c2f3df9f9bae29f23033"
+      }
+    },
+    "frontend/src/components/layout/AgentsModal.tsx": {
+      "baseline_blob": "c6a62c74b129cbfd1fc9f13c1b8f8acae2a0c09a",
+      "candidate_blob": "0dd2051a91768ed9519c038d28522cadbf8d4da3",
+      "declarations": {
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#McpFormat::24": "f457b9acf097e85627b2698cec773580f0e1ce3762d71a31e3ff06ac6186566b",
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#Tab::25": "65315ccc61c4a17449fc65fcc981a3cf24b756ee70abb083d2dedc5b49f0d94f",
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#MCP_CONSUMERS::27": "05317a00efd024ea88550ab1be23a895d0a9fd3f3e5015ec2090988d14216bcd",
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModalProps::65": "72f0f4d36bdde630c35497775d416f755fb8ed321251a94619d00e87bdbf66c4"
       }
     },
     "frontend/src/components/quality/QualityPanel.tsx": {
@@ -343,6 +446,29 @@
         "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageProps::102": "5f5a0a0d070f33e36b62739cc749e25c7fecd3d134008ba4500b5df614f1273f"
       }
     },
+    "frontend/src/components/specs/SpecModal.tsx": {
+      "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+      "candidate_blob": "da6b66299cd4ee6e1f0c60b2f1ac45f8d848608e",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": "7d53729e2ed416a36ad6ba5e255c36fa29fc31a7407d5c7b2eb052eb76525228",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": "93fd710958d94edbef3d530c0b280931293f9a65dbfa3a9b822927af65b00e43",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ResourceSubTab::201": "bfd67b79724f959d79ad88446b36e018baf6d1b9803687c1b0539388b5dba54b",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ReferenceSubTab::202": "1151cecee363d9eca684af69c3c0132229fe09dacd27669386c76e4929ca4736",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecSnapshotReloadOptions::204": "d0a656c57550919fac8b286ee9e5203c0aa4af9bf373665287e86f0f2b49f694",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_ICON::211": "e94357ef2fd62aa14bf2db155dd5c314cfd4eb2c30485b543100feacf80b37af",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_COLORS::221": "466d3b72ca6ba1223266695b3f2c3b0e1252d60f0e02ee189142aa4876ccc3b9",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#CARD_STATUS_COLORS::231": "159e06a0e128389c593f667a52ba288fbfa2253a43eb7a0bf34058eb0a824d7e",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SPEC_VALIDATION_REQUIRED_CODE::241": "25ec3f29406863ab220d722bc6d892ccde23066b72885ed0a79c9ba088ef589b",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredObjectEntity::262": "157ef3bdd4daed9eb532fbbf368dd73160d0a300558c23f366db5ccc900edc7f",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredCollectionField::270": "6f29639d1ef8bf22f7268408dbfed67c8618fb44551286e3c59e28fc84d2ec9c",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STRUCTURED_ENTITY_BY_FIELD::278": "1c0ba09a5fd205cea30ea75554e6efa1e48c324330f8f46a6d35a4bcab513f88",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291": "d09092d6726bc6f01450e73d8c8731669330a0c2289d7320dcbc55f8656ae758",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#HistoryTab::833": "2586a54a5d731250cc0953ac106619ff977fe693f47a9e71f91055bbecbe1033",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceOptionsDisplay::864": "0fa782bafd045cbfa1dbe89060afea86dd2559ccd9f6fe93914d9175da1f2b87",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceAnswerForm::889": "70ddec38e037cc3567ede6dfd73d284fe6065405257413f6baf20543211f2825",
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#QATab:QATab:962": "613b50b1d046819c91aa6e1fd432c3d32d18dbf7698539fcacc1acb0f661acf7"
+      }
+    },
     "frontend/src/components/specs/SpecValidationPanel.tsx": {
       "baseline_blob": "70c2f2e3c2d62a9dba998917993ad43ffa30bb21",
       "candidate_blob": "57910555d6c3a23311d455829f0038b5bfd8b3b5",
@@ -352,6 +478,20 @@
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#CurrentValidationCardProps::86": "ef1fa059d71278ad77fd7e96c9e90e0c08c69bfd86ad4ffb78a3608fd9461c9b",
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#CurrentValidationCard::94": "58f572e0f133e37bf4bf4fa6eb20a92939cc2a2be0e11b87c3c7fc23dbc68264",
         "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#PolicyCheckPresentation::201": "969f596721b7ee4eec4817f18813560435933b15a9d311233497a4af416210a9"
+      }
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
+      "baseline_blob": "4c3c43675ed0bbe0dc32c79773bbc3208b4944c6",
+      "candidate_blob": "08c5baa6a92db7ad120f1268431cec85e9aa8bfe",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": "13763a4c4b3b9f6a5e430363e10947b0ad041fea0903d99e70c3fdeb616b650d"
+      }
+    },
+    "frontend/src/components/specs/specValidationAvailability.ts": {
+      "baseline_blob": "33c7c82fd0e9d80f79863b6b0d8888a7dea6bf01",
+      "candidate_blob": "e7e7dfcd75dfb3414dc7f0c67d72dbccc6cde86a",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#isSpecValidationAvailable:isSpecValidationAvailable:10": "45cacf1954bb2a6f684c2c38a6d28dd4728993cda24e7fe3ab0d90c06111b10a"
       }
     },
     "frontend/src/components/traceability/LineageGraphModal.tsx": {
@@ -383,6 +523,14 @@
       "candidate_blob": "f2b34c175022cee8a78f5159da5b53eaf304bc9f",
       "declarations": {
         "ui_components:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx#DependencyOverlay::9": "0ad3ffebbfebb8d5c46e1a820258a352dbe5b9db2e544ceef2d614ba64da2248"
+      }
+    },
+    "frontend/src/components/traceability/lineageQueryTypes.ts": {
+      "baseline_blob": "7c859e34a5cc4bdd9e3c90cddd37935eb47d687d",
+      "candidate_blob": "27f000b08ba3eac358dbf49078cfc67909c38b38",
+      "declarations": {
+        "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineageQuery:LineageQuery:1": "de00924f6cd6888486ac9541c46f1a64c1550d276ba8810644af587cb926df60",
+        "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#SourceLineageResponse:SourceLineageResponse:9": "7d1f67b4ca33ff01f00400c7a9ecccd1980f015b9fd59c091d7fde6a64b6f03d"
       }
     },
     "frontend/src/services/api.ts": {

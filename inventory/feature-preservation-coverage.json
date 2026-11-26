@@ -2,8 +2,8 @@
   "total_inventory": 30573,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26168,
-    "MODIFY": 4402,
+    "KEEP": 26244,
+    "MODIFY": 4326,
     "REMOVE": 3
   },
   "surfaces": {
@@ -164239,7 +164239,9 @@
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34": {
       "disposition": "KEEP",
@@ -164249,7 +164251,9 @@
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsState::45": {
       "disposition": "KEEP",
@@ -164259,7 +164263,9 @@
     },
     "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#AgentRow::195": {
       "disposition": "KEEP",
@@ -164275,7 +164281,9 @@
     },
     "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboardProps::235": {
       "disposition": "KEEP",
@@ -164496,11 +164504,15 @@
     },
     "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#DateFilter:DateFilter:21": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#DateFilterProps::5": {
       "disposition": "KEEP",
@@ -165715,11 +165727,15 @@
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditorProps::114": {
       "disposition": "KEEP",
@@ -165855,7 +165871,9 @@
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureCanvasElement::87": {
       "disposition": "KEEP",
@@ -165889,7 +165907,9 @@
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTabProps::62": {
       "disposition": "KEEP",
@@ -165989,7 +166009,9 @@
     },
     "ui_components:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -166162,79 +166184,117 @@
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsFormProps:BoardSettingsFormProps:220": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#DEFAULT_SPEC_RESOURCE_TYPES::178": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#DESIGN_SYSTEM_GATE_MODES:DESIGN_SYSTEM_GATE_MODES:201": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#DesignSystemGateMode:DesignSystemGateMode:202": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#IMPACT_EVIDENCE_MODES:IMPACT_EVIDENCE_MODES:191": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#ImpactEvidenceMode:ImpactEvidenceMode:192": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#LINT_LANGUAGE_OPTIONS::180": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#NumericSettingKey::210": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#QueryTimeoutSetting::94": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SPEC_RESOURCE_OPTIONS::167": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingRow::120": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsSection::63": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsSelect::144": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggle:SettingsToggle:37": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#SettingsToggleProps::29": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#normalizeDesignSystemGateMode:normalizeDesignSystemGateMode:204": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#resolveImpactEvidenceMode:resolveImpactEvidenceMode:194": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/BoardStageContent.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -166336,11 +166396,15 @@
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#DesignSystemPanel:DesignSystemPanel:75": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": {
       "disposition": "KEEP",
@@ -166386,11 +166450,15 @@
     },
     "ui_components:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/codeTraceabilitySettings.ts#<module>::1": {
       "disposition": "KEEP",
@@ -166460,15 +166528,21 @@
     },
     "ui_components:community:frontend/src/components/board/reviewerSeparationSettings.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/reviewerSeparationSettings.ts#REVIEWER_SEPARATION_MODES:REVIEWER_SEPARATION_MODES:3": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/board/reviewerSeparationSettings.ts#normalizeReviewerSeparationMode:normalizeReviewerSeparationMode:9": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/cards/ImpactEvidenceEditor.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -166604,15 +166678,21 @@
     },
     "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#Props::15": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/code-traceability/CardLedgerPanel.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -169094,7 +169174,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#PolicyTargetIcon::114": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#REVISION_PAGE_SIZE::59": {
       "disposition": "KEEP",
@@ -169152,7 +169234,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#RevisionEditorSelection::67": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#Tab::64": {
       "disposition": "KEEP",
@@ -169240,11 +169324,15 @@
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#GUIDELINE_ENTITY_TYPES:GUIDELINE_ENTITY_TYPES:3": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#createGuidelineClientId:createGuidelineClientId:13": {
       "disposition": "KEEP",
@@ -169350,7 +169438,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CONFIDENCE_THRESHOLD:DEFAULT_CONFIDENCE_THRESHOLD:12": {
       "disposition": "KEEP",
@@ -169360,7 +169450,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CUSTOM_METRIC_THRESHOLD:DEFAULT_CUSTOM_METRIC_THRESHOLD:13": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#METRIC_CODE_MAX_LENGTH:METRIC_CODE_MAX_LENGTH:15": {
       "disposition": "KEEP",
@@ -169376,11 +169468,15 @@
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MAX:SEMANTIC_SCORE_MAX:11": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MIN:SEMANTIC_SCORE_MIN:10": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SYSTEM_CONFIDENCE_METRIC:SYSTEM_CONFIDENCE_METRIC:49": {
       "disposition": "KEEP",
@@ -169390,7 +169486,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SemanticMetricDraft:SemanticMetricDraft:27": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SystemConfidenceMetric:SystemConfidenceMetric:40": {
       "disposition": "KEEP",
@@ -169400,7 +169498,9 @@
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#canonicalSemanticMetrics:canonicalSemanticMetrics:188": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#isValidCustomMetricCode:isValidCustomMetricCode:17": {
       "disposition": "KEEP",
@@ -169410,27 +169510,39 @@
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#newSemanticMetricDraft:newSemanticMetricDraft:75": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricDraftToInput:semanticMetricDraftToInput:107": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricToDraft:semanticMetricToDraft:90": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#suggestMetricCode:suggestMetricCode:60": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDraft:validateSemanticMetricDraft:125": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDrafts:validateSemanticMetricDrafts:170": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/ContextualHelpLink.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -169457,8 +169569,10 @@
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#GuidedToursContent::81": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanel:HelpPanel:1818": {
       "disposition": "MODIFY",
@@ -169467,32 +169581,46 @@
       ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#HelpPanelProps::43": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_BASE_URL::16": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_PORT::25": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE::17": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE_KEY::18": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#Section::50": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/HelpPanel.tsx#WEB_URL::26": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -169502,7 +169630,9 @@
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.codeTraceability.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -169512,7 +169642,9 @@
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.deliveryStatus.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -169534,11 +169666,15 @@
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#NestedHelpHarness::8": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.rejectedLifecycle.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -170014,7 +170150,9 @@
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ActivityTab::4537": {
       "disposition": "MODIFY",
@@ -170023,8 +170161,10 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#BugWorkflowRemediationPanel::202": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845": {
       "disposition": "MODIFY",
@@ -170039,24 +170179,34 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModalProps::323": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardReferencesTab::136": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardTestsTab::132": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardValidationTab::140": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ChoiceBoardRenderer::4625": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773": {
       "disposition": "MODIFY",
@@ -170071,20 +170221,28 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ExecutionReportsPanel:ExecutionReportsPanel:2996": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#LinkedSpecItemsSection::3457": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#Md::4555": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#MentionInput::4560": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698": {
       "disposition": "MODIFY",
@@ -170093,28 +170251,40 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenByIndicator::3678": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenMap::3676": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenRecord::3675": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TEST_EVIDENCE_FIELDS::145": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TaskValidationHierarchySnapshot::333": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestEvidenceTab:TestEvidenceTab:3198": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestScenariosSection::3337": {
       "disposition": "MODIFY",
@@ -170123,16 +170293,22 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationHistoryMetric::3915": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationMetricInput::3847": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -170433,27 +170609,39 @@
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#Badge::44": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathBRemediationPanel:PathBRemediationPanel:78": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathConcept::55": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#TONE_CLASS::19": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#Tone::17": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardKnowledgeTab.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -170463,11 +170651,15 @@
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#STATUS_LABELS_FOR_TEST::354": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -170537,15 +170729,21 @@
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#PATH_A_PREVIEW::46": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#PATH_B_PREVIEW::39": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/cardSemanticAnchors.test.ts#<module>::1": {
       "disposition": "KEEP",
@@ -172571,35 +172769,51 @@
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModalProps::65": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#MCP_CONSUMERS::27": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#McpFormat::24": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#PermissionBaseReviewNotice::74": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#Tab::25": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -174930,7 +175144,9 @@
     },
     "ui_components:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/quality/__tests__/QualitySummaryBadges.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -177558,7 +177774,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#CoverageBar::71": {
       "disposition": "KEEP",
@@ -177784,55 +178002,81 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#CARD_STATUS_COLORS::231": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceAnswerForm::889": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceOptionsDisplay::864": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#HistoryTab::833": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#QATab:QATab:962": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ReferenceSubTab::202": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ResourceSubTab::201": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SPEC_VALIDATION_REQUIRED_CODE::241": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_COLORS::221": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STATUS_ICON::211": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STRUCTURED_ENTITY_BY_FIELD::278": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263": {
       "disposition": "MODIFY",
@@ -177841,24 +178085,34 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecSnapshotReloadOptions::204": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredCollectionField::270": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredObjectEntity::262": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -177928,7 +178182,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#CurrentValidationCard::94": {
       "disposition": "KEEP",
@@ -177950,7 +178206,9 @@
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanelProps::59": {
       "disposition": "KEEP",
@@ -178394,15 +178652,21 @@
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -178424,7 +178688,9 @@
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModalQaAnswer.test.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -178818,11 +179084,15 @@
     },
     "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#isSpecValidationAvailable:isSpecValidationAvailable:10": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/useSpecCollectionEditor.ts#<module>::1": {
       "disposition": "KEEP",
@@ -179113,7 +179383,9 @@
     },
     "ui_components:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/LineagePathsPanel.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -179195,19 +179467,27 @@
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineagePathStep:LineagePathStep:4": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineageQuery:LineageQuery:1": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#SourceLineageResponse:SourceLineageResponse:9": {
-      "disposition": "MODIFY",
-      "evidence": []
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/traceability/lineageStatusStyle.ts#<module>::1": {
       "disposition": "KEEP",
@@ -180810,7 +181090,9 @@
     },
     "ui_components:community:frontend/src/services/api.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/services/api.ts#ActivityLogEntry:ActivityLogEntry:371": {
       "disposition": "KEEP",
@@ -182626,7 +182908,9 @@
     },
     "ui_components:community:frontend/src/types/index.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/index.ts#Agent:Agent:2695": {
       "disposition": "KEEP",
@@ -184448,7 +184732,9 @@
     },
     "ui_components:community:frontend/src/types/index.ts#RequirementLintPreflight:RequirementLintPreflight:994": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/index.ts#RequirementLintSubmissionFence:RequirementLintSubmissionFence:988": {
       "disposition": "KEEP",
@@ -185250,7 +185536,9 @@
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#AdoptGuidelineRevisionRequest:AdoptGuidelineRevisionRequest:818": {
       "disposition": "KEEP",
@@ -185266,7 +185554,9 @@
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#CreateGuidelineRevisionRequest:CreateGuidelineRevisionRequest:682": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#CreateGuidelineRevisionResponse:CreateGuidelineRevisionResponse:693": {
       "disposition": "KEEP",
@@ -185456,7 +185746,9 @@
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetric:GuidelineMetric:136": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricAssessmentResult:GuidelineMetricAssessmentResult:140": {
       "disposition": "KEEP",
@@ -185472,7 +185764,9 @@
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricInput:GuidelineMetricInput:125": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricThresholdOverrides:GuidelineMetricThresholdOverrides:138": {
       "disposition": "KEEP",
@@ -185662,7 +185956,9 @@
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#PreviewGuidelineImpactRequest:PreviewGuidelineImpactRequest:722": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-remaining-ui-declaration-qualification.json"
+      ]
     },
     "ui_components:community:frontend/src/types/policy-governance.ts#RedactedPolicyComplianceTransitionDecision:RedactedPolicyComplianceTransitionDecision:100": {
       "disposition": "KEEP",

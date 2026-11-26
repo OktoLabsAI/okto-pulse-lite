@@ -1,0 +1,1500 @@
+{
+  "scope": "Remaining pinned UI declarations, compared against the exact Community tag and tied to tests for the changed behavior.",
+  "community_baseline_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "source_commit": "d6d76282f042c5de6ca3c84864c7d2acb19ded47",
+  "typescript": "5.6.3",
+  "unchanged_declarations": {
+    "reclassified": "KEEP",
+    "count": 76,
+    "verified_with": "scripts/verify_lite_ui_declarations.mjs",
+    "canonical_witness": "inventory/r5-ui-declaration-source-evidence.json",
+    "canonical_witness_declarations": 851
+  },
+  "typecheck": {
+    "command": "node node_modules/typescript/bin/tsc --project tsconfig.json --noEmit --incremental false",
+    "exit": 0,
+    "log": {
+      "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/typescript-noemit.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "frontend_runs": {
+    "component_families": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/frontend-junit.xml",
+        "sha256": "3d6b50df9d3cecc7b33ed8ce2f6ffbb90c8e8807d58a0dc0ac5968f574283c0b"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/frontend-vitest.log",
+        "sha256": "9ff9792625b813891e720958a752b7a1d80856c37113d5903aaca01ad2e3ae66"
+      },
+      "file_count": 148,
+      "outcomes": {
+        "passed": 1769
+      }
+    },
+    "services": {
+      "junit": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/frontend-services-junit.xml",
+        "sha256": "ff01fbf9e5528904560f357a16b8e9f924fbe88d47a625c397af19b6d8627df8"
+      },
+      "log": {
+        "path": "D:/tmp/r5-igr/remaining-ui-and-runtime-d6d7/frontend-services-vitest.log",
+        "sha256": "77c71ca4f3675cefb77d0bb50d298c493b39409622b4a4873bed63015bf41830"
+      },
+      "file_count": 35,
+      "outcomes": {
+        "passed": 181
+      }
+    }
+  },
+  "reviewed_files": {
+    "frontend/src/components/analytics/AnalyticsPage.tsx": {
+      "baseline_blob": "2311ca055f657732edcdb5309cbd2a1d3fda64f7",
+      "candidate_blob": "4183b6f3e7e7248fe09e1db571b509d2e94209b4",
+      "authority": "K01/A60/A62",
+      "reviewed_delta": "Allow the header filters to wrap and keep both date inputs and export within the Analytics viewport. Expose distinct accessible names. The dashboard selection, URL range and native CSV transport remain reachable in the paired installed browser.",
+      "runtime_cases": {
+        "frontend/src/components/analytics/overviewSprintRetirement.test.tsx": 4
+      },
+      "prior_evidence": [
+        "r5-analytics-date-layout-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "dca465d894e778f108e54fff538e1fbba810344ce4cd314571eaa7fceb6d4479",
+          "candidate_sha256": [
+            "5c66c809ea9ee41535c26872ad9e671783ee0cc4ee393fb2ec2201c3075128b6"
+          ]
+        },
+        "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsPage:AnalyticsPage:205": {
+          "status": "changed",
+          "symbol": "AnalyticsPage",
+          "baseline_line": 205,
+          "candidate_lines": [
+            205
+          ],
+          "baseline_sha256": "e1a6e8318f890a529ce5faf52b9a6bfbe4fc6d464f1ae40df6d6044bed72af05",
+          "candidate_sha256": [
+            "fa83c174b1dadf39fd5084f1b1429ec0ade4ff7ffaaea918deafa43f55446211"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/analytics/BoardDashboard.tsx": {
+      "baseline_blob": "22075003733aa443a01001339c0cc3ec4cd8485e",
+      "candidate_blob": "3c81b5ea272027a7e6a920f3e494bf8586bb0691",
+      "authority": "M05/A1-05",
+      "reviewed_delta": "Add recorded Board scope progress under the existing delivery sections using the board identifier. Defer the scope request until the disclosure opens and preserve the existing Analytics panel order.",
+      "runtime_cases": {
+        "frontend/src/components/analytics/boardDashboardInitiativesIntegration.test.tsx": 2,
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": 3
+      },
+      "prior_evidence": [
+        "r5-board-scope-progress-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "80dc9d931cdc6f90d83b920fe425ed90b3a783b32a071ea4eecdb396eaa50d58",
+          "candidate_sha256": [
+            "899208b8568e3fb9128fedb6a317ce5934dc632fc8c2e68e39f15634f4e42248"
+          ]
+        },
+        "ui_components:community:frontend/src/components/analytics/BoardDashboard.tsx#BoardDashboard:BoardDashboard:365": {
+          "status": "changed",
+          "symbol": "BoardDashboard",
+          "baseline_line": 365,
+          "candidate_lines": [
+            366
+          ],
+          "baseline_sha256": "fbaca2a63a1a84ae95ee28c1002b382f38057d0787a53fa63dd45e3337621f08",
+          "candidate_sha256": [
+            "464f98824609d7d6b60c8683056f9fce70d31d6dd8ca5b2a84f067cef67abb11"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/analytics/DateFilter.tsx": {
+      "baseline_blob": "540560f079c8154e8bbdf23beb471de0c7e0e989",
+      "candidate_blob": "847850afbf125c884a70fb4ee9698c3a87025ad2",
+      "authority": "K01/A60/A62",
+      "reviewed_delta": "Allow the header filters to wrap and keep both date inputs and export within the Analytics viewport. Expose distinct accessible names. The dashboard selection, URL range and native CSV transport remain reachable in the paired installed browser.",
+      "runtime_cases": {
+        "frontend/src/components/analytics/overviewSprintRetirement.test.tsx": 4
+      },
+      "prior_evidence": [
+        "r5-analytics-date-layout-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "cb72afca82c33ee497a2a67100d5af3de70df85525c789435e6aee50414625e5",
+          "candidate_sha256": [
+            "dd12bec5cc2a78f8a2904af91230851e8533ff31eef9a8d4cc500097f6bbed19"
+          ]
+        },
+        "ui_components:community:frontend/src/components/analytics/DateFilter.tsx#DateFilter:DateFilter:21": {
+          "status": "changed",
+          "symbol": "DateFilter",
+          "baseline_line": 21,
+          "candidate_lines": [
+            21
+          ],
+          "baseline_sha256": "46fbbfe54f40de27c10efb9e97d98cb794dcbce7a45bbf3c50d27513eec21255",
+          "candidate_sha256": [
+            "bed429afc3e6484326c524553a0654a8f5be3f262e16f2d9368fbe50c162d8a2"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
+      "baseline_blob": "d15e1d19b2652331b2619b03e907b589275a3bfc",
+      "candidate_blob": "f9d95551be2272351b8dc43866065a89d4068fe5",
+      "authority": "A1-10",
+      "reviewed_delta": "Add sandboxed Mermaid preview, labeled source editing and keyboard fullscreen exit. Keep raw and native diagram editing, geometry, read-only mode and legacy payload support.",
+      "runtime_cases": {
+        "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": 16
+      },
+      "prior_evidence": [
+        "r5-architecture-contract-preservation.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "c1992b7cde95a7f134d5ee6f9b8d9dc46e047517db4b8a2bf56b0f83db893d44",
+          "candidate_sha256": [
+            "ddf9e5842dd853ca06cf8fe154717cf7e3e30945ef0ea3a937438c1cccba785e"
+          ]
+        },
+        "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432": {
+          "status": "changed",
+          "symbol": "ArchitectureDiagramEditor",
+          "baseline_line": 432,
+          "candidate_lines": [
+            434
+          ],
+          "baseline_sha256": "8f7825f8331a6fd7f495b32315a5659ca4bd16fff6b18ea15f2db90afe5ec404",
+          "candidate_sha256": [
+            "e5d3c33f2c4f551249469e61e6b58435ed08785b6c4669dba13f9541b350fc65"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/architecture/ArchitectureTab.tsx": {
+      "baseline_blob": "a2e2d692c4aa25a6a750187a5363fb859451c986",
+      "candidate_blob": "c7008201451ff3cace30ac6388988d2adbe9ce90",
+      "authority": "A1-10",
+      "reviewed_delta": "Default new architectural diagrams to Mermaid, store editable source, and keep the native canvas and its component editor. Preserve the existing design metadata and revision operations.",
+      "runtime_cases": {
+        "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": 31,
+        "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": 16
+      },
+      "prior_evidence": [
+        "r5-architecture-contract-preservation.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "e54ca07a5d2c57dfd102d9b934738f9100ef4c30b3e6bcbaef96c4b01aeb1558",
+          "candidate_sha256": [
+            "b213a272cfcd9c2a6f1c978b3f05186619de5c7ece80b0f98131af063ebbfbd0"
+          ]
+        },
+        "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654": {
+          "status": "changed",
+          "symbol": "ArchitectureTab",
+          "baseline_line": 654,
+          "candidate_lines": [
+            661
+          ],
+          "baseline_sha256": "954478cd2fc57b52f69185e576c5a91e0724fa9dfb0a44ca6ebad40de4787dec",
+          "candidate_sha256": [
+            "eaf554d1853f488a405ada27a25184a7ccbd9d8a8b98b121517fda6a12806c4a"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
+      "baseline_blob": "7ebc8c7c46ad6597968c7a1cea3fec83313e166f",
+      "candidate_blob": "438f23ac11068034f5c56660df2aeda5f657ab45",
+      "authority": "A1-10",
+      "reviewed_delta": "Add sandboxed Mermaid preview, labeled source editing and keyboard fullscreen exit. Keep raw and native diagram editing, geometry, read-only mode and legacy payload support.",
+      "runtime_cases": {
+        "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": 16
+      },
+      "prior_evidence": [
+        "r5-architecture-contract-preservation.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "72690eee2a3b6b39281082e8f85d47ed7cd2f8c3fc2613365d320e2d3c90927f",
+          "candidate_sha256": [
+            "4a07a1f09d2b66cca39b5c2bb0200bfe45f2d6c5b10448141fb99e98e7eb618c"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/board/BoardSettingsForm.tsx": {
+      "baseline_blob": "d5df7b8e99cd330f8f740310a8b4f2d189992146",
+      "candidate_blob": "96f9962be4cbd0bb3911c80721ce3ff85c17f79a",
+      "authority": "M03/M05/M08/R01/R02/A1-06",
+      "reviewed_delta": "Remove the dedicated Q&A self-answering switch and represent historical reviewer enforce as an advisory warning. Keep the native threshold fields, saved policy modes, global default versioning and dirty-form controls. Align the delivery help with current-scope completion.",
+      "runtime_cases": {
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": 39,
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": 43
+      },
+      "prior_evidence": [
+        "r5-board-settings-runtime-verification.json",
+        "r5-board-qa-policy-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "f285a7aac48bbc43af7089bcc3c29e9ecd165e53f1c3150df44e1783240781bf",
+          "candidate_sha256": [
+            "b6037024f66ca95fd3aaf306a7b2856ede618f1a8d371e2bd9606b77486f465b"
+          ]
+        },
+        "ui_components:community:frontend/src/components/board/BoardSettingsForm.tsx#BoardSettingsForm:BoardSettingsForm:231": {
+          "status": "changed",
+          "symbol": "BoardSettingsForm",
+          "baseline_line": 231,
+          "candidate_lines": [
+            230
+          ],
+          "baseline_sha256": "0fdf89c2663a68df83d31cc55d6e04516e007ea979ac5e6a9a32f86e541da37d",
+          "candidate_sha256": [
+            "531020a9a93770fcac8604243f64be151df2a6f0634281c7fa64e21925eff784"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/board/DesignSystemPanel.tsx": {
+      "baseline_blob": "60d4610df284200c9e6ddc9ccc759f75f2213da0",
+      "candidate_blob": "09efbc8cfebb9e867ce353cdbe6dd55d92e605c5",
+      "authority": "A1-14",
+      "reviewed_delta": "Read a single-field legacy prose payload as prose. Preserve structured tokens and rules when a revision has prose alongside other keys.",
+      "runtime_cases": {
+        "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": 20,
+        "frontend/src/services/api.designSystems.test.tsx": 7
+      },
+      "prior_evidence": [
+        "r5-design-system-transport-parity.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "16c5a194b6e07426f26824b81beb104d481c1a6c418704dd421b1d080375e3cf",
+          "candidate_sha256": [
+            "cfc307022c2af32528b8ec1bb4b336ae6c8e7a15e77bcafd02cad45c70e5ea14"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": {
+      "baseline_blob": "8aed6d655450ee68ea15075b8e5a7b2997d6af17",
+      "candidate_blob": "c9966ea05cbf213d192709ac0f01160c57b032d6",
+      "authority": "M03/M08/R02",
+      "reviewed_delta": "Remove the dedicated Q&A self-answering switch and represent historical reviewer enforce as an advisory warning. Keep the native threshold fields, saved policy modes, global default versioning and dirty-form controls. Align the delivery help with current-scope completion.",
+      "runtime_cases": {
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": 39,
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": 43
+      },
+      "prior_evidence": [
+        "r5-board-settings-runtime-verification.json",
+        "r5-board-qa-policy-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "d8ad5043c24231459ba82afa84fa4dddbf0995f263c62a459965ad516dad1935",
+          "candidate_sha256": [
+            "9d3c33881de7ba2cb85532d34fdb0b4e608f94412cbfc1b79bc6fa2b04fcd1a9"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": {
+      "baseline_blob": "8499d9e2e2c1e5875768e74320a5ddca717e9235",
+      "candidate_blob": "9fc70fddacb5194cb980747fa3d45dd82f20519b",
+      "authority": "A1-14",
+      "reviewed_delta": "Read a single-field legacy prose payload as prose. Preserve structured tokens and rules when a revision has prose alongside other keys.",
+      "runtime_cases": {
+        "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": 20,
+        "frontend/src/services/api.designSystems.test.tsx": 7
+      },
+      "prior_evidence": [
+        "r5-design-system-transport-parity.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "bb2b589262d958fbb08f991ee7e22901cf0eb8b562edb94147d08e184626ab20",
+          "candidate_sha256": [
+            "53173d8289a57e363c62f4c856bbd2e26e0eec9f8acf7dc4aaf7478b08c33ef6"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/board/reviewerSeparationSettings.ts": {
+      "baseline_blob": "7256399e23e899ecbcd7fc0c76d56e82457c5a5c",
+      "candidate_blob": "e8af5e3b0b8d0f95da914ccfb85a24d659415911",
+      "authority": "M08/R02",
+      "reviewed_delta": "Remove the dedicated Q&A self-answering switch and represent historical reviewer enforce as an advisory warning. Keep the native threshold fields, saved policy modes, global default versioning and dirty-form controls. Align the delivery help with current-scope completion.",
+      "runtime_cases": {
+        "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": 39,
+        "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": 43
+      },
+      "prior_evidence": [
+        "r5-board-settings-runtime-verification.json",
+        "r5-board-qa-policy-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/board/reviewerSeparationSettings.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "5d0c27fb0aed5711873a97500161cc4cca469fd430cac3e90a54ff96fc231901",
+          "candidate_sha256": [
+            "d98d6e29633ce5e4e7ac73c25e66458de2a501ecd2dbf46453006cf9cb1844f4"
+          ]
+        },
+        "ui_components:community:frontend/src/components/board/reviewerSeparationSettings.ts#REVIEWER_SEPARATION_MODES:REVIEWER_SEPARATION_MODES:3": {
+          "status": "changed",
+          "symbol": "REVIEWER_SEPARATION_MODES",
+          "baseline_line": 3,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "1095136a8e400b54613a6abced792f4299962d82129d6d6233c1b51043683dd9",
+          "candidate_sha256": [
+            "d90447700788d470591ffca644a10ef14c102fe2f65f16e6abe3a8c489d1f03d"
+          ]
+        },
+        "ui_components:community:frontend/src/components/board/reviewerSeparationSettings.ts#normalizeReviewerSeparationMode:normalizeReviewerSeparationMode:9": {
+          "status": "changed",
+          "symbol": "normalizeReviewerSeparationMode",
+          "baseline_line": 9,
+          "candidate_lines": [
+            3
+          ],
+          "baseline_sha256": "86ab789a027a9fc8b9fd3369cd8af8c076e9d3b4565b3e068556aed8ff1cce8f",
+          "candidate_sha256": [
+            "a4a4a6e20da38190d1a5aa487eb9fff850fe3832f531d874e0b4e18964c92485"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx": {
+      "baseline_blob": "25963f5c2f461e01c64b098ac26388b1f772dbc1",
+      "candidate_blob": "eb47bba64ac1411ccb382b0e2b2cf92d5ae6cd82",
+      "authority": "M05/M08/R05",
+      "reviewed_delta": "Offer the native transition from recorded progress, retain validation history and Card context, and use the governing Board and revision for displayed completion blockers. Preserve attachments, references, scenario and evidence reads.",
+      "runtime_cases": {
+        "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx": 34,
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": 94,
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": 3
+      },
+      "prior_evidence": [
+        "r5-native-scenario-scope-progress-verification.json",
+        "r5-visible-scope-progress-gate-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "7f7e5561d26df06d0580b932f09a63ff9bacea7238db88631a71a07d1aebe724",
+          "candidate_sha256": [
+            "315a62d81b015af4a1a5948de76e45e9bb18035583a1f9c6e12b4ce6d43d9da8"
+          ]
+        },
+        "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#CardDeliveryDoDPanel:CardDeliveryDoDPanel:31": {
+          "status": "changed",
+          "symbol": "CardDeliveryDoDPanel",
+          "baseline_line": 31,
+          "candidate_lines": [
+            34
+          ],
+          "baseline_sha256": "ba2bae674c1492872b5b4e9e663d1f92d3ff2c42e091d7c81a283fbfa4dc17ca",
+          "candidate_sha256": [
+            "286076c1bcbfcc4495e09e1d06bde085dc26038bef50351258fc9e9765a1b55f"
+          ]
+        },
+        "ui_components:community:frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx#Props::15": {
+          "status": "changed",
+          "symbol": "Props",
+          "baseline_line": 15,
+          "candidate_lines": [
+            15
+          ],
+          "baseline_sha256": "1a1005a143d5912db3d02953e9aa7c79dcf2a2dd8f51e97b6759089aa84cb3c2",
+          "candidate_sha256": [
+            "6541cfb9fe884d2075cac67fc4d850a30c9c404a655ae02e655a4015d00709b3"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
+      "baseline_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
+      "candidate_blob": "4b891b782dfc7e770a67ee64e041497439b39135",
+      "authority": "A1-13",
+      "reviewed_delta": "Remove custom metric authoring drafts, target picker, metric authoring request field and proposed threshold overrides. Keep the original metric read fields, historical definitions and fixed Confidence, and preserve the ordinary revision, import and impact flows.",
+      "runtime_cases": {
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": 30,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": 14,
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": 7,
+        "frontend/src/services/policy-governance-api.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-guideline-resource-scope-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#PolicyTargetIcon::114": {
+          "status": "missing",
+          "symbol": "PolicyTargetIcon",
+          "baseline_line": 114,
+          "candidate_lines": [],
+          "baseline_sha256": "6a75525a782e829ad8c603c9f7ff22d86af0a8e92e072fd56454d0d42fe5ca37",
+          "candidate_sha256": []
+        }
+      }
+    },
+    "frontend/src/components/guidelines/GuidelinesPanel.tsx": {
+      "baseline_blob": "1c3ec1411225a3536cf3bf871cb67f8c2256c86e",
+      "candidate_blob": "d5e7ccde7f54bf068c556b0cf3c1a3e08a18baea",
+      "authority": "A1-13/K01/A60/A62",
+      "reviewed_delta": "Remove custom metric authoring drafts, target picker, metric authoring request field and proposed threshold overrides. Keep the original metric read fields, historical definitions and fixed Confidence, and preserve the ordinary revision, import and impact flows.",
+      "runtime_cases": {
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": 30,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": 14,
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": 7,
+        "frontend/src/services/policy-governance-api.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-guideline-resource-scope-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/guidelines/GuidelinesPanel.tsx#RevisionEditorSelection::67": {
+          "status": "changed",
+          "symbol": "RevisionEditorSelection",
+          "baseline_line": 67,
+          "candidate_lines": [
+            67
+          ],
+          "baseline_sha256": "9f8e950c44a6f62aa738baa0bf8b1dd00a17f95ba52a1cb89be8c8e5de8697a3",
+          "candidate_sha256": [
+            "83fbe441d5db2036610adc949d0fabe53b412969de9f0b28c975d70afdb0e689"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/guidelines/guidelineEditorShared.ts": {
+      "baseline_blob": "c8ca45f84fcc18ff6efa20bef37235961e47b523",
+      "candidate_blob": "956a633367a2911950d4a129894de6cd2bb93335",
+      "authority": "A1-13",
+      "reviewed_delta": "Remove custom metric authoring drafts, target picker, metric authoring request field and proposed threshold overrides. Keep the original metric read fields, historical definitions and fixed Confidence, and preserve the ordinary revision, import and impact flows.",
+      "runtime_cases": {
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": 30,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": 14,
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": 7,
+        "frontend/src/services/policy-governance-api.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-guideline-resource-scope-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "dcc4043832bd29fafed59abe7545d501792ebdde652f2052a9067531ffdb573a",
+          "candidate_sha256": [
+            "2eed70888004212ba00c395368b601034389c02bf92f83b354d6583c0d616edd"
+          ]
+        },
+        "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#GUIDELINE_ENTITY_TYPES:GUIDELINE_ENTITY_TYPES:3": {
+          "status": "missing",
+          "symbol": "GUIDELINE_ENTITY_TYPES",
+          "baseline_line": 3,
+          "candidate_lines": [],
+          "baseline_sha256": "b5e1fdc082db8e99b566ca5029ca5224369c7aa74f38bd8b036b476499b3a2ab",
+          "candidate_sha256": []
+        }
+      }
+    },
+    "frontend/src/components/guidelines/semanticMetricEditorModel.ts": {
+      "baseline_blob": "0034c51706a164257426870c0e3b8afd0d21dd1f",
+      "candidate_blob": "38a3684ac90e0e1b167d548b58c66906d8ff2368",
+      "authority": "A1-13",
+      "reviewed_delta": "Remove custom metric authoring drafts, target picker, metric authoring request field and proposed threshold overrides. Keep the original metric read fields, historical definitions and fixed Confidence, and preserve the ordinary revision, import and impact flows.",
+      "runtime_cases": {
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": 30,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": 14,
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": 7,
+        "frontend/src/services/policy-governance-api.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-guideline-resource-scope-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "4ed826d9d2caedd0b5311b3ce84ad36eb9e831cec731503544452846f958d7b1",
+          "candidate_sha256": [
+            "5aaba932fce29430f73e8e4a7726cf6d69259a2a56978be812ef20a06c30fa46"
+          ]
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#DEFAULT_CUSTOM_METRIC_THRESHOLD:DEFAULT_CUSTOM_METRIC_THRESHOLD:13": {
+          "status": "missing",
+          "symbol": "DEFAULT_CUSTOM_METRIC_THRESHOLD",
+          "baseline_line": 13,
+          "candidate_lines": [],
+          "baseline_sha256": "f5a2f7a727325258d524977cc5c24353e8d5ffbd8d0c76ab9110410e7dc33c7a",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MAX:SEMANTIC_SCORE_MAX:11": {
+          "status": "missing",
+          "symbol": "SEMANTIC_SCORE_MAX",
+          "baseline_line": 11,
+          "candidate_lines": [],
+          "baseline_sha256": "04657d7ecb70698a8d7180c852c22f02ed82696fdfff8e584b14cc69aa9474f1",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SEMANTIC_SCORE_MIN:SEMANTIC_SCORE_MIN:10": {
+          "status": "missing",
+          "symbol": "SEMANTIC_SCORE_MIN",
+          "baseline_line": 10,
+          "candidate_lines": [],
+          "baseline_sha256": "9e78e695dd56fbd75255ce66a68069d97860188d00dcfeaa2e00be27c5ec1244",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#SemanticMetricDraft:SemanticMetricDraft:27": {
+          "status": "missing",
+          "symbol": "SemanticMetricDraft",
+          "baseline_line": 27,
+          "candidate_lines": [],
+          "baseline_sha256": "3bc88a422a5af31553b1078064ca508cababac19b88a823d8e66157decd6db51",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#canonicalSemanticMetrics:canonicalSemanticMetrics:188": {
+          "status": "missing",
+          "symbol": "canonicalSemanticMetrics",
+          "baseline_line": 188,
+          "candidate_lines": [],
+          "baseline_sha256": "3da2c1cf9525b3eb3591ff32de5cd0e1939a147756b9528a7a82c845b125ab89",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#newSemanticMetricDraft:newSemanticMetricDraft:75": {
+          "status": "missing",
+          "symbol": "newSemanticMetricDraft",
+          "baseline_line": 75,
+          "candidate_lines": [],
+          "baseline_sha256": "f61206e070af1bce0fe98b2c6ca2394b531848b9e37dd889b8aefaf6d61db1b3",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricDraftToInput:semanticMetricDraftToInput:107": {
+          "status": "missing",
+          "symbol": "semanticMetricDraftToInput",
+          "baseline_line": 107,
+          "candidate_lines": [],
+          "baseline_sha256": "fa59c9d31aa06ddb76fed5d55f64395e6310cf5cc606bdc5ff107d72d7c3cfce",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricToDraft:semanticMetricToDraft:90": {
+          "status": "missing",
+          "symbol": "semanticMetricToDraft",
+          "baseline_line": 90,
+          "candidate_lines": [],
+          "baseline_sha256": "06f610586ed87b808ee6e173965c43a5896b1c1323e67999d9d59784fdd082ca",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#suggestMetricCode:suggestMetricCode:60": {
+          "status": "missing",
+          "symbol": "suggestMetricCode",
+          "baseline_line": 60,
+          "candidate_lines": [],
+          "baseline_sha256": "a204a11d3a30e4e8935a0c3dd8d2930150f7d5a794618fe8ab74beaf3c4beaf1",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDraft:validateSemanticMetricDraft:125": {
+          "status": "missing",
+          "symbol": "validateSemanticMetricDraft",
+          "baseline_line": 125,
+          "candidate_lines": [],
+          "baseline_sha256": "2ce2b2cf9cc2382b23d68acf938e5e1cdd8688b6b5f549b299f54de08ee71776",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDrafts:validateSemanticMetricDrafts:170": {
+          "status": "missing",
+          "symbol": "validateSemanticMetricDrafts",
+          "baseline_line": 170,
+          "candidate_lines": [],
+          "baseline_sha256": "7da57066b871d8b227b13a41b50a2375d100cf3662e7337704365aee3b01e715",
+          "candidate_sha256": []
+        }
+      }
+    },
+    "frontend/src/components/help/HelpPanel.tsx": {
+      "baseline_blob": "ed907ad643468517680c8659579988169407c2fc",
+      "candidate_blob": "62dd80ace43788f9afebe29036d561f4945b068c",
+      "authority": "M13/M14/R04/A1-13",
+      "reviewed_delta": "Guide operators to the reveal-once local credential instead of a hardcoded key example. Document Review and Approved assessment, existing Checklist execution, and read-only Guideline metric history. Preserve the guided help and active operations topics.",
+      "runtime_cases": {
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": 2,
+        "frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": 3,
+        "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": 4
+      },
+      "prior_evidence": [
+        "lite-help-wheel-verification.json",
+        "r5-lite-credential-surface-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/help/HelpPanel.tsx#MCP_URL_EXAMPLE_KEY::18": {
+          "status": "missing",
+          "symbol": "MCP_URL_EXAMPLE_KEY",
+          "baseline_line": 18,
+          "candidate_lines": [],
+          "baseline_sha256": "0b5aa2f1ed8d2b896713361bc18254cae8fb28db2d318e96ef01cd3ed4137720",
+          "candidate_sha256": []
+        }
+      }
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": {
+      "baseline_blob": "8d7ffbcf6ad8fef40802be254338b40c4a0d6a42",
+      "candidate_blob": "21888a3d7f94bf7daeaea6d43131d6606b7c8e38",
+      "authority": "M03/M08/M13/A1-06",
+      "reviewed_delta": "Guide operators to the reveal-once local credential instead of a hardcoded key example. Document Review and Approved assessment, existing Checklist execution, and read-only Guideline metric history. Preserve the guided help and active operations topics.",
+      "runtime_cases": {
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": 2,
+        "frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": 3,
+        "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": 4
+      },
+      "prior_evidence": [
+        "lite-help-wheel-verification.json",
+        "r5-lite-credential-surface-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "bace53f0d16e0fae6930127c65ce17eae7a32e31de07bcd35db6c630e8874494",
+          "candidate_sha256": [
+            "9203de1de3a095e795f440a23819fdb86391c8b4651e51cf00853de6ee36a6c2"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": {
+      "baseline_blob": "9aa26a40eb621af926bc9efbc3a2b258ed2a5e4a",
+      "candidate_blob": "a5326cba51d18f9217f707b20edae0f271ff31e6",
+      "authority": "M14/R04",
+      "reviewed_delta": "Guide operators to the reveal-once local credential instead of a hardcoded key example. Document Review and Approved assessment, existing Checklist execution, and read-only Guideline metric history. Preserve the guided help and active operations topics.",
+      "runtime_cases": {
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": 2,
+        "frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": 3,
+        "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": 4
+      },
+      "prior_evidence": [
+        "lite-help-wheel-verification.json",
+        "r5-lite-credential-surface-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "bfa40deacce33836a3528b2354a8e21dfe1b2753d0bdfb2c32be363e82c3fbb3",
+          "candidate_sha256": [
+            "126544944ebaaaf3645e34d364fecd2b33613cd748a183bf5c43a16961287c07"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
+      "baseline_blob": "9cec12228f4776049eacddc71071414d3d4bab5b",
+      "candidate_blob": "eace7fc40e5ce21783aac0f155e3d9535ef8ac36",
+      "authority": "M14/R04/A1-13",
+      "reviewed_delta": "Guide operators to the reveal-once local credential instead of a hardcoded key example. Document Review and Approved assessment, existing Checklist execution, and read-only Guideline metric history. Preserve the guided help and active operations topics.",
+      "runtime_cases": {
+        "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": 2,
+        "frontend/src/components/help/__tests__/HelpPanel.guidedTours.test.tsx": 3,
+        "frontend/src/components/help/__tests__/HelpPanel.ambiguityAssessment.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx": 1,
+        "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": 4
+      },
+      "prior_evidence": [
+        "lite-help-wheel-verification.json",
+        "r5-lite-credential-surface-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "7ad77890c54e584ca5eb49637c124c3d596de02af6770ba7dcd80d217a6ccd09",
+          "candidate_sha256": [
+            "8e80135bdaf884ded9d3212aff430faac692711e83292cbcac0febc570c23908"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/kanban/CardModal.tsx": {
+      "baseline_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
+      "candidate_blob": "7bec41959222c6f13b9dbd81dbd614569e967c30",
+      "authority": "M02/M05/M07/M08/R02/R05/R08/K17/A1-05/A16",
+      "reviewed_delta": "Offer the native transition from recorded progress, retain validation history and Card context, and use the governing Board and revision for displayed completion blockers. Preserve attachments, references, scenario and evidence reads.",
+      "runtime_cases": {
+        "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx": 34,
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": 94,
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": 3
+      },
+      "prior_evidence": [
+        "r5-native-scenario-scope-progress-verification.json",
+        "r5-visible-scope-progress-gate-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "b6cacefdfd64ce1d61d53d97e189e3d21f3de2766cc5f880e344e305afd0cfec",
+          "candidate_sha256": [
+            "400a53b7eb3072de086a55b58829c42cf23db130960b4a892e383de792c1822f"
+          ]
+        },
+        "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970": {
+          "status": "changed",
+          "symbol": "ValidationsTab",
+          "baseline_line": 3970,
+          "candidate_lines": [
+            4020
+          ],
+          "baseline_sha256": "ce5bf1a7285f00d631026879649784941bd9c72725ae4075e6bf7c10579f281a",
+          "candidate_sha256": [
+            "39dbaed883b51e22f85d0a3e09ec942406e7ca86fee536ed153f08e2c168d01d"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/kanban/PathBRemediationPanel.tsx": {
+      "baseline_blob": "880243c179d6f8da431ec6059afc9d69fe92436b",
+      "candidate_blob": "44cb16f7306b626a8415b99ff3b89605bd4ee20a",
+      "authority": "M02/M07/R08/K17",
+      "reviewed_delta": "Confirm coverage for the selected governing Amendment revision, linked Test Card and pending scenario only. Keep the regression and Amendment paths, read-only coverage states, stale-state refresh and separately gated actions.",
+      "runtime_cases": {
+        "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": 13,
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": 94
+      },
+      "prior_evidence": [
+        "r5-amendment-coverage-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "b88b34bed6858ec7df0a4efce13e3632a4beb3e93881ac78a5d980d607718437",
+          "candidate_sha256": [
+            "c9008458d6235a1dd88520b43fdbb490d7a4d5350624a2b3d3f392432b1099af"
+          ]
+        },
+        "ui_components:community:frontend/src/components/kanban/PathBRemediationPanel.tsx#PathBRemediationPanel:PathBRemediationPanel:78": {
+          "status": "changed",
+          "symbol": "PathBRemediationPanel",
+          "baseline_line": 78,
+          "candidate_lines": [
+            77
+          ],
+          "baseline_sha256": "c2d58296f36ea7d7d5330c0f19f51ba4baa988d2913ed03d22f065f2a8b04b30",
+          "candidate_sha256": [
+            "89c7e656a51646891ad19ca23fe493d0c2c6e15d20c277fc3123a38a63d68b4b"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
+      "baseline_blob": "55b0bd19d373dee167efb374010887152f3fba62",
+      "candidate_blob": "31d45245b9224c993b1b6d6e934656c5b37cfeb7",
+      "authority": "M05/M08/R05",
+      "reviewed_delta": "Offer the native transition from recorded progress, retain validation history and Card context, and use the governing Board and revision for displayed completion blockers. Preserve attachments, references, scenario and evidence reads.",
+      "runtime_cases": {
+        "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx": 34,
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": 94,
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": 3
+      },
+      "prior_evidence": [
+        "r5-native-scenario-scope-progress-verification.json",
+        "r5-visible-scope-progress-gate-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "699e130e9ce4fdb4169c585eb37a6a46c97777059b88193cf8a21de589a61c9f",
+          "candidate_sha256": [
+            "0fd2155be35fa9a10372febe0107008acf7f1989b673602c4f13780a7a4835c0"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {
+      "baseline_blob": "936941dae8e27885487dfc2a1b44c8855d321b23",
+      "candidate_blob": "a61ea70718b25743a36afa00030ee3cdb2aad895",
+      "authority": "M02/M07/R08/K17",
+      "reviewed_delta": "Confirm coverage for the selected governing Amendment revision, linked Test Card and pending scenario only. Keep the regression and Amendment paths, read-only coverage states, stale-state refresh and separately gated actions.",
+      "runtime_cases": {
+        "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": 13,
+        "frontend/src/components/kanban/__tests__/CardModal.test.tsx": 94
+      },
+      "prior_evidence": [
+        "r5-amendment-coverage-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "cfd84bff537f69b7888205a4c4ad89f5b33ee3d8bf26d18c7a931013813e7e0c",
+          "candidate_sha256": [
+            "5a087e54b4d242c27d0801206b0ae291d1ab96542139e9997047c1df80615680"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
+      "baseline_blob": "22c32667db0d34bb53d4d3ca498eb336e98b09e5",
+      "candidate_blob": "f576ae79eafb3f1b6d9526713acd6b3a6dbed20b",
+      "authority": "M14/R04",
+      "reviewed_delta": "Remove permission preset and override editing with R04. Cover local credential reveal-once and clearing across panel changes. Preserve list, details, credential rotation and Board membership grant or revoke.",
+      "runtime_cases": {
+        "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-lite-credential-surface-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/layout/AgentsModal.reveal-once.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "f88e522b1c85c9980282f36a1bdc5ce8f254e1aec1196b30e1114497e3fecd14",
+          "candidate_sha256": [
+            "c4078dd9a2a90b487fa068ccab50cc24225bc9aa08eedc2c756deb30b0d7e665"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/layout/AgentsModal.tsx": {
+      "baseline_blob": "c6a62c74b129cbfd1fc9f13c1b8f8acae2a0c09a",
+      "candidate_blob": "0dd2051a91768ed9519c038d28522cadbf8d4da3",
+      "authority": "M14/R04",
+      "reviewed_delta": "Remove permission preset and override editing with R04. Cover local credential reveal-once and clearing across panel changes. Preserve list, details, credential rotation and Board membership grant or revoke.",
+      "runtime_cases": {
+        "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-lite-credential-surface-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "119dc8ca666aec1050362659d6b3f16bc08c235ad5bb74b85e6419c6fd4e1e36",
+          "candidate_sha256": [
+            "f79e11d4802dabdf63416a2b3cb7141e38cd9005f5830e2ef43faf90a0ab1cc3"
+          ]
+        },
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#AgentsModal:AgentsModal:91": {
+          "status": "changed",
+          "symbol": "AgentsModal",
+          "baseline_line": 91,
+          "candidate_lines": [
+            60
+          ],
+          "baseline_sha256": "1378f3efa3c661056c2acdbe57589f191ab21e956af7b08a97c67c0b2be44188",
+          "candidate_sha256": [
+            "7582922fc549d9cab586166ddf62e88d927ee7ec7b8f5571a8343aaed73e5b20"
+          ]
+        },
+        "ui_components:community:frontend/src/components/layout/AgentsModal.tsx#PermissionBaseReviewNotice::74": {
+          "status": "missing",
+          "symbol": "PermissionBaseReviewNotice",
+          "baseline_line": 74,
+          "candidate_lines": [],
+          "baseline_sha256": "e8b98de07f5dd1ea7d5ba2c1e9bf5445626d957498423e89f09f1c041882ce82",
+          "candidate_sha256": []
+        }
+      }
+    },
+    "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
+      "baseline_blob": "d330b97a9320e64eebb03e3df90d174d84ed68e7",
+      "candidate_blob": "c401538911b8cf943e5bf8fe68cb1eeb23722d44",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "reviewed_delta": "Accept the Review state in the existing Requirement Lint and validation projections. Preserve Approved and other established states and keep the assessment findings, question and revision fields.",
+      "runtime_cases": {
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": 26,
+        "frontend/src/components/help/__tests__/HelpPanel.requirementLint.test.tsx": 1,
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/services/__tests__/api.qualityAssessments.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/quality/__tests__/QualityPanel.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "b8bfde1327a8069eb64e3d68e317c1f9a4b0e9b00faa0a9a107ae9eb9ce1e67a",
+          "candidate_sha256": [
+            "f2affb70edb083fba344810fa0229a851b20ada04811d0c483734414241af995"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/SpecCoveragePanel.tsx": {
+      "baseline_blob": "c0aa6d8f26af254fcd0ce60ff7f5a67aeae8f61d",
+      "candidate_blob": "6fddbc62a3adc903670f31b5f1829b747beadbdf",
+      "authority": "M05/A1-05",
+      "reviewed_delta": "Read recorded implementation and validation scope inside the existing coverage view using the active Board, Spec and revision.",
+      "runtime_cases": {
+        "frontend/src/components/specs/SpecCoveragePanel.test.tsx": 23,
+        "frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": 4,
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": 3
+      },
+      "prior_evidence": [
+        "r5-scope-progress-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SpecCoveragePanel.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "43eaab98c24076d2036e5609e340c12528b29118ad716165c615033ba313eadb",
+          "candidate_sha256": [
+            "8771f5e22a1c82e5a67e8207857d6e8caaa32d25dfa9ae51c51c16fc9f6a253e"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/SpecModal.tsx": {
+      "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
+      "candidate_blob": "da6b66299cd4ee6e1f0c60b2f1ac45f8d848608e",
+      "authority": "M08/R01/A1-06/A16",
+      "reviewed_delta": "Allow the established native validation and checklist flow in Review and Approved. Use the typed start gate blocker and current revision. Keep separate native history, lineage, coverage and valid read-only views.",
+      "runtime_cases": {
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-native-spec-validation-replay.json",
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "f3ebd0957c27ef92a1005127b1222cb4b9195853684aee0904b078c11c69226b",
+          "candidate_sha256": [
+            "afd125a1bd6dffbd8229090f7735f62b6a3cf65ff102e3e67ca71e1fc6b39dae"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/SpecValidationPanel.tsx": {
+      "baseline_blob": "70c2f2e3c2d62a9dba998917993ad43ffa30bb21",
+      "candidate_blob": "57910555d6c3a23311d455829f0038b5bfd8b3b5",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "reviewed_delta": "Allow the established native validation and checklist flow in Review and Approved. Use the typed start gate blocker and current revision. Keep separate native history, lineage, coverage and valid read-only views.",
+      "runtime_cases": {
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-native-spec-validation-replay.json",
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "85ccd537e6a0fd6da45a054fa0b2a7a94c632adc2f9f1015c0872c7b6093a718",
+          "candidate_sha256": [
+            "f1ed5abd83d944ebf434f53cd747789f87833af90867108d6a6e177fee683a3e"
+          ]
+        },
+        "ui_components:community:frontend/src/components/specs/SpecValidationPanel.tsx#SpecValidationPanel:SpecValidationPanel:355": {
+          "status": "changed",
+          "symbol": "SpecValidationPanel",
+          "baseline_line": 355,
+          "candidate_lines": [
+            356
+          ],
+          "baseline_sha256": "b9498ef933cfc953b8ee4b18cba4f13397c85d3b7aaeb397680796cbc90ab1f9",
+          "candidate_sha256": [
+            "491da540a1d7278769b2dd177f5fe7dacbc7a1961af042b2995c742dfac6b456"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
+      "baseline_blob": "4c3c43675ed0bbe0dc32c79773bbc3208b4944c6",
+      "candidate_blob": "08c5baa6a92db7ad120f1268431cec85e9aa8bfe",
+      "authority": "M06",
+      "reviewed_delta": "Add coverage for appending a draft scenario to an executing Spec using the current snapshot and preserve activity-history checks.",
+      "runtime_cases": {
+        "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": 48
+      },
+      "prior_evidence": [
+        "r5-native-scenario-scope-progress-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "6fbb1eb47a17bea390e0e6c5dbc2a740cdda6cfd1e25fcd44ec82f9b716a050a",
+          "candidate_sha256": [
+            "e5e5f3b893e73cf04fb8b1aae4b2cbadb83d8120ad2b838936f6646aa4096c3a"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
+      "baseline_blob": "231c22530e052bd6f6d9405cd09dec478223464c",
+      "candidate_blob": "678db9cad08698c2a15a6155bb70a41c5c7c7101",
+      "authority": "M08/A1-06",
+      "reviewed_delta": "Allow the established native validation and checklist flow in Review and Approved. Use the typed start gate blocker and current revision. Keep separate native history, lineage, coverage and valid read-only views.",
+      "runtime_cases": {
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-native-spec-validation-replay.json",
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "88db634ad9ace903e55effa1105b8ec888e5f08e5e041265655d0164f27b966b",
+          "candidate_sha256": [
+            "722b613fbe8fcdf05b9307d3e155b9e6f933756cb0eed3246feea6111112b932"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
+      "baseline_blob": "6ba611f0d61d3d54caf6d6229260d94fdfb23308",
+      "candidate_blob": "8e22afe1e4ccf74db55d08e45531fb27e362d627",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "reviewed_delta": "Allow the established native validation and checklist flow in Review and Approved. Use the typed start gate blocker and current revision. Keep separate native history, lineage, coverage and valid read-only views.",
+      "runtime_cases": {
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-native-spec-validation-replay.json",
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "a96fb6b7f4f9e6403e83673d5f93c9d157aa0389b2838c36008941e96eb9a640",
+          "candidate_sha256": [
+            "bbbb9cf5764614a0b333e8c774fbcd6e1e80e8f4d1900f9487972e1f14bbd55f"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/specs/specValidationAvailability.ts": {
+      "baseline_blob": "33c7c82fd0e9d80f79863b6b0d8888a7dea6bf01",
+      "candidate_blob": "e7e7dfcd75dfb3414dc7f0c67d72dbccc6cde86a",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "reviewed_delta": "Allow the established native validation and checklist flow in Review and Approved. Use the typed start gate blocker and current revision. Keep separate native history, lineage, coverage and valid read-only views.",
+      "runtime_cases": {
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecValidationPanel.test.tsx": 20,
+        "frontend/src/components/specs/__tests__/SpecModal.qualityTab.test.tsx": 9
+      },
+      "prior_evidence": [
+        "r5-native-spec-validation-replay.json",
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/specValidationAvailability.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "dc73f6c5cce49ec2c558e305fde39bc08be43075cb1636c23c810a4d5d0be5aa",
+          "candidate_sha256": [
+            "b7e356f909b4793af77bf06044018bdda8059d10391d8ffb2a966ba6d4705ceb"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
+      "baseline_blob": "1c3ed82afb47dde71dfc9e7e21cc3da5aa37a3df",
+      "candidate_blob": "6473341c20de6c3608e3c6383b412b7df59b2e63",
+      "authority": "M07",
+      "reviewed_delta": "Include corrects in the existing lineage path relation union and render the relation with native entity labels, preserving precedes and all prior relationship kinds.",
+      "runtime_cases": {
+        "frontend/src/components/traceability/LineagePathsPanel.test.tsx": 11,
+        "frontend/src/services/api.lineageQuery.test.tsx": 1
+      },
+      "prior_evidence": [
+        "r5-lineage-overlays-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "09e08bc176cd60a9b0f73cba6b35e48b8f668d22c3b15f83eb4e93b01162a344",
+          "candidate_sha256": [
+            "85fb6e0dbc7c3fb24fb1f6a267642466f61c2fab7518302e5f42e1b1387a008b"
+          ]
+        }
+      }
+    },
+    "frontend/src/components/traceability/lineageQueryTypes.ts": {
+      "baseline_blob": "7c859e34a5cc4bdd9e3c90cddd37935eb47d687d",
+      "candidate_blob": "27f000b08ba3eac358dbf49078cfc67909c38b38",
+      "authority": "M07",
+      "reviewed_delta": "Include corrects in the existing lineage path relation union and render the relation with native entity labels, preserving precedes and all prior relationship kinds.",
+      "runtime_cases": {
+        "frontend/src/components/traceability/LineagePathsPanel.test.tsx": 11,
+        "frontend/src/services/api.lineageQuery.test.tsx": 1
+      },
+      "prior_evidence": [
+        "r5-lineage-overlays-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "ff4252acecea13b9f368c3c588473f3cd72d0f7cab0972834e43ce0cd10e135a",
+          "candidate_sha256": [
+            "eae07e17313d2fa8474d4fe7be1777a80d2dc06403ae496c530d04cc44614b7c"
+          ]
+        },
+        "ui_components:community:frontend/src/components/traceability/lineageQueryTypes.ts#LineagePathStep:LineagePathStep:4": {
+          "status": "changed",
+          "symbol": "LineagePathStep",
+          "baseline_line": 4,
+          "candidate_lines": [
+            4
+          ],
+          "baseline_sha256": "084d5c8215b43cc13d3deee5167561cbd55c4bddaf7f721ddf7ce98b2f895e52",
+          "candidate_sha256": [
+            "fae33c6d56702a05a5829a40e498f130d809ec3d44f6f3da71efcd4cf392e4c5"
+          ]
+        }
+      }
+    },
+    "frontend/src/services/api.ts": {
+      "baseline_blob": "9aefdef9c9524c7461b643f6928661d5de4db19c",
+      "candidate_blob": "7ff0e5b0b6336ce36e36d40ff6199211be29de33",
+      "authority": "M02/M05/M07/R08/K17/A1-05/A1-12",
+      "reviewed_delta": "Add Board and Spec scope progress reads with optional cursor and Card filters, post selected Amendment coverage, and propagate Guideline unlink HTTP errors through the standard JSON client.",
+      "runtime_cases": {
+        "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": 3,
+        "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": 13,
+        "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": 2
+      },
+      "prior_evidence": [
+        "r5-board-scope-progress-verification.json",
+        "r5-amendment-coverage-verification.json",
+        "r5-guideline-transport-parity.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/services/api.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "1586c78cfae9b4b99295dc781e60d18471b54f9cd03044d5bd8d59a2df2f87b6",
+          "candidate_sha256": [
+            "46db919f10b293b6a17cca336116de122323e2a6fbc8d29424e1840715fc0c35"
+          ]
+        }
+      }
+    },
+    "frontend/src/types/index.ts": {
+      "baseline_blob": "704f9df37151581b1a76ad163c828fcb4e2a990e",
+      "candidate_blob": "6b0378908ddc3cacda22424fc70124a7e2191747",
+      "authority": "M03/M04/M08/R01/A1-06",
+      "reviewed_delta": "Accept the Review state in the existing Requirement Lint and validation projections. Preserve Approved and other established states and keep the assessment findings, question and revision fields.",
+      "runtime_cases": {
+        "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": 26,
+        "frontend/src/components/help/__tests__/HelpPanel.requirementLint.test.tsx": 1,
+        "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": 84,
+        "frontend/src/services/__tests__/api.qualityAssessments.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-review-validation-and-settings-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/types/index.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "231c6d5284495dcc5de119d3eff3e31ed2ba6b1235e0041ff2e2045cdf00b3cb",
+          "candidate_sha256": [
+            "943cf4103f0d93fcfc46695eac9b2c9dfca013e0850d210026d74faad35bb79f"
+          ]
+        },
+        "ui_components:community:frontend/src/types/index.ts#RequirementLintPreflight:RequirementLintPreflight:994": {
+          "status": "changed",
+          "symbol": "RequirementLintPreflight",
+          "baseline_line": 994,
+          "candidate_lines": [
+            994
+          ],
+          "baseline_sha256": "8bd21b6ce279cabd0203b2310917ffc27a2cfde1acd385b04907e92ec88921d0",
+          "candidate_sha256": [
+            "0f352629f6d91d14d7805a737531f270d5bee3a46572340a095007dea8004552"
+          ]
+        }
+      }
+    },
+    "frontend/src/types/policy-governance.ts": {
+      "baseline_blob": "7f9f89ffefc7a6c577e7613c1017b2498979fea8",
+      "candidate_blob": "5f662a0fe2bdb5ed21a7d870d7c30d89f1956c37",
+      "authority": "A1-13",
+      "reviewed_delta": "Remove custom metric authoring drafts, target picker, metric authoring request field and proposed threshold overrides. Keep the original metric read fields, historical definitions and fixed Confidence, and preserve the ordinary revision, import and impact flows.",
+      "runtime_cases": {
+        "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": 7,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": 30,
+        "frontend/src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx": 14,
+        "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": 7,
+        "frontend/src/services/policy-governance-api.test.ts": 8
+      },
+      "prior_evidence": [
+        "r5-guideline-resource-scope-verification.json"
+      ],
+      "declarations": {
+        "ui_components:community:frontend/src/types/policy-governance.ts#<module>::1": {
+          "status": "changed",
+          "symbol": "<module>",
+          "baseline_line": 1,
+          "candidate_lines": [
+            1
+          ],
+          "baseline_sha256": "5a7a70be0e44d58296f382cacf0b7d1b5cffed31bda3a05618f3501c6203660d",
+          "candidate_sha256": [
+            "597d351ec8cd2c38d62723d67471f1996032c0fa982cf4b617d0d641993028a4"
+          ]
+        },
+        "ui_components:community:frontend/src/types/policy-governance.ts#CreateGuidelineRevisionRequest:CreateGuidelineRevisionRequest:682": {
+          "status": "changed",
+          "symbol": "CreateGuidelineRevisionRequest",
+          "baseline_line": 682,
+          "candidate_lines": [
+            680
+          ],
+          "baseline_sha256": "4c348131dc6299daed64334aa773c7d54b983ab427198c7b42ecfe2be9d946b7",
+          "candidate_sha256": [
+            "75bbebcb527fe79f47a886449e8ee20bbd80bda4ad5367f2102a108b15a0987d"
+          ]
+        },
+        "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetric:GuidelineMetric:136": {
+          "status": "changed",
+          "symbol": "GuidelineMetric",
+          "baseline_line": 136,
+          "candidate_lines": [
+            125
+          ],
+          "baseline_sha256": "09c3e546f02ff3fa49206e65e7bc9b120999b5b63b495e0b7d1a956d6c6a9b66",
+          "candidate_sha256": [
+            "79a6819faf078c67708a808868203b8dfb7b71ded32ea714e78438c4a407b824"
+          ]
+        },
+        "ui_components:community:frontend/src/types/policy-governance.ts#GuidelineMetricInput:GuidelineMetricInput:125": {
+          "status": "missing",
+          "symbol": "GuidelineMetricInput",
+          "baseline_line": 125,
+          "candidate_lines": [],
+          "baseline_sha256": "8d22ef27de15ba41a10163009265cf9a3c069d2a5b467159fab2915d67c082a6",
+          "candidate_sha256": []
+        },
+        "ui_components:community:frontend/src/types/policy-governance.ts#PreviewGuidelineImpactRequest:PreviewGuidelineImpactRequest:722": {
+          "status": "changed",
+          "symbol": "PreviewGuidelineImpactRequest",
+          "baseline_line": 722,
+          "candidate_lines": [
+            719
+          ],
+          "baseline_sha256": "5952823ebd2c3f02c40c81e48e9fd626bacdb77cdb7d1a176ec758f1ae1cff78",
+          "candidate_sha256": [
+            "8c7078ae786000eda79cca355857d688f3846d496ca98eb4e4fe94085401a9b7"
+          ]
+        }
+      }
+    }
+  },
+  "remaining_ui_declarations_without_evidence": [],
+  "remaining_preservation_gaps": {
+    "architecture": 83,
+    "files": 195,
+    "test_baseline": 1
+  }
+}

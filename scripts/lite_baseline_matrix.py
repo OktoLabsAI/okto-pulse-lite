@@ -235,6 +235,21 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/board/DefaultBoardConfigPanel.tsx": {
         "<module>", "DEFAULT_TEMPLATE_SETTINGS", "toBoardSettings", "DefaultBoardConfigPanel",
     },
+    "frontend/src/components/board/BoardSettingsForm.tsx": {"<module>", "BoardSettingsForm"},
+    "frontend/src/components/help/HelpPanel.tsx": {"<module>", "HelpPanel", "MCP_URL_EXAMPLE_KEY"},
+    "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {"<module>"},
+    "frontend/src/components/kanban/CardModal.tsx": {
+        "<module>", "ActivityTab", "CardLineagePanel", "CardModal", "CommentsTab",
+        "DependenciesSection", "QATab", "TestScenariosSection", "ValidationsTab",
+    },
+    "frontend/src/components/kanban/PathBRemediationPanel.tsx": {"<module>", "PathBRemediationPanel"},
+    "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {"<module>"},
+    "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {"<module>"},
+    "frontend/src/components/layout/AgentsModal.tsx": {"<module>", "AgentsModal", "PermissionBaseReviewNotice"},
+    "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal"},
+    "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {"<module>"},
+    "frontend/src/components/specs/specValidationAvailability.ts": {"<module>"},
+    "frontend/src/components/traceability/lineageQueryTypes.ts": {"<module>", "LineagePathStep"},
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
     "frontend/src/components/analytics/DateFilter.tsx": {"<module>", "DateFilter"},
@@ -244,9 +259,7 @@ UI_DELTA_SYMBOLS = {
         "<module>", "SpecValidationConclusionResponse", "SpecValidationSubmitResponse", "RequirementLintPreflight",
     },
     "frontend/src/services/api.ts": {"<module>", "createDashboardApi"},
-    "frontend/src/components/board/DesignSystemPanel.tsx": {
-        "<module>", "DesignSystemPanel",
-    },
+    "frontend/src/components/board/DesignSystemPanel.tsx": {"<module>"},
     "frontend/src/components/architecture/ArchitectureTab.tsx": {
         "<module>", "makeBlankDiagram", "ArchitectureTab",
     },
