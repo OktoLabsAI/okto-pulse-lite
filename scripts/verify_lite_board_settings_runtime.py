@@ -279,16 +279,13 @@ def check_extended_planning_policies(api, mcp, boards, expected, *, mockup_propa
         assert keys == [component["key"] for component in mcp_cycle["planning_readiness"]["components"]]
         decisions = planning_decisions(rest, set(keys))
         mcp_decisions = planning_decisions(mcp_cycle, set(keys))
-        # The public Lite workflow does not grant agents semantic Guideline
-        # assessment reads. The native gate still exists in both registries.
+        # The fixture agent is assigned to both Boards and can read the native
+        # Policy Compliance projection without receiving assessment write access.
         agent_assessment = mcp_decisions["policy_compliance"]
-        assert agent_assessment == ("unavailable", None, None, ("read_access_required",))
         assert decisions["policy_compliance"] == ("ready", "off", "not_applicable", ())
-        hidden = next(item for item in mcp_cycle["planning_readiness"]["components"] if item["key"] == "policy_compliance")
-        assert not hidden["result_ids"] and hidden["message"] is None and hidden["next_action"] is None
-        assert len(decisions) == len(keys) and mcp_decisions == {**decisions, "policy_compliance": agent_assessment}, {
+        assert len(decisions) == len(keys) and mcp_decisions == decisions, {
             key: {"rest": decisions[key], "mcp": mcp_decisions.get(key)}
-            for key in decisions if key != "policy_compliance" and decisions[key] != mcp_decisions.get(key)
+            for key in decisions if decisions[key] != mcp_decisions.get(key)
         }
         wanted = expected if label == "edited" else EXTENDED_INITIAL
         assert {key: decisions[key] for key in wanted} == wanted, (label, decisions, wanted)

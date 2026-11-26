@@ -4210,7 +4210,7 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx"): (
         "M03/M08/R02/K06/A1-07/A16", "Test current authorship defaults and versioned reviewer and Bug regression policies.",
     ),
-    ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors."),
+    ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04/A62", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors. Name the retained dialog and preserve keyboard focus and return through the Header menu."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
     ("community", "frontend/src/components/layout/Header.tsx"): (
         "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Header } from './Header';
+import { AgentsModal } from './AgentsModal';
 import { openContextualHelp } from '@/components/help';
 import type { Board, BoardSettings, CodeTraceabilitySettings } from '@/types';
 
@@ -20,6 +21,8 @@ const apiMock = vi.hoisted(() => ({
   getChecklistBinding: vi.fn(),
   listChecklistTemplates: vi.fn(),
   updateChecklistBinding: vi.fn(),
+  listMyAgents: vi.fn(),
+  listAgentsForBoard: vi.fn(),
 }));
 
 const boardState = vi.hoisted(() => ({
@@ -357,6 +360,45 @@ describe('Header Board settings resource automation', () => {
     expect(help).toHaveFocus();
     fireEvent.keyDown(help, { key: 'Escape' });
     expect(help).not.toBeInTheDocument();
+    expect(menu).toHaveFocus();
+  });
+
+  it('keeps focus inside Agents and returns it to the Header menu after Escape', async () => {
+    grant('agent.entity.read', 'agent.entity.create', 'agent.board_access.read');
+    apiMock.listMyAgents.mockResolvedValue([]);
+    apiMock.listAgentsForBoard.mockResolvedValue([]);
+
+    function HeaderAndAgents() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <Header onOpenAgents={() => setOpen(true)} />
+          <AgentsModal isOpen={open} onClose={() => setOpen(false)} />
+        </>
+      );
+    }
+
+    render(<HeaderAndAgents />);
+    const menu = screen.getByRole('button', { name: 'Board and application menu' });
+    fireEvent.click(menu);
+    const agents = screen.getByRole('button', { name: 'Agents' });
+    agents.focus();
+    fireEvent.click(agents);
+
+    const dialog = screen.getByRole('dialog', { name: 'Agents' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    const close = within(dialog).getByRole('button', { name: 'Close Agents' });
+    const newAgent = within(dialog).getByRole('button', { name: 'New Agent' });
+    await waitFor(() => expect(close).toHaveFocus());
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(newAgent).toHaveFocus();
+    fireEvent.keyDown(newAgent, { key: 'Tab' });
+    expect(close).toHaveFocus();
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Board Access' }));
+    await within(dialog).findByText('No agents with access to this board');
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(dialog).not.toBeInTheDocument();
     expect(menu).toHaveFocus();
   });
 
