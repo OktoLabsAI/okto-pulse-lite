@@ -1026,6 +1026,18 @@
       "output/playwright/r5-knowledge-mcp-guidance/lite/help-390.png",
       "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-1440.png",
       "output/playwright/r5-knowledge-mcp-guidance/lite/discovery-390.png"
+    ],
+    "output/playwright/r5-sigma-interactions/tag": [
+      "output/playwright/r5-sigma-interactions/tag/sigma-force-layout.png",
+      "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png",
+      "output/playwright/r5-sigma-interactions/tag/sigma-tooltip.png",
+      "output/playwright/r5-sigma-interactions/tag/sigma-node-preview.png"
+    ],
+    "output/playwright/r5-sigma-interactions/lite": [
+      "output/playwright/r5-sigma-interactions/lite/sigma-force-layout.png",
+      "output/playwright/r5-sigma-interactions/lite/sigma-node-detail.png",
+      "output/playwright/r5-sigma-interactions/lite/sigma-tooltip.png",
+      "output/playwright/r5-sigma-interactions/lite/sigma-node-preview.png"
     ]
   },
   "screenshots": {
@@ -5023,6 +5035,36 @@
       "width": 390,
       "height": 844,
       "sha256": "c7783d19b26b4e3314d43db5b30519c7eaac85869a50275c462f5b285098da2d"
+    },
+    "output/playwright/r5-sigma-interactions/tag/sigma-force-layout.png": {
+      "sha256": "ded61974683130bdbfc7bbe3683ccf806fa8e6602e3d33b048944e30fb5bb94d",
+      "width": 1179,
+      "height": 845
+    },
+    "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png": {
+      "sha256": "a5cd6642c059fe7eb9e6848f700a48b2b5931fef31fa755e1d3f5b3f3acba6dd",
+      "width": 319,
+      "height": 450
+    },
+    "output/playwright/r5-sigma-interactions/tag/sigma-tooltip.png": {
+      "sha256": "5297b142b0d8a3c763b23a6f2c0d732af240ca686caba2471d3ec7cc5ec64410",
+      "width": 113,
+      "height": 60
+    },
+    "output/playwright/r5-sigma-interactions/tag/sigma-node-preview.png": {
+      "sha256": "21074fd91a5f61458f3a6e7c5f9d8cd7abf49367c206bafdcf0db9a39fe4f9b5",
+      "width": 320,
+      "height": 250
+    },
+    "output/playwright/r5-sigma-interactions/lite/sigma-node-detail.png": {
+      "sha256": "d411784689242708041aefcd19a22568802cd9a25f6b77b6f51ae2703aeeb176",
+      "width": 319,
+      "height": 450
+    },
+    "output/playwright/r5-sigma-interactions/lite/sigma-node-preview.png": {
+      "sha256": "8f05e13fe23ad678b60f3729c9df358b99f7f5d631e522d15a22d4a6e640ba0f",
+      "width": 320,
+      "height": 250
     }
   }
 }

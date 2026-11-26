@@ -172452,7 +172452,8 @@
     "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvas:GraphCanvas:153": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-sigma-interactions-and-snapshots.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/GraphCanvas.tsx#GraphCanvasFilters:GraphCanvasFilters:53": {
@@ -173154,7 +173155,8 @@
     "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#NodeDetailPanel:NodeDetailPanel:42": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-sigma-interactions-and-snapshots.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#Props::21": {
@@ -173178,7 +173180,8 @@
     "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#NodePreviewPanel:NodePreviewPanel:28": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-sigma-interactions-and-snapshots.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodePreviewPanel.tsx#Props::19": {
@@ -173220,7 +173223,8 @@
     "ui_components:community:frontend/src/components/knowledge/NodeTooltip.tsx#NodeTooltip:NodeTooltip:23": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-sigma-interactions-and-snapshots.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeTooltip.tsx#Props::17": {

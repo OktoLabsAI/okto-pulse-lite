@@ -812,6 +812,17 @@ saved fields on readback.
 [Desktop and mobile captures](output/playwright/r5-card-creation-keyboard) ·
 [Installed verification](inventory/r5-card-creation-keyboard-verification.json).
 
+### Tagged Sigma canvas interactions
+
+The UI census links the tagged GraphCanvas, NodeDetailPanel, NodeTooltip
+and NodePreviewPanel declarations to their rendered captures. The
+paired Chromium run exercised pointer selection, the delayed tooltip,
+the click preview and the double-click detail panel. It used controlled
+graph rows and live-stream frames to reproduce the UI states.
+[Tagged captures](output/playwright/r5-sigma-interactions/tag) ·
+[Lite captures](output/playwright/r5-sigma-interactions/lite) ·
+[Interaction evidence](inventory/r5-sigma-interactions-and-snapshots.json).
+
 ### Knowledge Graph agent guidance
 
 The paired installed browser captures at 1,440 and 390 px show the

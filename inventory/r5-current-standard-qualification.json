@@ -25,11 +25,11 @@
         "sha256": "c3a31945308d6fb8ef3508314e5571eae9a19b59e8f45f8a69cb62ca122e7a3e"
       },
       "expected_groups": 52,
-      "terminal_groups": 41,
+      "terminal_groups": 42,
       "expected_standard_cases": 15839,
       "opt_in_cases": 2,
       "observed_case_outcomes": {
-        "passed": 12544,
+        "passed": 12862,
         "skipped": 15,
         "error": 1,
         "failure": 3
@@ -1364,6 +1364,36 @@
           },
           "case_outcome_source": "original",
           "qualified_by": null
+        },
+        "042": {
+          "original": {
+            "exit_code": 0,
+            "expected_cases": 318,
+            "terminal": {
+              "path": "core/042-terminal.json",
+              "sha256": "20b8ad1b0dafb363aa3dd46c1e585d1062c784d629d48937a51ad37e26f2cfd5"
+            },
+            "artifacts": {
+              "log": {
+                "path": "core/042.log",
+                "sha256": "50c295d6fc54335a2adcd8125efc26e50be801902b26ff8ddfe78d8861cca316"
+              },
+              "junit": {
+                "path": "core/042.xml",
+                "sha256": "5143974c47ab0b10162fd46ba2de3b7233ae9158d176b242d2eb51d222000f4e"
+              }
+            },
+            "recorded_cases": 318,
+            "case_outcomes": {
+              "passed": 318
+            },
+            "nonpassing_cases": {},
+            "missing_cases": [],
+            "unexpected_cases": [],
+            "repeated_observations": {}
+          },
+          "case_outcome_source": "original",
+          "qualified_by": "original"
         }
       }
     },

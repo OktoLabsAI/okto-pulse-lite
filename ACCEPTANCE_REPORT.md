@@ -5108,7 +5108,7 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 17,549 distinct cases in 57
+78 groups. The current snapshot reconciles 17,867 distinct cases in 58
 terminal groups against the collected test identities and the JUnit and
 log hashes. Every expected case in these groups has a matching report.
 Core group 028 recorded a failure and a teardown error for one identity
@@ -5173,6 +5173,15 @@ the 15 classified additions. Startup declined the disposable v408 store
 without changing its database or file list. The audit used disposable
 homes throughout. A92 remains pending for the full functional audit.
 [Release cross-surface replay](inventory/r5-release-cross-surface-replay.json).
+
+### Tagged Sigma canvas inventory
+
+Four rendered Sigma surfaces now link directly to their tagged source
+declarations and capture checksums. The bindings cover the populated
+canvas, the hover tooltip, the quick preview and the node detail panel.
+The tagged UI inventory now binds 60 declarations to 41 captures.
+A02 remains partial across the remaining inventory.
+[Tagged UI capture catalog](inventory/ui-baseline-captures.json).
 
 ### Architecture transport delegation recheck
 
