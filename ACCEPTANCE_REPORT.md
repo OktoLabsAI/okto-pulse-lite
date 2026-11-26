@@ -4961,3 +4961,20 @@ entry was the Git blob and line for the already classified Spec planning
 reader. A02 and A04 remain partial for their wider acceptance scopes.
 [Graph contract evidence](inventory/r5-current-graph-domain-contract.json) ·
 [Declaration comparison](inventory/r5-pinned-declaration-results.csv).
+
+### Packaging, POSIX permissions and planning rechecks
+
+The F14 wheel build failed in the frozen Core run. Capturing the build
+subprocess stderr identified a Python standard-library mismatch. Both the
+dependency ownership test and the clean Core-only
+import test passed with CPython 3.12.12 specified for the offline build.
+The rebuilt wheel matched all 1,482 source members of the frozen package.
+
+The local key suite passed all seven cases in a disposable Linux container,
+including the POSIX permission case skipped on Windows. The container ran
+the current source from a read-only checkout with networking disabled.
+
+The pinned planning census wrapper passed on replay after its Community
+child had timed out in the broader run. Its two child reports contain 73
+Core passes and 129 Community passes.
+[Qualification rechecks](inventory/r5-release-opt-in-replay.json).

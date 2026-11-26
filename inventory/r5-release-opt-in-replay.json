@@ -633,5 +633,100 @@
         }
       }
     }
+  },
+  "core_group_017_packaging_recheck": {
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "selectors": [
+      "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_f14_contract_and_all_distribution_surfaces_are_conformant",
+      "upstream/core/tests/test_f14_distribution_dependency_ownership.py::test_packaged_core_imports_in_clean_environment_without_edition_runtimes"
+    ],
+    "exit_code": 0,
+    "counts": {
+      "passed": 2
+    },
+    "build_python": "C:\\Users\\jpamb\\AppData\\Roaming\\uv\\python\\cpython-3.12.12-windows-x86_64-none\\python.exe",
+    "build_python_version": "3.12.12",
+    "offline": true,
+    "explicit_clean_wheel_smoke": true,
+    "checksums": {
+      "f14.xml": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3",
+      "f14.log": "e3e5cef2d0f57ce21e0529e19c6a47f1feaff1fccd290e6dfc60eaa4fde3354e"
+    },
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "1e0dd9446e7cc82cc48381cabd9934f1d797aca689c81b5a49968ff4a923b8d7",
+      "record_path": "okto_pulse_lite-0.4.3.dist-info/RECORD",
+      "wheel_sha256": "36214202f361870e6f7f9becd85c7a9d0760e7d3e0cc0f882b959b3cca22ba33"
+    },
+    "original_group_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/core/017.xml",
+      "sha256": "af9e3e80f080b6e64ed1841f3e943b9682b9153e828bf9c9d867634f098ff964"
+    },
+    "failed_build_diagnostic": {
+      "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/trace-replay/test_f14_contract_and_all_distribution_surfaces_are_conformant.stderr",
+      "sha256": "e1bfb8e550aa424d81fd359e6d8a8b7348aedefd3d068ad1d61690fbbb521019"
+    },
+    "successful_junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/f14.xml",
+      "sha256": "b6daa0d0082952249b9d3fd0307e9c315ab7b1e2aa0ea63e2cf57866073498a3"
+    },
+    "successful_run": {
+      "path": "D:/tmp/r5qa-5ff971bc/f14-current-recheck/explicit-build-python/terminal.json",
+      "sha256": "26d3408129650843f1b84516b564582d8203014ca17f1925ab041a3a243b1732"
+    }
+  },
+  "community_posix_local_key_permissions": {
+    "source_candidate": "cdea636c72ad92dae6a6c22f8bf56d4d5bb564a5",
+    "image": "sha256:bfa14481a6ddc7e4834eb187c412c446cc40c797e03805a0f8022eb42dddca8b",
+    "python": "3.12.16",
+    "pytest": "9.1.1",
+    "module_provenance": {
+      "python": "3.12.16",
+      "module": "/r5/src/pulse_lite/local_secrets.py",
+      "sha256": "b20c56104da7c18e677764177e8280bca46a823107032925e56edf89c0dd0641"
+    },
+    "source_mount_read_only": true,
+    "network_disabled": true,
+    "passed": 7,
+    "covered_windows_skip": "test_existing_key_permissions_are_restricted",
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/posix-key-permissions/isolated/junit.xml",
+      "sha256": "c3a02c4f9a18694e8c03080cfb4f887ef71cc39b9ede44168f9e780d53c127a5"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/posix-key-permissions/isolated/pytest.log",
+      "sha256": "9e9b9c9b57878269e3d632f4d897de2551f3e008ba09d304651cb0c6f1b1e3da"
+    }
+  },
+  "pinned_planning_census_recheck": {
+    "scenario": "ValidationAcceptance.test_canonical_census_matches_native_gates_and_authority",
+    "candidate": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+    "prior_timeout": {
+      "path": "D:/tmp/r5qa-5ff971bc/pinned-acceptance-opt-in/034-community/run.log",
+      "sha256": "afcba22a788dfb818d6d2502f93826e507ce78016e1b244af36b0eecc35e1e4c"
+    },
+    "replayed_outcome": "passed",
+    "reports": {
+      "core": {
+        "cases": 73,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/001-core/junit.xml",
+          "sha256": "1461e8269e813685c47a2d97f646a8297848048a8d24fb9f1df56fbd28cee8d7"
+        }
+      },
+      "community": {
+        "cases": 129,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/002-community/junit.xml",
+          "sha256": "f0da4c9ed6116563b526ab59c6e5c764da31206dc6a62b4c84ebf99588da7ae1"
+        }
+      }
+    },
+    "wrapper_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/pinned-planning-census-recheck/results.json",
+      "sha256": "f33483bf4b464be471be879c0da726af77f050cd02d0bda4e8c7894cc2044a40"
+    }
   }
 }
