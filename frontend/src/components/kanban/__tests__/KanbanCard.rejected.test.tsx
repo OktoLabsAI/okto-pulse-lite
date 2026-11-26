@@ -1,7 +1,7 @@
 import { taskValidationFixture } from '@/test/taskValidationFixture';
 import { DndContext } from '@dnd-kit/core';
 import { SortableContext } from '@dnd-kit/sortable';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { CardSummary } from '@/types';
 import { KanbanCard } from '../KanbanCard';
@@ -37,13 +37,13 @@ function card(overrides: Partial<CardSummary> = {}): CardSummary {
   };
 }
 
-function renderCard(value: CardSummary) {
+function renderCard(value: CardSummary, onClick = vi.fn()) {
   return render(
     <DndContext>
       <SortableContext items={[value.id]}>
         <KanbanCard
           card={value}
-          onClick={vi.fn()}
+          onClick={onClick}
           nameMap={{ 'agent-1': 'Executor' }}
         />
       </SortableContext>
@@ -52,6 +52,36 @@ function renderCard(value: CardSummary) {
 }
 
 describe('KanbanCard Rejected projection', () => {
+  it('exposes distinct keyboard controls for moving and opening the card', () => {
+    const value = card();
+    const open = vi.fn();
+    renderCard(value, open);
+    const heading = screen.getByRole('heading', { name: value.title, level: 4 });
+    const title = within(heading).getByRole('button', { name: value.title });
+
+    const move = screen.getByRole('button', { name: `Move ${value.title}` });
+    expect(move).not.toBeDisabled();
+    move.focus();
+    expect(move).toHaveFocus();
+    title.focus();
+    expect(title).toHaveFocus();
+    fireEvent.click(title);
+    expect(open).toHaveBeenCalledExactlyOnceWith(value.id);
+  });
+
+  it('keeps archived card details reachable when moving is disabled', () => {
+    const value = card({ archived: true });
+    const open = vi.fn();
+    renderCard(value, open);
+
+    expect(screen.getByRole('button', { name: `Move ${value.title}` })).toBeDisabled();
+    const title = screen.getByRole('button', { name: value.title });
+    title.focus();
+    expect(title).toHaveFocus();
+    fireEvent.click(title);
+    expect(open).toHaveBeenCalledExactlyOnceWith(value.id);
+  });
+
   it('shows only positive open Q&A counts with an accessible compact label', () => {
     const view = renderCard(card({ open_qa_count: 2 }));
 

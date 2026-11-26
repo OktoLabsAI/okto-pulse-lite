@@ -2,8 +2,8 @@
   "total_inventory": 30574,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26199,
-    "MODIFY": 4372,
+    "KEEP": 26193,
+    "MODIFY": 4378,
     "REMOVE": 3
   },
   "surfaces": {
@@ -32295,7 +32295,8 @@
     "files:community:frontend/src/components/kanban/CardModal.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/CardResourcesPanel.tsx": {
@@ -32322,14 +32323,15 @@
     "files:community:frontend/src/components/kanban/KanbanBoard.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-accessibility-verification.json"
+        "inventory/r5-delivery-accessibility-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/KanbanCard.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/KanbanColumn.tsx": {
@@ -32392,7 +32394,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx": {
@@ -32426,11 +32429,11 @@
       ]
     },
     "files:community:frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "files:community:frontend/src/components/kanban/__tests__/KanbanColumn.counts.test.tsx": {
@@ -61271,7 +61274,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/CardScenarioReferenceNotice.test.tsx": {
@@ -61302,10 +61306,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/kanban/__tests__/KanbanColumn.counts.test.tsx": {
@@ -170781,13 +170786,15 @@
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ActivityTab::4537": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-card-collaboration-visual-verification.json"
+        "inventory/r5-card-collaboration-visual-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#BugWorkflowRemediationPanel::202": {
@@ -170799,13 +170806,15 @@
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardLineagePanel::2845": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kanban-preservation-verification.json"
+        "inventory/r5-kanban-preservation-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModal:CardModal:339": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kanban-preservation-verification.json"
+        "inventory/r5-kanban-preservation-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardModalProps::323": {
@@ -170841,13 +170850,15 @@
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CommentsTab::4773": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-card-collaboration-visual-verification.json"
+        "inventory/r5-card-collaboration-visual-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#DependenciesSection::3550": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-card-collaboration-visual-verification.json"
+        "inventory/r5-card-collaboration-visual-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ExecutionReportsPanel:ExecutionReportsPanel:2996": {
@@ -170877,7 +170888,8 @@
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#QATab::3698": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-card-collaboration-visual-verification.json"
+        "inventory/r5-card-collaboration-visual-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#SeenByIndicator::3678": {
@@ -170919,7 +170931,8 @@
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#TestScenariosSection::3337": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kanban-preservation-verification.json"
+        "inventory/r5-kanban-preservation-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationHistoryMetric::3915": {
@@ -170937,7 +170950,8 @@
     "ui_components:community:frontend/src/components/kanban/CardModal.tsx#ValidationsTab::3970": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/CardResourcesPanel.tsx#<module>::1": {
@@ -171004,7 +171018,8 @@
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-accessibility-verification.json"
+        "inventory/r5-delivery-accessibility-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": {
@@ -171028,7 +171043,8 @@
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoard:KanbanBoard:114": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-accessibility-verification.json"
+        "inventory/r5-delivery-accessibility-verification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": {
@@ -171044,22 +171060,22 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kanban-preservation-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCardProps::18": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanColumn.tsx#<module>::1": {
@@ -171282,7 +171298,8 @@
     "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#STATUS_LABELS_FOR_TEST::354": {
@@ -171316,9 +171333,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-task-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/__tests__/KanbanColumn.counts.test.tsx#<module>::1": {

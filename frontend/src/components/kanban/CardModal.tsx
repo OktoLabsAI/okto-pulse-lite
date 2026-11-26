@@ -59,6 +59,7 @@ import { AuthenticatedFetchError } from '@/lib/authFetch';
 import { PulseLoader } from '@/components/shared/PulseLoader';
 import { SettingsToggle } from '@/components/board/BoardSettingsForm';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import {
   AccessibleTabList,
   AccessibleTabPanel,
@@ -362,12 +363,6 @@ export function CardModal({
   const cardDataGenerationRef = useRef(0);
   const cardStatusRef = useRef<CardStatus | null>(null);
   const isOpen = useIsCardModalOpen();
-  const modalOrigin = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    if (!isOpen) return;
-    modalOrigin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    return () => { if (modalOrigin.current?.isConnected) modalOrigin.current.focus(); };
-  }, [isOpen]);
   const { closeCardModal, openCardModal, removeCardFromColumn, updateCardInColumn, cardModalTarget } = useDashboardStore();
   const columns = useColumns();
   const currentBoard = useCurrentBoard();
@@ -386,7 +381,10 @@ export function CardModal({
   const boardIdRef = useRef(boardId);
   boardIdRef.current = boardId;
   const [activeTab, setActiveTab] = useState<CardModalTab>('details');
-  const nativeReferenceRoot = useRef<HTMLDivElement>(null);
+  const { dialogRef: nativeReferenceRoot, onKeyDown: trapFocus } = useDialogFocusTrap(
+    isOpen && !syncAuthorizing,
+    '[aria-label="Close card dialog"]:not([disabled])',
+  );
   useNativeReferenceFocus(nativeReferenceRoot, card?.id === selectedCardId ? cardModalTarget?.focusReference : undefined,
     `${selectedCardId}:${isOpen}:${isLoading}:${activeTab}`);
   const [testsTab, setTestsTab] = useState<CardTestsTab>('regression');
@@ -1590,7 +1588,17 @@ export function CardModal({
       if (event.target === event.currentTarget) handleClose();
     }}>
       {syncAuthorizing && <PulseLoader label="Checking Card access…" />}
-      <div ref={nativeReferenceRoot} style={{ display: syncAuthorizing ? 'none' : undefined }} className={`modal-content ${expanded ? '!max-w-[95vw] !h-[95vh]' : ''}`} onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={nativeReferenceRoot}
+        role="dialog"
+        aria-modal="true"
+        aria-label={card && card.id === selectedCardId ? card.title : 'Card details'}
+        tabIndex={-1}
+        style={{ display: syncAuthorizing ? 'none' : undefined }}
+        className={`modal-content ${expanded ? '!max-w-[95vw] !h-[95vh]' : ''}`}
+        onKeyDown={trapFocus}
+        onClick={(e) => e.stopPropagation()}
+      >
         {/* Header */}
         <div className="modal-header flex-wrap gap-2">
           <div className="flex min-w-0 basis-full items-center gap-3 sm:basis-0 sm:flex-1">

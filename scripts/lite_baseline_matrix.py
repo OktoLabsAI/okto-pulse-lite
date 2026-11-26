@@ -229,6 +229,8 @@ UI_DELTA_SYMBOLS = {
         "<module>", "useBoardDeliveryReadiness",
     },
     "frontend/src/components/kanban/KanbanBoard.tsx": {"<module>", "KanbanBoard"},
+    "frontend/src/components/kanban/KanbanCard.tsx": {"<module>", "KanbanCard"},
+    "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {"<module>", "renderCard"},
     "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "IdeationModal"},
     "frontend/src/components/ideations/IdeationsPanel.tsx": {"<module>", "IdeationsPanel"},
     "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {"<module>"},
@@ -3102,7 +3104,7 @@ FILE_DELTAS = {
         "K01/A62", "Pause the Board projection while the Card modal is open without dropping its authorized focus return target.",
     ),
     ("community", "frontend/src/components/kanban/KanbanBoard.tsx"): (
-        "K01/A62", "Keep open-state focus management separate from authorization for Board delivery readiness reads.",
+        "K01/A62", "Keep open-state focus management separate from authorization for Board delivery readiness reads. Enable keyboard drag through the same Board drop handler and reset the drag on cancellation.",
     ),
     ("community", "frontend/src/components/kanban/__tests__/KanbanBoard.impactEvidence.test.tsx"): (
         "K01/A62/A68", "Verify the Board delivery readiness hook keeps authorization and modal suspension separate across open and close.",
@@ -4118,8 +4120,10 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
         "M03/M05/M08/R01/R02/A1-06", "Describe progress validation and the Refinement ambiguity gate for Review and Approved.",
     ),
-    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K17/A1-05/A16", "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision."),
-    ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05", "Verify the native move using recorded progress in the existing Delivery panel."),
+    ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K01/K17/A1-05/A16/A62", "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision. Name the Card dialog and manage keyboard focus."),
+    ("community", "frontend/src/components/kanban/KanbanCard.tsx"): ("K01/A62", "Expose separate native controls for opening the Card and starting the retained drag action."),
+    ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05/K01/A62", "Verify the native move using recorded progress in the existing Delivery panel and restore focus to the dialog opener."),
+    ("community", "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"): ("K01/A62", "Check distinct drag and open controls, including archived cards."),
     ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, show the actual start blocker, identify the reference gate's scope and revision, and contain keyboard focus in the loaded Spec dialog."),
     ("community", "frontend/src/components/specs/SpecsPanel.tsx"): ("K01/A62", "Open the retained Spec detail from an accessible title button and show the existing Spec actions when they receive keyboard focus."),
     ("community", "frontend/src/components/shared/MissingLinkNotice.tsx"): (

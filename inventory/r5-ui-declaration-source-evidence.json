@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 51,
-  "checked_declarations": 877,
+  "checked_files": 52,
+  "checked_declarations": 878,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -296,7 +296,7 @@
     },
     "frontend/src/components/kanban/CardModal.tsx": {
       "baseline_blob": "9e18255f74cea511eb4a312db71f0d5899114d84",
-      "candidate_blob": "7bec41959222c6f13b9dbd81dbd614569e967c30",
+      "candidate_blob": "280f09b38e622d9a56f0f70cbdf3971d549c41c2",
       "declarations": {
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardTestsTab::132": "7573736492e683722241352dc4aca1ca43df92a312467a1572ba0063a7b07d18",
         "ui_components:community:frontend/src/components/kanban/CardModal.tsx#CardReferencesTab::136": "55f08f700ea4f5d6bc2a32da605cf89dfb7f539e64707f761ded545c7b4628fd",
@@ -320,13 +320,20 @@
     },
     "frontend/src/components/kanban/KanbanBoard.tsx": {
       "baseline_blob": "3b679d7055b0012d65c86d23dc388464fbcf2b29",
-      "candidate_blob": "b88ca315c9b8d4572a35949d6cfbc85f2904f71a",
+      "candidate_blob": "4311cb1d1ee061f162740c53eb418a6104f42b40",
       "declarations": {
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": "8d2a36c80c065e256b2d048ca450c9760ba3f48e2a332e71d4387bba78c3179b",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": "384ffd27a286c2d0fa74e544d6ac537caeeb18780de7d48f7f0ada4a6b300726",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#REJECTED_CARD_TYPE_FILTERS::74": "2a6e7a648f42520bd2e9c9c421589c6322f366de34ab4874342b7552bdaf6537",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KANBAN_COLUMN_LIMIT::75": "df724ccebc086f697d27254cb32daa0b56086b547ce9d752087384d32b255ce5",
         "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CardTypeFiltersByStatus::77": "620b2111cbc53d50cb9f3d6a7c9a7c14bdd5eac9b995bd9eb564e3207b73c2df"
+      }
+    },
+    "frontend/src/components/kanban/KanbanCard.tsx": {
+      "baseline_blob": "cfc37132375eb16957deaa4024375430a888bb54",
+      "candidate_blob": "ff4ba91168dc86bb360e8167fd59f926c174aa24",
+      "declarations": {
+        "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCardProps::18": "65dba812825cae7bf8f953ac04f3851eddb4a25f43018e0de43f139706805f6b"
       }
     },
     "frontend/src/components/kanban/PathBRemediationPanel.tsx": {
@@ -341,7 +348,7 @@
     },
     "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {
       "baseline_blob": "55b0bd19d373dee167efb374010887152f3fba62",
-      "candidate_blob": "31d45245b9224c993b1b6d6e934656c5b37cfeb7",
+      "candidate_blob": "9f2997dbbe08d4481fc002ae8a20fcd5d20f3878",
       "declarations": {
         "ui_components:community:frontend/src/components/kanban/__tests__/CardModal.test.tsx#STATUS_LABELS_FOR_TEST::354": "6a32520d34aa296c44ffa2dc74657b0271f8a54517b6b68519a0725cb7e7d100"
       }

@@ -43,14 +43,16 @@ function validationPassed(validation: NonNullable<CardSummary['validations']>[nu
 
 export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBadge, deliveryReadiness }: KanbanCardProps) {
   const openCardModal = useDashboardStore(state => state.openCardModal);
+  const canMove = canDrag && !card.archived;
   const {
     attributes,
     listeners,
+    setActivatorNodeRef,
     setNodeRef,
     transform,
     transition,
     isDragging,
-  } = useSortable({ id: card.id, disabled: !!card.archived || !canDrag });
+  } = useSortable({ id: card.id, disabled: !canMove });
 
   const isBug = card.card_type === 'bug';
   const isTest = card.card_type === 'test';
@@ -90,21 +92,24 @@ export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBa
       ref={setNodeRef}
       style={style}
       className={`kanban-card ${isDragging ? 'dragging' : ''} ${isBug ? 'border-red-300 dark:border-red-500/40' : ''} ${isTest ? 'border-purple-300 dark:border-purple-500/40' : ''} ${isInValidation && !isBug && !isTest ? 'border-violet-300 dark:border-violet-500/40' : ''} ${isRejected ? 'ring-1 ring-rose-300/70 dark:ring-rose-700/70' : ''} ${card.archived ? 'opacity-50' : ''}`}
-      {...attributes}
     >
       <div className="flex items-start gap-2">
-        <div
+        <button
+          ref={setActivatorNodeRef}
+          type="button"
+          {...attributes}
+          {...listeners}
+          disabled={!canMove}
+          aria-label={`Move ${card.title}`}
           className={`mt-0.5 py-2 px-1 -ml-1 text-gray-400 rounded self-stretch flex items-center ${
-            canDrag && !card.archived
+            canMove
               ? 'cursor-grab hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-600'
               : 'cursor-not-allowed opacity-30'
           }`}
-          title={canDrag ? 'Move card' : 'You cannot move this card in its current state'}
-          aria-disabled={!canDrag || !!card.archived}
-          {...listeners}
+          title={canMove ? 'Move card' : 'You cannot move this card in its current state'}
         >
           <GripVertical size={14} />
-        </div>
+        </button>
         <div className="flex-1 min-w-0 cursor-pointer" onClick={() => onClick(card.id)}>
           <div className="flex items-center gap-1.5">
             {isBug && (
@@ -141,8 +146,18 @@ export function KanbanCard({ card, onClick, nameMap, canDrag = true, cognitiveBa
                 validated
               </span>
             )}
-            <h4 className="font-medium text-sm text-gray-900 dark:text-gray-100 truncate">
-              {card.title}
+            <h4 aria-label={card.title} className="min-w-0 font-medium text-sm text-gray-900 dark:text-gray-100">
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onClick(card.id);
+                }}
+                className="block max-w-full truncate rounded-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+              >
+                {card.title}
+              </button>
             </h4>
             <CognitivePendingBadge badge={cognitiveBadge} compact />
             <QABadge count={card.open_qa_count} compact />

@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 773 PNGs referenced by the 104 screenshot links in
+The Git tree contains all 775 PNGs referenced by the 105 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -720,3 +720,20 @@ Refinement name remained available to assistive technology while the
 visible heading was truncated at 390 px.
 [Stage keyboard captures](output/playwright/r5-stage-keyboard) ·
 [Installed wheel verification](inventory/r5-stage-keyboard-navigation-verification.json).
+
+### Task board keyboard navigation
+
+The installed Tasks board exposed separate controls for opening and moving
+Task, Bug and Test cards. Tab reached each title and the named dialogs opened
+with Enter at 1,440 px and Space at 390 px. The mobile replay used the
+collapsed Board sidebar. Focus moved to Close, wrapped in both directions and
+returned to the original title on Escape. Closing the linked Spec returned
+focus to the link in the still-open Task.
+
+At 1,440 px, the keyboard drag selected In Progress with one ArrowRight.
+Escape kept focus on the drag control and preserved the persisted order and
+statuses. The keyboard and pointer each moved a different Test Card from
+Not Started to In Progress through the existing drop handler. REST returned
+both saved transitions.
+[Task keyboard captures](output/playwright/r5-task-keyboard) ·
+[Installed wheel verification](inventory/r5-task-keyboard-navigation-verification.json).

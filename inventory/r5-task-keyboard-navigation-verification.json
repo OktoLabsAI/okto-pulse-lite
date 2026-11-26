@@ -1,0 +1,445 @@
+{
+  "scope": "Open Task, Bug and Test details and exercise movement on the retained Kanban Board by keyboard and pointer.",
+  "acceptance": {
+    "A61": "PARTIAL",
+    "A62": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "authority": [
+    "K01",
+    "A62"
+  ],
+  "pinned_community_tag": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "control": {
+    "source_commit": "0a4f410ac41fae73e166b6f8008bfda56b8ea812",
+    "wheel": {
+      "path": "D:/tmp/r5-stage-keyboard-7f41/wheels/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "b877c4a899a76de73d65ef69a355d15786c3f9df10da874fce9576dd860c68d5"
+    },
+    "browser": {
+      "details": [
+        {
+          "width": 1440,
+          "kind": "Task",
+          "tabIndex": -1,
+          "draggableRootRole": "button",
+          "openerFound": false,
+          "enterOpened": false,
+          "pointerFocusedDetail": false,
+          "namedDialog": false
+        },
+        {
+          "width": 1440,
+          "kind": "Bug",
+          "tabIndex": -1,
+          "draggableRootRole": "button",
+          "openerFound": false,
+          "enterOpened": false,
+          "pointerFocusedDetail": false,
+          "namedDialog": false
+        },
+        {
+          "width": 1440,
+          "kind": "Test",
+          "tabIndex": -1,
+          "draggableRootRole": "button",
+          "openerFound": false,
+          "enterOpened": false,
+          "pointerFocusedDetail": false,
+          "namedDialog": false
+        }
+      ],
+      "nestedSpec": null,
+      "log": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/before-keyboard.log",
+        "sha256": "52ff60fba3869586622b19c46227f29d716a4173009cc1de823930d6512c68ec"
+      }
+    }
+  },
+  "candidate": {
+    "wheel": {
+      "path": "D:/tmp/r5-task-keyboard-0a4f/wheels-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "74f17e1070ab2f9050db50cf4cbe324a41c5e1d31a1b691d2581908695c7d61a"
+    },
+    "verified_installed_members": 1486,
+    "frontend_output_git_tree": "810ff5f95c89a8c5bfee151c2898c73d516c5e18",
+    "wheel_member_diff": {
+      "added": [
+        "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-D0LfCvmt.js",
+        "pulse_lite/frontend_dist/assets/chunk-727SXJPM-ub6j6akw.js",
+        "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-BqveZipc.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-DRXba2C1.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-DRXba2C1.js",
+        "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-DmuHvikH.js",
+        "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-7eCf7FSY.js",
+        "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-Bo7_F-uq.js",
+        "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-BxuIgn4s.js",
+        "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-CsJZ48Lc.js",
+        "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-DhfpPmiu.js",
+        "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-7m9Fix3D.js",
+        "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-DBe192xg.js",
+        "pulse_lite/frontend_dist/assets/index-DBAapWFu.js",
+        "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-uyPO7Eq3.js",
+        "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-D6iM9u52.js",
+        "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-Bg0Vai6H.js",
+        "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-Di5YAH6_.js",
+        "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-C6Zm40MO.js",
+        "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-DppzWjXQ.js",
+        "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-0ZcGgzmi.js",
+        "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-XYMdXZzT.js",
+        "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-BzMSws_q.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-BbKT0u8e.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-DnkBBuD2.js",
+        "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-O5bI09DG.js",
+        "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-DKMT2Dmt.js",
+        "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-Bvpka2XC.js",
+        "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-B9fi-Q38.js"
+      ],
+      "removed": [
+        "pulse_lite/frontend_dist/assets/architectureDiagram-3BPJPVTR-jHrvgx-k.js",
+        "pulse_lite/frontend_dist/assets/chunk-727SXJPM-DLxvDTsk.js",
+        "pulse_lite/frontend_dist/assets/chunk-AQP2D5EJ-BQaBAxcD.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-4FO5ZUOK-CWNdK8C_.js",
+        "pulse_lite/frontend_dist/assets/classDiagram-v2-Q7XG4LA2-CWNdK8C_.js",
+        "pulse_lite/frontend_dist/assets/dagre-BM42HDAG-hIRIHxDD.js",
+        "pulse_lite/frontend_dist/assets/diagram-2AECGRRQ-CtkFLQn1.js",
+        "pulse_lite/frontend_dist/assets/diagram-5GNKFQAL-BWS5wpNz.js",
+        "pulse_lite/frontend_dist/assets/diagram-LMA3HP47-DTEM7al4.js",
+        "pulse_lite/frontend_dist/assets/diagram-OG6HWLK6-T7j7B2Sj.js",
+        "pulse_lite/frontend_dist/assets/erDiagram-TEJ5UH35-DHF-u94e.js",
+        "pulse_lite/frontend_dist/assets/flowDiagram-I6XJVG4X-DjNh7Dcp.js",
+        "pulse_lite/frontend_dist/assets/ganttDiagram-6RSMTGT7-BMR22m8M.js",
+        "pulse_lite/frontend_dist/assets/index-BzHyeyEK.js",
+        "pulse_lite/frontend_dist/assets/infoDiagram-5YYISTIA-Cta_EFQS.js",
+        "pulse_lite/frontend_dist/assets/ishikawaDiagram-YF4QCWOH-DoO5F7lq.js",
+        "pulse_lite/frontend_dist/assets/kanban-definition-UN3LZRKU-DDtjqcDu.js",
+        "pulse_lite/frontend_dist/assets/mindmap-definition-RKZ34NQL-clWdIAq-.js",
+        "pulse_lite/frontend_dist/assets/pieDiagram-4H26LBE5-BXDSZxBY.js",
+        "pulse_lite/frontend_dist/assets/quadrantDiagram-W4KKPZXB-C_H6_lmO.js",
+        "pulse_lite/frontend_dist/assets/requirementDiagram-4Y6WPE33-Cpe83-Ax.js",
+        "pulse_lite/frontend_dist/assets/sankeyDiagram-5OEKKPKP-DqwvB-Wn.js",
+        "pulse_lite/frontend_dist/assets/sequenceDiagram-3UESZ5HK-BISACgJq.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-AJRCARHV-D9l-TjQ3.js",
+        "pulse_lite/frontend_dist/assets/stateDiagram-v2-BHNVJYJU-VvXzDRtv.js",
+        "pulse_lite/frontend_dist/assets/timeline-definition-PNZ67QCA-xkl5iJQ4.js",
+        "pulse_lite/frontend_dist/assets/vennDiagram-CIIHVFJN-Dj_qL2nj.js",
+        "pulse_lite/frontend_dist/assets/wardleyDiagram-YWT4CUSO-DEgJnDt2.js",
+        "pulse_lite/frontend_dist/assets/xychartDiagram-2RQKCTM6-DXnuBmdR.js"
+      ],
+      "modified": [
+        "okto_pulse_lite-0.4.3.dist-info/RECORD",
+        "pulse_lite/frontend_dist/index.html",
+        "pulse_lite/frontend_dist/pulse-frontend-contract.json"
+      ]
+    },
+    "browser": {
+      "details": [
+        {
+          "width": 1440,
+          "kind": "Task",
+          "titleSteps": 10,
+          "outline": true,
+          "activation": "Enter",
+          "initialFocus": "Close card dialog",
+          "backwardCycle": true,
+          "forwardCycle": true,
+          "escapeRestoredTitle": true
+        },
+        {
+          "width": 1440,
+          "kind": "Bug",
+          "titleSteps": 13,
+          "outline": true,
+          "activation": "Enter",
+          "initialFocus": "Close card dialog",
+          "backwardCycle": true,
+          "forwardCycle": true,
+          "escapeRestoredTitle": true
+        },
+        {
+          "width": 1440,
+          "kind": "Test",
+          "titleSteps": 19,
+          "outline": true,
+          "activation": "Enter",
+          "initialFocus": "Close card dialog",
+          "backwardCycle": true,
+          "forwardCycle": true,
+          "escapeRestoredTitle": true
+        },
+        {
+          "width": 390,
+          "kind": "Task",
+          "titleSteps": 10,
+          "outline": true,
+          "activation": "Space",
+          "initialFocus": "Close card dialog",
+          "backwardCycle": true,
+          "forwardCycle": true,
+          "escapeRestoredTitle": true
+        },
+        {
+          "width": 390,
+          "kind": "Bug",
+          "titleSteps": 13,
+          "outline": true,
+          "activation": "Space",
+          "initialFocus": "Close card dialog",
+          "backwardCycle": true,
+          "forwardCycle": true,
+          "escapeRestoredTitle": true
+        },
+        {
+          "width": 390,
+          "kind": "Test",
+          "titleSteps": 19,
+          "outline": true,
+          "activation": "Space",
+          "initialFocus": "Close card dialog",
+          "backwardCycle": true,
+          "forwardCycle": true,
+          "escapeRestoredTitle": true
+        }
+      ],
+      "nestedSpec": {
+        "enteredByKeyboard": true,
+        "escapeReturnedToExactLink": true,
+        "parentRemainedOpen": true
+      },
+      "log": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/after-keyboard.log",
+        "sha256": "795d8bf753aadeb06df143ef15a6a87ea3d71cb9f174e7ac259a8a4ca7f351a0"
+      }
+    },
+    "screenshots": {
+      "output/playwright/r5-task-keyboard/task-1440.png": {
+        "sha256": "85b6df4429ecc612c6998d1c4d0ece0ea225c2d0b12e185917f8f88387d0e077",
+        "width": 896,
+        "height": 810
+      },
+      "output/playwright/r5-task-keyboard/test-390.png": {
+        "sha256": "a40bc3080674013db8a31f63ace0597c566ff06a826b9dce8e64f4cced190e8b",
+        "width": 390,
+        "height": 810
+      }
+    }
+  },
+  "motion": {
+    "keyboard_cancel": {
+      "keyboardDragStarted": true,
+      "arrowRightPressed": true,
+      "cancelled": true,
+      "controlRetainedFocus": true,
+      "log": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/cancel-motion.log",
+        "sha256": "acfd72b94eebfd00f7601f75d96e893fe18ae704b7ef9b72592bc57e99591b7f"
+      }
+    },
+    "move": {
+      "keyboardDragStarted": true,
+      "keyboardMovedTo": "In Progress",
+      "pointerMovedTo": "In Progress",
+      "log": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/move-motion.log",
+        "sha256": "92ace2db0b553e668fcd90bc98c2e491ecbb644acb60a5ece320949439f6c339"
+      }
+    },
+    "rest_after_cancel": {
+      "Task": {
+        "id": "e56dda91-82cd-596b-bf4c-ee5bb0fddb6b",
+        "title": "Keyboard audit Task",
+        "status": "not_started",
+        "card_type": "normal",
+        "position": 0
+      },
+      "Bug": {
+        "id": "730f2aec-5da8-548d-a770-31c3bf493d0a",
+        "title": "Keyboard audit Bug",
+        "status": "not_started",
+        "card_type": "bug",
+        "position": 1
+      },
+      "Test": {
+        "id": "852f5a86-3000-571e-a510-92ccd6641fdb",
+        "title": "Keyboard audit Test",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 3
+      },
+      "Move": {
+        "id": "2e70852f-01d5-5f2a-9ccf-ff9722f0a15d",
+        "title": "Keyboard audit Move",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 2
+      },
+      "Pointer": {
+        "id": "a701032c-777e-5cbf-94d1-83faf5bf7144",
+        "title": "Keyboard audit Pointer",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 4
+      }
+    },
+    "rest_after_move": {
+      "Task": {
+        "id": "e56dda91-82cd-596b-bf4c-ee5bb0fddb6b",
+        "title": "Keyboard audit Task",
+        "status": "not_started",
+        "card_type": "normal",
+        "position": 0
+      },
+      "Bug": {
+        "id": "730f2aec-5da8-548d-a770-31c3bf493d0a",
+        "title": "Keyboard audit Bug",
+        "status": "not_started",
+        "card_type": "bug",
+        "position": 1
+      },
+      "Test": {
+        "id": "852f5a86-3000-571e-a510-92ccd6641fdb",
+        "title": "Keyboard audit Test",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 2
+      },
+      "Move": {
+        "id": "2e70852f-01d5-5f2a-9ccf-ff9722f0a15d",
+        "title": "Keyboard audit Move",
+        "status": "in_progress",
+        "card_type": "test",
+        "position": 0
+      },
+      "Pointer": {
+        "id": "a701032c-777e-5cbf-94d1-83faf5bf7144",
+        "title": "Keyboard audit Pointer",
+        "status": "in_progress",
+        "card_type": "test",
+        "position": 1
+      }
+    },
+    "spec_admission": {
+      "spec_id": "975210bc-3105-4f96-b057-b3478f0978ed",
+      "status": "validated",
+      "require_spec_validation": false,
+      "skip_rules_coverage_global": true,
+      "skip_code_evidence_coverage_global": true,
+      "auto_derive_spec_resources_enabled": false,
+      "decomposition_review": "approve"
+    }
+  },
+  "fixtures": {
+    "method": "The installed REST API created separate Board fixtures. Each Spec passed through Review and Approved after configuring the existing Checklist binding. The candidate restarted from the same isolated home after native evaluation admitted its Spec to Validated for Test Card movement.",
+    "before": {
+      "Task": {
+        "id": "afcd7aaf-b12e-5a36-8501-6ffb6d38fb7d",
+        "title": "Keyboard audit Task",
+        "status": "not_started",
+        "card_type": "normal"
+      },
+      "Bug": {
+        "id": "61667a41-38de-5dc1-98de-007c8d286dcd",
+        "title": "Keyboard audit Bug",
+        "status": "not_started",
+        "card_type": "bug"
+      },
+      "Test": {
+        "id": "e62acd4b-b13f-5bc6-90fd-37e78dd73b8f",
+        "title": "Keyboard audit Test",
+        "status": "not_started",
+        "card_type": "test"
+      },
+      "Move": {
+        "id": "01a45ce8-af14-5f89-8374-c76786035282",
+        "title": "Keyboard audit Move",
+        "status": "not_started",
+        "card_type": "test"
+      },
+      "Pointer": {
+        "id": "95da09a7-22fa-5c74-8783-4320ed08e391",
+        "title": "Keyboard audit Pointer",
+        "status": "not_started",
+        "card_type": "test"
+      }
+    },
+    "after": {
+      "Task": {
+        "id": "e56dda91-82cd-596b-bf4c-ee5bb0fddb6b",
+        "title": "Keyboard audit Task",
+        "status": "not_started",
+        "card_type": "normal",
+        "position": 0
+      },
+      "Bug": {
+        "id": "730f2aec-5da8-548d-a770-31c3bf493d0a",
+        "title": "Keyboard audit Bug",
+        "status": "not_started",
+        "card_type": "bug",
+        "position": 1
+      },
+      "Test": {
+        "id": "852f5a86-3000-571e-a510-92ccd6641fdb",
+        "title": "Keyboard audit Test",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 3
+      },
+      "Move": {
+        "id": "2e70852f-01d5-5f2a-9ccf-ff9722f0a15d",
+        "title": "Keyboard audit Move",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 2
+      },
+      "Pointer": {
+        "id": "a701032c-777e-5cbf-94d1-83faf5bf7144",
+        "title": "Keyboard audit Pointer",
+        "status": "not_started",
+        "card_type": "test",
+        "position": 4
+      }
+    }
+  },
+  "tests": {
+    "red-exact": {
+      "tests": 101,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 98,
+      "test_files": 2,
+      "junit": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/red-exact.junit.xml",
+        "sha256": "1d8a774ff48e84c3f79d6953ae9c145325fde8a06fffbea3d6389985abf15af7"
+      }
+    },
+    "green": {
+      "tests": 232,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 229,
+      "test_files": 18,
+      "junit": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/green.junit.xml",
+        "sha256": "6dcd86c5a93454d24e404d6603d7edf3dc0c0b19fdc614fa8ba0776faa604fc4"
+      }
+    },
+    "green-final": {
+      "tests": 232,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 232,
+      "test_files": 18,
+      "junit": {
+        "path": "D:/tmp/r5-task-keyboard-0a4f/green-final.junit.xml",
+        "sha256": "d111f82ca131268bdc1a5fbd6f8df1e478865eae77ac9a6e81462c5643cfaf0c"
+      }
+    }
+  },
+  "test_timing": "Three foreign-Spec context cases exhausted the 5-second test limit in the first combined run. The identical assertions ran with a 20-second limit in the final suite.",
+  "browser_scope": "Microsoft Edge via Playwright CLI. The candidate dialog journeys ran at 1440 and 390 CSS px with the Board sidebar closed at 390 px. Drag checks ran at 1440 px.",
+  "remaining_scope": "A62 remains partial for accessibility outside the recorded paths."
+}

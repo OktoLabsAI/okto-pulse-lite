@@ -4596,3 +4596,21 @@ initial focus, Tab wrapping and Escape return at 1,440 and 390 px. At 390 px
 the Board sidebar was collapsed and the visible Refinement title was
 truncated in the header. A62 stays partial for the remaining interface.
 [Stage keyboard verification](inventory/r5-stage-keyboard-navigation-verification.json).
+
+### Task, Bug and Test Card keyboard navigation
+
+The preceding wheel presented the Card wrapper as a control but left the
+title outside the Tab order. Enter did not open the detail, and pointer
+activation left focus outside the unnamed overlay. The corrected wheel
+exposed named dialogs and separate open and drag controls. The browser
+replayed six detail paths and the linked Spec focus return after restarting
+the isolated installation.
+
+The keyboard drag selected the next enabled status column. Cancelling with
+Escape preserved the Board state and returned focus to the drag control.
+Both keyboard and pointer drops of eligible Test Cards persisted In Progress
+through the native REST route. The final focused suite passed 232 tests. The
+rerun used a 20-second test limit after three foreign-Spec context cases
+exceeded the initial five-second limit. A62 remains partial elsewhere in the
+interface.
+[Task board keyboard verification](inventory/r5-task-keyboard-navigation-verification.json).

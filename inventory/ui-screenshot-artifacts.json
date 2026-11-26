@@ -982,6 +982,10 @@
       "output/playwright/r5-stage-keyboard/story-1440.png",
       "output/playwright/r5-stage-keyboard/ideation-1440.png",
       "output/playwright/r5-stage-keyboard/refinement-390.png"
+    ],
+    "output/playwright/r5-task-keyboard": [
+      "output/playwright/r5-task-keyboard/task-1440.png",
+      "output/playwright/r5-task-keyboard/test-390.png"
     ]
   },
   "screenshots": {
@@ -4848,6 +4852,16 @@
     "output/playwright/r5-stage-keyboard/refinement-390.png": {
       "sha256": "9b2f468384dd41c4436b609b5299c04a040a398192a4855b1ba8375a7f8f3174",
       "width": 358,
+      "height": 810
+    },
+    "output/playwright/r5-task-keyboard/task-1440.png": {
+      "sha256": "85b6df4429ecc612c6998d1c4d0ece0ea225c2d0b12e185917f8f88387d0e077",
+      "width": 896,
+      "height": 810
+    },
+    "output/playwright/r5-task-keyboard/test-390.png": {
+      "sha256": "a40bc3080674013db8a31f63ace0597c566ff06a826b9dce8e64f4cced190e8b",
+      "width": 390,
       "height": 810
     }
   }

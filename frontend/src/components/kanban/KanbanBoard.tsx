@@ -10,10 +10,13 @@ import {
   DragOverlay,
   type DragStartEvent,
   rectIntersection,
+  type KeyboardCoordinateGetter,
+  KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
+import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { Filter, Search, X, Check } from 'lucide-react';
 import toast from 'react-hot-toast';
 import {
@@ -539,12 +542,39 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
     !accessLost && !authorizing && permissions.has('code_traceability.evidence.read'), `${refreshKey}:${liveRevision}`,
     isCardModalOpen || stackOwnsCard);
 
+  const keyboardCoordinates = useCallback<KeyboardCoordinateGetter>((event, sensor) => {
+    const step = event.code === 'ArrowRight' ? 1 : event.code === 'ArrowLeft' ? -1 : 0;
+    if (!step) return sortableKeyboardCoordinates(event, sensor);
+    event.preventDefault();
+
+    const { active, over, collisionRect, droppableContainers, droppableRects } = sensor.context;
+    if (!active || !collisionRect) return;
+    const overId = over?.id ?? active.id;
+    const current = CARD_STATUSES.findIndex(status =>
+      status === overId || renderedColumns[status]?.some(card => card.id === overId));
+    if (current === -1) return;
+
+    // Horizontal keys target the next enabled status column. The default
+    // coordinate getter can choose a differently aligned card in this column.
+    for (let index = current + step; index >= 0 && index < CARD_STATUSES.length; index += step) {
+      const status = CARD_STATUSES[index];
+      const column = droppableContainers.get(status);
+      const bounds = droppableRects.get(status);
+      if (!bounds || !column || column.disabled) continue;
+      return {
+        x: bounds.left + (bounds.width - collisionRect.width) / 2,
+        y: Math.max(bounds.top, Math.min(collisionRect.top, bounds.bottom - collisionRect.height)),
+      };
+    }
+  }, [renderedColumns]);
+
   const sensors = useSensors(
     useSensor(PointerSensor, {
       activationConstraint: {
         distance: 8,
       },
-    })
+    }),
+    useSensor(KeyboardSensor, { coordinateGetter: keyboardCoordinates }),
   );
 
   const handleDragStart = (event: DragStartEvent) => {
@@ -869,6 +899,10 @@ export function KanbanBoard({ boardId, refreshKey = 0 }: KanbanBoardProps) {
           onDragStart={handleDragStart}
           onDragOver={handleDragOver}
           onDragEnd={handleDragEnd}
+          onDragCancel={() => {
+            setActiveCard(null);
+            setDragFromStatus(null);
+          }}
         >
           <div className="flex h-full gap-4 overflow-x-auto overflow-y-hidden pb-4">
             {CARD_STATUSES.map((status) => {

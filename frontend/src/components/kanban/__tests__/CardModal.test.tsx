@@ -483,6 +483,26 @@ function policyRejection(
 }
 
 describe('CardModal', () => {
+  it('focuses the named card dialog on opening and returns focus on Escape', async () => {
+    const showCard = (open: boolean) => (
+      <>
+        <button type="button">Open card</button>
+        {open && <CardModal boardId="board-1" onClose={() => rerender(showCard(false))} />}
+      </>
+    );
+    const { rerender } = render(showCard(false));
+    const opener = screen.getByRole('button', { name: 'Open card' });
+    opener.focus();
+    rerender(showCard(true));
+
+    const dialog = await screen.findByRole('dialog', { name: bugCard.title });
+    const close = within(dialog).getByRole('button', { name: 'Close card dialog' });
+    await waitFor(() => expect(close).toHaveFocus());
+    fireEvent.keyDown(close, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: bugCard.title })).not.toBeInTheDocument();
+    expect(opener).toHaveFocus();
+  });
+
   it('does not dismiss the Card when interacting with or closing its nested Spec', async () => {
     apiMock.getSpec.mockResolvedValue({ id: 'spec-1', title: 'Nested source Spec', status: 'draft', version: 1,
       test_scenarios: [], business_rules: [], api_contracts: [], technical_requirements: [], knowledge_bases: [] });
