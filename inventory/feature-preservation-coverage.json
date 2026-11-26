@@ -41167,7 +41167,9 @@
     },
     "files:community:tests/test_global_discovery_recovery_installed_e2e.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-current-candidate-audit.json"
+      ]
     },
     "files:community:tests/test_global_discovery_recovery_lifespan.py": {
       "disposition": "MODIFY",

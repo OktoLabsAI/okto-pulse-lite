@@ -4439,3 +4439,29 @@ both original Targets and executions in the migrated copy. Both Cards are
 still Done. The original archive was opened read-only and its hash matched
 after preparation.
 [Readiness and packaged guides](inventory/r5-readiness-and-packaged-guides-qualification.json).
+
+The installed Lite runtime reopened the Normal Card and reset the scenario
+through REST in the disposable operator home. The Spec retained edition 3.
+The A/B source hashes and historical frontend provenance rechecked
+successfully. The Lite process served the frontend assets from its exact
+single wheel. Native reads established hashes for 47 existing historical
+records before the first browser action.
+
+The installed A/B journey passed four checkpoints through the controlled B
+failure. Native projections kept the two A requirements verified and revoked
+only the B requirement. The human progress form issued its native receipt.
+The browser halted while observing the Validation icon for the next B
+report. The remaining checkpoints and final delivery receipt are pending.
+
+All eight installed recovery cases passed across the original run and the
+focused replay on the exact wheel. The hard-kill case first stopped at the
+test's temporary-folder naming check. With the required folder name, it
+terminated its owned child and verified adoption, crash accounting and
+completion. The pinned installed operator journey is the only inventory
+entry without an evidence link.
+
+The candidate audit verified all 489 indexed PNGs, the current frontend
+tree and the evidence paths for 58 Board settings and 23 gate contracts.
+The acceptance matrix still contains 82 passes, seven partial cases, two
+checkpoints and one pending case.
+[Current candidate audit](inventory/r5-current-candidate-audit.json).
