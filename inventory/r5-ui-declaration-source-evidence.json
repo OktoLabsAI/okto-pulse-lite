@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 52,
-  "checked_declarations": 878,
+  "checked_files": 53,
+  "checked_declarations": 879,
   "scope": "Matched KEEP declarations in changed pinned modules. Digests cover normalized declaration syntax, excluding comments.",
   "files": {
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -494,6 +494,13 @@
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceOptionsDisplay::864": "0fa782bafd045cbfa1dbe89060afea86dd2559ccd9f6fe93914d9175da1f2b87",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceAnswerForm::889": "70ddec38e037cc3567ede6dfd73d284fe6065405257413f6baf20543211f2825",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#QATab:QATab:962": "613b50b1d046819c91aa6e1fd432c3d32d18dbf7698539fcacc1acb0f661acf7"
+      }
+    },
+    "frontend/src/components/specs/SpecPlanningSummary.tsx": {
+      "baseline_blob": "6f1e86c8c7ec08ecd02a03a46627c0a24fb81851",
+      "candidate_blob": "b8395caf2e400eb886a304f61c07eaf048c08cf1",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#SpecValidationSummaryCard:SpecValidationSummaryCard:17": "489a65aafe7dac78cb2ed33ce93651da617f56157486c6f4dfea57ff53d0e073"
       }
     },
     "frontend/src/components/specs/SpecValidationPanel.tsx": {

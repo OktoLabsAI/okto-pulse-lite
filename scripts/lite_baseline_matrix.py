@@ -94,6 +94,7 @@ NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.
 SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
+SPEC_RESOURCE_STATUS_EVIDENCE = "inventory/r5-spec-planning-resource-status-verification.json"
 CHECKLIST_BOARD_EVIDENCE = "inventory/r5-checklist-gate-board-settings-verification.json"
 SPEC_THRESHOLD_EVIDENCE = "inventory/r5-spec-validation-thresholds-verification.json"
 TASK_THRESHOLD_EVIDENCE = "inventory/r5-task-validation-thresholds-verification.json"
@@ -275,6 +276,7 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/analytics/DateFilter.tsx": {"<module>", "DateFilter"},
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {"<module>", "SpecCoveragePanel", "CoverageContent"},
     "frontend/src/components/specs/SpecValidationPanel.tsx": {"<module>", "SpecValidationPanel"},
+    "frontend/src/components/specs/SpecPlanningSummary.tsx": {"<module>", "SpecPlanningSummary"},
     "frontend/src/types/index.ts": {
         "<module>", "SpecValidationConclusionResponse", "SpecValidationSubmitResponse", "RequirementLintPreflight",
     },
@@ -2719,14 +2721,22 @@ REFINEMENT_AMBIGUITY_DOCS = {
     "src/okto_pulse/core/mcp/resources/workflows/refinements.md": REFINEMENT_AMBIGUITY_DELTA,
 }
 
-TASK_LINK_PLANNING_DELTA = (
-    "M01/K06/A16/A1-06",
-    "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. Preserve native predicates, per-Task exceptions and Code Evidence integrity checks.",
+SPEC_RESOURCE_STATUS_DELTA = (
+    "M08/K06/A16/A1-06",
+    "Distinguish checks disabled by Board policy from native inapplicability in Spec planning diagnostics.",
+)
+SPEC_PLANNING_READINESS_DELTA = (
+    "M01/M08/K06/A16/A1-06",
+    "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. "
+    "Report the native Architecture N/A mark independently from disabled policy. "
+    "Preserve native predicates, per-Task exceptions and Code Evidence integrity checks.",
 )
 LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
 FILE_DELTAS = {
-    ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): TASK_LINK_PLANNING_DELTA,
+    ("core", "src/okto_pulse/core/services/spec_planning_readiness.py"): SPEC_PLANNING_READINESS_DELTA,
+    ("community", "frontend/src/components/specs/SpecPlanningSummary.tsx"): SPEC_RESOURCE_STATUS_DELTA,
+    ("community", "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"): SPEC_RESOURCE_STATUS_DELTA,
     ("core", "tests/test_kg_global_discovery.py"): ("M01/M11/A39/A68", "Exercise the relocated Grafx router and verify that both orphan and paired legacy WAL bytes block reprovisioning without changes."),
     ("core", "tests/test_rkg04_connectivity_dlq_reprocess.py"): ("M01/M11/A39/A68", "Supply identified Spec children, the native decision reader and an empty architecture population to the retained DLQ replay."),
     ("core", "tests/test_rkg07_replay_regression.py"): ("M01/M11/A39/A68", "Supply the native decision reader and the fixture's empty architecture population to the retained graph and cognition replay."),
@@ -4569,10 +4579,15 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
             ("tests/test_spec_planning_resource_parity.py", RESOURCE_COVERAGE_BOARD_EVIDENCE, INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
     }
+    diagnostics = {
+        "policy_compliance": "Show native inapplicability in the operator panel.",
+        "architecture": "Report when Board policy disables Architecture and when the Spec has a native N/A mark.",
+        "resource_coverage": "Identify whether Board policy disabled resource task coverage or Spec validation.",
+    }
     for key, (fields, purpose, evidence_paths) in additional.items():
         field_defaults = {field: json.loads(settings_by_field[field]["baseline_contract"]).get("default") for field in fields}
         ui_refs = sorted({ref for field in fields for ref in json.loads(settings_by_field[field]["ui_references"])})
-        rows.append({
+        row = {
             "id": PLANNING_GATE_PREFIX + key,
             "setting": key,
             "schema": f"core:{PLANNING_REGISTRY_PATH}:{registry[key]}",
@@ -4587,7 +4602,13 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
             "authority": "DEFAULT KEEP/A1-06",
             "resulting_rule": purpose,
             "test_evidence": "; ".join(evidence_paths),
-        })
+        }
+        if key in diagnostics:
+            row.update(disposition="MODIFY", authority=SPEC_RESOURCE_STATUS_DELTA[0],
+                       resulting_rule=f"{purpose} {diagnostics[key]}")
+            row["test_evidence"] += "; frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx"
+            row["test_evidence"] += f"; {SPEC_RESOURCE_STATUS_EVIDENCE}"
+        rows.append(row)
     if {row["setting"] for row in rows} | PLANNING_GATE_ALIASES.keys() != registry.keys():
         raise ValueError("Planning gate rows do not cover the pinned component registry")
     return rows
@@ -5059,7 +5080,7 @@ REVIEWED_SURFACE_DELTAS = {
         "M02/R08/A1-06", "Keep the API contract coverage blocker and confirm that it names the Lite Task link operation.",
     ),
     "gate_candidates:core:src/okto_pulse/core/services/spec_planning_readiness.py#read_spec_planning_readiness": (
-        "K06/A16/A1-06", TASK_LINK_PLANNING_DELTA[1],
+        "M08/K06/A16/A1-06", SPEC_PLANNING_READINESS_DELTA[1],
     ),
     "domain:core:src/okto_pulse/core/domain/spec_dependency.py#transition_starts_spec_execution": (
         "M03/M08/K05", "Treat direct Review starts and Done reopens as execution starts for the native dependency fence.",

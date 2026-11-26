@@ -986,6 +986,11 @@
     "output/playwright/r5-task-keyboard": [
       "output/playwright/r5-task-keyboard/task-1440.png",
       "output/playwright/r5-task-keyboard/test-390.png"
+    ],
+    "output/playwright/r5-gate-status": [
+      "output/playwright/r5-gate-status/desktop-active-policy.png",
+      "output/playwright/r5-gate-status/desktop-policy-off.png",
+      "output/playwright/r5-gate-status/mobile-active-policy.png"
     ]
   },
   "screenshots": {
@@ -4863,6 +4868,21 @@
       "sha256": "a40bc3080674013db8a31f63ace0597c566ff06a826b9dce8e64f4cced190e8b",
       "width": 390,
       "height": 810
+    },
+    "output/playwright/r5-gate-status/desktop-active-policy.png": {
+      "sha256": "f24cf959bc37e116164409ccbe311d83d6ca780ade4255511fd0f5fd280c4f5f",
+      "width": 688,
+      "height": 702
+    },
+    "output/playwright/r5-gate-status/desktop-policy-off.png": {
+      "sha256": "c814d7dc57b503febd60b6d7837ed8d256e273c567ac3fcf69536a36273fdfa2",
+      "width": 688,
+      "height": 726
+    },
+    "output/playwright/r5-gate-status/mobile-active-policy.png": {
+      "sha256": "db9bf6f511df692347d0fcf90f1387cfb983c3110daf0a65fd56eb366124af9f",
+      "width": 278,
+      "height": 795
     }
   }
 }

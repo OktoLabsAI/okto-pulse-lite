@@ -737,3 +737,14 @@ Not Started to In Progress through the existing drop handler. REST returned
 both saved transitions.
 [Task keyboard captures](output/playwright/r5-task-keyboard) ·
 [Installed wheel verification](inventory/r5-task-keyboard-navigation-verification.json).
+
+### Spec planning policy and applicability
+
+The installed validation panel explained the two disabled resource checks.
+Changing two switches in Board Settings persisted both policy edits through
+REST. The same Spec showed Architecture Not applicable from the saved mark
+and resource allocation Required for the uncovered mockup. Policy Compliance
+showed Not applicable for the operator throughout. The browser verified the
+changed view at 1,440 and 390 px with the Board sidebar collapsed at 390 px.
+[Planning captures](output/playwright/r5-gate-status) ·
+[Installed verification](inventory/r5-spec-planning-resource-status-verification.json).

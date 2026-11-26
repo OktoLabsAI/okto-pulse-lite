@@ -81,13 +81,15 @@ PLANNING_POLICY_COMPONENTS = {
     "skip_task_requirement_link_gate_global": ("task_requirement_links",),
 }
 
-OFF = ("ready", "off", "off", ())
 PASSED = ("ready", "blocking", "passed", ())
 QUALITY_OFF = ("ready", "off", "off", ("spec_validation_disabled_by_board_policy",))
+ARCHITECTURE_OFF = ("ready", "off", "off", ("architecture_not_required_by_board_policy",))
+ARCHITECTURE_NOT_APPLICABLE = ("ready", "blocking", "not_applicable", ("architecture_marked_not_applicable",))
+RESOURCE_COVERAGE_OFF = ("ready", "off", "off", ("resource_task_coverage_disabled_by_board_policy",))
 EXTENDED_INITIAL = {
     "spec_validation": ("blocked", "blocking", "missing", ("spec_validation_required",)),
     "requirement_lint": ("blocked", "blocking", "failed", ("requirement_lint_required",)),
-    "architecture": OFF,
+    "architecture": ARCHITECTURE_OFF,
     "resource_coverage": ("blocked", "blocking", "failed", ("resource_gate_spec_task_coverage",)),
     "code_evidence": PASSED,
 }
@@ -95,14 +97,14 @@ ARCHITECTURE_REQUIRED = ("blocked", "blocking", "failed", ("resource_gate_spec_m
 EXTENDED_POLICY_STEPS = (
     ("require_architecture", {"auto_derive_spec_resources_enabled": True, "auto_derive_spec_resource_types": ["architecture"]},
      {"architecture": ARCHITECTURE_REQUIRED}),
-    ("disable_resource_coverage", {"require_spec_resource_task_coverage": False}, {"resource_coverage": OFF}),
+    ("disable_resource_coverage", {"require_spec_resource_task_coverage": False}, {"resource_coverage": RESOURCE_COVERAGE_OFF}),
     ("reenable_resource_coverage", {"require_spec_resource_task_coverage": True},
      {"resource_coverage": EXTENDED_INITIAL["resource_coverage"]}),
     ("derive_mockups_only", {"auto_derive_spec_resource_types": ["mockup"]},
-     {"architecture": OFF, "resource_coverage": PASSED}),
+     {"architecture": ARCHITECTURE_OFF, "resource_coverage": PASSED}),
     ("disable_resource_automation", {"auto_derive_spec_resources_enabled": False}, {}),
     ("disable_spec_validation", {"require_spec_validation": False},
-     {"spec_validation": QUALITY_OFF, "requirement_lint": QUALITY_OFF, "resource_coverage": OFF}),
+     {"spec_validation": QUALITY_OFF, "requirement_lint": QUALITY_OFF, "resource_coverage": QUALITY_OFF}),
     ("skip_code_evidence", {"skip_code_evidence_coverage_global": True},
      {"code_evidence": ("ready", "off", "off", ("disabled_by_board_policy",))}),
 )
@@ -290,6 +292,10 @@ def check_extended_planning_policies(api, mcp, boards, expected, *, mockup_propa
         }
         wanted = expected if label == "edited" else EXTENDED_INITIAL
         assert {key: decisions[key] for key in wanted} == wanted, (label, decisions, wanted)
+        architecture_applicable = wanted["architecture"] != ARCHITECTURE_NOT_APPLICABLE
+        for cycle in (rest, mcp_cycle):
+            architecture = next(item for item in cycle["planning_readiness"]["components"] if item["key"] == "architecture")
+            assert architecture["applicable"] is architecture_applicable, (label, architecture)
 
         coverage = api("GET", f"/resource-gate/specs/{spec_id}/task-coverage?board_id={board_id}")
         settings = api("GET", f"/boards/{board_id}")["settings"]
@@ -396,7 +402,8 @@ def exercise(python: Path, directory: Path, baseline: dict) -> dict:
                 "justification": "The fixture only changes existing text and requires no architecture.",
             })
             extended["after_architecture_not_applicable"] = check_extended_planning_policies(
-                api, mcp, fixture, {**expected_extended, "architecture": PASSED}, mockup_propagated=True,
+                api, mcp, fixture, {**expected_extended, "architecture": ARCHITECTURE_NOT_APPLICABLE},
+                mockup_propagated=True,
             )
             decisions["after_restart"] = check_planning_policies(api, mcp, fixture, disabled)
             assert decisions["after_restart"] == next(reversed(decisions["updates"].values()))

@@ -2,8 +2,8 @@
   "total_inventory": 30578,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26197,
-    "MODIFY": 4378,
+    "KEEP": 26188,
+    "MODIFY": 4387,
     "REMOVE": 3
   },
   "surfaces": {
@@ -10436,7 +10436,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -34383,10 +34384,10 @@
       ]
     },
     "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SpecValidationHistoryPanel.tsx": {
@@ -34706,11 +34707,11 @@
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
@@ -52740,7 +52741,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -62216,10 +62218,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
@@ -69756,7 +69759,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
@@ -69994,10 +69998,12 @@
       ]
     },
     "gate_contract:spec_planning_architecture": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "tests/test_spec_planning_resource_parity.py",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "gate_contract:spec_planning_business_coverage": {
@@ -70048,9 +70054,11 @@
       ]
     },
     "gate_contract:spec_planning_policy_compliance": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "tests/test_spec_planning_policy_parity.py"
+        "tests/test_spec_planning_policy_parity.py",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "gate_contract:spec_planning_requirement_lint": {
@@ -70061,11 +70069,13 @@
       ]
     },
     "gate_contract:spec_planning_resource_coverage": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "tests/test_spec_planning_resource_parity.py",
         "inventory/r5-resource-coverage-board-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
@@ -178807,21 +178817,21 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#SpecPlanningSummary:SpecPlanningSummary:61": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#SpecValidationSummaryCard:SpecValidationSummaryCard:17": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecValidationHistoryPanel.tsx#<module>::1": {
@@ -179404,9 +179414,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-planning-resource-status-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx#<module>::1": {

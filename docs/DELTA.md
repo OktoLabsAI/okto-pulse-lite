@@ -862,3 +862,19 @@ deadline. Global search resolves the credential's assigned Boards and selects
 the requested layer. The Cypher route reuses the original read-only handler's
 query bounds, result projection and hit accounting.
 [Native query field parity](../inventory/r5-kg-native-query-field-parity.json).
+
+## Spec planning resource diagnostics
+
+The planning projection in REST validation cycles and `pulse_next` uses the
+existing `state`, `mode`, `applicable`, `native_result` and `reason_codes` fields.
+Architecture now reports `architecture_not_required_by_board_policy` when
+Board settings disable that check. A saved Architecture N/A mark resolves
+to `ready`, `blocking`, `applicable=false`, `not_applicable`, with the reason
+`architecture_marked_not_applicable`. The native Resource Gate supplies the
+effective resource state. This projection runs after the existing read checks.
+
+Resource allocation returns `resource_task_coverage_disabled_by_board_policy`
+or `spec_validation_disabled_by_board_policy`, according to the effective
+Board setting. The validation panel renders both reasons alongside Off and
+labels a native inapplicable Policy Compliance result as Not applicable.
+[Installed verification](../inventory/r5-spec-planning-resource-status-verification.json).

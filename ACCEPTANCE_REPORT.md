@@ -4637,3 +4637,22 @@ the Draft cleared that blocker while retaining Task resource coverage.
 All 152 retained native tests passed. A02 and A16 remain partial for
 the broader inventory and operator-facing gate explanations.
 [Installed planning gate census](inventory/r5-installed-planning-gate-census.json).
+
+### Spec planning resource status explanations
+
+Architecture and resource allocation now explain which Board policy led to
+Off. A saved Architecture N/A mark appears as Not applicable when Board
+policy requires the check. The panel also shows the native inapplicable
+Policy Compliance result. The assigned agent retains the existing Policy
+Compliance read boundary.
+
+The installed replay verified the new decisions through REST and authenticated
+`pulse_next` and read back the 58 Board settings paths after restart. The
+operator enabled Architecture propagation and resource task coverage in the
+installed Board panel. Reopening the same Spec preserved the Architecture
+mark and showed the uncovered mockup as Required in resource allocation at
+1,440 and 390 px. Both Board edits read back after restart. The native suite
+passed 152 tests and the frontend suite passed 79. The checklist response
+was `checklist_board_binding_missing` for the fixture Board without a
+binding, which the client handles as its unbound state. A16 remains partial.
+[Installed verification](inventory/r5-spec-planning-resource-status-verification.json).
