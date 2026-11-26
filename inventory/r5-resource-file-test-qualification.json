@@ -1,0 +1,509 @@
+{
+  "scope": "Full collected test files for retained resource candidates and the shared Guideline revision transport fixture.",
+  "source_commit": "ee2c0cda",
+  "python": {
+    "community": {
+      "passed": 22,
+      "files": {
+        "tests/test_r02_imp1_attachment_storage_provider.py": {
+          "sha256_lf": "2b7465330845c2cb8f3e83a66f88084594e278f2726297c60ed17e2d8fc01049",
+          "git_blob": "234241e3782598d952e4ceea1ea7ca0d8795fc83",
+          "passed": 14,
+          "tests": [
+            "tests.test_r02_imp1_attachment_storage_provider::test_attachment_upload_preserves_native_bytes_and_multipart_metadata",
+            "tests.test_r02_imp1_attachment_storage_provider::test_card_not_in_board_returns_404",
+            "tests.test_r02_imp1_attachment_storage_provider::test_download_non_ascii_filename_uses_rfc5987",
+            "tests.test_r02_imp1_attachment_storage_provider::test_download_serves_through_storage_provider_preserving_contract",
+            "tests.test_r02_imp1_attachment_storage_provider::test_endpoint_module_holds_no_fileresponse_path_bypass",
+            "tests.test_r02_imp1_attachment_storage_provider::test_file_missing_on_disk_returns_controlled_404",
+            "tests.test_r02_imp1_attachment_storage_provider::test_invalid_filename_is_rejected_before_filesystem_with_typed_envelope[bad:name.txt]",
+            "tests.test_r02_imp1_attachment_storage_provider::test_invalid_filename_is_rejected_before_filesystem_with_typed_envelope[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+            "tests.test_r02_imp1_attachment_storage_provider::test_missing_storage_provider_fails_closed_no_path_fallback",
+            "tests.test_r02_imp1_attachment_storage_provider::test_unknown_attachment_returns_404",
+            "tests.test_r02_imp1_attachment_storage_provider::test_upload_accepts_content_exactly_at_configured_size_limit",
+            "tests.test_r02_imp1_attachment_storage_provider::test_upload_download_delete_roundtrip_real_adapter",
+            "tests.test_r02_imp1_attachment_storage_provider::test_upload_reader_consumes_at_most_limit_plus_one_byte",
+            "tests.test_r02_imp1_attachment_storage_provider::test_upload_rejects_content_above_configured_size_without_side_effects"
+          ]
+        },
+        "tests/test_spec_b_knowledge_propagation_e2e.py": {
+          "sha256_lf": "cbdd96537a36ee7edd9b2ec767a16940f562b3c63ad237e09b63e4fe295122e7",
+          "git_blob": "ba6f3e04998d9908802d91770578bf56c7d3917b",
+          "passed": 8,
+          "tests": [
+            "tests.test_spec_b_knowledge_propagation_e2e::test_traceability_refuses_unavailable_knowledge_without_physical_fallback[False]",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_traceability_refuses_unavailable_knowledge_without_physical_fallback[True]",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_traceability_reports_native_card_knowledge_selection[drop]",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_traceability_reports_native_card_knowledge_selection[reference]",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_traceability_reports_native_card_knowledge_selection[snapshot]",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_ts_1e0f5761_reference_snapshot_temporal_semantics",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_ts_9e54d02f_tri_state_v2_end_to_end",
+            "tests.test_spec_b_knowledge_propagation_e2e::test_ts_f9c3c8e0_drop_survives_reconcilers_and_source_delete"
+          ]
+        }
+      },
+      "artifacts": {
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/community-ee2c0cda-resource-test-file-qualification/selection.json",
+          "sha256": "d44f374ed92c6b50a572cde550638ce945cbe868fd895b4ffe889e41e90953e1"
+        },
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/community-ee2c0cda-resource-test-file-qualification/collection.log",
+          "sha256": "3bbb5c84538d9483c03f8940df8a00234d37b76369a71b1020accee37bbc1cb3"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/community-ee2c0cda-resource-test-file-qualification/junit.xml",
+          "sha256": "7a2db2e1a6fad8f4fda3b138ab7c4069c171e7f7c47ba30d5a38571288e25e8d"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/community-ee2c0cda-resource-test-file-qualification/exit.json",
+          "sha256": "6e54c02ac062a38d8395395e728e4ed08e2d3967c86340a4faa5713790a4c066"
+        }
+      }
+    },
+    "core": {
+      "passed": 270,
+      "files": {
+        "upstream/core/tests/test_af23_guidelines_scope.py": {
+          "sha256_lf": "8444ecc8f8c60e452f2da44b8a1352fbf449dd4410556e36d893f14c4e7a4f36",
+          "git_blob": "ac22b2ec37fc1661034ef0e81fd4d19626860bff",
+          "passed": 20,
+          "tests": [
+            "upstream.core.tests.test_af23_guidelines_scope::test_guideline_tag_filter_matches_exact_member_in_multi_tag_arrays",
+            "upstream.core.tests.test_af23_guidelines_scope::test_mcp_list_guidelines_rejects_invalid_page_windows[-1-50]",
+            "upstream.core.tests.test_af23_guidelines_scope::test_mcp_list_guidelines_rejects_invalid_page_windows[0-0]",
+            "upstream.core.tests.test_af23_guidelines_scope::test_mcp_list_guidelines_rejects_invalid_page_windows[0-250.5]",
+            "upstream.core.tests.test_af23_guidelines_scope::test_mcp_list_guidelines_rejects_invalid_page_windows[0-50]",
+            "upstream.core.tests.test_af23_guidelines_scope::test_mcp_list_guidelines_rejects_invalid_page_windows[9223372036854775808-50]",
+            "upstream.core.tests.test_af23_guidelines_scope::test_mcp_list_guidelines_schema_uses_integer_page_fields",
+            "upstream.core.tests.test_af23_guidelines_scope::test_shared_editor_can_unlink_through_current_writer",
+            "upstream.core.tests.test_af23_guidelines_scope::test_shared_viewer_reads_guidelines_but_cannot_mutate",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts1_foreign_board_unlink_is_fail_closed",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts1_foreign_global_guideline_get_is_fail_closed",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts2_owner_floor_is_preserved_when_query_scope_is_none",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts2_query_scope_actor_is_authoritative_when_present",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts3_mcp_guideline_tools_use_scoped_use_cases_not_board_owner",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts4_default_candidates_are_scoped_and_global_only",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts4_default_guideline_refs_reject_inline_missing_and_foreign",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts4_mcp_default_guideline_tools_pass_query_scope",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts5_guidelines_scope_gate_blocks_raw_owner_auth_and_boardshare_drift",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts5_mcp_same_scope_unlinks_and_retains_history",
+            "upstream.core.tests.test_af23_guidelines_scope::test_ts5_mcp_unlink_without_board_grant_is_denied"
+          ]
+        },
+        "upstream/core/tests/test_effective_knowledge_write_projection_order.py": {
+          "sha256_lf": "f431e9aa4d58d88be1f697a2f482ff6e5e5e6dab0ebf59821302fbcf243cf30c",
+          "git_blob": "28f9df3dfc968cd40f4f06d151e850abe3dbe162",
+          "passed": 8,
+          "tests": [
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_commit_precedes_refetch_and_effective_knowledge_projection[move-card]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_commit_precedes_refetch_and_effective_knowledge_projection[move-spec]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_commit_precedes_refetch_and_effective_knowledge_projection[update-card]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_commit_precedes_refetch_and_effective_knowledge_projection[update-spec]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_missing_post_commit_refetch_is_explicit_and_not_projected[move-card]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_missing_post_commit_refetch_is_explicit_and_not_projected[move-spec]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_missing_post_commit_refetch_is_explicit_and_not_projected[update-card]",
+            "upstream.core.tests.test_effective_knowledge_write_projection_order::test_missing_post_commit_refetch_is_explicit_and_not_projected[update-spec]"
+          ]
+        },
+        "upstream/core/tests/test_mcp_mockups_copy_lists_board_scope.py": {
+          "sha256_lf": "2584696fca795b8936511a8a3b00a8239adf91d496435f8fc1686ed0e32a6026",
+          "git_blob": "e3422dd6a20eaf34c530547c69bdeb8c911560ed",
+          "passed": 14,
+          "tests": [
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_actor_command_board_mismatch_fails_closed_before_any_payload",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_consolidated_lists_hide_foreign_children_like_missing_parents",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_copy_tools_and_card_knowledge_contain_both_ends",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_list_card_knowledge_is_bounded_no_content_leak",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_list_mockups_defaults_to_bounded_summary_and_pages_stably",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_appends_annotation_on_its_source[ideation-Ideation-idea]",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_appends_annotation_on_its_source[refinement-Refinement-refine]",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_appends_annotation_on_its_source[spec-Spec-spec]",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_appends_annotation_on_its_source[story-Story-story]",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_copies_effective_mockups_and_answered_qa",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_snapshots_preserve_legacy_list[ideation-ideations]",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_native_rest_snapshots_preserve_legacy_list[refinement-refinements]",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_same_board_copy_mockup_crud_and_lists_remain_functional",
+            "upstream.core.tests.test_mcp_mockups_copy_lists_board_scope::test_screen_mockup_crud_contains_every_mutable_parent"
+          ]
+        },
+        "upstream/core/tests/test_mcp_resources.py": {
+          "sha256_lf": "ad178c9a7111e041aee41698cdb93d2d14cd750ca028018cc69e2004bb215324",
+          "git_blob": "815918ae56b4c86ebbd89989bf98e02cdce20c37",
+          "passed": 153,
+          "tests": [
+            "upstream.core.tests.test_mcp_resources::test_cards_workflow_defers_to_typed_transition_read_model",
+            "upstream.core.tests.test_mcp_resources::test_choice_tool_docs_explain_native_options[comment.md-okto_pulse_add_choice_comment]",
+            "upstream.core.tests.test_mcp_resources::test_choice_tool_docs_explain_native_options[ideation.md-okto_pulse_ask_ideation_choice_question]",
+            "upstream.core.tests.test_mcp_resources::test_choice_tool_docs_explain_native_options[refinement.md-okto_pulse_ask_refinement_choice_question]",
+            "upstream.core.tests.test_mcp_resources::test_choice_tool_docs_explain_native_options[spec.md-okto_pulse_ask_spec_choice_question]",
+            "upstream.core.tests.test_mcp_resources::test_design_system_board_docs_match_live_single_link_schema",
+            "upstream.core.tests.test_mcp_resources::test_destructive_ops_documents_auditable_fallback_without_fake_comments",
+            "upstream.core.tests.test_mcp_resources::test_guideline_resources_match_governed_lifecycle_and_priority_semantics",
+            "upstream.core.tests.test_mcp_resources::test_ideation_and_refinement_quality_guidance_uses_lifecycle_results",
+            "upstream.core.tests.test_mcp_resources::test_initial_footprint_under_budget",
+            "upstream.core.tests.test_mcp_resources::test_load_resource_file_cache_idempotent",
+            "upstream.core.tests.test_mcp_resources::test_load_resource_file_missing_returns_empty",
+            "upstream.core.tests.test_mcp_resources::test_related_context_resources_require_typed_artifact_references",
+            "upstream.core.tests.test_mcp_resources::test_required_core_resources_present",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/README.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/card_types.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/code_traceability.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/destructive_ops.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/errors.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/kg-health.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/knowledge-governance.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/list_tools.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/multivalue.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/policy-compliance.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/project_structure.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/projection_profiles.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/quality-assessments.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/spec_gates.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/activity.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/agent.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/analytics.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/api-contract.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/architecture.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/attachment.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/board.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/business-rule.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/card.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/code-traceability.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/comment.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/decision.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/guideline.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/ideation.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/integration-requirement.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/kg.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/knowledge.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/misc.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/mockup.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/observability-requirement.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/qa.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/quality.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/refinement.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/snapshot.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/spec.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/story.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/test-scenario.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/topic.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-docs/traceability.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-families/qa_ask.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tool-families/spec_entity_remove.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/tools_catalog.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[reference/transitions.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/README.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/cards.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/ideations.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/kg.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/preflight.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/refinements.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/specs.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_exists[workflows/stories.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/README.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/card_types.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/code_traceability.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/destructive_ops.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/errors.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/kg-health.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/knowledge-governance.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/list_tools.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/multivalue.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/policy-compliance.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/project_structure.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/projection_profiles.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/quality-assessments.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/spec_gates.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/activity.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/agent.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/analytics.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/api-contract.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/architecture.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/attachment.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/board.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/business-rule.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/card.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/code-traceability.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/comment.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/decision.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/guideline.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/ideation.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/integration-requirement.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/kg.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/knowledge.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/misc.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/mockup.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/observability-requirement.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/qa.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/quality.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/refinement.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/snapshot.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/spec.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/story.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/test-scenario.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/topic.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-docs/traceability.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-families/qa_ask.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tool-families/spec_entity_remove.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/tools_catalog.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[reference/transitions.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/README.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/cards.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/ideations.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/kg.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/preflight.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/refinements.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/specs.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_file_has_frontmatter[workflows/stories.md]",
+            "upstream.core.tests.test_mcp_resources::test_resource_registry_contains_all_uris",
+            "upstream.core.tests.test_mcp_resources::test_resource_registry_paths_exist",
+            "upstream.core.tests.test_mcp_resources::test_root_agent_instructions_line_count",
+            "upstream.core.tests.test_mcp_resources::test_scenario_evidence_guidance_uses_current_taxonomy_without_legacy_readers",
+            "upstream.core.tests.test_mcp_resources::test_served_guidance_has_no_sprint_or_automatic_migration_instructions",
+            "upstream.core.tests.test_mcp_resources::test_served_resources_reference_only_live_tools_and_resource_uris",
+            "upstream.core.tests.test_mcp_resources::test_smoke_detects_synthetic_broken_link",
+            "upstream.core.tests.test_mcp_resources::test_smoke_no_broken_resource_links_in_docstrings",
+            "upstream.core.tests.test_mcp_resources::test_spec_quality_guidance_routes_lifecycle_without_contract_duplication",
+            "upstream.core.tests.test_mcp_resources::test_spec_validation_mcp_schema_is_canonical_and_pinpoints_are_closed",
+            "upstream.core.tests.test_mcp_resources::test_spec_validation_resources_publish_the_calibrated_evaluator_method",
+            "upstream.core.tests.test_mcp_resources::test_stage3_resources_document_canonical_constraint_id_discovery",
+            "upstream.core.tests.test_mcp_resources::test_test_scenario_resource_documents_write_omission_and_raw_legacy_filter",
+            "upstream.core.tests.test_mcp_resources::test_tool_family_docs_publish_only_canonical_names",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/card_types]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/destructive_ops]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/errors]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/knowledge-governance]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/multivalue]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/policy-compliance]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/projection-profiles]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://reference/spec_gates]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/cards]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/ideations]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/kg]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/preflight]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/refinements]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/specs]",
+            "upstream.core.tests.test_mcp_resources::test_uri_in_effective_catalog[okto-pulse://workflows/stories]"
+          ]
+        },
+        "upstream/core/tests/test_preflight_design_system_doc.py": {
+          "sha256_lf": "d11e11402c574ae88fc9c8eed8aaaae17e78b5497613b3879cd89d936216b6eb",
+          "git_blob": "7be74d2e68664eb1014dc2b9e49001f34c11a35a",
+          "passed": 5,
+          "tests": [
+            "upstream.core.tests.test_preflight_design_system_doc::test_preflight_has_design_system_subsection",
+            "upstream.core.tests.test_preflight_design_system_doc::test_subsection_cites_the_four_reason_codes",
+            "upstream.core.tests.test_preflight_design_system_doc::test_subsection_documents_dangling_caveat",
+            "upstream.core.tests.test_preflight_design_system_doc::test_subsection_documents_expected_self_correction",
+            "upstream.core.tests.test_preflight_design_system_doc::test_subsection_points_to_discovery_tools"
+          ]
+        },
+        "upstream/core/tests/test_preflight_resource_drift_guard.py": {
+          "sha256_lf": "b51a762bd9e0cd44f2507d8fe40dd396ccb8500d01307d948269a3de82ac2823",
+          "git_blob": "365517acce5be8b32cc1c4005d74dc2e96f168d6",
+          "passed": 6,
+          "tests": [
+            "upstream.core.tests.test_preflight_resource_drift_guard::test_ac1_preflight_md_verbatim",
+            "upstream.core.tests.test_preflight_resource_drift_guard::test_ac2_preflight_registered_and_resolves",
+            "upstream.core.tests.test_preflight_resource_drift_guard::test_ac3_agent_instructions_pointer_no_bodies",
+            "upstream.core.tests.test_preflight_resource_drift_guard::test_ac4_quicknav_cites_uri",
+            "upstream.core.tests.test_preflight_resource_drift_guard::test_ac5_guard_is_load_bearing",
+            "upstream.core.tests.test_preflight_resource_drift_guard::test_ac6_registration_machinery_intact"
+          ]
+        },
+        "upstream/core/tests/test_quality_resources_proposed_questions_doc.py": {
+          "sha256_lf": "3bf7fd9597b47b319d0253a595b10b4c7a807b1cb0ece025d9ebc7322dc88d8b",
+          "git_blob": "17639e69749bc250ea60ba0b167f042660c72d49",
+          "passed": 4,
+          "tests": [
+            "upstream.core.tests.test_quality_resources_proposed_questions_doc::test_quality_assessments_drops_never_materialize_claim",
+            "upstream.core.tests.test_quality_resources_proposed_questions_doc::test_quality_tool_docs_drops_never_create_or_mutate_claim",
+            "upstream.core.tests.test_quality_resources_proposed_questions_doc::test_resources_state_questions_are_materialized[path0]",
+            "upstream.core.tests.test_quality_resources_proposed_questions_doc::test_resources_state_questions_are_materialized[path1]"
+          ]
+        },
+        "upstream/core/tests/test_r01a_specs_knowledge_qa_eval_uow.py": {
+          "sha256_lf": "c9f649601ddb10f6e70e1f6fe1b08a2395cb40ff3fbbb19820a2b4fe2b0d5ca2",
+          "git_blob": "0c8cc3710dc361f098ff04d18a8efa47ab59a7b6",
+          "passed": 20,
+          "tests": [
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_answer_missing_qa_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_answer_self_answer_200_retains_attribution",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_answer_success_when_asker_differs",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_create_knowledge_missing_spec_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_delete_knowledge_missing_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_delete_question_and_missing_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_foreign_spec_knowledge_and_evaluations_are_fail_closed",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_foreign_spec_qa_fails_closed_without_audit",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_fu3d_s4_endpoints_take_uow_not_raw_session",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_get_knowledge_cross_spec_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_get_knowledge_use_case_raises_for_missing",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_knowledge_lifecycle_create_get_list_delete",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_list_evaluations_200_and_missing_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_list_knowledge_unknown_spec_is_not_found",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_qa_create_list_and_missing_spec_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_spec_governance_round_trip_and_invalid_write",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_spec_qa_wrong_parent_same_board_fails_closed_without_audit",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_specs_router_has_no_endpoint_on_get_db",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_submit_evaluation_missing_spec_404",
+            "upstream.core.tests.test_r01a_specs_knowledge_qa_eval_uow::test_submit_evaluation_not_validated_409"
+          ]
+        },
+        "upstream/core/tests/test_resource_gate_mcp.py": {
+          "sha256_lf": "d0a633b972fe0e9e5b1c5c3dd300d90f77933750c6b9b1b7d0a2f2bb98cdbf7b",
+          "git_blob": "c9e4357e22b2474370838f5535a1405d7213c1be",
+          "passed": 1,
+          "tests": [
+            "upstream.core.tests.test_resource_gate_mcp::test_resource_gate_mcp_summary_mark_and_clear_na"
+          ]
+        },
+        "upstream/core/tests/test_resource_gate_na_inheritance.py": {
+          "sha256_lf": "a6e1a6cdf1b4526e964e824b7bd83db6e86a0ced482a169ab32614d9f3f3b199",
+          "git_blob": "55b5d73085fb66bced510a8dc057720f70747853",
+          "passed": 5,
+          "tests": [
+            "upstream.core.tests.test_resource_gate_na_inheritance::test_ac1_parent_na_inherits_to_child",
+            "upstream.core.tests.test_resource_gate_na_inheritance::test_ac2_provided_beats_inherited_na",
+            "upstream.core.tests.test_resource_gate_na_inheritance::test_ac4_f6_doc_states_spec_card_only",
+            "upstream.core.tests.test_resource_gate_na_inheritance::test_ac5_doc_guard_is_load_bearing",
+            "upstream.core.tests.test_resource_gate_na_inheritance::test_ac6_machinery_unchanged_and_setting_not_renamed"
+          ]
+        },
+        "upstream/core/tests/test_skb3_semantic_guideline_assessment_domain.py": {
+          "sha256_lf": "f3155f34ab92e9f7cb11b04dfbbbee43ac5f54792f67bff1ff862dc8edf050a4",
+          "git_blob": "3ddb51a33d58e36f6f0f327c1123d9960bff08bd",
+          "passed": 34,
+          "tests": [
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_active_contract_exposes_metrics_without_policy_v1_fields",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_binding_deep_freezes_code_keyed_overrides_and_seals_configuration",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_confidence_is_reserved_integer_zero_through_one_hundred[-1]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_confidence_is_reserved_integer_zero_through_one_hundred[101]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_confidence_is_reserved_integer_zero_through_one_hundred[80.5]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_confidence_is_reserved_integer_zero_through_one_hundred[True]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_context_only_revision_is_valid_but_cannot_create_fake_evidence",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_context_rejects_override_keyed_by_metric_id_instead_of_code",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_domain_vertical_has_no_transport_persistence_or_model_provider_import",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override0-semantic_metric_assessment_score_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override1-semantic_metric_assessment_score_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override2-semantic_metric_assessment_score_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override3-semantic_metric_assessment_score_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override4-semantic_metric_assessment_rationale_required]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override5-semantic_metric_assessment_evidence_refs_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_evidence_is_required_for_passes_and_failures[override6-semantic_pinpoints_v2_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override0-guideline_metric_confidence_reserved]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override1-guideline_metric_confidence_reserved]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override10-guideline_metric_default_threshold_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override2-guideline_metric_confidence_reserved]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override3-guideline_metric_confidence_reserved]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override4-guideline_metric_evaluation_rubric_required]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override5-guideline_metric_target_entity_types_required]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override6-guideline_metric_direction_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override7-guideline_metric_default_threshold_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override8-guideline_metric_default_threshold_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_metric_rejects_reserved_or_malformed_values[override9-guideline_metric_default_threshold_invalid]",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_model_metadata_is_audit_only_and_never_changes_currentness_digest",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_pinpoint_reuses_quality_stability_rules",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_revision_preserves_metric_order_and_seals_normative_digest",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_semantic_assessment_persistence_seam_is_explicit_and_bounded",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_semantic_policy_and_binding_head_digests_use_v2_authority",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_submission_order_is_canonical_and_no_composite_score_is_emitted",
+            "upstream.core.tests.test_skb3_semantic_guideline_assessment_domain::test_submission_rejects_duplicate_metric_before_admission"
+          ]
+        }
+      },
+      "artifacts": {
+        "selection.json": {
+          "path": "D:/tmp/r5-igr/core-ee2c0cda-resource-test-file-qualification/selection.json",
+          "sha256": "06e44494cd9a73fbbe3a5de1c64eebf28147887aea8834a60621b38195a3054c"
+        },
+        "collection.log": {
+          "path": "D:/tmp/r5-igr/core-ee2c0cda-resource-test-file-qualification/collection.log",
+          "sha256": "7d54cde68fd1ff33b6ab71f2072d049c487733ae915d0daec13c6fd62724b759"
+        },
+        "junit.xml": {
+          "path": "D:/tmp/r5-igr/core-ee2c0cda-resource-test-file-qualification/junit.xml",
+          "sha256": "f4aea8f28e2f0c331ce407fd873ecb86c902fab252f5b2ec3c5e693d1c031e2b"
+        },
+        "exit.json": {
+          "path": "D:/tmp/r5-igr/core-ee2c0cda-resource-test-file-qualification/exit.json",
+          "sha256": "0e85e24695855f6950ee78d9d85e9be39b3c1076b78e649441377a17f2b25159"
+        }
+      }
+    }
+  },
+  "frontend": {
+    "frontend/src/services/policy-governance-api.test.ts": {
+      "git_blob": "541fd36cd3eaf8ee9990d76b5a4e0fd3170fb689",
+      "passed": 8,
+      "tests": [
+        "keeps keyset cursors opaque and binds them to projection and filters",
+        "covers semantic revision, preview, and adoption with exact binding fences",
+        "round-trips the v3 semantic export/import envelope without stripping null authority",
+        "uses the semantic assessment, finding, waiver, and human skip routes exactly",
+        "preserves the canonical structured error and remediation fields",
+        "preserves canonical remediation through the SaaS BFF envelope",
+        "rejects invalid limits locally without decoding or sending a cursor",
+        "keeps controls disabled until both data and authority are ready"
+      ]
+    },
+    "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
+      "git_blob": "438f23ac11068034f5c56660df2aeda5f657ab45",
+      "passed": 16,
+      "tests": [
+        "renders diagram elements on the visual canvas",
+        "uses semantic dark-mode tokens for AWS elements with light legacy fills",
+        "renders Mermaid in a sandboxed frame and surfaces a preview error",
+        "keeps non-Excalidraw raw payload edits in the original format",
+        "moves visual elements with pointer drag",
+        "keeps all four canvas margins for coordinates -1200 without rewriting data",
+        "keeps all four canvas margins for coordinates 0 without rewriting data",
+        "keeps all four canvas margins for coordinates 2400 without rewriting data",
+        "allows dragging through zero into negative world coordinates",
+        "does not render diagram type tools or a connect toolbar action",
+        "shows edge settings only for selected edges",
+        "clears canvas selection when the empty canvas is clicked",
+        "uses interface direction to render connection arrow heads",
+        "creates connections using explicit node border anchors",
+        "deletes the selected element with the delete key",
+        "opens detail modals for entities and connections with double click"
+      ]
+    }
+  },
+  "linked_resource_surfaces": [
+    "resource_candidates:community:tests/test_r02_imp1_attachment_storage_provider.py",
+    "resource_candidates:community:tests/test_spec_b_knowledge_propagation_e2e.py",
+    "resource_candidates:core:tests/test_af23_guidelines_scope.py",
+    "resource_candidates:core:tests/test_effective_knowledge_write_projection_order.py",
+    "resource_candidates:core:tests/test_mcp_mockups_copy_lists_board_scope.py",
+    "resource_candidates:core:tests/test_mcp_resources.py",
+    "resource_candidates:core:tests/test_preflight_design_system_doc.py",
+    "resource_candidates:core:tests/test_preflight_resource_drift_guard.py",
+    "resource_candidates:core:tests/test_quality_resources_proposed_questions_doc.py",
+    "resource_candidates:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py",
+    "resource_candidates:core:tests/test_resource_gate_mcp.py",
+    "resource_candidates:core:tests/test_resource_gate_na_inheritance.py",
+    "resource_candidates:core:tests/test_skb3_semantic_guideline_assessment_domain.py",
+    "resource_candidates:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+    "resource_candidates:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+    "resource_candidates:community:tests/fixtures/guideline_revision_editor_contract.json"
+  ],
+  "frontend_artifact": {
+    "path": "D:/tmp/r5-igr/resource-frontend-ee2c0cda/vitest.json",
+    "sha256": "c2b43a139b5757f35294fcbad19e15732c5c024ebfe8040c95f0c5e0b574113e"
+  },
+  "diagram_editor_source": {
+    "path": "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+    "git_blob": "f9d95551be2272351b8dc43866065a89d4068fe5"
+  },
+  "shared_wire_contract": {
+    "fixture": "tests/fixtures/guideline_revision_editor_contract.json",
+    "git_blob": "aa8338f6971801e9365e0ec45e3e69fc86f239db",
+    "rest": {
+      "path": "D:/tmp/r5-igr/resource-fixture-ee2c0cda/junit.xml",
+      "sha256": "0fdc48df9bf41696329fdd839ddc90664fb6cc7192585535d75433a1d8cc7b10"
+    },
+    "frontend": "frontend/src/services/policy-governance-api.test.ts"
+  },
+  "remaining_preservation_evidence_gaps": 484
+}

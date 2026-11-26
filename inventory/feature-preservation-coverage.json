@@ -71850,11 +71850,15 @@
     },
     "resource_candidates:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:community:frontend/src/components/guidelines/GuidelineImpactDialog.tsx": {
       "disposition": "KEEP",
@@ -72883,7 +72887,9 @@
     },
     "resource_candidates:community:tests/fixtures/guideline_revision_editor_contract.json": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:community:tests/test_af31_s2_resource_adapter.py": {
       "disposition": "KEEP",
@@ -72959,7 +72965,9 @@
     },
     "resource_candidates:community:tests/test_r02_imp1_attachment_storage_provider.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:community:tests/test_resource_gate_metadata_only_adapter.py": {
       "disposition": "KEEP",
@@ -73023,7 +73031,9 @@
     },
     "resource_candidates:community:tests/test_spec_b_knowledge_propagation_e2e.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:community:tests/test_spec_c_knowledge_workspace_backend.py": {
       "disposition": "KEEP",
@@ -73761,7 +73771,9 @@
     },
     "resource_candidates:core:tests/test_af23_guidelines_scope.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_af31_s2_resource_version_providers.py": {
       "disposition": "KEEP",
@@ -73843,7 +73855,9 @@
     },
     "resource_candidates:core:tests/test_effective_knowledge_write_projection_order.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_f3_guideline_authoring_retirement.py": {
       "disposition": "KEEP",
@@ -73967,7 +73981,9 @@
     },
     "resource_candidates:core:tests/test_mcp_mockups_copy_lists_board_scope.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_mcp_resource_effective_overlay_sprint_a.py": {
       "disposition": "KEEP",
@@ -73977,7 +73993,9 @@
     },
     "resource_candidates:core:tests/test_mcp_resources.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_mockup_design_system_gate.py": {
       "disposition": "KEEP",
@@ -73993,15 +74011,21 @@
     },
     "resource_candidates:core:tests/test_preflight_design_system_doc.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_preflight_resource_drift_guard.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_quality_resources_proposed_questions_doc.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_r01a_architecture_diagram_uow.py": {
       "disposition": "KEEP",
@@ -74023,7 +74047,9 @@
     },
     "resource_candidates:core:tests/test_r01a_specs_knowledge_qa_eval_uow.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_r11a_resource_catalog.py": {
       "disposition": "KEEP",
@@ -74039,11 +74065,15 @@
     },
     "resource_candidates:core:tests/test_resource_gate_mcp.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_resource_gate_na_inheritance.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_resource_gate_service.py": {
       "disposition": "KEEP",
@@ -74083,7 +74113,9 @@
     },
     "resource_candidates:core:tests/test_skb3_semantic_guideline_assessment_domain.py": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-resource-file-test-qualification.json"
+      ]
     },
     "resource_candidates:core:tests/test_skb3_semantic_guideline_currentness.py": {
       "disposition": "KEEP",

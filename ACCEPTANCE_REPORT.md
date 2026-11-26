@@ -4275,3 +4275,11 @@ ledger records full passing evidence for 48 files. The run records
 the remaining case outcomes and the opt-in artifact rechecks. The ledger
 has 500 evidence gaps.
 [Distribution test file qualification](inventory/r5-distribution-file-qualification.json).
+
+The resource preservation replay passed 292 Python cases across 13 scoped
+test files and 24 frontend cases. The Diagram Editor cases exercised native
+canvas movement, connection anchors, legacy payloads and Mermaid preview.
+The shared Guideline fixture also passed the closed REST request boundary.
+Sixteen resource rows now link to this evidence. The preservation ledger
+has 484 evidence gaps.
+[Resource qualification](inventory/r5-resource-file-test-qualification.json).
