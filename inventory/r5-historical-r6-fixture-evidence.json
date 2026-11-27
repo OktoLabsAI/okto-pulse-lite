@@ -65,5 +65,79 @@
   "lite_related_evidence": [
     "inventory/r5-installed-two-basis-delivery.json",
     "inventory/r5-installed-human-delivery-verification.json"
-  ]
+  ],
+  "historical_fixture_archive": {
+    "source": {
+      "path": "D:/Projetos/Techridy/output/playwright/e2e-remediation-043-20261104/r145-projection-copy.db",
+      "sha256": "8c8e7033d388ede2474454ab73a3f6c53deae29825c75603738e9ddbd9771044"
+    },
+    "isolated_copy": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/original-fixture-copy.db",
+      "sha256": "8c8e7033d388ede2474454ab73a3f6c53deae29825c75603738e9ddbd9771044"
+    },
+    "source_unchanged": true,
+    "sqlite_sidecars_present": false,
+    "spec_edition": 3,
+    "spec_status": "in_progress",
+    "scenario_status": "passed",
+    "scenario_method": "demonstration",
+    "human_card_status": "done",
+    "preexisting_verification_acceptances": 32,
+    "bases": {
+      "A": {
+        "commit": "670067eb3d5dde1ce7f24cc83a81d31225dc9320",
+        "target_and_execution_match": true,
+        "implementation_ledger_record_present": true
+      },
+      "B": {
+        "commit": "876e57c4dc84e06c5227ef67e16193524dc6a1e9",
+        "target_and_execution_match": true,
+        "implementation_ledger_record_present": true
+      }
+    },
+    "scope": "Immutable readback and byte-verified copy of a historical QA fixture. This copy is after the prior run and requires a fresh reset in the installed Lite exercise.",
+    "archive_format": 408,
+    "unmodified_copy_upgrade_refusal": {
+      "exit_code": 2,
+      "stderr": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/upgrade-408-to-409.stderr",
+        "sha256": "61bd88319d7e01b7485a7a42a6466649450f1ef7ebee71c3c2bdf219cf8abc1c"
+      },
+      "schema_difference": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/schema-differences.json",
+        "sha256": "b86a08160bd1f04fbe4cebb3290338ad2a4d21eb0813df43010c390a5bebe3ea"
+      }
+    },
+    "qa_schema_alignment": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/fixture-normalization.json",
+      "sha256": "679cf93233bcc6b2c1098b02f10046a25e951219c46dc9971280d54200e51a96"
+    },
+    "lite_copy_upgrade": {
+      "installed_wheel": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+      },
+      "upgrades": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/aligned-upgrade-408-to-409.json",
+          "sha256": "67d8c391167a8002c4e5717127897049f2f9f6d604136c24db0133343fbbfc5c"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/aligned-upgrade-409-to-410.json",
+          "sha256": "c9f634f5eaa1f3708a4708e55a39225c8646fd34c3be227c7bb6c90945da034c"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/aligned-upgrade-410-to-411.json",
+          "sha256": "3f88c6786debd22c941140c2f0b60bcc9cf7ccdded135061be03e655feede34a"
+        }
+      ],
+      "final_sqlite_schema": 411,
+      "final_isolated_fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/fixture-aligned-schema-411.db",
+        "sha256": "20178955a825df61646f8225a77338fe5c777c88c1838496995b49cf8e0d8ab6"
+      },
+      "original_table_fingerprints_preserved": 168,
+      "combined_journey_executed_on_this_copy": false
+    }
+  }
 }
