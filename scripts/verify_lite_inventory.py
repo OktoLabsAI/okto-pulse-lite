@@ -36,6 +36,7 @@ from lite_baseline_inventory import (
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
+    CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE,
     INSTALLED_PLANNING_GATES_EVIDENCE,
     PLANNING_GATE_ALIASES,
     PLANNING_GATE_PREFIX,
@@ -687,6 +688,64 @@ def verify_additional_traceability_policy_restarts(root: Path, report: dict, gat
             raise ValueError("The Task-start policy regression results differ from the report")
     return {"task_start_policies_after_restart": len(trials), "task_start_effects_after_restart": 2 * len(trials),
             "receipt_content_writes_after_restart": len(rejected) + 1}
+
+
+def verify_critical_context_policy_restart(root: Path, gates: dict, *, verify_artifacts: bool = False) -> dict:
+    path = CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE
+    report = json.loads((root / path).read_bytes())
+    keyboard = json.loads((root / DESIGN_SYSTEM_KEYBOARD_EVIDENCE).read_bytes())
+    require_fields("Critical context policy replay", report, {
+        "tags": {edition: baseline[1] for edition, baseline in BASELINES.items()},
+        "wheel_source_commit": keyboard["source_commit"],
+        "wheel_sha256": keyboard["candidate_installed"]["wheel_sha256"],
+        "gate_bindings": ["board_setting:require_full_context_for_critical_actions", "gate_contract:critical_context"],
+    })
+    for key in report["gate_bindings"]:
+        if path not in gates[key]["test_evidence"].split("; "):
+            raise ValueError(f"Missing installed critical context replay on {key}")
+    if verify_artifacts:
+        verify_file(root, report["runner"])
+        raw = json.loads(verify_file(root, report["observations"]).read_bytes())
+        require_fields("Critical context before restart", raw["edited_before_restart"], {
+            "settings": {"edited": False, "control": True}, "rest_status": "review",
+        })
+        require_fields("Critical context after restart", raw["after_restart"], {
+            "settings": {"edited": False, "control": True},
+            "edited_retry": {"state": "review", "exact_replay": True},
+        })
+        require_fields("Critical context recovery", raw["recovered"], {"state": "review", "exact_replay": True})
+        audit = {
+            board: [row["details"] for row in rows] for board, rows in raw["audit_after_restart"].items()
+        }
+        for board, refused in (
+            ("edited", raw["initial"]["edited"]), ("control", raw["initial"]["control"]),
+            ("control", raw["after_restart"]["control_retry"]), ("edited", raw["restored"]),
+        ):
+            require_fields("Native critical context refusal", refused, {
+                "code": "POLICY_BLOCKED", "reason": "full_context_unavailable", "unchanged_status": "draft",
+            })
+            if refused["decision"] not in audit[board] or "context_fingerprint" in refused["decision"]:
+                raise ValueError("Critical context refusal did not persist its bounded audit event")
+        recovered = [row for row in audit["edited"] if row["reason"] == "full_context_resolved"]
+        if len(recovered) != 1 or not re.fullmatch(r"ctx_sha256_v1:[0-9a-f]{64}", recovered[0]["context_fingerprint"]):
+            raise ValueError("Critical context recovery did not retain the native fingerprint")
+        require_fields("Recovered critical context audit", recovered[0], {
+            "entity_id": raw["restored"]["decision"]["entity_id"], "context_profile": "full", "outcome": "allow",
+        })
+        exact = {
+            "edited": {"full_context_unavailable": 2, "guard_disabled": 2, "full_context_resolved": 1},
+            "control": {"full_context_unavailable": 2},
+        }
+        for board, reasons in exact.items():
+            if Counter(row["reason"] for row in audit[board]) != reasons:
+                raise ValueError(f"Unexpected critical context audit counts on {board} Board")
+        for proof in report["source_tests"].values():
+            outcomes = observe_junit(verify_file(root, proof["junit"]))
+            if len(outcomes) != proof["passed"] or any(result != ["passed"] for result in outcomes.values()):
+                raise ValueError("Critical context source regressions did not all pass")
+    return {"gate_bindings": len(report["gate_bindings"]), "source_tests": sum(
+        proof["passed"] for proof in report["source_tests"].values()
+    )}
 
 
 def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifacts: bool = False) -> dict:
@@ -2354,6 +2413,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
+    critical_context_policy = verify_critical_context_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_skip = verify_code_evidence_skip_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_remediation = verify_code_evidence_remediation(root, entries, verify_artifacts=verify_replay_artifacts)
     design_system_keyboard = verify_design_system_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -2377,6 +2437,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "kg_worker_recovery": kg_worker_recovery,
             "traceability_policy_restart": traceability_policy,
+            "critical_context_policy_restart": critical_context_policy,
             "code_evidence_skip_restart": code_evidence_skip,
             "code_evidence_remediation": code_evidence_remediation,
             "design_system_keyboard": design_system_keyboard,

@@ -11508,7 +11508,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-lite-critical-context-denial-verification.json"
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-critical-context-policy-restart.json"
       ]
     },
     "board_setting:require_ideation_ambiguity_gate": {
@@ -71139,7 +71140,8 @@
       "evidence": [
         "inventory/r5-lite-critical-context-denial-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-critical-context-policy-restart.json"
       ]
     },
     "gate_contract:delivery_evidence": {

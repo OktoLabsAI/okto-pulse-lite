@@ -124,6 +124,7 @@ COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verif
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
 IMPACT_EVIDENCE_BOARD_EVIDENCE = "inventory/r5-impact-evidence-board-verification.json"
 CRITICAL_CONTEXT_DENIAL_EVIDENCE = "inventory/r5-lite-critical-context-denial-verification.json"
+CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE = "inventory/r5-critical-context-policy-restart.json"
 LINT_LANGUAGE_BOARD_EVIDENCE = "inventory/r5-lint-language-board-verification.json"
 BOARD_SETTINGS_RUNTIME_EVIDENCE = "inventory/r5-board-settings-runtime-verification.json"
 MISSING_REFERENCE_CLOSEOUT_EVIDENCE = "inventory/r5-missing-reference-closeout-verification.json"
@@ -5191,6 +5192,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     rows.extend(spec_planning_gate_rows(snapshots / "okto-pulse-core", board_rows))
     rows.extend(code_traceability_gate_rows(snapshots / "okto-pulse-core", board_rows))
     for row in rows:
+        if row["id"] == "board_setting:require_full_context_for_critical_actions":
+            row["test_evidence"] += f"; {CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE}"
         if row["id"] == "gate_contract:spec_validation":
             row.update(disposition="MODIFY", authority="M03/M04/M08/R01/K06/A16",
                        resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured. Identify the Board policy when technical validation is disabled.")

@@ -1,0 +1,62 @@
+{
+  "scope": "Persisted Board setting for full context on critical actions and native Spec Draft-to-Review admission.",
+  "authority": [
+    "K06",
+    "M08",
+    "A1-06",
+    "A16",
+    "A17"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_source_commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+  "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+  "verified_source_members": [
+    "core/services/critical_context_guard.py",
+    "core/services/main.py",
+    "pulse_lite/adapters/sqlalchemy_critical_context.py",
+    "pulse_lite/api/specs.py",
+    "pulse_lite/inbound/lite_mcp_transition.py"
+  ],
+  "fixture": {
+    "store": "Fresh temporary SQLite home served by the installed Lite CLI.",
+    "setup": "Two Boards, matched Specs and an assigned agent were created over REST.",
+    "failure": "The launcher makes only the native Spec context reader raise a synthetic exception while a marker file exists. The normal reader is restored when the marker is removed.",
+    "setting_edit_surface": "PATCH /api/v1/boards/{board_id}",
+    "decision_surfaces": [
+      "pulse_transition",
+      "POST /api/v1/specs/{spec_id}/move (accepted path)"
+    ],
+    "audit_surface": "GET /api/v1/boards/{board_id}/activity (assigned agent)"
+  },
+  "gate_bindings": [
+    "board_setting:require_full_context_for_critical_actions",
+    "gate_contract:critical_context"
+  ],
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/replay.py",
+    "sha256": "241af8e4e8be0875ded9160635c65d181b90f466872eddc18573e5e92b1be8e5"
+  },
+  "observations": {
+    "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/candidate-bearer/raw.json",
+    "sha256": "515794e4087722cdb98373718728e115fe113535360e23ca6176c8e0e4eff737"
+  },
+  "source_tests": {
+    "core": {
+      "passed": 15,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/source-core.xml",
+        "sha256": "559e3a3f759fea4f749816ae41db70e92c5b53255863354f403bcf1fb6a310c1"
+      }
+    },
+    "lite": {
+      "passed": 4,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/critical-context-policy-0d958ad8/source-lite.xml",
+        "sha256": "2a812cb4455372a97cdc60d94409c31f8524bcac019869c3f850a1bb6797139a"
+      }
+    }
+  }
+}

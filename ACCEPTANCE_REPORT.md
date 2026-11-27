@@ -6885,3 +6885,27 @@ recorded 17 missing-authentication errors in the Core suite. All 20
 Core cases passed in a separate process, and both runs are retained
 in the report. A02 remains partial for the remaining inventory scope.
 [Typing inventory, installed signatures and test results](inventory/r5-typing-domain-verification.json).
+
+### Stage Knowledge and Q&A over REST
+
+The installed Lite wheel matched the pinned pair across 72 requests on
+15 operations. The requests exercise populated and empty collections,
+Knowledge detail, creation, and 404 responses for missing or mismatched
+parents. Separate temporary stores preserved all 18 populated reads
+within each edition after restart. A03 and A92 remain open.
+[Paired stage REST replay](inventory/r5-stage-rest-knowledge-qa-replay.json).
+
+### Full context for critical actions
+
+With the Spec context reader unavailable, the installed MCP transition
+blocked Draft-to-Review on both Boards and preserved both Specs. Editing
+the setting on one Board let its REST transition proceed. After restart,
+the same MCP request advanced on the edited Board and still failed on the
+control Board. Restoring the setting restored the denial. Once the reader
+recovered, the same request advanced and the audit included the native
+context fingerprint.
+
+The fixture used two temporary Boards and a synthetic reader failure.
+All 19 targeted Python tests passed. This qualifies the full-context
+gate for A16. The wider gate audit remains open.
+[Installed policy and audit replay](inventory/r5-critical-context-policy-restart.json).
