@@ -1,0 +1,159 @@
+{
+  "scope": "Keep digest parity visible when it completed and separate graph metrics did not finish within their deadline.",
+  "authority": [
+    "M11",
+    "K17",
+    "A03",
+    "A04",
+    "A68",
+    "A92"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "candidate_commit": "9956f6bb14c426def24e027c029d289bed638d3d",
+  "source_blob": "f5543e1b6ae6b72e2982f35299639bc8fef666ef",
+  "previous_wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "599d9ea2bb4894743eb2eac868cedb147135e1da9edb31d8db137c49dfc28c05",
+    "wheel_sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead",
+    "installed_member_count": 1489,
+    "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_delta": {
+    "members": 1490,
+    "added": [],
+    "removed": [],
+    "changed": [
+      "core/services/kg_health_service.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ],
+    "unchanged_frontend_members": 80
+  },
+  "wheel_observations": {
+    "health_status": 200,
+    "digest_diagnostic": {
+      "status": "unavailable",
+      "reason": "global_discovery_read_failed"
+    },
+    "tools": 19,
+    "resources": 8,
+    "openapi_operations": 463,
+    "packaged_spa": true
+  },
+  "wheel_observations_artifact": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/fresh-wheel.json",
+    "sha256": "931a647bec6f7f316b6d2076ff35644ce5731df2e4f418c5bcc13ab81d8de43d"
+  },
+  "pinned_file_audit": {
+    "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/pinned-files.json",
+    "sha256": "f98eceada5d09af57aae945afcfad5c95e45ad29e6864d990e9bd6603d52c8e6"
+  },
+  "preserved_declarations": {
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_policy_constraint_projection_stuck_after_seconds": "897dfd41870a7e5123be5637ba90f7013aecf1ccea1897587d39ee646c7fd486",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_build_policy_constraint_projection_health": "608c8f19392c5c5d9accfa49c95cf66fb851fa4c9d1c8d883692df883fd825bb",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_HealthProbeRequest": "d64d26f7e84c9b3b92e04ed43d872ad817e533b0e4faccce6c8fdb00f801b178",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_HealthProbeResult": "226509fdc9119b257bb723dc5b39f296221b764cd36589d2d02f44720d6c1bbe",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#BoundedHealthProbeResult": "3b5de822c23aada9652cc01db462c9225da76f3c08e67cfee7c903f8ab89bf52",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_REST_METRIC_STATUS_MAP@83": "1b5f9df6df75882f0d72e578e8accfb1b5d95629aee8c85598d3be39400bf89d",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_DOMAIN@124": "02079feae6f42cc0b4497bf7ec0b9ae249e1af8baa316801fdeffa3a44211849",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_DLQ@125": "81a2b97615183e80bebeae34adaaa917e65430a204b7c7ad0ec824b57b9c9911",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_STUCK_DEFAULT_S@126": "fc2471a3d8bdb33840099449f50b81c5e5551c88e46587abc881f137b705778a",
+    "gate_candidates:core:src/okto_pulse/core/services/kg_health_service.py#_aggregate_graph_metrics": "1958f479999c1293e530aa7ab89c462e27db06fd7a350d72836468eb20c403c6",
+    "gate_candidates:core:src/okto_pulse/core/services/kg_health_service.py#_aggregate_kg_layer_counts": "18e90451611b02c6eb6286436eb40785f3c86b595290df38fe73ddcb194f9782"
+  },
+  "verified_tests": {
+    "red": {
+      "outcomes": {
+        "failure": 1,
+        "passed": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/red.xml",
+        "sha256": "db21e1174de57d2d0b8fc7f161864d1888d832c17e0e9c7bba392fc5153bbc82"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/red.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/red.log",
+        "sha256": "cc012bb41e7ff2daa723c7d404bec76767e6279235713132b837cac5dae87ca8"
+      }
+    },
+    "before": {
+      "outcomes": {
+        "passed": 1,
+        "failure": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/before.xml",
+        "sha256": "832290d8224ab2554f775158341f77936c37730f72397951cce50e738d357dcc"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/before.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/before.log",
+        "sha256": "3aaabd1b6f82786f9f803073aa6414e09a9e5c479f55e7ebab489257afcd313a"
+      }
+    },
+    "after": {
+      "outcomes": {
+        "passed": 13
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/after.xml",
+        "sha256": "af1e73f21b43dc208c25e3ab485d103f6cc17935d1bcf7a081fbcec0866cdda4"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/after.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/after.log",
+        "sha256": "af14fc354ddec8dbb3c2163c2ed0508e0529c4464bf351c444d42c13c7dfd51e"
+      }
+    },
+    "core-boundaries": {
+      "outcomes": {
+        "passed": 56
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/core-boundaries.xml",
+        "sha256": "efe0e2855d9c15fdfe882736090761dae3c597ebea63e691413db8a12c3ce61f"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/core-boundaries.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/core-boundaries.log",
+        "sha256": "7c4c0f86c3cf2a8add7e64e24ae97031c78edb20fe4e73d63962b8a8220197a1"
+      }
+    }
+  },
+  "coverage_bindings": [
+    "architecture:core:src/okto_pulse/core/services/kg_health_service.py",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#BoundedHealthProbeResult",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_HealthProbeRequest",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_HealthProbeResult",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_DLQ@125",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_DOMAIN@124",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_STUCK_DEFAULT_S@126",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_REST_METRIC_STATUS_MAP@83",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_build_policy_constraint_projection_health",
+    "domain:core:src/okto_pulse/core/services/kg_health_service.py#_policy_constraint_projection_stuck_after_seconds",
+    "files:core:src/okto_pulse/core/services/kg_health_service.py",
+    "gate_candidates:core:src/okto_pulse/core/services/kg_health_service.py#_aggregate_graph_metrics",
+    "gate_candidates:core:src/okto_pulse/core/services/kg_health_service.py#_aggregate_kg_layer_counts",
+    "test_baseline:core:tests/test_kg_health.py#test_each_blocking_health_probe_respects_endpoint_budget",
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_health_surfaces_mismatch_with_fields_then_clears",
+    "test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt"
+  ]
+}

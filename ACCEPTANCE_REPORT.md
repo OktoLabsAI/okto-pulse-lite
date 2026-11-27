@@ -6791,8 +6791,8 @@ group run after reconciliation and again in isolation before
 reconciliation. The routed trace recorded `graph_health_deadline_exceeded`
 on the global read before the next probe passed both assertions.
 A subsequent ordinary isolated run passed in both the pinned pair and
-the current source. The standard regression remains open because the
-outcome varied across runs.
+that candidate. The intermittent observation was resolved by the KG
+health follow-up below.
 
 The installed Delivery replay used an existing disposable fixture. Both
 browser cases passed, preserved four prior records, and recorded one new
@@ -6909,3 +6909,20 @@ The fixture used two temporary Boards and a synthetic reader failure.
 All 19 targeted Python tests passed. This qualifies the full-context
 gate for A16. The wider gate audit remains open.
 [Installed policy and audit replay](inventory/r5-critical-context-policy-restart.json).
+
+### Digest parity when graph metrics time out
+
+The previous candidate could mark digest parity as available while
+omitting a verified mismatch when the separate graph metrics probe timed
+out. Health now evaluates the parity probe's own completed Board and Global
+Discovery reads. A failure in the parity probe itself still reports
+unavailable. The probe deadlines and read-only boundary remain in force.
+
+The deterministic regression reproduced the omission before the fix.
+All 13 focused cases passed with the fix, including reconciliation and
+cause precedence. The original 56-case qualification group passed on
+replay. The installed package preserved all members, with changes
+limited to the Health service and its RECORD entry. The fresh install
+served the SPA, returned HTTP 200 on KG Health, and exposed 463 OpenAPI
+operations, 19 public MCP tools and eight resources.
+[Regression and installed package evidence](inventory/r5-kg-health-parity-probe-verification.json).

@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "be1c89589508d12f45d5f16e43678d78b278272002ca6f1d26ecd8ef0a40d3a9",
+  "matrix_sha256": "960e91b5faa212b08773ba0f7314c01e539b994b250ff6d92ba82ad7d7643b7b",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -42,6 +42,11 @@
       "verified_source_files": 8,
       "linked_inventory_entries": 17,
       "source_regression_cases": 57
+    },
+    "kg_health_parity": {
+      "focused_passes": 13,
+      "historical_group_passes": 56,
+      "preserved_declarations": 11
     },
     "traceability_policy_restart": {
       "effects_after_restart": 3,
@@ -132,8 +137,8 @@
     },
     "domain_dataclasses": {
       "class_declarations": 1726,
-      "unchanged_declaration": 357,
-      "unchanged_file": 1358,
+      "unchanged_declaration": 360,
+      "unchanged_file": 1355,
       "modified": 11,
       "regression_cases": 377
     },
@@ -159,36 +164,36 @@
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 27733,
-    "MODIFY": 4613,
+    "KEEP": 27732,
+    "MODIFY": 4614,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 27733,
-    "MODIFY": 4613,
+    "KEEP": 27732,
+    "MODIFY": 4614,
     "REMOVE": 4
   },
   "pinned_source_results": {
     "qualified_files_by_kind": {
       "identical": 2165,
-      "recorded_namespace_rewrite": 2361
+      "recorded_namespace_rewrite": 2360
     },
     "linked_surfaces_by_inventory": {
-      "architecture": 1035,
-      "domain": 2964,
-      "files": 4526,
-      "gate_candidates": 687,
+      "architecture": 1034,
+      "domain": 2955,
+      "files": 4525,
+      "gate_candidates": 685,
       "resource_candidates": 316,
       "ui_components": 2498
     }
   },
   "pinned_declaration_results": {
     "outcomes": {
-      "unchanged_declaration": 1730,
+      "unchanged_declaration": 1741,
       "changed_declaration": 108,
       "missing_declaration": 4
     },
-    "linked_declarations": 1730,
+    "linked_declarations": 1741,
     "keep_deltas_requiring_semantic_review": 0
   },
   "pinned_ui_declaration_sources": {
@@ -208,7 +213,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 331,
+  "distinct_evidence_paths": 332,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
@@ -234,12 +239,12 @@
       "core": {
         "no_all_passing_observation": 239,
         "no_observation_in_retained_indexes": 19,
-        "passing_observation_at_current_test_blob": 9937,
-        "passing_observation_at_older_test_blob": 1
+        "passing_observation_at_current_test_blob": 9896,
+        "passing_observation_at_older_test_blob": 42
       }
     },
-    "current_test_blobs_sha256": "e2b64c91c812f873edf44d3e2ed6d8eff34e5532f540ff03654c74064598788b",
-    "paths_with_passing_observations_only_at_older_test_blobs": 2,
+    "current_test_blobs_sha256": "7f0c35cd332b231975c073acd864fc647f8f883db43149657275d5840e884810",
+    "paths_with_passing_observations_only_at_older_test_blobs": 3,
     "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
   },
   "historical_failure_replay_source_evidence": {
@@ -253,7 +258,7 @@
     "archive_runs": 18,
     "exact_current_test_source_additional": {
       "community": 39,
-      "core": 212
+      "core": 210
     },
     "exact_current_test_source_already_in_retained_indexes": {
       "core": 1
@@ -268,7 +273,10 @@
       "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
       "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents"
     ],
-    "exact_older_replays_without_current_retained_recheck": [],
+    "exact_older_replays_without_current_retained_recheck": [
+      "test_baseline:core:tests/test_kg_health.py#test_agent_instructions_documents_kg_health_subsection",
+      "test_baseline:core:tests/test_kg_health.py#test_cypher_templates_order_by_relevance_score_unchanged"
+    ],
     "scope": "Exact passing selectors with a passing archive classification. Authorized replacements, mixed archive verdicts and changes to application code have separate evidence."
   },
   "current_changed_test_replay": {

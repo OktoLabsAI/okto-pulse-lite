@@ -99,6 +99,7 @@ INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
+KG_HEALTH_PARITY_EVIDENCE = INVENTORY / "r5-kg-health-parity-probe-verification.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 CODE_EVIDENCE_SKIP_RESTART = INVENTORY / "r5-code-evidence-skip-restart-verification.json"
 CODE_EVIDENCE_REMEDIATION = INVENTORY / "r5-code-evidence-remediation-verification.json"
@@ -1287,6 +1288,66 @@ def retained_test_source(declaration: dict) -> str:
     return prefix + declaration["path"]
 
 
+def verify_kg_health_parity(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / KG_HEALTH_PARITY_EVIDENCE).read_bytes())
+    changed = json.loads((root / CHANGED_TEST_EVIDENCE).read_bytes())
+    previous = json.loads((root / DESIGN_SYSTEM_KEYBOARD_EVIDENCE).read_bytes())
+    source = "src/core/services/kg_health_service.py"
+    pinned_source = "src/okto_pulse/core/services/kg_health_service.py"
+    require_fields("KG health parity", report, {
+        "tags": {edition: pin[1] for edition, pin in BASELINES.items()},
+        "previous_wheel_sha256": previous["candidate_installed"]["wheel_sha256"],
+        "source_blob": git("rev-parse", f"{report['candidate_commit']}:{source}").decode().strip(),
+    })
+    require_fields("KG health installed wheel delta", report["wheel_delta"], {
+        "added": [], "removed": [], "unchanged_frontend_members": 80,
+        "changed": ["core/services/kg_health_service.py", "okto_pulse_lite-0.4.3.dist-info/RECORD"],
+    })
+    same_ids("KG health retained declarations", report["preserved_declarations"], (
+        key for key, row in matrix.items() if row["path"] == pinned_source and row["symbol"]
+    ))
+    same_ids("KG health proof links", report["coverage_bindings"], (
+        key for key, row in entries.items() if KG_HEALTH_PARITY_EVIDENCE.as_posix() in row["evidence"]
+    ))
+    outcomes = {
+        "red": {"passed": 1, "failure": 1}, "before": {"passed": 1, "failure": 1},
+        "after": {"passed": 13}, "core-boundaries": {"passed": 56},
+    }
+    same_ids("KG health runs", outcomes, report["verified_tests"])
+    for name, expected in outcomes.items():
+        require_fields(name, report["verified_tests"][name], {"outcomes": expected})
+    if verify_artifacts:
+        wheel = report["wheel"]
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        installed = json.loads(verify_file(root, report["wheel_observations_artifact"]).read_bytes())
+        require_fields("KG health installed observations", installed, {
+            "health_status": 200, "tools": 19, "resources": 8, "openapi_operations": 463, "packaged_spa": True,
+        })
+        if installed != report["wheel_observations"]:
+            raise ValueError("KG health response or package smoke does not match the report")
+        audit = json.loads(verify_file(root, report["pinned_file_audit"]).read_bytes())
+        require_fields("KG health pinned file audit", audit, {
+            "candidate_commit": report["candidate_commit"], "pinned_git_files": 5338,
+            "keep_files_requiring_review": [], "m01_files_requiring_review_beyond_namespace_rewrite": [],
+            "stale_file_review_ids": [],
+        })
+        observed = {}
+        for name, proof in report["verified_tests"].items():
+            results = observe_junit(verify_file(root, proof["junit"]))
+            if Counter(status for statuses in results.values() for status in statuses) != outcomes[name]:
+                raise ValueError(f"KG health test outcomes differ for {name}")
+            verify_file(root, proof["log"])
+            if verify_file(root, proof["terminal"]).read_text(encoding="utf-8-sig").strip() != str(int("failure" in outcomes[name])):
+                raise ValueError(f"KG health exit disagrees for {name}")
+            observed[name] = results
+        previous_group = observe_junit(verify_file(root, changed["runs"]["core-boundaries"]["junit"]))
+        same_ids("KG health historical group selection", previous_group, observed["core-boundaries"])
+        for name in ("red", "before"):
+            if any(observed["after"].get(identity) != ["passed"] for identity in observed[name]):
+                raise ValueError(f"KG health correction did not replay all {name} tests")
+    return {"focused_passes": 13, "historical_group_passes": 56, "preserved_declarations": len(report["preserved_declarations"])}
+
+
 def verify_changed_test_replay(root: Path, declarations: dict, entries: dict, *, verify_artifacts: bool) -> dict:
     report = json.loads((root / CHANGED_TEST_EVIDENCE).read_bytes())
     census = json.loads((root / INVENTORY / "r5-current-pytest-collection-census.json").read_bytes())
@@ -2402,6 +2463,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     changed_test_replay = verify_changed_test_replay(
         root, snapshots["test_baseline"], entries, verify_artifacts=verify_replay_artifacts,
     )
+    kg_health_parity = verify_kg_health_parity(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
@@ -2436,6 +2498,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_analytics_http_replay": analytics_http_replay,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "kg_worker_recovery": kg_worker_recovery,
+            "kg_health_parity": kg_health_parity,
             "traceability_policy_restart": traceability_policy,
             "critical_context_policy_restart": critical_context_policy,
             "code_evidence_skip_restart": code_evidence_skip,

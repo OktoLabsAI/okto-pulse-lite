@@ -10814,7 +10814,9 @@
     },
     "architecture:core:src/okto_pulse/core/services/kg_health_service.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json"
+      ]
     },
     "architecture:core:src/okto_pulse/core/services/knowledge_governance_projection.py": {
       "disposition": "MODIFY",
@@ -27061,27 +27063,45 @@
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_DLQ@125": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_DOMAIN@124": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_POLICY_CONSTRAINT_PROJECTION_STUCK_DEFAULT_S@126": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_REST_METRIC_STATUS_MAP@83": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_build_policy_constraint_projection_health": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_policy_constraint_projection_stuck_after_seconds": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/main.py#GuidelineService._evaluate_policy_transition": {
       "disposition": "KEEP",
@@ -53587,7 +53607,9 @@
     },
     "files:core:src/okto_pulse/core/services/kg_health_service.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json"
+      ]
     },
     "files:core:src/okto_pulse/core/services/knowledge_governance_projection.py": {
       "disposition": "MODIFY",
@@ -70108,11 +70130,17 @@
     },
     "gate_candidates:core:src/okto_pulse/core/services/kg_health_service.py#_aggregate_graph_metrics": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/kg_health_service.py#_aggregate_kg_layer_counts": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/knowledge_propagation.py#KnowledgeMutationResultV2Projector.from_receipt": {
       "disposition": "KEEP",
@@ -134006,7 +134034,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-kg-health-parity-probe-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_health.py#test_empty_graph_after_materialized_history_requires_recovery": {
@@ -137178,7 +137207,8 @@
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
         "inventory/r5-standard-case-followups.json",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-kg-health-parity-probe-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_mismatch_does_not_override_canonical_debt": {
@@ -137187,7 +137217,8 @@
         "inventory/r5-retained-pytest-results.csv",
         "inventory/r5-standard-case-followups.json",
         "inventory/r5-retained-pytest-rechecks.csv",
-        "inventory/r5-current-changed-test-verification.json"
+        "inventory/r5-current-changed-test-verification.json",
+        "inventory/r5-kg-health-parity-probe-verification.json"
       ]
     },
     "test_baseline:core:tests/test_kg_r1_imp2.py#test_query_global_layer_coherence": {
@@ -199288,15 +199319,24 @@
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#BoundedHealthProbeResult": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_HealthProbeRequest": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/kg_health_service.py#_HealthProbeResult": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-kg-health-parity-probe-verification.json",
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
     },
     "domain:core:src/okto_pulse/core/services/knowledge_propagation.py#KnowledgeCreationPreflightCommand": {
       "disposition": "KEEP",
