@@ -44,6 +44,7 @@ from pulse_lite.api.deps import (
     get_unit_of_work,
 )
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract, evidence_read_action
+from pulse_lite.inbound.readiness_rest_actions import project_readiness_actions
 from pulse_lite.delivery_resume_budget import bound_card_resume
 from core import get_settings
 from core.application.use_cases.base import (
@@ -1402,7 +1403,8 @@ async def get_delivery_evidence(board_id: str, spec_id: str, response: Response,
             raise _http_error(ReadinessReadError('readiness_query_invalid'), board_id=board_id, spec_id=spec_id,
                               readiness_query=retry_query) from exc
         raise HTTPException(status_code=422, detail='delivery_history_scope_invalid') from exc
-    result = await _execute(GetDeliveryEvidenceUseCase(), command, board_id=board_id, principal=principal, uow=uow,
+    result = await _execute(GetDeliveryEvidenceUseCase(readiness_renderer=project_readiness_actions),
+                            command, board_id=board_id, principal=principal, uow=uow,
                             readiness_query=retry_query)
     if command.view == "resume":
         try:

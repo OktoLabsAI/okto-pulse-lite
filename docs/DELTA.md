@@ -998,3 +998,17 @@ current Card ledger and progress, and the Spec rollup. Its gate action calls
 The adapter reuses the native 128 KiB response budget after it assembles the
 public actions. Progress pages retain every item and their original cursor.
 The Core catalog continues to use its native follow-up representation.
+
+## REST readiness diagnostic actions
+
+Readiness summaries and issue details retain the native action IDs, order,
+states, dependencies, permissions and known inputs. The Lite REST
+representation maps Decision review, lifecycle inspection and evaluation
+recovery to existing `GET` routes. It maps evidence association to the
+existing Card-scoped `POST` route with `arguments.evidence` as the body.
+Forbidden, unavailable or incompletely scoped actions carry no route.
+
+The Core paginator measures the rendered REST envelope before choosing the
+page and cursor. Native clients retain the original renderer. The UI shows
+the same REST method, path and body reference in its existing action details
+and diagnostic text. The displayed actions do not submit requests.

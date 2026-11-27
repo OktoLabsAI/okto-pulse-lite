@@ -56,8 +56,12 @@ function Action({ value, onNavigate }: { value: ReadinessAction; onNavigate?: Na
     <details className="text-xs"><summary className="cursor-pointer">Action context</summary>
       <p className="mt-2 break-all">Action {value.id} · resolves {value.resolves_unit_count} units</p>
       <p className="break-all">{value.context_refs.join(' · ')}</p>
-      {value.pulse_tool && <><p className="mt-2 font-medium">{value.pulse_tool}</p>
+      {value.rest_action && <><p className="mt-2 break-all font-medium">{value.rest_action.method} {value.rest_action.path}</p>
+        {value.rest_action.body_argument && <p>Request body from {value.rest_action.body_argument}</p>}</>}
+      {!value.rest_action && value.pulse_tool && <><p className="mt-2 font-medium">{value.pulse_tool}</p>
         <pre className="mt-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{JSON.stringify(value.arguments, null, 2)}</pre></>}
+      {value.rest_action?.body_argument && <pre className="mt-1 whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
+        {JSON.stringify(value.arguments[value.rest_action.body_argument], null, 2)}</pre>}
     </details>
   </article>;
 }

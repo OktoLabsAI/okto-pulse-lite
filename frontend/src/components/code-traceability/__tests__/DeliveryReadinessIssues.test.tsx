@@ -48,6 +48,19 @@ beforeEach(() => { vi.clearAllMocks(); api.getDeliveryReadiness.mockResolvedValu
 });
 afterEach(cleanup);
 
+it('displays the REST method, route and evidence body without submitting it', () => {
+  const path = '/api/v1/boards/b/cards/c/specs/s/delivery-evidence';
+  const value = { ...response(), next_actions: [{ ...action, execution_surface: 'rest' as const,
+    rest_action: { method: 'POST' as const, path, body_argument: 'evidence' as const },
+    arguments: { evidence: { kind: 'test' } } }] };
+  render(<DeliveryReadinessIssues value={value} onSnapshotInvalid={vi.fn()} />);
+  fireEvent.click(screen.getByText('Action context'));
+  expect(screen.getByText(`POST ${path}`)).toBeVisible();
+  expect(screen.getByText('Request body from evidence')).toBeVisible();
+  expect(screen.getByText(/"kind": "test"/)).toBeVisible();
+  expect(readinessDiagnostic(value)).toContain(`REST POST ${path}\nRequest body from evidence`);
+});
+
 it('P09 appends complete detail pages once without losing their native references', async () => {
   const first = { id: 'first', type: 'evidence' as const, section: 'evidence_refs' as const,
     value: { kind: 'receipt', id: 'receipt-one', source_ref: null, revision: null } };

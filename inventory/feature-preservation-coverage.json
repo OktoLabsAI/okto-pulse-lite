@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30613,
+  "total_inventory": 30614,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26131,
-    "MODIFY": 4479,
+    "KEEP": 26116,
+    "MODIFY": 4495,
     "REMOVE": 3
   },
   "surfaces": {
@@ -6292,7 +6292,6 @@
     "architecture:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/delivery_intelligence.py": {
@@ -10166,7 +10165,6 @@
     "architecture:core:src/okto_pulse/core/services/delivery_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/delivery_readiness_diagnostics.py": {
@@ -26418,7 +26416,6 @@
     "domain:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness._native_lifecycle": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "domain:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService": {
@@ -31396,10 +31393,9 @@
       ]
     },
     "files:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx": {
@@ -31624,11 +31620,10 @@
       ]
     },
     "files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx": {
@@ -31783,10 +31778,9 @@
       ]
     },
     "files:community:frontend/src/components/code-traceability/readinessDiagnostic.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/code-traceability/readinessNavigation.ts": {
@@ -35988,10 +35982,9 @@
       ]
     },
     "files:community:frontend/src/types/delivery-readiness.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/types/delivery-summary.ts": {
@@ -40896,9 +40889,8 @@
       ]
     },
     "files:community:tests/test_delivery_readiness_surfaces.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:tests/test_delivery_readiness_traceability.py": {
@@ -48261,7 +48253,6 @@
     "files:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/delivery_intelligence.py": {
@@ -52509,7 +52500,6 @@
     "files:core:src/okto_pulse/core/services/delivery_readiness.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:core:src/okto_pulse/core/services/delivery_readiness_diagnostics.py": {
@@ -60631,6 +60621,10 @@
         "inventory/r5-public-gate-remediation-verification.json"
       ]
     },
+    "files:lite:src/pulse_lite/inbound/readiness_rest_actions.py": {
+      "disposition": "MODIFY",
+      "evidence": []
+    },
     "files:lite:tests/test_lite_completion.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -61047,7 +61041,7 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json"
@@ -65956,19 +65950,16 @@
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py#GetDeliveryReadinessBoardSummaryUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py#GetPersistedDeliveryReadinessUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/delivery_evidence.py#RequeuePersistedReadinessUseCase.execute": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/ideations_crud.py#SetIdeationAmbiguityGateSkipCommand.__init__": {
@@ -68795,133 +68786,111 @@
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.__init__": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.board_summary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.board_summary_persisted": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.delivery_summary": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.read": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.read_persisted": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.read_persisted_detail": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#DeliveryReadinessService.requeue_terminal": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.__init__": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness._native_lifecycle": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness._unavailable": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.assessment": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.context": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#EvaluatedDeliveryReadiness.diagnostics": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness.__init__": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._binding": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._detail_entries": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._detail_page": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._fit": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness._page": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#PreparedDeliveryReadiness.page": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#serialize_readiness_response": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/delivery_readiness_lifecycle.py#DeliveryReadinessLifecycleService.__init__": {
@@ -82719,7 +82688,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -82731,7 +82700,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_readiness_surfaces.py#test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snapshot": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -168201,67 +168170,56 @@
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Action::47": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Actions::64": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssues:DeliveryReadinessIssues:169": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Entry::78": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Fact::22": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Navigate::9": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Pinpoint::29": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#ReadinessDestination:ReadinessDestination:7": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Reference::17": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx#<module>::1": {
@@ -168781,9 +168739,8 @@
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/__tests__/DeliverySelectionEditor.test.tsx#<module>::1": {
@@ -169155,13 +169112,11 @@
     "ui_components:community:frontend/src/components/code-traceability/readinessDiagnostic.ts#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/readinessDiagnostic.ts#readinessDiagnostic:readinessDiagnostic:11": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/code-traceability/readinessNavigation.ts#<module>::1": {
@@ -183977,139 +183932,116 @@
     "ui_components:community:frontend/src/types/delivery-readiness.ts#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#DeliveryReadiness:DeliveryReadiness:14": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#DeliveryReadinessBoardSummary:DeliveryReadinessBoardSummary:30": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#DeliveryState:DeliveryState:12": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#PersistedReadinessProjection:PersistedReadinessProjection:41": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#PersistedReadinessSummary:PersistedReadinessSummary:36": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessAction:ReadinessAction:79": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessCounts:ReadinessCounts:2": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessDetail:ReadinessDetail:128": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessEntry:ReadinessEntry:121": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessEvidence:ReadinessEvidence:87": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessFact:ReadinessFact:88": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessIssue:ReadinessIssue:101": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessMetric:ReadinessMetric:6": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessPage:ReadinessPage:75": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessPinpoint:ReadinessPinpoint:95": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessQuery:ReadinessQuery:71": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessResponse:ReadinessResponse:118": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessUnit:ReadinessUnit:86": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#isDeliveryReadiness:isDeliveryReadiness:179": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#isPersistedReadinessProjection:isPersistedReadinessProjection:59": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#isReadinessDetail:isReadinessDetail:158": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#isReadinessResponse:isReadinessResponse:139": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/types/delivery-summary.ts#<module>::1": {

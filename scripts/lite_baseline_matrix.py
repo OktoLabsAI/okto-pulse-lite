@@ -231,6 +231,9 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {"Action"},
+    "frontend/src/components/code-traceability/readinessDiagnostic.ts": {"readinessDiagnostic"},
+    "frontend/src/types/delivery-readiness.ts": {"ReadinessAction"},
     "frontend/src/App.tsx": {"GuidedHelpRoot", "GuidedHelpRootProps"},
     "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {"GuidedHelpProvider"},
     "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {"GuidedHelpPopover"},
@@ -1289,6 +1292,10 @@ DELIVERY_READINESS_RETRY_GUIDANCE = (
 DELIVERY_RESUME_REST_GUIDANCE = (
     "Project Card resume follow-up actions to retained REST reads and public pulse_read within the native response budget."
 )
+DELIVERY_READINESS_REST_ACTIONS = (
+    "M02/R08/K17",
+    "Expose retained REST actions in the readiness summary and issue detail without changing native admission or paging.",
+)
 DELIVERY_REST_ROUTES = {
     "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
     "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
@@ -1387,6 +1394,9 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "src/pulse_lite/inbound/readiness_rest_actions.py": (
+        "project_readiness_actions", *DELIVERY_READINESS_REST_ACTIONS,
+    ),
     "src/pulse_lite/delivery_resume_budget.py": (
         "bound_card_resume", "M01/M02/R08/K15/K17",
         "Reuse the native manifest truncation before and after REST follow-up projection without shortening progress pages.",
@@ -2914,6 +2924,21 @@ FILE_DELTAS = {
     ("community", "tests/test_delivery_report.py"): (
         "M02/R08/K17", "Verify the current Card recovery route on a rejected atomic Delivery report.",
     ),
+    **{
+        ("community", path): DELIVERY_READINESS_REST_ACTIONS
+        for path in (
+            "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx",
+            "frontend/src/components/code-traceability/readinessDiagnostic.ts",
+            "frontend/src/types/delivery-readiness.ts",
+            "frontend/src/components/code-traceability/__tests__/DeliveryReadinessIssues.test.tsx",
+            "tests/test_delivery_readiness_surfaces.py",
+        )
+    },
+    **{
+        ("core", path): ("M01/" + DELIVERY_READINESS_REST_ACTIONS[0], DELIVERY_READINESS_REST_ACTIONS[1])
+        for path in ("src/okto_pulse/core/application/use_cases/delivery_evidence.py",
+                     "src/okto_pulse/core/services/delivery_readiness.py")
+    },
     ("community", "src/okto_pulse/community/adapters/delivery_resume_reader.py"): (
         "M01/M02/R08/K15/K17", "Share the retained native resume budget with the Lite REST projection.",
     ),
@@ -5110,8 +5135,19 @@ REVIEWED_SURFACE_DELTAS = {
     },
     f"api_routes:community:{DELIVERY_REST_ROUTES['get_delivery_evidence']}": (
         EVIDENCE_ERROR_REST_DELTA[0],
-        f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_READINESS_RETRY_GUIDANCE} {DELIVERY_RESUME_REST_GUIDANCE}",
+        f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_READINESS_RETRY_GUIDANCE} {DELIVERY_RESUME_REST_GUIDANCE} "
+        + DELIVERY_READINESS_REST_ACTIONS[1],
     ),
+    **{
+        f"gate_candidates:core:src/okto_pulse/core/services/delivery_readiness.py#{symbol}": DELIVERY_READINESS_REST_ACTIONS
+        for symbol in ("DeliveryReadinessService.read_persisted_detail", "PreparedDeliveryReadiness.__init__",
+                       "PreparedDeliveryReadiness._fit")
+    },
+    **{
+        f"test_baseline:community:tests/test_delivery_readiness_surfaces.py#{symbol}": DELIVERY_READINESS_REST_ACTIONS
+        for symbol in ("test_S01_S02_S04_S11_composed_surfaces_share_metrics_details_and_significant_nulls",
+                       "test_S06_S07_S09_pages_and_detail_keep_metrics_and_refuse_changed_snapshot")
+    },
     "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache": (
         "M02/R08/K17", "Follow the REST history links and compare the resume facts with the retained native transport.",
     ),
@@ -5927,6 +5963,7 @@ def apply_source_delta(entry: dict) -> None:
             entry["justification"] += (
                 f" {EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE} {DELIVERY_READINESS_RETRY_GUIDANCE}"
                 f" {DELIVERY_RESUME_REST_GUIDANCE}"
+                f" {DELIVERY_READINESS_REST_ACTIONS[1]}"
             )
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/M14/K12/K15"

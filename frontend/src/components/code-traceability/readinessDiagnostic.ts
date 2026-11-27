@@ -32,7 +32,9 @@ export function readinessDiagnostic(value: ReadinessResponse): string {
     ...[...value.next_actions].sort((a, b) => a.id.localeCompare(b.id)).map(action =>
       `Action ${action.id} [${action.state}; ${action.execution_surface}]: ${action.message}\n` +
       `Permission: ${action.permission ?? 'read-only/external'}; required inputs: ${action.missing_inputs.join(', ') || 'none'}; dependencies: ${action.depends_on_action_ids.join(', ') || 'none'}.\n` +
-      `Tool: ${action.pulse_tool ?? 'none'}; known arguments: ${JSON.stringify(stable(action.arguments))}`),
+      (action.rest_action
+        ? `REST ${action.rest_action.method} ${action.rest_action.path}${action.rest_action.body_argument ? `\nRequest body from ${action.rest_action.body_argument}` : ''}`
+        : `Tool: ${action.pulse_tool ?? 'none'}`) + `\nKnown arguments ${JSON.stringify(stable(action.arguments))}`),
     `Next/current query: ${JSON.stringify(stable(query))}`,
   ].join('\n\n');
 }
