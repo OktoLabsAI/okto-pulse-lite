@@ -231,6 +231,8 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/specs/IntegrationRequirementsTab.tsx": {"IntegrationRequirementsTabEditor"},
+    "frontend/src/components/specs/ObservabilityRequirementsTab.tsx": {"ObservabilityRequirementsTabEditor"},
     "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {"Action"},
     "frontend/src/components/code-traceability/readinessDiagnostic.ts": {"readinessDiagnostic"},
     "frontend/src/types/delivery-readiness.ts": {"<module>", "ReadinessAction"},
@@ -3310,8 +3312,8 @@ FILE_DELTAS = {
         "Exercise the persisted projection and detailed rollup, record the signed association through the native Card route and read it back in the Card history panel.",
     ),
     ("community", "frontend/tests/e2e/installed-delivery.spec.ts"): (
-        "M01/K01/K15/K17/A1-04/A1-05",
-        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage.",
+        "M01/K01/K15/K17/A1-04/A1-05/A62",
+        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage. Verify keyboard disclosure and native requirement readback at desktop and mobile widths.",
     ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",
@@ -4294,6 +4296,15 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"): ("K01/A62", "Check distinct drag and open controls, including archived cards."),
     ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, show the actual start blocker, identify the reference gate's scope and revision, and contain keyboard focus in the loaded Spec dialog."),
     ("community", "frontend/src/components/specs/SpecsPanel.tsx"): ("K01/A62", "Open the retained Spec detail from an accessible title button and show the existing Spec actions when they receive keyboard focus."),
+    ("community", "frontend/src/components/specs/IntegrationRequirementsTab.tsx"): (
+        "K01/A62", "Expose a native keyboard disclosure for Integration Requirements and preserve separate authoring actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/ObservabilityRequirementsTab.tsx"): (
+        "K01/A62", "Expose a native keyboard disclosure for Observability Requirements and preserve separate authoring actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"): (
+        "K01/A62", "Verify the two native disclosures, separate authoring permissions and preserved readiness selectors.",
+    ),
     ("community", "frontend/src/components/shared/MissingLinkNotice.tsx"): (
         "M08/K17/A16", "Show the current native reference gate even with no unresolved references or with blocking disabled.",
     ),

@@ -7,10 +7,8 @@ const evidencePath = specPath + '/delivery-evidence';
 const readinessPath = specPath + '/delivery-readiness-projection';
 const justification = 'Installed SPA associates the authenticated blocking observation.';
 
-test('installed SPA shows accepted native proof without granting missing IR coverage', async ({ page }) => {
+test.beforeEach(async ({ page }) => {
   test.skip(process.env.PULSE_INSTALLED_DELIVERY_TEST !== "1", "Run only through the disposable installed-runtime harness");
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
   // Suppress optional tours only; no API interception or permission fabrication.
   await page.addInitScript(() => {
     localStorage.setItem('okto.onboarding.completed.v1', 'true');
@@ -18,6 +16,11 @@ test('installed SPA shows accepted native proof without granting missing IR cove
     localStorage.setItem('okto.guided-help.progress.v1', JSON.stringify({ schemaVersion: 1,
       updatedAt: new Date().toISOString(), skippedAll: true, skippedAllAt: new Date().toISOString(), tours: {} }));
   });
+});
+
+test('installed SPA shows accepted native proof without granting missing IR coverage', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
   await page.goto('/?accept_terms=1');
   await page.getByText('Architecture', { exact: true }).first().click();
   await page.getByRole('button', { name: 'Specs', exact: true }).click();
@@ -140,4 +143,59 @@ test('installed SPA shows accepted native proof without granting missing IR cove
     gate: afterSummary.context.delivery_gate.status, missingVerification: rollup.rows.filter(row => !row.test_satisfied).length,
     recordedId: recorded.id, replayed: true,
   }));
+});
+
+test('installed Spec expands Integration and Observability requirements by keyboard', async ({ page }) => {
+  const title = 'Keyboard disclosure fixture';
+  const integration = { id: 'ir-keyboard', title: 'Publish order events', description: 'Publish once per order' };
+  const observability = { id: 'or-keyboard', title: 'Count order events', description: 'Track published events' };
+  const created = await page.request.post('/api/v1/boards/board/specs', { data: {
+    title, delivery_context: 'greenfield',
+    integration_requirements: [{ ...integration, integration_type: 'event' }],
+    observability_requirements: [{ ...observability, signal_type: 'metric' }],
+  } });
+  expect(created.status(), await created.text()).toBe(201);
+  const { id, version } = await created.json();
+
+  await page.goto('/?accept_terms=1');
+  await page.getByText('Architecture', { exact: true }).first().click();
+  await page.getByRole('button', { name: 'Specs', exact: true }).click();
+  await page.getByRole('button', { name: title, exact: true }).click();
+  const modal = page.getByRole('dialog', { name: title, exact: true });
+  await modal.getByRole('tab', { name: 'Requirements & Decisions', exact: true }).click();
+
+  for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(viewport);
+    for (const { name, item } of [{ name: /Integration/, item: integration }, { name: /Observability/, item: observability }]) {
+      const tab = modal.getByRole('tab', { name });
+      await tab.click();
+      const panel = modal.getByRole('tabpanel', { name });
+      const disclosure = panel.getByRole('button', { name: new RegExp(item.title) });
+      await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+      await tab.focus();
+      for (let i = 0; i < 10; i++) {
+        await page.keyboard.press('Tab');
+        if (await disclosure.evaluate(button => button === document.activeElement)) break;
+      }
+      await expect(disclosure).toBeFocused();
+      await expect(disclosure).toHaveCSS('outline-style', 'solid');
+      await page.keyboard.press('Enter');
+      await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+      await expect(panel.getByText(item.description, { exact: true })).toBeVisible();
+      await expect(disclosure).toBeFocused();
+      await page.keyboard.press('Space');
+      await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+      await expect(panel.getByText(item.description, { exact: true })).toHaveCount(0);
+      await page.keyboard.press('Tab');
+      await expect(panel.getByTitle('Edit', { exact: true })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(panel.getByTitle('Remove', { exact: true })).toBeFocused();
+    }
+  }
+
+  const readback = await page.request.get(`/api/v1/boards/board/specs/${id}`);
+  expect(readback.status(), await readback.text()).toBe(200);
+  expect(await readback.json()).toMatchObject({ version,
+    integration_requirements: [integration], observability_requirements: [observability],
+  });
 });

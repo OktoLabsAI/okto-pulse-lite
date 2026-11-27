@@ -1012,3 +1012,11 @@ The Core paginator measures the rendered REST envelope before choosing the
 page and cursor. Native clients retain the original renderer. The UI shows
 the same REST method, path and body reference in its existing action details
 and diagnostic text. The displayed actions do not submit requests.
+
+## Integration and Observability requirement disclosures
+
+The existing requirement headers use native buttons with a visible keyboard
+focus outline and an expanded state. Tab reaches the disclosure before the
+separate Edit and Remove controls. Enter and Space toggle the requirement
+details. Readiness navigation uses the same requirement reference and
+disclosure selectors to expand the exact row.

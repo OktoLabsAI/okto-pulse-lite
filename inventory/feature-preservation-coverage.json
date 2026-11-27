@@ -2,8 +2,8 @@
   "total_inventory": 30614,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26115,
-    "MODIFY": 4496,
+    "KEEP": 26108,
+    "MODIFY": 4503,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34295,10 +34295,9 @@
       ]
     },
     "files:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/specs/KGValidationTab.tsx": {
@@ -34316,10 +34315,9 @@
       ]
     },
     "files:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/specs/ProjectStructureTab.tsx": {
@@ -34631,11 +34629,10 @@
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
@@ -62218,7 +62215,7 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json"
@@ -178731,43 +178728,36 @@
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTab:IntegrationRequirementsTab:84": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabEditor::88": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabProps::7": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#LinkTaskPicker::47": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#TYPES::25": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#TYPE_LABELS::27": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/KGValidationTab.tsx#<module>::1": {
@@ -178840,43 +178830,36 @@
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#LinkTaskPicker::37": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTab:ObservabilityRequirementsTab:74": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabEditor::78": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabProps::7": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#SIGNAL_LABELS::27": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#SIGNAL_TYPES::25": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#<module>::1": {
@@ -180009,9 +179992,8 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx#<module>::1": {
