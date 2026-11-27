@@ -2569,7 +2569,8 @@
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-board-runtime-activation-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/semantic-guideline-assessments/v2": {
@@ -4458,7 +4459,8 @@
     "architecture:community:src/okto_pulse/community/adapters/materialization_health.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/materialization_health_observability.py": {
@@ -4753,7 +4755,8 @@
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_analytics_evidence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_analytics_read.py": {
@@ -4844,7 +4847,8 @@
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_consolidation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_critical_context.py": {
@@ -5306,13 +5310,15 @@
     "architecture:community:src/okto_pulse/community/adapters/worker_runners.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/workers.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/__init__.py": {
@@ -6496,7 +6502,8 @@
     "architecture:core:src/okto_pulse/core/application/processors/consolidation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/application/processors/dead_letter.py": {
@@ -6520,7 +6527,8 @@
     "architecture:core:src/okto_pulse/core/application/processors/global_outbox.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/application/processors/session_cleanup.py": {
@@ -10476,7 +10484,8 @@
     "architecture:core:src/okto_pulse/core/services/board_kg_analytics.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/bug_allocation_repair.py": {
@@ -38457,7 +38466,8 @@
     "files:community:src/okto_pulse/community/adapters/materialization_health.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/materialization_health_observability.py": {
@@ -38754,7 +38764,8 @@
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_analytics_evidence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_analytics_read.py": {
@@ -38845,7 +38856,8 @@
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_consolidation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_critical_context.py": {
@@ -39310,13 +39322,15 @@
     "files:community:src/okto_pulse/community/adapters/worker_runners.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/workers.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/__init__.py": {
@@ -48872,7 +48886,8 @@
     "files:core:src/okto_pulse/core/application/processors/consolidation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/processors/dead_letter.py": {
@@ -48896,7 +48911,8 @@
     "files:core:src/okto_pulse/core/application/processors/global_outbox.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/processors/session_cleanup.py": {
@@ -53232,7 +53248,8 @@
     "files:core:src/okto_pulse/core/services/board_kg_analytics.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-worker-recovery-replay.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/bug_allocation_repair.py": {

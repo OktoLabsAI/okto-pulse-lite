@@ -6603,5 +6603,23 @@ Each JSON alias returned the 501 filtered Specs across two pages.
 Both CSV aliases exported all 501, including the second page, after
 the request supplied a limit of one. The four routes now have controlled
 behavioral evidence, bringing the Analytics total to 32 operations.
-Live worker convergence and probe timing require separate evidence.
+The live recovery replay below compares the workers after the earlier
+claim expires. Probe timing still varies across live requests.
 [Controlled replay and artifacts](inventory/r5-analytics-transport-replay.json).
+
+### Live Knowledge Graph worker recovery
+
+The first tagged sample ended before its outstanding consolidation
+claim expired. This replay restarted copies of the two disposable homes
+after expiry. The tagged worker cleared the three consolidation items.
+Both editions acknowledged all three Global Discovery outbox events,
+reported empty consolidation queues and recorded zero consolidation
+dead letters. The four installed Analytics routes returned HTTP 200
+after the queues drained. Native probe availability still varied
+between requests.
+
+Eight worker, persistence and Analytics source files matched the tags
+after package relocation. The 57 focused worker tests passed with the
+release's locked runtime dependencies. The replay verified that the two
+input database hashes stayed unchanged.
+[Recovery observations, source comparisons and tests](inventory/r5-kg-worker-recovery-replay.json).

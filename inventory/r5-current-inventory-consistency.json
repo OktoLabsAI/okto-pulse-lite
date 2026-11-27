@@ -33,6 +33,11 @@
       "controlled_kg_read_cases": 30,
       "linked_operations": 32
     },
+    "kg_worker_recovery": {
+      "verified_source_files": 8,
+      "linked_inventory_entries": 17,
+      "source_regression_cases": 57
+    },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
       "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
@@ -138,7 +143,7 @@
       "lite": 79
     }
   },
-  "distinct_evidence_paths": 314,
+  "distinct_evidence_paths": 315,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

@@ -6,6 +6,7 @@ import argparse
 import ast
 from collections import Counter, defaultdict
 import csv
+from datetime import datetime
 from hashlib import file_digest, sha256
 import json
 from pathlib import Path
@@ -89,6 +90,7 @@ FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
+KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -359,6 +361,66 @@ def verify_analytics_http_replay(root: Path, routes: dict, entries: dict, *, ver
         "matched_read_cases": sum(case["tagged_sha256"] == case["lite_sha256"] for case in cases),
         "controlled_kg_read_cases": controlled["success_cases"] + controlled["error_cases"] + controlled["cognitive_requests"],
         "linked_operations": len(links),
+    }
+
+
+def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bool = False) -> dict:
+    report = json.loads((root / KG_WORKER_RECOVERY_EVIDENCE).read_bytes())
+    analytics = json.loads((root / ANALYTICS_HTTP_EVIDENCE).read_bytes())
+    require_fields("KG worker recovery provenance", report, {
+        "tags": analytics["tags"], "wheel_sha256": analytics["lite_wheel"]["wheel_sha256"],
+        "wheel_source_commit": analytics["lite_wheel_build_commit"],
+    })
+    evidence = KG_WORKER_RECOVERY_EVIDENCE.as_posix()
+    require_fields("Analytics worker recovery link", analytics["kg_observations"], {"worker_recovery_replay": evidence})
+    timing = [datetime.fromisoformat(report[field]) for field in
+              ("earlier_tagged_sample_utc", "tagged_claim_expiry_utc", "restart_started_utc")]
+    if not timing[0] < timing[1] < timing[2]:
+        raise ValueError("The tagged restart must follow the earlier active claim's expiry")
+
+    sources = report["runner_source_verification"]
+    proofs = indexed_csv(root, Path(SOURCE_PROOFS))
+    expected = {"api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate"}
+    for item in sources:
+        suffix = item["edition"] + ":" + item["tag_path"]
+        require_fields(suffix, proofs["files:" + suffix], {
+            "baseline_blob": item["tag_git_blob"], "candidate_blob": item["wheel_source_git_blob"],
+            "candidate_path": item["wheel_source_path"],
+        })
+        expected.update(("files:" + suffix, "architecture:" + suffix))
+    same_ids("KG worker recovery evidence links", expected, report["coverage_ids"])
+    same_ids("KG worker recovery coverage entries", expected, {
+        identity for identity, entry in entries.items() if evidence in entry["evidence"]
+    })
+
+    runtime = report["runtime"]
+    for edition, initial_queue in (("tagged", 3), ("lite", 0)):
+        require_fields(edition, runtime[edition], {
+            "initial_queue": initial_queue, "final_queue": 0, "acknowledged_outbox": 3, "dead_letters": 0,
+        })
+    if verify_artifacts:
+        observation = json.loads(verify_file(root, report["artifact"]).read_bytes())
+        require_fields("KG worker recovery observations", observation, {
+            "wheel_sha256": report["wheel_sha256"], "input_db_sha256": report["unchanged_input_db_sha256"],
+        })
+        for edition, recorded in runtime.items():
+            initial = observation["before"][edition]
+            final = observation["after_graceful_shutdown"][edition]
+            require_fields(edition, recorded, {
+                "initial_queue": len(initial["queue"]), "final_queue": len(final["queue"]),
+                "acknowledged_outbox": sum(event["processed"] for event in final["outbox"]),
+                "dead_letters": final["dead_letters"],
+            })
+            if any(not item["processed"] or item["error_code"] for item in final["outbox"]):
+                raise ValueError(f"Worker recovery left unsettled Global Discovery events in {edition}")
+        for edition, suite in report["source_regressions"].items():
+            observed = observe_junit(verify_file(root, suite["junit"]))
+            outcomes = Counter(outcome for cases in observed.values() for outcome in cases)
+            if outcomes != {"passed": suite["passing"]}:
+                raise ValueError(f"Invalid KG worker regression results for {edition}")
+    return {
+        "verified_source_files": len(sources), "linked_inventory_entries": len(expected),
+        "source_regression_cases": sum(suite["passing"] for suite in report["source_regressions"].values()),
     }
 
 
@@ -1253,6 +1315,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
@@ -1266,6 +1329,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_registrations": sorted(framework_routes),
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
+            "kg_worker_recovery": kg_worker_recovery,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

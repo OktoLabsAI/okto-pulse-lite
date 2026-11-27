@@ -537,7 +537,7 @@
         "kg-effectiveness": 2
       }
     },
-    "remaining_differences": "The live reads and exports sampled different operational queues and age quantiles. After restarting and activating both Boards, Lite reached zero active items in the report and the tagged edition remained at three across 12 checks. The initial Effectiveness CSV also differed on a health probe's availability. The controlled HTTP replay confirms equivalent report behavior with matched evidence. Live worker convergence and probe timing were outside that fixture.",
+    "remaining_differences": "The initial live comparison sampled the tagged worker before an existing claim expired. After expiry and restart, both editions drained their consolidation queues and acknowledged all three Global Discovery outbox events. Native graph probe availability still varied in live samples. Controlled projection responses match with the same probe inputs.",
     "activated_runtime_recheck": {
       "scope": "Restart the same two disposable homes, activate the respective Board runtime through REST, and sample the live KG analytics queue before repeating the four HTTP calls.",
       "probe": {
@@ -627,7 +627,8 @@
           ]
         }
       }
-    }
+    },
+    "worker_recovery_replay": "inventory/r5-kg-worker-recovery-replay.json"
   },
   "controlled_kg": {
     "scope": "Installed packages with normal ASGI routing, middleware, authorization, SQLAlchemy readers and filesystem cognitive ledger. SQLite homes were disposable. No lifespan workers ran. A fixed route clock and the same health-evidence snapshot supplied equivalent inputs.",
