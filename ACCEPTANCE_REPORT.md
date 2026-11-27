@@ -7143,3 +7143,30 @@ correction test passed and verified the authorized `corrects` relation.
 The inventory has 52 retained operations with only contract evidence.
 A03, A04 and A92 remain open.
 [Paired graph exploration and Discovery replay](inventory/r5-exploration-rest-replay.json).
+
+### Installed stage snapshots, validation audits and entity reports
+
+The wheel and the tagged packages matched in 67 cases across 18 HTTP
+operations. The replay completed an Ideation through Review, Approved and
+Evaluating, then created a Refinement with its inherited context. It read
+the immutable Research Decision head, stage snapshots, current assessments
+and technical audits for Ideation, Refinement and Spec. The Approved
+Refinement rejected a stale override write. The accepted override kept
+the exact audit ID, reason and edition after completion and restart.
+
+The Resource Gate prevented the same Ideation from leaving Evaluating
+in both editions. Lite returned HTTP 409 and named the missing architecture
+and mockup. The tagged server returned HTTP 500 for the same refusal.
+The matrix authorizes this transport delta under M08/A1-06.
+
+Both editions checked the entity-report fingerprint before download. An
+authored title change invalidated the old fingerprint. The active Markdown
+and HTML reports matched after normalizing their generation clock and
+fixture identifiers. Workspace tokens advanced through the Spec assessment
+workflow and remained stable after restart. The explicit fixture policy change
+advanced the tagged Board revision once because its R02 default differed.
+
+All 12 restart responses matched their captures in the same edition. All
+186 selected installed tests passed. The inventory has 34 native operations
+with only contract evidence. A03, A04, A16 and A92 remain open.
+[Paired stage validation and report export replay](inventory/r5-stage-validation-rest-replay.json).

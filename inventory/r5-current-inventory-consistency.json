@@ -87,19 +87,25 @@
       "paired_delete_cases": 3,
       "installed_test_passes": 45,
       "newly_qualified_operations": 1,
-      "remaining_contract_only_operations": 52
+      "remaining_contract_only_operations": 34
     },
     "catalog_gate_rest_replay": {
       "paired_cases": 56,
       "newly_qualified_operations": 22,
-      "remaining_contract_only_operations": 52,
+      "remaining_contract_only_operations": 34,
       "installed_test_passes": 95
     },
     "lineage_discovery_exploration_rest_replay": {
       "paired_cases": 58,
       "newly_qualified_operations": 12,
-      "remaining_contract_only_operations": 52,
+      "remaining_contract_only_operations": 34,
       "installed_test_passes": 67
+    },
+    "stage_validation_rest_replay": {
+      "paired_cases": 67,
+      "newly_qualified_operations": 18,
+      "remaining_contract_only_operations": 34,
+      "installed_test_passes": 186
     },
     "rest_board_stage_pagination": {
       "operations": 8,
@@ -287,7 +293,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 343,
+  "distinct_evidence_paths": 344,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
