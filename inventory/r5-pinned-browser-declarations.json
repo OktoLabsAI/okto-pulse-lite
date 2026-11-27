@@ -31,6 +31,22 @@
     "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
     "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
   },
+  "tagged_fixture_replay": {
+    "scope": "Standalone Vite uses the original test fixtures and has no running API backend.",
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/tag-retained.xml",
+      "sha256": "a281ea7f167b07647866c2d468ab1c0bf8e83ebe22ed89d53432ac98028d80d6"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/browser-declaration-audit-a81a624b/tag-retained.log",
+      "sha256": "b09f469c65737939817b988955a771e4bd53690ad2ec84bf6ed3da06b863f181"
+    },
+    "outcomes": {
+      "failure": 4,
+      "error": 4,
+      "passed": 5
+    }
+  },
   "inputs": {
     "r5-frontend-regression-fidelity-reconciliation.json": {
       "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-frontend-regression-fidelity-reconciliation.json",
@@ -244,7 +260,8 @@
             "original": "Explore page structure",
             "counterpart": "home opens the selected Board and exposes its five stage views",
             "reason": "The exploratory page dump had no assertions. The new case verifies Board selection and all five labelled views through the same entry point."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -275,7 +292,8 @@
             "original": "Explore KG page",
             "counterpart": "the Board menu opens the native Knowledge Graph and can return to Stories",
             "reason": "The exploratory script used local addresses and an incidental toolbar index. The new case verifies the current Board menu, the graph, and the return to Stories."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -306,7 +324,8 @@
             "original": "Knowledge Graph › should display KG help modal in English",
             "counterpart": "empty Board opens the English Knowledge Graph help",
             "reason": "The pinned empty graph exposes Help through its native Board menu. The counterpart verifies current English headings, close behavior and the Help entry point."
-          }
+          },
+          "tagged_fixture_replay": null
         },
         {
           "title": "Knowledge Graph › should have properly aligned section headers",
@@ -316,7 +335,8 @@
             "original": "Knowledge Graph › should have properly aligned section headers",
             "counterpart": "Knowledge Graph help section headers share the same left edge",
             "reason": "The pinned test counted legacy CSS step wrappers as a proxy. The counterpart measures the left positions of the five rendered section headings."
-          }
+          },
+          "tagged_fixture_replay": null
         },
         {
           "title": "Knowledge Graph › should have consolidated graph nodes from historical specs",
@@ -326,7 +346,8 @@
             "original": "Knowledge Graph › should have consolidated graph nodes from historical specs",
             "counterpart": "native consolidation projects a Card and its parent Spec into the Board graph",
             "reason": "The old test assumed pre-existing data and a historical-consolidation worker. The verified counterpart creates a Spec and Card, waits for native projection, and reads their graph nodes and edge."
-          }
+          },
+          "tagged_fixture_replay": null
         },
         {
           "title": "Knowledge Graph › should show progress bar when historical consolidation is running",
@@ -336,7 +357,8 @@
             "original": "Knowledge Graph › should show progress bar when historical consolidation is running",
             "counterpart": "v0.4.3 historical-consolidation route assumptions are absent",
             "reason": "NOT_IN_BASELINE. The pinned router and frontend lack the historical-consolidation start, cancel and progress paths. The paired probe verified the missing route and the empty graph Help state."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -400,17 +422,20 @@
         {
           "title": "negative nodes and connectors are visible after fit, without changing stored coordinates",
           "line": 18,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "dragging left/top grows the canvas without jumping the other nodes or accumulating drift",
           "line": 34,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "zoom, focus, fullscreen and read-only keep negative nodes reachable without writes",
           "line": 57,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -456,12 +481,14 @@
         {
           "title": "explains next steps, opens artifacts, paginates and removes historical actions",
           "line": 131,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "waiver requires an explicit decision and portal help never shifts the layout",
           "line": 160,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -498,7 +525,8 @@
         {
           "title": "native partial proof stays blocked in the read-only Spec rollup",
           "line": 7,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "records authenticated proof on its Card and preserves partial Spec coverage",
@@ -508,7 +536,8 @@
             "original": "records authenticated proof on its Card and preserves partial Spec coverage",
             "counterpart": "records authentic proof through the Card endpoint and reads it in the native interface",
             "reason": "The pinned product has no dod-record-button locator. The disposable native REST fixture records the exact proof, verifies persisted Card history, and confirms the Spec still has only partial coverage."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -552,7 +581,8 @@
         {
           "title": "contextual TR reference stays visible without becoming implementation coverage",
           "line": 3,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -578,7 +608,8 @@
         {
           "title": "React Flow uses the explicit right source, and every displayed status has a distinct node/minimap color",
           "line": 3,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -605,7 +636,8 @@
         {
           "title": "P08/U01/U04/U09: native board and Delivery show separate accessible metrics",
           "line": 5,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "failure"
         }
       ],
       "lite": [
@@ -632,17 +664,20 @@
         {
           "title": "filtered-empty state shows when every node is filtered out (AC-19)",
           "line": 19,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "empty-yet state renders when the board has no nodes (AC-19)",
           "line": 35,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "error state exposes Retry and re-runs the fetch (AC-20)",
           "line": 43,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -708,7 +743,8 @@
         {
           "title": "edge chip toggle hides only the targeted edge type (AC-5)",
           "line": 12,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "confidence slider filters the graph in real time (AC-6)",
@@ -718,7 +754,8 @@
             "original": "confidence slider filters the graph in real time (AC-6)",
             "counterpart": "minimum relevance filters nodes in real time (AC-6)",
             "reason": "The tagged GraphControlsPanel exposes Minimum relevance filter. The native Board graph counterpart uses this control and checks node visibility."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -755,7 +792,8 @@
         {
           "title": "KG canvas renders a non-grid, force-directed layout (AC-1)",
           "line": 35,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -791,7 +829,8 @@
         {
           "title": "changing node-limit dropdown refetches and updates node count (AC-9)",
           "line": 12,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "Load More appends rows and vanishes when next_cursor is null (AC-17)",
@@ -801,7 +840,8 @@
             "original": "Load More appends rows and vanishes when next_cursor is null (AC-17)",
             "counterpart": "Load More appends a page once and hides when the cursor is exhausted (AC-17)",
             "reason": "The native graph counterpart verifies one cursor request, repeated-boundary-node deduplication, and removal of Load More when the cursor is exhausted."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -837,12 +877,14 @@
         {
           "title": "click selection highlights neighbours and paneClick clears it (AC-4)",
           "line": 18,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "double-click opens the detail panel",
           "line": 37,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -883,17 +925,20 @@
             "original": "hover on a node shows tooltip within 100ms (AC-7)",
             "counterpart": "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
             "reason": "The tagged Sigma GraphCanvas used a 500 ms hover timer. The paired counterpart checks initial absence, then the rendered title and confidence under that behavior."
-          }
+          },
+          "tagged_fixture_replay": null
         },
         {
           "title": "tooltip disappears when the mouse leaves the node",
           "line": 29,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "single-click opens the preview panel, close button clears it (AC-8)",
           "line": 41,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -940,7 +985,8 @@
         {
           "title": "packaged archive navigation, section access, revocation, responsive layout and accessibility",
           "line": 4,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
         }
       ],
       "lite": [
@@ -967,12 +1013,14 @@
         {
           "title": "packaged spec historical context preserves provenance, safe text and revoked access",
           "line": 5,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
         },
         {
           "title": "packaged card historical context preserves provenance, safe text and revoked access",
           "line": 5,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
         }
       ],
       "lite": [
@@ -1008,7 +1056,8 @@
         {
           "title": "installed SPA shows accepted native proof without granting missing IR coverage",
           "line": 3,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -1034,7 +1083,8 @@
         {
           "title": "canvas reacts to a kg.session.committed event within 2s",
           "line": 17,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -1060,7 +1110,8 @@
         {
           "title": "KGHealthView passes accessibility, responsive navigation, help and maintenance absence",
           "line": 89,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
         }
       ],
       "lite": [
@@ -1087,7 +1138,8 @@
         {
           "title": "packaged lineage connects Spec to task and opens its details without a Sprint stage",
           "line": 3,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "error"
         }
       ],
       "lite": [
@@ -1114,17 +1166,20 @@
         {
           "title": "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept",
           "line": 27,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "failure"
         },
         {
           "title": "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set",
           "line": 38,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
         },
         {
           "title": "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set",
           "line": 49,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
         },
         {
           "title": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent",
@@ -1134,22 +1189,26 @@
             "original": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent",
             "counterpart": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 4 sets flag + fires CustomEvent",
             "reason": "The tagged OnboardingModal renders a fourth slide. The paired repair checks the fourth-slide CTA, deferred focus, completion flag and native event."
-          }
+          },
+          "tagged_fixture_replay": "failure"
         },
         {
           "title": "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent",
           "line": 91,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
         },
         {
           "title": "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent",
           "line": 109,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "failure"
         },
         {
           "title": "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent",
           "line": 127,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": "passed"
         }
       ],
       "lite": [
@@ -1236,27 +1295,32 @@
         {
           "title": "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
           "line": 7,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
           "line": 50,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "SC20: a failing Spec retains its prior generation while another Spec remains current",
           "line": 69,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
           "line": 85,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "persisted panel renders percentages within one second in 100 warm openings",
           "line": 106,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -1322,12 +1386,14 @@
         {
           "title": "Architecture visual resolver screenshots › renders semantic matrix in light mode",
           "line": 175,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         },
         {
           "title": "Architecture visual resolver screenshots › renders semantic matrix in dark mode",
           "line": 175,
-          "counterpart": null
+          "counterpart": null,
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [
@@ -1368,7 +1434,8 @@
             "original": "Graph canvas visual regression (AC-16) › baseline snapshot in light mode",
             "counterpart": "baseline snapshot in light mode",
             "reason": "The original declares the older React Flow test entry point. The native Sigma counterpart uses the retained light snapshot comparison and a bounded pixel ratio."
-          }
+          },
+          "tagged_fixture_replay": null
         },
         {
           "title": "Graph canvas visual regression (AC-16) › baseline snapshot in dark mode",
@@ -1378,7 +1445,8 @@
             "original": "Graph canvas visual regression (AC-16) › baseline snapshot in dark mode",
             "counterpart": "baseline snapshot in dark mode",
             "reason": "The original declares the older React Flow test entry point. The native Sigma counterpart uses the retained dark snapshot comparison and a bounded pixel ratio."
-          }
+          },
+          "tagged_fixture_replay": null
         }
       ],
       "lite": [

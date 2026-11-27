@@ -43,8 +43,20 @@ def git_state(root: Path, capture: Path) -> dict:
     return {"commit": commit, "frontend_tree": tree, "lockfile_blob": lockfile}
 
 
+def junit_outcomes(report: Path, declared: dict) -> dict:
+    by_filename = {Path(path).name: path for path, _ in declared}
+    results = {}
+    for case in ElementTree.parse(report).iter("testcase"):
+        filename = Path(case.attrib["classname"].replace("\\", "/")).name
+        identity = by_filename.get(filename), case.attrib["name"]
+        require(identity in declared and identity not in results,
+                f"Unexpected or repeated Playwright result in {report.name}: {identity}")
+        results[identity] = next((tag for tag in ("failure", "error", "skipped") if case.find(tag) is not None), "passed")
+    require(results, f"Empty Playwright JUnit result in {report.name}")
+    return results
+
+
 def current_observations(root: Path, audit: Path, current: dict, canvas: dict, wheel: dict) -> tuple[dict, dict]:
-    by_filename = {Path(path).name: path for path, _ in current}
     canvas_report = "lite-junit.xml"
     native_canvas_report = "native-temp/test_inherited_br_promoted_ir_0/browser.xml"
     for name in (canvas_report, native_canvas_report):
@@ -81,17 +93,11 @@ def current_observations(root: Path, audit: Path, current: dict, canvas: dict, w
     observed = defaultdict(list)
     summaries = {}
     for name, path in runs.items():
-        results = Counter()
-        for case in ElementTree.parse(path).iter("testcase"):
-            filename = Path(case.attrib["classname"].replace("\\", "/")).name
-            identity = by_filename.get(filename), case.attrib["name"]
-            require(identity in current, f"Unexpected reported Playwright declaration in {name}: {identity}")
-            outcome = next((tag for tag in ("failure", "error", "skipped") if case.find(tag) is not None), "passed")
-            results[outcome] += 1
+        results = junit_outcomes(path, current)
+        for identity, outcome in results.items():
             observed[identity].append({"run": name, "outcome": outcome})
-        require(results, f"Empty Playwright JUnit result in {name}")
         summaries[name] = {"report": artifact(path), "log": artifact(logs.get(name, path.with_suffix(".log"))),
-                           "outcomes": dict(results)}
+                           "outcomes": dict(Counter(results.values()))}
     return observed, summaries
 
 
@@ -143,13 +149,18 @@ def compare(root: Path, audit: Path) -> dict:
     require(set(observations) == after.keys() and unsupported_cases == after.keys() - passed
             and all(any(row["outcome"] in {"error", "failure"} for row in observations[case]) for case in unsupported_cases),
             "There are additional unqualified Playwright declarations or missing original failures")
+    tag_report = audit / "tag-retained.xml"
+    tag_outcomes = junit_outcomes(tag_report, before)
+    require(all(tag_outcomes.get(case) in {"error", "failure"} for case in unsupported_cases),
+            "The tagged standalone replay did not reproduce the imported failures")
     reports = {}
     for path in sorted(expected):
         originals = {title: line for (file, title), line in before.items() if file == path}
         candidates = {title: line for (file, title), line in after.items() if file == path}
         pairs = [git(root, "rev-parse", f"{status['commit']}:{path}").strip() for status in (tagged, lite)]
         reports[path] = {"tag_blob": pairs[0], "lite_blob": pairs[1], "prior_evidence": evidence["files"][path],
-            "original": [{"title": title, "line": line, "counterpart": reviews.get((path, title))}
+            "original": [{"title": title, "line": line, "counterpart": reviews.get((path, title)),
+                          "tagged_fixture_replay": tag_outcomes.get((path, title))}
                          for title, line in originals.items()],
             "lite": [{"title": title, "line": line, "current_observations": observations.get((path, title), [])}
                      for title, line in candidates.items()]}
@@ -158,6 +169,9 @@ def compare(root: Path, audit: Path) -> dict:
             "lite": {**lite, "collection": artifact(after_report)},
             "lite_before_help_locator_fix": {**initial_lite, "collection": artifact(original_lite_report)},
             "installed_wheel": wheel,
+            "tagged_fixture_replay": {"scope": "Standalone Vite uses the original test fixtures and has no running API backend.",
+                                      "report": artifact(tag_report), "log": artifact(tag_report.with_suffix(".log")),
+                                      "outcomes": dict(Counter(tag_outcomes.values()))},
             "inputs": {source.name: artifact(source), evidence_path.name: artifact(evidence_path),
                        "playwright_collection_config": artifact(audit / "enumerate.cjs"), **sources},
             "counts": {"files": len(reports), "original_declarations": len(before), "lite_declarations": len(after),

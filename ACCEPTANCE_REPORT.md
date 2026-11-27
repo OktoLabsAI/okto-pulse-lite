@@ -5542,7 +5542,9 @@ The current replay passed 52 cases across the installed wheel, visual
 snapshots and standalone fixtures. The three imported Archives and
 Historical Context cases still fail and point to controls and routes absent
 from the executable tag. Their original failures and the tagged source
-checks are recorded. The installed Delivery case verified the actual wheel
+checks are recorded. The scoped replay on the tag used the standalone test
+fixtures with no API backend. It recorded five passes and eight failures,
+including the same three imported cases. The installed Delivery case verified the actual wheel
 entry point, retained earlier evidence, and persisted one new association
 on a disposable copy. The browser record supplies the JUnit and terminal
 logs for each group. The wider preservation audit remains open.
