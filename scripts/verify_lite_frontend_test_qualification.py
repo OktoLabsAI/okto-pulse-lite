@@ -1,0 +1,194 @@
+"""Compare the pinned and current Vitest results by file, title and multiplicity."""
+
+from argparse import ArgumentParser
+from collections import Counter
+import json
+from pathlib import Path, PurePosixPath
+import re
+import xml.etree.ElementTree as ET
+
+from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_qualification import read_json
+from verify_lite_test_declarations import digest, git, read_csv
+
+
+def frontend_blobs(repo: Path, revision: str) -> dict[str, str]:
+    listing = git(repo, "ls-tree", "-rz", revision, "--", "frontend")
+    blobs = {}
+    for entry in listing.rstrip("\0").split("\0"):
+        metadata, path = entry.split("\t", 1)
+        _, kind, object_id = metadata.split()
+        if kind == "blob":
+            blobs[path] = object_id
+    return blobs
+
+
+def passing_cases(path: Path) -> tuple[set[str], Counter]:
+    report = ET.parse(path).getroot()
+    require(report.tag == "testsuites" and report.get("name") == "vitest tests",
+            f"Expected a Vitest JUnit report: {path}")
+    files = set()
+    cases = Counter()
+    for suite in report:
+        name = suite.attrib["name"]
+        relative = PurePosixPath(name)
+        module = f"frontend/{name}"
+        require(suite.tag == "testsuite" and name and not relative.is_absolute()
+                and ".." not in relative.parts and relative.as_posix() == name and module not in files,
+                f"Invalid or repeated Vitest file: {name}")
+        require(len(suite) > 0 and len(suite) == int(suite.attrib["tests"]),
+                f"Incomplete Vitest file: {name}")
+        for case in suite:
+            require(case.tag == "testcase" and case.get("classname") == name and case.get("name")
+                    and all(item.tag in ("system-out", "system-err") for item in case),
+                    f"Nonpassing or malformed Vitest case in {name}: {case.get('name')}")
+            cases[module, case.attrib["name"]] += 1
+        require(all(int(suite.get(outcome, "0")) == 0 for outcome in ("errors", "failures", "skipped")),
+                f"Nonpassing Vitest file: {name}")
+        files.add(module)
+    require(cases.total() == int(report.attrib["tests"]) and files
+            and all(int(report.get(outcome, "0")) == 0 for outcome in ("errors", "failures", "skipped")),
+            f"The Vitest results do not reconcile: {path}")
+    return files, cases
+
+
+def records(cases: Counter) -> list[dict]:
+    return [{"file": path, "title": name, "occurrences": count}
+            for (path, name), count in sorted(cases.items())]
+
+
+def verify_terminal_log(path: Path, files: int, cases: int) -> None:
+    source = path.read_text(encoding="utf-8-sig")
+    for label, count in (("Test Files", files), ("Tests", cases)):
+        summaries = re.findall(rf"^[ \t]*{label}[ \t]+(.+)$", source, flags=re.MULTILINE)
+        require(summaries == [f"{count} passed ({count})"], f"Wrong Vitest {label} summary in {path}")
+
+
+def verify_reviews(review: dict, matrix: dict, baseline_blobs: dict, product_blobs: dict,
+                   missing: Counter, lite_cases: Counter) -> tuple[Counter, list[dict]]:
+    reviewed = set()
+    counts = Counter()
+    pending = []
+    for path, file in review["files"].items():
+        require(file["pinned_test_blob"] == baseline_blobs.get(path)
+                and file["lite_test_blob"] == product_blobs.get(path), f"A reviewed test file changed: {path}")
+        decision = matrix[f"frontend_test_files:community:{path}"]
+        authorized = set(decision["authority"].split("/"))
+        require(decision["disposition"] == "MODIFY", f"The matrix does not authorize changes to {path}")
+        for title, case in file["cases"].items():
+            key = path, title
+            status = case["status"]
+            candidates = case["lite_titles"]
+            require(missing[key] == 1 and key not in reviewed, f"Unexpected or ambiguous review: {key}")
+            require(status in ("passing_counterpart", "authorized_change", "requires_followup")
+                    and case["authority"] and set(case["authority"]) <= authorized
+                    and case["observation"].strip(), f"Unbound reviewed change: {key}")
+            require((candidates or status == "requires_followup") and len(set(candidates)) == len(candidates)
+                    and all(lite_cases[path, candidate] == 1 for candidate in candidates),
+                    f"Missing or ambiguous passing counterpart: {key}")
+            if status == "requires_followup":
+                pending.append({"file": path, "title": title})
+            counts[status] += 1
+            reviewed.add(key)
+    require(reviewed == missing.keys(), f"No source review for {sorted(missing.keys() - reviewed)}")
+    return counts, pending
+
+
+def compare(repo: Path) -> dict:
+    inventory = repo / "inventory"
+    paired_path = inventory / "r5-frontend-v043-paired-results.json"
+    candidate_path = inventory / "r5-graph-sidebar-keyboard-verification.json"
+    identity_path = inventory / "baseline-identity.json"
+    files_path = inventory / "frontend_test_files.csv"
+    reviews_path = inventory / "r5-current-frontend-case-review.json"
+    matrix_path = repo / "CHANGE_MATRIX.csv"
+    paired = read_json(paired_path)
+    candidate = read_json(candidate_path)
+    baseline_run = paired["baseline"]
+    candidate_run = candidate["unit_tests"]["full"]
+    pinned, product = baseline_run["source_commit"], candidate["product_commit"]
+    origin = read_json(identity_path)["origins"]["community"]
+    require(pinned == origin["git_commit"] == git(repo, "rev-parse", f"{origin['git_ref']}^{{commit}}").strip(),
+            "The original result does not refer to the pinned Community tag")
+    checkout = git(repo, "rev-parse", "HEAD").strip()
+    baseline_tree = git(repo, "rev-parse", f"{pinned}:frontend").strip()
+    product_tree = git(repo, "rev-parse", f"{product}:frontend").strip()
+    require(baseline_tree == baseline_run["git_frontend_tree"], "The baseline frontend Git tree differs")
+    require(product_tree == git(repo, "rev-parse", f"{checkout}:frontend").strip()
+            and not git(repo, "status", "--porcelain", "--untracked-files=all", "--", "frontend"),
+            "The current frontend differs from the tested frontend")
+
+    baseline_blobs = frontend_blobs(repo, pinned)
+    product_blobs = frontend_blobs(repo, product)
+    lock = "frontend/package-lock.json"
+    require(baseline_blobs[lock] == product_blobs[lock] == paired["runner"]["same_package_lock_git_blob"],
+            "The runs do not share the same frontend lockfile")
+    pinned_files = read_csv(files_path)
+    pinned_blobs = {row["path"]: row["git_blob"] for row in pinned_files}
+    require(len(pinned_blobs) == len(pinned_files)
+            and all(baseline_blobs.get(path) == blob for path, blob in pinned_blobs.items()),
+            "The pinned test file inventory differs from the baseline Git tree")
+
+    original_files, original_cases = passing_cases(verify_file(repo, baseline_run["junit"]))
+    lite_files, lite_cases = passing_cases(verify_file(repo, candidate_run["junit"]))
+    verify_terminal_log(verify_file(repo, baseline_run["log"]), len(original_files), original_cases.total())
+    verify_terminal_log(verify_file(repo, candidate_run["log"]), len(lite_files), lite_cases.total())
+    require(baseline_run["exit_code"] == 0 and baseline_run["files"] == len(original_files)
+            and baseline_run["tests"] == original_cases.total() == baseline_run["outcomes"]["passed"],
+            "The original JUnit totals differ from the recorded run")
+    require(lite_cases.total() == candidate_run["counts"]["passed"],
+            "The Lite JUnit total differs from the recorded run")
+    require(original_files <= pinned_blobs.keys() and lite_files <= product_blobs.keys(),
+            "A Vitest suite has no inventoried or tracked test file")
+    wheel = candidate["installed_wheel"]
+    verify_file(repo, wheel)
+    current_payload = git(repo, "rev-parse", f"{checkout}:src/pulse_lite/frontend_dist").strip()
+    require(current_payload == candidate["embedded_bundle_equivalence"]["embedded_frontend_git_tree"],
+            "The checked-in bundle differs from the verified wheel bundle")
+
+    shared = original_cases & lite_cases
+    missing = original_cases - lite_cases
+    changed = {path for path in original_files & lite_files if baseline_blobs[path] != product_blobs[path]}
+    matrix = {row["id"]: row for row in read_csv(matrix_path)}
+    review_counts, pending = verify_reviews(read_json(reviews_path), matrix, baseline_blobs, product_blobs,
+                                            missing, lite_cases)
+    return {
+        "scope": "Passing Vitest JUnit occurrences matched by test file and full title. Equal titles in changed files do not prove equal assertions. Repeated titles identify counts, not individual parameter values.",
+        "inputs": {path.relative_to(repo).as_posix(): digest(path)
+                   for path in (paired_path, candidate_path, identity_path, files_path, reviews_path, matrix_path)},
+        "shared_package_lock_git_blob": product_blobs[lock],
+        "baseline": {"commit": pinned, "frontend_tree": baseline_tree, "passing_files": len(original_files),
+                     "passing_cases": original_cases.total(), "junit": baseline_run["junit"], "log": baseline_run["log"]},
+        "lite": {"commit": product, "frontend_tree": product_tree, "embedded_frontend_tree": current_payload,
+                 "passing_files": len(lite_files), "passing_cases": lite_cases.total(),
+                 "junit": candidate_run["junit"], "log": candidate_run["log"],
+                 "wheel": {name: wheel[name] for name in ("path", "sha256")}},
+        "same_title_occurrences": shared.total(),
+        "same_title_occurrences_in_unchanged_test_files": sum(count for (path, _), count in shared.items()
+                                                              if path not in changed),
+        "same_title_occurrences_in_changed_test_files": sum(count for (path, _), count in shared.items()
+                                                            if path in changed),
+        "original_files_missing_in_lite_junit": sorted(original_files - lite_files),
+        "lite_only_files": sorted(lite_files - original_files),
+        "pinned_files_outside_vitest": sorted(pinned_blobs.keys() - original_files),
+        "original_only_cases": records(missing),
+        "original_only_case_review_statuses": dict(review_counts),
+        "original_only_cases_requiring_followup": pending,
+        "lite_only_cases": records(lite_cases - original_cases),
+        "repeated_original_titles": records(Counter({key: count for key, count in original_cases.items() if count > 1})),
+        "repeated_lite_titles": records(Counter({key: count for key, count in lite_cases.items() if count > 1})),
+    }
+
+
+def main() -> None:
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    report = compare(Path(__file__).resolve().parents[1])
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    print(f"{report['baseline']['passing_cases']} pinned passes, {report['lite']['passing_cases']} Lite passes, "
+          f"{report['same_title_occurrences']} matched occurrences")
+
+
+if __name__ == "__main__":
+    main()

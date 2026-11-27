@@ -1,0 +1,514 @@
+{
+  "scope": "Source review of pinned Vitest titles absent from the current result. The reviewed test blobs fix the scope of each mapping.",
+  "files": {
+    "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx": {
+      "pinned_test_blob": "7ebc8c7c46ad6597968c7a1cea3fec83313e166f",
+      "lite_test_blob": "438f23ac11068034f5c56660df2aeda5f657ab45",
+      "cases": {
+        "ArchitectureDiagramEditor > shows non-Excalidraw diagram payloads instead of an empty canvas": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-10"
+          ],
+          "lite_titles": [
+            "ArchitectureDiagramEditor > renders Mermaid in a sandboxed frame and surfaces a preview error",
+            "ArchitectureDiagramEditor > keeps non-Excalidraw raw payload edits in the original format"
+          ],
+          "observation": "The fixture is Mermaid. The tests cover its isolated preview, errors and source editing, while the installed Mermaid browser replay verifies a saved SVG preview."
+        }
+      }
+    },
+    "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx": {
+      "pinned_test_blob": "64e0781bff0de758edd770fab7f0d3e6e0e68ee5",
+      "lite_test_blob": "0dfd845c9e90bcec79b98f608da5612e61ab2ee6",
+      "cases": {
+        "BoardSettingsForm — independent reviewer policy > patches reviewer_separation_mode when a policy is selected": {
+          "status": "passing_counterpart",
+          "authority": [
+            "M08",
+            "R02"
+          ],
+          "lite_titles": [
+            "BoardSettingsForm — reviewer attribution > patches reviewer_separation_mode when a policy is selected"
+          ],
+          "observation": "The same setting still goes through the Board form's change callback."
+        },
+        "BoardSettingsForm — independent reviewer policy > renders the persisted mode and offers all three policies": {
+          "status": "authorized_change",
+          "authority": [
+            "M08",
+            "R02"
+          ],
+          "lite_titles": [
+            "BoardSettingsForm — reviewer attribution > shows a legacy enforce setting as a warning and offers both advisory modes"
+          ],
+          "observation": "The form displays a stored enforce value and offers the two settings that do not mandate a second identity."
+        },
+        "BoardSettingsForm — independent reviewer policy > uses the creation default and refuses an unknown policy": {
+          "status": "passing_counterpart",
+          "authority": [
+            "M08",
+            "R02"
+          ],
+          "lite_titles": [
+            "BoardSettingsForm — reviewer attribution > uses the creation default and refuses an unknown policy"
+          ],
+          "observation": "Creation displays the Lite default and an unknown value still produces no update."
+        }
+      }
+    },
+    "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx": {
+      "pinned_test_blob": "8aed6d655450ee68ea15075b8e5a7b2997d6af17",
+      "lite_test_blob": "4b80bf7ea08ca9129431e84fc8f538f8c67ab307",
+      "cases": {
+        "DefaultBoardConfigPanel > versions the independent reviewer policy in Global Default": {
+          "status": "passing_counterpart",
+          "authority": [
+            "M08",
+            "R02"
+          ],
+          "lite_titles": [
+            "DefaultBoardConfigPanel > versions the reviewer attribution setting in Global Default"
+          ],
+          "observation": "Changing reviewer attribution still versions the saved Global Default through the original update path."
+        }
+      }
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx": {
+      "pinned_test_blob": "cc0d476535ee0cc2f16fa179ec98d46195598668",
+      "lite_test_blob": "4424f51f8b118072552bf6dd2b2729562567c3b2",
+      "cases": {
+        "GuidelineImpactDialog semantic board configuration > keeps context-only adoption understandable and links to metric authoring": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineImpactDialog semantic board configuration > explains context-only adoption with the existing enforcement rules"
+          ],
+          "observation": "Context-only explanation and blocking eligibility remain asserted. The removed link opened custom metric authoring."
+        },
+        "GuidelineImpactDialog semantic board configuration > previews the exact semantic configuration without legacy aliases": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineImpactDialog semantic board configuration > previews enforcement and confidence changes with read-only legacy thresholds"
+          ],
+          "observation": "The test checks the exact priority, enforcement and Confidence request, and displays stored and orphaned thresholds without editing them."
+        }
+      }
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
+      "pinned_test_blob": "5f8172b4f250cbec4d9f3c36c9ae9584b080e998",
+      "lite_test_blob": "bfbaf4eea44bbeaf8c4521ae090c52fa51ba6deb",
+      "cases": {
+        "GuidelineRevisionEditor semantic authoring > creates a semantic revision using the native REST patch": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring",
+            "GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority"
+          ],
+          "observation": "The old request created a metric definition. Text revisions still use the native mutation and preserve the stored metric definitions."
+        },
+        "GuidelineRevisionEditor semantic authoring > does not grant metric authoring authority to remove a native target": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring"
+          ],
+          "observation": "Custom metric targets are displayed and their removal controls are absent even with the historical authoring permission."
+        },
+        "GuidelineRevisionEditor semantic authoring > fails closed when metric-author authority is lost after editing metrics": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring"
+          ],
+          "observation": "There is no editable custom metric draft. The current case checks read-only controls even when the historical authoring grant is present."
+        },
+        "GuidelineRevisionEditor semantic authoring > fails closed when revision-create authority is absent": {
+          "status": "passing_counterpart",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > fails closed when revision-create authority is absent"
+          ],
+          "observation": "The text revision still cannot write without revision-create authority."
+        },
+        "GuidelineRevisionEditor semantic authoring > keeps edits and the idempotency key on retry, but changes the key for a new payload": {
+          "status": "passing_counterpart",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > keeps edits and the idempotency key on retry, but changes the key for a new payload"
+          ],
+          "observation": "The text revision retains its draft and sends the same retry request. A new draft gets a new idempotency key."
+        },
+        "GuidelineRevisionEditor semantic authoring > matches Core metric-code syntax and case-insensitive reservations": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring"
+          ],
+          "observation": "The old browser test validated strings entered in a custom metric draft. The current browser case displays stable existing identifiers and provides no draft fields."
+        },
+        "GuidelineRevisionEditor semantic authoring > opens the dedicated semantic help from the editor": {
+          "status": "passing_counterpart",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > opens the dedicated semantic help from the editor"
+          ],
+          "observation": "The existing entry point still opens the dedicated Help section."
+        },
+        "GuidelineRevisionEditor semantic authoring > preserves current metrics in a text-only revision without metric-author authority": {
+          "status": "passing_counterpart",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority"
+          ],
+          "observation": "The native text revision request still omits the metrics patch."
+        },
+        "GuidelineRevisionEditor semantic authoring > publishes an empty metrics array when returning to context-only": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring",
+            "GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority"
+          ],
+          "observation": "The old action discarded custom metric definitions on a new revision. The current text revision preserves existing definitions."
+        },
+        "GuidelineRevisionEditor semantic authoring > refuses an unsupported wire target without offering conversion or writing": {
+          "status": "requires_followup",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [],
+          "observation": "The old test injected a malformed metric target into a loaded revision and checked that editing its title could not issue a write. The read-only valid-history case does not exercise the malformed transport response."
+        },
+        "GuidelineRevisionEditor semantic authoring > rejects a threshold outside 0..100": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring"
+          ],
+          "observation": "The out-of-range input belonged to the removed custom metric editor. The current test checks the read-only historical threshold."
+        },
+        "GuidelineRevisionEditor semantic authoring > removes a native target with explicit version bump and preserves the loaded revision": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring",
+            "GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority"
+          ],
+          "observation": "Target removal was a custom definition edit. The current screen displays both original targets and carries them forward during a text revision."
+        },
+        "GuidelineRevisionEditor semantic authoring > reports a native noop without claiming that a revision was created": {
+          "status": "passing_counterpart",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > reports a native noop without claiming that a revision was created"
+          ],
+          "observation": "The text flow distinguishes the native no-op result from an applied revision."
+        },
+        "GuidelineRevisionEditor semantic authoring > shows fixed Confidence and removes deterministic authoring controls": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring"
+          ],
+          "observation": "Confidence is still system-owned and history still shows the stored metric information. Custom metric authoring controls are absent."
+        },
+        "GuidelineRevisionEditor semantic authoring > shows the required bump and preserves the draft after semantic rejection": {
+          "status": "passing_counterpart",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelineRevisionEditor > shows the required bump and preserves the draft after semantic rejection"
+          ],
+          "observation": "The retained text editor reports an explicit minimum version bump and keeps the unsaved title."
+        }
+      }
+    },
+    "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx": {
+      "pinned_test_blob": "34ed56f6da6ed43d07cc5765fae86aeca4b63b13",
+      "lite_test_blob": "9f18ca958cae6f38f2fec31469a41963c59d4d8b",
+      "cases": {
+        "GuidelinesPanel immutable policy import/export > imports semantic metrics when metric-author authority is granted": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author true)",
+            "GuidelinesPanel immutable policy import/export > imports a metric-free policy with revision authority alone",
+            "GuidelinesPanel immutable policy import/export > exports guideline-export/v3 semantic metrics without a legacy envelope"
+          ],
+          "observation": "Import cannot create legacy custom definitions. Metric-free import and export of existing definitions remain exercised."
+        },
+        "GuidelinesPanel immutable policy import/export > requires metric-author authority only when the envelope contains semantic metrics": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author false)",
+            "GuidelinesPanel immutable policy import/export > imports a metric-free policy with revision authority alone"
+          ],
+          "observation": "The mixed selection is rejected before dispatch. Metric-free import still accepts revision authority alone."
+        }
+      }
+    },
+    "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {
+      "pinned_test_blob": "9cec12228f4776049eacddc71071414d3d4bab5b",
+      "lite_test_blob": "eace7fc40e5ce21783aac0f155e3d9535ef8ac36",
+      "cases": {
+        "HelpPanel Policy Governance guide > opens semantic metric authoring and board-configuration guidance": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-13"
+          ],
+          "lite_titles": [
+            "HelpPanel Policy Governance guide > opens semantic metric history and board-configuration guidance"
+          ],
+          "observation": "The same section opens and describes Confidence, historical definitions and board configuration. The custom authoring instructions were removed."
+        }
+      }
+    },
+    "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {
+      "pinned_test_blob": "c426cc5ce3b3dbd092d0b1a45d46724272da1287",
+      "lite_test_blob": "70e49cd34e52779a26d9c1bf3eca58ca64f6cc88",
+      "cases": {
+        "IdeationModal Max ambiguity gate panel > keeps quality readable but removes the gate wrapper and skip control when the board gate is disabled": {
+          "status": "authorized_change",
+          "authority": [
+            "M08",
+            "A1-06",
+            "A16"
+          ],
+          "lite_titles": [
+            "IdeationModal Max ambiguity gate panel > shows the disabled board gate alongside quality without an override control"
+          ],
+          "observation": "Quality remains visible and the override stays unavailable. The gate now explains that the selected Board disabled it."
+        }
+      }
+    },
+    "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
+      "pinned_test_blob": "22c32667db0d34bb53d4d3ca498eb336e98b09e5",
+      "lite_test_blob": "f576ae79eafb3f1b6d9526713acd6b3a6dbed20b",
+      "cases": {
+        "AgentsModal reveal-once credentials > edits Full Control from its real preset base and stores a sparse delta": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "Editing the Full Control preset delta was part of agent RBAC. Binary Board assignment is still tested."
+        },
+        "AgentsModal reveal-once credentials > edits a preset-linked effective tree and persists only its direct delta": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "The role tree and its sparse delta editor were removed. The Board access action is still exercised."
+        },
+        "AgentsModal reveal-once credentials > keeps selected preset owner-review dangling_base_preset visible while using its fail-closed base": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "This fixture exercised the editor for a preset whose base was absent. The current Board association performs no preset edit."
+        },
+        "AgentsModal reveal-once credentials > keeps selected preset owner-review invalid_permission_migration_review visible while using its fail-closed base": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "This fixture exercised an invalid permission migration branch in the preset editor. Binary assignment does not rewrite migrated presets."
+        },
+        "AgentsModal reveal-once credentials > keeps selected preset owner-review invalid_preset_flags visible while using its fail-closed base": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "This fixture exercised invalid role flags in the removed editor. Binary assignment performs no role-flag edit."
+        },
+        "AgentsModal reveal-once credentials > keeps the reveal-once buffer through refetch while the modal stays open": {
+          "status": "requires_followup",
+          "authority": [
+            "M14",
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > keeps the reveal-once buffer while switching between agent panels"
+          ],
+          "observation": "The preset change that forced a My Agents refresh was removed under R04. The current test checks buffer and clipboard survival across tabs, leaving refresh after a read-authority change to verify separately."
+        },
+        "AgentsModal reveal-once credentials > resolves a preset-less delta from Full Control when built-ins are shuffled": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "This checked preset lookup order for constructing permission deltas. Binary Board assignment has no preset lookup or edit."
+        },
+        "AgentsModal reveal-once credentials > round-trips the projected raw board ceiling against the real agent base": {
+          "status": "authorized_change",
+          "authority": [
+            "R04"
+          ],
+          "lite_titles": [
+            "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling"
+          ],
+          "observation": "Per-agent RBAC ceiling editing was removed. Agent association and revocation remain exercised."
+        }
+      }
+    },
+    "frontend/src/components/layout/Header.board-settings.test.tsx": {
+      "pinned_test_blob": "32e042694b8eb8a071ab23ed46ea6d46e76b4f19",
+      "lite_test_blob": "655ea059e1dd63176227371d5c048f8c61dbef86",
+      "cases": {
+        "Header Board settings resource automation > persists agent self-answering through the existing board update flow": {
+          "status": "authorized_change",
+          "authority": [
+            "M08"
+          ],
+          "lite_titles": [
+            "Header Board settings resource automation > preserves historical self-answering settings when another policy changes"
+          ],
+          "observation": "The current check preserves the historical stored field during another Board update. The removed switch formerly enforced the identity restriction covered by M03/R02."
+        }
+      }
+    },
+    "frontend/src/components/quality/__tests__/QualityPanel.test.tsx": {
+      "pinned_test_blob": "d330b97a9320e64eebb03e3df90d174d84ed68e7",
+      "lite_test_blob": "c401538911b8cf943e5bf8fe68cb1eeb23722d44",
+      "cases": {
+        "QualityPanel > records a governed assessment with score, pinpoint finding and optional question": {
+          "status": "passing_counterpart",
+          "authority": [
+            "M03"
+          ],
+          "lite_titles": [
+            "QualityPanel > records a governed assessment in approved with score, finding and question",
+            "QualityPanel > records a governed assessment in review with score, finding and question"
+          ],
+          "observation": "Both state variants run the same score, pinpoint finding, question and submission assertions."
+        }
+      }
+    },
+    "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {
+      "pinned_test_blob": "219ed4acb239b8217f54561979ef5370c74ef9d6",
+      "lite_test_blob": "8239346ece6ee3bbaa11b197276520a6fcfd0fd7",
+      "cases": {
+        "RefinementModal ambiguity gate > hides the panel when the board policy is disabled": {
+          "status": "authorized_change",
+          "authority": [
+            "M08",
+            "A1-06",
+            "A16"
+          ],
+          "lite_titles": [
+            "RefinementModal ambiguity gate > shows the disabled board gate even when the current edition has no assessment"
+          ],
+          "observation": "The validation panel still renders and the override is absent. It now explains the disabled Board gate even without a result."
+        }
+      }
+    },
+    "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx": {
+      "pinned_test_blob": "229b2184a53de4bf5e7abc859c61aa950cd359bd",
+      "lite_test_blob": "919b2334cc57fbcc0b1641505120a874acd64a47",
+      "cases": {
+        "MissingLinkNotice > shows exact references and current policy, then clears a corrected observation": {
+          "status": "authorized_change",
+          "authority": [
+            "M08",
+            "A16"
+          ],
+          "lite_titles": [
+            "MissingLinkNotice > shows the exact references and keeps the gate visible through policy and finding changes"
+          ],
+          "observation": "The exact reference disappears once corrected. The current test checks the resulting Passed or Skipped state and retains the reason and scope."
+        }
+      }
+    },
+    "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx": {
+      "pinned_test_blob": "6ba611f0d61d3d54caf6d6229260d94fdfb23308",
+      "lite_test_blob": "8e22afe1e4ccf74db55d08e45531fb27e362d627",
+      "cases": {
+        "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker": {
+          "status": "passing_counterpart",
+          "authority": [
+            "M03",
+            "M08"
+          ],
+          "lite_titles": [
+            "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in approved",
+            "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in review"
+          ],
+          "observation": "The same form and validation action are exercised in Approved and in Review with their native blocker reasons."
+        }
+      }
+    },
+    "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts": {
+      "pinned_test_blob": "ca0765985604320c7f81871195f45b6acdae2346",
+      "lite_test_blob": "931e7aceeeee865935d8997be274ffe4d491d0f8",
+      "cases": {
+        "frontend credential surface gate > allows only reveal-once test sentinels and exact documentation placeholders": {
+          "status": "authorized_change",
+          "authority": [
+            "A1-10"
+          ],
+          "lite_titles": [
+            "frontend credential surface gate > allows exact reveal-once, documentation and Mermaid literals",
+            "frontend credential surface gate > scans the generated Mermaid bundle for standalone credentials"
+          ],
+          "observation": "The credential scan keeps the original allowlist and verifies that the generated asset excludes only the exact dependency literal while still detecting an unrelated fixture."
+        }
+      }
+    }
+  }
+}

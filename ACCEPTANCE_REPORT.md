@@ -5434,3 +5434,24 @@ passed. The wheel matched 80 packaged frontend files and served 79 assets.
 The 464 REST registrations and 19 public MCP tools matched the preceding
 wheel. A62 remains partial for the wider interface.
 [Graph controls verification](inventory/r5-graph-sidebar-keyboard-verification.json).
+
+### Vitest cases on the pinned tag and the current frontend
+
+The pinned Community tag passed 3,105 Vitest cases in 305 files. The
+current frontend passed 3,153 cases in 308 files, including all 305 pinned
+Vitest files. The runs used the same lockfile. The comparison checks the Git
+trees, JUnit results, terminal summaries, and current package hash.
+
+There are 3,065 occurrences with the same file and full test title. Of
+these, 2,396 belong to byte-identical test files and 669 belong to changed
+test files. The comparison counts repeated titles by occurrence and does
+not use equal titles in changed files as proof of equivalent assertions.
+Source review of 40 titles found 11 passing counterparts and 27 changes
+covered by the approved matrix. Two original behaviors need focused
+verification. These are the guideline editor's write guard for a malformed
+metric target and the Agents modal's reveal-once buffer when My Agents
+refreshes while the modal is open. The inventory also lists 25 pinned
+files outside Vitest for separate browser and exploratory qualification.
+A03, A04, A61 and A68 remain partial.
+[Vitest comparison](inventory/r5-current-frontend-test-reconciliation.json)
+and [reviewed source and assertions](inventory/r5-current-frontend-case-review.json).
