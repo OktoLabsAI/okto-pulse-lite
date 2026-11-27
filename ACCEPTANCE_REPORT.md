@@ -7243,3 +7243,24 @@ on the second. The positive inventory path remains open. All 48 selected
 tests passed. Twelve native REST operations still lack qualifying behavior
 evidence. A03 and A04 remain partial, and A92 remains pending.
 [Cognitive REST replay](inventory/r5-cognitive-rest-replay.json).
+
+### Installed semantic guideline exceptions and waiver history
+
+Twenty paired REST cases qualified four KEEP operations in the installed
+tagged and Lite packages. Both returned active and revoked guideline
+exceptions with Board scoping, status filtering and stable pagination.
+Both approved, rejected and revoked optional waivers with revision
+checks and idempotent retries. The waiver audit chain retained separate
+requester and reviewer identities. Ten persisted reads per package
+matched after restarting the services. All 47 selected tests passed.
+
+Three positive paths remain unqualified. Creating and revoking a semantic
+guideline exception each returned HTTP 409 because the use cases generated
+36-character event identifiers while the installed SQLite check required
+64 characters. Waiver revalidation returned HTTP 500 because the REST
+adapter passed evidence_refs to a command that does not accept it. Both
+packages exhibited these faults. The failed writes preserved the prior
+exception and waiver records. Eight native REST operations still lack
+qualifying behavioral evidence. A03 and A04 remain partial, and A92 remains
+pending.
+[Semantic exception replay](inventory/r5-semantic-exceptions-rest-replay.json).

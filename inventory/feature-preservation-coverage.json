@@ -1033,14 +1033,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-semantic-exceptions-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-skips/{skip_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-semantic-exceptions-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/shares": {
@@ -2697,14 +2699,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-semantic-exceptions-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/policy-waivers/{waiver_id}/revoke": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-semantic-exceptions-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/restore/{entity_type}/{entity_id}": {
