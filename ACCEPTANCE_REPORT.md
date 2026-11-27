@@ -5758,3 +5758,23 @@ handler name and a missing successful response. CI replays the bindings as
 part of the 30,612-entry inventory check. A02 remains partial across the
 wider inventory.
 [Source and verification evidence](inventory/r5-baseline-rest-handler-bindings-verification.json).
+
+### Current CI and installed wheel verification
+
+The CI comparisons against the v0.4.3 Community tag cover 920 KEEP
+declarations and 27 packaged diagram modules. The evidence now points to
+the current Architecture component blobs and embedded frontend tree.
+All 79 manifest assets matched the installed HTTP responses. The full
+Vitest run passed 3,155 cases on the same frontend source and bundle trees.
+
+The installed wheel exposed 464 REST registrations and 19 public MCP tools.
+The MCP crosswalk accounts for the 290 tools in the pinned Core registry.
+The live probe matched the registered OpenAPI schema and verified eight
+framework responses, eight MCP resources and all 38 tool schema directions.
+Twelve installed Python cases and 35 retained Core source cases covered the
+reviewed backend and test changes. Chromium verified the installed Delivery
+flow with a disposable database copy and preserved four prior evidence records.
+
+The storage restore evidence still refers to its earlier qualified wheel.
+A04 and A68 remain partial, and A92 remains open for aggregate acceptance.
+[CI and installed wheel evidence](inventory/r5-current-ci-and-installed-candidate-verification.json).

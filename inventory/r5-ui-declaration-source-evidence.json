@@ -62,7 +62,7 @@
     },
     "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
       "baseline_blob": "d15e1d19b2652331b2619b03e907b589275a3bfc",
-      "candidate_blob": "4ffe444c37280ac36c2b504c8c30d112c40cc1a7",
+      "candidate_blob": "0859bcba280e1c11d0677cb4c819698d59ddf9fe",
       "declarations": {
         "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#DiagramMode::45": "7c94e32a0d81b87a5b5786540e0869edde695da90e7195285849f0663aa60158",
         "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ConnectionType::46": "9c582ac01b927f425478367ce9ebabf1f3997a94b24799171170ab1502ed2ecb",
@@ -90,7 +90,7 @@
     },
     "frontend/src/components/architecture/ArchitectureTab.tsx": {
       "baseline_blob": "a2e2d692c4aa25a6a750187a5363fb859451c986",
-      "candidate_blob": "c7008201451ff3cace30ac6388988d2adbe9ce90",
+      "candidate_blob": "3487d6fadec863b9525946e40ab2303358d195c4",
       "declarations": {
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTabProps::62": "b28553343ed515a809760b430a81619163da2c023e4e6560734e2c0cfbf3262d",
         "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#EffectiveArchitectureDesignSummary::78": "8ce8a5ea9b50624bf44033102f5b8db7addebefc5009ac85bdab8359054d7372",
