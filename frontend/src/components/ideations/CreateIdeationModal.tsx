@@ -2,11 +2,12 @@
  * CreateIdeationModal - Modal for creating a new ideation
  */
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useDashboardApi } from '@/services/api';
 import type { Ideation } from '@/types';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 
 interface CreateIdeationModalProps {
@@ -17,6 +18,8 @@ interface CreateIdeationModalProps {
 
 export function CreateIdeationModal({ boardId, onClose, onCreated }: CreateIdeationModalProps) {
   const api = useDashboardApi();
+  const formId = useId();
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(true, '[data-create-initial-focus]');
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [problemStatement, setProblemStatement] = useState('');
@@ -51,11 +54,19 @@ export function CreateIdeationModal({ boardId, onClose, onCreated }: CreateIdeat
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`${formId}-heading`}
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
+        className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] flex flex-col"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">New Ideation</h2>
-          <button onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <h2 id={`${formId}-heading`} className="text-lg font-semibold text-gray-900 dark:text-white">New Ideation</h2>
+          <button type="button" aria-label="Close new ideation" onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
             <X size={20} />
           </button>
         </div>
@@ -63,20 +74,22 @@ export function CreateIdeationModal({ boardId, onClose, onCreated }: CreateIdeat
         {/* Body */}
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
+            <label htmlFor={`${formId}-title`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
             <input
+              id={`${formId}-title`}
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
               placeholder="What's the idea?"
-              autoFocus
+              data-create-initial-focus
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
+            <label htmlFor={`${formId}-description`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
             <textarea
+              id={`${formId}-description`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -86,8 +99,9 @@ export function CreateIdeationModal({ boardId, onClose, onCreated }: CreateIdeat
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">What problem does this solve?</label>
+            <label htmlFor={`${formId}-problem`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">What problem does this solve?</label>
             <textarea
+              id={`${formId}-problem`}
               value={problemStatement}
               onChange={(e) => setProblemStatement(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -97,8 +111,9 @@ export function CreateIdeationModal({ boardId, onClose, onCreated }: CreateIdeat
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">High-level approach</label>
+            <label htmlFor={`${formId}-approach`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">High-level approach</label>
             <textarea
+              id={`${formId}-approach`}
               value={proposedApproach}
               onChange={(e) => setProposedApproach(e.target.value)}
               className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600"
@@ -108,8 +123,9 @@ export function CreateIdeationModal({ boardId, onClose, onCreated }: CreateIdeat
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Labels</label>
+            <label htmlFor={`${formId}-labels`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Labels</label>
             <input
+              id={`${formId}-labels`}
               type="text"
               value={labels}
               onChange={(e) => setLabels(e.target.value)}

@@ -258,6 +258,10 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {"<module>"},
     "frontend/src/components/onboarding/OnboardingModal.tsx": {"<module>", "OnboardingModal", "OnboardingModalProps"},
     "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {"<module>"},
+    "frontend/src/components/ideations/CreateIdeationModal.tsx": {"<module>", "CreateIdeationModal"},
+    "frontend/src/components/refinements/CreateRefinementModal.tsx": {"<module>", "CreateRefinementModal", "ListEditor"},
+    "frontend/src/components/specs/CreateSpecModal.tsx": {"<module>", "CreateSpecModal", "ListEditor"},
+    "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx": {"<module>"},
     "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {"GuidedHelpProvider"},
     "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {"GuidedHelpPopover"},
     "frontend/src/components/guided-help/types.ts": {"GuidedHelpProviderProps", "GuidedHelpPopoverProps"},
@@ -4426,6 +4430,18 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"): (
         "K01/A62", "Verify dialog names, keyboard focus and dismissal without updating metrics consent.",
+    ),
+    ("community", "frontend/src/components/ideations/CreateIdeationModal.tsx"): (
+        "K01/A62", "Name the existing Ideation form and inputs, contain Tab, and return focus on dismissal.",
+    ),
+    ("community", "frontend/src/components/refinements/CreateRefinementModal.tsx"): (
+        "K01/A62", "Name the existing Refinement form and list actions, contain Tab, and restore focus after deletion or dismissal.",
+    ),
+    ("community", "frontend/src/components/specs/CreateSpecModal.tsx"): (
+        "K01/A62", "Name the existing Spec form and list actions, contain Tab, and restore focus after deletion or dismissal.",
+    ),
+    ("community", "frontend/src/components/specs/__tests__/CreateSpecModal.test.tsx"): (
+        "K01/A62", "Check Spec creation focus after list deletion and Escape without submitting the draft.",
     ),
     ("community", "frontend/src/components/shared/ContextSelector.tsx"): (
         "K01/A62", "Name the title field and contain keyboard navigation in existing refinement and Spec derivation dialogs.",
