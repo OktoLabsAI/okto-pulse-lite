@@ -5528,3 +5528,22 @@ passed through its Python integration on a disposable SQLite database. That
 integration also checked the saved association, idempotent replay and agreement
 between native REST and MCP after the write.
 [Canvas test evidence](inventory/r5-native-delivery-canvas-verification.json).
+
+### Reconciliation of all tagged browser files outside Vitest
+
+Playwright collected all 25 original files using the same lockfile on both
+trees. The tag declares 52 cases and Lite declares 55. The per-case ledger
+maps 39 cases by file and full title and reviews the other 13 original
+titles against their source and browser counterparts. The first Lite run
+exposed a stale Knowledge Graph Help locator. The Help dialog was visible
+in the page, and both tests passed after using its accessible dialog name.
+
+The current replay passed 52 cases across the installed wheel, visual
+snapshots and standalone fixtures. The three imported Archives and
+Historical Context cases still fail and point to controls and routes absent
+from the executable tag. Their original failures and the tagged source
+checks are recorded. The installed Delivery case verified the actual wheel
+entry point, retained earlier evidence, and persisted one new association
+on a disposable copy. The browser record supplies the JUnit and terminal
+logs for each group. The wider preservation audit remains open.
+[Browser declarations and execution evidence](inventory/r5-pinned-browser-declarations.json).

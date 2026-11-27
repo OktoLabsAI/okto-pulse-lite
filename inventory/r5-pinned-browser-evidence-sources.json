@@ -1,0 +1,180 @@
+{
+  "files": {
+    "frontend/explore.spec.ts": [
+      "r5-root-frontend-verification.json"
+    ],
+    "frontend/explore2.spec.ts": [
+      "r5-root-frontend-verification.json"
+    ],
+    "frontend/test_kg.spec.ts": [
+      "r5-root-frontend-verification.json"
+    ],
+    "frontend/tests/canvas/architecture-margins.spec.ts": [
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/canvas/cognitive-center.spec.ts": [
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/canvas/delivery-evidence.spec.ts": [
+      "r5-native-delivery-canvas-verification.json",
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/canvas/evidence-matrix.spec.ts": [
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/canvas/lineage-routing.spec.ts": [
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/e2e/delivery-readiness.spec.ts": [
+      "r5-board-tab-navigation-verification.json",
+      "r5-delivery-accessibility-verification.json"
+    ],
+    "frontend/tests/e2e/graph-empty-states.spec.ts": [
+      "r5-graph-browser-and-registry-verification.json",
+      "r5-mobile-knowledge-controls-verification.json"
+    ],
+    "frontend/tests/e2e/graph-filters.spec.ts": [
+      "r5-graph-browser-and-registry-verification.json"
+    ],
+    "frontend/tests/e2e/graph-layout.spec.ts": [
+      "r5-sigma-interactions-and-snapshots.json",
+      "r5-mobile-knowledge-controls-verification.json"
+    ],
+    "frontend/tests/e2e/graph-pagination.spec.ts": [
+      "r5-graph-browser-and-registry-verification.json"
+    ],
+    "frontend/tests/e2e/graph-selection.spec.ts": [
+      "r5-sigma-interactions-and-snapshots.json"
+    ],
+    "frontend/tests/e2e/graph-tooltip.spec.ts": [
+      "r5-sigma-interactions-and-snapshots.json"
+    ],
+    "frontend/tests/e2e/historical-archives.spec.ts": [
+      "r5-native-activity-preservation.json",
+      "r5-board-tab-navigation-verification.json"
+    ],
+    "frontend/tests/e2e/historical-context.spec.ts": [
+      "r5-native-activity-preservation.json",
+      "r5-board-tab-navigation-verification.json"
+    ],
+    "frontend/tests/e2e/installed-delivery.spec.ts": [
+      "r5-release-opt-in-replay.json"
+    ],
+    "frontend/tests/e2e/kg-canvas-auto-update.spec.ts": [
+      "r5-sigma-interactions-and-snapshots.json"
+    ],
+    "frontend/tests/e2e/kg-health.spec.ts": [
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/e2e/lineage-without-sprints.spec.ts": [
+      "r5-board-tab-navigation-verification.json",
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/e2e/onboarding.spec.ts": [
+      "r5-paired-playwright-results.json",
+      "r5-board-tab-navigation-verification.json"
+    ],
+    "frontend/tests/e2e/readiness-persisted.spec.ts": [
+      "r5-board-tab-navigation-verification.json",
+      "r5-paired-playwright-results.json"
+    ],
+    "frontend/tests/visual/architecture-visual-registry.spec.ts": [
+      "r5-graph-browser-and-registry-verification.json"
+    ],
+    "frontend/tests/visual/graph-canvas.spec.ts": [
+      "r5-sigma-interactions-and-snapshots.json"
+    ]
+  },
+  "unsupported_imported_cases": {
+    "report": "r5-native-activity-preservation.json",
+    "tests": {
+      "frontend/tests/e2e/historical-archives.spec.ts": [
+        "packaged archive navigation, section access, revocation, responsive layout and accessibility"
+      ],
+      "frontend/tests/e2e/historical-context.spec.ts": [
+        "packaged spec historical context preserves provenance, safe text and revoked access",
+        "packaged card historical context preserves provenance, safe text and revoked access"
+      ]
+    }
+  },
+  "changed_titles": [
+    {
+      "path": "frontend/explore.spec.ts",
+      "original": "Explore page structure",
+      "counterpart": "home opens the selected Board and exposes its five stage views",
+      "reason": "The exploratory page dump had no assertions. The new case verifies Board selection and all five labelled views through the same entry point."
+    },
+    {
+      "path": "frontend/explore2.spec.ts",
+      "original": "Explore KG page",
+      "counterpart": "the Board menu opens the native Knowledge Graph and can return to Stories",
+      "reason": "The exploratory script used local addresses and an incidental toolbar index. The new case verifies the current Board menu, the graph, and the return to Stories."
+    },
+    {
+      "path": "frontend/test_kg.spec.ts",
+      "original": "Knowledge Graph › should display KG help modal in English",
+      "counterpart": "empty Board opens the English Knowledge Graph help",
+      "reason": "The pinned empty graph exposes Help through its native Board menu. The counterpart verifies current English headings, close behavior and the Help entry point."
+    },
+    {
+      "path": "frontend/test_kg.spec.ts",
+      "original": "Knowledge Graph › should have properly aligned section headers",
+      "counterpart": "Knowledge Graph help section headers share the same left edge",
+      "reason": "The pinned test counted legacy CSS step wrappers as a proxy. The counterpart measures the left positions of the five rendered section headings."
+    },
+    {
+      "path": "frontend/test_kg.spec.ts",
+      "original": "Knowledge Graph › should have consolidated graph nodes from historical specs",
+      "counterpart": "native consolidation projects a Card and its parent Spec into the Board graph",
+      "reason": "The old test assumed pre-existing data and a historical-consolidation worker. The verified counterpart creates a Spec and Card, waits for native projection, and reads their graph nodes and edge."
+    },
+    {
+      "path": "frontend/test_kg.spec.ts",
+      "original": "Knowledge Graph › should show progress bar when historical consolidation is running",
+      "counterpart": "v0.4.3 historical-consolidation route assumptions are absent",
+      "reason": "NOT_IN_BASELINE. The pinned router and frontend lack the historical-consolidation start, cancel and progress paths. The paired probe verified the missing route and the empty graph Help state."
+    },
+    {
+      "path": "frontend/tests/canvas/delivery-evidence.spec.ts",
+      "original": "records authenticated proof on its Card and preserves partial Spec coverage",
+      "counterpart": "records authentic proof through the Card endpoint and reads it in the native interface",
+      "reason": "The pinned product has no dod-record-button locator. The disposable native REST fixture records the exact proof, verifies persisted Card history, and confirms the Spec still has only partial coverage."
+    },
+    {
+      "path": "frontend/tests/e2e/graph-filters.spec.ts",
+      "original": "confidence slider filters the graph in real time (AC-6)",
+      "counterpart": "minimum relevance filters nodes in real time (AC-6)",
+      "reason": "The tagged GraphControlsPanel exposes Minimum relevance filter. The native Board graph counterpart uses this control and checks node visibility."
+    },
+    {
+      "path": "frontend/tests/e2e/graph-pagination.spec.ts",
+      "original": "Load More appends rows and vanishes when next_cursor is null (AC-17)",
+      "counterpart": "Load More appends a page once and hides when the cursor is exhausted (AC-17)",
+      "reason": "The native graph counterpart verifies one cursor request, repeated-boundary-node deduplication, and removal of Load More when the cursor is exhausted."
+    },
+    {
+      "path": "frontend/tests/e2e/graph-tooltip.spec.ts",
+      "original": "hover on a node shows tooltip within 100ms (AC-7)",
+      "counterpart": "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+      "reason": "The tagged Sigma GraphCanvas used a 500 ms hover timer. The paired counterpart checks initial absence, then the rendered title and confidence under that behavior."
+    },
+    {
+      "path": "frontend/tests/e2e/onboarding.spec.ts",
+      "original": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 3 sets flag + fires CustomEvent",
+      "counterpart": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 4 sets flag + fires CustomEvent",
+      "reason": "The tagged OnboardingModal renders a fourth slide. The paired repair checks the fourth-slide CTA, deferred focus, completion flag and native event."
+    },
+    {
+      "path": "frontend/tests/visual/graph-canvas.spec.ts",
+      "original": "Graph canvas visual regression (AC-16) › baseline snapshot in dark mode",
+      "counterpart": "baseline snapshot in dark mode",
+      "reason": "The original declares the older React Flow test entry point. The native Sigma counterpart uses the retained dark snapshot comparison and a bounded pixel ratio."
+    },
+    {
+      "path": "frontend/tests/visual/graph-canvas.spec.ts",
+      "original": "Graph canvas visual regression (AC-16) › baseline snapshot in light mode",
+      "counterpart": "baseline snapshot in light mode",
+      "reason": "The original declares the older React Flow test entry point. The native Sigma counterpart uses the retained light snapshot comparison and a bounded pixel ratio."
+    }
+  ]
+}
