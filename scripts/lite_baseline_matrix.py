@@ -12,6 +12,7 @@ import re
 from lite_baseline_inventory import ROOT, write_csv, write_json
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
+from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import operational_gate_rows
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import ENUM_SOURCE, REGISTRY_SOURCE, read_registry, transition_gate_rows
@@ -1528,6 +1529,10 @@ LITE_FILE_DELTAS = {
     "scripts/lite_operational_gate_inventory.py": (
         "operational_gate_rows, operational_gate_sources", "M08/A02/A03/A04/A16/A68/A92",
         "Bind native operational gate declarations to the pinned Board defaults, UI and test evidence.",
+    ),
+    "scripts/lite_native_gate_inventory.py": (
+        "native_gate_rows", "M08/A02/A03/A16/A68/A92",
+        "Replay normalized gate names against the tagged policy, service, UI and test declarations.",
     ),
     "scripts/verify_lite_offline_install.py": (
         "verify, main", "M01/R07/M12/A03/A67/A68/A92",
@@ -5074,33 +5079,22 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     visit("BoardSettings")
     if unknown := POLICY_DELTAS.keys() - {row["setting"] for row in rows}:
         raise ValueError(f"Settings not found in baseline schema: {sorted(unknown)}")
-    gate_path = "src/okto_pulse/core/services/gate_contracts.py"
-    gate_source = (snapshots / "okto-pulse-core" / gate_path).read_text(encoding="utf-8")
-    for node in ast.parse(gate_source).body:
-        if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Constant):
-            continue
-        for target in node.targets:
-            if not isinstance(target, ast.Name) or not target.id.startswith("GATE_"):
-                continue
-            if target.id == "GATE_READINESS_SOURCE":
-                continue
-            gate = node.value.value
-            is_human = target.id == "GATE_HUMAN_CONTROL_REQUIRED"
-            rows.append({
-                "id": f"gate_contract:{gate}", "setting": gate,
-                "schema": f"core:{gate_path}:{node.lineno}",
-                "baseline_contract": target.id,
-                "ui_references": "[]",
-                "service_reference_candidates": json.dumps([f"core:{gate_path}:{node.lineno}"]),
-                "test_reference_candidates": "[]",
-                "disposition": "MODIFY" if is_human else "KEEP",
-                "authority": "M04/M08/R01/R02" if is_human else "DEFAULT KEEP",
-                "resulting_rule": (
-                    "Remove mandatory human approval and actor separation on lifecycle admission. Preserve authored decisions and the operator controls for explicit policy overrides."
-                    if is_human else "Preserve the deterministic gate and decision contract."
-                ),
-                "test_evidence": GATE_TEST_EVIDENCE.get(f"gate_contract:{gate}", ""),
-            })
+    for row in native_gate_rows(
+        lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(),
+        lambda path: (community / path).read_bytes(),
+        schemas["BoardSettings"]["properties"],
+    ):
+        is_human = row["setting"] == "human_control_required"
+        rows.append({
+            **row,
+            "disposition": "MODIFY" if is_human else "KEEP",
+            "authority": "M04/M08/R01/R02" if is_human else "DEFAULT KEEP",
+            "resulting_rule": (
+                "Remove mandatory human approval and actor separation on lifecycle admission. Preserve authored decisions and the operator controls for explicit policy overrides."
+                if is_human else "Preserve the deterministic gate and decision contract."
+            ),
+            "test_evidence": "; ".join((GATE_TEST_EVIDENCE[row["id"]], NATIVE_GATE_BINDINGS_EVIDENCE)),
+        })
     board_rows = [row for row in rows if row["id"].startswith("board_setting:")]
     bug_gate_path = "src/okto_pulse/core/domain/card_transition.py"
     bug_gate_tree = ast.parse((snapshots / "okto-pulse-core" / bug_gate_path).read_bytes())

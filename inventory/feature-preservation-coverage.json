@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30616,
+  "total_inventory": 30617,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 26065,
-    "MODIFY": 4548,
+    "MODIFY": 4549,
     "REMOVE": 3
   },
   "surfaces": {
@@ -61268,6 +61268,12 @@
         "inventory/r5-ui-declaration-review.json"
       ]
     },
+    "files:lite:scripts/lite_native_gate_inventory.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-native-gate-bindings-verification.json"
+      ]
+    },
     "files:lite:scripts/lite_operational_gate_inventory.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -71026,7 +71032,8 @@
     "gate_contract:cognitive_readiness": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-cognitive-closeout-board-verification.json"
+        "inventory/r5-cognitive-closeout-board-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:critical_context": {
@@ -71062,7 +71069,8 @@
     "gate_contract:human_control_required": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-native-gate-outcomes-verification.json"
+        "inventory/r5-native-gate-outcomes-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:ideation_ambiguity": {
@@ -71118,7 +71126,8 @@
         "inventory/r5-resource-coverage-board-verification.json",
         "inventory/r5-a1-resource-gate-verification.json",
         "inventory/r5-gate-policy-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:sdlc_cancellation_reason": {
@@ -71252,14 +71261,16 @@
       "evidence": [
         "inventory/r5-checklist-gate-board-settings-verification.json",
         "inventory/r5-lint-language-board-verification.json",
-        "inventory/r5-native-spec-validation-policy-verification.json"
+        "inventory/r5-native-spec-validation-policy-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:spec_dependencies": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
-        "inventory/r5-installed-spec-dependency-gate-verification.json"
+        "inventory/r5-installed-spec-dependency-gate-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:spec_planning_acceptance_coverage": {
@@ -71387,7 +71398,8 @@
         "inventory/r5-public-gate-remediation-verification.json",
         "inventory/r5-decomposition-policy-origin-verification.json",
         "inventory/r5-legacy-qualitative-threshold-verification.json",
-        "inventory/r5-compact-board-settings-verification.json"
+        "inventory/r5-compact-board-settings-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:spec_validation": {
@@ -71405,7 +71417,8 @@
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
-        "inventory/r5-spec-validation-race-and-replay-verification.json"
+        "inventory/r5-spec-validation-race-and-replay-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:state_transition": {
@@ -71414,7 +71427,8 @@
         "inventory/r5-native-gate-outcomes-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:task_validation_thresholds": {
@@ -71432,7 +71446,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-gate-policy-verification.json",
-        "inventory/r5-test-card-coverage-policy-verification.json"
+        "inventory/r5-test-card-coverage-policy-verification.json",
+        "inventory/r5-native-gate-bindings-verification.json"
       ]
     },
     "gate_contract:test_card_scenario_limit": {

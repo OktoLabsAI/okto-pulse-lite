@@ -5582,7 +5582,7 @@ on a disposable copy. The browser record supplies the JUnit and terminal
 logs for each group. The wider preservation audit remains open.
 [Browser declarations and execution evidence](inventory/r5-pinned-browser-declarations.json).
 
-The current consistency verifier checked all 30,616 matrix identities and
+The current consistency verifier checked all 30,617 matrix identities and
 matched 844 PNG captures to the UI report. It independently replays the
 matrix and checks the classifications in all 433 REST registrations and
 3,762 UI declarations. The UI inventory now carries the approved
@@ -6282,6 +6282,22 @@ A16 remains partial and A92 remains pending.
 The gate generator reproduced all 116 committed records by ID and field
 values from the pinned tags. It now includes both previously recorded
 Decision planning policy evidence links.
+
+### Native gate contracts in the tagged source
+
+The nine gate constants in Core now link to their native decision paths,
+applicable settings, original UI declarations and named tests. The matrix
+records typed Board defaults, the stored qualitative threshold fallback of
+70, the Advisory checklist template default, and the two controls required
+to activate cognitive readiness blocking.
+
+The frozen checkout generator and a replay from the two Git commits agreed
+on the nine records. The other 107 rows retained their values. The audit
+rejected the old constant-only rows, an unbound gate name, a missing UI
+declaration and a missing tagged test. The focused checkout runs passed
+102 Core and 12 Lite cases. A02 and A16 remain open for the wider inventory
+and runtime qualification.
+[Tagged gate binding evidence](inventory/r5-native-gate-bindings-verification.json).
 
 ### Spec Validation manifest scope, concurrent writes and replay access
 

@@ -1,0 +1,298 @@
+{
+  "authority": [
+    "K06",
+    "M08",
+    "A02",
+    "A03",
+    "A16",
+    "A68",
+    "A92"
+  ],
+  "scope": "The nine gate names declared by the pinned Core gate contract module. The SDLC registry and independently configured gates have separate inventory sections.",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "checked_product_commit": "584e6a2a7e4e682b84853412e8870f4ff9036299",
+  "generated_gate_matrix_rows": 116,
+  "unchanged_gate_matrix_rows": 107,
+  "gate_bindings": {
+    "gate_contract:spec_validation": {
+      "contract": {
+        "board_settings": {
+          "max_spec_ambiguity": 30,
+          "min_spec_assertiveness": 80,
+          "min_spec_clarity": 80,
+          "min_spec_confidence": 70,
+          "min_spec_decidability": 80,
+          "require_spec_validation": true
+        },
+        "condition": "When enabled, require native validation of the current Spec. A direct move does not supply the validation result.",
+        "configuration": "Board enables validation and sets minimum confidence, clarity, assertiveness and decidability and maximum ambiguity.",
+        "constant": "GATE_SPEC_VALIDATION",
+        "entity": "Spec",
+        "lite_action": "pulse_transition validate and the retained REST validation submission",
+        "scope": "Board policy and current Spec",
+        "stage": "Approved to Validated in the tagged workflow"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:34",
+        "core:src/okto_pulse/core/services/main.py:12279",
+        "core:src/okto_pulse/core/services/main.py:12297",
+        "core:src/okto_pulse/core/services/gate_contracts.py:128"
+      ],
+      "ui": [
+        "frontend/src/components/board/BoardSettingsForm.tsx:231",
+        "frontend/src/components/specs/SubmitSpecValidationModal.tsx:133"
+      ],
+      "tests": [
+        "core:tests/test_r4_imp1_gate_contracts.py:187"
+      ]
+    },
+    "gate_contract:spec_checklist": {
+      "contract": {
+        "board_settings": {},
+        "condition": "Blocking mode requires a current passing checklist. Missing binding is reported explicitly.",
+        "configuration": "The default Board template selects Advisory. The effective binding selects Off, Advisory or Blocking with a template revision.",
+        "constant": "GATE_SPEC_CHECKLIST",
+        "entity": "Spec",
+        "lite_action": "Checklist binding and execution through retained REST and UI. pulse_transition validate uses the native decision.",
+        "scope": "Versioned Board binding and current Spec snapshot",
+        "stage": "Technical validation and its transition preview",
+        "template_default_mode": "advisory"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:35",
+        "core:src/okto_pulse/core/services/main.py:11398",
+        "core:src/okto_pulse/core/services/checklist.py:848",
+        "core:src/okto_pulse/core/services/gate_contracts.py:207"
+      ],
+      "ui": [
+        "frontend/src/components/board/ChecklistBindingSettings.tsx:18",
+        "frontend/src/components/specs/SpecChecklistPanel.tsx:66"
+      ],
+      "tests": [
+        "core:tests/test_checklist.py:661",
+        "core:tests/test_checklist.py:699"
+      ]
+    },
+    "gate_contract:spec_qualitative_evaluation": {
+      "contract": {
+        "board_settings": {},
+        "condition": "When required, use approvals from the current edition, refuse a current rejection, and compare the average approval score with the effective threshold.",
+        "configuration": "A Spec can explicitly skip qualitative validation or override the Board threshold. The persisted auto_validate flag makes it optional. These legacy Board controls are read from storage.",
+        "constant": "GATE_SPEC_QUALITATIVE_EVALUATION",
+        "entity": "Spec",
+        "lite_action": "pulse_transition evaluate and start, with read-only decisions from pulse_read and pulse_next",
+        "scope": "Stored legacy Board policy and current Spec edition",
+        "stage": "Starting execution from Validated in the tagged workflow",
+        "stored_board_defaults": {
+          "auto_validate": false,
+          "validation_threshold_global": 70
+        }
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:36",
+        "core:src/okto_pulse/core/services/main.py:11705",
+        "core:src/okto_pulse/core/services/main.py:11701",
+        "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py:814"
+      ],
+      "ui": [
+        "frontend/src/components/specs/SpecModal.tsx:1263",
+        "frontend/src/components/specs/ValidationErrorDisplay.tsx:252"
+      ],
+      "tests": [
+        "core:tests/test_spec_evaluation_currentness.py:16",
+        "core:tests/test_spec_evaluation_currentness.py:34"
+      ]
+    },
+    "gate_contract:test_card_completion": {
+      "contract": {
+        "board_settings": {},
+        "condition": "Require resolved linked scenarios with terminal results and the evidence required for each result. Failed results remain failed after completion.",
+        "configuration": "Intrinsic completion predicate. The Board scenario evidence write override has its own gate contract.",
+        "constant": "GATE_TEST_CARD_COMPLETION",
+        "entity": "Test Card",
+        "lite_action": "pulse_transition complete and its pulse_next diagnostics",
+        "scope": "Test Card links and current parent Spec scenarios",
+        "stage": "Moving to Done"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:37",
+        "core:src/okto_pulse/core/services/main.py:6336",
+        "core:src/okto_pulse/core/services/gate_contracts.py:441",
+        "core:src/okto_pulse/core/services/gate_contracts.py:323"
+      ],
+      "ui": [
+        "frontend/src/components/kanban/CardModal.tsx:339",
+        "frontend/src/components/specs/SpecModal.tsx:291"
+      ],
+      "tests": [
+        "core:tests/test_r4_imp1_gate_contracts.py:235"
+      ]
+    },
+    "gate_contract:resource_gate": {
+      "contract": {
+        "board_settings": {
+          "auto_derive_spec_resource_types": [],
+          "auto_derive_spec_resources_enabled": false,
+          "require_spec_resource_task_coverage": true
+        },
+        "condition": "Resolve effective direct and inherited resources and explicit not-applicable facts. Require configured architecture readiness and coverage of eligible Spec resources by active Tasks.",
+        "configuration": "Apply the Board resource coverage and auto-derivation controls and scope-specific not-applicable records.",
+        "constant": "GATE_RESOURCE",
+        "entity": "Ideation, Refinement, Spec and Card",
+        "lite_action": "Native resource tools and views through REST and UI, with pulse_next diagnostics and the original completion checks",
+        "scope": "Board policy and the subject's effective resource scope",
+        "stage": "Applicable completion and Spec validation"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:38",
+        "core:src/okto_pulse/core/services/resource_gate.py:871",
+        "core:src/okto_pulse/core/services/resource_gate.py:954",
+        "core:src/okto_pulse/core/services/resource_gate.py:1143"
+      ],
+      "ui": [
+        "frontend/src/components/board/BoardSettingsForm.tsx:231",
+        "frontend/src/components/resources/ResourceGateDisclosure.tsx:19"
+      ],
+      "tests": [
+        "core:tests/test_resource_gate_service.py:1298",
+        "core:tests/test_resource_gate_service.py:970"
+      ]
+    },
+    "gate_contract:cognitive_readiness": {
+      "contract": {
+        "board_settings": {},
+        "condition": "For covered sources, only an active blocking policy can block completion on readiness tiers or unavailable authoritative facts.",
+        "configuration": "Blocking requires both the global flag and the Board Blocking policy. The independent cognitive consolidation skip has separate authority.",
+        "constant": "GATE_COGNITIVE_READINESS",
+        "entity": "Ideation, Refinement, Spec and Card",
+        "global_defaults": {
+          "cognitive_readiness_blocking_enabled": false
+        },
+        "lite_action": "pulse_read allowed transitions and pulse_transition complete, with retained readiness views",
+        "scope": "Global rollout flag, stored Board policy and current source references",
+        "stage": "Evaluating completion",
+        "stored_board_defaults": {
+          "cognitive_readiness_policy": "advisory"
+        }
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:39",
+        "core:src/okto_pulse/core/services/main.py:1257",
+        "core:src/okto_pulse/core/services/main.py:1272",
+        "core:src/okto_pulse/core/services/main.py:1899",
+        "core:src/okto_pulse/core/infra/config.py:47"
+      ],
+      "ui": [
+        "frontend/src/components/specs/ValidationErrorDisplay.tsx:252",
+        "frontend/src/components/kanban/CardModal.tsx:339"
+      ],
+      "tests": [
+        "core:tests/test_projection_independent_cognitive_readiness.py:35",
+        "core:tests/test_projection_independent_cognitive_readiness.py:52"
+      ]
+    },
+    "gate_contract:state_transition": {
+      "contract": {
+        "board_settings": {},
+        "condition": "The native typed registry determines legal edges. The preview and writer then evaluate the applicable policies and subject state.",
+        "configuration": "Typed edges and their policies. Board controls affect their corresponding gate predicates.",
+        "constant": "GATE_STATE_TRANSITION",
+        "entity": "Ideation, Refinement, Spec, Card and Test Scenario",
+        "lite_action": "pulse_read allowed transitions and pulse_transition with the approved Lite edges",
+        "scope": "Global lifecycle registry and resolved subject",
+        "stage": "Lifecycle transition admission"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:40",
+        "core:src/okto_pulse/core/domain/sdlc_registry.py:598",
+        "core:src/okto_pulse/core/domain/sdlc_registry.py:683",
+        "core:src/okto_pulse/core/application/use_cases/allowed_transitions.py:443"
+      ],
+      "ui": [
+        "frontend/src/components/specs/SpecModal.tsx:1263",
+        "frontend/src/components/kanban/CardModal.tsx:339"
+      ],
+      "tests": [
+        "core:tests/test_af23_allowed_transitions.py:110"
+      ]
+    },
+    "gate_contract:spec_dependencies": {
+      "contract": {
+        "board_settings": {},
+        "condition": "An active prerequisite is satisfied only by a non-archived Done target. Preview reports incomplete dependencies and the write rechecks the native Board fence.",
+        "configuration": "Explicit, persisted dependency links.",
+        "constant": "GATE_SPEC_DEPENDENCIES",
+        "entity": "Spec",
+        "lite_action": "pulse_next or pulse_read for blockers and pulse_transition start. Dependency editing remains available through REST and UI.",
+        "scope": "Directed Spec prerequisites within the Board",
+        "stage": "Starting execution"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:41",
+        "core:src/okto_pulse/core/domain/spec_dependency.py:299",
+        "core:src/okto_pulse/core/services/spec_dependency.py:525",
+        "core:src/okto_pulse/core/services/gate_contracts.py:615"
+      ],
+      "ui": [
+        "frontend/src/components/specs/SpecDependenciesTab.tsx:808",
+        "frontend/src/components/specs/SpecModal.tsx:1263"
+      ],
+      "tests": [
+        "core:tests/test_spec_dependencies_core.py:1457",
+        "core:tests/test_spec_dependencies_core.py:1528"
+      ]
+    },
+    "gate_contract:human_control_required": {
+      "contract": {
+        "board_settings": {},
+        "condition": "An agent request for a human-only override receives a typed refusal before any write. Native operator overrides keep attribution and audit.",
+        "configuration": "Operator controls are explicit. Mandatory human workflow approval is removed by the Lite lifecycle changes.",
+        "constant": "GATE_HUMAN_CONTROL_REQUIRED",
+        "entity": "Ambiguity and cognitive review subjects",
+        "lite_action": "Use the existing operator controls for a deliberate override. The native agent refusal remains available.",
+        "scope": "Authorization for explicit overrides on the current subject",
+        "stage": "Explicit operator skip or no-action override"
+      },
+      "services": [
+        "core:src/okto_pulse/core/services/gate_contracts.py:899",
+        "core:src/okto_pulse/core/services/gate_contracts.py:902",
+        "core:src/okto_pulse/core/services/main.py:14852",
+        "core:src/okto_pulse/core/services/main.py:16271"
+      ],
+      "ui": [
+        "frontend/src/components/shared/AmbiguityGateSkipToggle.tsx:15",
+        "frontend/src/components/knowledge/CognitiveActionCenterView.tsx:140"
+      ],
+      "tests": [
+        "core:tests/test_r5_imp3_human_skip_controls_audit.py:281",
+        "core:tests/test_r5_imp3_human_skip_controls_audit.py:78"
+      ]
+    }
+  },
+  "replay": {
+    "generator_from_frozen_snapshots_matches_git": true,
+    "previous_symbol_only_rows_rejected": true,
+    "unbound_gate_rejected": "Native gate vocabulary differs from its bindings: ['unmapped_example']",
+    "missing_ui_reference_rejected": "Missing or ambiguous gate UI declaration frontend/src/components/specs/SpecDependenciesTab.tsx#SpecDependenciesTab",
+    "missing_test_reference_rejected": "Missing or ambiguous gate declaration tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks"
+  },
+  "checkout_verification": {
+    "core": {
+      "tests": 102,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "c6cfd7478e933d1192c978402b6281a030a478ff7e319dc34c222024dec04006"
+    },
+    "edition": {
+      "tests": 12,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "junit_sha256": "742d32852919f60c9e85bbacc2bc772b6eab32b9967c2e1726aa25fe7fe209ad"
+    }
+  }
+}

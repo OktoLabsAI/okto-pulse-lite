@@ -40,6 +40,10 @@ from lite_baseline_matrix import (
     ui_inventory_classification,
 )
 from lite_relational_domain_inventory import verify_relational_domain
+from lite_native_gate_inventory import (
+    CONTRACTS as NATIVE_GATE_CONTRACT_PATH, CORE as NATIVE_GATE_CORE,
+    EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows,
+)
 from lite_operational_gate_inventory import (
     EVIDENCE as OPERATIONAL_GATE_EVIDENCE, operational_gate_rows, operational_gate_sources,
 )
@@ -714,6 +718,31 @@ def verify(root: Path) -> dict:
     baseline_openapi = document("baseline-openapi.json")
     baseline_schemas = baseline_openapi["components"]["schemas"]
     board_fields = baseline_schemas["BoardSettings"]["properties"]
+    pinned_community = origins["community"]["git_commit"]
+    native_rows = native_gate_rows(pinned_source, lambda path: git("show", f"{pinned_community}:{path}"), board_fields)
+    same_ids("Pinned normalized gate contracts", (row["id"] for row in native_rows), (
+        identity for identity, row in gates.items()
+        if row["schema"].startswith(f"core:{NATIVE_GATE_CORE}/{NATIVE_GATE_CONTRACT_PATH}:")
+    ))
+    require_fields("Normalized gate binding evidence", document(Path(NATIVE_GATE_BINDINGS_EVIDENCE).name), {
+        "tags": {"core": pinned, "community": pinned_community},
+        "gate_bindings": {row["id"]: {
+            "contract": json.loads(row["baseline_contract"]),
+            "services": json.loads(row["service_reference_candidates"]),
+            "ui": json.loads(row["ui_references"]),
+            "tests": json.loads(row["test_reference_candidates"]),
+        } for row in native_rows},
+    })
+    ui_lines = {f'{row["path"]}:{row["line"]}' for row in ui.values()}
+    test_lines = {f'{row["repository"]}:{row["path"]}:{row["line"]}'
+                  for row in snapshots["test_baseline"].values()}
+    for row in native_rows:
+        require_fields(row["id"], gates[row["id"]], row)
+        if NATIVE_GATE_BINDINGS_EVIDENCE not in gates[row["id"]]["test_evidence"].split("; "):
+            raise ValueError(f'Missing normalized gate binding evidence for {row["id"]}')
+        for column, indexed_references in (("ui_references", ui_lines), ("test_reference_candidates", test_lines)):
+            if missing := set(json.loads(row[column])) - indexed_references:
+                raise ValueError(f'{row["id"]} has unindexed {column}: {sorted(missing)}')
     for row in operational_rows:
         require_fields(row["id"], gates[row["id"]], row)
         contract = json.loads(row["baseline_contract"])
@@ -931,6 +960,7 @@ def verify(root: Path) -> dict:
             "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
+            "normalized_gate_contracts": len(native_rows),
             "spec_planning_gate_components": planning_gate_count,
             "sdlc_transition_gate_contracts": transition_gate_count,
             "operational_gate_contracts": len(operational_rows),
