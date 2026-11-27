@@ -62,6 +62,11 @@
     "diagram_verification": {
       "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/packaged-diagram-verification.json",
       "sha256": "e7456ac155dd0ece9ed3b64fec9e14826af6d90bfeff8ca5a25cbbdcc868c243"
+    },
+    "verified_payload_digests": 79,
+    "bundle_verifier_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-dist-verify.log",
+      "sha256": "c40e1bf2144be8b20df8cdaa5160b23f80af59691b412da2b63096eac615d1bf"
     }
   }
 }
