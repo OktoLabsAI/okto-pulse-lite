@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 
+from lite_relocate_sources import transform
 from verify_lite_opt_in_qualification import verify as verify_marked
 from verify_lite_standard_followups import qualify_reconciled, require, verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit, read_json, reconcile
@@ -307,6 +308,53 @@ def non_test_helper(root: Path, candidate: str, frozen_variants: dict) -> dict:
             "function_matches_pinned_ast": True, "exercised_by": cases}}
 
 
+def installed_historical_journey(root: Path, proof: dict, pinned: str, candidate: str) -> dict:
+    evidence = proof.get("installed_lite_journey")
+    if evidence is None:
+        return {}
+
+    helper = "tests/installed_acceptance_v043.py"
+    original = git(root, "show", f"{pinned}:{helper}").encode()
+    installed = git(root, "show", f"{candidate}:{helper}").encode()
+    require(installed == transform(original), "The installed R6 helper differs from the pinned procedures")
+    require(verify_file(root, evidence["exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+            "The historical Lite journey did not finish successfully")
+    result = read_json(verify_file(root, evidence["result"]))
+    archive = proof["historical_fixture_archive"]["lite_copy_upgrade"]
+    require(result["state"] == "completed" and result["history_preserved"] is True
+            and result["installed"]["runtime"]["wheel_sha256"] == archive["installed_wheel"]["sha256"]
+            and result["installed"]["historical_git_targets"] == proof["fixture_targets"],
+            "The completed journey is not tied to the audited historical fixture and Lite package")
+    issued = result["issued"]
+    associations = result["associations"]
+    require(issued.keys() == {"a1", "b1", "b_failed", "b2", "a2", "b3"}
+            and issued["b_failed"]["status"] == "failed"
+            and Counter(item["base"] for item in associations.values()) == {"A": 2, "B": 3}
+            and {item["receipt"] for item in associations.values()} == {
+                item["receipt"] for key, item in issued.items() if key != "b_failed"},
+            "The historical journey did not verify both bases through failure, reset and recovery")
+    checkpoints = {
+        "initial": (False, False), "a_only": (True, False), "both_initial": (True, True),
+        "b_failed": (True, False), "b_fresh_unassociated": (True, False), "both_recovered": (True, True),
+        "reset_all": (False, False), "a_fresh_unassociated": (False, False), "a_restored_only": (True, False),
+        "b_after_reset_unassociated": (True, False), "both_after_reset": (True, True),
+    }
+    require(evidence["checkpoints"].keys() == checkpoints.keys(), "A historical checkpoint is missing")
+    for name, reference in evidence["checkpoints"].items():
+        checkpoint = read_json(verify_file(root, reference))
+        a, b = checkpoints[name]
+        require(checkpoint["scope"]["edition"] == 3 and checkpoint["card_projections"]
+                and checkpoint["expected_verified"] == {"ac:ac_qa_v043": a, "fr:fr_qa_v043": a, "br:br_qa_v043": b},
+                f"Unexpected historical checkpoint: {name}")
+    require(evidence["human_receipts"].keys() == {"progress", "delivery_report"}, "Missing human submission evidence")
+    for action, reference in evidence["human_receipts"].items():
+        receipt = read_json(verify_file(root, reference))
+        require(receipt["actor_kind"] == "human" and receipt["spec_edition"] == 3 and receipt["action"] == action,
+                f"Unexpected historical human submission: {action}")
+    return {proof["wrapper"]: {"basis": "installed_historical_journey", "result": evidence["result"],
+                               "wheel_sha256": archive["installed_wheel"]["sha256"], "checkpoints": len(checkpoints)}}
+
+
 def compare(root: Path, lab: Path) -> dict:
     inventory = root / "inventory"
     expected = read_json(inventory / "r5-pinned-pytest-execution.json")
@@ -318,13 +366,15 @@ def compare(root: Path, lab: Path) -> dict:
     require(standard.keys() == declarations.keys(), "The declaration inventory differs from the standard execution ledger")
     release_path = inventory / "r5-release-opt-in-replay.json"
     marked_path = inventory / "r5-opt-in-marked-qualification.json"
+    historical_path = inventory / "r5-historical-r6-fixture-evidence.json"
     release = read_json(release_path)
     candidate = expected["frozen_commit"]
     tag = git(root, "rev-parse", "refs/tags/upstream/community/v0.4.3^{commit}").strip()
     wrapper, wrapper_proof = standalone(root, release["pinned_acceptance_reconciliation"], candidate, tag, declarations)
     digest_cases = verify_digest_unittests(root, release["native_digest_unittest_rechecks"], candidate)
-    require(not wrapper.keys() & digest_cases.keys(), "Duplicate standalone evidence")
-    verified = {**wrapper, **digest_cases}
+    historical = installed_historical_journey(root, read_json(historical_path), tag, candidate)
+    verified = {**wrapper, **digest_cases, **historical}
+    require(len(verified) == len(wrapper) + len(digest_cases) + len(historical), "Duplicate standalone evidence")
     cases = marked(root, lab, read_json(marked_path), candidate)
     outside = {identity for identity, row in standard.items() if row["status"] == "outside_collection"}
     require(verified.keys() <= outside and cases.keys() <= standard.keys() - outside,
@@ -343,7 +393,7 @@ def compare(root: Path, lab: Path) -> dict:
     return {
         "scope": "Standalone executions, marked pytest and authorized replacements for pinned Python declarations outside standard pytest. Original standard outcomes remain in the standard execution ledger.",
         "frozen_commit": candidate,
-        "inputs": {path.name: text_digest(path) for path in (standard_path, release_path, marked_path, matrix_path,
+        "inputs": {path.name: text_digest(path) for path in (standard_path, release_path, marked_path, historical_path, matrix_path,
                    inventory / "r5-retained-test-replacements.json", inventory / "r5-current-historical-failure-replay.json",
                    inventory / "r5-pinned-outside-standard-review.json")},
         "standalone_wrapper_execution": wrapper_proof,

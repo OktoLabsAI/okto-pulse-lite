@@ -901,3 +901,13 @@ them after restart. The captures include the graph availability notice
 from the disposable fixture.
 [Update form](output/playwright/r5-installed-human-delivery/human-update.png) and
 [Delivery form](output/playwright/r5-installed-human-delivery/human-report.png).
+
+### Historical A/B delivery on the unified Lite wheel
+
+The original edition 3 fixture passed all 11 Task delivery checkpoints on a
+disposable copy. The matrix showed 100% implementation throughout and moved
+from 0% verification to 66% in the controlled B-failure state, then to 100%
+after both bases were associated again. The app saved both human submissions
+with native receipts. Guided Help is visible in the original captures.
+[Initial matrix, isolated failure, recovery and human submissions](output/playwright/r5-r64-historical) ·
+[Checkpoint and receipt evidence](inventory/r5-historical-r6-fixture-evidence.json).

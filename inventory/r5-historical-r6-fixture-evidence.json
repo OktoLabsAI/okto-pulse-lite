@@ -1,5 +1,5 @@
 {
-  "scope": "Read-only verification of the historical R6.4 journal for the separate Core and Community installation. The unified Lite journey remains open.",
+  "scope": "Read-only verification of the historical R6.4 split-package journal and a complete replay on the unified installed Lite wheel against a separate copy of the archived QA database.",
   "wrapper": "test_baseline:community:tests/acceptance_v043.py#InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle",
   "historical_result": {
     "path": "D:/projetos/Techridy/output/playwright/e2e-remediation-043-20261104/r107-installed-20261107/installed-acceptance.json",
@@ -137,7 +137,7 @@
         "sha256": "20178955a825df61646f8225a77338fe5c777c88c1838496995b49cf8e0d8ab6"
       },
       "original_table_fingerprints_preserved": 168,
-      "combined_journey_executed_on_this_copy": false
+      "combined_journey_executed_on_disposable_clone": true
     }
   },
   "installed_fixture_readback": {
@@ -161,5 +161,109 @@
     "native_reopen_offered": true,
     "preserved_fixture_hash": true,
     "card_probe_note": "The supplemental Card summary reader assumed a version field. The canonical native transition response verified the state and available action."
+  },
+  "installed_lite_journey": {
+    "launcher": "scripts/run_lite_installed_r6.py",
+    "browser_adapter": "The launcher dismissed the native first-run prompts and opened the delivery modal through the retained Kanban card heading and its accessible details button. The pinned journey still checks all projections, writes, UI observations and historical records.",
+    "result": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/installed-acceptance.json",
+      "sha256": "2027628780beb5ea70e19ab49e255759eb128f6654c6554675f1ef2f9b0b6dde"
+    },
+    "exit": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06.log",
+      "sha256": "45b662cc9b2533aca2bc71476be379045cb29ba6c2a9bcd84b4c66eabd30ed11"
+    },
+    "journal": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/run.json",
+      "sha256": "21b63ca4a2677e57381325dc1273abbfddcb9d1c56b784610885af5b371eef58"
+    },
+    "checkpoints": {
+      "a_fresh_unassociated": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/a_fresh_unassociated-checkpoint.json",
+        "sha256": "e0edcaa53685414b4a37e7fa7d7f41f51a16fee9bee692eb52ec88d6747dd698"
+      },
+      "a_only": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/a_only-checkpoint.json",
+        "sha256": "efdf6a9499179f5d82b3043362d1c8e296f2605039f8ec384bfe18bea7da23de"
+      },
+      "a_restored_only": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/a_restored_only-checkpoint.json",
+        "sha256": "be2e8b0a5d833da5c78afcf4f6c0ef391ced27c919906ce440622864702c9470"
+      },
+      "b_after_reset_unassociated": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/b_after_reset_unassociated-checkpoint.json",
+        "sha256": "8981189babff21a296e85a996242459a4c6ec1cff704add6be0a375204889e9d"
+      },
+      "b_failed": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/b_failed-checkpoint.json",
+        "sha256": "77d8c16a7dd07530b0543d09079bf8e5ddbc93e226187b91b0e2712875666e36"
+      },
+      "b_fresh_unassociated": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/b_fresh_unassociated-checkpoint.json",
+        "sha256": "c962fc1ca640ff6e60c8a61fa3c3183467cf74ba8b10f3e6020d8994a85a2ed9"
+      },
+      "both_after_reset": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/both_after_reset-checkpoint.json",
+        "sha256": "74ad4b16d8eac30da140378b2aadd345122833d4f6daad0d1bd2fa4e0c8a285d"
+      },
+      "both_initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/both_initial-checkpoint.json",
+        "sha256": "f6651240d8109febc8d4f522c693eb48f9afa7773344857e96c447935b21a66b"
+      },
+      "both_recovered": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/both_recovered-checkpoint.json",
+        "sha256": "c12f46fda726c050ca42d1c03979dec0d98c08816a81eac37fff79a021ee8e94"
+      },
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/initial-checkpoint.json",
+        "sha256": "10f2951d96c62470b5ef8139371be5206c907fa6fb718daa1d67f931340e3dc5"
+      },
+      "reset_all": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/reset_all-checkpoint.json",
+        "sha256": "2a4bc8ee99a3495615b68ca54bce7f23412e6e155230b9165a09fe8a25695002"
+      }
+    },
+    "human_receipts": {
+      "progress": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/human-progress-receipt.json",
+        "sha256": "38ffc1b0deb2bbf522ac51c32225a15ccd86abf5d6af3dc939968e25a8c91842"
+      },
+      "delivery_report": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/human-delivery_report-receipt.json",
+        "sha256": "97722f0f3a7bc02c82979ac2eed03102c0a0182ce062404a030db6e1c5b5e704"
+      }
+    },
+    "historical_ledger_before": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/historical-record-hashes-before.json",
+      "sha256": "75530592bad6737c6887514e4a494b09ea568cfea5193f13916fa7d113966682"
+    },
+    "historical_records_checked": 47,
+    "source_and_archive_hashes_verified": true,
+    "screenshots": [
+      {
+        "path": "output/playwright/r5-r64-historical/initial-345fd902-1446-574b-9472-5b3c987ca11f-matrix.png",
+        "sha256": "6b5a770cd6a87f551baace0f18b84529f60382a4c1a105413d52dc80b24b0d4c"
+      },
+      {
+        "path": "output/playwright/r5-r64-historical/b_failed-345fd902-1446-574b-9472-5b3c987ca11f-matrix.png",
+        "sha256": "abd44e9c91a143bfdc418a8b29dd4f67eb0d1755f5b1a94075acde1e64868289"
+      },
+      {
+        "path": "output/playwright/r5-r64-historical/both_after_reset-345fd902-1446-574b-9472-5b3c987ca11f-matrix.png",
+        "sha256": "4c0e0f87c6196549b0c4067a2b85c49f07bf296245b7f20fcb1f02307c5ad5eb"
+      },
+      {
+        "path": "output/playwright/r5-r64-historical/human-update.png",
+        "sha256": "f1b75ab58eb1c6a73e052cc967e5652a9d4bb8adfd6ffacc3f94a1277a9c11e8"
+      },
+      {
+        "path": "output/playwright/r5-r64-historical/human-delivery.png",
+        "sha256": "2de47f8abcc2551da8a0a60f91878ece488213f40871135f44e90fb4f093caa8"
+      }
+    ]
   }
 }

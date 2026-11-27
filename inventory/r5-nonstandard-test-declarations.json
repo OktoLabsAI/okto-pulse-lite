@@ -5,6 +5,7 @@
     "r5-pinned-pytest-execution.csv": "55797c64c7f3eddb079af6479d55ccc64e066abeb71d2c56de9495ac94b3f444",
     "r5-release-opt-in-replay.json": "43c9a9559e9b343f669193054612e70d9bd42f25b400326e6faef1bbff65beb6",
     "r5-opt-in-marked-qualification.json": "b3d39b9ff3fcde970d4852b7bde54445fe066aeaa0bb76339e8a4d72083c3eac",
+    "r5-historical-r6-fixture-evidence.json": "a2fc6e5a169ea07948569b7f154f4c6ccda5a35da1c604748d2af93db9e5720b",
     "CHANGE_MATRIX.csv": "8ef58934d06e97f5d73b8763c692fb2821ec1115d66398fce559c3c423b55750",
     "r5-retained-test-replacements.json": "5aced998dc7b250cce804aac9cb9df9abee8f0a5a06874bf9cd54661a9f0501d",
     "r5-current-historical-failure-replay.json": "33d963a0e7ddec85cf79ee8718062df75c54f23578e16d8fa4b3243948e56132",
@@ -99,6 +100,15 @@
         "023-core",
         "024-frontend"
       ]
+    },
+    "test_baseline:community:tests/acceptance_v043.py#InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle": {
+      "basis": "installed_historical_journey",
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/combined-run-06/lite-r6-combined-run-06/installed-acceptance.json",
+        "sha256": "2027628780beb5ea70e19ab49e255759eb128f6654c6554675f1ef2f9b0b6dde"
+      },
+      "wheel_sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904",
+      "checkpoints": 11
     },
     "test_baseline:community:tests/acceptance_v043.py#ProtocolAcceptance.test_exact_replay_keeps_original_acceptance_and_changed_payload_conflicts": {
       "basis": "standalone_wrapper",
@@ -1496,16 +1506,14 @@
       }
     ]
   },
-  "open_outside_standard_collection": [
-    "test_baseline:community:tests/acceptance_v043.py#InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
-  ],
+  "open_outside_standard_collection": [],
   "counts": {
     "outside_standard_collection": 111,
-    "standalone_declarations_verified": 61,
+    "standalone_declarations_verified": 62,
     "opt_in_only_declarations_verified": 15,
     "marked_cases_verified": 16,
     "authorized_replacements_verified": 48,
-    "open_outside_standard_collection": 1,
+    "open_outside_standard_collection": 0,
     "non_test_helpers": 1
   }
 }

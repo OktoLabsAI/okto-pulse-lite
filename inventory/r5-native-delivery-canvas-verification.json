@@ -7,6 +7,29 @@
     "matches_in_pinned_product_frontend": 0
   },
   "test_commit": "f712f29a7581fdf2388aaafe355fd490046de16b",
+  "current_source_regression": {
+    "commit": "8a89ca6522c2aa3efda65c05f278faa2e3b5970d",
+    "frontend_tree": "893b45e9648a17105d2dc6b4476e3e2c59ba7315",
+    "package_lock_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "scope": "All five existing Canvas Playwright files on the current Lite source. Seven cases ran with standalone Vite fixtures. The two native Delivery cases skipped there passed separately through the existing Python integration with a disposable SQLite database and a loopback REST listener.",
+    "artifact_directory": "D:/tmp/r5qa-5ff971bc/pinned-browser-canvas-audit",
+    "artifacts": {
+      "lite-junit.xml": "71d4fdbf076377ffa703d7236004b7982587d7c6701fb6694b3864154b70f8db",
+      "lite.log": "61fcd37eb1bc6ef1440fee407abcdd7529476b0f17bc12741002c4e8cc08d59d",
+      "native-junit.xml": "4f68842600cbe0ab5bb9d03ca1d0127bb53678ab66a4ec2d7affd6627ffefb4f",
+      "native.log": "94d4c8260a6795163e2b967044792da1e4f24e49b98bca9126fbd7a9db9a43f9",
+      "native-temp/test_inherited_br_promoted_ir_0/browser.xml": "ee82066dca4ae69b6a77d7e3865a941ab2ac4e07838245179aaa9a8449812e0e",
+      "native-temp/test_inherited_br_promoted_ir_0/browser-write.json": "21783f6f4e438222b301bfb8629ecf546f55c2eb2c2a3cca3f44eaa353b96389"
+    },
+    "playwright_cases": {
+      "architecture-margins.spec.ts": 3,
+      "cognitive-center.spec.ts": 2,
+      "delivery-evidence.spec.ts": 2,
+      "evidence-matrix.spec.ts": 1,
+      "lineage-routing.spec.ts": 1
+    },
+    "native_pytest_cases": 1
+  },
   "runtime_source_commit": "e4a056980dc01c03a6c3c55d89f202436aaafb25",
   "runtime_changed_source_paths": [],
   "storage": "Disposable SQLite fixture initialized for the tests. Original stores were untouched.",

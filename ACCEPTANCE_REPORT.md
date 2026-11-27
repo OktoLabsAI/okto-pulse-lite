@@ -5278,9 +5278,10 @@ partial.
 
 ### Pinned Python declarations outside standard pytest
 
-The supplemental audit resolves 110 of the 111 declarations outside the
-standard collection. It verifies the passing child reports for 58 standalone
-acceptance methods and all stages of three Digest unittests. It binds 48
+The supplemental audit resolves all 111 declarations outside the standard
+collection. It verifies the passing child reports for 58 standalone
+acceptance methods, all stages of three Digest unittests, and the installed
+historical R6.4 journey. It binds 48
 declarations to separately observed counterparts within the change matrix.
 The remaining resolved declaration is the portable log filename helper.
 Both source versions explicitly exclude it from pytest discovery, and the
@@ -5289,23 +5290,23 @@ collected only under opt-in markers account for all 16 marked cases.
 [Supplemental execution reconciliation](inventory/r5-nonstandard-test-declarations.json)
 and [reviewed source counterparts](inventory/r5-pinned-outside-standard-review.json).
 
-The installed R6.4 A/B journey is the remaining Python declaration without
-qualified Lite evidence. A read-only verification recovered the historical
-completed journal for the separate Core and Community wheels. The source
-plans and A/B Git blobs match the recorded build, and the journal records six
-issuances, five associations and both human forms with preserved history.
-The Lite two-basis and human form replays provide their own installed
-evidence. The archived QA database contains the original A/B targets,
+The original completed R6.4 journey used separate Core and Community wheels.
+Its source plans and exact A/B Git blobs match the recorded build. The
+archived QA database contains the original A/B targets,
 executions, and implementation records. The current Lite wheel refused
 its format 408 copy because two delete triggers differed from the
 registered schema. A separate QA copy aligned those trigger definitions
 and passed each explicit upgrade to format 411. The fingerprints of all
 168 original tables and the archived database hash stayed unchanged.
-The installed Lite REST replay read the original edition 3 Spec, checked
-the exact A/B Target, execution and contribution bindings, and paged all
-47 historical ledger records. The native lifecycle response offered the
-archived human Task an unblocked reopen. The combined journey uses its own
-disposable copy and verifies the unified wheel at every browser observation.
+The installed Lite replay ran all 11 checkpoints through REST and the native
+Task delivery UI on a disposable copy. It verified the original edition 3
+Spec, A/B Target, execution and contribution bindings, six fresh demonstration
+results, five exact associations, and both human forms with native receipts.
+The intentionally failed B observation affected only its business rule.
+Scenario reset invalidated both bases, and fresh associations restored them.
+All 47 earlier ledger records remained unchanged. The test verified the
+unified wheel and its served frontend assets and rechecked the original store
+and archive hashes after the run.
 A03 and A68 remain partial for the wider preservation audit.
 [Historical A/B evidence](inventory/r5-historical-r6-fixture-evidence.json),
 [Lite two-basis replay](inventory/r5-installed-two-basis-delivery.json) and
@@ -5518,3 +5519,12 @@ chunk names. The installed smoke confirmed 19 public MCP tools, eight
 resources, and an authenticated Project read after restart and backup restore.
 Full feature acceptance remains open.
 [Test and package evidence](inventory/r5-frontend-regression-fidelity-verification.json).
+
+### Canvas cases outside Vitest on the current tree
+
+All nine cases in the five Canvas files passed. Seven ran with the standalone
+Vite fixtures. The two Delivery cases require the native REST fixture and
+passed through its Python integration on a disposable SQLite database. That
+integration also checked the saved association, idempotent replay and agreement
+between native REST and MCP after the write.
+[Canvas test evidence](inventory/r5-native-delivery-canvas-verification.json).

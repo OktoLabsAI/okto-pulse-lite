@@ -124,17 +124,54 @@ def prepare_native_state(helper, journey, api) -> None:
     journey.rest.request("prepare-scenario", journey.scenario_path + "/status", "PATCH", {"status": "ready"})
 
 
-def dismiss_initial_onboarding(browser) -> None:
-    browser.call("dismiss-initial-onboarding", """
+def prepare_browser(browser) -> None:
+    browser.call("prepare-new-browser", """
 await page.getByRole('group', {name: 'Board views', exact: true}).waitFor({state: 'visible'});
 const onboarding = page.getByRole('dialog', {name: 'Welcome to Okto Pulse', exact: true});
-const dismissed = await onboarding.isVisible();
-if (dismissed) {
+const dismissedOnboarding = await onboarding.isVisible();
+if (dismissedOnboarding) {
   await onboarding.getByRole('button', {name: 'Close onboarding', exact: true}).click();
   await onboarding.waitFor({state: 'hidden'});
 }
-return {dismissed};
+const metricsDismissal = page.getByRole('button', {name: 'Not now', exact: true});
+await metricsDismissal.waitFor({state: 'visible'});
+const sharing = page.getByRole('switch', {name: 'Change metrics sharing', exact: true});
+if (await sharing.getAttribute('aria-checked') !== 'false') throw Error('Metrics sharing must remain off');
+await metricsDismissal.click();
+await metricsDismissal.waitFor({state: 'hidden'});
+return {dismissedOnboarding, dismissedMetricsPrompt: true, metricsSharing: false};
 """, {})
+
+
+def installed_browser(helper, config, journal, command):
+    class InstalledBrowser(helper.Browser):
+        def task(self, base):
+            # Kanban uses separate accessible controls for opening and moving a card.
+            self.call("open-task", """
+await page.goto(c.base_url);
+await page.getByRole('group', {name: 'Board views', exact: true}).waitFor({state: 'visible'});
+await page.getByRole('button', {name: 'My Board', exact: true}).click();
+await page.getByRole('banner').getByText('/ My Board', {exact: true}).waitFor({state: 'visible'});
+await page.getByRole('button', {name: 'Tasks', exact: true}).click();
+await page.getByRole('textbox', {name: 'Search cards…', exact: true}).fill(c.title);
+const card = page.locator('.kanban-card').filter({
+  has: page.getByRole('heading', {name: c.title, level: 4, exact: true}),
+});
+try {
+  await card.waitFor({state: 'visible'});
+  if (await card.count() !== 1) throw Error('Fixture Card title is ambiguous');
+  await card.getByRole('button', {name: 'Open delivery details', exact: true}).click();
+  await page.getByRole('region', {name: 'Task delivery', exact: true}).waitFor({state: 'visible'});
+  const title = page.getByRole('heading', {name: c.title, level: 2, exact: true});
+  return {observed_at: new Date().toISOString(), title: await title.innerText()};
+} catch (error) {
+  throw Error(`${error.message}\n${await page.getByRole('main').ariaSnapshot()}`);
+}
+""", {"base_url": self.config["base_url"], "title": base["title"]})
+
+    browser = InstalledBrowser(config, journal)
+    browser.command = command
+    return browser
 
 
 def run(args) -> dict:
@@ -164,12 +201,12 @@ def run(args) -> dict:
             journal = helper.Journal(config, args.historical_config, helper.canonical(config))
             journey = helper.InstalledJourney(config, journal)
             journey.rest.opener = build_opener(ProxyHandler({}), helper.NoRedirect())
-            journey.browser.command = command
+            journey.browser = installed_browser(helper, config, journal, command)
             helper.verify_provenance = live_frontend_verifier(helper, wheel, log, installed, evidence["fixture_targets"])
             try:
                 journey.proofs()
                 subprocess.run([*command, "open", origin], cwd=work, check=True, timeout=90)
-                dismiss_initial_onboarding(journey.browser)
+                prepare_browser(journey.browser)
                 journey.browser.board()
                 prepare_native_state(helper, journey, api)
                 return journey.run()
