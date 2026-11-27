@@ -7118,3 +7118,28 @@ normalizing fixture clocks, identifiers, ports and paths. The inventory now
 has 64 retained operations with only contract evidence. A03, A16 and A92
 remain open.
 [Paired catalog, gate and local Metrics replay](inventory/r5-catalog-gate-rest-replay.json).
+
+### Lineage, Discovery and graph exploration on the installed runtimes
+
+The installed editions matched in 58 cases across 12 HTTP operations.
+Bounded lineage returned the same two paginated predecessors. The visual
+graph preserved all three directed `precedes` edges through a branch and
+merge. Both editions matched all 19 restart reads. Discovery returned the
+same intent catalog and scoped selector options. Its history retained the
+last 50 entries for the requested Board and user, and saved searches
+remained scoped to their Board.
+
+Native graph analytics returned the same weak components, acyclic order
+and reachable downstream Specs. After the servers stopped, the runner
+enabled temporal tracking and lexical indexing in each disposable Board
+graph. Both installed servers then read the retained revision, returned
+its title change in the diff, and ranked the same fixture results. The
+original paths and primary stores were outside those test homes. Both
+editions returned HTTP 500 for an unsupported readiness node type and for
+historical content without temporal tracking.
+
+All 66 retained graph tests passed. The separate installed Lite MCP
+correction test passed and verified the authorized `corrects` relation.
+The inventory has 52 retained operations with only contract evidence.
+A03, A04 and A92 remain open.
+[Paired graph exploration and Discovery replay](inventory/r5-exploration-rest-replay.json).
