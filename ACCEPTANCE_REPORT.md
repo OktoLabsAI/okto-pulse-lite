@@ -7223,3 +7223,23 @@ packages. Its positive installed route remains open. All 111 selected
 installed tests passed. Sixteen pinned REST operations still only have
 contract evidence. A03 and A04 remain partial, and A92 remains pending.
 [Code Traceability replay](inventory/r5-code-traceability-rest-replay.json).
+
+### Installed cognitive readiness and candidate decisions
+
+Twenty-eight paired REST cases qualified four KEEP operations. Both installed
+editions paginated candidate decisions, filtered by source and status, and
+isolated each Board's records. Dismissal, no action required, linking an
+existing formal decision, and promotion retained their audit references.
+Promotion created one formal decision in the selected Spec. An unrelated
+candidate remained proposed, and another Board remained unaffected. The
+promoted source's badge cleared while its ledger status changed to
+consolidated. Readiness metrics moved one pending source into terminal
+history. Seven readbacks were identical after restart in each edition.
+
+The cognitive-effectiveness inventory returned HTTP 503 with
+kg_metric_unavailable on two disposable Boards in both editions. Health
+reported unavailable parity on the first Board and incomplete graph metrics
+on the second. The positive inventory path remains open. All 48 selected
+tests passed. Twelve native REST operations still lack qualifying behavior
+evidence. A03 and A04 remain partial, and A92 remains pending.
+[Cognitive REST replay](inventory/r5-cognitive-rest-replay.json).

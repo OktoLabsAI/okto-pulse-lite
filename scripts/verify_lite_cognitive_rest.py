@@ -1,0 +1,185 @@
+"""Verify paired cognitive reads and persisted candidate lifecycle operations."""
+
+from collections import Counter
+from datetime import datetime
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
+from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_qualification import observe_junit
+
+
+EVIDENCE = Path("inventory/r5-cognitive-rest-replay.json")
+PREFIX = "api_routes:community:"
+INVENTORY = "GET:/api/v1/kg/cognitive-effectiveness/inventory"
+RETAINED = {
+    "GET:/api/v1/kg/cognitive-pending/badges",
+    "GET:/api/v1/kg/cognitive-pending/candidate-decisions",
+    "GET:/api/v1/kg/{board_id}/cognitive-readiness/metrics",
+    "POST:/api/v1/kg/cognitive-pending/candidate-decisions/{candidate_id}/command",
+}
+COMMANDS = {
+    "dismiss": ("dismissed", None, "out_of_scope"),
+    "no_action": ("no_action_required", None, "already_documented"),
+    "link": ("linked", "dec_existing", None),
+    "promote": ("promoted", "decision", None),
+}
+RESTARTS = {
+    "final.candidates", "final.proposed", "final.peer", "final.spec", "final.peer_spec",
+    "final.badges", "final.metrics",
+}
+
+
+def normalize(value, identities, field=None):
+    if isinstance(value, dict):
+        return {normalize(key, identities): normalize(item, identities, key) for key, item in value.items()}
+    if isinstance(value, list):
+        return [normalize(item, identities, field) for item in value]
+    if not isinstance(value, str):
+        return value
+    if field in {"created_at", "generated_at", "updated_at", "recorded_at"}:
+        require(datetime.fromisoformat(value).utcoffset() is not None, f"Invalid replay timestamp in {field}")
+        return "<timestamp>"
+    for identity, label in identities.items():
+        value = value.replace(identity, f"<{label}>")
+    return value
+
+
+def observe(data):
+    initial, restarted, inventory = (data[key] for key in ("initial", "restart", "inventory"))
+    cases = initial["cases"]
+    ids = initial["ids"]
+    seed, after_reads, final, after_restart = (data[key] for key in (
+        "seed_state", "read_state", "final_state", "restart_state",
+    ))
+
+    def body(name):
+        return cases[name]["body"]
+
+    def items(name):
+        return body(name)["items"]
+
+    def outcome(name):
+        return cases[name]["status"], (body(name).get("detail") or {})
+
+    require(seed == after_reads and final == after_restart and seed["pending"] != final["pending"],
+            "Cognitive reads changed persisted rows or promotion failed to update the ledger")
+    require(seed["candidates"].keys() == final["candidates"].keys(), "A candidate was created or lost by a command")
+    changed = {Path(key).stem for key, digest in final["candidates"].items() if digest != seed["candidates"][key]}
+    require(changed == {"candidate-" + label for label in COMMANDS}, "Candidate commands changed unrelated records")
+    require(set(restarted["cases"]) == RESTARTS
+            and all(cases[name] == row for name, row in restarted["cases"].items()),
+            "Candidate commands, formal decisions or readiness did not survive restart")
+
+    original = items("candidates.all")
+    require(len(original) == 5 and {row["status"] for row in original} == {"proposed"}
+            and items("candidates.first") + items("candidates.second") == original[:4]
+            and all(body(f"candidates.{page}")["counts"]["total"] == 2 for page in ("first", "second"))
+            and [row["candidate_id"] for row in items("candidates.source")] == ["candidate-untouched"]
+            and [row["candidate_id"] for row in items("final.proposed")] == ["candidate-untouched"]
+            and items("candidates.other_board") == items("final.peer") == [],
+            "Candidate list lost source filtering, page counts or Board scoping")
+    final_rows = {row["candidate_id"]: row for row in items("final.candidates")}
+    identities = {identity: label for label, identity in (ids | inventory["ids"]).items()}
+    for label, (status, ref, reason) in COMMANDS.items():
+        value = body(f"command.{label}")
+        saved = final_rows["candidate-" + label]
+        formal_ref = ids["decision"] if ref == "decision" else ref
+        require(cases[f"command.{label}"]["status"] == 200 and value["candidate_id"] == saved["candidate_id"]
+                and value["status"] == saved["status"] == status
+                and value["formal_decision_ref"] == saved["formal_decision_ref"] == formal_ref
+                and value["dismissed_reason_code"] == saved["dismissed_reason_code"] == reason
+                and value["audit_ref"] == saved["audit_ref"] and re.fullmatch(r"audit_cmd_[a-f0-9]{32}", value["audit_ref"]),
+                f"Candidate command {label} lost its audit or linkage")
+        identities[value["audit_ref"]] = "audit-" + label
+    for label, expected in {
+        "missing_candidate": (404, "candidate_not_found"),
+        "missing_reason": (400, "reason_code_required"),
+        "different_spec_board": (400, "target_spec_board_mismatch"),
+        "unknown_decision": (404, "formal_decision_not_found"),
+        "repeat": (409, "candidate_already_terminal"),
+    }.items():
+        status, detail = outcome("command." + label)
+        require((status, detail["code"]) == expected, f"Candidate command guard changed for {label}")
+    decisions = {row["id"]: row for row in body("final.spec")["decisions"]}
+    require(set(decisions) == {"dec_existing", ids["decision"]} and not body("final.peer_spec")["decisions"]
+            and decisions[ids["decision"]]["title"] == body("command.promote")["formal_decision"]["title"] == "Use durable notes",
+            "Promotion failed to create exactly one decision on the expected Spec")
+
+    active, terminal = (body(name)["badges"]["spec:" + ids["done"]] for name in ("badges.latest", "final.badges"))
+    require(body("badges.latest") == body("badges.explicit") and active["show_badge"]
+            and active["status"] == "pending" and not terminal["show_badge"]
+            and terminal["reason"] == "terminal_status" and terminal["status"] == "consolidated"
+            and terminal["item_id"] == active["item_id"], "Cognitive badge did not reflect the preserved ledger item")
+    identities[active["item_id"]] = "cognitive-note"
+    require(sum(item["show_badge"] for item in body("badges.latest")["badges"].values()) == 1,
+            "Untracked badge references unexpectedly show a badge")
+    baseline, promoted = body("metrics.latest"), body("final.metrics")
+    require(baseline == body("metrics.explicit")
+            and baseline["by_status"] == {"pending": 2} and baseline["cognitive_pending_signals"] == 2
+            and promoted["by_status"] == {"consolidated": 1, "pending": 1}
+            and promoted["by_outcome_type"]["formal_decision_promoted"] == 1
+            and promoted["cognitive_pending_signals"] == promoted["terminal_history"] == 1
+            and body("metrics.missing_generation")["total"] == 0,
+            "Readiness metrics did not move one pending item to promoted history")
+
+    primary = {name: row for name, row in cases.items() if not name.startswith(("fixture.", "inventory."))
+               and name not in {"final.spec", "final.peer_spec"}}
+    unavailable = ["inventory.baseline", "inventory.filter", "inventory.working"]
+    require(all(outcome(name)[0] == 503 and outcome(name)[1]["error"] == "kg_metric_unavailable" for name in unavailable)
+            and data["health"]["cases"]["fixture.health"]["body"]["metric_status"] == "unavailable",
+            "The unavailable inventory interpretation changed")
+    second_board = inventory["cases"]
+    require(all(
+        second_board[f"inventory.ready.{attempt}"]["status"] == 503
+        and second_board[f"inventory.ready.{attempt}"]["body"]["detail"]["error"] == "kg_metric_unavailable"
+        for attempt in range(9)
+    ) and second_board["inventory.health"]["body"]["metric_status"] == "unavailable",
+        "The second Board inventory result differs from the captured runtime limitation")
+
+    normalized = normalize(primary, identities)
+    return {name: {
+        "operation": f"{row['method']}:{row['route']}",
+        "status": row["status"],
+        "body_sha256": sha256(json.dumps(row["body"], sort_keys=True, separators=(",", ":"),
+                                         ensure_ascii=False).encode()).hexdigest(),
+    } for name, row in normalized.items()}
+
+
+def verify_cognitive_rest(root, routes, entries, matrix, *, verify_artifacts):
+    report = json.loads((root / EVIDENCE).read_bytes())
+    prior = json.loads((root / "inventory/r5-code-traceability-rest-replay.json").read_bytes())
+    require(all(report[key] == prior[key] for key in ("tags", "tagged_wheels", "lite_source_commit", "lite_wheel")),
+            "Cognitive replay used different packages")
+    operations = {PREFIX + row["operation"] for row in report["cases"].values()}
+    linked = {identity for identity, entry in entries.items() if EVIDENCE.as_posix() in entry["evidence"]}
+    require(operations == linked == {PREFIX + route for route in RETAINED}
+            and operations <= routes.keys() and operations <= contract_only_operations_at(report["input_commit"])
+            and all(matrix[key]["disposition"] == "KEEP" for key in operations),
+            "Cognitive evidence links an incorrect operation or disposition")
+    require(PREFIX + INVENTORY not in linked and report["inventory_http"] == 503,
+            "Fail-closed inventory checks cannot qualify its positive path")
+    require(set(report["editions"]) == {"tagged", "lite"}, "Both installed packages are required")
+    if verify_artifacts:
+        for runner in report["runners"]:
+            verify_file(root, runner)
+        for edition, proofs in report["editions"].items():
+            data = {name: json.loads(verify_file(root, proof).read_bytes()) for name, proof in proofs.items()}
+            require(observe(data) == report["cases"],
+                    f"Paired cognitive outcomes differ in {edition}")
+        observed = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
+        require(Counter(outcome for result in observed.values() for outcome in result) == {"passed": 48},
+                "Installed cognitive test outcomes differ")
+    return {
+        "newly_qualified_operations": len(operations),
+        "paired_cases": len(report["cases"]),
+        "stable_reads_after_restart_per_edition": len(RESTARTS),
+        "installed_test_passes": 48,
+        "remaining_contract_only_operations": sum(
+            identity.startswith(PREFIX) and set(entry["evidence"]) == CONTRACT_REPORTS
+            for identity, entry in entries.items()
+        ),
+    }

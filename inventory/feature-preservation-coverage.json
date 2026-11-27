@@ -1744,14 +1744,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-cognitive-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/cognitive-pending/candidate-decisions": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-cognitive-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/kg/global/search": {
@@ -1808,7 +1810,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-cognitive-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/me/permissions": {
@@ -3194,7 +3197,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-cognitive-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/kg/{board_id}/cognitive-readiness/clear": {
