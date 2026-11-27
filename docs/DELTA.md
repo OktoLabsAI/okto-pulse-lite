@@ -1056,3 +1056,10 @@ Lite MCP keeps the native Checklist cause, enforcement mode and stale
 reasons when a Spec move or validation submission is refused. The error
 includes the public `pulse_next` arguments for reading the affected Spec's
 validation cycle.
+
+## Spec Validation receipt read access
+
+Native recovery and exact Lite retries share one read-authorization rule
+for saved Spec Validation receipts. A conclusion that includes decomposition
+IDs requires current evaluation read access. A validation-only receipt
+requires current Spec and validation read access.

@@ -1578,7 +1578,7 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
         "save_transition, _apply_move, _submit_validation", "M02/M08/M09/M14/R08/K15/K17",
-        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and retain the native Checklist cause on Spec rejection.",
+        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and retain the native Checklist cause on Spec rejection. Reauthorize validation and decomposition read access through the native receipt rule.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": (
         "save_spec_evaluation", "M08/K15",
@@ -1594,7 +1594,7 @@ LITE_FILE_DELTAS = {
     ),
     "tests/test_lite_completion.py": (
         "test_lite_completion_uses_current_scope_for_rest_and_mcp", "M02/M08/M09/M14/K15/A16/A46/A47",
-        "Verify unavailable Draft transitions, Spec gate remediation through the public operations, admission by the authorized author and exact lifecycle retries.",
+        "Verify unavailable Draft transitions, Spec gate remediation through the public operations, admission by the authorized author, exact lifecycle retries and current read permission for any returned decomposition.",
     ),
     "tests/test_lite_mcp_allowed_transitions.py": (
         "test_lite_transition_discovery_preserves_registry_scope_and_policy", "M02/M09/K15/K17",
@@ -3896,12 +3896,15 @@ FILE_DELTAS = {
     **{
         ("core", f"src/okto_pulse/core/{path}"): SPEC_VALIDATION_DELTA
         for path in (
-            "application/use_cases/submit_spec_validation.py",
             "domain/spec_planning_readiness.py",
             "domain/spec_validation.py",
             "domain/validation_cycle.py",
         )
     },
+    ("core", "src/okto_pulse/core/application/use_cases/submit_spec_validation.py"): (
+        f"{SPEC_VALIDATION_DELTA[0]}/M02/K15",
+        f"{SPEC_VALIDATION_DELTA[1]} Share the native receipt read requirements with the Lite replay path.",
+    ),
     ("core", "src/okto_pulse/core/services/quality_assessment.py"): QUALITY_REVIEW_DELTA,
     **{("core", path): delta for path, delta in REFINEMENT_AMBIGUITY_DOCS.items()},
     ("community", "frontend/src/components/quality/QualityPanel.tsx"): (
@@ -5412,7 +5415,7 @@ REVIEWED_SURFACE_DELTAS = {
         "M03/M08/R01", "Return Review for an unpromoted validation result while preserving the Approved and Validated status values.",
     ),
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationUseCase.execute": (
-        "M02/K15", "Let the Lite transition writer commit validation and its replay outcome together. Preserve the default native commit.",
+        "M02/K15", "Let the Lite transition writer commit validation and its replay outcome together. Preserve the default native commit and share the current receipt read requirements.",
     ),
     "gate_candidates:core:src/okto_pulse/core/domain/spec_planning_readiness.py#build_spec_validation_summary": (
         "M03/M08/R01", "Project Review as eligible for conclusion after the native prerequisites pass. Keep conclusion authorization explicit.",

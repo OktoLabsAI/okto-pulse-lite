@@ -12,7 +12,9 @@ from core.application.use_cases.move_ideation import MoveIdeationCommand, MoveId
 from core.application.use_cases.refinements_crud import MoveRefinementCommand, MoveRefinementUseCase
 from core.application.use_cases.spec_crud import MoveSpecCommand, MoveSpecUseCase
 from core.application.use_cases.stories_crud import MoveStoryCommand, MoveStoryUseCase
-from core.application.use_cases.submit_spec_validation import SubmitSpecValidationCommand, SubmitSpecValidationUseCase
+from core.application.use_cases.submit_spec_validation import (
+    SubmitSpecValidationCommand, SubmitSpecValidationUseCase, require_spec_validation_receipt_read,
+)
 from core.domain.delivery_inventory import delivery_digest
 from core.domain.human_validation_cycle import LifecycleTransitionConflictError
 from core.domain.sdlc_registry import is_transition_allowed
@@ -113,7 +115,10 @@ async def save_transition(arguments: dict, actor: ActorContext, uow: CommunityUn
             await require_all(actor, PermissionRequirement("spec.evaluations.read"), uow=uow, board_id=board_id)
         else:
             if "spec_validation" in arguments:
-                await require_all(actor, PermissionRequirement("spec.validation.read"), uow=uow, board_id=board_id)
+                await require_spec_validation_receipt_read(
+                    uow, actor=actor, board_id=board_id,
+                    has_decomposition=bool(replay["spec_validation"]["decomposition_ids"]),
+                )
             await require_gate_replay_access(target, replay["gates"], actor, uow)
         return replay
     if evaluation_action:

@@ -371,17 +371,17 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 "detail": "The title leaves the expected behavior implicit.",
                 "recommendation": "Name the expected visible result.",
             }
-            revision, low_confidence = await spec_validation_payload(
+            low_quality_revision, low_confidence = await spec_validation_payload(
                 "low-quality", confidence=50, recommendation="reject", pinpoints=[pinpoint],
             )
             assert low_confidence["expected_head_revision"] == 0
             rejected = await transition("spec", "ready-to-start", "validate", "low-quality",
-                                        revision, spec_validation=low_confidence)
+                                        low_quality_revision, spec_validation=low_confidence)
             assert not rejected.isError, rejected.content
             assert rejected.structuredContent["state"] == "review"
             assert rejected.structuredContent["spec_validation"]["outcome"] == "failed"
             replay = await transition("spec", "ready-to-start", "validate", "low-quality",
-                                      revision, spec_validation=low_confidence)
+                                      low_quality_revision, spec_validation=low_confidence)
             assert replay.structuredContent == rejected.structuredContent
             current_revision, stale_validation = await spec_validation_payload("stale-quality")
             assert stale_validation["expected_head_revision"] == 1
@@ -407,15 +407,26 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
             assert not validated.isError, validated.content
             assert validated.structuredContent["state"] == "validated"
             assert validated.structuredContent["spec_validation"]["planning_result"] == "ready"
+            assert validated.structuredContent["spec_validation"]["decomposition_ids"]
             original_actor = agents["work"]
-            agents["work"] = ActorContext(
-                "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
-                permissions=[flag for flag in permissions if flag != "spec.validation.read"],
-            )
-            denied_replay = await transition("spec", "ready-to-start", "validate", "current-quality", current_revision,
-                                             spec_validation=current_validation)
-            assert denied_replay.isError
-            assert denied_replay.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            for denied_permission in ("spec.validation.read", "spec.evaluations.read"):
+                agents["work"] = ActorContext(
+                    "owner", "mcp", actor_kind="agent", board_id="work", realm_id="local",
+                    permissions=[flag for flag in permissions if flag != denied_permission],
+                )
+                denied_replay = await transition("spec", "ready-to-start", "validate", "current-quality", current_revision,
+                                                 spec_validation=current_validation)
+                assert denied_replay.isError, denied_permission
+                assert denied_replay.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+                denied_recovery = await transition("spec", "ready-to-start", "validate", "denied-native-recovery",
+                                                   validated.structuredContent["revision"], spec_validation=current_validation)
+                assert denied_recovery.isError, denied_permission
+                assert denied_recovery.structuredContent["error"]["code"] == "POLICY_BLOCKED"
+            assert rejected.structuredContent["spec_validation"]["decomposition_ids"] == [author_evaluation["id"]]
+            withheld = await transition("spec", "ready-to-start", "validate", "low-quality",
+                                        low_quality_revision, spec_validation=low_confidence)
+            assert withheld.isError
+            assert withheld.structuredContent["error"]["code"] == "POLICY_BLOCKED"
             agents["work"] = original_actor
             recovered = await transition("spec", "ready-to-start", "validate", "recover-native-validation",
                                          validated.structuredContent["revision"], spec_validation=current_validation)
