@@ -31,6 +31,7 @@ import hashlib
 import hmac
 import json
 from typing import Literal, Mapping
+from urllib.parse import quote, urlencode
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import JSONResponse
@@ -43,6 +44,7 @@ from pulse_lite.api.deps import (
     get_unit_of_work,
 )
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract, evidence_read_action
+from pulse_lite.delivery_resume_budget import bound_card_resume
 from core import get_settings
 from core.application.use_cases.base import (
     EntityNotFoundError,
@@ -463,6 +465,33 @@ def _native(value: object, *, cursor_binding: str | None = None) -> object:
     raise TypeError(
         f"code_traceability_rest_projection_unsupported:{type(value).__name__}"
     )
+
+
+def _project_resume_follow_up(result: dict) -> None:
+    native = result["follow_up"]
+    board_id, spec_id, card_id = (result[field] for field in ("board_id", "spec_id", "card_id"))
+    board_path = "/api/v1/boards/" + quote(board_id, safe="")
+    evidence_path = f"{board_path}/specs/{quote(spec_id, safe='')}/delivery-evidence"
+
+    def read(path: str, **query) -> dict[str, str]:
+        return {"method": "GET", "path": path + ("?" + urlencode(query) if query else "")}
+
+    targets = native["targets"]
+    gates = native["transition_gates"]
+    result["follow_up"] = {
+        "targets": read(f"{board_path}/implementation-targets", card_id=card_id,
+                        lifecycle_status=targets["lifecycle_status"], limit=targets["limit"]),
+        "test_card_ledgers": [read(evidence_path, card_id=entry["card_id"], view=entry["view"])
+                              for entry in native["test_card_ledgers"]],
+        "ledger": read(evidence_path, card_id=card_id, view=native["ledger"]["view"]),
+        "progress": read(evidence_path, card_id=card_id, view=native["progress"]["view"]),
+        "spec_rollup": read(evidence_path),
+        "transition_gates": {"tool": "pulse_read", "arguments": {
+            "board_id": board_id, "target_type": "card", "target_id": card_id, "profile": "context",
+            "context": {"profile": gates["profile"], "context_scope": gates["context_scope"]},
+        }},
+    }
+    bound_card_resume(result)
 
 
 def _http_error(
@@ -1373,8 +1402,14 @@ async def get_delivery_evidence(board_id: str, spec_id: str, response: Response,
             raise _http_error(ReadinessReadError('readiness_query_invalid'), board_id=board_id, spec_id=spec_id,
                               readiness_query=retry_query) from exc
         raise HTTPException(status_code=422, detail='delivery_history_scope_invalid') from exc
-    return await _execute(GetDeliveryEvidenceUseCase(), command, board_id=board_id, principal=principal, uow=uow,
-                          readiness_query=retry_query)
+    result = await _execute(GetDeliveryEvidenceUseCase(), command, board_id=board_id, principal=principal, uow=uow,
+                            readiness_query=retry_query)
+    if command.view == "resume":
+        try:
+            _project_resume_follow_up(result)
+        except ValueError as exc:
+            raise _http_error(exc, board_id=board_id, spec_id=spec_id, card_id=card_id) from exc
+    return result
 
 
 @router.post("/{board_id}/specs/{spec_id}/delivery-evidence")

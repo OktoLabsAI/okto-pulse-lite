@@ -5,6 +5,7 @@ import pytest
 
 from test_delivery_progress import db as progress_db, command, record
 from pulse_lite.adapters.sqlalchemy_models import Spec
+from pulse_lite.api.code_traceability import _project_resume_follow_up
 from core.models.delivery_evidence import DeliveryEvidenceReadQuery
 
 db = progress_db
@@ -30,6 +31,10 @@ async def test_multibyte_manifest_is_capped_without_skipping_progress_cursor(db)
     assert result["obligations"]["total"] == 100
     assert len(json.dumps(result, ensure_ascii=False).encode()) <= result["response_limit_bytes"]
     assert len(result["progress"]["items"]) == 20
-    tail = await store.progress_history(query.model_copy(update={"view": "progress", "cursor": result["progress"]["next_cursor"]}), actor_id="reader")
+    cursor = result["progress"]["next_cursor"]
+    _project_resume_follow_up(result)
+    assert len(json.dumps(result, ensure_ascii=False).encode()) <= result["response_limit_bytes"]
+    assert len(result["progress"]["items"]) == 20 and result["progress"]["next_cursor"] == cursor
+    tail = await store.progress_history(query.model_copy(update={"view": "progress", "cursor": cursor}), actor_id="reader")
     assert len(tail["items"]) == 1
     assert len({row["id"] for row in result["progress"]["items"] + tail["items"]}) == 21

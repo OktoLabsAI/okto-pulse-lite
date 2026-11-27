@@ -1286,6 +1286,9 @@ DELIVERY_CLOSEOUT_REST_GUIDANCE = (
 DELIVERY_READINESS_RETRY_GUIDANCE = (
     "Use the retained scoped REST read for readiness error recovery, preserving valid filters and dropping stale paging state."
 )
+DELIVERY_RESUME_REST_GUIDANCE = (
+    "Project Card resume follow-up actions to retained REST reads and public pulse_read within the native response budget."
+)
 DELIVERY_REST_ROUTES = {
     "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
     "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
@@ -1384,6 +1387,10 @@ GUIDELINE_COMPAT_REST_DELTAS = {
     ),
 }
 LITE_FILE_DELTAS = {
+    "src/pulse_lite/delivery_resume_budget.py": (
+        "bound_card_resume", "M01/M02/R08/K15/K17",
+        "Reuse the native manifest truncation before and after REST follow-up projection without shortening progress pages.",
+    ),
     "scripts/lite_plan_contracts.py": (
         "generate, lite_gate_result_schema", "M02/A03/A43/A92",
         "Regenerate published tool contracts with typed gate origins and verify the versioned schemas without rewriting them.",
@@ -2906,6 +2913,18 @@ FILE_DELTAS = {
     ),
     ("community", "tests/test_delivery_report.py"): (
         "M02/R08/K17", "Verify the current Card recovery route on a rejected atomic Delivery report.",
+    ),
+    ("community", "src/okto_pulse/community/adapters/delivery_resume_reader.py"): (
+        "M01/M02/R08/K15/K17", "Share the retained native resume budget with the Lite REST projection.",
+    ),
+    ("community", "tests/test_delivery_progress_read.py"): (
+        "M02/R08/K17", "Verify the current REST resume actions and all retained native history fields.",
+    ),
+    ("community", "tests/test_delivery_resume_limits.py"): (
+        "M02/R08/K15/K17", "Verify that REST resume still bounds multibyte manifests and preserves the progress cursor.",
+    ),
+    ("community", "tests/test_delivery_resume_related_tests.py"): (
+        "M02/R08/K17", "Verify that the REST resume action preserves the related Test Card ledger scope.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/base.py"): (
         BOARD_METRICS_AUTHORITY, "Record a verified Board grant in the use case actor context.",
@@ -5090,7 +5109,17 @@ REVIEWED_SURFACE_DELTAS = {
         )
     },
     f"api_routes:community:{DELIVERY_REST_ROUTES['get_delivery_evidence']}": (
-        EVIDENCE_ERROR_REST_DELTA[0], f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_READINESS_RETRY_GUIDANCE}",
+        EVIDENCE_ERROR_REST_DELTA[0],
+        f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_READINESS_RETRY_GUIDANCE} {DELIVERY_RESUME_REST_GUIDANCE}",
+    ),
+    "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache": (
+        "M02/R08/K17", "Follow the REST history links and compare the resume facts with the retained native transport.",
+    ),
+    "test_baseline:community:tests/test_delivery_resume_limits.py#test_multibyte_manifest_is_capped_without_skipping_progress_cursor": (
+        "M02/R08/K15/K17", "Check the original multibyte response cap and cursor after transport projection.",
+    ),
+    "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_related_signed_tests_respect_split_contributions_and_inherited_rule": (
+        "M02/R08/K17", "Preserve the linked Test Card identity in the public REST ledger action.",
     ),
     **{
         f"api_routes:community:{operation}": ("M02/R08/K17", DELIVERY_READINESS_RETRY_GUIDANCE)
@@ -5897,6 +5926,7 @@ def apply_source_delta(entry: dict) -> None:
             entry["authority"] += "/R08/K17"
             entry["justification"] += (
                 f" {EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE} {DELIVERY_READINESS_RETRY_GUIDANCE}"
+                f" {DELIVERY_RESUME_REST_GUIDANCE}"
             )
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/M14/K12/K15"

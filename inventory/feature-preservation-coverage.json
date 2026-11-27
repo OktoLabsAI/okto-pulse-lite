@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30612,
+  "total_inventory": 30613,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26137,
-    "MODIFY": 4472,
+    "KEEP": 26131,
+    "MODIFY": 4479,
     "REMOVE": 3
   },
   "surfaces": {
@@ -3414,7 +3414,6 @@
     "architecture:community:src/okto_pulse/community/adapters/delivery_resume_reader.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/delivery_verification.py": {
@@ -36986,7 +36985,6 @@
     "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/delivery_verification.py": {
@@ -40797,9 +40795,8 @@
       ]
     },
     "files:community:tests/test_delivery_progress_read.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:tests/test_delivery_protocol_budget.py": {
@@ -40929,9 +40926,8 @@
       ]
     },
     "files:community:tests/test_delivery_resume_limits.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:tests/test_delivery_resume_proofs.py": {
@@ -40947,9 +40943,8 @@
       ]
     },
     "files:community:tests/test_delivery_resume_related_tests.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:tests/test_delivery_reused_impact.py": {
@@ -60493,6 +60488,10 @@
         "inventory/r5-conversation-transport-parity.json",
         "inventory/r5-progress-relink-replay.json"
       ]
+    },
+    "files:lite:src/pulse_lite/delivery_resume_budget.py": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
       "disposition": "MODIFY",
@@ -82219,7 +82218,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -82920,7 +82919,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_resume_limits.py#test_multibyte_manifest_is_capped_without_skipping_progress_cursor": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -82962,7 +82961,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_related_signed_tests_respect_split_contributions_and_inherited_rule": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]

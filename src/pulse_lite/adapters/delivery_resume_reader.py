@@ -1,11 +1,11 @@
 """Card resume projection over canonical relational facts, without a graph read."""
 
-import json
 from dataclasses import replace
 
 from sqlalchemy import func, select
 
 from pulse_lite.adapters.sqlalchemy_models import ImplementationTargetRow as Target
+from pulse_lite.delivery_resume_budget import bound_card_resume
 from core.domain.delivery_evidence import (
     CardDeliveryScope, evaluate_delivery_coverage, implementation_binding_proof_current,
 )
@@ -130,22 +130,8 @@ async def read_card_resume(store, query, *, actor_id):
                 "card_id": scope.card_id, "profile": "full", "context_scope": "gate"},
         },
     }
-    # Never shorten a progress page after constructing its cursor: that would
-    # skip omitted notes. Other manifests retain totals and explicit truncation.
     result["response_limit_bytes"] = 128 * 1024
     result["response_truncated"] = False
-    def oversized():
-        # Reserve room for the use case's caller-specific action metadata.
-        return len(json.dumps(result, ensure_ascii=False).encode("utf-8")) > result["response_limit_bytes"] - 1024
-    for name in ("targets", "obligations", "implementation_proofs", "tests", "verification_plan"):
-        while result[name]["items"] and oversized():
-            result[name]["items"].pop()
-            result[name]["truncated"] = True
-            result["response_truncated"] = True
-    if oversized():
-        result["accumulated_impact"] = {"status": impact["status"], "claim_only": True,
-            "history_count": impact["history_count"], "detail_omitted": True}
-        result["response_truncated"] = True
-    if oversized():
-        raise ValueError("delivery_resume_response_limit")
+    # Reserve room for the use case's caller-specific action metadata.
+    bound_card_resume(result, reserve=1024)
     return result

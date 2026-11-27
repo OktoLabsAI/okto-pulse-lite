@@ -987,3 +987,14 @@ snapshot-bound issue reference. A requeue conflict points to the current
 persisted projection so the caller can inspect it before deciding whether
 to requeue again. HTTP status, cache policy and native diagnostics keep
 their existing contract.
+
+## Card resume follow-up actions
+
+The REST representation of `delivery-evidence?view=resume` supplies scoped
+`GET` paths for active implementation targets, linked Test Card ledgers, the
+current Card ledger and progress, and the Spec rollup. Its gate action calls
+`pulse_read` with the existing Card context profile.
+
+The adapter reuses the native 128 KiB response budget after it assembles the
+public actions. Progress pages retain every item and their original cursor.
+The Core catalog continues to use its native follow-up representation.
