@@ -32,6 +32,7 @@ ADDENDUM_GATE_AUTHORITIES = {
 GATE_POLICY_VERIFICATION = "inventory/r5-gate-policy-verification.json"
 AMBIGUITY_GATE_VERIFICATION = "inventory/r5-ambiguity-gate-settings-verification.json"
 AMBIGUITY_GATE_VISIBILITY_EVIDENCE = "inventory/r5-ambiguity-gate-visibility-verification.json"
+AMBIGUITY_PROGRESS_GATE_EVIDENCE = "inventory/r5-public-ambiguity-gate-verification.json"
 LITE_FRONTEND_ADDITIONS = {
     "frontend/playwright.root-smoke.config.ts": (
         "M01/K14",
@@ -209,7 +210,7 @@ GATE_TEST_EVIDENCE = {
     **dict.fromkeys((
         "board_setting:require_ideation_ambiguity_gate", "board_setting:max_ideation_ambiguity",
         "board_setting:require_refinement_ambiguity_gate", "board_setting:max_refinement_ambiguity",
-    ), f"{AMBIGUITY_GATE_VERIFICATION}; {AMBIGUITY_GATE_VISIBILITY_EVIDENCE}"),
+    ), f"{AMBIGUITY_GATE_VERIFICATION}; {AMBIGUITY_GATE_VISIBILITY_EVIDENCE}; {AMBIGUITY_PROGRESS_GATE_EVIDENCE}"),
     "gate_contract:spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
         f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_VALIDATION_REPLAY_EVIDENCE}"

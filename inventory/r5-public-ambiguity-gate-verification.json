@@ -1,0 +1,378 @@
+{
+  "scope": "Native Ambiguity policy and MCP diagnostics for Ideation and Refinement completion on the installed wheel.",
+  "authority": [
+    "M08",
+    "A16",
+    "A17",
+    "A1-06"
+  ],
+  "gate_matrix_rows": [
+    "board_setting:max_ideation_ambiguity",
+    "board_setting:max_refinement_ambiguity",
+    "board_setting:require_ideation_ambiguity_gate",
+    "board_setting:require_refinement_ambiguity_gate",
+    "gate_contract:ideation_ambiguity",
+    "gate_contract:refinement_ambiguity"
+  ],
+  "product_commit": "a20dcc481a2cbc38d4640e0129252ebd3f026ae9",
+  "prior_installed_wheel": {
+    "commit": "0592fb4c",
+    "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "df39b2deb88da0b3fc3b8164f1c2e1c6a20c79179dd7be455a5d38ae5f1b8fdb"
+  },
+  "negative_control": {
+    "missing_individual_gates": {
+      "ideation": [
+        "ideation.draft.none",
+        "ideation.approved.none",
+        "ideation.done.ideation_done",
+        "ideation.cancelled.cancellation_reason"
+      ],
+      "refinement": [
+        "refinement.draft.none",
+        "refinement.approved.none",
+        "refinement.done.refinement_done",
+        "refinement.cancelled.cancellation_reason"
+      ]
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/before.log",
+      "sha256": "c59455a3d3084a33a16b84fe500447312c63aeb9063ad2268c14e21aaf501317"
+    },
+    "observed": {
+      "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/before.json",
+      "sha256": "c2ae683fdfadc134287d55a1708e60e26d8171d7e4d9ce5c2827de10ac4c67b9"
+    }
+  },
+  "changed_wheel_members": [
+    "okto_pulse_lite-0.4.3.dist-info/RECORD",
+    "pulse_lite/inbound/lite_mcp_progress.py",
+    "pulse_lite/resources/mcp-contracts/pulse_next.output.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_report_progress.output.schema.json",
+    "pulse_lite/resources/mcp-contracts/pulse_transition.output.schema.json"
+  ],
+  "runtime": {
+    "public_catalog": {
+      "tools": 19,
+      "resources": 8
+    },
+    "missing": {
+      "ideation": {
+        "gate": {
+          "id": "ideation.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "ideation",
+            "id": "eeb88711-c554-46ed-a57d-0335751a6ea5"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 3,
+            "reason_code": "ambiguity_assessment_missing"
+          },
+          "evaluation_reason": "Ambiguity gate failed: no current ambiguity assessment exists. Run the ambiguity assessment and resolve its pinpointed Q&A. If a skip is required, request a human decision.",
+          "result": "fail"
+        },
+        "status": "evaluating",
+        "edition": 1
+      },
+      "refinement": {
+        "gate": {
+          "id": "refinement.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "163e0209-df30-4c60-be57-292ee8bd0a42"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 3,
+            "reason_code": "ambiguity_assessment_missing"
+          },
+          "evaluation_reason": "Ambiguity gate failed: no current ambiguity assessment exists. Run the ambiguity assessment and resolve its pinpointed Q&A. If a skip is required, request a human decision.",
+          "result": "fail"
+        },
+        "status": "review",
+        "edition": 1
+      }
+    },
+    "blocked": {
+      "ideation": {
+        "gate": {
+          "id": "ideation.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "ideation",
+            "id": "eeb88711-c554-46ed-a57d-0335751a6ea5"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 3,
+            "reason_code": "ambiguity_score_exceeds_threshold"
+          },
+          "evaluation_reason": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip.",
+          "result": "fail"
+        },
+        "status": "evaluating",
+        "edition": 1
+      },
+      "refinement": {
+        "gate": {
+          "id": "refinement.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "163e0209-df30-4c60-be57-292ee8bd0a42"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 3,
+            "reason_code": "ambiguity_score_exceeds_threshold"
+          },
+          "evaluation_reason": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip.",
+          "result": "fail"
+        },
+        "status": "review",
+        "edition": 1
+      }
+    },
+    "ready": {
+      "ideation": {
+        "gate": {
+          "id": "ideation.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "ideation",
+            "id": "1bdc26b6-868d-4fe0-8f5c-60770ae8aa17"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 4,
+            "reason_code": "ambiguity_gate_ready"
+          },
+          "evaluation_reason": "The current ambiguity assessment satisfies the Board threshold.",
+          "result": "pass"
+        },
+        "status": "evaluating",
+        "edition": 1
+      },
+      "refinement": {
+        "gate": {
+          "id": "refinement.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "ebd5cbf5-6944-493e-8928-d28d150754f0"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 4,
+            "reason_code": "ambiguity_gate_ready"
+          },
+          "evaluation_reason": "The current ambiguity assessment satisfies the Board threshold.",
+          "result": "pass"
+        },
+        "status": "review",
+        "edition": 1
+      }
+    },
+    "refused": {
+      "ideation": {
+        "before": "evaluating",
+        "after": "evaluating",
+        "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+      },
+      "refinement": {
+        "before": "review",
+        "after": "review",
+        "response": "Ambiguity gate failed: score 4 exceeds configured max 3. Resolve the pinpointed findings/Q&A or request a human skip."
+      }
+    },
+    "disabled_after_restart": {
+      "ideation": {
+        "gate": {
+          "id": "ideation.done.ambiguity",
+          "enabled": false,
+          "severity": "advisory",
+          "scope": {
+            "type": "ideation",
+            "id": "eeb88711-c554-46ed-a57d-0335751a6ea5"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 3,
+            "reason_code": "ambiguity_gate_disabled"
+          },
+          "evaluation_reason": "The Board has disabled the ambiguity gate.",
+          "result": "skipped"
+        },
+        "status": "evaluating",
+        "edition": 1
+      },
+      "refinement": {
+        "gate": {
+          "id": "refinement.done.ambiguity",
+          "enabled": false,
+          "severity": "advisory",
+          "scope": {
+            "type": "refinement",
+            "id": "163e0209-df30-4c60-be57-292ee8bd0a42"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 3,
+            "reason_code": "ambiguity_gate_disabled"
+          },
+          "evaluation_reason": "The Board has disabled the ambiguity gate.",
+          "result": "skipped"
+        },
+        "status": "review",
+        "edition": 1
+      }
+    },
+    "control_after_restart": {
+      "ideation": {
+        "gate": {
+          "id": "ideation.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "ideation",
+            "id": "1bdc26b6-868d-4fe0-8f5c-60770ae8aa17"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 4,
+            "reason_code": "ambiguity_gate_ready"
+          },
+          "evaluation_reason": "The current ambiguity assessment satisfies the Board threshold.",
+          "result": "pass"
+        },
+        "status": "evaluating",
+        "edition": 1
+      },
+      "refinement": {
+        "gate": {
+          "id": "refinement.done.ambiguity",
+          "enabled": true,
+          "severity": "blocking",
+          "scope": {
+            "type": "refinement",
+            "id": "ebd5cbf5-6944-493e-8928-d28d150754f0"
+          },
+          "revision": 2,
+          "origin": "core_ambiguity_gate_v1",
+          "configuration": {
+            "maximum_score": 4,
+            "reason_code": "ambiguity_gate_ready"
+          },
+          "evaluation_reason": "The current ambiguity assessment satisfies the Board threshold.",
+          "result": "pass"
+        },
+        "status": "review",
+        "edition": 1
+      }
+    },
+    "completed": {
+      "disabled": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "done",
+          "response": null
+        },
+        "refinement": {
+          "before": "review",
+          "after": "done",
+          "response": null
+        }
+      },
+      "control": {
+        "ideation": {
+          "before": "evaluating",
+          "after": "done",
+          "response": null
+        },
+        "refinement": {
+          "before": "review",
+          "after": "done",
+          "response": null
+        }
+      }
+    },
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "0877d706710ad24a25fcefafb9fe5e1fd0a159537dcc73a1031fa5b15baf18f0",
+      "wheel_sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7",
+      "installed_member_count": 1486
+    }
+  },
+  "runner": "scripts/verify_lite_ambiguity_policy.py",
+  "runner_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/verified.log",
+    "sha256": "eceb2fa1ae9d5ad342d6da3f1a49f7bd4fcd741066bbe8de785da61d9e85a50e"
+  },
+  "tests": {
+    "native": {
+      "counts": {
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/native.xml",
+        "sha256": "1a0aacf8014aba891542953a55342a234a595d4903b3e158b138b074a003dc9a"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/native.log",
+        "sha256": "f9ae74cf8e485950de240d33eb06b969bbd6d69c4bc77b9699c0b6a342071879"
+      }
+    },
+    "transport": {
+      "counts": {
+        "tests": 18,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/transport.xml",
+        "sha256": "52e36031ed15d8f8fd27a647ab7f644c23378fbfa2f0a32f242856a556d2f840"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/transport.log",
+        "sha256": "ea746f11a8cdb111d1fe8450ba2733042c57a66fde4bb8a2c6b51382c99abac9"
+      }
+    }
+  },
+  "installed_contracts": {
+    "pinned_mcp_names": 290,
+    "public_tools": 19,
+    "rest_registrations": 464,
+    "mcp": {
+      "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/mcp-crosswalk.json",
+      "sha256": "bb7d530b4c3e077d0daeaa30049803294c064d674d2fb7e4300a071c5c93ed94"
+    },
+    "rest": {
+      "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/rest-registration.json",
+      "sha256": "5471715f0fea0b2133f40b2cdaa2552e73ecebc8b4763a3dc9fcd738bfc947a1"
+    }
+  }
+}

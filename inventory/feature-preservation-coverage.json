@@ -10858,7 +10858,8 @@
       "evidence": [
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json"
       ]
     },
     "board_setting:max_refinement_ambiguity": {
@@ -10866,7 +10867,8 @@
       "evidence": [
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json"
       ]
     },
     "board_setting:max_scenarios_per_card": {
@@ -10947,7 +10949,8 @@
       "evidence": [
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json"
       ]
     },
     "board_setting:require_refinement_ambiguity_gate": {
@@ -10955,7 +10958,8 @@
       "evidence": [
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-ambiguity-gate-visibility-verification.json"
+        "inventory/r5-ambiguity-gate-visibility-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json"
       ]
     },
     "board_setting:require_spec_resource_task_coverage": {
@@ -70082,7 +70086,8 @@
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json"
       ]
     },
     "gate_contract:impact_evidence": {
@@ -70118,7 +70123,8 @@
         "inventory/r5-ambiguity-gate-settings-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-public-ambiguity-gate-verification.json"
       ]
     },
     "gate_contract:resource_gate": {

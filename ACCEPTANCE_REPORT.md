@@ -5619,3 +5619,22 @@ unit tests passed. The wheel served the 79 declared frontend files and
 retained byte equality for 1,406 members outside the frontend. A62 remains
 partial for the wider accessibility surface.
 [Keyboard and package verification](inventory/r5-architecture-keyboard-verification.json).
+
+### Native ambiguity policy in the installed progress guide
+
+On the previous installed wheel, Ideation and Refinement completion returned
+an aggregate transition gate. The current `pulse_next` also identifies the
+native ambiguity gate and reports its Board limit, effective state and reason.
+
+The installed replay used two disposable Boards with equivalent subjects and
+a score of 4. A maximum of 3 blocked both native transitions. A maximum of
+4 allowed both and exposed the matching ready state in REST and MCP. Turning
+the first Board's gates off persisted across restart and allowed completion
+on the original assessment edition. The second Board retained its settings.
+The replay also verified the missing-assessment outcome.
+
+All 42 native cases and 18 transport cases passed. The installed listener
+listed 19 tools and eight resources. The crosswalk and REST registration
+checks covered 290 pinned names and 464 registrations. A16 remains partial
+across the wider gate inventory.
+[Public ambiguity gate evidence](inventory/r5-public-ambiguity-gate-verification.json).
