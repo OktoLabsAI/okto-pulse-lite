@@ -1489,6 +1489,10 @@ LITE_FILE_DELTAS = {
         "", "M01/A03/A04/A68/A92",
         "Verify packaged KEEP diagram modules after resolving generated chunk names and compare the committed evidence.",
     ),
+    "scripts/measure_lite_ui_bundle.mjs": (
+        "", "M01/A02/A03/A04/A68/A92",
+        "Measure source module membership, rendered exports and final asset hashes in the Vite production bundle.",
+    ),
     "scripts/run_lite_pinned_acceptance.py": (
         "main, ScenarioRuns", "M01/A03/A68/A92",
         "Run the pinned acceptance selectors against the monorepo and retain per-scenario test reports.",

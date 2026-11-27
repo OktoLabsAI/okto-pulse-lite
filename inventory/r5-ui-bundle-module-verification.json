@@ -1,0 +1,925 @@
+{
+  "scope": "Static frontend/src membership and rendered export names from local-mode Vite production builds. Focused Vitest cases cover the affected views and KEEP permission helpers.",
+  "entry": "frontend/src/main.tsx",
+  "measurement": {
+    "script": "scripts/measure_lite_ui_bundle.mjs",
+    "sha256": "52fbf3bc4345b3d02985138dc22b216de9e2f3172bc00d0ef1afb24bce4ef120",
+    "node": "24.15.0",
+    "vite": "8.0.16",
+    "auth_mode": "local",
+    "base": "/",
+    "write": false,
+    "asset_hash_stage": "Final outputs returned after Vite build hooks"
+  },
+  "community": {
+    "source_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "config_blob": "223878f37f03b0f7057b3f776312fbc8041fb340",
+    "lock_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "pyproject_blob": "1c8275a118981c14bd7d27dda26e38d1e3e0af27",
+    "report_sha256": "de8c2c30b3b6e7d3c916d51befcc938939550ff8625b1ec931a1ea03050831aa",
+    "log_sha256": "3b38deebaadaa77b4db812102a79e7194d785bf1edce38feefc280eb9a30710e",
+    "rebuild_assets": 78,
+    "same_name_and_sha256_as_tagged_package": 46,
+    "rebuilt_names_absent_from_tagged_package": 31,
+    "rebuilt_names_in_tagged_package_with_different_sha256": [
+      "index.html"
+    ],
+    "tagged_distribution_manifest_sha256": "47725547dd47f56e5a2ebea5d3dc0686b70578627d0b862e84f90792ba5f0db8",
+    "comparison_basis": "Rebuild of the pinned tag source. This module graph is not extracted from the tagged package."
+  },
+  "lite": {
+    "source_commit": "0bd5fb8ff13bf80aa8a0e990cee4474d293c3413",
+    "config_blob": "223878f37f03b0f7057b3f776312fbc8041fb340",
+    "lock_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "pyproject_blob": "2cda4743d3992e6aa1f2fb555ba29d9135ff5662",
+    "report_sha256": "5b4cd054e558266fb4bdab8ae6fd3ecbe42e0cf69b033f9960cd78fe3cd459aa",
+    "log_sha256": "8b4959482587dcc375efeb4bf475504be88eb20ace625fc3820f57ac965b95a3",
+    "wheel_source_commit": "e3fa46d7b1be7c9a34dda7b7e7267da3f7eccac5",
+    "wheel_sha256": "b5afde3fb0e94799483325b4d951f5b649daecb4f33ddcbfadf3018248bb79ac",
+    "installed_run": "inventory/r5-spec-validation-race-and-replay-verification.json",
+    "wheel_manifest_sha256": "311b2ca9c549efe0fac95738b28460610692f193aa31fd98c722a7d7591198a2",
+    "same_name_size_and_sha256_in_wheel_and_embedded_tree": 79,
+    "assets": {
+      "assets/arc-DA1FCpuC.js": {
+        "sha256": "8b2602599bebab32dca697535f5d1b30fc6d8b154cf594a00368ea5b0108bf26",
+        "bytes": 3472
+      },
+      "assets/architecture-7EHR7CIX-CTves0zr.js": {
+        "sha256": "f400f4020bff2960544c6fe65c4c06ccc84fa2b21b91e9edc0da752a0f1357f0",
+        "bytes": 131
+      },
+      "assets/architectureDiagram-3BPJPVTR-DmYoknCC.js": {
+        "sha256": "42f17e74c399025121987a2d781aa4373e70bff317a755fab344f9f9671f50ad",
+        "bytes": 146893
+      },
+      "assets/array-BifhSqXX.js": {
+        "sha256": "63126646dbf611a0cf9e2293a9f636ac3c93c815a8f7d1e97d783151ab8529b9",
+        "bytes": 107
+      },
+      "assets/blockDiagram-GPEHLZMM-DifYBjJQ.js": {
+        "sha256": "8903817212141ab18927b8d308d6e8f95f8fcdfd86eb116cdccdc9cffa8c817d",
+        "bytes": 72673
+      },
+      "assets/c4Diagram-AAUBKEIU-4QMm07YH.js": {
+        "sha256": "55f55d59420aa227b7f5680b2777cdccc4f6a3bfcef42ae43738c59c51c9c969",
+        "bytes": 69165
+      },
+      "assets/channel-CMe-i6uN.js": {
+        "sha256": "e289962b60d7ea246c773c685272517228ec4de27ec5a5960bee4bbabd8fe715",
+        "bytes": 114
+      },
+      "assets/chunk-2J33WTMH-Bfd05U9O.js": {
+        "sha256": "05cb8234c996f70ebc1c7178a1e7d0c879aa203d7ce6d9c8a90bba05acbf3a99",
+        "bytes": 532
+      },
+      "assets/chunk-3OPIFGDE-BXDUXTe8.js": {
+        "sha256": "291e1d29f20ba2090ab608e856d7f76726d32a489124c9ee6f5121aa165548b8",
+        "bytes": 98844
+      },
+      "assets/chunk-4BX2VUAB-CT7Or1GW.js": {
+        "sha256": "eb2de4a85b9265245e296031baf2e61f393ed344b0ccea23c0095623d1be5a63",
+        "bytes": 212
+      },
+      "assets/chunk-55IACEB6-ChhAL0uI.js": {
+        "sha256": "2269efd15f0095f5f3fe5c8ee4aa1d3b785b685d73bfcc8358eb77cfb5e9f7f7",
+        "bytes": 220
+      },
+      "assets/chunk-5ZQYHXKU-D0E2hIGz.js": {
+        "sha256": "91bf9c402cf09b76323b9e150b9001a8b5a89d92cf0dd8b63807060884fbc2f3",
+        "bytes": 30685
+      },
+      "assets/chunk-727SXJPM-EH0FEpvW.js": {
+        "sha256": "93ca1685b6c428bcb4e57852c103e5873dcc790551fe2f5574140ef3f04caeab",
+        "bytes": 48566
+      },
+      "assets/chunk-AQP2D5EJ-CXsloSyE.js": {
+        "sha256": "c9ee63c397fda2c9bcb4d2e25afff70b0a9b4d87ecc681aeb79aa2be00a9b98c",
+        "bytes": 36706
+      },
+      "assets/chunk-BSJP7CBP-ixL7P0PJ.js": {
+        "sha256": "f85cdfbdd7f68e027712a35817b8707d9a3a4010fdf48b02cdaf19c38780a9aa",
+        "bytes": 2094
+      },
+      "assets/chunk-CSCIHK7Q-DlaI-3Hx.js": {
+        "sha256": "ce3026828c507cdb86eb8668daca6d5e127c0b189cde97d61a3ebdd7d2672a8d",
+        "bytes": 229607
+      },
+      "assets/chunk-FMBD7UC4-CLQ2S4Yh.js": {
+        "sha256": "3c219676d27bef7d5c31f3b82c773d316ade37f9cc7d76e185b0f4d6ed7ec9f2",
+        "bytes": 351
+      },
+      "assets/chunk-L5ZTLDWV-C9FD4JxW.js": {
+        "sha256": "f482bb6097cbcef067b905789eafdb9a57ea1325d113e2659ed2fe1a33e07f95",
+        "bytes": 952
+      },
+      "assets/chunk-ND2GUHAM-CNan4nKV.js": {
+        "sha256": "4ae1035e659794b205bf25f56461fd3cac21509f4eab5a640b969c8bf53bcbc6",
+        "bytes": 1930
+      },
+      "assets/chunk-NNHCCRGN-DlpIbxXb.js": {
+        "sha256": "a19414b41be079e869a55352edb4b816bd3036f70028f9a119159cd108383caa",
+        "bytes": 593667
+      },
+      "assets/chunk-NZK2D7GU-BEs8jJr4.js": {
+        "sha256": "96aa8b06e82a3b7e2bcea00988673188fc5d8f485d13754dacf056749262597e",
+        "bytes": 1838
+      },
+      "assets/chunk-O5CBEL6O-DJQds4QX.js": {
+        "sha256": "b8973369e5f9e4fe809c61356d38651c28f4dba0608d849b444a292035034b42",
+        "bytes": 52527
+      },
+      "assets/chunk-QZHKN3VN-FRdgp8a5.js": {
+        "sha256": "46ed934c33b22500c8e42a0e5aaec1b09d3288c2f57b91ca5ff80a19db971d96",
+        "bytes": 180
+      },
+      "assets/classDiagram-4FO5ZUOK-DnqMx-T3.js": {
+        "sha256": "b3a8974ded70e582a3b4138f3325e70af5a30f6c53227124ede42e76320495c3",
+        "bytes": 697
+      },
+      "assets/classDiagram-v2-Q7XG4LA2-DnqMx-T3.js": {
+        "sha256": "b3a8974ded70e582a3b4138f3325e70af5a30f6c53227124ede42e76320495c3",
+        "bytes": 697
+      },
+      "assets/cose-bilkent-S5V4N54A-DburZpQV.js": {
+        "sha256": "0a7e05c522defeedccbe7e1bdba87e2131a32ca39e342bc4c3b3634f176cfe09",
+        "bytes": 81368
+      },
+      "assets/cytoscape.esm-DelgaX4f.js": {
+        "sha256": "bb5ba04d7beb253a6c2658d432a866d6adf5165be78d9a5fbacf6b5fe24890c2",
+        "bytes": 434093
+      },
+      "assets/dagre-BM42HDAG-CE_zFIbm.js": {
+        "sha256": "d08cfdc8c7cba6979eb299790fa9c507d7c4df550173c68aaf5bba55482b2865",
+        "bytes": 11234
+      },
+      "assets/dagre-Bx709z4p.js": {
+        "sha256": "d124a44a0f0025e2fdd27974abd01ff3fe840ed97c0b22bc57aa0e3a87b37255",
+        "bytes": 36868
+      },
+      "assets/diagram-2AECGRRQ-C5fHvVQw.js": {
+        "sha256": "752f8ba68010dd3da6694d796089939f024ddd1abeb25dac3d07efcbf0cffca1",
+        "bytes": 5760
+      },
+      "assets/diagram-5GNKFQAL-DStXWR5w.js": {
+        "sha256": "45f80836edca995d8daba0d71386612c485a0f1b97ee86d502f362f0f9e3a37d",
+        "bytes": 2779
+      },
+      "assets/diagram-KO2AKTUF-BEdSJKRk.js": {
+        "sha256": "b137fc02e991a576cb662200e049f7a1e229756559ffa5f74e6cde58e8cbccf9",
+        "bytes": 10624
+      },
+      "assets/diagram-LMA3HP47-v0U3d-aM.js": {
+        "sha256": "fe482a519180840e5f44eaf6440cd15955dc73cced203da557b5b522c356aeb6",
+        "bytes": 4231
+      },
+      "assets/diagram-OG6HWLK6-DXCYi9Eu.js": {
+        "sha256": "3065639a008c866be3b9e2da1e6e3e58604c933a67ee5cf32fd5cb6d757033a1",
+        "bytes": 15438
+      },
+      "assets/dist-Beqw4fXJ.js": {
+        "sha256": "55a911a2ec5684a3e0a690e39a04b37d1f9d903944aa78da2fcce990e680c2da",
+        "bytes": 2160
+      },
+      "assets/erDiagram-TEJ5UH35-Bw95VNF6.js": {
+        "sha256": "d28a420cddffc252013ad7c53cf1637cb3619cae3dd138c92da19144267e08d5",
+        "bytes": 26768
+      },
+      "assets/eventmodeling-FCH6USID-2F5gwpjH.js": {
+        "sha256": "07e6cbaaafe58ab6b3a630d90b62f684414cad2437329916f730424b1311fc0a",
+        "bytes": 132
+      },
+      "assets/flowDiagram-I6XJVG4X-CQp1jt66.js": {
+        "sha256": "74cd2478b60de9e4cc762e787a579188710568eecb88dc8b80b055b488b3bf58",
+        "bytes": 60143
+      },
+      "assets/ganttDiagram-6RSMTGT7-nrnOdRo1.js": {
+        "sha256": "3b4ffba38fb6c3faad3ac1bc3ae810e6b39a76d143fd46e58b7192cf5b0af405",
+        "bytes": 54469
+      },
+      "assets/gitGraph-WXDBUCRP-qkCa_mTh.js": {
+        "sha256": "98821a7ee1c16d37ae3009b143de1172c76202c2cc4017fda9eff2d885de60b2",
+        "bytes": 127
+      },
+      "assets/gitGraphDiagram-PVQCEYII-BDm0amhk.js": {
+        "sha256": "a91f1d81f2005f5bde28d6084072756cff3d1768af1acbe273da85ac92a32fbd",
+        "bytes": 28977
+      },
+      "assets/graphlib-B8gBHxth.js": {
+        "sha256": "7471e984feeafeb92103bc55f971c5dedb17f28473d1fe11f739d9d249736fe8",
+        "bytes": 23907
+      },
+      "assets/index-BtZ-TMB1.css": {
+        "sha256": "2c9cc504833868c4c2c8990592fb7607d0902b41a3ebc001aee44d8eb85b7cfa",
+        "bytes": 189252
+      },
+      "assets/index-CCDYVct8.js": {
+        "sha256": "30c862d23f2cbcaa7d1f508863bcd0401d6affe275ecf0fcd59cd23f43757dcd",
+        "bytes": 3857266
+      },
+      "assets/info-J43DQDTF---7BOnfc.js": {
+        "sha256": "76cbe7dd741040b3b0ce06901cb238396408c0c6ee31f0a4bc2332346080df73",
+        "bytes": 123
+      },
+      "assets/infoDiagram-5YYISTIA-CJD9zfik.js": {
+        "sha256": "c164f7c3c4e121e917b939aaa5b2368d0871bba283625625cf3b6b8d7279efc9",
+        "bytes": 607
+      },
+      "assets/ishikawaDiagram-YF4QCWOH--ruibBVv.js": {
+        "sha256": "df3e864ed078f8b404996d4d9531c85c96da5c421304af3379149d4cb75f2a63",
+        "bytes": 17301
+      },
+      "assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": {
+        "sha256": "102b55f6145215a8d4fe5d511b0ff25f1a68b6ff4c37af15e21a4cc6fdc7ed3b",
+        "bytes": 23162
+      },
+      "assets/kanban-definition-UN3LZRKU-BYOJsdl_.js": {
+        "sha256": "44f82718a2b2f1eaf64fe32b0b302cad81a77aea75fb2ba7a72949620740a91b",
+        "bytes": 20178
+      },
+      "assets/katex-B11obVnJ.js": {
+        "sha256": "1f39dfcbb8d924fe80c1251bf3814f0e230327fd47487b0de5efc3fdd95c16ba",
+        "bytes": 257181
+      },
+      "assets/line-CIOEpePV.js": {
+        "sha256": "72217640cbac3787de80b8f5c0f3c5c0cef370ae7993bfd8ed1b2964f2284037",
+        "bytes": 957
+      },
+      "assets/logo-dark-tDHaTGaZ.png": {
+        "sha256": "28826a08f65ea8f119d99ffe8305cac4b3997de66d4f4a0c4cb12c8a174c6307",
+        "bytes": 436329
+      },
+      "assets/logo-light-D2cCA_Xz.png": {
+        "sha256": "53e267322b2034577afb041d982573c72df1c1c6f2e57e4e20c756da4bda1a79",
+        "bytes": 308992
+      },
+      "assets/mermaid-parser.core-C3RO1Szj.js": {
+        "sha256": "301bc6ca96a7583f4c30939ff0621ab3db419285abc6fe9fc460856dfacc5cc4",
+        "bytes": 10635
+      },
+      "assets/mermaid-preview.generated-Con7KBO_.js": {
+        "sha256": "85c1d7c88cce4a8368b6291143bc3cc35dd69a2dfba31b62f96a1c2563fab4bf",
+        "bytes": 3139856
+      },
+      "assets/mindmap-definition-RKZ34NQL-DHkMSOMH.js": {
+        "sha256": "e28f5bfd3ab039f0287a3509c06a64cd6f34e0301808220d258efd77dfe5256b",
+        "bytes": 22620
+      },
+      "assets/oktolabs-icon-CTo2UV0H.svg": {
+        "sha256": "43604e942f117fc6c6f02ca3063af5bccf8d59b90095eab1cbf7149ba60fe820",
+        "bytes": 41677
+      },
+      "assets/packet-YPE3B663-DaPSNRUd.js": {
+        "sha256": "ae1a95692123d0484ad89684206793b297fbb3683a2b67b21eadc9e1495d70b7",
+        "bytes": 125
+      },
+      "assets/path-BWPyau1x.js": {
+        "sha256": "e3b0ca84b7bceaa14bd9d1e7edade835ead13c7e6fa81710e709d299c0784e86",
+        "bytes": 2314
+      },
+      "assets/pie-LRSECV5Y-D5Gwe1ow.js": {
+        "sha256": "761ae2543f4db94a495a6a651e0c256f2206a58ee3d0272d67e407fcebb919f8",
+        "bytes": 122
+      },
+      "assets/pieDiagram-4H26LBE5-B-YKQ-mR.js": {
+        "sha256": "e23a06bb7bc599ac0f0d3175b1d36632cef1622e7df9acf5cb8e1a2b5e141363",
+        "bytes": 5185
+      },
+      "assets/pulse-icon-DpkC5foU.svg": {
+        "sha256": "b3f34de019c849faf8ac09ae5836486f82c1d97704f8fd63e1d6606e85f22ae4",
+        "bytes": 620
+      },
+      "assets/quadrantDiagram-W4KKPZXB-DEB3UlQY.js": {
+        "sha256": "b3d36dccfdaccb110b4334cc1bf26118a0b7f2753a3a5f2ca5c38245802ee82c",
+        "bytes": 33516
+      },
+      "assets/radar-GUYGQ44K-DU9f2ZHP.js": {
+        "sha256": "5a163379e9757a65a1a01872dde45a9e431ef7b980823150bf050bfcd953d342",
+        "bytes": 124
+      },
+      "assets/requirementDiagram-4Y6WPE33-DC-NY9Nv.js": {
+        "sha256": "82602d409b513d54ec66b6386c70572a89e2bf340d8c1f039ae439a982374ba9",
+        "bytes": 30914
+      },
+      "assets/rough.esm-CSKSodPl.js": {
+        "sha256": "447fb203355631984196c1886d546c179beeb235230efefbe667080aab58d5e2",
+        "bytes": 27103
+      },
+      "assets/sankeyDiagram-5OEKKPKP-Bj_2qr-0.js": {
+        "sha256": "07807af82321bf17769f766953ea20009ca16fd763b7187afa82dfbbdeb63666",
+        "bytes": 22780
+      },
+      "assets/sequenceDiagram-3UESZ5HK-D8kvOpwy.js": {
+        "sha256": "55e57ee8e002bbc9b0a1d434ed51b8ebb80ad18fa0305489b4a597b4089671c5",
+        "bytes": 115728
+      },
+      "assets/src-BKR-Ap-5.js": {
+        "sha256": "1cda5c6f9eea0569bf05820224ebe375257f2421fc583befb2095615ca6f6848",
+        "bytes": 56637
+      },
+      "assets/stateDiagram-AJRCARHV-BDVN1cRD.js": {
+        "sha256": "37654b3c5ebe086aa4fb1af7df284cab96535dee7ccf75aa0fdc154c5aa35be3",
+        "bytes": 10480
+      },
+      "assets/stateDiagram-v2-BHNVJYJU-BiTvr1vG.js": {
+        "sha256": "35fc39d459b08bdf97ee60e62afe9953a0f076c86188630e194d3c6c1d96c2c6",
+        "bytes": 626
+      },
+      "assets/timeline-definition-PNZ67QCA-Cf2d6JDs.js": {
+        "sha256": "6587f0b6096f5af5c360ba37b225122e11bc8c0b93b37a64fc67f9afad216f41",
+        "bytes": 30374
+      },
+      "assets/treemap-LRROVOQU-D5ZItA_2.js": {
+        "sha256": "50bc3ee74ba71f33706835f397ae97f5003c4e8222ff5cd1146398920cf306f1",
+        "bytes": 126
+      },
+      "assets/treeView-BLDUP644-CdQGG7Jz.js": {
+        "sha256": "b183e981e09c54113e8d8331bf9114e71f9b872c2d9a909bcfeb075697adc7fc",
+        "bytes": 127
+      },
+      "assets/vennDiagram-CIIHVFJN-Cytp_mj7.js": {
+        "sha256": "33970d665951db41ddbc2aa73e0a5724a51ccb09e26e209524a9e6545ce79c37",
+        "bytes": 40619
+      },
+      "assets/wardley-L42UT6IY-g8ecCPEa.js": {
+        "sha256": "d05bbe179f168e3077d2e25cab0bdf17271038e90e2e37d44252daba91120151",
+        "bytes": 126
+      },
+      "assets/wardleyDiagram-YWT4CUSO-CBKiziJw.js": {
+        "sha256": "25f344a654550c20d2d7c92352a64cbd06709fb0ca78d13f4fc482cba613896f",
+        "bytes": 25173
+      },
+      "assets/xychartDiagram-2RQKCTM6-uMLXYejL.js": {
+        "sha256": "53a0421675fd5ba9e151cbb584be0e6870e453c8adadc4adea8f2b4af8cf4d85",
+        "bytes": 38686
+      },
+      "index.html": {
+        "sha256": "1603265e99b7922042329336079dfbe3f3155e429c87da146ab1f52e9cca3404",
+        "bytes": 2153
+      }
+    }
+  },
+  "module_counts": {
+    "loaded": {
+      "community": 378,
+      "lite": 374,
+      "common": 370
+    },
+    "assigned_to_output_chunks": {
+      "community": 377,
+      "lite": 373,
+      "common": 369
+    },
+    "positive_rendered_length": {
+      "community": 354,
+      "lite": 351,
+      "common": 347
+    }
+  },
+  "common_chunk_modules": [
+    "frontend/src/App.tsx",
+    "frontend/src/adapters/auth/index.ts",
+    "frontend/src/adapters/auth/local.ts",
+    "frontend/src/adapters/index.ts",
+    "frontend/src/adapters/portal/standalone.ts",
+    "frontend/src/assets/logo-dark.png",
+    "frontend/src/assets/logo-light.png",
+    "frontend/src/assets/okto-grafx-icon.svg",
+    "frontend/src/assets/oktolabs-icon.svg",
+    "frontend/src/assets/pulse-icon.svg",
+    "frontend/src/assets/pulse-wordmark-light.svg",
+    "frontend/src/assets/pulse-wordmark.svg",
+    "frontend/src/components/analytics/AnalyticsPage.tsx",
+    "frontend/src/components/analytics/BoardDashboard.tsx",
+    "frontend/src/components/analytics/Breadcrumb.tsx",
+    "frontend/src/components/analytics/BugClustersView.tsx",
+    "frontend/src/components/analytics/CanonicalCoverageFullView.tsx",
+    "frontend/src/components/analytics/CanonicalCoveragePanel.tsx",
+    "frontend/src/components/analytics/CanonicalCoverageRoute.tsx",
+    "frontend/src/components/analytics/DateFilter.tsx",
+    "frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx",
+    "frontend/src/components/analytics/EntityDetail.tsx",
+    "frontend/src/components/analytics/FlowHealthFullView.tsx",
+    "frontend/src/components/analytics/FlowHealthPanel.tsx",
+    "frontend/src/components/analytics/FlowHealthSettingsPage.tsx",
+    "frontend/src/components/analytics/FlowHealthSummary.tsx",
+    "frontend/src/components/analytics/KgEffectivenessFullView.tsx",
+    "frontend/src/components/analytics/KgEffectivenessPanel.tsx",
+    "frontend/src/components/analytics/OverviewDashboard.tsx",
+    "frontend/src/components/analytics/analyticsCanonicalTypes.ts",
+    "frontend/src/components/analytics/canonicalCoverageQueryState.ts",
+    "frontend/src/components/analytics/deliveryIntelligenceQueryState.ts",
+    "frontend/src/components/analytics/driftIcon.ts",
+    "frontend/src/components/analytics/flowHealthMetrics.ts",
+    "frontend/src/components/analytics/flowHealthQueryState.ts",
+    "frontend/src/components/analytics/index.ts",
+    "frontend/src/components/analytics/kgEffectivenessPagination.ts",
+    "frontend/src/components/architecture/ArchitectureBoundariesEditor.tsx",
+    "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx",
+    "frontend/src/components/architecture/ArchitectureTab.tsx",
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx",
+    "frontend/src/components/architecture/architectureVisualRegistry.ts",
+    "frontend/src/components/architecture/index.ts",
+    "frontend/src/components/banners/EvidenceGateSkipBanner.tsx",
+    "frontend/src/components/board/BoardSettingsForm.tsx",
+    "frontend/src/components/board/BoardStageContent.tsx",
+    "frontend/src/components/board/ChecklistBindingSettings.tsx",
+    "frontend/src/components/board/ChecklistModeSelector.tsx",
+    "frontend/src/components/board/DefaultBoardConfigPanel.tsx",
+    "frontend/src/components/board/DesignSystemPanel.tsx",
+    "frontend/src/components/board/codeTraceabilitySettings.ts",
+    "frontend/src/components/board/deliveryGateSettings.ts",
+    "frontend/src/components/board/refinementAmbiguitySettings.ts",
+    "frontend/src/components/board/reviewerSeparationSettings.ts",
+    "frontend/src/components/cards/ImpactEvidenceEditor.tsx",
+    "frontend/src/components/cards/impactEvidenceModel.ts",
+    "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx",
+    "frontend/src/components/code-traceability/CardLedgerPanel.tsx",
+    "frontend/src/components/code-traceability/CodeEvidencePanel.tsx",
+    "frontend/src/components/code-traceability/DeliveryEvidencePanel.tsx",
+    "frontend/src/components/code-traceability/DeliveryExceptionDetails.tsx",
+    "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx",
+    "frontend/src/components/code-traceability/DeliveryReadinessPanel.tsx",
+    "frontend/src/components/code-traceability/DeliveryReadinessView.tsx",
+    "frontend/src/components/code-traceability/DeliverySelectionEditor.tsx",
+    "frontend/src/components/code-traceability/DeliverySummaryPanel.tsx",
+    "frontend/src/components/code-traceability/EvidenceMatrixPanel.tsx",
+    "frontend/src/components/code-traceability/HumanTaskSubmissionForm.tsx",
+    "frontend/src/components/code-traceability/ImplementationTargetsPanel.tsx",
+    "frontend/src/components/code-traceability/ReceiptDetailModal.tsx",
+    "frontend/src/components/code-traceability/SourceContextOverview.tsx",
+    "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx",
+    "frontend/src/components/code-traceability/TaskDeliveryDiagnosis.tsx",
+    "frontend/src/components/code-traceability/TaskDeliveryIssuesTable.tsx",
+    "frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx",
+    "frontend/src/components/code-traceability/TaskRequirementControl.tsx",
+    "frontend/src/components/code-traceability/TaskRequirementHistory.tsx",
+    "frontend/src/components/code-traceability/TraceabilityDisclosure.tsx",
+    "frontend/src/components/code-traceability/deliveryItemLabel.ts",
+    "frontend/src/components/code-traceability/deliveryPresentation.tsx",
+    "frontend/src/components/code-traceability/deliveryProgressHelp.ts",
+    "frontend/src/components/code-traceability/deliveryReportDraft.ts",
+    "frontend/src/components/code-traceability/deliverySummaryHelp.ts",
+    "frontend/src/components/code-traceability/index.ts",
+    "frontend/src/components/code-traceability/obligationPresentation.tsx",
+    "frontend/src/components/code-traceability/readinessDiagnostic.ts",
+    "frontend/src/components/code-traceability/readinessNavigation.ts",
+    "frontend/src/components/code-traceability/readinessTransport.ts",
+    "frontend/src/components/code-traceability/sourceContextPresentation.ts",
+    "frontend/src/components/code-traceability/taskDeliveryDiagnosisCopy.ts",
+    "frontend/src/components/code-traceability/taskRequirementHelp.ts",
+    "frontend/src/components/code-traceability/taskRequirementLabels.ts",
+    "frontend/src/components/code-traceability/traceabilityCurrentness.ts",
+    "frontend/src/components/code-traceability/useBoardDeliveryReadiness.ts",
+    "frontend/src/components/code-traceability/useCodeTraceabilityAuthority.ts",
+    "frontend/src/components/code-traceability/useDeliveryReadiness.ts",
+    "frontend/src/components/code-traceability/useNativeReadinessNavigation.ts",
+    "frontend/src/components/code-traceability/useTaskDelivery.ts",
+    "frontend/src/components/export/EntityExportButton.tsx",
+    "frontend/src/components/export/EntityExportDialog.tsx",
+    "frontend/src/components/export/index.ts",
+    "frontend/src/components/guided-help/GuidedHelpPopover.tsx",
+    "frontend/src/components/guided-help/GuidedHelpProvider.tsx",
+    "frontend/src/components/guided-help/index.ts",
+    "frontend/src/components/guided-help/positioning.ts",
+    "frontend/src/components/guided-help/registry.ts",
+    "frontend/src/components/guided-help/storage.ts",
+    "frontend/src/components/guided-help/telemetry.ts",
+    "frontend/src/components/guidelines/GuidelineImpactDialog.tsx",
+    "frontend/src/components/guidelines/GuidelinePolicyTransfer.tsx",
+    "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx",
+    "frontend/src/components/guidelines/GuidelinesPanel.tsx",
+    "frontend/src/components/guidelines/defaultGuidelineRefs.ts",
+    "frontend/src/components/guidelines/guidelineEditorShared.ts",
+    "frontend/src/components/guidelines/guidelineImpactModel.ts",
+    "frontend/src/components/guidelines/index.ts",
+    "frontend/src/components/guidelines/semanticMetricEditorModel.ts",
+    "frontend/src/components/help/ContextualHelpLink.tsx",
+    "frontend/src/components/help/HelpPanel.tsx",
+    "frontend/src/components/help/contextualHelp.ts",
+    "frontend/src/components/help/index.ts",
+    "frontend/src/components/ideations/CreateIdeationModal.tsx",
+    "frontend/src/components/ideations/IdeationModal.tsx",
+    "frontend/src/components/ideations/IdeationReferencesPanel.tsx",
+    "frontend/src/components/ideations/IdeationsPanel.tsx",
+    "frontend/src/components/ideations/index.ts",
+    "frontend/src/components/kanban/CardKnowledgeTab.tsx",
+    "frontend/src/components/kanban/CardModal.tsx",
+    "frontend/src/components/kanban/CardResourcesPanel.tsx",
+    "frontend/src/components/kanban/CardScenarioReferenceNotice.tsx",
+    "frontend/src/components/kanban/CreateCardModal.tsx",
+    "frontend/src/components/kanban/KanbanBoard.tsx",
+    "frontend/src/components/kanban/KanbanCard.tsx",
+    "frontend/src/components/kanban/KanbanColumn.tsx",
+    "frontend/src/components/kanban/KanbanColumnPage.tsx",
+    "frontend/src/components/kanban/LearningCapturePanel.tsx",
+    "frontend/src/components/kanban/LearningCaptureSelector.tsx",
+    "frontend/src/components/kanban/LearningIntentSelector.tsx",
+    "frontend/src/components/kanban/LearningSubmissionEditor.tsx",
+    "frontend/src/components/kanban/PathBRemediationPanel.tsx",
+    "frontend/src/components/kanban/cardSemanticAnchors.ts",
+    "frontend/src/components/kanban/index.ts",
+    "frontend/src/components/kanban/kanbanDnd.ts",
+    "frontend/src/components/knowledge/AuditLogView.tsx",
+    "frontend/src/components/knowledge/CandidateDecisionPanel.tsx",
+    "frontend/src/components/knowledge/CognitiveActionCenterView.tsx",
+    "frontend/src/components/knowledge/CognitivePendingBadge.tsx",
+    "frontend/src/components/knowledge/EmptyState.tsx",
+    "frontend/src/components/knowledge/GlobalKGActivityIndicator.tsx",
+    "frontend/src/components/knowledge/GlobalSearchView.tsx",
+    "frontend/src/components/knowledge/GraphCanvas.tsx",
+    "frontend/src/components/knowledge/GraphControlsPanel.tsx",
+    "frontend/src/components/knowledge/KGHealthCognitivePendingPanel.tsx",
+    "frontend/src/components/knowledge/KGHealthOverview.tsx",
+    "frontend/src/components/knowledge/KGHealthView.tsx",
+    "frontend/src/components/knowledge/KGHelpContent.tsx",
+    "frontend/src/components/knowledge/KGHelpModal.tsx",
+    "frontend/src/components/knowledge/KGQueueProgressToast.tsx",
+    "frontend/src/components/knowledge/KGRefreshButton.tsx",
+    "frontend/src/components/knowledge/KGSyncIndicator.tsx",
+    "frontend/src/components/knowledge/KnowledgeGraphPage.tsx",
+    "frontend/src/components/knowledge/NodeDetailModal.tsx",
+    "frontend/src/components/knowledge/NodeDetailPanel.tsx",
+    "frontend/src/components/knowledge/NodePreviewPanel.tsx",
+    "frontend/src/components/knowledge/NodeSourceLink.tsx",
+    "frontend/src/components/knowledge/NodeTooltip.tsx",
+    "frontend/src/components/knowledge/PrivacyView.tsx",
+    "frontend/src/components/knowledge/ReadinessHelp.tsx",
+    "frontend/src/components/knowledge/RelevanceBadge.tsx",
+    "frontend/src/components/knowledge/RelevanceHistogram.tsx",
+    "frontend/src/components/knowledge/graph/SigmaMiniMap.tsx",
+    "frontend/src/components/knowledge/index.ts",
+    "frontend/src/components/layout/AgentsModal.tsx",
+    "frontend/src/components/layout/CreateBoardModal.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/layout/MetricsSettingsPanel.tsx",
+    "frontend/src/components/layout/ShareBoardModal.tsx",
+    "frontend/src/components/layout/Sidebar.tsx",
+    "frontend/src/components/layout/index.ts",
+    "frontend/src/components/modals/ModalStackRenderer.tsx",
+    "frontend/src/components/onboarding/AssistantBindingSlide.tsx",
+    "frontend/src/components/onboarding/OnboardingModal.tsx",
+    "frontend/src/components/onboarding/QuickStartSlide.tsx",
+    "frontend/src/components/onboarding/StartIdeationSlide.tsx",
+    "frontend/src/components/onboarding/TermsAcceptanceModal.tsx",
+    "frontend/src/components/onboarding/WelcomeSlide.tsx",
+    "frontend/src/components/onboarding/onboardingStorage.ts",
+    "frontend/src/components/permissions/permissionLayers.ts",
+    "frontend/src/components/policy-compliance/ActionablePinpoint.tsx",
+    "frontend/src/components/policy-compliance/PolicyCompliancePanel.tsx",
+    "frontend/src/components/policy-compliance/PolicyWaiverDialogs.tsx",
+    "frontend/src/components/policy-compliance/PolicyWaiverPanel.tsx",
+    "frontend/src/components/policy-compliance/index.ts",
+    "frontend/src/components/policy-compliance/policyLifecycleSnapshot.ts",
+    "frontend/src/components/policy-compliance/policyTransitionPreviewModel.ts",
+    "frontend/src/components/policy-compliance/policyUiModel.ts",
+    "frontend/src/components/policy-compliance/policyWaiverModel.ts",
+    "frontend/src/components/policy-compliance/sealedExcerpt.ts",
+    "frontend/src/components/policy-compliance/semanticPolicyModel.ts",
+    "frontend/src/components/policy-compliance/usePolicyTransitionAuthority.ts",
+    "frontend/src/components/quality/QualityGatePreview.tsx",
+    "frontend/src/components/quality/QualityPanel.tsx",
+    "frontend/src/components/quality/QualitySummaryBadges.tsx",
+    "frontend/src/components/quality/index.ts",
+    "frontend/src/components/refinements/CreateRefinementModal.tsx",
+    "frontend/src/components/refinements/RefinementModal.tsx",
+    "frontend/src/components/refinements/RefinementReferencesPanel.tsx",
+    "frontend/src/components/refinements/RefinementResourcesPanel.tsx",
+    "frontend/src/components/refinements/RefinementsPanel.tsx",
+    "frontend/src/components/refinements/ResearchDecisionPanel.tsx",
+    "frontend/src/components/refinements/index.ts",
+    "frontend/src/components/resources/KnowledgeWorkspace.tsx",
+    "frontend/src/components/resources/ResourceGateDisclosure.tsx",
+    "frontend/src/components/resources/ResourceGateSummary.tsx",
+    "frontend/src/components/shared/AccessiblePaginator.tsx",
+    "frontend/src/components/shared/AccessibleTabs.tsx",
+    "frontend/src/components/shared/ActivityHistoryList.tsx",
+    "frontend/src/components/shared/ActivityLogList.tsx",
+    "frontend/src/components/shared/AmbiguityGateSkipToggle.tsx",
+    "frontend/src/components/shared/CancellationPanel.tsx",
+    "frontend/src/components/shared/CancellationReasonDialog.tsx",
+    "frontend/src/components/shared/ChoiceOptionContent.tsx",
+    "frontend/src/components/shared/ChoiceQuestionHelp.tsx",
+    "frontend/src/components/shared/CollapsibleEvidenceSection.tsx",
+    "frontend/src/components/shared/ContextSelector.tsx",
+    "frontend/src/components/shared/CursorCollectionControls.tsx",
+    "frontend/src/components/shared/DerivationPendingBadge.tsx",
+    "frontend/src/components/shared/EditableField.tsx",
+    "frontend/src/components/shared/GrafxBranding.tsx",
+    "frontend/src/components/shared/HierarchicalList.tsx",
+    "frontend/src/components/shared/HorizontalOverflowNav.tsx",
+    "frontend/src/components/shared/ImportExportButtons.tsx",
+    "frontend/src/components/shared/KnowledgePropagationSelector.tsx",
+    "frontend/src/components/shared/MarkdownContent.tsx",
+    "frontend/src/components/shared/MentionInput.tsx",
+    "frontend/src/components/shared/MetricScoreRing.tsx",
+    "frontend/src/components/shared/MissingLinkNotice.tsx",
+    "frontend/src/components/shared/PulseErrorMessage.tsx",
+    "frontend/src/components/shared/PulseLoader.tsx",
+    "frontend/src/components/shared/PulseToaster.tsx",
+    "frontend/src/components/shared/QABadge.tsx",
+    "frontend/src/components/shared/SearchInput.tsx",
+    "frontend/src/components/shared/ViewModeToggle.tsx",
+    "frontend/src/components/shared/knowledgePropagationCandidates.ts",
+    "frontend/src/components/shared/knowledgePropagationChoice.ts",
+    "frontend/src/components/shared/pagination.ts",
+    "frontend/src/components/shared/useNativeReferenceFocus.ts",
+    "frontend/src/components/specs/ArchitectureClassificationAuthoring.tsx",
+    "frontend/src/components/specs/ArchitectureClassificationsPanel.tsx",
+    "frontend/src/components/specs/ArchitectureContractContent.tsx",
+    "frontend/src/components/specs/ContractsTab.tsx",
+    "frontend/src/components/specs/CreateSpecModal.tsx",
+    "frontend/src/components/specs/CriterionVerificationPanel.tsx",
+    "frontend/src/components/specs/DecisionImpactPanel.tsx",
+    "frontend/src/components/specs/DecisionReviewSection.tsx",
+    "frontend/src/components/specs/DecisionVerificationEditor.tsx",
+    "frontend/src/components/specs/DecisionsTab.tsx",
+    "frontend/src/components/specs/EvidenceBadge.tsx",
+    "frontend/src/components/specs/IntegrationRequirementsTab.tsx",
+    "frontend/src/components/specs/KGValidationTab.tsx",
+    "frontend/src/components/specs/MockupsTab.tsx",
+    "frontend/src/components/specs/ObservabilityRequirementsTab.tsx",
+    "frontend/src/components/specs/ProjectStructureTab.tsx",
+    "frontend/src/components/specs/RequirementVerificationPanel.tsx",
+    "frontend/src/components/specs/RulesTab.tsx",
+    "frontend/src/components/specs/ScenarioReceiptDetails.tsx",
+    "frontend/src/components/specs/ScenarioTypeBadge.tsx",
+    "frontend/src/components/specs/ScenarioVerificationMethodEditor.tsx",
+    "frontend/src/components/specs/SpecChecklistPanel.tsx",
+    "frontend/src/components/specs/SpecCollectionDraftNotice.tsx",
+    "frontend/src/components/specs/SpecCoveragePanel.tsx",
+    "frontend/src/components/specs/SpecDecompositionFields.tsx",
+    "frontend/src/components/specs/SpecDecompositionHistory.tsx",
+    "frontend/src/components/specs/SpecDecompositionPanel.tsx",
+    "frontend/src/components/specs/SpecDependenciesTab.tsx",
+    "frontend/src/components/specs/SpecEditionLabel.tsx",
+    "frontend/src/components/specs/SpecKnowledgeResources.tsx",
+    "frontend/src/components/specs/SpecModal.tsx",
+    "frontend/src/components/specs/SpecPlanningSummary.tsx",
+    "frontend/src/components/specs/SpecValidationHistoryPanel.tsx",
+    "frontend/src/components/specs/SpecValidationPanel.tsx",
+    "frontend/src/components/specs/SpecsPanel.tsx",
+    "frontend/src/components/specs/SubmitSpecValidationModal.tsx",
+    "frontend/src/components/specs/TechnicalRequirementsTab.tsx",
+    "frontend/src/components/specs/TestScenarioPolicyCompliance.tsx",
+    "frontend/src/components/specs/TextRequirementsTab.tsx",
+    "frontend/src/components/specs/ValidationErrorDisplay.tsx",
+    "frontend/src/components/specs/VerificationReportDetails.tsx",
+    "frontend/src/components/specs/VerificationReportSubmission.tsx",
+    "frontend/src/components/specs/acceptanceCriteriaCoverage.ts",
+    "frontend/src/components/specs/coverageHelp.ts",
+    "frontend/src/components/specs/criterionVerificationOptions.ts",
+    "frontend/src/components/specs/index.ts",
+    "frontend/src/components/specs/projectStructureModel.ts",
+    "frontend/src/components/specs/scenarioWriteGuard.ts",
+    "frontend/src/components/specs/specEntityErrors.ts",
+    "frontend/src/components/specs/specSemanticAnchors.ts",
+    "frontend/src/components/specs/useSpecCollectionEditor.ts",
+    "frontend/src/components/specs/validationHelp.ts",
+    "frontend/src/components/specs/verificationPresentation.ts",
+    "frontend/src/components/stories/StoriesPanel.tsx",
+    "frontend/src/components/stories/StoryModal.tsx",
+    "frontend/src/components/stories/index.ts",
+    "frontend/src/components/traceability/LineageGraphModal.tsx",
+    "frontend/src/components/traceability/LineagePathsPanel.tsx",
+    "frontend/src/components/traceability/index.ts",
+    "frontend/src/components/traceability/lineageGraphEvents.ts",
+    "frontend/src/components/traceability/lineageStatusStyle.ts",
+    "frontend/src/components/traceability/useMeasuredLineageNodes.ts",
+    "frontend/src/components/validation-cycle/ValidationCyclePrimitives.tsx",
+    "frontend/src/constants/kg.ts",
+    "frontend/src/constants/terms.ts",
+    "frontend/src/contexts/ApiContext.tsx",
+    "frontend/src/contexts/ModalStackContext.tsx",
+    "frontend/src/hooks/useBoardRuntimeActivation.ts",
+    "frontend/src/hooks/useCandidateDecisions.ts",
+    "frontend/src/hooks/useCognitivePendingBadges.ts",
+    "frontend/src/hooks/useDialogFocusTrap.ts",
+    "frontend/src/hooks/useEscapeToClose.ts",
+    "frontend/src/hooks/useKgLiveEvents.ts",
+    "frontend/src/hooks/useOpaqueCursorCollection.ts",
+    "frontend/src/hooks/useOpaqueCursorPager.ts",
+    "frontend/src/hooks/usePermissions.ts",
+    "frontend/src/hooks/usePersistedPagination.ts",
+    "frontend/src/hooks/useTermsAcceptance.ts",
+    "frontend/src/hooks/useTheme.ts",
+    "frontend/src/hooks/useViewMode.ts",
+    "frontend/src/hooks/useWorkspaceRevisions.ts",
+    "frontend/src/hooks/workspaceRevisionWatch.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/authFetch.ts",
+    "frontend/src/lib/entity-export/renderHtml.ts",
+    "frontend/src/lib/entity-export/renderMarkdown.ts",
+    "frontend/src/lib/entity-export/reportDocument.ts",
+    "frontend/src/lib/entity-export/security.ts",
+    "frontend/src/lib/getErrorMessage.ts",
+    "frontend/src/lib/qaAnswerSubmit.ts",
+    "frontend/src/lib/readinessEvents.ts",
+    "frontend/src/lib/readinessMode.ts",
+    "frontend/src/lib/sanitizePreview.ts",
+    "frontend/src/lib/toastError.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/services/api.ts",
+    "frontend/src/services/board-settings-api.ts",
+    "frontend/src/services/candidate-decisions-api.ts",
+    "frontend/src/services/cognitive-readiness-api.ts",
+    "frontend/src/services/discovery-api.ts",
+    "frontend/src/services/effectiveResources.ts",
+    "frontend/src/services/entity-export-api.ts",
+    "frontend/src/services/import-export-api.ts",
+    "frontend/src/services/kg-api.ts",
+    "frontend/src/services/kg-cognitive-pending-telemetry.ts",
+    "frontend/src/services/kg-health-api.ts",
+    "frontend/src/services/learning-capture-api.ts",
+    "frontend/src/services/metrics-api.ts",
+    "frontend/src/services/permissions-api.ts",
+    "frontend/src/services/policy-compliance-telemetry.ts",
+    "frontend/src/services/policy-governance-api.ts",
+    "frontend/src/services/research-decisions-api.ts",
+    "frontend/src/services/terms-acceptance-api.ts",
+    "frontend/src/services/validation-workspace-telemetry.ts",
+    "frontend/src/store/dashboard.ts",
+    "frontend/src/types/cognitive-readiness.ts",
+    "frontend/src/types/delivery-readiness.ts",
+    "frontend/src/types/delivery-summary.ts",
+    "frontend/src/types/index.ts",
+    "frontend/src/types/knowledge-graph.ts",
+    "frontend/src/types/research-decisions.ts",
+    "frontend/src/types/task-delivery.ts"
+  ],
+  "preset_modules_excluded_from_lite_build": {
+    "authority": "R04",
+    "reason": "The preset management and agent permission editors are excluded from the Lite production import graph.",
+    "boundary_importers_in_matrix": [
+      "files:community:frontend/src/components/layout/AgentsModal.tsx",
+      "files:community:frontend/src/components/layout/Header.tsx"
+    ],
+    "community_importers": {
+      "frontend/src/components/permissions/PermissionDiffView.tsx": [
+        "frontend/src/components/permissions/index.ts"
+      ],
+      "frontend/src/components/permissions/PermissionFlagsEditor.tsx": [
+        "frontend/src/components/permissions/PermissionDiffView.tsx",
+        "frontend/src/components/permissions/PresetEditorModal.tsx",
+        "frontend/src/components/permissions/PresetListModal.tsx",
+        "frontend/src/components/permissions/index.ts",
+        "frontend/src/components/permissions/presetResolution.ts"
+      ],
+      "frontend/src/components/permissions/PresetEditorModal.tsx": [
+        "frontend/src/components/permissions/PresetListModal.tsx",
+        "frontend/src/components/permissions/index.ts"
+      ],
+      "frontend/src/components/permissions/PresetLineageInfo.tsx": [
+        "frontend/src/components/permissions/PresetEditorModal.tsx",
+        "frontend/src/components/permissions/PresetListModal.tsx",
+        "frontend/src/components/permissions/index.ts"
+      ],
+      "frontend/src/components/permissions/PresetListModal.tsx": [
+        "frontend/src/components/permissions/index.ts"
+      ],
+      "frontend/src/components/permissions/index.ts": [
+        "frontend/src/components/layout/AgentsModal.tsx",
+        "frontend/src/components/layout/Header.tsx"
+      ],
+      "frontend/src/components/permissions/permissionLabels.ts": [
+        "frontend/src/components/permissions/PermissionDiffView.tsx",
+        "frontend/src/components/permissions/PermissionFlagsEditor.tsx",
+        "frontend/src/components/permissions/PresetListModal.tsx",
+        "frontend/src/components/permissions/index.ts"
+      ],
+      "frontend/src/components/permissions/presetResolution.ts": [
+        "frontend/src/components/permissions/PresetEditorModal.tsx",
+        "frontend/src/components/permissions/PresetLineageInfo.tsx",
+        "frontend/src/components/permissions/PresetListModal.tsx",
+        "frontend/src/components/permissions/index.ts"
+      ]
+    },
+    "source_blobs_preserved": {
+      "frontend/src/components/permissions/PermissionDiffView.tsx": "230c51c82057980721ab96c6fe219f67a7e3c9cd",
+      "frontend/src/components/permissions/PermissionFlagsEditor.tsx": "f4fe572f219434f0fc61afddc7a8d666d5275003",
+      "frontend/src/components/permissions/PresetEditorModal.tsx": "e8a9af3fc1da4f094dcdb8e379de3e25b33d15d5",
+      "frontend/src/components/permissions/PresetLineageInfo.tsx": "45749d7250c087a5386e836857487bc80455f682",
+      "frontend/src/components/permissions/PresetListModal.tsx": "71c60a879f26b9252f591ec4fdf02a279a9dffb6",
+      "frontend/src/components/permissions/index.ts": "1682a6199823502c4977118bb43145edeebf47bd",
+      "frontend/src/components/permissions/permissionLabels.ts": "b9e54194707cbebc5e6ff8ba2be5053b7f9f7729",
+      "frontend/src/components/permissions/permissionLayers.ts": "726495b3f0003548f68650dc22a7cae9a3c7ce6e",
+      "frontend/src/components/permissions/presetResolution.ts": "da481a6b438229be61744c1f3cc14930bad541f5",
+      "frontend/src/hooks/usePermissions.ts": "963e024feafb00145a3e9b076396c579547f5bd8"
+    }
+  },
+  "community_only_rendered_exports_in_common_modules": {
+    "guideline_custom_metric_authoring": {
+      "authority": "A1-13",
+      "source_absence_records": [
+        "ui_components:community:frontend/src/components/guidelines/guidelineEditorShared.ts#GUIDELINE_ENTITY_TYPES:GUIDELINE_ENTITY_TYPES:3",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#canonicalSemanticMetrics:canonicalSemanticMetrics:188",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#newSemanticMetricDraft:newSemanticMetricDraft:75",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricDraftToInput:semanticMetricDraftToInput:107",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#semanticMetricToDraft:semanticMetricToDraft:90",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#suggestMetricCode:suggestMetricCode:60",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDraft:validateSemanticMetricDraft:125",
+        "ui_components:community:frontend/src/components/guidelines/semanticMetricEditorModel.ts#validateSemanticMetricDrafts:validateSemanticMetricDrafts:170"
+      ],
+      "exports": {
+        "frontend/src/components/guidelines/guidelineEditorShared.ts": [
+          "GUIDELINE_ENTITY_TYPES"
+        ],
+        "frontend/src/components/guidelines/semanticMetricEditorModel.ts": [
+          "canonicalSemanticMetrics",
+          "newSemanticMetricDraft",
+          "semanticMetricDraftToInput",
+          "semanticMetricToDraft",
+          "suggestMetricCode",
+          "validateSemanticMetricDraft",
+          "validateSemanticMetricDrafts"
+        ]
+      }
+    },
+    "permission_preset_deltas_and_ceilings": {
+      "authority": "R04",
+      "consumer_matrix_id": "files:community:frontend/src/components/layout/AgentsModal.tsx",
+      "module": "frontend/src/components/permissions/permissionLayers.ts",
+      "exports": [
+        "allPermissionsDenied",
+        "applyBoardCeiling",
+        "applyPermissionDelta",
+        "boardCeilingDelta",
+        "permissionDelta"
+      ],
+      "community_importers": [
+        "frontend/src/components/permissions/index.ts",
+        "frontend/src/hooks/usePermissions.ts"
+      ],
+      "lite_importers": [
+        "frontend/src/hooks/usePermissions.ts"
+      ],
+      "permission_hook_exports_in_both_builds": [
+        "hasEffectivePermission",
+        "hasPermissionWithState",
+        "refreshBoardPermissions",
+        "usePermissions"
+      ]
+    }
+  },
+  "lite_only_chunk_modules": {
+    "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx": {
+      "matrix_id": "files:lite:frontend/src/components/architecture/ArchitectureMermaidPreview.tsx",
+      "importers": [
+        "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"
+      ]
+    },
+    "frontend/src/components/architecture/mermaid-preview.generated.js": {
+      "matrix_id": "A1-10",
+      "importers": [
+        "frontend/src/components/architecture/ArchitectureMermaidPreview.tsx"
+      ],
+      "generated_sha256": "85c1d7c88cce4a8368b6291143bc3cc35dd69a2dfba31b62f96a1c2563fab4bf",
+      "generator_check_log_sha256": "8fa26293653d03076baa5a4a9292809c207394dc1df5075642751a215a2d6e49"
+    },
+    "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": {
+      "matrix_id": "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx",
+      "importers": [
+        "frontend/src/components/analytics/BoardDashboard.tsx",
+        "frontend/src/components/kanban/CardModal.tsx",
+        "frontend/src/components/specs/SpecCoveragePanel.tsx"
+      ]
+    },
+    "frontend/src/components/specs/specValidationAvailability.ts": {
+      "matrix_id": "files:community:frontend/src/components/specs/specValidationAvailability.ts",
+      "importers": [
+        "frontend/src/components/specs/SpecModal.tsx",
+        "frontend/src/components/specs/SpecValidationPanel.tsx"
+      ]
+    }
+  },
+  "focused_vitest": {
+    "files": 22,
+    "passed": 384,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "707ff63586332a180d3d1448c7dfa02e3c620e04e69bf4e71da06546a3084c98",
+    "files_passed": [
+      "src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+      "src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+      "src/components/guidelines/__tests__/GuidelinesPanel.defaults.test.tsx",
+      "src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+      "src/components/guidelines/__tests__/defaultGuidelineRefs.test.ts",
+      "src/components/guidelines/__tests__/guidelineImpactModel.test.ts",
+      "src/components/layout/AgentsModal.reveal-once.test.tsx",
+      "src/components/layout/Header.board-settings.test.tsx",
+      "src/components/permissions/PermissionDiffView.test.tsx",
+      "src/components/permissions/PermissionFlagsEditor.test.tsx",
+      "src/components/permissions/PresetEditorModal.lineage.test.tsx",
+      "src/components/permissions/PresetListModal.lineage.test.tsx",
+      "src/components/permissions/PresetListModal.permissions.test.tsx",
+      "src/components/permissions/permissionLabels.test.ts",
+      "src/components/permissions/permissionLayers.test.ts",
+      "src/components/permissions/presetResolution.test.ts",
+      "src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+      "src/components/specs/__tests__/SpecValidationPanel.test.tsx",
+      "src/hooks/__tests__/usePermissions.refresh.test.tsx",
+      "src/hooks/__tests__/usePermissions.ska.test.ts",
+      "src/hooks/__tests__/usePermissions.skb.test.ts",
+      "src/hooks/__tests__/usePermissions.stateful.test.ts"
+    ]
+  }
+}

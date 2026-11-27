@@ -5951,6 +5951,21 @@ A02, A03, A04 and A68 remain partial. The replay adds current artifact
 evidence to A92, which remains pending for the full functional audit.
 [Current release preservation replay](inventory/r5-current-release-preservation-replay.json).
 
+### Production bundle source modules
+
+The Vite comparison found 369 shared application modules between the
+pinned Community rebuild and the Lite wheel. The eight Community-only
+modules in this comparison belong to permission presets (R04) and retain
+their pinned source blobs. The matrix now has 30,615 entries. It links
+the module comparison to the relevant source files and authorized deltas.
+
+The final Lite outputs reproduced all 79 bundle assets in the installed
+wheel. The Community source rebuild reproduced 46 of 78 tagged assets
+by path and SHA-256. The 384 passing focused Vitest tests and the static
+module comparison add evidence for A02, A03, A04, A61, A68 and A92.
+The remaining functional checks keep the open acceptance statuses in place.
+[Bundle comparison and focused test evidence](inventory/r5-ui-bundle-module-verification.json).
+
 ### Guideline enforcement across Ideation evaluations
 
 The installed release replay started two Ideations with equivalent content

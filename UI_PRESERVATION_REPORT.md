@@ -949,3 +949,21 @@ passed the native Board, Knowledge Graph and visual cases on the installed
 wheel. The installed Delivery run preserved prior records and admitted
 one native proof association on a disposable copy.
 [Current frontend test and source reconciliation](inventory/r5-current-frontend-preservation.json).
+
+### Production bundle module comparison
+
+The pinned Community source rebuild assigned 377 application modules to
+production chunks. Lite assigned 373, including 369 of those modules.
+The eight dropped from the import graph belong to permission presets
+(R04). Their Git blobs match the tag. The two Community entry points into
+that code, Header and Agents, still ship in Lite. The comparison also
+accounts for eight custom Guideline metric authoring exports (A1-13) and
+five preset delta and ceiling exports (R04) in modules common to both builds.
+
+All 79 final Lite outputs match the installed wheel by path, size and
+SHA-256. The Community rebuild matched 46 of 78 outputs by path and hash
+against the tagged distribution. The Community module comparison therefore
+uses the pinned source rebuild. The focused Vitest run passed 384 tests
+across 22 files, including Header, Agents, permissions, Guidelines and
+Spec Validation.
+[Production bundle verification](inventory/r5-ui-bundle-module-verification.json).
