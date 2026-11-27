@@ -6788,8 +6788,11 @@ The 28 Python test files changed since frozen qualification ran 388
 standard cases. The selection included all 347 frozen cases and 41
 additional cases. Of these, 387 passed. The KG health case failed in the
 group run after reconciliation and again in isolation before
-reconciliation. A traced run saw a routed graph read refused and then
-passed both assertions. The regular regression result remains open.
+reconciliation. The routed trace recorded `graph_health_deadline_exceeded`
+on the global read before the next probe passed both assertions.
+A subsequent ordinary isolated run passed in both the pinned pair and
+the current source. The standard regression remains open because the
+outcome varied across runs.
 
 The installed Delivery replay used an existing disposable fixture. Both
 browser cases passed, preserved four prior records, and recorded one new

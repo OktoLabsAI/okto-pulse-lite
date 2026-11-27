@@ -647,6 +647,66 @@
           "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-recheck.exit",
           "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
         }
+      },
+      "route_deadline_followup": {
+        "pinned_provenance": {
+          "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-pinned-provenance.json",
+          "sha256": "e2b7173b2e2ad3b55cc3035fa25094defc4753dec09714ca8878b86ea17827ff"
+        },
+        "pinned": {
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-pinned.py",
+            "sha256": "ee09f8cde75b2a9e9d275d4b830a34f84ed10549dbd86bbe491c0b30485c3579"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-pinned.xml",
+            "sha256": "9bb42b6d4855930052e176dd3196d3ef261ac6b1b141c808974667483fb20865"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-pinned.log",
+            "sha256": "2b212e2a9a7b7071577018c8bda4f79c03c622e4d999efdd088b523ef657b69f"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-pinned.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "candidate": {
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-current-pair.py",
+            "sha256": "1fa72a4cebb279a3bf9cb977858675bde2693ec87a7107f6801e6868a56221c4"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-current-pair.xml",
+            "sha256": "9b7594cd1b4bed8dde8d88e263b02ba0b019c760204c0be14a14e7b8e8acc863"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-current-pair.log",
+            "sha256": "1777d957fa592d30eee6bf402b834856cc993c520f8892a3eff34fce8d45675f"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-current-pair.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        },
+        "routed_trace": {
+          "runner": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-route-detail.py",
+            "sha256": "8d438eb005a96de5fd3f26e3c2c45f255cd614a0816217a7e82e26c385b56359"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-route-detail.xml",
+            "sha256": "8d3714f407e9567b511b3320377ab66fbe4b85c4b6e14ba1120af0acfbe1e58e"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-route-detail.log",
+            "sha256": "0c930b25c4c2fb53ce4ac93e1d8955b5c813095bd83c5ba8eccfd22eae89aabb"
+          },
+          "terminal": {
+            "path": "D:/tmp/r5qa-5ff971bc/current-regression-c66d506a/kg-health-route-detail.exit",
+            "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+          }
+        }
       }
     }
   ],

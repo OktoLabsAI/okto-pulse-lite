@@ -949,6 +949,30 @@ def verify_changed_test_replay(root: Path, declarations: dict, entries: dict, *,
                 raise ValueError(f"The instrumented diagnostic differs for {case['node']}")
             for name in ("log", "runner"):
                 verify_file(root, diagnostic[name])
+            followup = case["route_deadline_followup"]
+            pinned = json.loads(verify_file(root, followup["pinned_provenance"]).read_bytes())
+            require_fields("Paired test tags", {name: value["commit"] for name, value in pinned.items()}, {
+                edition: baseline[1] for edition, baseline in BASELINES.items()
+            })
+            for edition, provenance in pinned.items():
+                for name, artifact in provenance["files"].items():
+                    pinned_bytes = git("show", f"{provenance['commit']}:{name}")
+                    local_bytes = Path(artifact["path"]).read_bytes().replace(b"\r\n", b"\n")
+                    if local_bytes != pinned_bytes or sha256(pinned_bytes).hexdigest() != artifact["sha256"]:
+                        raise ValueError(f"Pinned {edition} test input differs: {name}")
+            pinned_identity = junit_identity(case["node"].removeprefix("upstream/core/"))
+            for run, run_identity in (("pinned", pinned_identity), ("candidate", identity), ("routed_trace", identity)):
+                witness = followup[run]
+                if (observe_junit(verify_file(root, witness["junit"])) != {run_identity: ["passed"]}
+                        or verify_file(root, witness["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+                    raise ValueError(f"Paired KG follow-up differs for {run}")
+                verify_file(root, witness["runner"])
+                log = verify_file(root, witness["log"])
+                if run == "routed_trace" and not any(
+                    "KG_PROBE_EXCEPTION" in line and "'reason': 'graph_health_deadline_exceeded'" in line
+                    for line in log.read_text(encoding="utf-8-sig").splitlines()
+                ):
+                    raise ValueError("The routed graph deadline is missing from the diagnostic")
         frozen_cases = {
             junit_identity(case["node"])
             for edition in census["editions"].values()
