@@ -732,7 +732,7 @@
     },
     "frontend/src/components/specs/SpecPlanningSummary.tsx": {
       "baseline_blob": "6f1e86c8c7ec08ecd02a03a46627c0a24fb81851",
-      "candidate_blob": "b8395caf2e400eb886a304f61c07eaf048c08cf1",
+      "candidate_blob": "8f00b4d47ef6ff6c3b1e34a0772604f8e7008325",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#SpecValidationSummaryCard:SpecValidationSummaryCard:17": "489a65aafe7dac78cb2ed33ce93651da617f56157486c6f4dfea57ff53d0e073"
       }

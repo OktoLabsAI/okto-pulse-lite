@@ -967,3 +967,9 @@ uses the pinned source rebuild. The focused Vitest run passed 384 tests
 across 22 files, including Header, Agents, permissions, Guidelines and
 Spec Validation.
 [Production bundle verification](inventory/r5-ui-bundle-module-verification.json).
+
+The Spec planning panel now explains the origin of a disabled Task
+decomposition check in its existing disclosure. It distinguishes Board
+policy from an exception recorded for the Spec. The validation summary
+and panel tests passed against both explanations.
+[Task decomposition policy verification](inventory/r5-decomposition-policy-origin-verification.json).

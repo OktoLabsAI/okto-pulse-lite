@@ -5966,6 +5966,22 @@ module comparison add evidence for A02, A03, A04, A61, A68 and A92.
 The remaining functional checks keep the open acceptance statuses in place.
 [Bundle comparison and focused test evidence](inventory/r5-ui-bundle-module-verification.json).
 
+### Task decomposition policy origin
+
+The previous wheel discarded the legacy Board decomposition policy on
+an unrelated typed settings edit. On the Board-only fixture this brought
+back the approval requirement. The corrected wheel retained the stored
+policy and reported Off with the Board policy reason after the edit and
+restart. A Spec-only exception reported its own reason, the Board policy
+took precedence when both applied, and the control continued to require
+approval. Installed REST and `pulse_next` agreed in every case.
+
+The current wheel replay verified all 58 typed Board Settings paths after
+restart and served 79 verified frontend assets. The focused backend and
+frontend suites passed 149 and 42 tests. A16 still covers the remaining
+effective gate decisions, and A92 stays pending for the full functional audit.
+[Policy origin and installed replay](inventory/r5-decomposition-policy-origin-verification.json).
+
 ### Guideline enforcement across Ideation evaluations
 
 The installed release replay started two Ideations with equivalent content

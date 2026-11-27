@@ -2,8 +2,8 @@
   "total_inventory": 30615,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26093,
-    "MODIFY": 4519,
+    "KEEP": 26092,
+    "MODIFY": 4520,
     "REMOVE": 3
   },
   "surfaces": {
@@ -1756,7 +1756,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-spec-planning-authority-unavailable.json"
+        "inventory/r5-spec-planning-authority-unavailable.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit": {
@@ -9962,7 +9963,8 @@
     "architecture:core:src/okto_pulse/core/services/board_governance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/board_kg_analytics.py": {
@@ -10470,7 +10472,8 @@
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -34748,7 +34751,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SpecValidationHistoryPanel.tsx": {
@@ -35084,7 +35088,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
@@ -52702,7 +52707,8 @@
     "files:core:src/okto_pulse/core/services/board_governance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/board_kg_analytics.py": {
@@ -53213,7 +53219,8 @@
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/spec_readiness.py": {
@@ -55184,9 +55191,9 @@
       ]
     },
     "files:core:tests/test_cognitive_policy_preservation.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "files:core:tests/test_cognitive_projection.py": {
@@ -60197,7 +60204,8 @@
         "inventory/r5-lifecycle-declaration-review.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "files:core:tests/test_spec_projection_known_removals.py": {
@@ -62759,7 +62767,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx": {
@@ -70302,7 +70311,8 @@
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/spec_readiness.py#GovernedValidationEpisode.__post_init__": {
@@ -70873,7 +70883,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-native-gate-outcomes-verification.json",
-        "inventory/r5-public-gate-remediation-verification.json"
+        "inventory/r5-public-gate-remediation-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "gate_contract:spec_validation": {
@@ -179979,13 +179990,15 @@
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#SpecPlanningSummary:SpecPlanningSummary:61": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#SpecValidationSummaryCard:SpecValidationSummaryCard:17": {
@@ -180578,7 +180591,8 @@
     "ui_components:community:frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-spec-planning-resource-status-verification.json"
+        "inventory/r5-spec-planning-resource-status-verification.json",
+        "inventory/r5-decomposition-policy-origin-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx#<module>::1": {
