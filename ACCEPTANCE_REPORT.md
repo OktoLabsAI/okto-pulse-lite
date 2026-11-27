@@ -5604,6 +5604,28 @@ first Task. Restoring the switch returned the same blocker for the second
 Task, which stayed in progress. The disposable source database hash matched
 before and after the copy. A16 remains partial for the wider gate inventory.
 
+### Test Card coverage and delivery policy
+
+The installed replay used matching Test Cards on two disposable Boards.
+With Advisory delivery and Test coverage enabled, REST and MCP refused
+Done while the linked scenario was still unrun. Skipping Test coverage
+made the completion gate advisory. Changing delivery to Blocking restored
+the requirement and both transports refused Done again. The refusals
+left the Card unchanged.
+
+After restarting with Advisory delivery and the saved coverage bypass,
+REST and MCP completed separate Test Cards on the edited Board. Both
+scenarios remained unrun with zero completed validation. The control
+Board kept its original settings and still rejected Done. The preview
+and guide agreed on the Done edge and the scoped progress decision.
+The guide's three suggested actions stayed the same across those policy edits.
+The fixture prepared two disposable Specs in progress before testing
+Card admission. Twelve installed Python cases, three pinned Core cases
+and 43 frontend cases passed. A16 remains partial for the wider gate
+inventory.
+
+[Installed Test Card coverage verification](inventory/r5-test-card-coverage-policy-verification.json).
+
 ### Keyboard navigation in the installed Diagram Canvas
 
 Chromium opened a native Excalidraw import from Spec Resources on the

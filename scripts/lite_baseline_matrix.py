@@ -128,6 +128,7 @@ TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verific
 TRACEABILITY_PHASE_INVENTORY_EVIDENCE = "inventory/r5-code-traceability-phase-inventory.json"
 BOARD_QA_POLICY_EVIDENCE = "inventory/r5-board-qa-policy-verification.json"
 EVIDENCE_V2_CURRENTNESS = "inventory/r5-evidence-v2-currentness-verification.json"
+TEST_CARD_COVERAGE_POLICY_EVIDENCE = "inventory/r5-test-card-coverage-policy-verification.json"
 GATE_TEST_EVIDENCE = {
     "board_setting:allow_agent_self_answering": BOARD_QA_POLICY_EVIDENCE,
     "board_setting:reviewer_separation_mode": BOARD_QA_POLICY_EVIDENCE,
@@ -187,13 +188,14 @@ GATE_TEST_EVIDENCE = {
         )
     },
     "board_setting:skip_test_coverage_global": (
-        f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}"
+        f"{BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}; {SPEC_COVERAGE_EXCEPTION_EVIDENCE}; "
+        f"{TEST_CARD_COVERAGE_POLICY_EVIDENCE}"
     ),
     "board_setting:skip_code_evidence_coverage_global": BOARD_COVERAGE_OVERRIDE_EVIDENCE,
     "board_setting:design_system_gate_mode": "inventory/r5-design-system-gate-settings-verification.json",
     "board_setting:delivery_evidence_gate": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {DECLARED_SCENARIO_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {EVIDENCE_V2_CURRENTNESS}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {EVIDENCE_V2_CURRENTNESS}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}"
     ),
     "board_setting:require_task_validation": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}; "
@@ -222,7 +224,7 @@ GATE_TEST_EVIDENCE = {
         f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}; {SDLC_TRANSITION_CENSUS}"
     ),
     "gate_contract:human_control_required": NATIVE_GATE_OUTCOMES_EVIDENCE,
-    "gate_contract:test_card_completion": GATE_POLICY_VERIFICATION,
+    "gate_contract:test_card_completion": f"{GATE_POLICY_VERIFICATION}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}",
     "gate_contract:cognitive_readiness": COGNITIVE_CLOSEOUT_BOARD_EVIDENCE,
     "gate_contract:resource_gate": (
         f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}; {RESOURCE_COVERAGE_BOARD_EVIDENCE}"

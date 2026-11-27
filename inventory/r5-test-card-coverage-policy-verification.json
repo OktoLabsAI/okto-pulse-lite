@@ -1,0 +1,609 @@
+{
+  "source_commit": "7206f913d4e39e3b43cc470cf1a9219b911aeaa4",
+  "package": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "72911294c604beb03bd9be2cb32fb8401eec59fa0a137768ff6970712cfa27fe",
+    "wheel_sha256": "a4ea04f33973c143f341f21efb9f6f056d45f9fe40d0ff28e13e0e91b28b4bd1",
+    "installed_member_count": 1486
+  },
+  "scope": "Temporary Boards and Specs. Authoring and policy/transition edits use installed REST and MCP.",
+  "fixture_preparation": "Only the two new Specs' statuses were prepared offline, to isolate Test Card admission.",
+  "observations": {
+    "initial": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": true,
+        "severity": "blocking",
+        "scope": {
+          "type": "test",
+          "id": "02d8f710-f5c7-5fe6-bae9-bae3f9c74603"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": true
+        },
+        "evaluation_reason": "Current scope has blocking progress items.",
+        "result": "fail"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "edited-scenario-0-6ce6432d104f4b9db90f6b35260299b5",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": true,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 2389231615977714,
+      "policy_revision": "6ab811c37775184dd6dd89523466421422efc1641def33d6d3011eb7ec2d42a6",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "initial_refusals": {
+      "rest": {
+        "status": 409,
+        "decision": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      },
+      "mcp": {
+        "decision": "POLICY_BLOCKED",
+        "reason": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      }
+    },
+    "control": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": true,
+        "severity": "blocking",
+        "scope": {
+          "type": "test",
+          "id": "25e512df-cf5f-59d4-9236-7be674eb4877"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": true
+        },
+        "evaluation_reason": "Current scope has blocking progress items.",
+        "result": "fail"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "control-scenario-0-c7596d1683d54c2385a99e3fe7eb1b2a",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": true,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 4435320293035550,
+      "policy_revision": "ce286538f8b6f926f4112d57028da1fbd0b90b25d296f4308667a591956d707e",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "coverage_skipped": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": false,
+        "severity": "advisory",
+        "scope": {
+          "type": "test",
+          "id": "02d8f710-f5c7-5fe6-bae9-bae3f9c74603"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": false
+        },
+        "evaluation_reason": "Progress is advisory for this scope.",
+        "result": "skipped"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": null
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "edited-scenario-0-6ce6432d104f4b9db90f6b35260299b5",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": false,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 2389231615977714,
+      "policy_revision": "4c61f4e78d45b750cb56bcde6377d10b1faef579be78575807cd3049ad0437ae",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "delivery_precedence": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": true,
+        "severity": "blocking",
+        "scope": {
+          "type": "test",
+          "id": "02d8f710-f5c7-5fe6-bae9-bae3f9c74603"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": true,
+          "criterion_links_required": true,
+          "scenario_results_required": true
+        },
+        "evaluation_reason": "Current scope has blocking progress items.",
+        "result": "fail"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "edited-scenario-0-6ce6432d104f4b9db90f6b35260299b5",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": true,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 2389231615977714,
+      "policy_revision": "66af0389a6f4d1285a54ea7caf6dfb547bcf15849f02030b7dd8c8debaade922",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "blocking_refusals": {
+      "rest": {
+        "status": 409,
+        "decision": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      },
+      "mcp": {
+        "decision": "POLICY_BLOCKED",
+        "reason": "scope_progress_incomplete",
+        "status_after": "in_progress"
+      }
+    },
+    "before_restart": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": false,
+        "severity": "advisory",
+        "scope": {
+          "type": "test",
+          "id": "02d8f710-f5c7-5fe6-bae9-bae3f9c74603"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": false
+        },
+        "evaluation_reason": "Progress is advisory for this scope.",
+        "result": "skipped"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": null
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "edited-scenario-0-6ce6432d104f4b9db90f6b35260299b5",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": false,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 2389231615977714,
+      "policy_revision": "4c61f4e78d45b750cb56bcde6377d10b1faef579be78575807cd3049ad0437ae",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "control_after_edit": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": true,
+        "severity": "blocking",
+        "scope": {
+          "type": "test",
+          "id": "25e512df-cf5f-59d4-9236-7be674eb4877"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": true
+        },
+        "evaluation_reason": "Current scope has blocking progress items.",
+        "result": "fail"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "control-scenario-0-c7596d1683d54c2385a99e3fe7eb1b2a",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": true,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 4435320293035550,
+      "policy_revision": "ce286538f8b6f926f4112d57028da1fbd0b90b25d296f4308667a591956d707e",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "after_restart": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": false,
+        "severity": "advisory",
+        "scope": {
+          "type": "test",
+          "id": "02d8f710-f5c7-5fe6-bae9-bae3f9c74603"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": false
+        },
+        "evaluation_reason": "Progress is advisory for this scope.",
+        "result": "skipped"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": null
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "edited-scenario-0-6ce6432d104f4b9db90f6b35260299b5",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": false,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 2389231615977714,
+      "policy_revision": "4c61f4e78d45b750cb56bcde6377d10b1faef579be78575807cd3049ad0437ae",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "control_after_restart": {
+      "status": "in_progress",
+      "gate": {
+        "id": "card.done.scope_progress",
+        "enabled": true,
+        "severity": "blocking",
+        "scope": {
+          "type": "test",
+          "id": "25e512df-cf5f-59d4-9236-7be674eb4877"
+        },
+        "revision": 1,
+        "origin": "lite_scope_progress",
+        "configuration": {
+          "implementation_results_required": false,
+          "criterion_links_required": false,
+          "scenario_results_required": true
+        },
+        "evaluation_reason": "Current scope has blocking progress items.",
+        "result": "fail"
+      },
+      "native_transition": {
+        "to_status": "done",
+        "gate": "completion",
+        "blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items)."
+      },
+      "scenario": {
+        "kind": "scenario",
+        "id": "control-scenario-0-c7596d1683d54c2385a99e3fe7eb1b2a",
+        "label": "Verify output 1",
+        "status": "not_run",
+        "blocking": true,
+        "reason": "The current scenario has no recorded result."
+      },
+      "validation": {
+        "completed": 0,
+        "total": 1,
+        "percent": 0
+      },
+      "transition_revision": 4435320293035550,
+      "policy_revision": "ce286538f8b6f926f4112d57028da1fbd0b90b25d296f4308667a591956d707e",
+      "recommended_actions": [
+        "report_scenario_result",
+        "resolve_gate",
+        "transition:validation"
+      ]
+    },
+    "after_restart_control_refusal": {
+      "decision": "POLICY_BLOCKED",
+      "reason": "scope_progress_incomplete",
+      "status_after": "in_progress"
+    },
+    "completions": {
+      "rest": {
+        "transition": {
+          "status": 200,
+          "decision": "done",
+          "status_after": "done"
+        },
+        "after": {
+          "status": "done",
+          "gate": {
+            "id": "card.done.scope_progress",
+            "enabled": false,
+            "severity": "advisory",
+            "scope": {
+              "type": "test",
+              "id": "02d8f710-f5c7-5fe6-bae9-bae3f9c74603"
+            },
+            "revision": 1,
+            "origin": "lite_scope_progress",
+            "configuration": {
+              "implementation_results_required": false,
+              "criterion_links_required": false,
+              "scenario_results_required": false
+            },
+            "evaluation_reason": "Progress is advisory for this scope.",
+            "result": "skipped"
+          },
+          "native_transition": null,
+          "scenario": {
+            "kind": "scenario",
+            "id": "edited-scenario-0-6ce6432d104f4b9db90f6b35260299b5",
+            "label": "Verify output 1",
+            "status": "not_run",
+            "blocking": false,
+            "reason": "The current scenario has no recorded result."
+          },
+          "validation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "transition_revision": 47255829261561,
+          "policy_revision": "4c61f4e78d45b750cb56bcde6377d10b1faef579be78575807cd3049ad0437ae",
+          "recommended_actions": [
+            "report_scenario_result",
+            "transition:in_progress"
+          ]
+        }
+      },
+      "mcp": {
+        "transition": {
+          "decision": "done",
+          "status_after": "done"
+        },
+        "after": {
+          "status": "done",
+          "gate": {
+            "id": "card.done.scope_progress",
+            "enabled": false,
+            "severity": "advisory",
+            "scope": {
+              "type": "test",
+              "id": "163fda3f-a749-55b8-9c08-81514c3c660b"
+            },
+            "revision": 1,
+            "origin": "lite_scope_progress",
+            "configuration": {
+              "implementation_results_required": false,
+              "criterion_links_required": false,
+              "scenario_results_required": false
+            },
+            "evaluation_reason": "Progress is advisory for this scope.",
+            "result": "skipped"
+          },
+          "native_transition": null,
+          "scenario": {
+            "kind": "scenario",
+            "id": "edited-scenario-1-731b86881d2f4d74b74cdff35922b0e8",
+            "label": "Verify output 2",
+            "status": "not_run",
+            "blocking": false,
+            "reason": "The current scenario has no recorded result."
+          },
+          "validation": {
+            "completed": 0,
+            "total": 1,
+            "percent": 0
+          },
+          "transition_revision": 2735668389019322,
+          "policy_revision": "4c61f4e78d45b750cb56bcde6377d10b1faef579be78575807cd3049ad0437ae",
+          "recommended_actions": [
+            "report_scenario_result",
+            "transition:in_progress"
+          ]
+        }
+      }
+    }
+  },
+  "server_log_sha256": [
+    "ac7d8f1e983f1b75dbcc5481f20f8fe280fc9bdd2fd68c6ab400193e60d4ae7c",
+    "e6ee0f22d1ee036625fae6bb4ebf4af12a25a65e8269c17ea6061893ff2a3e4d",
+    "2c44e25d9467d13dccc98f4fc5c7af5260d8f9ea86038accd8604af9511a14f4"
+  ],
+  "runner": {
+    "path": "scripts/verify_lite_test_card_coverage_policy.py",
+    "source_sha256": "6825cd2e2b731593c411cc063befe2899aaec564ac91628fb7c96db042b44c0a"
+  },
+  "matrix_rows": [
+    "board_setting:skip_test_coverage_global",
+    "board_setting:delivery_evidence_gate",
+    "gate_contract:test_card_completion",
+    "gate_contract:delivery_evidence"
+  ],
+  "qualification": {
+    "pinned_core": {
+      "passed": 3,
+      "junit_sha256": "afbd8a3e00bb7fb75bc6a3b73294a328e2e2355770f5a4c2147f9212c28bcd19",
+      "cases": [
+        "test_ts_154b86fb_move_card_done_blocked_lists_pending_and_points_to_update",
+        "test_ts_154b86fb_gate_releases_once_scenarios_passed",
+        "test_ts_ab364e51_submit_task_validation_on_test_card_redirects_not_normal_gate"
+      ],
+      "commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+    },
+    "installed_python": {
+      "passed": 12,
+      "junit_sha256": "946fd5713074995d3f3e6964880c5924fbe1111fc6aceeb17c7863d6f8e46d18",
+      "cases": [
+        "test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "test_direct_regression_allows_entry_without_a_test_card",
+        "test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-01T00:00:00Z-False]",
+        "test_direct_regression_completion_requires_a_pass_after_bug_creation[2026-01-03T00:00:00Z-True]",
+        "test_direct_regression_refuses_an_unrelated_origin",
+        "test_board_bug_severity_threshold_matches_preview_and_move[minor-minor-True-True]",
+        "test_board_bug_severity_threshold_matches_preview_and_move[major-minor-True-False]",
+        "test_board_bug_severity_threshold_matches_preview_and_move[major-major-True-True]",
+        "test_board_bug_severity_threshold_matches_preview_and_move[major-critical-True-True]",
+        "test_board_bug_severity_threshold_matches_preview_and_move[critical-major-True-False]",
+        "test_board_bug_severity_threshold_matches_preview_and_move[critical-critical-True-True]",
+        "test_board_bug_severity_threshold_matches_preview_and_move[major-critical-False-False]"
+      ]
+    },
+    "current_frontend": {
+      "passed": 43,
+      "junit_sha256": "629bc8bc2169122f00f88f1229a49edcebe7f83fb912927be2fa52fbeec2755c",
+      "cases": [
+        "BoardSettingsForm — missing reference policy > defaults to advisory without writing and saves only the human selection",
+        "BoardSettingsForm — graph query policy > shows the legacy default without writing and follows Board/template changes",
+        "BoardSettingsForm — graph query policy > does not save invalid timeout ",
+        "BoardSettingsForm — graph query policy > does not save invalid timeout 0",
+        "BoardSettingsForm — graph query policy > does not save invalid timeout 30001",
+        "BoardSettingsForm — graph query policy > does not save invalid timeout 1.5",
+        "BoardSettingsForm — Bug Learning policy > reads omission as advisory without writing a default",
+        "BoardSettingsForm — Bug Learning policy > patches only the selected policy and follows the current Board/template",
+        "BoardSettingsForm — Bug regression policy > uses the native defaults and sends only the changed setting",
+        "BoardSettingsForm — coverage overrides > configures the Board-wide Code Evidence Matrix skip independently",
+        "BoardSettingsForm — reviewer attribution > shows a legacy enforce setting as a warning and offers both advisory modes",
+        "BoardSettingsForm — reviewer attribution > patches reviewer_separation_mode when a policy is selected",
+        "BoardSettingsForm — reviewer attribution > uses the creation default and refuses an unknown policy",
+        "BoardSettingsForm — requirement lint languages > renders the five supported languages with none selected by default",
+        "BoardSettingsForm — requirement lint languages > selecting a language patches lint_languages with the added code",
+        "BoardSettingsForm — requirement lint languages > deselecting a language removes only that code, preserving order",
+        "BoardSettingsForm — spec validation metric gates > renders the five canonical thresholds without the legacy completeness threshold",
+        "BoardSettingsForm — spec validation metric gates > commits bsf-num-min_spec_confidence on blur",
+        "BoardSettingsForm — spec validation metric gates > commits bsf-num-min_spec_clarity on blur",
+        "BoardSettingsForm — spec validation metric gates > commits bsf-num-min_spec_assertiveness on blur",
+        "BoardSettingsForm — spec validation metric gates > commits bsf-num-min_spec_decidability on blur",
+        "BoardSettingsForm — spec validation metric gates > commits bsf-num-max_spec_ambiguity on blur",
+        "BoardSettingsForm — execution report evidence mode > defaults to off and offers the three modes",
+        "BoardSettingsForm — execution report evidence mode > selecting a mode patches impact_evidence_mode",
+        "BoardSettingsForm — execution report evidence mode > the shortcut toggle flips between require and off",
+        "BoardSettingsForm — execution report evidence mode > refuses invalid Impact Evidence policy \"banana\" without editing",
+        "BoardSettingsForm — execution report evidence mode > refuses invalid Impact Evidence policy null without editing",
+        "BoardSettingsForm — agent-mediated Code Traceability > renders the permanent source-blind disclosure without repository controls",
+        "BoardSettingsForm — agent-mediated Code Traceability > offers only Advisory and Blocking, with Advisory as the safe default",
+        "BoardSettingsForm — agent-mediated Code Traceability > refuses incompatible policy null without a write",
+        "BoardSettingsForm — agent-mediated Code Traceability > refuses incompatible policy {\"mode\":\"off\"} without a write",
+        "BoardSettingsForm — agent-mediated Code Traceability > explains the current-coverage requirement in Blocking mode",
+        "BoardSettingsForm — agent-mediated Code Traceability > edits receipt resolution, freshness in minutes and minimum trust",
+        "BoardSettingsForm — agent-mediated Code Traceability > edits Accepted attestor policy and preserves the other saved policy values",
+        "BoardSettingsForm — agent-mediated Code Traceability > edits Evidence receipt requirement and preserves the other saved policy values",
+        "BoardSettingsForm — agent-mediated Code Traceability > edits Implementation overlap policy and preserves the other saved policy values",
+        "BoardSettingsForm — agent-mediated Code Traceability > edits Observed source state policy and preserves the other saved policy values",
+        "BoardSettingsForm — agent-mediated Code Traceability > edits Receipt content retention and preserves the other saved policy values",
+        "BoardSettingsForm — agent-mediated Code Traceability > refuses incompatible Delivery Evidence null without a write",
+        "BoardSettingsForm — agent-mediated Code Traceability > refuses incompatible Delivery Evidence \"off\" without a write",
+        "shows a 'Blocked' scope gate and its effective configuration",
+        "shows a 'Passed' scope gate and its effective configuration",
+        "shows a 'Skipped' scope gate and its effective configuration"
+      ]
+    }
+  },
+  "matrix_replay": {
+    "rows": 116,
+    "compared_by": "stable gate or setting ID",
+    "field_differences": 0
+  },
+  "guide_scope": "The native Done edge and scoped progress gate followed the Board settings. The guide's three suggested actions were identical in the blocked and advisory checks."
+}

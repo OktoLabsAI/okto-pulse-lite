@@ -59,7 +59,8 @@
         "inventory/r5-lite-declared-scenario-authority.json",
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-native-scenario-scope-progress-verification.json",
-        "inventory/r5-evidence-v2-currentness-verification.json"
+        "inventory/r5-evidence-v2-currentness-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json"
       ]
     },
     "A1-08": {
@@ -10815,7 +10816,8 @@
         "inventory/r5-lite-declared-scenario-authority.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
-        "inventory/r5-evidence-v2-currentness-verification.json"
+        "inventory/r5-evidence-v2-currentness-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json"
       ]
     },
     "board_setting:design_system_gate_mode": {
@@ -11081,7 +11083,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
-        "inventory/r5-planning-exception-precedence-verification.json"
+        "inventory/r5-planning-exception-precedence-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json"
       ]
     },
     "board_setting:skip_test_evidence_global": {
@@ -70068,7 +70071,8 @@
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-evidence-v2-currentness-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json"
       ]
     },
     "gate_contract:guideline_semantic_transition": {
@@ -70441,7 +70445,8 @@
     "gate_contract:test_card_completion": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-gate-policy-verification.json"
+        "inventory/r5-gate-policy-verification.json",
+        "inventory/r5-test-card-coverage-policy-verification.json"
       ]
     },
     "gate_contract:test_card_scenario_limit": {
