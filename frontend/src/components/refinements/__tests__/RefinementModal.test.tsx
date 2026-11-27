@@ -12,6 +12,7 @@ const apiMock = vi.hoisted(() => ({
   getEffectiveResources: vi.fn(),
   getArchitectureDesign: vi.fn(),
   listRefinementSnapshots: vi.fn(),
+  getRefinementSnapshot: vi.fn(),
   listRefinementHistory: vi.fn(),
   listRefinementQA: vi.fn(),
   createRefinementQuestion: vi.fn(),
@@ -246,6 +247,50 @@ describe('RefinementModal handleMove error surfacing (AC1)', () => {
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
     expect(screen.queryByRole('dialog', { name: 'My Refinement' })).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
+  });
+
+  it('exposes changed activity as a focusable disclosure and leaves informational rows static', async () => {
+    const entry = {
+      actor_type: 'human', actor_name: 'Local editor', created_at: '2026-01-01T00:00:00Z', version: 2,
+    };
+    apiMock.listRefinementHistory.mockResolvedValueOnce([
+      { ...entry, id: 'edit', action: 'updated', summary: 'Changed a title',
+        changes: [{ field: 'title', old: 'Previous title', new: 'Updated title' }] },
+      { ...entry, id: 'info', action: 'created', summary: 'Informational activity', changes: [] },
+    ]);
+    render(<RefinementModal refinementId="refinement-1" boardId="board-1" onClose={vi.fn()} onChanged={vi.fn()} />);
+    const dialog = await screen.findByRole('dialog', { name: 'My Refinement' });
+    fireEvent.click(within(dialog).getByRole('tab', { name: 'Activity' }));
+    const disclosure = await within(dialog).findByRole('button', { name: /Changed a title/ });
+    expect(disclosure).toBeInstanceOf(HTMLButtonElement);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    expect(within(dialog).getByText('Informational activity').closest('button')).toBeNull();
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    expect(within(dialog).getByText('Previous title')).toBeVisible();
+    expect(within(dialog).getByText('Updated title')).toBeVisible();
+    fireEvent.click(disclosure);
+    expect(within(dialog).queryByText('Previous title')).not.toBeInTheDocument();
+  });
+
+  it('opens the saved version from a native button and closes it without reloading', async () => {
+    const snapshot = { id: 'snapshot-1', version: 2, title: 'Saved version', created_at: '2026-01-01T00:00:00Z' };
+    apiMock.listRefinementSnapshots.mockResolvedValueOnce([snapshot]);
+    apiMock.getRefinementSnapshot.mockResolvedValueOnce({ ...snapshot, analysis: 'Saved snapshot details' });
+    render(<RefinementModal refinementId="refinement-1" boardId="board-1" onClose={vi.fn()} onChanged={vi.fn()} />);
+    const dialog = await screen.findByRole('dialog', { name: 'My Refinement' });
+    fireEvent.click(within(dialog).getByRole('tab', { name: 'Versions' }));
+    const disclosure = await within(dialog).findByRole('button', { name: /Saved version/ });
+    expect(disclosure).toHaveTextContent('v2');
+    expect(disclosure).toBeInstanceOf(HTMLButtonElement);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(disclosure);
+    expect(await within(dialog).findByText('Saved snapshot details')).toBeVisible();
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    expect(within(dialog).queryByText('Saved snapshot details')).not.toBeInTheDocument();
+    expect(apiMock.getRefinementSnapshot).toHaveBeenCalledExactlyOnceWith('refinement-1', 2);
   });
 
   it('shows backend detail string (not fallback) when moveRefinement rejects', async () => {

@@ -270,11 +270,11 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/kanban/KanbanBoard.tsx": {"<module>", "KanbanBoard"},
     "frontend/src/components/kanban/KanbanCard.tsx": {"<module>", "KanbanCard"},
     "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx": {"<module>", "renderCard"},
-    "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "IdeationModal"},
+    "frontend/src/components/ideations/IdeationModal.tsx": {"<module>", "HistoryTab", "IdeationModal", "VersionsTab"},
     "frontend/src/components/ideations/IdeationsPanel.tsx": {"<module>", "IdeationsPanel"},
     "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx": {"<module>"},
     "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx": {"<module>"},
-    "frontend/src/components/refinements/RefinementModal.tsx": {"<module>", "RefinementModal"},
+    "frontend/src/components/refinements/RefinementModal.tsx": {"<module>", "HistoryTab", "RefinementModal", "VersionsTab"},
     "frontend/src/components/refinements/RefinementsPanel.tsx": {"<module>", "RefinementsPanel"},
     "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx": {"<module>"},
     "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx": {"<module>"},
@@ -3910,7 +3910,7 @@ FILE_DELTAS = {
     **{
         ("community", f"frontend/src/components/{folder}/{modal}.tsx"): (
             f"{AMBIGUITY_GATE_VISIBILITY_DELTA[0]}/K01/A62",
-            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus.",
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus. Expose keyboard controls for historical changes and saved versions.",
         )
         for folder, modal in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"))
     },
@@ -3925,7 +3925,8 @@ FILE_DELTAS = {
     ),
     **{
         ("community", f"frontend/src/components/{folder}/__tests__/{test}.test.tsx"): (
-            "K01/A62", "Verify the native detail dialog's name, initial focus and focus restoration.",
+            "K01/A62", "Verify the native detail dialog's name, initial focus and focus restoration."
+            + (" Verify disclosures in Activity and Versions." if folder != "stories" else ""),
         )
         for folder, test in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"), ("stories", "StoriesPanel"))
     },

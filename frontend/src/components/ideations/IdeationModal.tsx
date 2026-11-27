@@ -223,11 +223,13 @@ function VersionsTab({ ideationId }: { ideationId: string }) {
     <div className="space-y-3">
       {snapshots.map((snap) => (
         <div key={snap.id} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-          <div
-            className="flex items-center justify-between px-3 py-2.5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700"
+          <button
+            type="button"
+            aria-expanded={viewing?.version === snap.version}
+            className="flex w-full items-center justify-between px-3 py-2.5 text-left bg-gray-50 dark:bg-gray-700/50 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500"
             onClick={() => viewVersion(snap.version)}
           >
-            <div className="flex items-center gap-2">
+            <span className="flex items-center gap-2">
               <span className="text-sm font-semibold text-blue-600 dark:text-blue-400">v{snap.version}</span>
               <span className="text-sm text-gray-700 dark:text-gray-300">{snap.title}</span>
               {snap.complexity && (
@@ -237,12 +239,12 @@ function VersionsTab({ ideationId }: { ideationId: string }) {
                   'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300'
                 }`}>{snap.complexity}</span>
               )}
-            </div>
-            <div className="flex items-center gap-2 text-xs text-gray-400">
+            </span>
+            <span className="flex items-center gap-2 text-xs text-gray-400">
               <span>{new Date(snap.created_at).toLocaleString()}</span>
-              <Eye size={14} className={viewing?.version === snap.version ? 'text-blue-500' : ''} />
-            </div>
-          </div>
+              <Eye size={14} className={viewing?.version === snap.version ? 'text-blue-500' : ''} aria-hidden="true" />
+            </span>
+          </button>
 
           {viewing?.version === snap.version && (
             <div className="px-4 py-3 border-t border-gray-100 dark:border-gray-700 space-y-3">
@@ -442,19 +444,22 @@ function HistoryTab({ ideationId }: { ideationId: string }) {
       {entries.map((entry) => {
         const isExpanded = expandedId === entry.id;
         const actionColor = ACTION_COLORS[entry.action] || 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300';
-        const hasChanges = entry.changes && entry.changes.length > 0;
+        const hasChanges = Boolean(entry.changes?.length);
+        const HistoryRow = hasChanges ? 'button' : 'div';
 
         return (
           <div
             key={entry.id}
             className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
           >
-            <div
-              className="flex items-center gap-2 px-3 py-2.5 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30"
-              onClick={() => hasChanges && setExpandedId(isExpanded ? null : entry.id)}
+            <HistoryRow
+              type={hasChanges ? 'button' : undefined}
+              aria-expanded={hasChanges ? isExpanded : undefined}
+              className={`flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-700/30 ${hasChanges ? 'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500' : ''}`}
+              onClick={hasChanges ? () => setExpandedId(isExpanded ? null : entry.id) : undefined}
             >
               {/* Timeline dot */}
-              <div className="w-2 h-2 rounded-full bg-gray-400 dark:bg-gray-500 shrink-0" />
+              <span className="w-2 h-2 rounded-full bg-gray-400 dark:bg-gray-500 shrink-0" />
 
               {/* Action badge */}
               <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${actionColor}`}>
@@ -467,7 +472,7 @@ function HistoryTab({ ideationId }: { ideationId: string }) {
               </span>
 
               {/* Actor + time */}
-              <div className="flex items-center gap-2 shrink-0 text-[10px] text-gray-400">
+              <span className="flex items-center gap-2 shrink-0 text-[10px] text-gray-400">
                 <span className={`px-1 py-0.5 rounded ${
                   entry.actor_type === 'agent'
                     ? 'bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300'
@@ -477,14 +482,14 @@ function HistoryTab({ ideationId }: { ideationId: string }) {
                 </span>
                 {entry.version && <span>v{entry.version}</span>}
                 <span>{new Date(entry.created_at).toLocaleString()}</span>
-              </div>
+              </span>
 
               {hasChanges && (
-                <span className="text-gray-400 shrink-0">
+                <span className="text-gray-400 shrink-0" aria-hidden="true">
                   {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                 </span>
               )}
-            </div>
+            </HistoryRow>
 
             {/* Expanded diff view */}
             {isExpanded && hasChanges && (
