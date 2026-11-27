@@ -5569,3 +5569,14 @@ The current source passed 108 Checklist and Spec validation backend cases
 and 36 cases for Board Settings, Spec Checklist, Help and the REST client.
 [Installed Board Settings replay](inventory/r5-board-settings-runtime-verification.json) ·
 [Checklist regression reports](inventory/r5-checklist-gate-board-settings-verification.json).
+
+The installed Checklist replay started with the tagged Advisory default.
+Native REST edits selected Blocking, Advisory and Off in turn. Only Blocking
+required a receipt, and the other modes returned their respective native
+reasons. A stale edit returned HTTP 409 and left both binding histories
+intact. After restart, the three admitted Spec editions still used their
+original bindings, and a fresh Spec used the persisted Off mode. A read-only
+query of the disposable SQLite store matched all four edition snapshots and
+the edited and control Board histories. A16 remains partial for the other
+gate families.
+[Installed Checklist mode and persistence evidence](inventory/r5-checklist-gate-board-settings-verification.json).

@@ -160,5 +160,86 @@
         "sha256": "7de3bdc8944f509112dfca2bab15bd645de9cb63eeea355e0cd54b9a87331c1c"
       }
     }
+  },
+  "current_installed_mode_replay": {
+    "scope": "Native REST Board policy mutations and exact Spec edition decisions on a disposable, initialized Lite home. The Checklist gate was evaluated without receipts. The earlier installed browser run covers the Blocking policy control.",
+    "runner": {
+      "path": "scripts/verify_lite_checklist_board_modes.py",
+      "sha256": "167ba4f32069102d6eb4bdec31b72af6e7d273c280f1b2095f95245a272f1131"
+    },
+    "wheel_sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904",
+    "settings_component_matches_tag": {
+      "frontend/src/components/board/ChecklistBindingSettings.tsx": "06435d37f62fc566bcc46cda8eb0ddb72cd72d3b"
+    },
+    "observed_modes": {
+      "blocking": {
+        "mode": "blocking",
+        "allowed": false,
+        "reason": "checklist_receipt_required",
+        "currentness": null
+      },
+      "advisory": {
+        "mode": "advisory",
+        "allowed": true,
+        "reason": "checklist_advisory",
+        "currentness": null
+      },
+      "off": {
+        "mode": "off",
+        "allowed": true,
+        "reason": "checklist_off",
+        "currentness": null
+      }
+    },
+    "new_board_default": "advisory",
+    "edited_board_binding_history": [
+      [
+        1,
+        "advisory"
+      ],
+      [
+        2,
+        "blocking"
+      ],
+      [
+        3,
+        "advisory"
+      ],
+      [
+        4,
+        "off"
+      ]
+    ],
+    "unchanged_control_binding_history": [
+      [
+        1,
+        "advisory"
+      ]
+    ],
+    "persisted_spec_snapshots": 4,
+    "stale_edit_http": 409,
+    "stale_edit_code": "checklist_binding_conflict",
+    "server_processes": [
+      41840,
+      35936
+    ],
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3.json",
+      "sha256": "54aba9e5097e856b3ba44d1cdf708b309cf99e5b5c19d3750c6ef0bd603f2dd1"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3.log",
+      "sha256": "19de347e35338bb4836b4b499f746900f7c4794616f7833abb07671b4985c5c8"
+    },
+    "startup_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3-home/serve-1.log",
+        "sha256": "3d31e8cd87622299b7c975eac5e817bbcc6f7906426ebccc5be2fc91fc1ad72a"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-live-v3-home/serve-2.log",
+        "sha256": "ac7aff59318d6d5477ced598fd93a87a2dc39af228bf37c57691e35a54a50cad"
+      }
+    ]
   }
 }
