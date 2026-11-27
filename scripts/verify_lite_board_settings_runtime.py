@@ -199,8 +199,11 @@ def seed_planning_boards(api) -> dict[str, tuple[str, str, str]]:
 
 
 @contextmanager
-def mcp_session(url: str, credential: str):
+def mcp_session(url: str, credential: str, *, bearer: bool = False):
     client = McpClient(url, credential)
+    if bearer:
+        client.client.headers.pop("X-API-Key")
+        client.client.headers["Authorization"] = "Bearer " + credential
     try:
         init = client.rpc("initialize", {
             "protocolVersion": "2025-03-26", "capabilities": {},

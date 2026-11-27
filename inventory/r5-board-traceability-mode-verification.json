@@ -1232,5 +1232,103 @@
       }
     },
     "previous_board_restart": "inventory/r5-board-settings-runtime-verification.json"
+  },
+  "live_policy_restart_verification": {
+    "scope": "Installed CLI, public MCP HTTP, native Board Settings, transition preview and Card move routes. A synthetic accepted receipt and implementation target were inserted while the disposable home was stopped. Real schema constraints and the real clock remained active.",
+    "runtime_wheel_source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "authority": [
+      "K06",
+      "M08",
+      "A16",
+      "A17",
+      "A68",
+      "A92"
+    ],
+    "settings": [
+      "code_traceability.minimum_trust",
+      "code_traceability.preflight_freshness_seconds",
+      "code_traceability.target_resolution"
+    ],
+    "installed_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488
+    },
+    "cases": {
+      "expired": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 300,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "code_investigation_receipt_expired: The target resolution receipt is not current and compatible.",
+        "public_mcp_gate": "fail",
+        "public_mcp_reason": "code_investigation_receipt_expired",
+        "move_http": 409,
+        "stored_status": "not_started",
+        "observed_at": "2026-11-27T16:59:56.068711+00:00"
+      },
+      "insufficient_trust": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "corroborated",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "code_investigation_trust_insufficient: The target resolution receipt is not current and compatible.",
+        "public_mcp_gate": "fail",
+        "public_mcp_reason": "code_investigation_trust_insufficient",
+        "move_http": 409,
+        "stored_status": "not_started",
+        "observed_at": "2026-11-27T17:00:29.359277+00:00"
+      },
+      "target_required": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 300,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": null,
+        "public_mcp_gate": "pass",
+        "public_mcp_reason": null,
+        "move_http": 200,
+        "stored_status": "in_progress",
+        "observed_at": "2026-11-27T17:00:51.628547+00:00"
+      }
+    },
+    "control_board_unchanged": true,
+    "invalid_write_http": 422,
+    "artifact": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-03/traceability-restart.json",
+      "sha256": "5f480703becfb161d14a19f15736b62152cbce9fc55e42629e1b790e2adc654c"
+    },
+    "source_regressions": {
+      "passed": 3,
+      "source": "tests/test_spec_planning_code_evidence_parity.py",
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/current-traceability-restart-04b91ba7-02-source.xml",
+        "sha256": "724e87e0f22fb1f4d7909fec05b0c6644b214e91896b8f97b3c32f2b8bddf9c9"
+      }
+    }
   }
 }

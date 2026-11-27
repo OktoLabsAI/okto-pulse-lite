@@ -91,6 +91,7 @@ PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
+TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -422,6 +423,58 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
         "verified_source_files": len(sources), "linked_inventory_entries": len(expected),
         "source_regression_cases": sum(suite["passing"] for suite in report["source_regressions"].values()),
     }
+
+
+def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifacts: bool = False) -> dict:
+    report = json.loads((root / TRACEABILITY_POLICY_EVIDENCE).read_bytes())["live_policy_restart_verification"]
+    release = json.loads((root / INVENTORY / "r5-release-cross-surface-replay.json").read_bytes())
+    candidate = release["current_installed_comparison"]
+    require_fields("Traceability restart", report, {
+        "runtime_wheel_source_commit": candidate["source_commit"], "invalid_write_http": 422,
+        "control_board_unchanged": True,
+    })
+    require_fields("Traceability restart wheel", report["installed_wheel"], {
+        "wheel_sha256": candidate["wheel"]["wheel_sha256"],
+    })
+    cases = {
+        "expired": (300, "single_attestation", "required_current_receipt", "code_investigation_receipt_expired"),
+        "insufficient_trust": (1800, "corroborated", "required_current_receipt", "code_investigation_trust_insufficient"),
+        "target_required": (300, "single_attestation", "required", None),
+    }
+    same_ids("Traceability restart decisions", cases, report["cases"])
+    for name, (freshness, minimum_trust, resolution, reason) in cases.items():
+        observation = report["cases"][name]
+        require_fields(name, observation["policy_read_back_after_restart"], {
+            "mode": "blocking", "preflight_freshness_seconds": freshness,
+            "minimum_trust": minimum_trust, "target_resolution": resolution,
+        })
+        require_fields(name, observation, {
+            "move_http": 409 if reason else 200, "public_mcp_gate": "fail" if reason else "pass",
+            "public_mcp_reason": reason, "stored_status": "not_started" if reason else "in_progress",
+        })
+        rest_reason = observation["rest_blocked_reason"] or ""
+        if (reason and not rest_reason.startswith(reason + ":")) or (not reason and rest_reason):
+            raise ValueError(f"Traceability preview did not agree with MCP for {name}")
+    settings = ("minimum_trust", "preflight_freshness_seconds", "target_resolution")
+    same_ids("Traceability restart policy fields", ("code_traceability." + key for key in settings), report["settings"])
+    for key in report["settings"]:
+        if TRACEABILITY_POLICY_EVIDENCE.as_posix() not in gates[f"board_setting:{key}"]["test_evidence"].split("; "):
+            raise ValueError(f"Missing Traceability restart evidence for {key}")
+    if verify_artifacts:
+        raw = json.loads(verify_file(root, report["artifact"]).read_bytes())
+        require_fields("Traceability live observations", raw, {
+            key: report[key] for key in ("cases", "installed_wheel", "invalid_write_http", "control_board_unchanged")
+        })
+        captured = datetime.fromisoformat(raw["receipt_observed_at"])
+        for name, observation in raw["cases"].items():
+            age = (datetime.fromisoformat(observation["observed_at"]) - captured).total_seconds()
+            if not 300 < age < 1800:
+                raise ValueError(f"Traceability trial {name} ran outside the distinguishing receipt-age window")
+        junit = report["source_regressions"]
+        observed = observe_junit(verify_file(root, junit["junit"]))
+        if Counter(outcome for items in observed.values() for outcome in items) != {"passed": junit["passed"]}:
+            raise ValueError("Traceability restart source regressions disagree with the report")
+    return {"effects_after_restart": len(cases), "policy_fields": len(settings)}
 
 
 def json_pointer(document, pointer: str):
@@ -1316,6 +1369,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
+    traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
@@ -1330,6 +1384,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
             "kg_worker_recovery": kg_worker_recovery,
+            "traceability_policy_restart": traceability_policy,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

@@ -6623,3 +6623,21 @@ after package relocation. The 57 focused worker tests passed with the
 release's locked runtime dependencies. The replay verified that the two
 input database hashes stayed unchanged.
 [Recovery observations, source comparisons and tests](inventory/r5-kg-worker-recovery-replay.json).
+
+### Code Traceability policies after restart
+
+The installed wheel used the same synthetic Task, implementation
+target and technical receipt in three trials. Each policy was saved
+through Board Settings and read back after restarting the process.
+With a 300-second freshness limit, the REST preview and public
+`pulse_next` reported an expired receipt. With corroboration required,
+they instead reported insufficient trust. Both blocked trials also
+refused the actual REST and public MCP transitions and preserved
+the stored Task state.
+
+Requiring the resolved target allowed the native REST move after
+restart, with the receipt still outside the 300-second window.
+The control Board stayed unchanged. An invalid 59-second setting
+returned 422 and preserved the last valid policy. The three focused
+source regressions passed. Wider A16 gate coverage remains partial.
+[Installed REST and MCP observations](inventory/r5-board-traceability-mode-verification.json).
