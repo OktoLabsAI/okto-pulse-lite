@@ -6015,6 +6015,19 @@ launcher is removed. All 66 focused tests passed. A62 remains partial
 across the wider UI.
 [Installed Board creation keyboard verification](inventory/r5-board-creation-keyboard-verification.json).
 
+### Board sidebar keyboard navigation
+
+At 1440 px and 390 px the previous wheel let Tab reach Board controls
+behind a sidebar with zero width. In the corrected wheel the collapsed
+sidebar is inert and its Header button reports the expanded state. On
+reopening, the installed Chromium run selected another Board with Enter
+and confirmed that the current marker moved to the newly selected Board.
+The 57 focused tests passed. A62 remains partial across the wider UI.
+The default fixture Board returned HTTP 503 on graph activation in both
+wheels. The second fixture Board returned 200 in both wheels. Graph
+activation remains a separate behavior to verify.
+[Installed sidebar keyboard verification](inventory/r5-sidebar-keyboard-verification.json).
+
 ### Guideline enforcement across Ideation evaluations
 
 The installed release replay started two Ideations with equivalent content

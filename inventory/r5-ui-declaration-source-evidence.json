@@ -2,7 +2,7 @@
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
   "checked_files": 74,
-  "checked_declarations": 974,
+  "checked_declarations": 973,
   "checked_modules": 13,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -542,14 +542,13 @@
     },
     "frontend/src/components/layout/Sidebar.tsx": {
       "baseline_blob": "438654a4863aca74bb70116e3df3b691ae80a6c1",
-      "candidate_blob": "4ae7db11c270eda3f859ee84eca22643ce12eef8",
+      "candidate_blob": "885b7bb1616fcee88e4e34ed90700e8fe2f2b862",
       "declarations": {
-        "ui_components:community:frontend/src/components/layout/Sidebar.tsx#SidebarProps::10": "2da46236db3caf729854cca95b0ab86a3b4dc8d2891c1964f7b4a5f56699ca2c",
-        "ui_components:community:frontend/src/components/layout/Sidebar.tsx#BoardList::17": "1e7f26fdcf233d69bd80783643799dd4fa82b41e41e77c4b1a9987989c3daff3"
+        "ui_components:community:frontend/src/components/layout/Sidebar.tsx#SidebarProps::10": "2da46236db3caf729854cca95b0ab86a3b4dc8d2891c1964f7b4a5f56699ca2c"
       },
       "module": {
         "id": "ui_components:community:frontend/src/components/layout/Sidebar.tsx#<module>::1",
-        "digest": "4b88cf55c51b9d7b7ef7f08b59ae3b215f069d0182cb32a8cc2eeb2c3bad9bf1"
+        "digest": "6e67bce10e6a036f9ebcd5b420cc887116665843f64c89fb2e3440937a847e71"
       }
     },
     "frontend/src/components/modals/ModalStackRenderer.tsx": {

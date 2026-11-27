@@ -33776,7 +33776,8 @@
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-board-tab-navigation-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.tsx": {
@@ -33791,7 +33792,8 @@
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
         "inventory/r5-ui-bundle-module-verification.json",
-        "inventory/r5-board-creation-keyboard-verification.json"
+        "inventory/r5-board-creation-keyboard-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -33831,7 +33833,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-ui-bundle-module-verification.json",
-        "inventory/r5-board-creation-keyboard-verification.json"
+        "inventory/r5-board-creation-keyboard-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {
@@ -62563,7 +62566,8 @@
         "inventory/r5-frontend-v043-paired-results.json",
         "inventory/r5-board-tab-navigation-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -175160,7 +175164,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#<module>::1": {
@@ -175172,7 +175177,8 @@
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
-        "inventory/r5-board-creation-keyboard-verification.json"
+        "inventory/r5-board-creation-keyboard-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
@@ -175184,7 +175190,8 @@
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
-        "inventory/r5-board-creation-keyboard-verification.json"
+        "inventory/r5-board-creation-keyboard-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
@@ -175195,7 +175202,8 @@
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
-        "inventory/r5-board-creation-keyboard-verification.json"
+        "inventory/r5-board-creation-keyboard-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
@@ -175279,14 +175287,15 @@
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#BoardList::17": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-dark-theme-pair-verification.json",
-        "inventory/r5-board-creation-keyboard-verification.json"
+        "inventory/r5-board-creation-keyboard-verification.json",
+        "inventory/r5-sidebar-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#SidebarProps::10": {

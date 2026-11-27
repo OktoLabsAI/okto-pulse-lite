@@ -979,3 +979,9 @@ associated field labels. The installed Chromium run verified initial
 focus, wrapping Tab and Shift+Tab, and focus return on Escape from the
 menu and sidebar. It also created and read back a Board at both widths.
 [Board creation keyboard verification](inventory/r5-board-creation-keyboard-verification.json).
+
+The Board sidebar keeps its existing collapse animation. When collapsed,
+its controls leave the keyboard order. The Header button exposes the
+disclosure state, the navigation landmark has a name, and the selected
+Board is marked current in the list.
+[Board sidebar keyboard verification](inventory/r5-sidebar-keyboard-verification.json).
