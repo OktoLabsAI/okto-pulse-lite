@@ -1283,6 +1283,9 @@ EVIDENCE_ERROR_REST_DELTA = (
 DELIVERY_CLOSEOUT_REST_GUIDANCE = (
     "Direct typed Delivery closeout refusals to the retained scoped REST readiness or Card read."
 )
+DELIVERY_READINESS_RETRY_GUIDANCE = (
+    "Use the retained scoped REST read for readiness error recovery, preserving valid filters and dropping stale paging state."
+)
 DELIVERY_REST_ROUTES = {
     "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
     "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
@@ -5081,10 +5084,22 @@ REVIEWED_SURFACE_DELTAS = {
     **{
         f"api_routes:community:{operation}": EVIDENCE_ERROR_REST_DELTA
         for operation in (
-            DELIVERY_REST_ROUTES["get_delivery_evidence"],
             DELIVERY_REST_ROUTES["get_decision_reviews"],
             DELIVERY_REST_ROUTES["record_decision_reviews"],
             f"POST:{DELIVERY_SPEC_PATH}/delivery-evidence",
+        )
+    },
+    f"api_routes:community:{DELIVERY_REST_ROUTES['get_delivery_evidence']}": (
+        EVIDENCE_ERROR_REST_DELTA[0], f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_READINESS_RETRY_GUIDANCE}",
+    ),
+    **{
+        f"api_routes:community:{operation}": ("M02/R08/K17", DELIVERY_READINESS_RETRY_GUIDANCE)
+        for operation in (
+            DELIVERY_REST_ROUTES["get_delivery_readiness_summary"],
+            DELIVERY_REST_ROUTES["get_persisted_delivery_readiness"],
+            DELIVERY_REST_ROUTES["requeue_persisted_delivery_readiness"],
+            f"GET:{DELIVERY_SPEC_PATH}/delivery-summary",
+            f"POST:{DELIVERY_SPEC_PATH}/delivery-readiness-projection/requeue",
         )
     },
     f"api_routes:community:{DELIVERY_REST_ROUTES['record_delivery_evidence']}": (
@@ -5873,7 +5888,9 @@ def apply_source_delta(entry: dict) -> None:
             entry["justification"] += f" {LINK_GUIDANCE_DELTA}"
         if path == "src/okto_pulse/community/api/code_traceability.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/R08/K17"
-            entry["justification"] += f" {EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE}"
+            entry["justification"] += (
+                f" {EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE} {DELIVERY_READINESS_RETRY_GUIDANCE}"
+            )
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/M14/K12/K15"
             entry["justification"] += (

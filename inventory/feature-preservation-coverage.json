@@ -2,8 +2,8 @@
   "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26145,
-    "MODIFY": 4464,
+    "KEEP": 26140,
+    "MODIFY": 4469,
     "REMOVE": 3
   },
   "surfaces": {
@@ -941,7 +941,7 @@
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
@@ -950,14 +950,14 @@
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-summary": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-native-delivery-canvas-verification.json"
@@ -2301,7 +2301,7 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json"
@@ -2315,7 +2315,7 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/readiness/requeue": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json"

@@ -467,10 +467,18 @@ def _native(value: object, *, cursor_binding: str | None = None) -> object:
 
 def _http_error(
     exc: Exception, *, board_id: str | None = None, spec_id: str | None = None, card_id: str | None = None,
+    readiness_route: str = "delivery-evidence", readiness_query: Mapping[str, str | int | None] | None = None,
 ) -> HTTPException:
     if isinstance(exc, READINESS_ERRORS):
         projected = project_readiness_error(exc)
         code = projected['code']
+        if readiness_query is None:
+            readiness_query = {"view": "readiness", "card_id": card_id} if readiness_route == "delivery-evidence" else {}
+        action, = projected["remediation"]
+        projected["remediation"] = [evidence_read_action(
+            action["action"], readiness_route, board_id=board_id, spec_id=spec_id,
+            query={key: str(value) for key, value in readiness_query.items() if value is not None},
+        )]
         status_code = {'readiness_query_invalid': 422, 'readiness_scope_mismatch': 404,
             'readiness_permission_denied': 403, 'readiness_cursor_stale': 409,
             'readiness_snapshot_changed': 409, 'readiness_requeue_conflict': 409}.get(code, 503)
@@ -566,6 +574,8 @@ async def _execute(
     uow: PulseUnitOfWork,
     cursor_binding: str | None = None,
     json_ready: bool = False,
+    readiness_route: str = "delivery-evidence",
+    readiness_query: Mapping[str, str | int | None] | None = None,
 ) -> object:
     try:
         result = await getattr(use_case, "execute")(
@@ -583,7 +593,8 @@ async def _execute(
         ValueError,
     ) as exc:
         raise _http_error(exc, board_id=board_id, spec_id=getattr(command, "spec_id", None),
-                          card_id=getattr(command, "card_id", None)) from exc
+                          card_id=getattr(command, "card_id", None), readiness_route=readiness_route,
+                          readiness_query=readiness_query) from exc
     return result if json_ready else _native(result, cursor_binding=cursor_binding)
 
 
@@ -1271,7 +1282,8 @@ async def get_persisted_delivery_readiness(board_id: str, spec_id: str, response
     result = await _execute(GetPersistedDeliveryReadinessUseCase(),
         PersistedReadinessQuery(board_id=board_id, spec_id=spec_id,
             card_id=card_id, unit_limit=unit_limit, cursor=cursor),
-        board_id=board_id, principal=principal, uow=uow, json_ready=True)
+        board_id=board_id, principal=principal, uow=uow, json_ready=True,
+        readiness_route="delivery-readiness-projection", readiness_query={"card_id": card_id, "unit_limit": unit_limit})
     return JSONResponse(result, headers={'Cache-Control': 'no-store'})
 
 
@@ -1294,7 +1306,7 @@ async def requeue_persisted_delivery_readiness(board_id: str, spec_id: str,
     return await _execute(RequeuePersistedReadinessUseCase(),
         ReadinessRequeueCommand(board_id=board_id, spec_id=spec_id,
             **body.model_dump()),
-        board_id=board_id, principal=principal, uow=uow)
+        board_id=board_id, principal=principal, uow=uow, readiness_route="delivery-readiness-projection")
 
 
 @router.get("/{board_id}/specs/{spec_id}/delivery-summary")
@@ -1307,16 +1319,20 @@ async def get_delivery_summary(board_id: str, spec_id: str, response: Response, 
     from core.models.delivery_summary import DeliverySummaryQuery
 
     response.headers['Cache-Control'] = 'no-store'
+    retry_query = {"group": group, "limit": limit}
     if (set(request.query_params) - {'group', 'limit', 'cursor'}
             or any(len(request.query_params.getlist(key)) != 1 for key in request.query_params)):
-        raise _http_error(ReadinessReadError('readiness_query_invalid'))
+        raise _http_error(ReadinessReadError('readiness_query_invalid'), board_id=board_id, spec_id=spec_id,
+                          readiness_route="delivery-summary", readiness_query=retry_query)
     try:
         query = DeliverySummaryQuery(board_id=board_id, spec_id=spec_id,
             group=group, limit=limit, cursor=cursor)
     except ValueError as exc:
-        raise _http_error(ReadinessReadError('readiness_query_invalid')) from exc
+        raise _http_error(ReadinessReadError('readiness_query_invalid'), board_id=board_id, spec_id=spec_id,
+                          readiness_route="delivery-summary", readiness_query=retry_query) from exc
     result = await _execute(GetDeliverySummaryUseCase(), query,
-        board_id=board_id, principal=principal, uow=uow, json_ready=True)
+        board_id=board_id, principal=principal, uow=uow, json_ready=True,
+        readiness_route="delivery-summary", readiness_query=retry_query)
     return JSONResponse(result, headers={'Cache-Control': 'no-store'})
 
 
@@ -1327,7 +1343,7 @@ async def get_delivery_readiness_summary(board_id: str, spec_id: str, response: 
     response.headers['Cache-Control'] = 'no-store'
     return await _execute(GetDeliveryReadinessBoardSummaryUseCase(),
         DeliveryEvidenceQuery(board_id=board_id, spec_id=spec_id),
-        board_id=board_id, principal=principal, uow=uow)
+        board_id=board_id, principal=principal, uow=uow, readiness_route="delivery-readiness-summary")
 
 
 @router.get("/{board_id}/specs/{spec_id}/delivery-evidence")
@@ -1343,17 +1359,22 @@ async def get_delivery_evidence(board_id: str, spec_id: str, response: Response,
     snapshot_id: str | None = Query(default=None, pattern=r'^[0-9a-f]{64}$'),
     principal: Principal = Depends(require_principal), uow: PulseUnitOfWork = Depends(get_unit_of_work)) -> object:
     response.headers["Cache-Control"] = "no-store"
+    retry_query = {"view": "readiness", "card_id": card_id if card_id and card_id.strip() else None,
+                   "phase": phase if phase != "all" else None, "limit": limit}
     if view == 'readiness' and set(request.query_params) - (DeliveryEvidenceReadQuery.model_fields.keys() - {'board_id', 'spec_id'}):
-        raise _http_error(ReadinessReadError('readiness_query_invalid'))
+        raise _http_error(ReadinessReadError('readiness_query_invalid'), board_id=board_id, spec_id=spec_id,
+                          readiness_query=retry_query)
     try:
         command = DeliveryEvidenceReadQuery(board_id=board_id, spec_id=spec_id,
             card_id=card_id, cursor=cursor, record_id=record_id, limit=limit, view=view, edition=edition,
             phase=phase, issue_id=issue_id, snapshot_id=snapshot_id)
     except ValidationError as exc:
         if view == 'readiness' or any(issue['type'] == 'readiness_query_invalid' for issue in exc.errors()):
-            raise _http_error(ReadinessReadError('readiness_query_invalid')) from exc
+            raise _http_error(ReadinessReadError('readiness_query_invalid'), board_id=board_id, spec_id=spec_id,
+                              readiness_query=retry_query) from exc
         raise HTTPException(status_code=422, detail='delivery_history_scope_invalid') from exc
-    return await _execute(GetDeliveryEvidenceUseCase(), command, board_id=board_id, principal=principal, uow=uow)
+    return await _execute(GetDeliveryEvidenceUseCase(), command, board_id=board_id, principal=principal, uow=uow,
+                          readiness_query=retry_query)
 
 
 @router.post("/{board_id}/specs/{spec_id}/delivery-evidence")

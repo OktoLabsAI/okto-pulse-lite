@@ -979,3 +979,11 @@ Card filter when the assessment applies to a Card. Other atomic report
 gates point to the existing Card detail read and retain the native gate
 details. The native Core error and readiness assessment are shared with
 the original transport. The Lite REST adapter supplies the recovery URL.
+
+Readiness query errors now provide a `GET` action on the corresponding
+Delivery read. The action keeps the Board, Spec, valid filters and page
+size. It starts a fresh page without the expired cursor, snapshot or
+snapshot-bound issue reference. A requeue conflict points to the current
+persisted projection so the caller can inspect it before deciding whether
+to requeue again. HTTP status, cache policy and native diagnostics keep
+their existing contract.
