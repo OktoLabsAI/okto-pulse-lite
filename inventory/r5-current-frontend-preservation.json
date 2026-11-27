@@ -1,0 +1,1577 @@
+{
+  "scope": "Current frontend path and declaration preservation, pinned Vitest cases and executed browser cases.",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "candidate_commit": "5311b6a6a8314e04f758b58995f51ab8f971235c",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7"
+  },
+  "source": {
+    "original_paths": 736,
+    "removed_paths": 0,
+    "modified_paths": 99,
+    "added_paths": 6,
+    "reviewed_declaration_absences": 22,
+    "artifact_audit": "inventory/r5-release-cross-surface-current.json",
+    "absence_review": "inventory/r5-ui-declaration-absences.json"
+  },
+  "vitest": {
+    "scope": "Passing Vitest JUnit occurrences matched by test file and full title. Equal titles in changed files do not prove equal assertions. Repeated titles identify counts, not individual parameter values.",
+    "inputs": {
+      "inventory/r5-frontend-v043-paired-results.json": "51c9f61ce182e195b2ec6d1e23a68aefac0c303e1d29f92b6745de2a22db3627",
+      "inventory/r5-current-frontend-test-run.json": "5b018da0e7d3ba472f0d381c6a8bbeedc5734ce62e408e7352e5bca4973afac7",
+      "inventory/baseline-identity.json": "ef080936445913c0b6d8cf369d1d3ecd197b48753727f61761e303e9da9a192e",
+      "inventory/frontend_test_files.csv": "c90a2b06771eb67be5336f381e4e5e66100768329b4dc28dd67c3a73ca6ee2dd",
+      "inventory/r5-frontend-regression-fidelity-case-review.json": "003a481f641abfb78289b2d7cdba870921a6b94e2b8260f2a7865a4050cbb7cc",
+      "CHANGE_MATRIX.csv": "8ef58934d06e97f5d73b8763c692fb2821ec1115d66398fce559c3c423b55750"
+    },
+    "shared_package_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a",
+    "baseline": {
+      "commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "frontend_tree": "5a682d71fa7d4bb4b0185822bee16f61cb1db2f0",
+      "passing_files": 305,
+      "passing_cases": 3105,
+      "junit": {
+        "path": "D:/tmp/r5q/frontend-v043-to-current/tag.xml",
+        "sha256": "f56722f3750a8159ab170ee007663ae369832f820db69e1fdfaee0f141f4d347"
+      },
+      "log": {
+        "path": "D:/tmp/r5q/frontend-v043-to-current/tag.log",
+        "sha256": "1ff171032700ab3b34e96938b1610389d95c80b1406d2b4d65fccbc2edde46c1"
+      }
+    },
+    "lite": {
+      "commit": "a60aaba3b0d814ef6c83e8327e25797d24a7619b",
+      "frontend_tree": "4970cec0d596a100fe3fa7be89e7b0867ba79ca9",
+      "embedded_frontend_tree": "a602d540d668b6aabf332c0c4b8fe1aeead80c53",
+      "passing_files": 308,
+      "passing_cases": 3155,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.xml",
+        "sha256": "52e017540be246c7fdf692c38d4d022961debeae4c0c4bafcf23bbed061fa2bf"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.log",
+        "sha256": "902a55d8816ba42dcf09e6a1d561e8ec655f7a26f87a9f43779a48e42c58cc15"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "wheel": {
+        "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7"
+      }
+    },
+    "same_title_occurrences": 3066,
+    "same_title_occurrences_in_unchanged_test_files": 2396,
+    "same_title_occurrences_in_changed_test_files": 670,
+    "original_files_missing_in_lite_junit": [],
+    "lite_only_files": [
+      "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
+      "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+      "frontend/src/services/__tests__/api.guidelineUnlink.test.ts"
+    ],
+    "pinned_files_outside_vitest": [
+      "frontend/explore.spec.ts",
+      "frontend/explore2.spec.ts",
+      "frontend/test_kg.spec.ts",
+      "frontend/tests/canvas/architecture-margins.spec.ts",
+      "frontend/tests/canvas/cognitive-center.spec.ts",
+      "frontend/tests/canvas/delivery-evidence.spec.ts",
+      "frontend/tests/canvas/evidence-matrix.spec.ts",
+      "frontend/tests/canvas/lineage-routing.spec.ts",
+      "frontend/tests/e2e/delivery-readiness.spec.ts",
+      "frontend/tests/e2e/graph-empty-states.spec.ts",
+      "frontend/tests/e2e/graph-filters.spec.ts",
+      "frontend/tests/e2e/graph-layout.spec.ts",
+      "frontend/tests/e2e/graph-pagination.spec.ts",
+      "frontend/tests/e2e/graph-selection.spec.ts",
+      "frontend/tests/e2e/graph-tooltip.spec.ts",
+      "frontend/tests/e2e/historical-archives.spec.ts",
+      "frontend/tests/e2e/historical-context.spec.ts",
+      "frontend/tests/e2e/installed-delivery.spec.ts",
+      "frontend/tests/e2e/kg-canvas-auto-update.spec.ts",
+      "frontend/tests/e2e/kg-health.spec.ts",
+      "frontend/tests/e2e/lineage-without-sprints.spec.ts",
+      "frontend/tests/e2e/onboarding.spec.ts",
+      "frontend/tests/e2e/readiness-persisted.spec.ts",
+      "frontend/tests/visual/architecture-visual-registry.spec.ts",
+      "frontend/tests/visual/graph-canvas.spec.ts"
+    ],
+    "original_only_cases": [
+      {
+        "file": "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+        "title": "ArchitectureDiagramEditor > shows non-Excalidraw diagram payloads instead of an empty canvas",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — independent reviewer policy > patches reviewer_separation_mode when a policy is selected",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — independent reviewer policy > renders the persisted mode and offers all three policies",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — independent reviewer policy > uses the creation default and refuses an unknown policy",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "title": "DefaultBoardConfigPanel > versions the independent reviewer policy in Global Default",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "title": "GuidelineImpactDialog semantic board configuration > keeps context-only adoption understandable and links to metric authoring",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "title": "GuidelineImpactDialog semantic board configuration > previews the exact semantic configuration without legacy aliases",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > creates a semantic revision using the native REST patch",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > does not grant metric authoring authority to remove a native target",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > fails closed when metric-author authority is lost after editing metrics",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > fails closed when revision-create authority is absent",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > keeps edits and the idempotency key on retry, but changes the key for a new payload",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > matches Core metric-code syntax and case-insensitive reservations",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > opens the dedicated semantic help from the editor",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > preserves current metrics in a text-only revision without metric-author authority",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > publishes an empty metrics array when returning to context-only",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > refuses an unsupported wire target without offering conversion or writing",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > rejects a threshold outside 0..100",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > removes a native target with explicit version bump and preserves the loaded revision",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > reports a native noop without claiming that a revision was created",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > shows fixed Confidence and removes deterministic authoring controls",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor semantic authoring > shows the required bump and preserves the draft after semantic rejection",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "title": "GuidelinesPanel immutable policy import/export > imports semantic metrics when metric-author authority is granted",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "title": "GuidelinesPanel immutable policy import/export > requires metric-author authority only when the envelope contains semantic metrics",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+        "title": "HelpPanel Policy Governance guide > opens semantic metric authoring and board-configuration guidance",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+        "title": "IdeationModal Max ambiguity gate panel > keeps quality readable but removes the gate wrapper and skip control when the board gate is disabled",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > edits Full Control from its real preset base and stores a sparse delta",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > edits a preset-linked effective tree and persists only its direct delta",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > keeps selected preset owner-review dangling_base_preset visible while using its fail-closed base",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > keeps selected preset owner-review invalid_permission_migration_review visible while using its fail-closed base",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > keeps selected preset owner-review invalid_preset_flags visible while using its fail-closed base",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > resolves a preset-less delta from Full Control when built-ins are shuffled",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > round-trips the projected raw board ceiling against the real agent base",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > persists agent self-answering through the existing board update flow",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "title": "QualityPanel > records a governed assessment with score, pinpoint finding and optional question",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx",
+        "title": "RefinementModal ambiguity gate > hides the panel when the board policy is disabled",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx",
+        "title": "MissingLinkNotice > shows exact references and current policy, then clears a corrected observation",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "title": "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+        "title": "frontend credential surface gate > allows only reveal-once test sentinels and exact documentation placeholders",
+        "occurrences": 1
+      }
+    ],
+    "original_only_case_review_statuses": {
+      "authorized_change": 27,
+      "passing_counterpart": 12
+    },
+    "original_only_cases_requiring_followup": [],
+    "lite_only_cases": [
+      {
+        "file": "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx",
+        "title": "ArchitectureDiagramEditor > renders Mermaid in a sandboxed frame and surfaces a preview error",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — Bug regression policy > uses the native defaults and sends only the changed setting",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — agent-mediated Code Traceability > edits Accepted attestor policy and preserves the other saved policy values",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — agent-mediated Code Traceability > edits Evidence receipt requirement and preserves the other saved policy values",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — agent-mediated Code Traceability > edits Implementation overlap policy and preserves the other saved policy values",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — agent-mediated Code Traceability > edits Observed source state policy and preserves the other saved policy values",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — agent-mediated Code Traceability > edits Receipt content retention and preserves the other saved policy values",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — agent-mediated Code Traceability > edits receipt resolution, freshness in minutes and minimum trust",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — reviewer attribution > patches reviewer_separation_mode when a policy is selected",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — reviewer attribution > shows a legacy enforce setting as a warning and offers both advisory modes",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx",
+        "title": "BoardSettingsForm — reviewer attribution > uses the creation default and refuses an unknown policy",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "title": "DefaultBoardConfigPanel > uses Lite authorship defaults when saving the first template",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "title": "DefaultBoardConfigPanel > versions the reviewer attribution setting in Global Default",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DefaultBoardConfigPanel.test.tsx",
+        "title": "DefaultBoardConfigPanel > versions the stored Bug regression policy and severity together in Global Default",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx",
+        "title": "DesignSystemPanel > keeps structured tokens and rules while editing a payload with prose",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
+        "title": "shows a 'Blocked' scope gate and its effective configuration",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
+        "title": "shows a 'Passed' scope gate and its effective configuration",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
+        "title": "shows a 'Skipped' scope gate and its effective configuration",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guided-help/__tests__/GuidedHelpProvider.test.tsx",
+        "title": "GuidedHelpProvider > pauses a requested tour without losing the step or moving restored focus on resume",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "title": "GuidelineImpactDialog semantic board configuration > explains context-only adoption with the existing enforcement rules",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineImpactDialog.test.tsx",
+        "title": "GuidelineImpactDialog semantic board configuration > previews enforcement and confidence changes with read-only legacy thresholds",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > fails closed when revision-create authority is absent",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > keeps edits and the idempotency key on retry, but changes the key for a new payload",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > opens the dedicated semantic help from the editor",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > preserves current metrics in a text-only revision without metric-author authority",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > refuses an unsupported wire target without offering conversion or writing",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > reports a native noop without claiming that a revision was created",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > shows fixed Confidence and all legacy metrics without exposing authoring",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx",
+        "title": "GuidelineRevisionEditor > shows the required bump and preserves the draft after semantic rejection",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "title": "GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author false)",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/guidelines/__tests__/GuidelinesPanel.import-export.test.tsx",
+        "title": "GuidelinesPanel immutable policy import/export > rejects an entire selection with a legacy metric file (metric author true)",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "title": "Pulse Lite Help > describes the optional review and Test Card paths alongside the remaining gates",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "title": "Pulse Lite Help > documents the native default of three scenarios per Test Card",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "title": "Pulse Lite Help > explains local startup and the public MCP catalog",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx",
+        "title": "Pulse Lite Help > wraps keyboard focus using the visible mobile topic selector",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx",
+        "title": "HelpPanel after maintenance CLI retirement > guides Lite agents to callable MCP tools and retained graph operations",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx",
+        "title": "HelpPanel Policy Governance guide > opens semantic metric history and board-configuration guidance",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+        "title": "IdeationModal Max ambiguity gate panel > keeps the ambiguity gate status scoped to the selected entity board",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/ideations/__tests__/IdeationModal.ambiguity-gate.test.tsx",
+        "title": "IdeationModal Max ambiguity gate panel > shows the disabled board gate alongside quality without an override control",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/ideations/__tests__/IdeationModal.test.tsx",
+        "title": "IdeationModal report export > focuses the named detail dialog and restores the opener on dismissal",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/CardModal.test.tsx",
+        "title": "CardModal > focuses the named card dialog on opening and returns focus on Escape",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/CardModal.test.tsx",
+        "title": "human delivery from Card status > can use the recorded progress for a native transition from the delivery form",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx",
+        "title": "CreateCardModal selective Knowledge integration > exposes the existing labels and the selected card type to assistive technology",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx",
+        "title": "CreateCardModal selective Knowledge integration > restores focus to the opener after wrapping Tab inside the dialog",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx",
+        "title": "CreateCardModal selective Knowledge integration > uses the current Board scenario limit and rechecks it before submitting",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx",
+        "title": "KanbanCard Rejected projection > exposes distinct keyboard controls for moving and opening the card",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx",
+        "title": "KanbanCard Rejected projection > keeps archived card details reachable when moving is disabled",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx",
+        "title": "PathBRemediationPanel > confirms only the Test Card and pending scenario selected for the governing revision",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/knowledge/__tests__/KGHelpModal.schema.test.tsx",
+        "title": "KGHelpModal schema contract > keeps the graph inactive until its help dialog closes and returns focus",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/knowledge/__tests__/KnowledgeGraphPage.diagnostics.test.tsx",
+        "title": "KnowledgeGraphPage — independent diagnostics > resizes and resets the graph controls from the keyboard and retains the chosen width",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > grants or revokes board access without editing a legacy preset or ceiling",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx",
+        "title": "AgentsModal reveal-once credentials > keeps the reveal-once buffer while switching between agent panels",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > announces the menu state and returns keyboard focus after dismissal",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > keeps focus inside Agents and returns it to the Header menu after Escape",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > keeps keyboard focus inside About and returns it to the Header menu",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > keeps keyboard focus inside Board and returns it to the Header menu",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > keeps keyboard focus inside Knowledge Graph and returns it to the Header menu",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > loads saved closeout and graph query policies and patches only the changed control",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > navigates Board settings tabs with arrows before loading the selected panel",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > preserves historical self-answering settings when another policy changes",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > reads the Bug regression policy from the current Board and patches only the edited field",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > returns focus from Help to the Header menu that opened it",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/layout/Header.board-settings.test.tsx",
+        "title": "Header Board settings resource automation > synchronizes Board dialog state for the menu, keyboard and banner entry point",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx",
+        "title": "ModalStackRenderer graph-node keyboard navigation > focuses node details on open and returns focus to the opener on Escape",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx",
+        "title": "ModalStackRenderer graph-node keyboard navigation > includes Back in the drill-down focus order and opens the previous node",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "title": "QualityPanel > records a governed assessment in approved with score, finding and question",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/quality/__tests__/QualityPanel.test.tsx",
+        "title": "QualityPanel > records a governed assessment in review with score, finding and question",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/refinements/__tests__/RefinementModal.ambiguity-gate.test.tsx",
+        "title": "RefinementModal ambiguity gate > shows the disabled board gate even when the current edition has no assessment",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/refinements/__tests__/RefinementModal.test.tsx",
+        "title": "RefinementModal handleMove error surfacing (AC1) > focuses the named detail dialog and restores the opener on dismissal",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/shared/__tests__/MissingLinkNotice.test.tsx",
+        "title": "MissingLinkNotice > shows the exact references and keeps the gate visible through policy and finding changes",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+        "title": "SpecModal Activity tab > appends a draft scenario to an executing Spec using the current snapshot",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx",
+        "title": "SpecModal Activity tab > contains keyboard focus and returns it to the control that opened the Spec",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx",
+        "title": "SpecModal Dependencies workspace > describes the validation blocker without attributing it to dependencies",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "title": "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in approved",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecModal.validationTabs.test.tsx",
+        "title": "SpecModal validation navigation > offers the validation form for the canonical Spec Validation gate blocker in review",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "title": "Planning readiness explanations > shows Architecture (architecture) with its explanation",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "title": "Planning readiness explanations > shows Policy compliance (policy_compliance) with its explanation",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "title": "Planning readiness explanations > shows Resource allocation (resource_coverage) with its explanation",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "title": "Planning readiness explanations > shows Test planning (test_card_coverage) with its explanation",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx",
+        "title": "SpecsPanel grouping modes > exposes the Spec title as a keyboard-operable control within the heading",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx",
+        "title": "StoriesPanel > exposes the saved Story title as a button and returns focus on Escape",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/components/traceability/LineagePathsPanel.test.tsx",
+        "title": "shows a corrective Bug and the declared source of its link",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx",
+        "title": "useDialogFocusTrap > preserves focus deliberately set inside the dialog before the initial frame",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/services/__tests__/api.guidelineUnlink.test.ts",
+        "title": "accepts the empty successful guideline unlink response",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/src/services/__tests__/api.guidelineUnlink.test.ts",
+        "title": "propagates a guideline unlink conflict to the panel",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+        "title": "frontend credential surface gate > allows exact reveal-once, documentation and Mermaid literals",
+        "occurrences": 1
+      },
+      {
+        "file": "frontend/tests/unit/frontendCredentialSurfaceGate.test.ts",
+        "title": "frontend credential surface gate > scans the generated Mermaid bundle for standalone credentials",
+        "occurrences": 1
+      }
+    ],
+    "repeated_original_titles": [
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx",
+        "title": "renders the server missing diagnosis and next step without loading technical checks",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx",
+        "title": "explains unresolved scope and keeps saving disabled until a valid reload",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/permissions/PresetEditorModal.lineage.test.tsx",
+        "title": "PresetEditorModal lineage > shows 'owner review' without silently clearing review",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.test.ts",
+        "title": "semanticPolicyModel > rejects malformed or cross-projection cursor pages",
+        "occurrences": 4
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/CriterionVerificationPanel.test.tsx",
+        "title": "criterion verification authoring > does not silently rewrite unsupported or legacy metadata",
+        "occurrences": 4
+      },
+      {
+        "file": "frontend/src/services/__tests__/api.codeTraceability.test.ts",
+        "title": "Code Traceability REST client > preserves unrelated or malformed errors without retry",
+        "occurrences": 7
+      }
+    ],
+    "repeated_lite_titles": [
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/CardDeliveryDoDPanel.test.tsx",
+        "title": "renders the server missing diagnosis and next step without loading technical checks",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/code-traceability/__tests__/TaskRequirementControl.test.tsx",
+        "title": "explains unresolved scope and keeps saving disabled until a valid reload",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/permissions/PresetEditorModal.lineage.test.tsx",
+        "title": "PresetEditorModal lineage > shows 'owner review' without silently clearing review",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/policy-compliance/__tests__/semanticPolicyModel.test.ts",
+        "title": "semanticPolicyModel > rejects malformed or cross-projection cursor pages",
+        "occurrences": 4
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/CriterionVerificationPanel.test.tsx",
+        "title": "criterion verification authoring > does not silently rewrite unsupported or legacy metadata",
+        "occurrences": 4
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "title": "Planning readiness explanations > shows Architecture (architecture) with its explanation",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
+        "title": "Planning readiness explanations > shows Resource allocation (resource_coverage) with its explanation",
+        "occurrences": 2
+      },
+      {
+        "file": "frontend/src/services/__tests__/api.codeTraceability.test.ts",
+        "title": "Code Traceability REST client > preserves unrelated or malformed errors without retry",
+        "occurrences": 7
+      }
+    ]
+  },
+  "browser": {
+    "original": 52,
+    "same_file_and_title": 39,
+    "reviewed_original_titles": 13,
+    "retained_declarations": 55,
+    "supplemental_declarations": 3,
+    "passed": 55,
+    "not_in_baseline": {
+      "report": "r5-native-activity-preservation.json",
+      "tests": {
+        "frontend/tests/e2e/historical-archives.spec.ts": [
+          "packaged archive navigation, section access, revocation, responsive layout and accessibility"
+        ],
+        "frontend/tests/e2e/historical-context.spec.ts": [
+          "packaged spec historical context preserves provenance, safe text and revoked access",
+          "packaged card historical context preserves provenance, safe text and revoked access"
+        ]
+      }
+    },
+    "collection": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/current.list.json",
+      "sha256": "5b68ebac2916ac46fbf1f5e970358576fc12606dc94817defa68266a21c96888"
+    },
+    "supplemental_collection": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/supplemental.list.json",
+      "sha256": "e0d2ed2416ccff81581bf431d7cef111f54493ce3e11b52400e864dba158b6ff"
+    },
+    "installed_delivery_fixture_result": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/installed-delivery-current/test_installed_spa_preserves_n0/installed-browser-result.json",
+      "sha256": "5620b6cfb43ad5c5e0ec21aaf5ce606d1c0c996783af1a85998eb6aaa26a24ad"
+    },
+    "runs": {
+      "canvas": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/canvas.xml",
+          "sha256": "33f296154491bc929db1babb22d78067471c87ef84f1ba0c7e879a298eb387af"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/canvas.log",
+          "sha256": "39180362a6842873a584d3de73c48acd993fe7a7b20a4814bb428e1bc17c5c96"
+        },
+        "outcomes": {
+          "passed": 10,
+          "skipped": 2
+        }
+      },
+      "standalone": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/standalone.xml",
+          "sha256": "827fed259366aa9ee92d9402fb27373e057623fcfea3e678784a2851c609fcfc"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/standalone.log",
+          "sha256": "785478119e4107157d58982ffeb7469eb34823fa201d9541fe5c8ee7dd879476"
+        },
+        "outcomes": {
+          "passed": 10,
+          "error": 3
+        }
+      },
+      "readiness": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/readiness.xml",
+          "sha256": "f837bef83b71d827e18dd2264c993128dea45d9bc8fbfdb2ce01bf8f4d57ff9c"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/readiness.log",
+          "sha256": "6b2e463057ff92d6275a968ac83d7c6c86c37d0e9def9c81b1cc21fefa6d5805"
+        },
+        "outcomes": {
+          "passed": 5
+        }
+      },
+      "native_canvas": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/native-canvas/test_inherited_br_promoted_ir_0/browser.xml",
+          "sha256": "612283f5e2a3d5ce559aa4818718de5b145687f7963e444b838fa8306c92c42a"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/native-canvas/test_inherited_br_promoted_ir_0/browser.log",
+          "sha256": "86b0e198c32fe1ed0c2b8457bab72c6cdae953029221165f1afa020fc34ca44c"
+        },
+        "outcomes": {
+          "passed": 2
+        }
+      },
+      "installed_delivery": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/installed-delivery-current/test_installed_spa_preserves_n0/browser.xml",
+          "sha256": "b9e3ddea7013ec063d3d6d5656caf3ed96ae54ccfdddd2b2d71a37ca659bfe08"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/installed-delivery-current/test_installed_spa_preserves_n0/browser.log",
+          "sha256": "8b1a82898e1006213c40be6121e01cbd996215677ff6cf41429142d4ff71f363"
+        },
+        "outcomes": {
+          "passed": 1
+        }
+      },
+      "installed_root": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/root-current.xml",
+          "sha256": "8f7f0c9018d03ae368c70e32f247c4fc9c389700a10008bc74e78c2919a6d618"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/root-current.log",
+          "sha256": "e581e1e6b67a1b240814f6f640a87fa2ef9bc0acd71ac464a6c50acfcdc4eb0e"
+        },
+        "outcomes": {
+          "passed": 6
+        }
+      },
+      "installed_graph": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/graph-current.xml",
+          "sha256": "b70be5a8759c4e7f9b1194ffcec31c90ec4b7278691ef510dd85e9fa3e673e86"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/graph-current.log",
+          "sha256": "aaa28d305fd4e3af568039b8bf7ece388fd22518edacf02ffd7f66d56efbccd6"
+        },
+        "outcomes": {
+          "passed": 17
+        }
+      },
+      "installed_visual": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/visual-current.xml",
+          "sha256": "6913c42af4dd61fe52382c04cede788dec1e2393f44e8eadba6dbc7d3760b268"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/visual-current.log",
+          "sha256": "f9fbe97d173857101655579ac4fefd4ff363dcfb60790082d840d812b1d14bdd"
+        },
+        "outcomes": {
+          "passed": 4
+        }
+      }
+    },
+    "cases": [
+      {
+        "file": "frontend/explore.spec.ts",
+        "title": "home opens the selected Board and exposes its five stage views",
+        "observations": [
+          {
+            "run": "installed_root",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/explore2.spec.ts",
+        "title": "the Board menu opens the native Knowledge Graph and can return to Stories",
+        "observations": [
+          {
+            "run": "installed_root",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/test_kg.spec.ts",
+        "title": "Knowledge Graph help section headers share the same left edge",
+        "observations": [
+          {
+            "run": "installed_root",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/test_kg.spec.ts",
+        "title": "empty Board opens the English Knowledge Graph help",
+        "observations": [
+          {
+            "run": "installed_root",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/test_kg.spec.ts",
+        "title": "native consolidation projects a Card and its parent Spec into the Board graph",
+        "observations": [
+          {
+            "run": "installed_root",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/test_kg.spec.ts",
+        "title": "v0.4.3 historical-consolidation route assumptions are absent",
+        "observations": [
+          {
+            "run": "installed_root",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/architecture-keyboard.spec.ts",
+        "title": "closing connection details restores the opener without applying Delete to the canvas",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/architecture-keyboard.spec.ts",
+        "title": "legacy element details transfer focus and close before fullscreen",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/architecture-keyboard.spec.ts",
+        "title": "legacy fullscreen consumes Escape before it bubbles",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/architecture-margins.spec.ts",
+        "title": "dragging left/top grows the canvas without jumping the other nodes or accumulating drift",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/architecture-margins.spec.ts",
+        "title": "negative nodes and connectors are visible after fit, without changing stored coordinates",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/architecture-margins.spec.ts",
+        "title": "zoom, focus, fullscreen and read-only keep negative nodes reachable without writes",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/cognitive-center.spec.ts",
+        "title": "explains next steps, opens artifacts, paginates and removes historical actions",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/cognitive-center.spec.ts",
+        "title": "waiver requires an explicit decision and portal help never shifts the layout",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/delivery-evidence.spec.ts",
+        "title": "native partial proof stays blocked in the read-only Spec rollup",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "skipped"
+          },
+          {
+            "run": "native_canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/delivery-evidence.spec.ts",
+        "title": "records authentic proof through the Card endpoint and reads it in the native interface",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "skipped"
+          },
+          {
+            "run": "native_canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/evidence-matrix.spec.ts",
+        "title": "contextual TR reference stays visible without becoming implementation coverage",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/canvas/lineage-routing.spec.ts",
+        "title": "React Flow uses the explicit right source, and every displayed status has a distinct node/minimap color",
+        "observations": [
+          {
+            "run": "canvas",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/delivery-readiness.spec.ts",
+        "title": "P08/U01/U04/U09: native board and Delivery show separate accessible metrics",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-empty-states.spec.ts",
+        "title": "empty-yet state renders when the board has no nodes (AC-19)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-empty-states.spec.ts",
+        "title": "error state exposes Retry and re-runs the fetch (AC-20)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-empty-states.spec.ts",
+        "title": "filtered-empty state shows when every node is filtered out (AC-19)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-empty-states.spec.ts",
+        "title": "installed mobile graph controls leave the empty state reachable in dark mode",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-empty-states.spec.ts",
+        "title": "installed mobile graph controls leave the empty state reachable in light mode",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-filters.spec.ts",
+        "title": "edge chip toggle hides only the targeted edge type (AC-5)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-filters.spec.ts",
+        "title": "minimum relevance filters nodes in real time (AC-6)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-layout.spec.ts",
+        "title": "KG canvas renders a non-grid, force-directed layout (AC-1)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-layout.spec.ts",
+        "title": "installed narrow Sigma canvas stays usable with controls and node details",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-pagination.spec.ts",
+        "title": "Load More appends a page once and hides when the cursor is exhausted (AC-17)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-pagination.spec.ts",
+        "title": "changing node-limit dropdown refetches and updates node count (AC-9)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-selection.spec.ts",
+        "title": "click selection highlights neighbours and paneClick clears it (AC-4)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-selection.spec.ts",
+        "title": "double-click opens the detail panel",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-tooltip.spec.ts",
+        "title": "hover on a node shows a delayed tooltip with title and confidence (AC-7)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-tooltip.spec.ts",
+        "title": "single-click opens the preview panel, close button clears it (AC-8)",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/graph-tooltip.spec.ts",
+        "title": "tooltip disappears when the mouse leaves the node",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/historical-archives.spec.ts",
+        "title": "packaged archive navigation, section access, revocation, responsive layout and accessibility",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "error"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/historical-context.spec.ts",
+        "title": "packaged card historical context preserves provenance, safe text and revoked access",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "error"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/historical-context.spec.ts",
+        "title": "packaged spec historical context preserves provenance, safe text and revoked access",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "error"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/installed-delivery.spec.ts",
+        "title": "installed SPA shows accepted native proof without granting missing IR coverage",
+        "observations": [
+          {
+            "run": "installed_delivery",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/kg-canvas-auto-update.spec.ts",
+        "title": "canvas reacts to a kg.session.committed event within 2s",
+        "observations": [
+          {
+            "run": "installed_graph",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/kg-health.spec.ts",
+        "title": "KGHealthView passes accessibility, responsive navigation, help and maintenance absence",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/lineage-without-sprints.spec.ts",
+        "title": "packaged lineage connects Spec to task and opens its details without a Sprint stage",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-1 first-time user › mounts on slide 1 immediately after Terms accept",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-10 dismissal paths › \"Get started\" CTA on slide 4 sets flag + fires CustomEvent",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-10 dismissal paths › Backdrop click sets flag + fires CustomEvent",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-10 dismissal paths › Close (X) button sets flag + fires CustomEvent",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-10 dismissal paths › Esc key sets flag + fires CustomEvent",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-2 returning user › does NOT mount when the completion flag is set",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/onboarding.spec.ts",
+        "title": "OnboardingModal — TS-7 keyboard navigation › Right + Right + Esc advances to slide 3 then closes with flag set",
+        "observations": [
+          {
+            "run": "standalone",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/readiness-persisted.spec.ts",
+        "title": "SC19: a delayed report retains g1 and swaps totals with obligation rows at g2",
+        "observations": [
+          {
+            "run": "readiness",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/readiness-persisted.spec.ts",
+        "title": "SC20: a failing Spec retains its prior generation while another Spec remains current",
+        "observations": [
+          {
+            "run": "readiness",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/readiness-persisted.spec.ts",
+        "title": "SC20: initial, unknown and N/A states remain distinct; changing board clears the prior generation",
+        "observations": [
+          {
+            "run": "readiness",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/readiness-persisted.spec.ts",
+        "title": "SC21: accessible labels expose phase, freshness and proof state to keyboard and assistive technology",
+        "observations": [
+          {
+            "run": "readiness",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/e2e/readiness-persisted.spec.ts",
+        "title": "persisted panel renders percentages within one second in 100 warm openings",
+        "observations": [
+          {
+            "run": "readiness",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/visual/architecture-visual-registry.spec.ts",
+        "title": "Architecture visual resolver screenshots › renders semantic matrix in dark mode",
+        "observations": [
+          {
+            "run": "installed_visual",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/visual/architecture-visual-registry.spec.ts",
+        "title": "Architecture visual resolver screenshots › renders semantic matrix in light mode",
+        "observations": [
+          {
+            "run": "installed_visual",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/visual/graph-canvas.spec.ts",
+        "title": "baseline snapshot in dark mode",
+        "observations": [
+          {
+            "run": "installed_visual",
+            "outcome": "passed"
+          }
+        ]
+      },
+      {
+        "file": "frontend/tests/visual/graph-canvas.spec.ts",
+        "title": "baseline snapshot in light mode",
+        "observations": [
+          {
+            "run": "installed_visual",
+            "outcome": "passed"
+          }
+        ]
+      }
+    ]
+  },
+  "delivery_harness": {
+    "initial_failure": "The Coverage panel captured its one-time snapshot before the native projection was current.",
+    "failed_playwright": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/installed-delivery/test_installed_spa_preserves_n0/browser.xml",
+      "sha256": "d458b21b39efc89d6da59c3ed77a0a4b38c0774583b0c03a07596f5571464d5e"
+    },
+    "change": "The harness now waits for the fixture's first current native generation before the original Playwright test opens Coverage.",
+    "current_harness": {
+      "path": "tests/test_installed_delivery_browser.py",
+      "sha256": "b572b0362736d399924fb9c5099a017c28d4f6f6396930990d19a0b2275c211c"
+    },
+    "current_pytest": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/installed-delivery-current.xml",
+      "sha256": "dae5cb01b8eb90527563f1246e4eb36d9d55cc940e0d2595d2953b9af5fbaada"
+    },
+    "coverage_controls": {
+      "passed": 27,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/coverage.xml",
+        "sha256": "64bfe47f193d167b93c986bb07fad4ccdce393f3ce9f94109580f94bcb9316d1"
+      }
+    }
+  },
+  "verifier_negative_control": {
+    "scenario": "Omit one passing graph case in memory.",
+    "outcome": "rejected",
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/ui-preservation-a60aaba3/negative.log",
+      "sha256": "49f5bed6959d0125bb031e7ea2a79a4eb666d52cf4753d97bc7c9de096ef209c"
+    }
+  }
+}

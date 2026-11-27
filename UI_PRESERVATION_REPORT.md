@@ -921,3 +921,12 @@ dismissal and the editor restored focus to the original shape.
 [Desktop](output/playwright/r5-architecture-keyboard/details-1440.png) ·
 [Mobile](output/playwright/r5-architecture-keyboard/details-390.png) ·
 [Installed verification](inventory/r5-architecture-keyboard-verification.json).
+
+### Current frontend preservation
+
+The final A61 replay verified the original source paths and matched the
+tagged Vitest and Playwright declarations to current results. Chromium
+passed the native Board, Knowledge Graph and visual cases on the installed
+wheel. The installed Delivery run preserved prior records and admitted
+one native proof association on a disposable copy.
+[Current frontend test and source reconciliation](inventory/r5-current-frontend-preservation.json).

@@ -5657,3 +5657,29 @@ The disposable SQLite copy upgrades retained 1,043 baseline objects and
 refused to start directly from format 408. The fixture checksum stayed the
 same. The aggregate behavioral qualification under A92 remains open.
 [Current artifact verification](inventory/r5-release-cross-surface-current.json).
+
+### A61 completed on the current frontend
+
+All 736 pinned frontend source paths are present. The source review matched
+920 KEEP declarations in changed files. The 22 absent declaration names or
+export aliases each have an approved delta and a reviewed counterpart or
+effect.
+
+The pinned Vitest run had 3,105 passing cases. The exact Lite frontend
+had 3,155 passes. The reconciliation matches 3,066 occurrences by file
+and title. It reviews the 39 remaining original titles as 12 passing
+counterparts and 27 authorized changes. Every pinned Vitest file appears
+in the Lite results.
+
+The current replay covers all 25 original browser files outside Vitest.
+It passed 52 retained cases and all three supplemental diagram keyboard
+cases. The three imported Archives and Historical Context cases still
+reproduce the failures recorded on the pinned tag. Their controls and
+routes are absent from the original product. The current Delivery case
+verified the served wheel, associated authentic proof and preserved
+earlier evidence. The harness waits for the fixture's first native
+projection before Coverage takes its initial snapshot.
+
+A61 passes. A62 and the aggregate behavioral qualification under A92
+remain open.
+[Current frontend preservation audit](inventory/r5-current-frontend-preservation.json).
