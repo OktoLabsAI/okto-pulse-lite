@@ -5547,3 +5547,8 @@ entry point, retained earlier evidence, and persisted one new association
 on a disposable copy. The browser record supplies the JUnit and terminal
 logs for each group. The wider preservation audit remains open.
 [Browser declarations and execution evidence](inventory/r5-pinned-browser-declarations.json).
+
+The consistency verifier also checked all 30,612 matrix identities and
+matched 830 PNG captures to the UI report. The verifier checks evidence
+links and artifact integrity for the inventory.
+[Current inventory consistency](inventory/r5-current-inventory-consistency.json).
