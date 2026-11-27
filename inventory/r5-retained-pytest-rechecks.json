@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "95c4c0521e139e8f858e318d76895a992623f66a",
+  "candidate_for_test_source_comparison": "a485dc4d4244fc841954531dd6b2dd39581c081e",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "82418c111562a4815a379f53f5af8d585bb7b46a3cd78437b911215ea85fd7ec",
+  "results_sha256": "c9404582ec92360960703c9a5cb494077414e2d9404a9f89b19b4b6a029c14dc",
   "runs": {
     "core": {
       "edition": "core",
@@ -2094,6 +2094,242 @@
           "sha256": "7936e61e8d1708ce656cf4143520bf9d3ac0e5f9f497a6f7cb27d78915b12476"
         }
       }
+    },
+    "retained-core-graph-1c73ae3c": {
+      "edition": "core",
+      "source_commit": "1c73ae3cd564c671f6c8424e3b9c459911883e15",
+      "source_test_files": {
+        "upstream/core/tests/test_kg_global_discovery.py": {
+          "git_blob": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+          "sha256_lf": "f7f0f98357745cac9efc0e27610dcd8f23374efe5ff66fd8d0cd75afb79166cf"
+        },
+        "upstream/core/tests/test_kg_global_discovery_recovery.py": {
+          "git_blob": "d2fcd263e7741331208a1381e86165c6b4a750e4",
+          "sha256_lf": "cc9e7365da76a21d2e4028f0c8a367fc13baba139e920a13e369baaf47079113"
+        },
+        "upstream/core/tests/test_kg_health.py": {
+          "git_blob": "0a5aaaddf9fb983a42c27d6ed3041931f3b8892d",
+          "sha256_lf": "075c8bfb8a81b1be1754c801863a1dd463fffce32760e36bb3ae6d6e2fefed9b"
+        },
+        "upstream/core/tests/test_kg_r1_imp1.py": {
+          "git_blob": "9c6f9f35737edd58775efdb2233d073ffcacffce",
+          "sha256_lf": "b9876211a862e732876c0b51fa2feb63d0d947d34cf374bcbb0a9f26bd7dd196"
+        }
+      },
+      "junit_records": 172,
+      "outcomes": {
+        "passed": 172,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-graph-1c73ae3c/selection.json",
+          "sha256": "e761e1f3ea36a461db4cdf7daddc3a4dd164eb2aeb5598cd2865c03105affac9"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-graph-1c73ae3c/collected.json",
+          "sha256": "3d73e69099a215583f4331ef38b8562186efbd930052203962c7908f9e2f2fde"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-graph-1c73ae3c/exit.json",
+          "sha256": "f5ca79a12109e4bc4fd29db2928980e3c64819a22f8a214be27a79916471131c"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-graph-1c73ae3c/junit.xml",
+          "sha256": "c1e6b3e9b321f529bc06fe616a8b9511ad3992c3af0015382bc087479cb7603f"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-graph-1c73ae3c/pytest.log",
+          "sha256": "f4702910a2138164ae25bbba601ad6dda2c8c5f421c2df6de4bfa3d36629cf31"
+        }
+      }
+    },
+    "retained-core-workflow-1c73ae3c": {
+      "edition": "core",
+      "source_commit": "1c73ae3cd564c671f6c8424e3b9c459911883e15",
+      "source_test_files": {
+        "upstream/core/tests/test_code_traceability_application.py": {
+          "git_blob": "14d6040e1589d641204e51dff9990fe4f7efa342",
+          "sha256_lf": "8c494be6752574eca5b116fc0c7211e712b447d05fbf99280f18207c3f049ff4"
+        },
+        "upstream/core/tests/test_code_traceability_contracts.py": {
+          "git_blob": "53625afd62c2a9e9374d86c76b2756f1acca8e5e",
+          "sha256_lf": "ada69925c678204312cd0090c74a21128640bd3e9d1d4761f7c987dbd02e1856"
+        },
+        "upstream/core/tests/test_f06_rebuild_processor.py": {
+          "git_blob": "017cdc552b9d0bb5050494fc2144e84eef6f849a",
+          "sha256_lf": "c84fd95b2b7dc8e6b5fa61e5770ca7a6fc72f8fb52eb27f20790ada0cd1848f8"
+        },
+        "upstream/core/tests/test_governed_queue_worker_card4.py": {
+          "git_blob": "bbd0981e8773040d364ecaef77e84f3c2270ea00",
+          "sha256_lf": "629f2d297ab7078b981c38428c0b969dcc0eed5d01e30bb57c50768df5eab161"
+        }
+      },
+      "junit_records": 171,
+      "outcomes": {
+        "passed": 171,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-workflow-1c73ae3c/selection.json",
+          "sha256": "312377d320991df7e42bcecc643362b2526edaf3e294537da69efd863c9061ab"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-workflow-1c73ae3c/collected.json",
+          "sha256": "9c24120e6d62b9762f4818008a24b6f60c9f26cb0464c9cfcc4b13e9735710cb"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-workflow-1c73ae3c/exit.json",
+          "sha256": "f5ca79a12109e4bc4fd29db2928980e3c64819a22f8a214be27a79916471131c"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-workflow-1c73ae3c/junit.xml",
+          "sha256": "6fdc981e7232dc191ebafe86cc69c52385d30091197796aaf0e9a4536ba23985"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-workflow-1c73ae3c/pytest.log",
+          "sha256": "99e441ab1c8728e421d4ffc84dc7df9cd009bb27d2e9126aaf61f59cb6071bd7"
+        }
+      }
+    },
+    "retained-core-transport-fixed-a485dc4d": {
+      "edition": "core",
+      "source_commit": "a485dc4d4244fc841954531dd6b2dd39581c081e",
+      "source_test_files": {
+        "upstream/core/tests/test_boundary_audit_12.py": {
+          "git_blob": "78cf10671959ec5892accab83e5e08c6c0f2cc12",
+          "sha256_lf": "2c0a61fa011cb4898d3e252c33b48ca566ece2c1e10802446d5471cac19745b8"
+        },
+        "upstream/core/tests/test_mcp_consolidated_list_handlers.py": {
+          "git_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+          "sha256_lf": "7ea03d69ad278dea135f8137fd928201c9016253ea4e77c030204c8d2a8fe11b"
+        },
+        "upstream/core/tests/test_mcp_context_projection.py": {
+          "git_blob": "e697bf69979a52040507e0d42049ddcdafbb656c",
+          "sha256_lf": "ce1bb72d5cf14bb31d8752eb079cb2806ed3b466a52edb3a8b28140b64a0c0c8"
+        },
+        "upstream/core/tests/test_r01a_mcp_refinement_uow.py": {
+          "git_blob": "2c13f802d5fa103d2e2895781d6503d62e4e9bfc",
+          "sha256_lf": "d165a3c58cd10f2a42ab0929d6d93b8b36525eec131090ef18e3c284b057484f"
+        },
+        "upstream/core/tests/test_skb_b13_policy_governance_use_cases.py": {
+          "git_blob": "734c5ab1bc761a3d2156d6fe4b6c443e61c2aaa7",
+          "sha256_lf": "ed4ced4cd421abe4a12b067d327e94a047383b55b8144f56802b086015d4305a"
+        }
+      },
+      "junit_records": 193,
+      "outcomes": {
+        "passed": 193,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-transport-fixed-a485dc4d/selection.json",
+          "sha256": "8d69380c5a2f7f8b74da90b1a5171d7b7b7c9dd527910bc48c648bb9851bcd5a"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-transport-fixed-a485dc4d/collected.json",
+          "sha256": "324df646ab00074a399fb26d87306da1e5a344ee99ec964142f82625fe1d7a3b"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-transport-fixed-a485dc4d/exit.json",
+          "sha256": "921645ad1e250a726d670eefec84cae46acf4a9ff065370af1638d764a881175"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-transport-fixed-a485dc4d/junit.xml",
+          "sha256": "255236eb0aad4ae106ee5a3e13fcd6c15c2f0d9334b76504c201a03859d742d8"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-core-transport-fixed-a485dc4d/pytest.log",
+          "sha256": "b345b60b06d2a9628e7d7b0cccf135547eeb6b5a7cd3b3b224cebfb488fbcd83"
+        }
+      }
+    },
+    "retained-community-1c73ae3c": {
+      "edition": "community",
+      "source_commit": "1c73ae3cd564c671f6c8424e3b9c459911883e15",
+      "source_test_files": {
+        "tests/test_analytics_a3_a4_transport.py": {
+          "git_blob": "2fce9cb5e0d8179d18414a358542bf6d1466f0f9",
+          "sha256_lf": "83cc16108fe22bd8c046d8b074a602fef6fb13d7fd562a2a6c34e71bb33c5ee1"
+        },
+        "tests/test_code_traceability_rest.py": {
+          "git_blob": "014d4691dda929f3e11486fc864f7f92994bcc66",
+          "sha256_lf": "9261af9425acec18065512b070ebf2465195bf5b8422e9cc278829e4d66e688b"
+        },
+        "tests/test_decision_reviews.py": {
+          "git_blob": "5938848cc9b9b5ea0e0f2366dabb618470b64c03",
+          "sha256_lf": "6ff6bcc7560bd67d7a38c6af781b73494d3073c96a7dc3deb4db0f37ec6fc516"
+        },
+        "tests/test_grafx_global_recovery_batch.py": {
+          "git_blob": "dd34f2302ef95d17262b720b563a9a03f3d99dd1",
+          "sha256_lf": "a02666834670df2e6e48cca113daf41c736360d650d9a75460ccec597844837b"
+        },
+        "tests/test_routed_board_graph_composition.py": {
+          "git_blob": "45edbc681269701f78911856c388c914f5991158",
+          "sha256_lf": "ab9fc7f70cc58e73f548ceb7ffc64d8d6aef8bf0217c4df832f18c1a2f6b7de4"
+        }
+      },
+      "junit_records": 94,
+      "outcomes": {
+        "passed": 94,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-community-1c73ae3c/selection.json",
+          "sha256": "6a110a426776319a47034b937e93ff586d01ae076f58f1caafd9648992879e2a"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-community-1c73ae3c/collected.json",
+          "sha256": "8f719f0c6cfe7595cebd056c2694e98730f69b8531ebec1004295fe17c214386"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-community-1c73ae3c/exit.json",
+          "sha256": "f5ca79a12109e4bc4fd29db2928980e3c64819a22f8a214be27a79916471131c"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-community-1c73ae3c/junit.xml",
+          "sha256": "9f1160b4d0aa41274564e7b3135ca2a24efdf40a692cd185743b73be78a3c5bf"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-groups-1c73ae3c/retained-community-1c73ae3c/pytest.log",
+          "sha256": "b55ef3a6a4c07551d6c8c84691ca8316a1c44d2461db53f0a3890e831c813bf6"
+        }
+      }
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
@@ -2157,5 +2393,35 @@
     },
     "replacement_junit_sha256": "9561b98d7728f21bc32a11636bda4b0e49450d9c8a60f7930e1ea7aba4323d67",
     "replacement_cases_passed": 4
+  },
+  "grouped_current_source_recheck": {
+    "checkout": "a485dc4d4244fc841954531dd6b2dd39581c081e",
+    "scope": "Retained declarations with passing observations on older test-file blobs. Each selected declaration was collected with all its current parameter variants.",
+    "added_evidence_links": 499,
+    "rechecked_declarations": 499,
+    "source_files": 18,
+    "matching_test_blob_declarations_before": 13204,
+    "matching_test_blob_declarations_after": 13703,
+    "runs": [
+      "retained-community-1c73ae3c",
+      "retained-core-graph-1c73ae3c",
+      "retained-core-transport-fixed-a485dc4d",
+      "retained-core-workflow-1c73ae3c"
+    ],
+    "initial_transport_failure": {
+      "source_commit": "1c73ae3cd564c671f6c8424e3b9c459911883e15",
+      "node": "upstream/core/tests/test_mcp_consolidated_list_handlers.py::test_list_by_board_spec_structure",
+      "observed": "The first listed Spec had edition 1 while the seeded Spec had edition 4.",
+      "repair": "Assert the seeded Spec by ID and require its full list payload.",
+      "junit_sha256": "862112b1067317a5dad281a4f7ae3066e639f1d6b1c1c9e41eadf1d765c6c32e",
+      "pytest_log_sha256": "d9f12c9bf094d43a5ee738eb09189e1af2d73d2b8bcaa377b2137a0c3ab596d6"
+    },
+    "outcomes": {
+      "passed": 630,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nonpassing_declarations": {}
   }
 }

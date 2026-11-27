@@ -3178,6 +3178,18 @@ current Git blobs. A03 and A68 remain partial, and A92 remains pending.
 [Recheck results and provenance](inventory/r5-retained-pytest-rechecks.json).
 [Current test-source census](inventory/r5-current-inventory-consistency.json).
 
+The next four recheck groups covered graph recovery and health, workflow
+queues, code traceability, Core transport boundaries, and Community
+projection and read paths. All 630 variants passed across 499 declarations
+in 18 files. The current-source count rose from 13,204 to 13,703.
+
+The first transport run failed because another test had created a more
+recent Spec on the shared Board. The assertion treated that row as the
+fixture Spec. The test now requires the fixture ID and checks its fields
+and edition. The same 193 transport variants passed on replay. The
+original failed run remains recorded with its JUnit and log hashes.
+[Grouped source recheck and replay](inventory/r5-retained-pytest-rechecks.json).
+
 Three source rechecks passed all 377 collected cases across 247 previously
 unlinked declarations. They exercised Spec dependencies and coverage, scenario
 lifecycle, checklist and decision persistence, delivery readiness, and native

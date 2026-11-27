@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "edf166fe420673e8279f1ac8831713f4793bb10f5b70c2b4d96dc207ca4f9b52",
+  "matrix_sha256": "aa8989e7f0718385801b473b516e286d52b5dc38debde8bfcbe849bbeb28079a",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -80,13 +80,13 @@
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 26065,
-    "MODIFY": 4549,
+    "KEEP": 26064,
+    "MODIFY": 4550,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 26065,
-    "MODIFY": 4549,
+    "KEEP": 26064,
+    "MODIFY": 4550,
     "REMOVE": 3
   },
   "pinned_source_results": {
@@ -136,26 +136,26 @@
     "linked_declarations": 13189
   },
   "retained_pytest_rechecks": {
-    "recorded_declarations": 896,
-    "linked_declarations": 870
+    "recorded_declarations": 1395,
+    "linked_declarations": 1369
   },
   "current_pytest_source_evidence": {
     "by_edition": {
       "community": {
         "no_all_passing_observation": 40,
         "no_observation_in_retained_indexes": 81,
-        "passing_observation_at_current_test_blob": 4339,
-        "passing_observation_at_older_test_blob": 107
+        "passing_observation_at_current_test_blob": 4408,
+        "passing_observation_at_older_test_blob": 38
       },
       "core": {
         "no_all_passing_observation": 250,
         "no_observation_in_retained_indexes": 19,
-        "passing_observation_at_current_test_blob": 8865,
-        "passing_observation_at_older_test_blob": 1062
+        "passing_observation_at_current_test_blob": 9295,
+        "passing_observation_at_older_test_blob": 632
       }
     },
-    "current_test_blobs_sha256": "0f0bcaf1a1d504ea7389076c58af0c52a230edd39985a8b3e72d94223e868c3c",
-    "paths_with_passing_observations_only_at_older_test_blobs": 133,
+    "current_test_blobs_sha256": "c239f13d5879c20e5a7f80f84a4e31f36dd15b330c0fcb1bf95809d96e5721a1",
+    "paths_with_passing_observations_only_at_older_test_blobs": 115,
     "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
   },
   "pinned_acceptance_methods": {
