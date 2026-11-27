@@ -6987,3 +6987,26 @@ The paired comparison used separate timestamps to compare the exact order
 of equivalent Stories. All 85 targeted tests passed. Ten more native
 operations have behavioral evidence, leaving 157 with only contract evidence.
 [Paired Topic and Story replay](inventory/r5-story-intake-rest-replay.json).
+
+### Installed REST regressions and preset catalog round trip
+
+The current wheel passed 312 test executions. Test assertions and observed
+HTTP responses give 25 pinned operations behavioral evidence across
+checklists, Spec structure and links, quality assessments, Guidelines,
+and waiver reads. The guideline export and import preserved stored legacy
+metrics, rejected incoming metric definitions, and kept dry runs free of
+writes. Adapter-only tests remain outside these route links.
+
+The two installed editions answered 33 requests across all eight preset
+routes. Custom creation, inheritance, update, export, confirmed replacement,
+and deletion agreed on retained fields. Both editions kept the valid first
+item absent when a mixed import returned HTTP 500 for a non-boolean
+permission value. On restart, both editions refreshed the imported preset's
+`updated_at` and retained its data and the other four readbacks.
+
+The replay checked the six new lifecycle permission values separately.
+The installed Spec preset reports `false` for `done_to_in_progress` and
+`review_to_in_progress`, although the introduction manifests list Spec
+for both. That difference remains open under A04. The REST inventory now
+has 124 operations with only contract evidence. A03 and A92 remain open.
+[Installed REST assertions and paired preset replay](inventory/r5-rest-regression-and-preset-evidence.json).

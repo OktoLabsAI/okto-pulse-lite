@@ -68,6 +68,7 @@ from verify_lite_file_delta import (
     source_preservation_scope,
 )
 from verify_lite_frontend_test_qualification import passing_cases, reconcile_case_timeouts
+from verify_lite_rest_regressions import verify_rest_regressions
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
@@ -2753,6 +2754,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_qa_mutation = verify_stage_qa_mutation(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     story_intake = verify_story_intake_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    rest_regressions = verify_rest_regressions(
+        root, routes, entries, matrix, normalize_generated_rest_values, verify_artifacts=verify_replay_artifacts,
+    )
     board_stage_pagination = verify_board_stage_pagination(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2781,6 +2785,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "rest_stage_qa_mutation_history": stage_qa_mutation,
             "rest_story_intake": story_intake,
+            "rest_installed_regressions_and_presets": rest_regressions,
             "rest_board_stage_pagination": board_stage_pagination,
             "kg_worker_recovery": kg_worker_recovery,
             "kg_health_parity": kg_health_parity,
