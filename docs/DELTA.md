@@ -312,8 +312,11 @@ existing link still opens the Dependencies tab.
 
 Typed Board Settings edits preserve the stored qualitative threshold for
 Spec evaluation. Flow Health saves and restores preserve that threshold
-under the existing policy revision check.
+under the existing policy revision check. In SQLite, equivalent JSON
+formatting is accepted. The write fence still checks that the stored
+settings have not changed since the comparison.
 [Installed threshold persistence evidence](../inventory/r5-legacy-qualitative-threshold-verification.json).
+[Installed compact settings evidence](../inventory/r5-compact-board-settings-verification.json).
 
 ## Guideline board association
 

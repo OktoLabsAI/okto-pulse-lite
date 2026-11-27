@@ -2,8 +2,8 @@
   "total_inventory": 30616,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26066,
-    "MODIFY": 4547,
+    "KEEP": 26065,
+    "MODIFY": 4548,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2072,7 +2072,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-flow-health-policy-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-legacy-qualitative-threshold-verification.json"
+        "inventory/r5-legacy-qualitative-threshold-verification.json",
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}": {
@@ -2270,7 +2271,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-flow-health-policy-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-legacy-qualitative-threshold-verification.json"
+        "inventory/r5-legacy-qualitative-threshold-verification.json",
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}": {
@@ -4731,7 +4733,8 @@
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_architecture_persistence.py": {
@@ -11169,7 +11172,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-flow-health-policy-verification.json"
+        "inventory/r5-flow-health-policy-verification.json",
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "board_setting:analytics.flow_health.general_stale_hours": {
@@ -38730,7 +38734,8 @@
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_architecture_persistence.py": {
@@ -40949,9 +40954,9 @@
       ]
     },
     "files:community:tests/test_application_persistence_adapter.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "files:community:tests/test_application_persistence_count.py": {
@@ -71381,7 +71386,8 @@
         "inventory/r5-native-gate-outcomes-verification.json",
         "inventory/r5-public-gate-remediation-verification.json",
         "inventory/r5-decomposition-policy-origin-verification.json",
-        "inventory/r5-legacy-qualitative-threshold-verification.json"
+        "inventory/r5-legacy-qualitative-threshold-verification.json",
+        "inventory/r5-compact-board-settings-verification.json"
       ]
     },
     "gate_contract:spec_validation": {

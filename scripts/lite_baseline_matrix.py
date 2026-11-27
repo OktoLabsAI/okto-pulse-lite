@@ -99,6 +99,7 @@ SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
 QUALITATIVE_THRESHOLD_EVIDENCE = "inventory/r5-legacy-qualitative-threshold-verification.json"
+COMPACT_BOARD_SETTINGS_EVIDENCE = "inventory/r5-compact-board-settings-verification.json"
 SPEC_COVERAGE_EXCEPTION_EVIDENCE = "inventory/r5-planning-exception-precedence-verification.json"
 SPEC_PLANNING_BOARD_READ_EVIDENCE = "inventory/r5-mcp-planning-board-read-verification.json"
 SPEC_RESOURCE_STATUS_EVIDENCE = "inventory/r5-spec-planning-resource-status-verification.json"
@@ -224,7 +225,7 @@ GATE_TEST_EVIDENCE = {
     ),
     "gate_contract:spec_qualitative_evaluation": (
         f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; inventory/r5-decomposition-policy-origin-verification.json; "
-        f"{QUALITATIVE_THRESHOLD_EVIDENCE}"
+        f"{QUALITATIVE_THRESHOLD_EVIDENCE}; {COMPACT_BOARD_SETTINGS_EVIDENCE}"
     ),
     "gate_contract:state_transition": (
         f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}; {SDLC_TRANSITION_CENSUS}"
@@ -4171,7 +4172,11 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/auth.py"): ("M14/R04", "Identify the authenticated local operator independently from enrolled agents."),
     ("community", "src/okto_pulse/community/adapters/mcp_auth.py"): ("M14/R04", "Use the active key lookup for Lite MCP and resolve board access separately."),
     ("community", "src/okto_pulse/community/adapters/relational_application.py"): ("M14/R04", "Resolve the local operator without inherited agent policy and retain preset records."),
-    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): ("M14/R04/R08/K17", "Resolve authenticated local ownership and match agent mentions literally."),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_application_persistence.py"): (
+        "M08/M14/R04/R08/K15/K17/A16/A47",
+        "Resolve authenticated local ownership and match agent mentions literally. "
+        "Compare SQLite Board settings by their contents and retain the exact stored snapshot for the write fence.",
+    ),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_delivery_readiness.py"): ("M14/R04", "Resolve the local operator independently from enrolled agents while checking board membership."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py"): (
         f"M08/R01/M14/R04/A1-06/{AMBIGUITY_ASSESSMENT_REPLAY_DELTA[0]}",
@@ -5139,6 +5144,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:analytics.version", "board_setting:analytics.flow_health",
         )):
             row["test_evidence"] += "; inventory/r5-flow-health-policy-verification.json"
+        if row["id"] == "board_setting:analytics.flow_health":
+            row["test_evidence"] += f"; {COMPACT_BOARD_SETTINGS_EVIDENCE}"
         if row["id"] in {
             "gate_contract:spec_validation", "gate_contract:resource_gate", "gate_contract:spec_planning_code_evidence",
             "board_setting:require_spec_validation", "board_setting:require_spec_resource_task_coverage",
@@ -5228,12 +5235,17 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "files:community:tests/test_application_persistence_adapter.py": (
+        "M08/K15/A16/A47",
+        "Verify equivalent SQLite Board settings JSON and reject a real change while acquiring the write fence.",
+    ),
     **dict.fromkeys((
         "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings",
         "api_routes:community:POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore",
     ), (
         "M08/K06/K15/A16",
-        "Preserve preexisting legacy lifecycle settings when saving or restoring Flow Health under the existing revision fence.",
+        "Preserve preexisting legacy lifecycle settings when saving or restoring Flow Health. "
+        "Accept equivalent SQLite settings JSON and reject a changed snapshot or stale policy revision.",
     )),
     **dict.fromkeys((
         "files:core:tests/test_flow_health_settings.py",

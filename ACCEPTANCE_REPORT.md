@@ -6033,6 +6033,22 @@ still rejected a stale policy revision and advanced its revision on restore.
 All 44 focused tests passed. The wider A16 gate qualification remains open.
 [Installed threshold persistence evidence](inventory/r5-legacy-qualitative-threshold-verification.json).
 
+### Flow Health with compact SQLite settings
+
+The previous wheel rejected Flow Health save and restore with HTTP 409
+even though both requests supplied the current policy revision. The
+disposable Board document contained compact JSON with the same settings.
+The corrected wheel saved revision 2 and restored defaults at revision 3.
+It still refused a stale revision 1. After restart, REST and MCP agreed
+that a review scored 90 remained below the stored Spec threshold of 95.
+The refused start left the Spec and MCP receipt table unchanged for that request.
+
+Seven isolated tests exercised the installed adapter. They include equivalent
+JSON, SQL and JSON nulls, and a competing write between the comparison and
+the fence under both SQLite transaction modes. Four cases failed on the
+previous wheel. All 80 focused checkout tests also passed.
+[Installed compact settings evidence](inventory/r5-compact-board-settings-verification.json).
+
 ### Installed OpenAPI wire contracts
 
 The installed wheel published all 424 OpenAPI operations from the tagged
