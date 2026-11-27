@@ -1,0 +1,130 @@
+{
+  "authority": "files:core:src/okto_pulse/core/domain/permissions.py",
+  "candidate_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheels": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536"
+    },
+    "after": {
+      "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828"
+    }
+  },
+  "wheel_delta": {
+    "total_members": 1490,
+    "changed_members": [
+      "core/domain/permissions.py",
+      "okto_pulse_lite-0.4.3.dist-info/RECORD"
+    ]
+  },
+  "installed_wheel_provenance": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "ff2fb8ea385fe4be8f18f47cb3b938e4ed5892f87406a911cd084c4219141017",
+    "wheel_sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828",
+    "installed_member_count": 1489
+  },
+  "fixture": "Two separate temporary SQLite homes. The same three queries ran against both active wheel installations.",
+  "corrected_manifests": {
+    "LITE-SPEC-REOPEN/v1": "spec.move.done_to_in_progress",
+    "LITE-SPEC-START/v1": "spec.move.review_to_in_progress"
+  },
+  "comparison": "The Spec role's declaration is aligned with the existing transition catalog. Effective values and their historical authorities match across wheels.",
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/probe.py",
+    "sha256": "f4708f9df5294b0b39e0f5a0bde33c0160c46f1126f1c56476a77fe3e89edc99"
+  },
+  "installed_test_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/installed-tests.py",
+    "sha256": "23f395a45caa9c55b6a6a83739949c208ae8542b2ad260473704bdbc61733efd"
+  },
+  "tests": {
+    "before": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/before.xml",
+        "sha256": "5a718a89d695735a0ad651e806064487e50f7a8db03054186672dbb0c7d903d4"
+      },
+      "passed": 1,
+      "failed": 2
+    },
+    "source": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/source.xml",
+        "sha256": "f17502d20da4507f42cb6d4f4c469f5a76943cfb5b08f589b1a9c645a8a69566"
+      },
+      "passed": 28,
+      "failed": 0
+    },
+    "installed": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/installed.xml",
+        "sha256": "1f707e21ba0445964273c1822e88782ba0c0406e13b64948c3ee5bbe9fd1e3a2"
+      },
+      "passed": 25,
+      "failed": 0
+    }
+  },
+  "observations": {
+    "before": {
+      "rest": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/before/raw.json",
+        "sha256": "7de53ca578b08867b51884e3bde52001ed8ace3830615595af0761a80771ebf7"
+      },
+      "ids": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/before/ids.json",
+        "sha256": "998f518ee31f68a8821a742ce4115d95968dca3d266936d2075bb46dace63f85"
+      },
+      "openapi": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/before/openapi.json",
+        "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+      },
+      "permissions": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/before/permission-observations.json",
+        "sha256": "dbbb8d221383d0f910c9705959a67fea500c0d09f6d91c92f17c376ed9e84cc8"
+      }
+    },
+    "after": {
+      "rest": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release/raw.json",
+        "sha256": "7b55e2da0cbf65d397ac652f65894b17ad548da59f6089f2008358441d836459"
+      },
+      "ids": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release/ids.json",
+        "sha256": "267a2cc1351dca596102ba75ef35afbd81ed173d0cb07e7ea13571ba8565a210"
+      },
+      "openapi": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release/openapi.json",
+        "sha256": "85c5185e7df3521694f80f613f3b565228944dd5fa376dc393528753ab440a05"
+      },
+      "permissions": {
+        "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release/permission-observations.json",
+        "sha256": "275f375206f0c74e1a7f781372092319bb4a902e87820e57977ea6711d7af6fa"
+      }
+    }
+  },
+  "openapi_operations": 463,
+  "pinned_file_check": {
+    "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/pinned-files.json",
+    "sha256": "e310739c2ec8a7611c9a587abfccc077d5a3e9d5239771d962dab4c857fb2837"
+  },
+  "refresh_pinned_declarations": {
+    "bindings": 25,
+    "distinct_observed_behaviors_changed": 0
+  },
+  "coverage": {
+    "input_commit": "b24e5d96ddcee2611f7087ce6687ca2b86653369",
+    "linked_operations": [
+      "api_routes:community:GET:/api/v1/me/permissions",
+      "api_routes:community:GET:/api/v1/presets",
+      "api_routes:community:GET:/api/v1/presets/export"
+    ],
+    "previously_contract_only": "api_routes:community:GET:/api/v1/me/permissions",
+    "remaining_contract_only_total": 123
+  }
+}

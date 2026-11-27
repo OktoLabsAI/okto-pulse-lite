@@ -1763,7 +1763,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-spec-preset-manifest-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/me/system-flags": {
@@ -1793,7 +1794,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-spec-preset-manifest-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/presets/export": {
@@ -1801,7 +1803,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-rest-regression-and-preset-evidence.json"
+        "inventory/r5-rest-regression-and-preset-evidence.json",
+        "inventory/r5-spec-preset-manifest-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/presets/{preset_id}/export": {
@@ -50082,7 +50085,8 @@
     "files:core:src/okto_pulse/core/domain/permissions.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-spec-preset-manifest-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/domain/project_structure.py": {

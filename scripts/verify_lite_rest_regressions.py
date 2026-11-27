@@ -6,12 +6,15 @@ from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
+from lite_baseline_inventory import git
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
 
 EVIDENCE = Path("inventory/r5-rest-regression-and-preset-evidence.json")
+PRESET_MANIFEST_EVIDENCE = Path("inventory/r5-spec-preset-manifest-verification.json")
 PERMISSION_AUTHORITY = "files:core:src/okto_pulse/core/domain/permissions.py"
 TRANSITION_PRESETS = {
     "ideation.move.draft_to_evaluating": "Spec",
@@ -36,6 +39,12 @@ CONTRACT_REPORTS = {
     "inventory/r5-a92-installed-rest-contract.json",
     "inventory/r5-current-rest-wire-contracts.json",
 }
+
+
+def contract_only_operations_at(commit):
+    snapshot = json.loads(git("show", f"{commit}:inventory/feature-preservation-coverage.json"))
+    return {key for key, row in snapshot["surfaces"].items()
+            if key.startswith("api_routes:community:") and set(row["evidence"]) == CONTRACT_REPORTS}
 
 
 def preset_case_fingerprints(raw, identifiers, *, lite, normalize):
@@ -135,11 +144,11 @@ def verify_rest_regressions(root, routes, entries, matrix, normalize, *, verify_
     if links != actual_links or not links <= routes.keys() or sorted(links) != coverage["linked_operations"]:
         raise ValueError("REST regression coverage links do not match the pinned routes")
     audited = set(coverage["previously_contract_only"])
-    if not audited <= links or any(set(entries[key]["evidence"]) - {EVIDENCE.as_posix()} != CONTRACT_REPORTS
-                                  for key in audited):
+    prior_gaps = contract_only_operations_at(coverage["input_commit"])
+    if audited != links & prior_gaps:
         raise ValueError("REST regression report overstates newly covered operations")
     previously_contract_only = preceding["coverage"]["remaining_contract_only_total"]
-    if (coverage["initial_contract_only_total"] != previously_contract_only
+    if (coverage["initial_contract_only_total"] != previously_contract_only or len(prior_gaps) != previously_contract_only
             or coverage["remaining_contract_only_total"] != previously_contract_only - len(audited)):
         raise ValueError("REST regression gap counts do not reconcile with the prior audit")
     if verify_artifacts:
@@ -177,4 +186,93 @@ def verify_rest_regressions(root, routes, entries, matrix, normalize, *, verify_
         "paired_preset_cases": len(cases), "newly_qualified_operations": len(audited),
         "remaining_contract_only_operations": coverage["remaining_contract_only_total"],
         "installed_tests_passed": sum(row["passed"] for row in report["installed_suites"].values()),
+    }
+
+
+def spec_preset_wire_observations(raw, identifiers, normalize):
+    cases = deepcopy(raw)
+    export = cases["export"]["body"]
+    if datetime.fromisoformat(export.pop("exported_at")).utcoffset() is None:
+        raise ValueError("The installed preset export lost its timezone")
+    return normalize(cases, identifiers)
+
+
+def verify_spec_preset_manifest(root, entries, normalize, *, verify_artifacts):
+    evidence = PRESET_MANIFEST_EVIDENCE.as_posix()
+    report = json.loads((root / evidence).read_bytes())
+    preceding = json.loads((root / EVIDENCE).read_bytes())
+    if report["authority"] != PERMISSION_AUTHORITY or report["wheels"]["before"] != preceding["lite_wheel"]:
+        raise ValueError("Spec preset correction provenance differs from the preceding catalog replay")
+    routes = {
+        "api_routes:community:GET:/api/v1/presets", "api_routes:community:GET:/api/v1/presets/export",
+        "api_routes:community:GET:/api/v1/me/permissions",
+    }
+    linked = {identity for identity, row in entries.items() if evidence in row["evidence"]}
+    coverage = report["coverage"]
+    prior_gaps = contract_only_operations_at(coverage["input_commit"])
+    if (linked != routes | {PERMISSION_AUTHORITY} or coverage["linked_operations"] != sorted(routes)
+            or routes & prior_gaps != {coverage["previously_contract_only"]}
+            or coverage["previously_contract_only"] != "api_routes:community:GET:/api/v1/me/permissions"
+            or len(prior_gaps) != preceding["coverage"]["remaining_contract_only_total"]
+            or coverage["remaining_contract_only_total"] != len(prior_gaps) - 1):
+        raise ValueError("Spec preset correction witnesses are not bound to their observed routes")
+    expected_manifests = {
+        "LITE-SPEC-REOPEN/v1": "spec.move.done_to_in_progress",
+        "LITE-SPEC-START/v1": "spec.move.review_to_in_progress",
+    }
+    if report["corrected_manifests"] != expected_manifests:
+        raise ValueError("Spec preset correction has undocumented permission changes")
+    suite_expectations = {"before": (1, 2), "source": (28, 0), "installed": (25, 0)}
+    members = {"core/domain/permissions.py", "okto_pulse_lite-0.4.3.dist-info/RECORD"}
+    if (set(report["wheel_delta"]["changed_members"]) != members or report["wheel_delta"]["total_members"] != 1490
+            or report["installed_wheel_provenance"]["wheel_sha256"] != report["wheels"]["after"]["sha256"]):
+        raise ValueError("Spec preset package member delta is outside its approved scope")
+    if verify_artifacts:
+        files = json.loads(verify_file(root, report["pinned_file_check"]).read_bytes())
+        if files["candidate_commit"] != report["candidate_commit"] or any(files[key] for key in (
+            "keep_files_requiring_review", "m01_files_requiring_review_beyond_namespace_rewrite", "stale_file_review_ids",
+        )):
+            raise ValueError("The pinned-file audit does not qualify the Spec preset correction")
+        old, new = (verify_file(root, report["wheels"][edition]) for edition in ("before", "after"))
+        with ZipFile(old) as before, ZipFile(new) as after:
+            names = set(before.namelist())
+            if (names != set(after.namelist()) or len(names) != report["wheel_delta"]["total_members"]
+                    or {name for name in names if before.read(name) != after.read(name)} != members):
+                raise ValueError("The installed Spec permission wheel contains an unexplained member delta")
+        verify_file(root, report["runner"])
+        verify_file(root, report["installed_test_runner"])
+        for name, (passed, failed) in suite_expectations.items():
+            suite = report["tests"][name]
+            observations = observe_junit(verify_file(root, suite["junit"]))
+            if Counter(outcome for result in observations.values() for outcome in result) != {
+                key: count for key, count in (("passed", passed), ("failure", failed)) if count
+            } or suite["passed"] != passed or suite["failed"] != failed:
+                raise ValueError(f"Unexpected Spec preset test outcomes: {name}")
+        data = {}
+        for edition, proofs in report["observations"].items():
+            data[edition] = {key: json.loads(verify_file(root, proof).read_bytes()) for key, proof in proofs.items()}
+        manifests_before = deepcopy(data["before"]["permissions"])
+        for version, leaf in expected_manifests.items():
+            manifest = manifests_before[version]
+            role = manifest["roles"]["Spec"]
+            if manifest["leaf"] != leaf or role != {"declared": True, "effective": False, "historical": False}:
+                raise ValueError(f"The preceding installed manifest did not exhibit the recorded divergence: {version}")
+            role["declared"] = False
+        if manifests_before != data["after"]["permissions"]:
+            raise ValueError("The installed correction changed historical or effective permissions")
+        wire = {edition: spec_preset_wire_observations(raw["rest"], raw["ids"], normalize)
+                for edition, raw in data.items()}
+        if wire["before"] != wire["after"] or {case["route"] for case in wire["after"].values()} != {
+            key.removeprefix("api_routes:community:GET:") for key in routes
+        }:
+            raise ValueError("The corrected package changed an observed preset or permission response")
+        document = data["after"]["openapi"]
+        if data["before"]["openapi"] != document or sum(
+            "operationId" in operation for path in document["paths"].values() for operation in path.values()
+        ) != report["openapi_operations"]:
+            raise ValueError("The corrected package changed the REST document")
+    return {
+        "corrected_manifests": len(expected_manifests), "observed_rest_operations": len(routes),
+        "openapi_operations": report["openapi_operations"], "newly_qualified_operations": 1,
+        "remaining_contract_only_operations": report["coverage"]["remaining_contract_only_total"],
     }

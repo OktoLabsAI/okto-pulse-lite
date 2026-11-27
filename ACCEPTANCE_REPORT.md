@@ -7005,8 +7005,26 @@ permission value. On restart, both editions refreshed the imported preset's
 `updated_at` and retained its data and the other four readbacks.
 
 The replay checked the six new lifecycle permission values separately.
-The installed Spec preset reports `false` for `done_to_in_progress` and
-`review_to_in_progress`, although the introduction manifests list Spec
-for both. That difference remains open under A04. The REST inventory now
-has 124 operations with only contract evidence. A03 and A92 remain open.
+The installed Spec preset reported `false` for `done_to_in_progress` and
+`review_to_in_progress`, while both introduction manifests listed Spec.
+This replay left 124 REST operations with only contract evidence.
 [Installed REST assertions and paired preset replay](inventory/r5-rest-regression-and-preset-evidence.json).
+
+### Spec lifecycle permission manifests
+
+The two introduction manifests now agree with the transition catalog.
+Full Control is the built-in preset with these two grants, and custom
+grants still require the corresponding historical authority. The regression
+reproduced both mismatches before the change. The corrected code passed
+28 source tests and 25 tests in the installed package.
+
+The installed preset list, preset export and board permission projection
+matched the preceding wheel after normalizing fixture IDs and timestamps.
+All 463 OpenAPI operations and effective grants matched. The rebuilt
+package changed only the permission module and its RECORD entry.
+
+The audit checked 5,338 pinned files and refreshed 25 bindings in the
+1,853-declaration comparison. This resolves the two manifest discrepancies
+under A04. The wider A04 review remains open, and 123 REST operations still
+have only contract evidence.
+[Manifest, installed package and REST verification](inventory/r5-spec-preset-manifest-verification.json).
