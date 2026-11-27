@@ -2,8 +2,8 @@
   "total_inventory": 30617,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26064,
-    "MODIFY": 4550,
+    "KEEP": 26063,
+    "MODIFY": 4551,
     "REMOVE": 3
   },
   "surfaces": {
@@ -154081,7 +154081,7 @@
       ]
     },
     "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_5cdbfe80_port_imports_in_isolation": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]

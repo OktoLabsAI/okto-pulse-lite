@@ -5867,7 +5867,11 @@ REVIEWED_SURFACE_DELTAS = {
     ),
     "files:core:tests/test_r08a_mcp_auth_port.py": (
         "M01/K17",
-        "Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.",
+        "Resolve the relocated Core import root and verify the credential gate in both package layouts.",
+    ),
+    "test_baseline:core:tests/test_r08a_mcp_auth_port.py#test_ts_5cdbfe80_port_imports_in_isolation": (
+        "M01/K17/A03",
+        "Use the relocated Core import root for the subprocess and retain the forbidden-import assertions.",
     ),
     "files:core:tests/test_r08c_facade_migration.py": (
         "M01/M14/K17",
