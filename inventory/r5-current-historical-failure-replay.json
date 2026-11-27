@@ -8237,7 +8237,65 @@
           }
         ]
       },
-      "classification": "mixed"
+      "classification": "mixed",
+      "native_open_observation": {
+        "checkout": "55dc689e55e1caef336280c61cbd701b0a750016",
+        "observer": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8_pool_failure.py",
+          "sha256": "810a6f21daff1f6a426ab654bd967c1c53e46ae61c40a7f7d8fabed69e62e3f5"
+        },
+        "scope": "Capture chained pool-open exceptions and re-raise them unchanged. The trace also includes recoverable exceptions. A trace line cannot by itself establish the cause of the failed worker acknowledgement.",
+        "runs": {
+          "ts8-pool-cause-2": {
+            "exit_code": 0,
+            "outcomes": {
+              "passed": 10
+            },
+            "ts8": "passed",
+            "observed_ts8_native_error_types": {
+              "GrafxUnsupportedOperation": 4,
+              "GrafxStorageError": 18
+            },
+            "observed_ts8_retryable_storage_open_errors": 18,
+            "junit": {
+              "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-pool-cause-2.xml",
+              "sha256": "7c3d8f389f103db6e9ae7d459b4fd1c138e2e277050ec90316c3dec22d580e0b"
+            },
+            "log": {
+              "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-pool-cause-2.log",
+              "sha256": "ad5841c98bef9784753df1ff760e3da9563ef513cf75253547c00cc7bc3bd702"
+            },
+            "exception_trace": {
+              "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-pool-cause-2.jsonl",
+              "sha256": "afcfe3aaf227f9c3df63424e130413c18939f1e3fd2cfa33976b1bffa7939a57"
+            }
+          },
+          "ts8-pool-cause-3": {
+            "exit_code": 0,
+            "outcomes": {
+              "passed": 10
+            },
+            "ts8": "passed",
+            "observed_ts8_native_error_types": {
+              "GrafxUnsupportedOperation": 4,
+              "GrafxStorageError": 18
+            },
+            "observed_ts8_retryable_storage_open_errors": 18,
+            "junit": {
+              "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-pool-cause-3.xml",
+              "sha256": "1d2412fa6b5f7a7de0bf8d0cdfea50f5f16cccb67f18a9eacfb91424c75d1b33"
+            },
+            "log": {
+              "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-pool-cause-3.log",
+              "sha256": "ff8e63462d28082ee05ea3deac1de43c44e651066fc621dbb6b2b77a972f0dbd"
+            },
+            "exception_trace": {
+              "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-pool-cause-3.jsonl",
+              "sha256": "9323e191523f77415e834ca3a38a93cc30c7e776ec1264621eb4a42c50983a51"
+            }
+          }
+        }
+      }
     }
   }
 }

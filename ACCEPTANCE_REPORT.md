@@ -4935,6 +4935,12 @@ disposable SQLite outbox retained the consolidation event with one
 retry and a Grafx database-open error. The second group passed all
 ten cases with an observer that only reads the outbox after a failed
 assertion. Both runs remain in the evidence.
+
+Two further grouped runs recorded native exceptions at the pool-open
+boundary and passed all ten cases each. Each run observed 18 retryable
+Grafx index-open errors during TS8. Those observations show that this
+error also occurs during successful runs. The failing worker's native
+exception remains unconfirmed.
 [Current TS8 group results](inventory/r5-current-historical-failure-replay.json).
 
 ### Mockup Design System gate
