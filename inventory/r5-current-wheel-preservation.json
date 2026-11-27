@@ -1,0 +1,279 @@
+{
+  "authority": [
+    "A03",
+    "A04",
+    "A61",
+    "A68",
+    "A92"
+  ],
+  "scope": "Preservation report for the current installed wheel and pinned tags, with linked behavioral tests and remaining acceptance work.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+  "reviewed_checkout": "8bab4ff2ce9f36c4f27ce36964d0da65a41cbf1d",
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_comparison": {
+    "prior_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "identical_members_outside_frontend_and_record": 1408,
+    "identical_served_openapi": true
+  },
+  "inventory": {
+    "classified_entries": 31057,
+    "entries_with_evidence_links": 31057,
+    "baseline_files_compared": 5338,
+    "unreviewed_keep_files": 0,
+    "pinned_file_audit": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/pinned-source-delta.json",
+      "sha256": "a70135bd9a0a5aa331bc04eccc07115fc2e4a42a9529aa1fca836ab3e4c21a10"
+    },
+    "behavioral_scope": "Evidence links also include source and contract comparisons. Functional coverage across all entries remains under A03."
+  },
+  "frontend": {
+    "original_paths": 736,
+    "unchanged_paths": 612,
+    "modified_paths": 124,
+    "added_paths": 7,
+    "removed_paths": 0,
+    "retained_declarations_checked": 991,
+    "bundle_entries_served": 79,
+    "diagram_modules_compared": 27,
+    "pinned_comparison": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/ui-paths.json",
+      "sha256": "2e1788bfb1948b3e2f454c8b3f8f1dec7207d15ccf6e8fc17d94176bd8431109"
+    },
+    "keyboard_replay": {
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/fixed-browser.log",
+      "sha256": "50f8afe30cad53dd22bb74801c311148aa385ef6ad2ea6a2985c66894f41a4ce"
+    },
+    "unit_tests": {
+      "current_passes": 3177,
+      "current_files": 309,
+      "baseline_passes": 3105,
+      "baseline_files": 305,
+      "shared_cases": 3065,
+      "reviewed_baseline_cases_by_outcome": {
+        "authorized_change": 28,
+        "passing_counterpart": 12
+      },
+      "new_case_titles": 112,
+      "case_review": {
+        "path": "inventory/r5-current-frontend-case-review.json",
+        "sha256": "9f6c94c4de0661665fac607f67db355c6b2a65144cb26fd7d380e85af212a06c"
+      },
+      "baseline_evidence": {
+        "path": "D:/tmp/r5q/frontend-v043-to-current/tag.xml",
+        "sha256": "f56722f3750a8159ab170ee007663ae369832f820db69e1fdfaee0f141f4d347"
+      },
+      "current_evidence": {
+        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/frontend.xml",
+        "sha256": "b7715797130157c501ec50b397c3ddff2d64067a97714199f71f29a1c9b51f43"
+      }
+    }
+  },
+  "rest": {
+    "baseline_route_registrations": 425,
+    "installed_route_registrations": 464,
+    "removed_operations": [],
+    "security_schemes_identical": true,
+    "additions": 39,
+    "schema_registration_differences": 18,
+    "resolved_wire_comparison": {
+      "baseline": 424,
+      "candidate": 463,
+      "retained": 424,
+      "wire_equal": 390,
+      "wire_changed": 34
+    },
+    "unclassified_wire_deltas": [],
+    "framework_http": {
+      "GET:/docs": 200,
+      "HEAD:/docs": 200,
+      "GET:/docs/oauth2-redirect": 200,
+      "HEAD:/docs/oauth2-redirect": 200,
+      "GET:/openapi.json": 200,
+      "HEAD:/openapi.json": 200,
+      "GET:/redoc": 200,
+      "HEAD:/redoc": 200
+    },
+    "served_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "registrations": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/rest.json",
+      "sha256": "4a9dc5a08f29c8253e4886ede35b01eebc007a7033afcb9754fcf97b5841043c"
+    },
+    "served_openapi": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/served-openapi.json",
+      "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
+    },
+    "complete_wire_diff": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/rest-complete-delta.json",
+      "sha256": "cd89bf79e8bb32a85dc7d7be21bd66fc8d2ecd8421cb1195f8295852f4989ea5"
+    }
+  },
+  "mcp": {
+    "native_tool_count": 290,
+    "unchanged_native_tool_schema_count": 289,
+    "destination_counts": {
+      "FORMAL_REMOVAL": 2,
+      "REST/UI-only": 181,
+      "pulse_card_save": 2,
+      "pulse_decision_save": 1,
+      "pulse_discovery_save": 6,
+      "pulse_list": 11,
+      "pulse_message_post": 13,
+      "pulse_next": 4,
+      "pulse_project_save": 3,
+      "pulse_read": 30,
+      "pulse_relation_save": 6,
+      "pulse_report_progress": 1,
+      "pulse_requirement_save": 5,
+      "pulse_resource_save": 8,
+      "pulse_retire": 4,
+      "pulse_scenario_save": 2,
+      "pulse_spec_save": 2,
+      "pulse_transition": 9
+    },
+    "formal_removals": [
+      "okto_pulse_submit_code_investigation_receipt",
+      "okto_pulse_submit_implementation_target_execution_receipt"
+    ],
+    "public_tool_count": 19,
+    "public_resources_read_through_both_paths": 8,
+    "unassigned_board_refused": true,
+    "installed_crosswalk": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/mcp.json",
+      "sha256": "a84d6537e53d3b6ae37e2cb6232acf13db417dc5d030967ea9280d706d7a0bb3"
+    },
+    "authenticated_transport": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/live.json",
+      "sha256": "fcad9117506f3d031bf322726efc35bc03ba1d6bf2589995f1e14c476bc06677"
+    }
+  },
+  "storage": {
+    "baseline_objects_preserved": 1043,
+    "installed_objects": 1058,
+    "removed_or_changed_objects": 0,
+    "copy_steps": [
+      [
+        408,
+        409
+      ],
+      [
+        409,
+        410
+      ],
+      [
+        410,
+        411
+      ]
+    ],
+    "preserved_tables_per_step": [
+      168,
+      170,
+      171
+    ],
+    "original_user_stores_used": false,
+    "restored_backup_files": 1681,
+    "restart_and_restore": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/smoke.json",
+      "sha256": "ea1532007fcc9dc00079c57e68c65700057b38f315912587ece65cd64a17c6d3"
+    },
+    "sqlite_copy_comparison": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/storage.json",
+      "sha256": "da4ef99490950fb9d080f179da87962b94f58af17e019c7061d029c7384bab89"
+    }
+  },
+  "terminals": {
+    "frontend": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/frontend.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "ui": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/ui.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "registry": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/registry.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/live.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "rest-complete-delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/rest-complete-delta.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "smoke": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/smoke.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "storage": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/storage.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "pinned-source-delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/pinned-source-delta.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "execution_logs": {
+    "frontend": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/frontend.log",
+      "sha256": "6d8002acae0361e608608a9d17c48d52dca256dd3ec892bf95a80d56258aa2fc"
+    },
+    "ui": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/ui.log",
+      "sha256": "6a8544296b8842557f59208bdb598d153d3b66876ee3e6c2b60d5afda2d7812f"
+    },
+    "registry": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/registry.log",
+      "sha256": "ed28b64c6e174f403f499c985e5ab47bd4ba36835d9188e51421b24cb5d49a77"
+    },
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/live.log",
+      "sha256": "c028ed7c134a3cce0a669b3441abbd0f93600dd7dd8bf039ebee87f8c4528e41"
+    },
+    "rest-complete-delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/rest-complete-delta.log",
+      "sha256": "6663bcb1f99c0c282a5845030eb1a68025c44e833263080716a5315828e63b76"
+    },
+    "smoke": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/smoke.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "storage": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/storage.log",
+      "sha256": "7e1a64bc39c3224b7bf2622b8fcf5407468547f849b51fc62524670350b09e26"
+    },
+    "pinned-source-delta": {
+      "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/pinned-source-delta.log",
+      "sha256": "66498171288948f605c5d2ea3bd169def8e4f0c755199172d9289d86b1c926a9"
+    }
+  },
+  "open_acceptance": [
+    "A02",
+    "A03",
+    "A04",
+    "A16",
+    "A62",
+    "A92"
+  ]
+}

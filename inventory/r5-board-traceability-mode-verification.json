@@ -1330,5 +1330,77 @@
         "sha256": "724e87e0f22fb1f4d7909fec05b0c6644b214e91896b8f97b3c32f2b8bddf9c9"
       }
     }
+  },
+  "refinement_evidence_attestation_after_restart": {
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "control_board_unchanged": true,
+    "fixtures": "Two identical brownfield Refinements with absent attestations and resource not-applicable records.",
+    "observed": {
+      "preferred": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_blocked_reason": null,
+        "mcp_gate_result": "pass",
+        "mcp_gate_reason": "The transition preview allows this edge.",
+        "rest_move_status": 200,
+        "stored_status": "done"
+      },
+      "required": {
+        "policy_read_back_after_restart": {
+          "mode": "blocking",
+          "evidence_attestation": "required",
+          "target_resolution": "advisory",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "metadata_only"
+        },
+        "rest_blocked_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+        "mcp_gate_result": "fail",
+        "mcp_gate_reason": "code_evidence_attestation_required: A current, materially compatible Code Evidence mapping is required.",
+        "rest_move_status": 409,
+        "public_mcp_transition_blocked": true,
+        "stored_status": "review"
+      }
+    },
+    "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "artifacts": {
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.json",
+        "sha256": "7c9ac403e87aaa7aa5007754041765bb4e7fcf567b047c59ec178209a9cf65ce"
+      },
+      "script": {
+        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.py",
+        "sha256": "817d57c5da848b94624a06fb28af2dc59e57aad60c616e22cfdedcd4d2b18934"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.log",
+        "sha256": "1f802db2d76fa2e0b9954fa35135ec5b4e94565c18504e1d4722b0ef3005f309"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/a92-installed-8bab4ff2/refinement-policy.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "runtime_wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    }
   }
 }

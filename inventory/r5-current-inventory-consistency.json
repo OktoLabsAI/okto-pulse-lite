@@ -40,7 +40,8 @@
     },
     "traceability_policy_restart": {
       "effects_after_restart": 3,
-      "policy_fields": 3
+      "policy_fields": 3,
+      "refinement_attestation_effects_after_restart": 2
     },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
@@ -153,6 +154,10 @@
       "baseline": 78,
       "lite": 79
     }
+  },
+  "installed_wheel_preservation": {
+    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "terminal_checks": 8
   },
   "distinct_evidence_paths": 319,
   "addendum_evidence": {

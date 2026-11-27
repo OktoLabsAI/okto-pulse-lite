@@ -6475,7 +6475,7 @@ manifest entries. The diagram comparator verified 27 renderer modules
 after resolving their regenerated import paths.
 [Installed frontend evidence](inventory/r5-packaged-diagram-resources.json).
 
-The acceptance register has 85 passing criteria, six partial criteria and
+The acceptance register has 86 passing criteria, five partial criteria and
 one pending criterion.
 
 | Criterion | Evidence still required |
@@ -6485,7 +6485,6 @@ one pending criterion.
 | A04 | Review the remaining semantic differences against the matrix authorizations. |
 | A16 | Exercise the remaining gate decisions after changing and persisting their settings. |
 | A62 | Verify keyboard navigation and focus across the remaining UI flows. |
-| A68 | Consolidate preservation results for the current candidate across all surfaces. |
 | A92 | Reconcile the final UI, REST, MCP and storage differences with the matrix and prove there were no collateral removals. |
 
 [Acceptance register](inventory/acceptance-cases.csv).
@@ -6675,3 +6674,41 @@ tests passed, all 79 frontend manifest entries were served, and the
 wheel payload changes were confined to frontend files. A62 stays
 partial for the remaining interface flows.
 [Installed keyboard replay and source bindings](inventory/r5-startup-metrics-keyboard-verification.json).
+
+### Preservation report for the current installed wheel
+
+The same wheel supplied the frontend, REST, MCP and SQLite replay.
+The complete frontend suite passed 3,177 tests in 309 files. It retained
+all 305 test files run on the pinned Community tag. Forty baseline
+test titles have reviewed counterparts or authorized changes. The
+source comparison found no removed frontend paths, and the package
+served all 79 frontend assets.
+
+All 425 original REST registrations remain alongside the 39 additions.
+The resolved wire comparison matched 390 of the 424 original OpenAPI
+operations, and each of the 34 changed contracts has matrix authority.
+The MCP replay confirmed 290 native tools, 19 public tools, and eight
+guides readable through both `resources/read` and `pulse_read`.
+
+Disposable SQLite copies advanced from format 408 through 411 with all
+1,043 baseline objects intact. The installed app started again after
+restoring its full backup and verified all 1,681 files. The preceding
+wheel and the current wheel have 1,408 identical members outside the
+frontend and package RECORD.
+
+A68 passes with the preservation report, terminal logs and links for all
+31,057 matrix entries. Behavioral qualification of all inventory entries
+and the wider no-removal audit remain open under A03 and A92.
+[Current wheel, log digests and preservation comparisons](inventory/r5-current-wheel-preservation.json).
+
+### Refinement evidence policy after restart
+
+Two Boards saved different evidence policies for otherwise identical
+brownfield Refinements in Review. After restart, the `preferred` policy
+allowed completion and the native REST move persisted Done. The
+`required` policy returned `code_evidence_attestation_required` in the
+REST preview and public MCP, refused the transition on both paths, and
+kept the Refinement in Review at the same version. The control Board
+kept its settings. This adds one persisted gate setting to the A16
+evidence.
+[Refinement policy replay](inventory/r5-board-traceability-mode-verification.json).

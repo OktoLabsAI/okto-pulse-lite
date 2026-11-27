@@ -95,6 +95,7 @@ ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
+WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -119,6 +120,53 @@ def same_ids(label: str, expected, actual) -> None:
 def require_fields(label: str, recorded: dict, expected: dict) -> None:
     if any(recorded.get(field) != value for field, value in expected.items()):
         raise ValueError(f"{label} disagrees with {expected}")
+
+
+def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / WHEEL_PRESERVATION_EVIDENCE).read_bytes())
+    require_fields("Installed preservation tags", report, {
+        "baseline": {edition: baseline[1] for edition, baseline in BASELINES.items()},
+    })
+    acceptance = indexed_csv(root, INVENTORY / "acceptance-cases.csv")["A68"]
+    if acceptance["status"] != "PASS" or WHEEL_PRESERVATION_EVIDENCE.as_posix() not in acceptance["evidence"].split("; "):
+        raise ValueError("A68 must point to the installed preservation report")
+    same_ids("Preservation execution logs", report["terminals"], report["execution_logs"])
+    same_ids("Preservation terminal checks", (
+        "frontend", "ui", "registry", "live", "rest-complete-delta", "smoke", "storage", "pinned-source-delta",
+    ), report["terminals"])
+    inventory, frontend, rest, mcp, storage = (
+        report[key] for key in ("inventory", "frontend", "rest", "mcp", "storage")
+    )
+    require_fields("Pinned preservation files", inventory, {"baseline_files_compared": 5338, "unreviewed_keep_files": 0})
+    if inventory["classified_entries"] != inventory["entries_with_evidence_links"]:
+        raise ValueError("The preservation report has entries without evidence links")
+    require_fields("Preserved frontend", frontend, {"original_paths": 736, "removed_paths": 0})
+    require_fields("Preserved REST", rest, {"removed_operations": [], "unclassified_wire_deltas": []})
+    require_fields("Preserved MCP", mcp, {"native_tool_count": 290, "public_tool_count": 19,
+                                        "public_resources_read_through_both_paths": 8})
+    require_fields("Preserved storage", storage, {"removed_or_changed_objects": 0, "original_user_stores_used": False})
+    if verify_artifacts:
+        if git("diff", "--name-only", report["wheel_source_commit"], report["reviewed_checkout"], "--",
+               "src", "frontend", "tests", "contracts", "pyproject.toml", "uv.lock"):
+            raise ValueError("The reviewed checkout differs from the wheel's product sources")
+        for name, terminal in report["terminals"].items():
+            verify_file(root, report["execution_logs"][name])
+            if verify_file(root, terminal).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"The preservation replay failed its {name} check")
+        wheel = report["wheel"]
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        for section, key in ((rest, "registrations"), (mcp, "installed_crosswalk"), (storage, "sqlite_copy_comparison")):
+            observed = json.loads(verify_file(root, section[key]).read_bytes())
+            require_fields(key, observed, {
+                "wheel_source_commit": report["wheel_source_commit"], "wheel_sha256": wheel["wheel_sha256"],
+            })
+        smoke = json.loads(verify_file(root, storage["restart_and_restore"]).read_bytes())
+        require_fields("Installed smoke", smoke, {"full_backup_restored": True, "restart": True})
+        require_fields("Installed smoke wheel", smoke["provenance"], {"wheel_sha256": wheel["wheel_sha256"]})
+        for evidence in (rest["complete_wire_diff"], rest["served_openapi"], mcp["authenticated_transport"],
+                         frontend["unit_tests"]["current_evidence"], frontend["keyboard_replay"]):
+            verify_file(root, evidence)
+    return {"wheel_sha256": report["wheel"]["wheel_sha256"], "terminal_checks": len(report["terminals"])}
 
 
 def verify_transition_gate_inventory(
@@ -429,7 +477,8 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
 
 
 def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifacts: bool = False) -> dict:
-    report = json.loads((root / TRACEABILITY_POLICY_EVIDENCE).read_bytes())["live_policy_restart_verification"]
+    evidence = json.loads((root / TRACEABILITY_POLICY_EVIDENCE).read_bytes())
+    report = evidence["live_policy_restart_verification"]
     release = json.loads((root / INVENTORY / "r5-release-cross-surface-replay.json").read_bytes())
     candidate = release["current_installed_comparison"]
     require_fields("Traceability restart", report, {
@@ -477,7 +526,39 @@ def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifa
         observed = observe_junit(verify_file(root, junit["junit"]))
         if Counter(outcome for items in observed.values() for outcome in items) != {"passed": junit["passed"]}:
             raise ValueError("Traceability restart source regressions disagree with the report")
-    return {"effects_after_restart": len(cases), "policy_fields": len(settings)}
+    refinement = evidence["refinement_evidence_attestation_after_restart"]
+    wheel = refinement["runtime_wheel"]
+    require_fields("Refinement attestation replay", refinement, {
+        "wheel_sha256": wheel["wheel_sha256"],
+        "control_board_unchanged": True,
+    })
+    observations = refinement["observed"]
+    same_ids("Refinement attestation policies", ("preferred", "required"), observations)
+    for policy, outcome in observations.items():
+        require_fields(policy, outcome["policy_read_back_after_restart"], {"evidence_attestation": policy})
+    require_fields("Preferred evidence", observations["preferred"], {
+        "rest_move_status": 200, "stored_status": "done", "rest_blocked_reason": None, "mcp_gate_result": "pass",
+    })
+    require_fields("Required evidence", observations["required"], {
+        "rest_move_status": 409, "stored_status": "review", "public_mcp_transition_blocked": True, "mcp_gate_result": "fail",
+    })
+    reason = observations["required"]["rest_blocked_reason"]
+    if not reason.startswith("code_evidence_attestation_required:") or observations["required"]["mcp_gate_reason"] != reason:
+        raise ValueError("Refinement attestation returned different REST and MCP reasons")
+    for key in ("board_setting:code_traceability.evidence_attestation", "gate_contract:code_traceability_refinement_evidence"):
+        if TRACEABILITY_POLICY_EVIDENCE.as_posix() not in gates[key]["test_evidence"].split("; "):
+            raise ValueError(f"Missing persisted Refinement attestation evidence for {key}")
+    if verify_artifacts:
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        artifacts = {key: verify_file(root, item) for key, item in refinement["artifacts"].items()}
+        raw = json.loads(artifacts["observations"].read_bytes())
+        require_fields("Refinement attestation observations", raw, {
+            key: refinement[key] for key in ("wheel_sha256", "control_board_unchanged", "observed")
+        })
+        if artifacts["terminal"].read_text(encoding="utf-8-sig").strip() != "0":
+            raise ValueError("Refinement attestation replay did not pass")
+    return {"effects_after_restart": len(cases), "policy_fields": len(settings),
+            "refinement_attestation_effects_after_restart": len(observations)}
 
 
 def json_pointer(document, pointer: str):
@@ -1475,6 +1556,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
+    wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -1520,6 +1602,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "pinned_ui_declaration_sources": ui_declaration_sources,
         "reviewed_ui_declaration_absences": ui_absence_reviews,
         "packaged_diagram_resources": packaged_diagrams,
+        "installed_wheel_preservation": wheel_preservation,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),
