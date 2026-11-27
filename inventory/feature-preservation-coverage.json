@@ -2,8 +2,8 @@
   "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26140,
-    "MODIFY": 4469,
+    "KEEP": 26137,
+    "MODIFY": 4472,
     "REMOVE": 3
   },
   "surfaces": {
@@ -937,7 +937,8 @@
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
         "inventory/r5-native-delivery-canvas-verification.json",
         "inventory/r5-installed-native-delivery-browser-verification.json",
-        "inventory/r5-evidence-error-rest-remediation-verification.json"
+        "inventory/r5-evidence-error-rest-remediation-verification.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection": {
@@ -946,21 +947,24 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
         "inventory/r5-native-delivery-canvas-verification.json",
-        "inventory/r5-installed-native-delivery-browser-verification.json"
+        "inventory/r5-installed-native-delivery-browser-verification.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-summary": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-summary": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-native-delivery-canvas-verification.json"
+        "inventory/r5-native-delivery-canvas-verification.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/dependencies": {
@@ -2304,7 +2308,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/dependencies": {
@@ -2318,7 +2323,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions": {
@@ -4896,7 +4902,8 @@
       "evidence": [
         "inventory/r5-boundary-and-adapter-qualification.json",
         "inventory/r5-evidence-error-rest-remediation-verification.json",
-        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -38488,7 +38495,8 @@
       "evidence": [
         "inventory/r5-boundary-and-adapter-qualification.json",
         "inventory/r5-evidence-error-rest-remediation-verification.json",
-        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -64713,15 +64721,15 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_delivery_readiness_summary": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#get_persisted_delivery_readiness": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#list_code_investigation_receipts": {
@@ -64731,9 +64739,9 @@
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#requeue_persisted_delivery_readiness": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
+        "inventory/r5-readiness-rest-retry-verification.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#revoke_code_investigation_receipt": {

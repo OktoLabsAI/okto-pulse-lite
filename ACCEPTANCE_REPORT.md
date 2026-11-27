@@ -5838,7 +5838,22 @@ atomic report returned the existing Card detail path with its gate details
 and created no Delivery record. The native Core error envelope retained
 the original diagnostic and MCP action.
 
-All 56 focused tests passed on the installed wheel. The HTTP 503 response
-from a readiness read before its projection is published was reproduced
-and still names the former tool. A92 remains open.
+All 56 focused tests passed on the installed wheel. The replay also
+reproduced a separate readiness read failure before projection publication.
 [Typed delivery recovery evidence](inventory/r5-typed-delivery-closeout-rest-recovery-verification.json).
+
+### Readiness retry actions and requeue conflicts
+
+The installed REST response for pending readiness kept HTTP 503 and the
+native pending reason. Its `GET` action preserved the Card, verification
+phase and page size and returned HTTP 200 after the worker published the
+projection. An expired snapshot returned HTTP 409 and offered a fresh page
+with the same filters. Invalid summary and projection queries recovered
+through their respective REST reads.
+
+Both requeue routes returned HTTP 409 for a stale revision and pointed to
+the current projection. Following that action kept the terminal job and
+its requested revision intact. All 50 focused installed tests passed.
+The OpenAPI schema and the 19 public MCP tools matched the prior package.
+A92 remains open.
+[Installed readiness recovery evidence](inventory/r5-readiness-rest-retry-verification.json).

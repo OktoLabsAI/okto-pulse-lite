@@ -5102,6 +5102,13 @@ REVIEWED_SURFACE_DELTAS = {
             f"POST:{DELIVERY_SPEC_PATH}/delivery-readiness-projection/requeue",
         )
     },
+    **{
+        f"gate_candidates:community:src/okto_pulse/community/api/code_traceability.py#{handler}": (
+            "M02/R08/K17", DELIVERY_READINESS_RETRY_GUIDANCE,
+        )
+        for handler in ("get_delivery_readiness_summary", "get_persisted_delivery_readiness",
+                        "requeue_persisted_delivery_readiness")
+    },
     f"api_routes:community:{DELIVERY_REST_ROUTES['record_delivery_evidence']}": (
         EVIDENCE_ERROR_REST_DELTA[0], f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE}",
     ),
