@@ -7,6 +7,7 @@ from contextlib import contextmanager
 import csv
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
+from importlib.metadata import distribution
 import io
 import json
 import os
@@ -14,6 +15,7 @@ from pathlib import Path
 import re
 import signal
 import subprocess
+import sys
 import time
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -45,24 +47,29 @@ ISOLATED_ENV = {
 }
 TAG_ENTRY = """
 import sys
-from importlib.metadata import distribution
-from pathlib import Path
-for edition, checkout in zip(("core", "community"), sys.argv[1:3], strict=True):
-    name = "okto-pulse-core" if edition == "core" else "okto-pulse"
-    package = distribution(name)
-    assert package.version == "0.4.3"
-    installed = Path(package.locate_file(f"okto_pulse/{edition}")).resolve()
-    assert installed.is_relative_to(Path(sys.prefix).resolve()), installed
-    source = Path(checkout) / f"src/okto_pulse/{edition}"
-    expected = {file.relative_to(source) for file in source.rglob("*.py")}
-    actual = {file.relative_to(installed) for file in installed.rglob("*.py")}
-    assert expected == actual, (edition, expected - actual, actual - expected)
-    for relative in expected:
-        assert (source / relative).read_bytes() == (installed / relative).read_bytes(), relative
-del sys.argv[1:3]
+sys.path.insert(0, sys.argv[1])
+from verify_lite_analytics_transport import verify_tag_sources
+verify_tag_sources(*sys.argv[2:4])
+del sys.argv[1:4]
 from okto_pulse.community.cli import main
 main()
 """
+
+
+def verify_tag_sources(core: str, community: str) -> None:
+    for edition, checkout, name in (
+        ("core", core, "okto-pulse-core"), ("community", community, "okto-pulse"),
+    ):
+        package = distribution(name)
+        assert package.version == "0.4.3"
+        installed = Path(package.locate_file(f"okto_pulse/{edition}")).resolve()
+        assert installed.is_relative_to(Path(sys.prefix).resolve()), installed
+        source = Path(checkout) / f"src/okto_pulse/{edition}"
+        expected = {file.relative_to(source) for file in source.rglob("*.py")}
+        actual = {file.relative_to(installed) for file in installed.rglob("*.py")}
+        assert expected == actual, (edition, expected - actual, actual - expected)
+        for relative in expected:
+            assert (source / relative).read_bytes() == (installed / relative).read_bytes(), relative
 
 
 def isolated_environment() -> dict[str, str]:
@@ -87,7 +94,8 @@ def tagged(python: Path, sources: dict, directory: Path, *, attempt: int = 1):
         KG_BASE_DIR=str(directory / "kg"), UPLOAD_DIR=str(directory / "uploads"),
         METRICS_DIR=str(directory / "metrics"),
     )
-    command = [str(python), "-I", "-B", "-u", "-c", TAG_ENTRY, *(str(path) for path in sources.values())]
+    command = [str(python), "-I", "-B", "-u", "-c", TAG_ENTRY, str(Path(__file__).resolve().parent),
+               *(str(path) for path in sources.values())]
     if attempt == 1:
         with (directory / "init.log").open("wb") as log:
             subprocess.run([*command, "init"], cwd=directory, env=env, stdout=log, stderr=subprocess.STDOUT,

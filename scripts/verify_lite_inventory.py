@@ -283,7 +283,7 @@ def verify_framework_http_replay(root: Path, entries: dict) -> int:
     return len(links)
 
 
-def verify_analytics_http_replay(root: Path, routes: dict, entries: dict) -> dict:
+def verify_analytics_http_replay(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
     report = json.loads((root / ANALYTICS_HTTP_EVIDENCE).read_bytes())
     release = json.loads((root / INVENTORY / "r5-release-cross-surface-replay.json").read_bytes())
     candidate = release["current_installed_comparison"]
@@ -311,7 +311,42 @@ def verify_analytics_http_replay(root: Path, routes: dict, entries: dict) -> dic
     prefix = "api_routes:community:"
     same_ids("Analytics replayed reads and policy writes", (identity.removeprefix(prefix) for identity in routes
              if identity.startswith(prefix) and "/analytics/" in identity), replayed_reads | writes)
-    qualified = (matching_reads - differing_reads) | writes
+    controlled = report["controlled_kg"]
+    kg_suffixes = ("kg", "kg-effectiveness", "kg/export", "kg-effectiveness/export")
+    kg_operations = {f"GET:/api/v1/boards/{{board_id}}/analytics/{suffix}" for suffix in kg_suffixes}
+    require_fields("Controlled KG replay", controlled, {
+        "operations": sorted(kg_operations), "wheel_sha256": candidate["wheel"]["wheel_sha256"],
+        "stages": ["empty", "active", "completed"], "success_cases": 12, "error_cases": 12,
+        "cognitive_requests": 6,
+    })
+    if not kg_operations <= replayed_reads:
+        raise ValueError("Controlled KG replay includes operations absent from the live Analytics replay")
+    for suffix in kg_suffixes[:2]:
+        require_fields(suffix, controlled["cognitive_paging"][suffix], {
+            "route_pending_counts": [500, 1], "export_pending_total": 501,
+            "export_pages": 2, "fixture_excluded_bugs": 1,
+        })
+    artifacts = controlled["artifacts"]
+    same_ids("Controlled KG replay artifacts", ("tagged", "lite", "comparison"), artifacts)
+    if any(not item["path"] or not re.fullmatch(r"[0-9a-f]{64}", item["sha256"]) for item in artifacts.values()):
+        raise ValueError("Malformed controlled KG replay artifact reference")
+    if verify_artifacts:
+        raw = {key: json.loads(verify_file(root, item).read_bytes()) for key, item in artifacts.items()}
+        require_fields("Controlled KG statistics", raw["comparison"], {
+            key: controlled[key] for key in ("wheel_sha256", "stages", "success_cases", "error_cases",
+                                             "cognitive_requests", "cognitive_paging")
+        })
+        if raw["tagged"]["observations"] != raw["lite"]["observations"]:
+            raise ValueError("Controlled KG observations differ across editions")
+        observations = raw["lite"]["observations"]
+        for stage in controlled["stages"]:
+            same_ids(f"Controlled KG responses for {stage}", kg_suffixes, observations[stage])
+        if len(observations["errors"]) != controlled["error_cases"]:
+            raise ValueError("Controlled KG error count differs from the replay")
+        require_fields("Controlled KG paging observations", observations, {
+            "cognitive_paging": controlled["cognitive_paging"],
+        })
+    qualified = (matching_reads - differing_reads) | writes | kg_operations
     require_fields("Analytics behavior classifications", report, {
         "linked_successful_operations": sorted(qualified), "remaining_differences": sorted(differing_reads),
     })
@@ -322,6 +357,7 @@ def verify_analytics_http_replay(root: Path, routes: dict, entries: dict) -> dic
         "read_operations": len(replayed_reads),
         "read_cases": len(cases),
         "matched_read_cases": sum(case["tagged_sha256"] == case["lite_sha256"] for case in cases),
+        "controlled_kg_read_cases": controlled["success_cases"] + controlled["error_cases"] + controlled["cognitive_requests"],
         "linked_operations": len(links),
     }
 
@@ -1216,7 +1252,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     ui_absence_reviews = verify_ui_absence_reviews(root, matrix, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
-    analytics_http_replay = verify_analytics_http_replay(root, routes, entries)
+    analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:

@@ -505,6 +505,10 @@
     "GET:/api/v1/boards/{board_id}/analytics/flow-health/export",
     "GET:/api/v1/boards/{board_id}/analytics/flow-health/settings",
     "GET:/api/v1/boards/{board_id}/analytics/funnel",
+    "GET:/api/v1/boards/{board_id}/analytics/kg",
+    "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness",
+    "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness/export",
+    "GET:/api/v1/boards/{board_id}/analytics/kg/export",
     "GET:/api/v1/boards/{board_id}/analytics/quality",
     "GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource",
     "GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource/export",
@@ -533,7 +537,7 @@
         "kg-effectiveness": 2
       }
     },
-    "remaining_differences": "The live reads and exports sampled different operational queues and age quantiles. After restarting and activating both Boards, Lite reached zero in the report and the tagged edition remained at three across 12 checks. The first Effectiveness CSV also differed on stale-canonical-parity probe availability. A controlled replay needs equivalent queue and probe state to qualify these routes.",
+    "remaining_differences": "The live reads and exports sampled different operational queues and age quantiles. After restarting and activating both Boards, Lite reached zero active items in the report and the tagged edition remained at three across 12 checks. The initial Effectiveness CSV also differed on a health probe's availability. The controlled HTTP replay confirms equivalent report behavior with matched evidence. Live worker convergence and probe timing were outside that fixture.",
     "activated_runtime_recheck": {
       "scope": "Restart the same two disposable homes, activate the respective Board runtime through REST, and sample the live KG analytics queue before repeating the four HTTP calls.",
       "probe": {
@@ -622,6 +626,76 @@
             ]
           ]
         }
+      }
+    }
+  },
+  "controlled_kg": {
+    "scope": "Installed packages with normal ASGI routing, middleware, authorization, SQLAlchemy readers and filesystem cognitive ledger. SQLite homes were disposable. No lifespan workers ran. A fixed route clock and the same health-evidence snapshot supplied equivalent inputs.",
+    "operations": [
+      "GET:/api/v1/boards/{board_id}/analytics/kg",
+      "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness",
+      "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness/export",
+      "GET:/api/v1/boards/{board_id}/analytics/kg/export"
+    ],
+    "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "stages": [
+      "empty",
+      "active",
+      "completed"
+    ],
+    "success_cases": 12,
+    "error_cases": 12,
+    "cognitive_requests": 6,
+    "cognitive_paging": {
+      "kg": {
+        "route_pending_counts": [
+          500,
+          1
+        ],
+        "export_pending_total": 501,
+        "export_pages": 2,
+        "fixture_excluded_bugs": 1
+      },
+      "kg-effectiveness": {
+        "route_pending_counts": [
+          500,
+          1
+        ],
+        "export_pending_total": 501,
+        "export_pages": 2,
+        "fixture_excluded_bugs": 1
+      }
+    },
+    "fixture": {
+      "queue": [
+        "empty with another Board's active item",
+        "two active items and one technical dead letter",
+        "completed items excluded and technical dead letter retained"
+      ],
+      "active_age_hours": {
+        "p50": 3.0,
+        "p95": 3.9,
+        "oldest": 4.0
+      },
+      "cognitive_ledger": "501 pending Specs and one pending Bug. The Spec filter excludes the Bug. Each JSON alias returns 500 and 1 across two cursor pages, and each export alias contains both pages when the request asks for a limit of one.",
+      "error_cases": [
+        400,
+        404,
+        409
+      ]
+    },
+    "artifacts": {
+      "comparison": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/comparison.json",
+        "sha256": "7ea22068f9d01dda4be7a9ef92cd7b5598ef2c2a9c0148fe0e42956042665a22"
+      },
+      "tagged": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/tagged/observations.json",
+        "sha256": "2ec48934a36a2fabf23cc743e441d0c215ec2ea7eb71634580c36599cc5f267c"
+      },
+      "lite": {
+        "path": "D:/tmp/r5qa-5ff971bc/kg-analytics-parity-0961ed86-05/lite/observations.json",
+        "sha256": "876a36c59bfb86b97759e379fff22aa14c3ea49ed1bef4948d33410ce96d2ed3"
       }
     }
   }

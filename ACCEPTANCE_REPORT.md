@@ -6581,10 +6581,27 @@ Both editions rejected the stale revision with 409 and advanced the
 version on restore. The inventory now links behavioral evidence to 28
 operations, including the two policy writers.
 
-Four Knowledge Graph analytics reads and exports remain open. After
-restart and Board runtime activation, the Lite report reached zero
-active items while the tagged report stayed at three across 12 samples.
-The exports also differed in queue ages and one parity probe's
-availability. These results require a comparison with equivalent queue
-and probe state. A03, A16, A68 and A92 retain their wider acceptance scope.
+The initial four Knowledge Graph comparisons sampled different
+operational states. After restart and Board runtime activation, the Lite
+report reached zero active items while the tagged report stayed at three
+across 12 samples. The exports also differed in queue ages and a probe's
+availability.
 [Paired HTTP observations](inventory/r5-analytics-transport-replay.json).
+
+### Controlled Knowledge Graph analytics replay
+
+The installed tags and the same Lite wheel served the four Knowledge
+Graph analytics routes through their normal ASGI application. Each
+edition used a disposable SQLite home, the same clock and health
+evidence, and no lifespan workers. Across empty, active and completed
+queues, all 24 JSON, CSV and error responses matched. The active queue
+reported age percentiles of 3 and 3.9 hours, and the technical dead
+letter remained visible after the active items completed.
+
+Six further requests exercised the real cognitive ledger and cursor.
+Each JSON alias returned the 501 filtered Specs across two pages.
+Both CSV aliases exported all 501, including the second page, after
+the request supplied a limit of one. The four routes now have controlled
+behavioral evidence, bringing the Analytics total to 32 operations.
+Live worker convergence and probe timing require separate evidence.
+[Controlled replay and artifacts](inventory/r5-analytics-transport-replay.json).

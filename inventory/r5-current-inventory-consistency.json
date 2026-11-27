@@ -30,7 +30,8 @@
       "read_operations": 30,
       "read_cases": 38,
       "matched_read_cases": 34,
-      "linked_operations": 28
+      "controlled_kg_read_cases": 30,
+      "linked_operations": 32
     },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
