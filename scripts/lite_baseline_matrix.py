@@ -5256,6 +5256,31 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "domain:community:src/okto_pulse/community/api/analytics_transport.py#CoverageObligationDTO": (
+        "M10/K17", "Expose the two optional native Decision verification fields in canonical coverage.",
+    ),
+    "domain:community:src/okto_pulse/community/api/bug_cognitive_closure.py#BugCognitiveClosureEvaluateRequest": (
+        "M02/M11/R08/K17", "Accept nullable evidence before native cognitive closeout validation.",
+    ),
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#GuidelineRevisionPatchRequest": (
+        "A1-13", "Close Guideline revision authoring to custom metric definitions and retain the validated content edits.",
+    ),
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#PreviewGuidelineImpactRequest": (
+        "A1-13", "Use inherited metric thresholds in impact previews without accepting new overrides.",
+    ),
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#RetireGuidelineRequest": (
+        "M02/R08/A1-12", "Accept an omitted retirement identity and use the original deterministic identity.",
+    ),
+    "domain:community:src/okto_pulse/community/api/quality_assessments.py#RequirementLintAssessmentInput": (
+        "M02/K17", "Accept the optional native evaluated rule count with its strict lower bound.",
+    ),
+    "domain:community:src/okto_pulse/community/api/specs.py#SpecDependencyRecordResponse": (
+        "M02/R08/K15/K17", "Return the six optional native create and remove audit snapshot fields.",
+    ),
+    "domain:community:src/okto_pulse/community/api/specs.py#ScenarioEvidenceExecutionRequest": SCENARIO_REPLAY_DELTA,
+    "domain:community:src/okto_pulse/community/config.py#CommunitySettings": (
+        "M01/M12", "Resolve the separate Lite home by default and retain the legacy KG path sentinel.",
+    ),
     "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_spec_structure": (
         "M01/K17/A03",
         "Check the seeded Spec by identity while preserving the native list payload and edition assertions.",
@@ -6093,6 +6118,12 @@ PACKAGE_RELOCATION_JUSTIFICATION = "Relocate the package and resolve names. Pres
 
 def apply_source_delta(entry: dict) -> None:
     if entry["disposition"] != "KEEP":
+        return
+    if entry["id"] == "domain:community:src/okto_pulse/community/api/policy_governance.py#GuidelineMetricRequest":
+        entry.update(
+            disposition="REMOVE", authority="A1-13",
+            justification="Remove the DTO for authoring new custom metrics and retain persisted metric response types.",
+        )
         return
     if delta := (
         REVIEWED_SURFACE_DELTAS.get(entry["id"])

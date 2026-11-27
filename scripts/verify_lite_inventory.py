@@ -20,6 +20,7 @@ from audit_lite_declarations import (
     DECLARATION_TABLES,
     declaration_destination,
     declaration_evidence_ids,
+    source_declarations,
 )
 from index_retained_pytest_results import (
     OUTCOMES,
@@ -29,7 +30,7 @@ from index_retained_pytest_results import (
     SUMMARY_FILE,
 )
 from lite_baseline_inventory import (
-    BASELINES, ROOT, enum_declarations, enum_inventory_fields, git, tree_files, write_json,
+    BASELINES, ROOT, enum_declarations, enum_inventory_fields, git, pydantic_inventory_fields, tree_files, write_json,
 )
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
@@ -45,6 +46,7 @@ from lite_baseline_matrix import (
 )
 from lite_relational_domain_inventory import verify_relational_domain
 from lite_relocate_sources import transform
+from lite_pydantic_inventory import compare_openapi_models, scan_pydantic_models
 from lite_native_gate_inventory import (
     CONTRACTS as NATIVE_GATE_CONTRACT_PATH, CORE as NATIVE_GATE_CORE,
     EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows,
@@ -92,6 +94,7 @@ INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
+PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -1063,6 +1066,106 @@ def verify_domain_enums(domain: dict, matrix: dict) -> dict:
             "factory_declarations": sum(row["kind"] == "enum_factory" for row in expected.values()), **observed}
 
 
+def verify_domain_pydantic(domain: dict, matrix: dict) -> tuple[dict, dict]:
+    indexed = {identity: row for identity, row in domain.items() if row["kind"].startswith("pydantic_")}
+    baseline_paths = {
+        (edition, path): blob
+        for edition, (_, pin, _) in BASELINES.items() for path, (_, blob, _) in tree_files(pin).items()
+        if path.startswith("src/") and path.endswith(".py")
+    }
+    candidate_paths = {
+        ("lite", path): blob
+        for path, (_, blob, _) in tree_files("HEAD").items() if path.startswith("src/") and path.endswith(".py")
+    }
+    blobs = read_blobs(set(baseline_paths.values()) | set(candidate_paths.values()))
+    originals = scan_pydantic_models({key: blobs[blob] for key, blob in baseline_paths.items()})
+    candidates = scan_pydantic_models({key: blobs[blob] for key, blob in candidate_paths.items()})
+    expected = {}
+    observations = Counter()
+    changes = {}
+    for (edition, path), declarations in originals.items():
+        original_index = source_declarations(transform(blobs[baseline_paths[(edition, path)]]), path)
+        target = destination(edition, path)
+        current = candidates.get(("lite", target), {})
+        for name, original in declarations.items():
+            identity = f"domain:{edition}:{path}#{name}"
+            expected[identity] = {
+                "repository": edition, "path": path, "symbol": name, "line": str(original.lineno),
+                **pydantic_inventory_fields(original),
+            }
+            pinned, = [node for node in original_index[name] if node.lineno == original.lineno]
+            before = ast.dump(pinned)
+            found = current.get(name)
+            after = ast.dump(found) if found is not None else None
+            if before == after:
+                observations["unchanged"] += 1
+                continue
+            row = matrix.get(identity, {})
+            disposition = "MODIFY" if after is not None else "REMOVE"
+            if row.get("disposition") != disposition or row["authority"] == "DEFAULT KEEP":
+                raise ValueError(f"Unapproved Pydantic declaration difference: {identity}")
+            changes[identity] = {
+                "disposition": disposition, "authority": row["authority"], "candidate_path": target,
+                "tag_normalized_ast_sha256": sha256(before.encode()).hexdigest(),
+                "lite_ast_sha256": sha256(after.encode()).hexdigest() if after is not None else None,
+            }
+            observations[disposition.lower()] += 1
+    same_ids("Pinned Pydantic declarations", expected, indexed)
+    for identity, row in expected.items():
+        require_fields(identity, indexed[identity], row)
+    counts = Counter(row["kind"] for row in expected.values())
+    return {
+        "class_declarations": counts["pydantic_model"], "factory_declarations": counts["pydantic_factory"],
+        **observations,
+    }, changes
+
+
+def verify_pydantic_replay(
+    root: Path, domain: dict, matrix: dict, entries: dict, *, verify_artifacts: bool = False,
+) -> dict:
+    counts, changes = verify_domain_pydantic(domain, matrix)
+    report = json.loads((root / PYDANTIC_DOMAIN_EVIDENCE).read_bytes())
+    release = json.loads((root / INVENTORY / "r5-release-cross-surface-replay.json").read_bytes())
+    candidate = release["current_installed_comparison"]
+    factories = sorted(row["symbol"] for row in domain.values() if row["kind"] == "pydantic_factory")
+    require_fields("Pydantic evidence", report, {
+        "counts": counts, "changes": changes, "wheel": candidate["wheel"],
+        "wheel_source_commit": candidate["source_commit"], "factory_components": factories,
+        "installed_openapi_canonical_sha256": candidate["rest"]["installed_openapi_canonical_sha256"],
+    })
+    same_ids("Pydantic change evidence links", changes, {
+        identity for identity, entry in entries.items() if PYDANTIC_DOMAIN_EVIDENCE.as_posix() in entry["evidence"]
+    })
+    history = ("ClosedGuidelineMetric", "GuidelineExportMetricV3-Input", "GuidelineExportMetricV3-Output")
+    same_ids("Historic Guideline metric schemas", history, report["historical_metric_components"])
+    symbols = set(factories) | set(history) | {domain[identity]["symbol"] for identity in changes}
+    components = report["components"]
+    same_ids("Pydantic wire schema comparisons", symbols, components)
+    for name in (*factories, *history):
+        row = components[name]
+        if not row["lite_sha256"] or row["lite_sha256"] != row["tag_sha256"]:
+            raise ValueError(f"Missing or changed retained OpenAPI component {name}")
+    removed = components["GuidelineMetricRequest"]
+    if removed["tag_sha256"] is None or removed["lite_sha256"] is not None:
+        raise ValueError("Guideline authoring metric request does not match its approved removal")
+    require_fields("Installed Guideline inputs", report["installed_guideline_inputs"], {
+        name: {"retained_payload_accepted": True, "removed_field_errors": [{"path": [field], "type": "extra_forbidden"}]}
+        for name, field in (("GuidelineRevisionPatchRequest", "metrics"),
+                            ("PreviewGuidelineImpactRequest", "proposed_metric_threshold_overrides"))
+    })
+    if verify_artifacts:
+        baseline = json.loads((root / INVENTORY / "baseline-openapi.json").read_bytes())
+        installed = json.loads(verify_file(root, report["artifacts"]["openapi"]).read_bytes())
+        installed_inputs = json.loads(verify_file(root, report["artifacts"]["guideline_inputs"]).read_bytes())
+        if (sha256(json.dumps(installed, sort_keys=True).encode()).hexdigest() !=
+                report["installed_openapi_canonical_sha256"]):
+            raise ValueError("Installed OpenAPI document differs from the release comparison")
+        require_fields("Installed Pydantic replay", report, {
+            "components": compare_openapi_models(baseline, installed, symbols), "installed_guideline_inputs": installed_inputs,
+        })
+    return counts
+
+
 def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     def document(name: str) -> dict:
         return json.loads((root / INVENTORY / name).read_bytes())
@@ -1370,6 +1473,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
+    pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
@@ -1400,6 +1504,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **ui_screenshots,
             **relational_domain,
             "domain_enums": domain_enums,
+            "domain_pydantic": pydantic_domain,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),

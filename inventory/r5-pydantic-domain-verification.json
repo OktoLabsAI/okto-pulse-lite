@@ -1,0 +1,502 @@
+{
+  "scope": "Module-level Pydantic models and settings classes, indirect subclasses through source imports and re-exports, and module-level assignments built through the identified Pydantic factory. Source comparison is scoped to the original declarations.",
+  "authority": [
+    "M01",
+    "A02",
+    "A04",
+    "A05",
+    "A68",
+    "A90",
+    "A92"
+  ],
+  "counts": {
+    "class_declarations": 813,
+    "factory_declarations": 15,
+    "unchanged": 811,
+    "modify": 16,
+    "remove": 1
+  },
+  "changes": {
+    "domain:core:src/okto_pulse/core/domain/verification_currentness.py#AuthenticatedVerificationResult": {
+      "disposition": "MODIFY",
+      "authority": "M01/M05/M08/K15/A1-05/A1-07",
+      "candidate_path": "src/core/domain/verification_currentness.py",
+      "tag_normalized_ast_sha256": "f61463141be673dffeab7fdee5db0449e75fd4d07437d0b1e5c9882301f51808",
+      "lite_ast_sha256": "14d166417c4f43664b34df60bcb6e07096316f1e95411938ff95d725db95fef1"
+    },
+    "domain:core:src/okto_pulse/core/models/knowledge_propagation.py#DeriveSpecKnowledgeRequest": {
+      "disposition": "MODIFY",
+      "authority": "M02/K09/K12/A1-08/A1-09",
+      "candidate_path": "src/core/models/knowledge_propagation.py",
+      "tag_normalized_ast_sha256": "5886af6c4aead6663ebffdadb77f030358888f4c7b1f6a5266a5c4c0ded03abf",
+      "lite_ast_sha256": "35281c69e8a344247ec7c2ee36842da729da503138ef0d3479a38f692ab5a181"
+    },
+    "domain:core:src/okto_pulse/core/models/lineage_query.py#LineagePathStep": {
+      "disposition": "MODIFY",
+      "authority": "M07/K04/A1-11",
+      "candidate_path": "src/core/models/lineage_query.py",
+      "tag_normalized_ast_sha256": "56a3dde2593ba6399f284f0c7ec6b175cd4da24a54cce51c6319a5952790e6e0",
+      "lite_ast_sha256": "184264ec849f70ad73831ba3cfc718330b6d32a3843a43a7b34fd18dc0bb504a"
+    },
+    "domain:core:src/okto_pulse/core/models/research_decision_ledger.py#ResearchDecisionWriteRequest": {
+      "disposition": "MODIFY",
+      "authority": "M02/K15/A1-04",
+      "candidate_path": "src/core/models/research_decision_ledger.py",
+      "tag_normalized_ast_sha256": "77552577c2d34d331655738ead60e767860bfc5bd57046c9ce6f61865e576460",
+      "lite_ast_sha256": "e6b9321061168a8d520d749399ec383868cffd9f49b712cc5c96db27db7f6b21"
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#CardMove": {
+      "disposition": "MODIFY",
+      "authority": "M05/M08/R05",
+      "candidate_path": "src/core/models/schemas.py",
+      "tag_normalized_ast_sha256": "023b2a4f88e716b570810e65c785055a0e948042c0264a1373c7b1511f4ba5bd",
+      "lite_ast_sha256": "e921e7e30c02abbcdd281745760c3f796122e5a56ab6786456c071aa1ab50fd3"
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#SpecValidationConclusionResponse": {
+      "disposition": "MODIFY",
+      "authority": "M03/M08/R01",
+      "candidate_path": "src/core/models/schemas.py",
+      "tag_normalized_ast_sha256": "c646a6adad53bf0566381ed9acd4cadc0980c9fe6e58b03eb3cdf64168a43fb5",
+      "lite_ast_sha256": "9781cfba27eeef5b2191ecc4689918c17534172b8189df6113fe7cf64c769860"
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#BoardSettings": {
+      "disposition": "MODIFY",
+      "authority": "M03/M04/M14/R02",
+      "candidate_path": "src/core/models/schemas.py",
+      "tag_normalized_ast_sha256": "9146b00b922e80bb9384b72d88e78c4d502b9fafccf82faba9bb940c16cc8e80",
+      "lite_ast_sha256": "8688d84e6ec445f60ae54d05d92edcc735e9e46f3e3f8b8645e37e30debb98ed"
+    },
+    "domain:community:src/okto_pulse/community/api/analytics_transport.py#CoverageObligationDTO": {
+      "disposition": "MODIFY",
+      "authority": "M10/K17",
+      "candidate_path": "src/pulse_lite/api/analytics_transport.py",
+      "tag_normalized_ast_sha256": "28236d4f843b02b1a69ba94befad0e38337753087d9c26085dba512189dcfd01",
+      "lite_ast_sha256": "f729d59e0a40bb11dbad5a0a61b12af3c2959918c19fe0d8c1cc4612d61e0553"
+    },
+    "domain:community:src/okto_pulse/community/api/bug_cognitive_closure.py#BugCognitiveClosureEvaluateRequest": {
+      "disposition": "MODIFY",
+      "authority": "M02/M11/R08/K17",
+      "candidate_path": "src/pulse_lite/api/bug_cognitive_closure.py",
+      "tag_normalized_ast_sha256": "c462672b2501d8a2192803fe90e8f8aa4395464a2675fc81a343919387891843",
+      "lite_ast_sha256": "95c5452369e00815bb964faefb5706915d858f49dd279519be57fa2db7bfc1cf"
+    },
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#GuidelineMetricRequest": {
+      "disposition": "REMOVE",
+      "authority": "A1-13",
+      "candidate_path": "src/pulse_lite/api/policy_governance.py",
+      "tag_normalized_ast_sha256": "38469f5e177c2e3fc4ef65a9159009b768fcc20201fee5bf24807983e4dc1236",
+      "lite_ast_sha256": null
+    },
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#GuidelineRevisionPatchRequest": {
+      "disposition": "MODIFY",
+      "authority": "A1-13",
+      "candidate_path": "src/pulse_lite/api/policy_governance.py",
+      "tag_normalized_ast_sha256": "498f45ec46f32a995e829c13d810457d61b079dd8e1db60cfedf96096d234537",
+      "lite_ast_sha256": "8a41a59622f6aec59292f58817b652b2d5eea5f3b22a6443c0e6c523efe65b7c"
+    },
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#RetireGuidelineRequest": {
+      "disposition": "MODIFY",
+      "authority": "M02/R08/A1-12",
+      "candidate_path": "src/pulse_lite/api/policy_governance.py",
+      "tag_normalized_ast_sha256": "def8bec9a6f331565f5b145ffbdac86eaa1411d767f10abc845cd2229ac62bbc",
+      "lite_ast_sha256": "9e0776e9a36af53262e8045199ed139677817f69cbfdb674b6fd3baadc127cad"
+    },
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#PreviewGuidelineImpactRequest": {
+      "disposition": "MODIFY",
+      "authority": "A1-13",
+      "candidate_path": "src/pulse_lite/api/policy_governance.py",
+      "tag_normalized_ast_sha256": "d713e7b7440e8adf9eef7f6a239c7b739f69ed395e7d211967c342d8204e2c6e",
+      "lite_ast_sha256": "7e1843c376fa5eb23af5aebb124114f4624ab1b2adca244cf991f4a936a215d9"
+    },
+    "domain:community:src/okto_pulse/community/api/quality_assessments.py#RequirementLintAssessmentInput": {
+      "disposition": "MODIFY",
+      "authority": "M02/K17",
+      "candidate_path": "src/pulse_lite/api/quality_assessments.py",
+      "tag_normalized_ast_sha256": "39ba36dd7557c1d24e06ae2d838a107facd312650f103096476b14967e077d67",
+      "lite_ast_sha256": "d774f8bf663a867172ef4d488bc3c6fc7eda914b2fbd15c40e086df5f0566368"
+    },
+    "domain:community:src/okto_pulse/community/api/specs.py#SpecDependencyRecordResponse": {
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K15/K17",
+      "candidate_path": "src/pulse_lite/api/specs.py",
+      "tag_normalized_ast_sha256": "3a86fc1224927aca5f9d902aa25d1001b36198cab95fdf8439f8f5114bca2f66",
+      "lite_ast_sha256": "07f77bf2d5538feeb040da1fbffcc3294d13d31dcc4da7cffe9c8c40109b9035"
+    },
+    "domain:community:src/okto_pulse/community/api/specs.py#ScenarioEvidenceExecutionRequest": {
+      "disposition": "MODIFY",
+      "authority": "M02/R08/K17",
+      "candidate_path": "src/pulse_lite/api/specs.py",
+      "tag_normalized_ast_sha256": "c5986ec5d996bdd76e79b6bd72fb0ae66a430dc048e495d493f4f696681939b3",
+      "lite_ast_sha256": "de77fa83e97e0af01d5015af922383d337906f515143b13b2e9c56427d9ebe72"
+    },
+    "domain:community:src/okto_pulse/community/config.py#CommunitySettings": {
+      "disposition": "MODIFY",
+      "authority": "M01/M12",
+      "candidate_path": "src/pulse_lite/config.py",
+      "tag_normalized_ast_sha256": "9bc3de32bc41ab40c44aa23dbab3ba09e5afed743998cabe4dbdc869eb533aae",
+      "lite_ast_sha256": "13d0e56308154ad6cbce502dc587b4fa2a9cfc2df7721206a5fd54fd4163da51"
+    }
+  },
+  "wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+    "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "wheel_source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+  "factory_components": [
+    "CodeEvidenceBody",
+    "CodeEvidenceDispositionBody",
+    "CodeEvidenceRevokeBody",
+    "CodeEvidenceSpecLinkBody",
+    "CodeEvidenceSupersessionBody",
+    "CodeInvestigationReceiptBody",
+    "CodeTraceabilityWaiverBody",
+    "ImplementationTargetCreateBody",
+    "ImplementationTargetExecutionBody",
+    "ImplementationTargetResolutionBody",
+    "ImplementationTargetUpdateBody",
+    "SpecCodeEvidenceRebaseApplyBody",
+    "SpecCodeEvidenceRebasePreviewBody",
+    "StartCodeInvestigationBody",
+    "TargetOverlapAcknowledgementBody"
+  ],
+  "historical_metric_components": [
+    "ClosedGuidelineMetric",
+    "GuidelineExportMetricV3-Input",
+    "GuidelineExportMetricV3-Output"
+  ],
+  "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+  "components": {
+    "AuthenticatedVerificationResult": {
+      "tag_sha256": null,
+      "lite_sha256": null,
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "BoardSettings": {
+      "tag_sha256": "642b221427038fd87b84110d17aa3fe30dec9d58265051f3027e86ab5233bc69",
+      "lite_sha256": "121e692aee873d506bbf615d4cf4f064c8b2e7241b84bd1c57c07b0d0657a2ab",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": [
+        "allow_agent_self_answering",
+        "reviewer_separation_mode"
+      ]
+    },
+    "BugCognitiveClosureEvaluateRequest": {
+      "tag_sha256": "487b386092934ceb9d5a811448e60a848b551cfbcf99aec150420c570e86ccfc",
+      "lite_sha256": "937886b424235019bc51a0ba3198eda51a0ec453222d2a208b34822d2992ef79",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": [
+        "evidence"
+      ]
+    },
+    "CardMove": {
+      "tag_sha256": "9841ad57c606f67fc8d2e7d4d69175313cd80ead60da463bdff9d4c5e19d8c84",
+      "lite_sha256": "3bd5eca53a4b10025dc38a06e673d7732d10fe42cd5a34c34942a41ed3f001f2",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": [
+        "completeness",
+        "completeness_justification",
+        "conclusion"
+      ]
+    },
+    "ClosedGuidelineMetric": {
+      "tag_sha256": "fcacfaa50103a965787f0937792513d5fdbaf66c3d1b4343e5e5d8cdbfec63ab",
+      "lite_sha256": "fcacfaa50103a965787f0937792513d5fdbaf66c3d1b4343e5e5d8cdbfec63ab",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeEvidenceBody": {
+      "tag_sha256": "08ecae16cc6e24956b681e11435fffdc55573913ad76272af118ee16251aaae0",
+      "lite_sha256": "08ecae16cc6e24956b681e11435fffdc55573913ad76272af118ee16251aaae0",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeEvidenceDispositionBody": {
+      "tag_sha256": "35629589125b380f9580abc387d3747cf9a4d1f237880b6389fffbb035611bc3",
+      "lite_sha256": "35629589125b380f9580abc387d3747cf9a4d1f237880b6389fffbb035611bc3",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeEvidenceRevokeBody": {
+      "tag_sha256": "be8925b6581de0c995e7c5144b8f2fc5ebfd41b6050c19f95e08b2f347179ab6",
+      "lite_sha256": "be8925b6581de0c995e7c5144b8f2fc5ebfd41b6050c19f95e08b2f347179ab6",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeEvidenceSpecLinkBody": {
+      "tag_sha256": "e6086661eeb2506c2608db0c59645fce471d4c45909f806b25dbfa40335892b5",
+      "lite_sha256": "e6086661eeb2506c2608db0c59645fce471d4c45909f806b25dbfa40335892b5",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeEvidenceSupersessionBody": {
+      "tag_sha256": "fa7e704f2c89251ff14778bfc3d971835232422928d52e9eefe4ff7ccc6293f0",
+      "lite_sha256": "fa7e704f2c89251ff14778bfc3d971835232422928d52e9eefe4ff7ccc6293f0",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeInvestigationReceiptBody": {
+      "tag_sha256": "6b90ba45b2378c89c3abe75cce7ea599b29d3bced3e1601930831a6377a9ddec",
+      "lite_sha256": "6b90ba45b2378c89c3abe75cce7ea599b29d3bced3e1601930831a6377a9ddec",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CodeTraceabilityWaiverBody": {
+      "tag_sha256": "89af1992dad55d65231b21786b1927b75e551e8f1d45344b4db320b16399ec71",
+      "lite_sha256": "89af1992dad55d65231b21786b1927b75e551e8f1d45344b4db320b16399ec71",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CommunitySettings": {
+      "tag_sha256": null,
+      "lite_sha256": null,
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "CoverageObligationDTO": {
+      "tag_sha256": "5700c6f18985fcb4d250ed2192a7967066e3e745eaa962cb023e3895ac609313",
+      "lite_sha256": "6d77c2fb6c83cf34e37831148d724f885a85de1b017d7b2913f9b18a47e149da",
+      "properties_added": [
+        "decision_proof_refs",
+        "decision_status"
+      ],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "DeriveSpecKnowledgeRequest": {
+      "tag_sha256": "e5e32ac11fa9258e8dfcfc246803b71d365f5e57eddd19add7d2bbf47abcd0d3",
+      "lite_sha256": "da9c8b4d8e3d0b03593b855261cc48fcfcb0f825c3ab52f1f968b1e16a5906bc",
+      "properties_added": [
+        "architecture_design_ids",
+        "architecture_propagation_mode",
+        "mockup_ids"
+      ],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "GuidelineExportMetricV3-Input": {
+      "tag_sha256": "9d19d34606610bdebd798f7ed0624be81ffce9d0225f1b1ce2199fe87e0ed35e",
+      "lite_sha256": "9d19d34606610bdebd798f7ed0624be81ffce9d0225f1b1ce2199fe87e0ed35e",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "GuidelineExportMetricV3-Output": {
+      "tag_sha256": "e98b7fbd72129198d81d97d7a786faabd746376fc68aaa05621a7d96fae5bba4",
+      "lite_sha256": "e98b7fbd72129198d81d97d7a786faabd746376fc68aaa05621a7d96fae5bba4",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "GuidelineMetricRequest": {
+      "tag_sha256": "bbdad43ee58405734d0706b04db9d3227dd3b37e0b07aa677f1fd833c8758475",
+      "lite_sha256": null,
+      "properties_added": [],
+      "properties_removed": [
+        "code",
+        "default_threshold",
+        "description",
+        "direction",
+        "evaluation_rubric",
+        "metric_id",
+        "target_entity_types",
+        "title"
+      ],
+      "properties_changed": []
+    },
+    "GuidelineRevisionPatchRequest": {
+      "tag_sha256": "298aabf18dbb8765f3041806bc6ac5bfde793eb09c2ed7227c1f779b9a86b60f",
+      "lite_sha256": "06c42e1a3e9e7f4e72ba6ed52fb667bda019053b6df5614f7555c9949e7091a5",
+      "properties_added": [],
+      "properties_removed": [
+        "metrics"
+      ],
+      "properties_changed": []
+    },
+    "ImplementationTargetCreateBody": {
+      "tag_sha256": "3c86c44e7082427b5838b8ea8fe12942780d7cf202ec673e1d5b6e1cebac79e1",
+      "lite_sha256": "3c86c44e7082427b5838b8ea8fe12942780d7cf202ec673e1d5b6e1cebac79e1",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "ImplementationTargetExecutionBody": {
+      "tag_sha256": "2ad5c01599bf99aa9762e390cce03e071189fe1f0731626365bd6d036fea9c3d",
+      "lite_sha256": "2ad5c01599bf99aa9762e390cce03e071189fe1f0731626365bd6d036fea9c3d",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "ImplementationTargetResolutionBody": {
+      "tag_sha256": "bb57872a31e5f59ed9345785bfc0ad7df9fe41775bdc72ffd84f0575e189f46c",
+      "lite_sha256": "bb57872a31e5f59ed9345785bfc0ad7df9fe41775bdc72ffd84f0575e189f46c",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "ImplementationTargetUpdateBody": {
+      "tag_sha256": "495609dca9f992b53ab4e273206a3d7c81cb73df8aa94c7193deafd09d97efc6",
+      "lite_sha256": "495609dca9f992b53ab4e273206a3d7c81cb73df8aa94c7193deafd09d97efc6",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "LineagePathStep": {
+      "tag_sha256": "00e763aed1a559b667612f0e6fb082ca781f8dfde0a8409263f1702d4c9e4892",
+      "lite_sha256": "bdff0268d790f33bb254dbdc16be971bc131812ed52de5142a0451e92cc317c7",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": [
+        "relation"
+      ]
+    },
+    "PreviewGuidelineImpactRequest": {
+      "tag_sha256": "39d776f533a35c78fbf5e451addb80e169c16662039b8717b7a300de20abcc1d",
+      "lite_sha256": "2c3ef8b0892beab3b337a1569bbae5ce47d090633ea136a0cf069514b9096910",
+      "properties_added": [],
+      "properties_removed": [
+        "proposed_metric_threshold_overrides"
+      ],
+      "properties_changed": []
+    },
+    "RequirementLintAssessmentInput": {
+      "tag_sha256": "b74fc01fd2892cc939b8a3263ea41c37f90a0a902b238f71aff039b08f8d8427",
+      "lite_sha256": "a1901c89dbd603a60c044baecb78d8df9364c219ec544984a289def6d49dd817",
+      "properties_added": [
+        "evaluated_rule_count"
+      ],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "ResearchDecisionWriteRequest": {
+      "tag_sha256": "b9f14f07221cfdca630679df34417d1e46f86ab226c11c20ce92cc53ecada570",
+      "lite_sha256": "65c0080219e73f13d23eae0286234d752eca9ca96eb042d645be8866ea64df69",
+      "properties_added": [
+        "expected_refinement_version"
+      ],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "RetireGuidelineRequest": {
+      "tag_sha256": "0c47731a0d58678cc8e7bd5b8442aeaa4f958232c8cc6ae5cefd7149934bf833",
+      "lite_sha256": "c1dacbbdeddf6edda2680eb6bc76e5f4701a9352ab482f99a9a4620e4bcecb2f",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": [
+        "retirement_id"
+      ]
+    },
+    "ScenarioEvidenceExecutionRequest": {
+      "tag_sha256": "e364f566df6e42521b329044f90f904218379d5c82ec7a80d34ab11ceec6d86a",
+      "lite_sha256": "98e9c41cfafa1017a8b27ddccd782f2d4eb361889ddb5f9823ab2f085b3ed7ee",
+      "properties_added": [
+        "replay"
+      ],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "SpecCodeEvidenceRebaseApplyBody": {
+      "tag_sha256": "f819a3573349f3ffdad643ad39c4059168ee5b90db0121566cc7244f6d7946de",
+      "lite_sha256": "f819a3573349f3ffdad643ad39c4059168ee5b90db0121566cc7244f6d7946de",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "SpecCodeEvidenceRebasePreviewBody": {
+      "tag_sha256": "fa50bccb7493b88dfc361749f6ac2b5dc538f0fca79baea070392f3632a84777",
+      "lite_sha256": "fa50bccb7493b88dfc361749f6ac2b5dc538f0fca79baea070392f3632a84777",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "SpecDependencyRecordResponse": {
+      "tag_sha256": "b22dc2a433eacbc6d3622d00d22270706b3949d7476e15b3cc216160656b0694",
+      "lite_sha256": "4447c114cf1072f71a857daaaa355868451d4262adcef73569c13dbccb2da752",
+      "properties_added": [
+        "source_edition_on_create",
+        "source_edition_on_remove",
+        "source_title_on_create",
+        "source_title_on_remove",
+        "target_edition_on_remove",
+        "target_title_on_remove"
+      ],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "SpecValidationConclusionResponse": {
+      "tag_sha256": "3b1043481cb254344fce3889a0b4a51fbfc639e34e338826e512d638d2b59d58",
+      "lite_sha256": "2b49a3a066a512b432d9094e09dcbc6ec669bef4c66937a0c6b87026a3312678",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": [
+        "spec_status"
+      ]
+    },
+    "StartCodeInvestigationBody": {
+      "tag_sha256": "d640f5be9ba177302a35c77384ea444115f66c0c426519074af0190271a575d4",
+      "lite_sha256": "d640f5be9ba177302a35c77384ea444115f66c0c426519074af0190271a575d4",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    },
+    "TargetOverlapAcknowledgementBody": {
+      "tag_sha256": "e472ad07bf840369fe1aad86c4856efb8967b991effa93908d0678876b8f075b",
+      "lite_sha256": "e472ad07bf840369fe1aad86c4856efb8967b991effa93908d0678876b8f075b",
+      "properties_added": [],
+      "properties_removed": [],
+      "properties_changed": []
+    }
+  },
+  "installed_guideline_inputs": {
+    "GuidelineRevisionPatchRequest": {
+      "retained_payload_accepted": true,
+      "removed_field_errors": [
+        {
+          "path": [
+            "metrics"
+          ],
+          "type": "extra_forbidden"
+        }
+      ]
+    },
+    "PreviewGuidelineImpactRequest": {
+      "retained_payload_accepted": true,
+      "removed_field_errors": [
+        {
+          "path": [
+            "proposed_metric_threshold_overrides"
+          ],
+          "type": "extra_forbidden"
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "openapi": {
+      "path": "D:/tmp/r5qa-5ff971bc/pydantic-census-2e45e20d/installed-openapi.json",
+      "sha256": "a2b0249115530a34e64ef34181e4b6ac55af09f96df253b704352d89b4c90315"
+    },
+    "guideline_inputs": {
+      "path": "D:/tmp/r5qa-5ff971bc/pydantic-census-2e45e20d/installed-guideline-inputs.json",
+      "sha256": "8d2b3a0fc09cac5e375b8a809347d6d8b79271b843e74c37b09d5ca6e80be0ba"
+    }
+  }
+}

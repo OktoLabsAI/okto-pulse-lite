@@ -13,6 +13,8 @@ import re
 import subprocess
 import tomllib
 
+from lite_pydantic_inventory import ModelDeclaration, scan_pydantic_models
+
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINES = {
@@ -168,12 +170,24 @@ def declared_storage_table(node: ast.ClassDef) -> str:
     return ""
 
 
-def python_inventory(inventory: Inventory, repo: str, path: str, source: str) -> None:
+def pydantic_inventory_fields(node: ModelDeclaration) -> dict:
+    if isinstance(node, ast.ClassDef):
+        return {"kind": "pydantic_model", "bases": json.dumps([expression(base) for base in node.bases]),
+                "fields": class_fields(node), "storage_table": ""}
+    return {"kind": "pydantic_factory", "bases": "", "storage_table": "",
+            "fields": json.dumps({"expression": expression(node.value)})}
+
+
+def python_inventory(
+    inventory: Inventory, repo: str, path: str, source: str, models: dict[str, ModelDeclaration] | None = None,
+) -> None:
     module = ast.parse(source, filename=path)
     parts = PurePosixPath(path).parts
     is_tests = parts[0] == "tests"
     is_product = parts[0] == "src"
     enums = enum_declarations(module) if is_product and "enum" in source else {}
+    if models is None:
+        models = {}
     if is_product:
         imports = sorted({
             node.module or "." * node.level
@@ -204,6 +218,8 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             table = declared_storage_table(node)
             if enums.get(node.name) is node:
                 inventory.add("domain", repo, path, name, line=node.lineno, **enum_inventory_fields(node))
+            elif node.name in models and models[node.name].lineno == node.lineno:
+                inventory.add("domain", repo, path, name, line=node.lineno, **pydantic_inventory_fields(node))
             elif table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
                 inventory.add(
                     "domain", repo, path, name, line=node.lineno,
@@ -230,6 +246,8 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
                         continue
                     if enums.get(target.id) is node:
                         inventory.add("domain", repo, path, target.id, line=node.lineno, **enum_inventory_fields(node))
+                    elif target.id in models and models[target.id].lineno == node.lineno:
+                        inventory.add("domain", repo, path, target.id, line=node.lineno, **pydantic_inventory_fields(node))
                     elif DOMAIN_TERMS.search(target.id):
                         inventory.add(
                             "domain", repo, path, f"{target.id}@{node.lineno}", line=node.lineno,
@@ -245,7 +263,7 @@ RESOURCE_PATH = re.compile(
 JS_TEST = re.compile(r"\.(?:test|spec)\.[cm]?[jt]sx?$")
 
 
-def scan_tag(inventory: Inventory, repo: str, snapshot: Path) -> dict:
+def scan_tag(inventory: Inventory, repo: str, snapshot: Path, models: dict) -> dict:
     slug, expected_commit, expected_tree = BASELINES[repo]
     ref = f"refs/tags/upstream/{repo}/v0.4.3"
     commit = git("rev-parse", f"{ref}^{{commit}}").decode().strip()
@@ -266,7 +284,7 @@ def scan_tag(inventory: Inventory, repo: str, snapshot: Path) -> dict:
             raw = (snapshot / path).read_bytes()
             if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != blob:
                 raise ValueError(f"Snapshot bytes differ from the pinned blob: {repo}:{path}")
-            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"))
+            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"), models.get((repo, path)))
         elif path.startswith("frontend/") and JS_TEST.search(path):
             inventory.add("frontend_test_files", repo, path, git_blob=blob)
 
@@ -296,8 +314,13 @@ def main() -> None:
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     inventory = Inventory()
+    models = scan_pydantic_models({
+        (edition, path): (args.snapshots / slug / path).read_bytes()
+        for edition, (slug, pin, _) in BASELINES.items() for path in tree_files(pin)
+        if path.startswith("src/") and path.endswith(".py")
+    })
     versions = {
-        repo: scan_tag(inventory, repo, args.snapshots / slug)
+        repo: scan_tag(inventory, repo, args.snapshots / slug, models)
         for repo, (slug, _, _) in BASELINES.items()
     }
     inventory.write(args.output)

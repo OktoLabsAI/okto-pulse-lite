@@ -90,6 +90,12 @@ REST update audit value and every original member in that enum.
 [Domain inventory](inventory/domain.csv) ·
 [Current inventory replay](inventory/r5-current-inventory-consistency.json).
 
+The same inventory includes 813 module-level Pydantic and settings
+classes and 15 factory declarations. The scanner follows inheritance
+and imports across both tagged sources and records each declaration
+under its stable domain ID.
+[Source and installed OpenAPI comparison](inventory/r5-pydantic-domain-verification.json).
+
 The native graph contract records the ordered node and relationship names,
 directed endpoint pairs, schema metadata and typed query vocabulary from
 the pinned Core. The installed replay preserves each definition and the
