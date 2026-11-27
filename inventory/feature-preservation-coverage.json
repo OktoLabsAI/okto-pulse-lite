@@ -920,7 +920,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact": {
@@ -935,7 +936,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
         "inventory/r5-native-delivery-canvas-verification.json",
-        "inventory/r5-installed-native-delivery-browser-verification.json"
+        "inventory/r5-installed-native-delivery-browser-verification.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection": {
@@ -2050,7 +2052,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
         "inventory/r5-native-delivery-canvas-verification.json",
-        "inventory/r5-installed-native-delivery-browser-verification.json"
+        "inventory/r5-installed-native-delivery-browser-verification.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence": {
@@ -2285,13 +2288,15 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue": {
@@ -4886,7 +4891,8 @@
     "architecture:community:src/okto_pulse/community/api/code_traceability.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-boundary-and-adapter-qualification.json"
+        "inventory/r5-boundary-and-adapter-qualification.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -38475,7 +38481,8 @@
     "files:community:src/okto_pulse/community/api/code_traceability.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-boundary-and-adapter-qualification.json"
+        "inventory/r5-boundary-and-adapter-qualification.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -71529,7 +71536,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
-        "inventory/r5-delivery-and-decision-review-transport-parity.json"
+        "inventory/r5-delivery-and-decision-review-transport-parity.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_delivery_evidence": {
@@ -71537,7 +71545,8 @@
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
-        "inventory/r5-native-delivery-canvas-verification.json"
+        "inventory/r5-native-delivery-canvas-verification.json",
+        "inventory/r5-evidence-error-rest-remediation-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_get_delivery_readiness_summary": {

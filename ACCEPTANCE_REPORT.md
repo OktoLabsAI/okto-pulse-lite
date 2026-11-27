@@ -5813,3 +5813,17 @@ import relocation. Fifteen installed Community tests and four Core source
 cases passed, including promotion refusal and rollback with Spec validation
 enabled and disabled. A16 remains partial across the wider gate inventory.
 [Decision planning policy evidence](inventory/r5-current-decision-planning-policy-verification.json).
+
+### REST recovery from evidence conflicts
+
+Decision review and Delivery evidence conflicts now return a `GET` action
+scoped to the affected Board and Spec. Both regression cases previously
+returned retired MCP tool names. On the installed wheel both follow-up
+requests returned HTTP 200 and matched the retained native projections.
+The rejected writes left the stored review and Delivery records intact.
+
+All 74 focused installed cases passed. The wheel comparison found one
+changed runtime module. The installed registry still exposed 464 REST
+registrations and 19 public MCP tools, and its OpenAPI schema matched the
+previous wheel. A92 remains open for wider behavioral acceptance.
+[REST recovery evidence](inventory/r5-evidence-error-rest-remediation-verification.json).
