@@ -111,7 +111,38 @@ it('recovers from typed busy after one second and deduplicates throughout the re
   expect(notify).not.toHaveBeenCalled();
 });
 
-it('exhausts typed busy after three attempts and reports it separately from unavailable', async () => {
+it('recovers when a busy graph outlasts the first two retries', async () => {
+  vi.useFakeTimers();
+  const activate = vi.fn()
+    .mockRejectedValueOnce(busyError())
+    .mockRejectedValueOnce(busyError())
+    .mockRejectedValueOnce(busyError())
+    .mockResolvedValue(undefined);
+  const notify = vi.fn();
+  const progress = vi.fn();
+  const { result } = renderHook(() => useBoardRuntimeActivation(activate, () => true, notify, progress));
+  const request = result.current('board');
+  await vi.advanceTimersByTimeAsync(999);
+  expect(activate).toHaveBeenCalledTimes(1);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(activate).toHaveBeenCalledTimes(2);
+  await vi.advanceTimersByTimeAsync(1999);
+  expect(activate).toHaveBeenCalledTimes(2);
+  await vi.advanceTimersByTimeAsync(1);
+  expect(activate).toHaveBeenCalledTimes(3);
+  await vi.advanceTimersByTimeAsync(3999);
+  expect(activate).toHaveBeenCalledTimes(3);
+  expect(result.current('board')).toBe(request);
+  expect(progress).toHaveBeenCalledExactlyOnceWith('board', true);
+  expect(notify).not.toHaveBeenCalled();
+  await vi.advanceTimersByTimeAsync(1);
+  expect(await request).toBe(true);
+  expect(activate).toHaveBeenCalledTimes(4);
+  expect(progress.mock.calls).toEqual([['board', true], ['board', false]]);
+  expect(notify).not.toHaveBeenCalled();
+});
+
+it('exhausts typed busy after four attempts and reports it separately from unavailable', async () => {
   vi.useFakeTimers();
   const activate = vi.fn().mockRejectedValue(busyError());
   const notify = vi.fn();
@@ -121,13 +152,13 @@ it('exhausts typed busy after three attempts and reports it separately from unav
   await vi.advanceTimersByTimeAsync(1000);
   expect(activate).toHaveBeenCalledTimes(2);
   expect(result.current('board')).toBe(request);
-  await vi.advanceTimersByTimeAsync(1000);
+  await vi.advanceTimersByTimeAsync(6000);
   expect(await request).toBe(false);
-  expect(activate).toHaveBeenCalledTimes(3);
+  expect(activate).toHaveBeenCalledTimes(4);
   expect(notify).toHaveBeenCalledExactlyOnceWith('busy');
   expect(progress.mock.calls).toEqual([['board', true], ['board', false]]);
   await vi.advanceTimersByTimeAsync(10000);
-  expect(activate).toHaveBeenCalledTimes(3);
+  expect(activate).toHaveBeenCalledTimes(4);
 });
 
 it('cancels the busy delay and clears progress when the selected Board changes', async () => {

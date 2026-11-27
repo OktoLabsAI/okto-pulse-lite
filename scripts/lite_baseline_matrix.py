@@ -233,6 +233,8 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/hooks/useBoardRuntimeActivation.ts": {"<module>", "useBoardRuntimeActivation"},
+    "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {"<module>"},
     "frontend/src/components/shared/ActivityHistoryList.tsx": {"<module>", "ActivityHistoryList"},
     "frontend/src/components/specs/ContractsTab.tsx": {"ContractsTabEditor"},
     "frontend/src/components/specs/DecisionsTab.tsx": {"DecisionsTabEditor"},
@@ -2840,6 +2842,12 @@ SPEC_PLANNING_READINESS_DELTA = (
 LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
 FILE_DELTAS = {
+    ("community", "frontend/src/hooks/useBoardRuntimeActivation.ts"): (
+        "K01/M11/A62", "Allow the explicit Board switch to outlast temporary graph contention with a bounded backoff for typed busy responses.",
+    ),
+    ("community", "frontend/src/hooks/useBoardRuntimeActivation.test.tsx"): (
+        "K01/M11/A62", "Verify bounded retries, automatic recovery and one terminal busy notification.",
+    ),
     ("community", "frontend/src/App.tsx"): (
         "K01/K06/K10/A62", "Pause the active guided tour while the Board settings dialog takes focus.",
     ),

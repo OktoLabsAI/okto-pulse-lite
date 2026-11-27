@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { AuthenticatedFetchError } from '@/lib/authFetch';
 
-const MAX_ATTEMPTS = 3;
-const BUSY_RETRY_DELAY_MS = 1000;
+const BUSY_RETRY_DELAYS_MS = [1000, 2000, 4000] as const;
 
 function isRetryableBusy(error: unknown): boolean {
   return error instanceof AuthenticatedFetchError
@@ -59,7 +58,7 @@ export function useBoardRuntimeActivation(
       clearBusy();
     };
     const request = Promise.resolve().then(async () => {
-      for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+      for (let attempt = 0; attempt <= BUSY_RETRY_DELAYS_MS.length; attempt += 1) {
         try {
           await operation(boardId);
           return isActive();
@@ -69,7 +68,8 @@ export function useBoardRuntimeActivation(
             callbacks.current.onUnavailable();
             return false;
           }
-          if (attempt === MAX_ATTEMPTS) {
+          const delay = BUSY_RETRY_DELAYS_MS[attempt];
+          if (delay === undefined) {
             callbacks.current.onUnavailable('busy');
             return false;
           }
@@ -81,7 +81,7 @@ export function useBoardRuntimeActivation(
             const timer = setTimeout(() => {
               cancelDelay = undefined;
               resolve();
-            }, BUSY_RETRY_DELAY_MS);
+            }, delay);
             cancelDelay = () => {
               clearTimeout(timer);
               cancelDelay = undefined;

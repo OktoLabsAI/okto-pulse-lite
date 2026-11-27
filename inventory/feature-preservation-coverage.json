@@ -2,8 +2,8 @@
   "total_inventory": 30616,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26078,
-    "MODIFY": 4535,
+    "KEEP": 26072,
+    "MODIFY": 4541,
     "REMOVE": 3
   },
   "surfaces": {
@@ -36021,7 +36021,7 @@
       ]
     },
     "files:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
@@ -36030,7 +36030,7 @@
       ]
     },
     "files:community:frontend/src/hooks/useBoardRuntimeActivation.ts": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/ui-preservation-source.json",
@@ -63449,7 +63449,7 @@
       ]
     },
     "frontend_test_files:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
@@ -182262,21 +182262,21 @@
       ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-runtime-activation-verification.json",
         "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-runtime-activation-verification.json",
         "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.ts#useBoardRuntimeActivation:useBoardRuntimeActivation:15": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-runtime-activation-verification.json",
         "inventory/r5-pinned-source-results.csv"
