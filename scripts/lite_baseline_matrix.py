@@ -1578,7 +1578,7 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_transition.py": (
         "save_transition, _apply_move, _submit_validation", "M02/M08/M09/M14/R08/K15/K17",
-        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and describe the public Spec gate operations.",
+        "Recover lifecycle receipts with current access to the saved reference gate, classify reused native validation keys, preserve the full-context denial audit and retain the native Checklist cause on Spec rejection.",
     ),
     "src/pulse_lite/inbound/lite_mcp_spec_evaluations.py": (
         "save_spec_evaluation", "M08/K15",
@@ -1610,9 +1610,9 @@ LITE_FILE_DELTAS = {
         "Exercise exact progress replay after native REST unlink and relink, including typed collisions and current permissions.",
     ),
     "src/pulse_lite/inbound/lite_mcp_errors.py": (
-        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker, card_policy_rejection",
+        "LiteToolError, full_context_denial, spec_gate_remediation, public_transition_blocker, card_policy_rejection, spec_checklist_rejection",
         "M02/M08/M09/K09/K15/K17/A1-08/A46",
-        "Preserve native Knowledge, critical-context and Test Card scenario-limit errors and share actionable Spec gate guidance.",
+        "Preserve native Knowledge, critical-context, Test Card scenario-limit and Spec Checklist errors and share actionable Spec gate guidance.",
     ),
     "src/pulse_lite/adapters/lite_mcp_host.py": (
         "_LiteTool, _read, _list, build_lite_mcp_host", "M02/M09/R08/K08/K09/K12/K15/K17/A1-08/A1-14",

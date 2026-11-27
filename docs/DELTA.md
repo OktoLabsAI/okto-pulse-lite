@@ -1049,3 +1049,10 @@ Review, using the existing edition-scoped lifecycle record. Refinement and
 Spec accept semantic guideline assessments in Review with the original
 subject, edition, version and binding fences. Both retain assessment
 admission in Approved.
+
+## Checklist diagnostics on Spec transitions
+
+Lite MCP keeps the native Checklist cause, enforcement mode and stale
+reasons when a Spec move or validation submission is refused. The error
+includes the public `pulse_next` arguments for reading the affected Spec's
+validation cycle.

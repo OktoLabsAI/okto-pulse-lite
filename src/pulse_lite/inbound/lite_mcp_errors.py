@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from core.application.errors import CardOperationError
     from core.services.critical_context_guard import FullContextGuardError
+    from core.services.gate_contracts import GateContractError
     from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
 
 
@@ -53,6 +54,23 @@ class LiteToolError(ValueError):
         self.reason = reason
         self.retryable = retryable
         self.details = details or {}
+
+
+def spec_checklist_rejection(exc: GateContractError, *, board_id: str) -> LiteToolError:
+    native = exc.details
+    details = {
+        field: native[field]
+        for field in ("gate_type", "checklist_reason", "stale_reasons", "enforcement_mode")
+        if native.get(field) is not None
+    }
+    details["remediation"] = {
+        "tool": "pulse_next",
+        "arguments": {
+            "board_id": board_id, "target_type": "spec", "target_id": native["entity_id"],
+            "validation_cycle": {"include_planning": True},
+        },
+    }
+    return LiteToolError("POLICY_BLOCKED", exc.code, exc.message, details=details)
 
 
 def card_policy_rejection(exc: CardOperationError) -> LiteToolError:
