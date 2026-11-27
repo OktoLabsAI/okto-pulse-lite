@@ -12,7 +12,7 @@
  *   returned BoardResponse so the sidebar reflects the new board immediately.
  */
 
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import toast from 'react-hot-toast';
 import { CreateBoardModal } from '../CreateBoardModal';
@@ -128,5 +128,63 @@ describe('CreateBoardModal authorization', () => {
     expect(submit).toBeDisabled();
     fireEvent.submit(submit.closest('form')!);
     expect(apiMock.createBoard).not.toHaveBeenCalled();
+  });
+});
+
+describe('CreateBoardModal keyboard navigation', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    permissionState.allowed = true;
+  });
+
+  it('names the dialog and fields, wraps Tab and returns focus on Escape', async () => {
+    const onClose = vi.fn();
+    const { rerender } = render(<>
+      <button>New board launcher</button>
+      <CreateBoardModal isOpen={false} onClose={onClose} />
+    </>);
+    const opener = screen.getByRole('button', { name: 'New board launcher' });
+    opener.focus();
+    rerender(<>
+      <button>New board launcher</button>
+      <CreateBoardModal isOpen onClose={onClose} />
+    </>);
+
+    const dialog = within(screen.getByRole('dialog', { name: 'New Board' }));
+    const name = dialog.getByRole('textbox', { name: /name/i });
+    expect(name).toHaveAttribute('aria-required', 'true');
+    expect(dialog.getByRole('textbox', { name: 'Description' })).toBeInTheDocument();
+    await waitFor(() => expect(name).toHaveFocus());
+    const close = dialog.getByRole('button', { name: 'Close new board' });
+    const submit = dialog.getByRole('button', { name: 'Create Board' });
+    submit.focus();
+    fireEvent.keyDown(submit, { key: 'Tab' });
+    expect(close).toHaveFocus();
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(submit).toHaveFocus();
+    fireEvent.keyDown(submit, { key: 'Escape' });
+    expect(onClose).toHaveBeenCalledOnce();
+    rerender(<>
+      <button>New board launcher</button>
+      <CreateBoardModal isOpen={false} onClose={onClose} />
+    </>);
+    expect(opener).toHaveFocus();
+  });
+
+  it('restores focus to New board if creating the first Board removes its opener', async () => {
+    const onClose = vi.fn();
+    const view = (open: boolean, empty: boolean) => <>
+      <button data-board-create-trigger>New board launcher</button>
+      {empty && <button>Create first board</button>}
+      <CreateBoardModal isOpen={open} onClose={onClose} />
+    </>;
+    const { rerender } = render(view(false, true));
+    const opener = screen.getByRole('button', { name: 'Create first board' });
+    opener.focus();
+    rerender(view(true, true));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: /name/i })).toHaveFocus());
+    rerender(view(false, false));
+    expect(opener).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'New board launcher' })).toHaveFocus();
   });
 });

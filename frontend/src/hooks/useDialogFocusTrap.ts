@@ -60,7 +60,7 @@ export interface DialogFocusTrap {
 export function useDialogFocusTrap(
   active = true,
   initialFocusSelector?: string,
-  restoreFocusFallback?: () => HTMLElement | null,
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null,
 ): DialogFocusTrap {
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -90,7 +90,7 @@ export function useDialogFocusTrap(
       } else {
         window.clearTimeout(frame);
       }
-      const explicitRestoreTarget = restoreFocusFallback?.() ?? null;
+      const explicitRestoreTarget = restoreFocusFallback?.(previouslyFocused) ?? null;
       const restoreTarget = explicitRestoreTarget?.isConnected
         ? explicitRestoreTarget
         : previouslyFocused?.isConnected

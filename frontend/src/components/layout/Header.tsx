@@ -440,7 +440,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     <button
                       onClick={() => {
                         if (!canCreateBoard) return;
-                        setShowMenu(false);
+                        closeMenuAndRestoreFocus();
                         onCreateBoard?.();
                       }}
                       disabled={!canCreateBoard}

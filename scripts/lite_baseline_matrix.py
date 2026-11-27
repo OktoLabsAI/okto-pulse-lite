@@ -304,6 +304,9 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {"<module>"},
     "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {"<module>"},
     "frontend/src/components/layout/AgentsModal.tsx": {"<module>", "AgentsModal", "PermissionBaseReviewNotice"},
+    "frontend/src/components/layout/CreateBoardModal.tsx": {"<module>", "CreateBoardModal"},
+    "frontend/src/components/layout/Sidebar.tsx": {"Sidebar"},
+    "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {"<module>"},
     "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal", "TestScenariosTab"},
     "frontend/src/components/stories/StoriesPanel.tsx": {"<module>", "StoriesPanel"},
     "frontend/src/components/stories/StoryModal.tsx": {"<module>", "StoryModal"},
@@ -4351,7 +4354,10 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06/K01/A62", "Verify the native Scenario disclosure, Scenario authoring and the Spec dialog's initial focus, keyboard cycle and focus restoration."),
     ("community", "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"): ("K01/A62", "Verify that the Spec title is a native button within the existing heading."),
-    ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): ("K01/A62", "Preserve deliberate focus and wrap Tab among visible controls, including in responsive dialogs."),
+    ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): (
+        "K01/A62",
+        "Preserve deliberate focus and wrap Tab among visible controls. Allow a dialog to choose its fallback when the captured opener is gone.",
+    ),
     ("community", "frontend/src/components/kanban/CreateCardModal.tsx"): ("K01/K06/M08/A16/A62", "Apply the current Board scenario limit in the retained creation form and expose labels, selection and keyboard focus."),
     ("community", "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx"): ("K01/K06/M08/A16/A62", "Verify existing card creation alongside contextual scenario limits, field names and focus restoration."),
     ("community", "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"): ("K01/A62", "Verify intentional initial focus, wrapping past hidden controls and restoration to the opener."),
@@ -4371,9 +4377,19 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/layout/AgentsModal.tsx"): ("M14/R04/A62", "Keep agent profiles, credentials and board assignments. Remove agent preset and override editors. Name the retained dialog and preserve keyboard focus and return through the Header menu."),
     ("community", "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx"): ("M14/R04", "Verify reveal-once credentials and binary board assignments without role controls."),
+    ("community", "frontend/src/components/layout/CreateBoardModal.tsx"): (
+        "K01/K06/A62", "Name the retained Board creation dialog and fields. Wrap Tab and restore focus to the opener or the persistent Board launcher.",
+    ),
+    ("community", "frontend/src/components/layout/Sidebar.tsx"): (
+        "K01/K06/A62", "Keep a focus return target when creating the first Board removes the empty-state launcher.",
+    ),
+    ("community", "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx"): (
+        "K01/K06/A62", "Verify Board creation dialog labels and keyboard focus, including focus return when the launcher is removed.",
+    ),
     ("community", "frontend/src/components/layout/Header.tsx"): (
         "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
-        "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item.",
+        "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item. "
+        "Return focus to the menu button when New Dashboard opens the Board creation dialog.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
         "K01/A62",
