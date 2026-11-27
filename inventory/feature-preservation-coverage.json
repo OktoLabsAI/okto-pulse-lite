@@ -34225,7 +34225,8 @@
     "files:community:frontend/src/components/specs/ContractsTab.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/CreateSpecModal.tsx": {
@@ -34274,7 +34275,8 @@
     "files:community:frontend/src/components/specs/DecisionsTab.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/EvidenceBadge.test.tsx": {
@@ -34337,7 +34339,8 @@
     "files:community:frontend/src/components/specs/RulesTab.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/ScenarioReceiptDetails.tsx": {
@@ -34435,7 +34438,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx": {
@@ -34632,7 +34636,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-operational-requirement-keyboard-verification.json"
+        "inventory/r5-operational-requirement-keyboard-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
@@ -34704,7 +34709,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
@@ -36187,7 +36193,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-native-delivery-browser-verification.json",
-        "inventory/r5-operational-requirement-keyboard-verification.json"
+        "inventory/r5-operational-requirement-keyboard-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
@@ -62220,7 +62227,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-operational-requirement-keyboard-verification.json"
+        "inventory/r5-operational-requirement-keyboard-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
@@ -62284,7 +62292,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx": {
@@ -62969,7 +62978,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-installed-native-delivery-browser-verification.json",
-        "inventory/r5-operational-requirement-keyboard-verification.json"
+        "inventory/r5-operational-requirement-keyboard-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
@@ -178465,36 +178475,43 @@
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ALL_METHODS::34": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTab:ContractsTab:87": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabEditor::91": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabProps::12": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#LinkTaskPicker::55": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#METHOD_COLORS::26": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#<module>::1": {
@@ -178644,28 +178661,33 @@
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTab:DecisionsTab:52": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-brownfield-decision-verification.json"
+        "inventory/r5-brownfield-decision-verification.json",
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-brownfield-decision-verification.json"
+        "inventory/r5-brownfield-decision-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabProps::27": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#STATUS_COLORS::46": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/EvidenceBadge.test.tsx#<module>::1": {
@@ -179017,21 +179039,25 @@
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTab:RulesTab:21": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTabEditor::25": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTabProps::11": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ScenarioReceiptDetails.tsx#<module>::1": {
@@ -179398,7 +179424,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#CARD_STATUS_COLORS::231": {
@@ -179477,7 +179504,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a1-design-resources-verification.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": {
@@ -179507,7 +179535,7 @@
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecPlanningSummary.tsx#<module>::1": {
@@ -179995,7 +180023,8 @@
     "ui_components:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-operational-requirement-keyboard-verification.json"
+        "inventory/r5-operational-requirement-keyboard-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx#<module>::1": {
@@ -180050,7 +180079,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-structured-spec-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": {

@@ -1,9 +1,9 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 68,
-  "checked_declarations": 960,
-  "checked_modules": 9,
+  "checked_files": 71,
+  "checked_declarations": 969,
+  "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
     "frontend/src/App.tsx": {
@@ -619,6 +619,34 @@
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251": "7da6f63a7ba035a12d529a2761ff4ced8112bd455b9f25d8140aeff94a331298"
       }
     },
+    "frontend/src/components/specs/ContractsTab.tsx": {
+      "baseline_blob": "ad7d48ac0e5e1838abfe37161e2166bbb49982de",
+      "candidate_blob": "36a5caf84cfe8c0c289201114472a94f88406378",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabProps::12": "af30f1825c5b7685be8bbbf020959709068f2fc6170b4dd051ea7c4c19993c2e",
+        "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#METHOD_COLORS::26": "a24c32c1ffe544824eeeba411f8dcbf4df0a5532c03bb5352dfa18f88f555fb9",
+        "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ALL_METHODS::34": "738469e571b9e322a6129a06ec35dd51a00bbe6e81e3546292fe6d63e2562e75",
+        "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#LinkTaskPicker::55": "6c262a3138cb4cdc727b56b5fcf59722be5726be9eaf86d530afc89ac00dc9b1",
+        "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTab:ContractsTab:87": "f7eed60a10228b8870fbe9036d87a0f23b0c8bbfcc8ac15fbf4aa7f2ff3d6565"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#<module>::1",
+        "digest": "2edc34aecc5e06d0c5fb7d9109b85fdeaa4934bb4ae843eb03475f3a30367e38"
+      }
+    },
+    "frontend/src/components/specs/DecisionsTab.tsx": {
+      "baseline_blob": "c39c22dc924ddc21729438941327e594787b268c",
+      "candidate_blob": "4b92f45cab81721693d1a28e9cb906165efc20d2",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabProps::27": "909cf3806d05d4874117f0851f3d582b204d460d6a33ec6cfa06ceaaec562952",
+        "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#STATUS_COLORS::46": "5e066ec0771995f568364647a6c620958fa9905e95beda5efdd58a5907b6e056",
+        "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTab:DecisionsTab:52": "8011126f33748d913ed1d3273b13ea5775f6729728ea601f50091ec405bde356"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#<module>::1",
+        "digest": "8af21ebfbfc1cf6350254565d2b2078300e3291d3126c6ea2107aeaa7b342f7a"
+      }
+    },
     "frontend/src/components/specs/IntegrationRequirementsTab.tsx": {
       "baseline_blob": "80100686ec8b5bda962361727bbcb8ee210e587b",
       "candidate_blob": "0c78d3a95c10654005c79157e1cbd89c941f7f14",
@@ -649,6 +677,18 @@
         "digest": "70273f4f6522fc4424352fbbe707deac0333b15762a57a6ed2d35e9cfa2ce70c"
       }
     },
+    "frontend/src/components/specs/RulesTab.tsx": {
+      "baseline_blob": "461937b675c70f03dad61dadf4b4e29a29ffc52e",
+      "candidate_blob": "f55a4dcbb081f62ad18fd91b90544f0194e71490",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTabProps::11": "750e31db1e1ea5e226b0b37b7d1780c941eb0a39a0b25eb4fa26e3bfb5c6801d",
+        "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTab:RulesTab:21": "8e9e3da5eb43ffb1864da8129093abf5ad729ce6b3425d63380fb09d5d357ff3"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/specs/RulesTab.tsx#<module>::1",
+        "digest": "2bdaa739a8adec54b9f13383c85216ae27dfcc1a7738319daa5860846d4605c4"
+      }
+    },
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {
       "baseline_blob": "c0aa6d8f26af254fcd0ce60ff7f5a67aeae8f61d",
       "candidate_blob": "6fddbc62a3adc903670f31b5f1829b747beadbdf",
@@ -662,7 +702,7 @@
     },
     "frontend/src/components/specs/SpecModal.tsx": {
       "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
-      "candidate_blob": "136c63fb29e1643656a5913bd32d6ac4f5228c95",
+      "candidate_blob": "6aa383bb7e7bb5c310b69af8669451a5dc3aafdf",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": "7d53729e2ed416a36ad6ba5e255c36fa29fc31a7407d5c7b2eb052eb76525228",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": "93fd710958d94edbef3d530c0b280931293f9a65dbfa3a9b822927af65b00e43",
@@ -676,7 +716,6 @@
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredObjectEntity::262": "157ef3bdd4daed9eb532fbbf368dd73160d0a300558c23f366db5ccc900edc7f",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#StructuredCollectionField::270": "6f29639d1ef8bf22f7268408dbfed67c8618fb44551286e3c59e28fc84d2ec9c",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#STRUCTURED_ENTITY_BY_FIELD::278": "1c0ba09a5fd205cea30ea75554e6efa1e48c324330f8f46a6d35a4bcab513f88",
-        "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291": "d09092d6726bc6f01450e73d8c8731669330a0c2289d7320dcbc55f8656ae758",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#HistoryTab::833": "2586a54a5d731250cc0953ac106619ff977fe693f47a9e71f91055bbecbe1033",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceOptionsDisplay::864": "0fa782bafd045cbfa1dbe89060afea86dd2559ccd9f6fe93914d9175da1f2b87",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ChoiceAnswerForm::889": "70ddec38e037cc3567ede6dfd73d284fe6065405257413f6baf20543211f2825",
@@ -717,7 +756,7 @@
     },
     "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
       "baseline_blob": "4c3c43675ed0bbe0dc32c79773bbc3208b4944c6",
-      "candidate_blob": "4b96f0385b9821b8568fb743af02d130531b277b",
+      "candidate_blob": "6e516ec7b6bc2e135850448a578b069c0422c1d3",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx#ValidationGateOverrideProps::12": "13763a4c4b3b9f6a5e430363e10947b0ad041fea0903d99e70c3fdeb616b650d"
       }

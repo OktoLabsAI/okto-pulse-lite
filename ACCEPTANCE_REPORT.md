@@ -5905,3 +5905,20 @@ assets and retained 1,408 byte-identical non-frontend members. The
 installed MCP registry still exposes 19 public tools and eight resources.
 A62 remains partial and A92 remains pending.
 [Requirement keyboard verification](inventory/r5-operational-requirement-keyboard-verification.json).
+
+### Keyboard disclosures across six Spec sections
+
+The installed Chromium replay covered Integration, Observability, Business
+Rules, Contracts, Decisions and Test Scenarios at 1,440 × 1,000 and
+390 × 844. Tab reached native disclosure buttons with visible focus.
+Enter and Space toggled each row and its expanded state. The existing
+authoring buttons received focus separately. REST readback confirmed
+the same Spec version and all six fixture records after navigation.
+
+The four regression assertions failed before the correction. All 707
+selected frontend tests in 43 files and both installed browser cases
+passed on the candidate. The wheel preserved 1,408 non-frontend members
+byte for byte and served 79 manifest assets. The MCP registry exposed
+19 tools and eight resources. A62 remains partial for other interface
+areas and A92 remains pending.
+[Structured Spec keyboard verification](inventory/r5-structured-spec-keyboard-verification.json).
