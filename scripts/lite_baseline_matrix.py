@@ -231,8 +231,11 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/specs/ContractsTab.tsx": {"ContractsTabEditor"},
+    "frontend/src/components/specs/DecisionsTab.tsx": {"DecisionsTabEditor"},
     "frontend/src/components/specs/IntegrationRequirementsTab.tsx": {"IntegrationRequirementsTabEditor"},
     "frontend/src/components/specs/ObservabilityRequirementsTab.tsx": {"ObservabilityRequirementsTabEditor"},
+    "frontend/src/components/specs/RulesTab.tsx": {"RulesTabEditor"},
     "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {"Action"},
     "frontend/src/components/code-traceability/readinessDiagnostic.ts": {"readinessDiagnostic"},
     "frontend/src/types/delivery-readiness.ts": {"<module>", "ReadinessAction"},
@@ -298,7 +301,7 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/kanban/__tests__/CardModal.test.tsx": {"<module>"},
     "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {"<module>"},
     "frontend/src/components/layout/AgentsModal.tsx": {"<module>", "AgentsModal", "PermissionBaseReviewNotice"},
-    "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal"},
+    "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal", "TestScenariosTab"},
     "frontend/src/components/stories/StoriesPanel.tsx": {"<module>", "StoriesPanel"},
     "frontend/src/components/stories/StoryModal.tsx": {"<module>", "StoryModal"},
     "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {"<module>"},
@@ -3313,7 +3316,7 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/tests/e2e/installed-delivery.spec.ts"): (
         "M01/K01/K15/K17/A1-04/A1-05/A62",
-        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage. Verify keyboard disclosure and native requirement readback at desktop and mobile widths.",
+        "Exercise the installed SPA's Spec Coverage and Test Card Delivery views. Associate native test evidence over REST and verify replay, UI readback and unchanged proof coverage. Verify keyboard disclosure and native readback in six Spec sections at desktop and mobile widths.",
     ),
     ("community", "scripts/benchmark_readiness_fixture.py"): (
         "M01/K17", "Resolve the retained readiness benchmark imports in the consolidated package layout.",
@@ -4294,7 +4297,7 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/kanban/KanbanCard.tsx"): ("K01/A62", "Expose separate native controls for opening the Card and starting the retained drag action."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05/K01/A62", "Verify the native move using recorded progress in the existing Delivery panel and restore focus to the dialog opener."),
     ("community", "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"): ("K01/A62", "Check distinct drag and open controls, including archived cards."),
-    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, show the actual start blocker, identify the reference gate's scope and revision, and contain keyboard focus in the loaded Spec dialog."),
+    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, show the actual start blocker, identify the reference gate's scope and revision, and contain keyboard focus in the loaded Spec dialog. Expose a native Scenario disclosure with a separate delete action."),
     ("community", "frontend/src/components/specs/SpecsPanel.tsx"): ("K01/A62", "Open the retained Spec detail from an accessible title button and show the existing Spec actions when they receive keyboard focus."),
     ("community", "frontend/src/components/specs/IntegrationRequirementsTab.tsx"): (
         "K01/A62", "Expose a native keyboard disclosure for Integration Requirements and preserve separate authoring actions and native reference navigation.",
@@ -4302,8 +4305,17 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/specs/ObservabilityRequirementsTab.tsx"): (
         "K01/A62", "Expose a native keyboard disclosure for Observability Requirements and preserve separate authoring actions and native reference navigation.",
     ),
+    ("community", "frontend/src/components/specs/ContractsTab.tsx"): (
+        "K01/A62", "Expose a native Contract disclosure and preserve separate edit and remove actions and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/DecisionsTab.tsx"): (
+        "K01/A62", "Expose a native Decision disclosure and preserve separate edit and revoke actions, review status and native reference navigation.",
+    ),
+    ("community", "frontend/src/components/specs/RulesTab.tsx"): (
+        "K01/A62", "Expose a native Business Rule disclosure and preserve separate edit and remove actions and native reference navigation.",
+    ),
     ("community", "frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx"): (
-        "K01/A62", "Verify the two native disclosures, separate authoring permissions and preserved readiness selectors.",
+        "K01/A62", "Verify native disclosures in five structured requirement sections, separate authoring actions and preserved readiness selectors.",
     ),
     ("community", "frontend/src/components/shared/MissingLinkNotice.tsx"): (
         "M08/K17/A16", "Show the current native reference gate even with no unresolved references or with blocking disabled.",
@@ -4312,7 +4324,7 @@ FILE_DELTAS = {
         "M08/A16", "Verify reference gate state, policy, reasons and the original authorization boundary.",
     ),
     ("community", "frontend/src/components/specs/__tests__/SpecModal.dependencies.test.tsx"): ("M08/A1-06", "Verify that the Spec start diagnostic uses the actual blocked gate."),
-    ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06/K01/A62", "Verify Scenario authoring and the native Spec dialog's initial focus, keyboard cycle and focus restoration."),
+    ("community", "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx"): ("M06/K01/A62", "Verify the native Scenario disclosure, Scenario authoring and the Spec dialog's initial focus, keyboard cycle and focus restoration."),
     ("community", "frontend/src/components/specs/__tests__/SpecsPanel.grouping.test.tsx"): ("K01/A62", "Verify that the Spec title is a native button within the existing heading."),
     ("community", "frontend/src/hooks/useDialogFocusTrap.ts"): ("K01/A62", "Preserve deliberate focus and wrap Tab among visible controls, including in responsive dialogs."),
     ("community", "frontend/src/components/kanban/CreateCardModal.tsx"): ("K01/K06/M08/A16/A62", "Apply the current Board scenario limit in the retained creation form and expose labels, selection and keyboard focus."),

@@ -1013,10 +1013,11 @@ page and cursor. Native clients retain the original renderer. The UI shows
 the same REST method, path and body reference in its existing action details
 and diagnostic text. The displayed actions do not submit requests.
 
-## Integration and Observability requirement disclosures
+## Structured Spec disclosures
 
-The existing requirement headers use native buttons with a visible keyboard
-focus outline and an expanded state. Tab reaches the disclosure before the
-separate Edit and Remove controls. Enter and Space toggle the requirement
-details. Readiness navigation uses the same requirement reference and
-disclosure selectors to expand the exact row.
+The existing Integration, Observability, Business Rule, Contract, Decision
+and Test Scenario headers use native buttons with a visible keyboard focus
+outline and an expanded state. Tab reaches the disclosure before the
+separate authoring actions. Enter and Space toggle the details. Readiness
+navigation uses the same reference and disclosure selectors to expand the
+exact row.

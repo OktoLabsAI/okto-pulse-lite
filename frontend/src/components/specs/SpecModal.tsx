@@ -591,31 +591,33 @@ function TestScenariosTab({
         const linkedCards = scenario.linked_task_ids?.length || 0;
         return (
           <div key={scenario.id} data-readiness-ref={`scenario:${scenario.id}`} tabIndex={-1} className={`border rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500 ${linkedCards > 0 ? 'border-gray-200 dark:border-gray-700' : 'border-amber-300 dark:border-amber-700 border-dashed'}`}>
-            <div
-              className={`flex items-center gap-2 px-3 py-2 cursor-pointer ${linkedCards > 0 ? 'bg-gray-50 dark:bg-gray-700/50' : 'bg-amber-50/50 dark:bg-amber-900/10'}`}
-              onClick={() => setExpandedId(isExpanded ? null : scenario.id)}
-              data-readiness-expand aria-expanded={isExpanded}
-            >
-              <FlaskConical size={14} className={linkedCards > 0 ? 'text-violet-500 shrink-0' : 'text-amber-500 shrink-0'} />
-              <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">{scenario.title}</span>
-              {missing && <span className="text-xs text-amber-600">Removed · retained draft</span>}
-              <ScenarioTypeBadge scenarioType={scenario.scenario_type} />
-              <TestScenarioStatusBadge status={scenario.status} />
-              <EvidenceBadge scenario={scenario} />
-              {linkedCards > 0 ? (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300 font-medium">
-                  {linkedCards} task{linkedCards !== 1 ? 's' : ''}
-                </span>
-              ) : (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400 font-medium animate-pulse">
-                  no tasks
-                </span>
-              )}
+            <div className={`flex items-center gap-2 px-3 ${linkedCards > 0 ? 'bg-gray-50 dark:bg-gray-700/50' : 'bg-amber-50/50 dark:bg-amber-900/10'}`}>
               <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  void handleRemove(scenario.id);
-                }}
+                type="button"
+                data-readiness-expand
+                aria-expanded={isExpanded}
+                onClick={() => setExpandedId(isExpanded ? null : scenario.id)}
+                className="flex min-w-0 flex-1 items-center gap-2 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500"
+              >
+                <FlaskConical size={14} className={linkedCards > 0 ? 'text-violet-500 shrink-0' : 'text-amber-500 shrink-0'} />
+                <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">{scenario.title}</span>
+                {missing && <span className="text-xs text-amber-600">Removed · retained draft</span>}
+                <ScenarioTypeBadge scenarioType={scenario.scenario_type} />
+                <TestScenarioStatusBadge status={scenario.status} />
+                <EvidenceBadge scenario={scenario} />
+                {linkedCards > 0 ? (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300 font-medium">
+                    {linkedCards} task{linkedCards !== 1 ? 's' : ''}
+                  </span>
+                ) : (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-600 dark:bg-amber-900/40 dark:text-amber-400 font-medium animate-pulse">
+                    no tasks
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleRemove(scenario.id)}
                 disabled={missing || scenarioSaving || operationPending || operationNeedsRead || Boolean(uncertainWrite) || adding || !scenarioReadCurrent}
                 className="p-0.5 text-gray-400 hover:text-red-500"
                 aria-label={`Delete test scenario ${scenario.title}`}

@@ -263,7 +263,14 @@ describe('SpecModal Activity tab', () => {
     apiMock.updateScenarioVerificationMethod.mockResolvedValue({ scenario_id: scenario.id, evidence_invalidated: false, updated_fields: ['verification_method'] });
     render(<SpecModal specId={spec.id} boardId={spec.board_id} onClose={vi.fn()} onChanged={vi.fn()} />);
     await screen.findByText(spec.title); fireEvent.click(screen.getByRole('tab', { name: /^Tests/ }));
-    fireEvent.click(screen.getByText(scenario.title));
+    const disclosure = screen.getByRole('button', { name: new RegExp(scenario.title), expanded: false });
+    expect(disclosure).toBeInstanceOf(HTMLButtonElement);
+    expect(disclosure).toHaveAttribute('type', 'button');
+    expect(disclosure).toHaveAttribute('aria-expanded', 'false');
+    expect(disclosure.closest('[data-readiness-ref]')).toHaveAttribute('data-readiness-ref', 'scenario:ts-method');
+    expect(disclosure).not.toContainElement(screen.getByRole('button', { name: `Delete test scenario ${scenario.title}` }));
+    fireEvent.click(disclosure);
+    expect(disclosure).toHaveAttribute('aria-expanded', 'true');
     fireEvent.change(screen.getByLabelText('Verification method ts-method'), { target: { value: 'automated_test' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save verification method' }));
     await waitFor(() => expect(apiMock.updateScenarioVerificationMethod).toHaveBeenCalledExactlyOnceWith(spec.board_id, spec.id, scenario.id, 'automated_test', spec.version));

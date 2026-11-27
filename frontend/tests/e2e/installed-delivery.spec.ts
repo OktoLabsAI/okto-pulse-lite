@@ -145,14 +145,20 @@ test('installed SPA shows accepted native proof without granting missing IR cove
   }));
 });
 
-test('installed Spec expands Integration and Observability requirements by keyboard', async ({ page }) => {
+test('installed Spec opens six structured sections by keyboard', async ({ page }) => {
   const title = 'Keyboard disclosure fixture';
   const integration = { id: 'ir-keyboard', title: 'Publish order events', description: 'Publish once per order' };
   const observability = { id: 'or-keyboard', title: 'Count order events', description: 'Track published events' };
+  const rule = { id: 'br-keyboard', title: 'Return existing orders', rule: 'Use the native order ledger', when: 'Reading', then: 'Return the order' };
+  const contract = { id: 'api-keyboard', contract_type: 'http', method: 'GET', path: '/orders', description: 'Read an order' };
+  const decision = { id: 'dec-keyboard', title: 'Use the original ledger', rationale: 'Retain the recorded order history' };
+  const scenario = { id: 'ts-keyboard', title: 'Read a saved order', given: 'A saved order', when: 'Reading by ID', then: 'The order is available' };
   const created = await page.request.post('/api/v1/boards/board/specs', { data: {
     title, delivery_context: 'greenfield',
     integration_requirements: [{ ...integration, integration_type: 'event' }],
     observability_requirements: [{ ...observability, signal_type: 'metric' }],
+    business_rules: [rule], api_contracts: [contract], decisions: [decision],
+    test_scenarios: [{ ...scenario, scenario_type: 'manual' }],
   } });
   expect(created.status(), await created.text()).toBe(201);
   const { id, version } = await created.json();
@@ -162,15 +168,26 @@ test('installed Spec expands Integration and Observability requirements by keybo
   await page.getByRole('button', { name: 'Specs', exact: true }).click();
   await page.getByRole('button', { name: title, exact: true }).click();
   const modal = page.getByRole('dialog', { name: title, exact: true });
-  await modal.getByRole('tab', { name: 'Requirements & Decisions', exact: true }).click();
+  const tabs = [
+    { name: /^Integration\b/, title: integration.title, detail: integration.description },
+    { name: /^Observability\b/, title: observability.title, detail: observability.description },
+    { name: /^Business\b/, title: rule.title, detail: rule.rule },
+    { name: /^Contracts\b/, title: contract.path, detail: 'Path' },
+    { name: /^Decisions\b/, title: decision.title, detail: decision.rationale, remove: 'Revoke (soft-delete)' },
+    { name: /^Tests \d+$/, title: scenario.title, detail: scenario.then, scenario: true },
+  ];
 
   for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
-    for (const { name, item } of [{ name: /Integration/, item: integration }, { name: /Observability/, item: observability }]) {
+    await modal.getByRole('tab', { name: 'Requirements & Decisions', exact: true }).click();
+    for (const entry of tabs) {
+      const { name, title: rowTitle, detail } = entry;
+      if (entry.scenario) await modal.getByRole('tab', { name: 'Tests & Verifications', exact: true }).click();
       const tab = modal.getByRole('tab', { name });
       await tab.click();
       const panel = modal.getByRole('tabpanel', { name });
-      const disclosure = panel.getByRole('button', { name: new RegExp(item.title) });
+      const disclosure = panel.getByRole('button', { name: new RegExp(rowTitle) }).and(panel.locator('[data-readiness-expand]'));
+      await expect(disclosure).toHaveJSProperty('tagName', 'BUTTON');
       await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
       await tab.focus();
       for (let i = 0; i < 10; i++) {
@@ -181,15 +198,19 @@ test('installed Spec expands Integration and Observability requirements by keybo
       await expect(disclosure).toHaveCSS('outline-style', 'solid');
       await page.keyboard.press('Enter');
       await expect(disclosure).toHaveAttribute('aria-expanded', 'true');
-      await expect(panel.getByText(item.description, { exact: true })).toBeVisible();
+      await expect(panel.getByText(detail, { exact: true })).toBeVisible();
       await expect(disclosure).toBeFocused();
       await page.keyboard.press('Space');
       await expect(disclosure).toHaveAttribute('aria-expanded', 'false');
-      await expect(panel.getByText(item.description, { exact: true })).toHaveCount(0);
+      await expect(panel.getByText(detail, { exact: true })).toHaveCount(0);
       await page.keyboard.press('Tab');
-      await expect(panel.getByTitle('Edit', { exact: true })).toBeFocused();
-      await page.keyboard.press('Tab');
-      await expect(panel.getByTitle('Remove', { exact: true })).toBeFocused();
+      if (entry.scenario) {
+        await expect(panel.getByRole('button', { name: `Delete test scenario ${rowTitle}` })).toBeFocused();
+      } else {
+        await expect(panel.getByTitle('Edit', { exact: true })).toBeFocused();
+        await page.keyboard.press('Tab');
+        await expect(panel.getByTitle(entry.remove || 'Remove', { exact: true })).toBeFocused();
+      }
     }
   }
 
@@ -197,5 +218,6 @@ test('installed Spec expands Integration and Observability requirements by keybo
   expect(readback.status(), await readback.text()).toBe(200);
   expect(await readback.json()).toMatchObject({ version,
     integration_requirements: [integration], observability_requirements: [observability],
+    business_rules: [rule], api_contracts: [contract], decisions: [decision], test_scenarios: [scenario],
   });
 });

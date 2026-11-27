@@ -285,29 +285,35 @@ function RulesTabEditor({ spec, onUpdate, onSpecUpdate, readCurrent = true, canC
 
         return (
           <div key={rule.id} data-readiness-ref={`br:${rule.id}`} tabIndex={-1} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-500">
-            <div
-              className="flex items-center gap-2 px-3 py-2 cursor-pointer bg-gray-50 dark:bg-gray-700/50"
-              onClick={() => setExpandedId(isExpanded ? null : rule.id)}
-              data-readiness-expand aria-expanded={isExpanded}
-            >
-              <Scale size={14} className="text-indigo-500 shrink-0" />
-              <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">{rule.title}</span>
-              {rule.linked_requirements && rule.linked_requirements.length > 0 && (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
-                  {rule.linked_requirements.length} FR{rule.linked_requirements.length !== 1 ? 's' : ''}
-                </span>
-              )}
-              {(rule.linked_task_ids?.length ?? 0) > 0 ? (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300">
-                  {rule.linked_task_ids!.length} task{rule.linked_task_ids!.length !== 1 ? 's' : ''}
-                </span>
-              ) : (
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500">
-                  0 tasks
-                </span>
-              )}
+            <div className="flex items-center gap-2 px-3 bg-gray-50 dark:bg-gray-700/50">
               <button
-                onClick={(e) => { e.stopPropagation(); handleEdit(rule); }}
+                type="button"
+                data-readiness-expand
+                aria-expanded={isExpanded}
+                onClick={() => setExpandedId(isExpanded ? null : rule.id)}
+                className="flex min-w-0 flex-1 items-center gap-2 py-2 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500"
+              >
+                <Scale size={14} className="text-indigo-500 shrink-0" />
+                <span className="text-sm font-medium text-gray-900 dark:text-white truncate flex-1">{rule.title}</span>
+                {rule.linked_requirements && rule.linked_requirements.length > 0 && (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">
+                    {rule.linked_requirements.length} FR{rule.linked_requirements.length !== 1 ? 's' : ''}
+                  </span>
+                )}
+                {(rule.linked_task_ids?.length ?? 0) > 0 ? (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300">
+                    {rule.linked_task_ids!.length} task{rule.linked_task_ids!.length !== 1 ? 's' : ''}
+                  </span>
+                ) : (
+                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-gray-100 text-gray-400 dark:bg-gray-700 dark:text-gray-500">
+                    0 tasks
+                  </span>
+                )}
+                {isExpanded ? <ChevronUp size={14} className="text-gray-400 shrink-0" /> : <ChevronDown size={14} className="text-gray-400 shrink-0" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => { handleEdit(rule); }}
                 disabled={!canEdit || editor.saving || !readCurrent}
                 className={`p-0.5 ${canEdit ? 'text-gray-400 hover:text-blue-500' : 'text-gray-300 cursor-not-allowed'}`}
                 title={canEdit ? 'Edit' : 'Requires spec.structured_entity.business_rule.update'}
@@ -315,14 +321,14 @@ function RulesTabEditor({ spec, onUpdate, onSpecUpdate, readCurrent = true, canC
                 <Pencil size={12} />
               </button>
               <button
-                onClick={(e) => { e.stopPropagation(); handleRemove(rule.id); }}
+                type="button"
+                onClick={() => { handleRemove(rule.id); }}
                 disabled={!canDelete || editor.saving || !readCurrent || adding || !!editingId}
                 className={`p-0.5 ${canDelete ? 'text-gray-400 hover:text-red-500' : 'text-gray-300 cursor-not-allowed'}`}
                 title={canDelete ? 'Remove' : 'Requires spec.structured_entity.business_rule.revoke'}
               >
                 <Trash2 size={12} />
               </button>
-              {isExpanded ? <ChevronUp size={14} className="text-gray-400" /> : <ChevronDown size={14} className="text-gray-400" />}
             </div>
             {isExpanded && (
               <div className="px-3 py-2 space-y-2 text-sm">

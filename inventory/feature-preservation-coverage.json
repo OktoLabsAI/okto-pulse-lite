@@ -2,8 +2,8 @@
   "total_inventory": 30614,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26108,
-    "MODIFY": 4503,
+    "KEEP": 26101,
+    "MODIFY": 4510,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34223,10 +34223,9 @@
       ]
     },
     "files:community:frontend/src/components/specs/ContractsTab.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/specs/CreateSpecModal.tsx": {
@@ -34273,10 +34272,9 @@
       ]
     },
     "files:community:frontend/src/components/specs/DecisionsTab.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/specs/EvidenceBadge.test.tsx": {
@@ -34337,10 +34335,9 @@
       ]
     },
     "files:community:frontend/src/components/specs/RulesTab.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/specs/ScenarioReceiptDetails.tsx": {
@@ -178468,43 +178465,36 @@
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ALL_METHODS::34": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTab:ContractsTab:87": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabEditor::91": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#ContractsTabProps::12": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#LinkTaskPicker::55": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#METHOD_COLORS::26": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#<module>::1": {
@@ -178654,33 +178644,28 @@
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTab:DecisionsTab:52": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv",
         "inventory/r5-brownfield-decision-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabEditor::56": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv",
         "inventory/r5-brownfield-decision-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#DecisionsTabProps::27": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/DecisionsTab.tsx#STATUS_COLORS::46": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/EvidenceBadge.test.tsx#<module>::1": {
@@ -179032,25 +179017,21 @@
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTab:RulesTab:21": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTabEditor::25": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/RulesTab.tsx#RulesTabProps::11": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ScenarioReceiptDetails.tsx#<module>::1": {
@@ -179524,7 +179505,7 @@
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#TestScenariosTab::291": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-ui-declaration-source-evidence.json"
       ]
