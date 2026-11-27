@@ -139,5 +139,27 @@
       "original_table_fingerprints_preserved": 168,
       "combined_journey_executed_on_this_copy": false
     }
+  },
+  "installed_fixture_readback": {
+    "scope": "Read-only historical fixture readback through the installed Lite REST endpoints after startup.",
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/installed-probe/readback-2.json",
+      "sha256": "cb00821af42c30f22f1ae3ceca65fe384bbdb3c61fcda9bfc1e6554c1411976d"
+    },
+    "server_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/r6-historical-archive/installed-probe/serve-2.log",
+      "sha256": "e8098654e6940b0dd9519878e2152d1b4843733137dc27cd68d2c794666c7b93"
+    },
+    "installed_members_verified": 1486,
+    "spec_edition": 3,
+    "scenario_matches_historical_semantic_digest": true,
+    "native_git_bases": [
+      "A",
+      "B"
+    ],
+    "historical_ledger_records_read": 47,
+    "native_reopen_offered": true,
+    "preserved_fixture_hash": true,
+    "card_probe_note": "The supplemental Card summary reader assumed a version field. The canonical native transition response verified the state and available action."
   }
 }

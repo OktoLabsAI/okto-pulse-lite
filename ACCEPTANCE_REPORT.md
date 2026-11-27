@@ -5301,8 +5301,12 @@ its format 408 copy because two delete triggers differed from the
 registered schema. A separate QA copy aligned those trigger definitions
 and passed each explicit upgrade to format 411. The fingerprints of all
 168 original tables and the archived database hash stayed unchanged.
-The prepared fixture still needs the combined Lite journey. A03 and A68
-remain partial for the wider preservation audit.
+The installed Lite REST replay read the original edition 3 Spec, checked
+the exact A/B Target, execution and contribution bindings, and paged all
+47 historical ledger records. The native lifecycle response offered the
+archived human Task an unblocked reopen. The combined journey uses its own
+disposable copy and verifies the unified wheel at every browser observation.
+A03 and A68 remain partial for the wider preservation audit.
 [Historical A/B evidence](inventory/r5-historical-r6-fixture-evidence.json),
 [Lite two-basis replay](inventory/r5-installed-two-basis-delivery.json) and
 [Lite human forms](inventory/r5-installed-human-delivery-verification.json).
