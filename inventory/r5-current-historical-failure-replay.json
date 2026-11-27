@@ -8187,6 +8187,57 @@
           "sha256": "d94976eaedbae117a29948c323d2813a258af1bb7cd208130a7580b00f92da31"
         }
       }
+    },
+    "current_checkout": {
+      "checkout": "932716ef5df35fb5c8e968cc56f916264b76f750",
+      "test_source": "upstream/core/tests/test_spec_takedown_ts1_ts8.py",
+      "git_blob": "1c6fbe49a247e08e3038123f32bc891b7b20fab8",
+      "pytest": "9.1.1",
+      "pytest_asyncio": "1.4.0",
+      "group_without_observer": {
+        "outcomes": {
+          "passed": 9,
+          "failure": 1
+        },
+        "ts8": "failure",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-group.xml",
+          "sha256": "74491d999486953aebb454032d052cbe2e170d2ffd6f27166224744ddae5a02a"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-group.log",
+          "sha256": "2053b73adff875e6c8703358639753dbfc94fb3b29c58db27d26c25a7feab7f2"
+        }
+      },
+      "group_with_post_failure_observer": {
+        "outcomes": {
+          "passed": 10
+        },
+        "ts8": "passed",
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-diagnose.xml",
+          "sha256": "cd6d3e57eea5d89c45144203e0ef3858c30f7a7cc417dcb8b3a9d457cb08f778"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-diagnose.log",
+          "sha256": "e8eafa878c056b4982487dac7c2e9f11a92a7a49f7a217896365628d7f547cc2"
+        }
+      },
+      "first_group_outbox": {
+        "evidence": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/ts8-original-outbox.json",
+          "sha256": "609d36a7faa81ddd818269be5c2fd6f1cb391c26d6af56e62159cb74008f75ed"
+        },
+        "rows": [
+          {
+            "event_type": "consolidation_committed",
+            "retry_count": 1,
+            "processed_at": null,
+            "last_error": "Opening the Grafx database failed."
+          }
+        ]
+      },
+      "classification": "mixed"
     }
   }
 }

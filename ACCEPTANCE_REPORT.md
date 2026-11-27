@@ -4928,6 +4928,15 @@ uses the passing archive classification and exact parameter variants.
 The mixed TS8 verdict remains open.
 [Reconciled evidence](inventory/r5-current-inventory-consistency.json).
 
+Two grouped runs on the current TS8 test source used the locked
+pytest and pytest-asyncio versions. The first passed nine cases and
+failed TS8 when the digest worker acknowledged zero events. The
+disposable SQLite outbox retained the consolidation event with one
+retry and a Grafx database-open error. The second group passed all
+ten cases with an observer that only reads the outbox after a failed
+assertion. Both runs remain in the evidence.
+[Current TS8 group results](inventory/r5-current-historical-failure-replay.json).
+
 ### Mockup Design System gate
 
 The gate matrix now links the Board's Design System mode to the six pinned
