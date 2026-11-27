@@ -41,7 +41,10 @@
     "traceability_policy_restart": {
       "effects_after_restart": 3,
       "policy_fields": 3,
-      "refinement_attestation_effects_after_restart": 2
+      "refinement_attestation_effects_after_restart": 2,
+      "task_start_policies_after_restart": 2,
+      "task_start_effects_after_restart": 4,
+      "receipt_content_writes_after_restart": 4
     },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [

@@ -478,6 +478,88 @@ def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bo
     }
 
 
+def verify_policy_restart_artifacts(root: Path, name: str, record: dict, wheel: dict) -> None:
+    raw = json.loads(verify_file(root, record["report"]).read_bytes())
+    require_fields(name, raw, {
+        key: value for key, value in record.items() if key not in {"report", "log", "terminal", "script"}
+    })
+    require_fields(name, raw["wheel"], {"wheel_sha256": wheel["wheel_sha256"]})
+    verify_file(root, record["log"])
+    verify_file(root, record["script"])
+    if verify_file(root, record["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+        raise ValueError(f"The {name} installed replay did not pass")
+
+
+def verify_additional_traceability_policy_restarts(root: Path, report: dict, gates: dict, *, verify_artifacts: bool) -> dict:
+    trials = {
+        "observed-state": ("observed_state_policy", "require_committed_attestation", "allow_dirty_attestation",
+                           "code_investigation_unavailable", 1),
+        "overlap": ("overlap_policy", "block_parallel", "warn", "implementation_overlap_blocking", 2),
+    }
+    same_ids("Task-start policy restart trials", trials, report["trials"])
+    wheel = report["wheel"]
+    for name, (field, strict_value, relaxed_value, blocker, records) in trials.items():
+        trial = report["trials"][name]
+        require_fields(name, trial, {
+            "policy_field": field, "control_board_unchanged": True, "overlap_peer_stayed_active": name == "overlap",
+        })
+        require_fields(name, trial["seed_evidence_unchanged"], {"receipts": records, "targets": records})
+        strict, relaxed = trial["strict"], trial["relaxed"]
+        blocked_policy, allowed_policy = (stage["policy_read_back_after_restart"] for stage in (strict, relaxed))
+        require_fields(name, blocked_policy, {field: strict_value, "target_resolution": "required_current_receipt"})
+        require_fields(name, allowed_policy, {field: relaxed_value, "target_resolution": "required_current_receipt"})
+        if {**blocked_policy, field: relaxed_value} != allowed_policy or strict["policy_revision"] == relaxed["policy_revision"]:
+            raise ValueError(f"The {field} replay differs in more than the selected Board policy")
+        require_fields(name, strict, {
+            "public_gate_result": "fail", "rest_move_status": 409, "public_transition_reason": blocker,
+            "stored_status": "not_started", "card_unchanged": True,
+        })
+        require_fields(name, relaxed, {
+            "public_gate_result": "pass", "rest_blocked_reason": None, "public_transition_reason": None,
+            "stored_status": "in_progress",
+        })
+        if not strict["rest_blocked_reason"].startswith(f"{blocker}:"):
+            raise ValueError(f"The {field} preview disagrees with the transition refusal")
+        key = f"board_setting:code_traceability.{field}"
+        if TRACEABILITY_POLICY_EVIDENCE.as_posix() not in gates[key]["test_evidence"].split("; "):
+            raise ValueError(f"Missing Task-start replay evidence for {key}")
+        if verify_artifacts:
+            verify_policy_restart_artifacts(root, name, trial, wheel)
+
+    receipt = report["receipt_content"]
+    require_fields("Receipt Content replay", receipt, {"control_board_unchanged": True})
+    require_fields("Receipt Content initial policy", receipt["initial_policy"], {"receipt_content": "safe_excerpt"})
+    require_fields("Receipt Content after restart", receipt, {
+        "policy_read_back_after_restart": {**receipt["initial_policy"], "receipt_content": "metadata_only"},
+    })
+    observations = receipt["observed"]
+    require_fields("Receipt Content accepted write", observations, {
+        "metadata_only_http": 201, "excerpt_omitted_reason": "not_submitted", "historical_excerpt_unchanged": True,
+    })
+    rejected = observations["rejected_writes"]
+    same_ids("Receipt Content denied writes", ("same_request", "fresh_request", "supersede"), rejected)
+    for name, refusal in rejected.items():
+        require_fields(name, refusal, {
+            "http": 409, "code": "code_evidence_submission_failed", "reason": "excerpt_forbidden_by_receipt_content",
+        })
+    if TRACEABILITY_POLICY_EVIDENCE.as_posix() not in gates["board_setting:code_traceability.receipt_content"]["test_evidence"].split("; "):
+        raise ValueError("Missing Receipt Content replay in the Board Settings matrix")
+
+    regressions = report["source_regressions"]
+    if verify_artifacts:
+        if git("diff", "--name-only", report["runtime_wheel_source_commit"], report["tested_checkout"], "--",
+               "src", "frontend", "tests", "upstream/core/tests", "contracts", "pyproject.toml", "uv.lock"):
+            raise ValueError("Task-start policy tests used different product sources from the installed wheel")
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        verify_policy_restart_artifacts(root, "receipt-content", receipt, wheel)
+        verify_file(root, regressions["log"])
+        observations = observe_junit(verify_file(root, regressions["junit"]))
+        if Counter(outcome for values in observations.values() for outcome in values) != {"passed": regressions["passed"]}:
+            raise ValueError("The Task-start policy regression results differ from the report")
+    return {"task_start_policies_after_restart": len(trials), "task_start_effects_after_restart": 2 * len(trials),
+            "receipt_content_writes_after_restart": len(rejected) + 1}
+
+
 def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifacts: bool = False) -> dict:
     evidence = json.loads((root / TRACEABILITY_POLICY_EVIDENCE).read_bytes())
     report = evidence["live_policy_restart_verification"]
@@ -559,8 +641,11 @@ def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifa
         })
         if artifacts["terminal"].read_text(encoding="utf-8-sig").strip() != "0":
             raise ValueError("Refinement attestation replay did not pass")
+    additional = verify_additional_traceability_policy_restarts(
+        root, evidence["additional_policy_restarts"], gates, verify_artifacts=verify_artifacts,
+    )
     return {"effects_after_restart": len(cases), "policy_fields": len(settings),
-            "refinement_attestation_effects_after_restart": len(observations)}
+            "refinement_attestation_effects_after_restart": len(observations), **additional}
 
 
 def json_pointer(document, pointer: str):

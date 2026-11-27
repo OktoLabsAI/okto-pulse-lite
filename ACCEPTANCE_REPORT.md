@@ -6727,3 +6727,25 @@ native command callers. The focused suites passed 172 Core and 205
 Community cases. This completes the dataclass comparison within A02.
 The remaining domain, gate and rendered UI inventory checks stay open.
 [Dataclass source, runtime and regression evidence](inventory/r5-dataclass-domain-verification.json).
+
+### Task start and receipt content policies after restart
+
+The installed wheel replay used disposable Boards and the same Task
+and evidence for each policy comparison. After restart,
+`require_committed_attestation` refused a start backed by a worktree
+receipt, and `block_parallel` refused a start while an overlapping Task
+was active. REST and MCP returned the same reason in each trial and
+preserved the Task in Not Started.
+
+After another restart, `allow_dirty_attestation` and `warn` admitted the
+same Tasks through public MCP. REST read both back in In Progress.
+The overlapping peer stayed active, and the receipt identities and
+current target resolution links remained unchanged.
+
+Changing `safe_excerpt` to `metadata_only` refused a replay, a fresh
+submission, and a supersession containing the excerpt after restart.
+The metadata-only submission succeeded and the previous excerpt was
+still readable. All three focused source regressions passed. This
+extends A16 with three persisted policy comparisons. The wider gate
+audit remains open.
+[Installed policy decisions and test logs](inventory/r5-board-traceability-mode-verification.json).

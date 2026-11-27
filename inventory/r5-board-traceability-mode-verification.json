@@ -1402,5 +1402,224 @@
       "installed_member_count": 1488,
       "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
     }
+  },
+  "additional_policy_restarts": {
+    "runtime_wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "tested_checkout": "7cec19fbc95d3f8f0aa704fa121deb374235792b",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "trials": {
+      "observed-state": {
+        "policy_field": "observed_state_policy",
+        "strict": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "require_committed_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": "code_investigation_unavailable: The target resolution receipt is not current and compatible.",
+          "public_gate_result": "fail",
+          "policy_revision": "a883f2684d2559b67ac6ca78c787385d97d91b5f29aa7c045ecbaa1d7d5175d7",
+          "rest_move_status": 409,
+          "public_transition_reason": "code_investigation_unavailable",
+          "stored_status": "not_started",
+          "card_unchanged": true
+        },
+        "relaxed": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": null,
+          "public_gate_result": "pass",
+          "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+          "public_transition_reason": null,
+          "stored_status": "in_progress"
+        },
+        "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+        "control_board_unchanged": true,
+        "seed_evidence_unchanged": {
+          "receipts": 1,
+          "targets": 1,
+          "sha256": "f010193269fdf0100da136acdce436a6835d964af4e82b973118e5c9a5e1dcba"
+        },
+        "overlap_peer_stayed_active": false,
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.json",
+          "sha256": "feb6adb2def8e7cfdfd21e303cd3d822e02833e8f3f08bfc5e771404a7445aac"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.log",
+          "sha256": "23cd5d5c97755fd9f3f9a09b5b3aec820a04652b9138a2413cb580f0ca7b71f8"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/observed-state.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "script": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/live.py",
+          "sha256": "0da9cd1c49b6aad9bc78b625d9280a2b992c61a83658fefe3fb1fa111922cc15"
+        }
+      },
+      "overlap": {
+        "policy_field": "overlap_policy",
+        "strict": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "block_parallel",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": "implementation_overlap_blocking: Another active Card has a high overlap on the current target.",
+          "public_gate_result": "fail",
+          "policy_revision": "1c60828feb7317dec00e8a85fb65c517bfada8b2ebe880100e4a1aeddc672490",
+          "rest_move_status": 409,
+          "public_transition_reason": "implementation_overlap_blocking",
+          "stored_status": "not_started",
+          "card_unchanged": true
+        },
+        "relaxed": {
+          "policy_read_back_after_restart": {
+            "mode": "blocking",
+            "evidence_attestation": "preferred",
+            "target_resolution": "required_current_receipt",
+            "accepted_attestor_policy": "granular_permission",
+            "minimum_trust": "single_attestation",
+            "preflight_freshness_seconds": 1800,
+            "overlap_policy": "warn",
+            "observed_state_policy": "allow_dirty_attestation",
+            "receipt_content": "safe_excerpt"
+          },
+          "rest_blocked_reason": null,
+          "public_gate_result": "pass",
+          "policy_revision": "0900073cc9ed5424ae6519372a7b147933a41a5d42cac217eeba6d4a2c3c934f",
+          "public_transition_reason": null,
+          "stored_status": "in_progress"
+        },
+        "origins": "Disposable homes. Only the starting Spec, Task and traceability records were staged offline.",
+        "control_board_unchanged": true,
+        "seed_evidence_unchanged": {
+          "receipts": 2,
+          "targets": 2,
+          "sha256": "c9934c024cc4793b70a252d9aabf8d10c2db089b2a7db0fe116f0d773b85a048"
+        },
+        "overlap_peer_stayed_active": true,
+        "report": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.json",
+          "sha256": "504cba9cd13e077ab73fc3618e974529fd71c1d5d9beaf77bb274554cb6a5221"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.log",
+          "sha256": "f50e5006b8724b6eff2ea2b90bc9e0469db9b9a866b4491d02a8a002ecfcf9ff"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "script": {
+          "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/overlap-replay.py",
+          "sha256": "40aecbb903ed15f74d789f07ff4031a4f40fc98bba3805789ed15edcce753276"
+        }
+      }
+    },
+    "receipt_content": {
+      "initial_policy": {
+        "mode": "advisory",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "safe_excerpt"
+      },
+      "policy_read_back_after_restart": {
+        "mode": "advisory",
+        "evidence_attestation": "preferred",
+        "target_resolution": "advisory",
+        "accepted_attestor_policy": "granular_permission",
+        "minimum_trust": "single_attestation",
+        "preflight_freshness_seconds": 1800,
+        "overlap_policy": "warn",
+        "observed_state_policy": "allow_dirty_attestation",
+        "receipt_content": "metadata_only"
+      },
+      "control_board_unchanged": true,
+      "observed": {
+        "rejected_writes": {
+          "same_request": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          },
+          "fresh_request": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          },
+          "supersede": {
+            "http": 409,
+            "code": "code_evidence_submission_failed",
+            "reason": "excerpt_forbidden_by_receipt_content"
+          }
+        },
+        "metadata_only_http": 201,
+        "excerpt_omitted_reason": "not_submitted",
+        "historical_excerpt_unchanged": true
+      },
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.json",
+        "sha256": "e62ce45307ac20b06111ef48669abefd655625a618141fc60d4c52d4d3db5f15"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.log",
+        "sha256": "3dff12871a387a657a955b2e2f361b0bda8a84fe75eaf8fcd286099faac34364"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "script": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/receipt-content.py",
+        "sha256": "b81dcb7dfa8502e0b41251c6fa6f06fa3a61120c26dc87a08a1cd35f7f0ae96c"
+      }
+    },
+    "source_regressions": {
+      "passed": 3,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.xml",
+        "sha256": "fbb5628f6423edfdc61da5f96d5b8e21c3893f9daa6fba3b5846e1ce28b0c11d"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/traceability-restart-policies-7cec19fb/regressions.log",
+        "sha256": "f0eb909c187ef950393bfbd3859b73d1b67ef347e0cb7eb4a6cf461eb93af1ad"
+      }
+    }
   }
 }
