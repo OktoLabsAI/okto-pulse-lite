@@ -9649,7 +9649,7 @@ files:core:tests/test_spec_resource_auto_propagation.py,core,tests/test_spec_res
 files:core:tests/test_spec_rest_scope_hardening.py,core,tests/test_spec_rest_scope_hardening.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_structured_entities.py,core,tests/test_spec_structured_entities.py,,MODIFY,M02/R08/K17,Verify the REST impact acknowledgement and Decision revocation retain the original record.
 files:core:tests/test_spec_takedown_ts17_ts27.py,core,tests/test_spec_takedown_ts17_ts27.py,,MODIFY,M01/M11,Supply an empty Spec architecture projection within the pinned takedown race fixture.
-files:core:tests/test_spec_takedown_ts1_ts8.py,core,tests/test_spec_takedown_ts1_ts8.py,,MODIFY,M01/K15/K17,Use canonical structured criteria for the original Spec take-down fixtures.
+files:core:tests/test_spec_takedown_ts1_ts8.py,core,tests/test_spec_takedown_ts1_ts8.py,,MODIFY,M01/K15/K17,Use canonical structured criteria for the original Spec take-down fixtures and release cached Grafx participants between independent scenarios.
 files:core:tests/test_spec_takedown_ts9_ts16.py,core,tests/test_spec_takedown_ts9_ts16.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_validation_analytics_native.py,core,tests/test_spec_validation_analytics_native.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_spec_validation_composition.py,core,tests/test_spec_validation_composition.py,,KEEP,DEFAULT KEEP,Baseline preservation

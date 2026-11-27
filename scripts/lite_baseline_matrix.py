@@ -3161,7 +3161,7 @@ FILE_DELTAS = {
     ),
     ("core", "tests/test_spec_takedown_ts1_ts8.py"): (
         "M01/K15/K17",
-        "Use canonical structured criteria for the original Spec take-down fixtures.",
+        "Use canonical structured criteria for the original Spec take-down fixtures and release cached Grafx participants between independent scenarios.",
     ),
     ("community", "tests/conftest.py"): (
         "M01/K17",

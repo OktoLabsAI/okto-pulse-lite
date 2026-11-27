@@ -25,7 +25,7 @@ from global_graph_testing import (
     bootstrap_global_discovery,
     reset_global_discovery_runtime_for_tests,
 )
-from kg_schema_testing import open_board_connection
+from kg_schema_testing import close_all_connections, open_board_connection
 from pulse_lite.adapters.sqlalchemy_consolidation import (
     CommunitySqlAlchemyConsolidationPersistence,
 )
@@ -118,6 +118,9 @@ from sqlalchemy_test_models import (
 
 @pytest.fixture(autouse=True)
 def _real_board_graph_registry(_kg_registry_test_fakes):
+    # The registry fixture has drained the previous case's health probes.
+    # Release its cached Grafx participants before opening this case's Boards.
+    close_all_connections(strict=True)
     configure_test_kg_registry(
         cypher_executor=RealBoardCypherExecutorForTests(),
         graph_transaction=RealBoardGraphTransactionForTests(),
