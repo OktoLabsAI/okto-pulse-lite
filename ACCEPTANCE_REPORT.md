@@ -5090,8 +5090,8 @@ Core passes and 129 Community passes.
 The run at `5ff971bc` executed all 58 pinned acceptance methods across 88
 child runs. Fifty-seven methods passed on the first run. The planning
 census passed on the matched replay with the same selectors and launcher.
-All 58 methods have passing evidence at that revision. The standard suites
-and the full release acceptance remain open.
+All 58 methods have passing evidence at that revision. The standard suite
+reconciliation appears below. The full release acceptance remains open.
 [Pinned acceptance reconciliation](inventory/r5-release-opt-in-replay.json).
 
 ### Installed Help Guide keyboard navigation
@@ -5435,10 +5435,10 @@ The 464 REST registrations and 19 public MCP tools matched the preceding
 wheel. A62 remains partial for the wider interface.
 [Graph controls verification](inventory/r5-graph-sidebar-keyboard-verification.json).
 
-### Vitest cases on the pinned tag and the current frontend
+### Vitest cases on the pinned tag and wheel 68b0bb61
 
 The pinned Community tag passed 3,105 Vitest cases in 305 files. The
-current frontend passed 3,153 cases in 308 files, including all 305 pinned
+frontend in wheel `68b0bb61` passed 3,153 cases in 308 files, including all 305 pinned
 Vitest files. The runs used the same lockfile. The comparison checks the Git
 trees, JUnit results, terminal summaries, and current package hash.
 
@@ -5455,3 +5455,22 @@ files outside Vitest for separate browser and exploratory qualification.
 A03, A04, A61 and A68 remain partial.
 [Vitest comparison](inventory/r5-current-frontend-test-reconciliation.json)
 and [reviewed source and assertions](inventory/r5-current-frontend-case-review.json).
+
+### Guideline revision guard and the Agent list refresh
+
+The pre-fix editor enabled the revision button after a title edit on a
+loaded revision that contained an unsupported metric target. The corrected
+editor still displays the historical target and blocks the write, reports
+the reason, and keeps text revisions available for supported history.
+
+The Agents test also exercises returning read authority while the modal
+stays open. The credential stays hidden during denial. After the second
+list request returns, the modal still offers the previously revealed key
+and uses it in the copied configuration.
+
+All 51 focused cases passed. The new wheel matches the 80 packaged files
+and retains all 1,406 non-frontend payload members byte for byte. The
+packaged diagram check matched 27 modules after resolving generated chunk
+names. The full Vitest run on the new checkout and the installed-wheel
+smoke have separate pending results.
+[Focused evidence and package hashes](inventory/r5-frontend-regression-fidelity-verification.json).

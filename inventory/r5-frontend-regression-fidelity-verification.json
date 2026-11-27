@@ -1,0 +1,67 @@
+{
+  "scope": "Pinned Guideline revision write guard and the retained reveal-once buffer during a My Agents refresh.",
+  "authority": [
+    "A03",
+    "A04",
+    "A61",
+    "A68",
+    "A1-13",
+    "M14",
+    "R04"
+  ],
+  "product_commit": "cbe7706e819ec69538694cdd04f0f875cf34e976",
+  "frontend_tree": "893b45e9648a17105d2dc6b4476e3e2c59ba7315",
+  "supported_history": "The guard blocks a new revision when a loaded metric contains an unsupported target. It preserves display of the raw target and the original text revision flow for supported history.",
+  "refetch": "The My Agents list refetches when read authority returns. A revealed key stays hidden during denial, and its reveal-once and clipboard state survive the refresh while the modal stays open.",
+  "unit_tests": {
+    "before": {
+      "assertion": "The submit control was enabled for a malformed target.",
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/guideline-wire-guard-before.xml",
+        "sha256": "99670e47f3e31f14808b115403ee326d13556b29482371da585dafe9ac495b46"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/guideline-wire-guard-before.log",
+        "sha256": "963de7e50ee87055956746a389e01e07fc9a80a54ce92663d56d53f151873f0f"
+      }
+    },
+    "focused": {
+      "files": 4,
+      "counts": {
+        "passed": 51
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-focused.xml",
+        "sha256": "19752fb081193e6d82816db52f367f264011d524b0a4268b46009ac8744276e1"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-focused.log",
+        "sha256": "e65c707c5122dc6867788b04b545bb8aafe03b92b4eed5f007a6d3b4370a60f3"
+      }
+    }
+  },
+  "build": {
+    "exit_code": 0,
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-build.log",
+      "sha256": "37833ebea114b86f388f88dfe27a7e3a1e0c6ba599b8d6128f645f6d6489b88e"
+    }
+  },
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+  },
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/graph-sidebar-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "68b0bb6177c1a1f0df01e6f4afa151ebd0c2e4636e3074917781c6c0217c6451"
+  },
+  "embedded_bundle_equivalence": {
+    "embedded_frontend_git_tree": "825c91546ceb33ed7b2e43eb6e269b10f8b6167a",
+    "wheel_members_matched_to_checkout": 80,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "diagram_verification": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/packaged-diagram-verification.json",
+      "sha256": "e7456ac155dd0ece9ed3b64fec9e14826af6d90bfeff8ca5a25cbbdcc868c243"
+    }
+  }
+}

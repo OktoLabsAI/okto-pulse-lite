@@ -94,7 +94,7 @@ def verify_reviews(review: dict, matrix: dict, baseline_blobs: dict, product_blo
     return counts, pending
 
 
-def compare(repo: Path) -> dict:
+def compare(repo: Path, *, historical: bool = False) -> dict:
     inventory = repo / "inventory"
     paired_path = inventory / "r5-frontend-v043-paired-results.json"
     candidate_path = inventory / "r5-graph-sidebar-keyboard-verification.json"
@@ -110,13 +110,14 @@ def compare(repo: Path) -> dict:
     origin = read_json(identity_path)["origins"]["community"]
     require(pinned == origin["git_commit"] == git(repo, "rev-parse", f"{origin['git_ref']}^{{commit}}").strip(),
             "The original result does not refer to the pinned Community tag")
-    checkout = git(repo, "rev-parse", "HEAD").strip()
+    checkout = product if historical else git(repo, "rev-parse", "HEAD").strip()
     baseline_tree = git(repo, "rev-parse", f"{pinned}:frontend").strip()
     product_tree = git(repo, "rev-parse", f"{product}:frontend").strip()
     require(baseline_tree == baseline_run["git_frontend_tree"], "The baseline frontend Git tree differs")
-    require(product_tree == git(repo, "rev-parse", f"{checkout}:frontend").strip()
-            and not git(repo, "status", "--porcelain", "--untracked-files=all", "--", "frontend"),
-            "The current frontend differs from the tested frontend")
+    if not historical:
+        require(product_tree == git(repo, "rev-parse", f"{checkout}:frontend").strip()
+                and not git(repo, "status", "--porcelain", "--untracked-files=all", "--", "frontend"),
+                "The current frontend differs from the tested frontend")
 
     baseline_blobs = frontend_blobs(repo, pinned)
     product_blobs = frontend_blobs(repo, product)
@@ -183,8 +184,10 @@ def compare(repo: Path) -> dict:
 def main() -> None:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--historical", action="store_true",
+                        help="Verify the recorded candidate commit when the checkout has advanced")
     args = parser.parse_args()
-    report = compare(Path(__file__).resolve().parents[1])
+    report = compare(Path(__file__).resolve().parents[1], historical=args.historical)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{report['baseline']['passing_cases']} pinned passes, {report['lite']['passing_cases']} Lite passes, "
           f"{report['same_title_occurrences']} matched occurrences")
