@@ -1557,7 +1557,7 @@ LITE_FILE_DELTAS = {
     ),
     "src/pulse_lite/inbound/lite_mcp_specs.py": (
         "save_spec", "M02/M14/K15/A46/A47",
-        "Check current Spec, source and diagnostic access before replaying a saved Spec and validation summary.",
+        "Check current Spec, source and diagnostic access before replaying a saved Spec and validation summary. Return a typed scenario identity conflict from the native writer.",
     ),
     "tests/test_lite_mcp_cards.py": (
         "test_card_save_uses_native_cards_dependencies_and_revisions", "M02/M14/K15/A46/A47",
@@ -1565,7 +1565,7 @@ LITE_FILE_DELTAS = {
     ),
     "tests/test_lite_mcp_specs.py": (
         "test_spec_save_preserves_native_authoring_and_snapshot_fences", "M02/M14/K15/A46/A47",
-        "Verify replay visibility and the single committed Spec response for edits sharing a revision.",
+        "Verify replay visibility, the single committed Spec response for edits sharing a revision and atomic scenario identity conflicts across REST and MCP.",
     ),
     "tests/test_lite_mcp_retire.py": (
         "test_retire_uses_native_archives_revisions_and_move_gates", "M02/M14/K15/A46/A47",
@@ -4253,7 +4253,13 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/domain/spec_dependency.py"): ("M02/M03/M08/R08/K15/K17", "Apply the native dependency fence to Spec starts from review and share the dependency audit projection across transports."),
     ("core", "tests/test_spec_dependencies_core.py"): ("M03/M08", "Verify that the native dependency fence applies when execution starts from Review."),
     ("community", "tests/test_skm_spec_dependency_rest.py"): ("M02/K15/K17", "Verify legacy records without audit snapshots preserve their response shape."),
-    ("core", "src/okto_pulse/core/services/main.py"): ("M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13", "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot. Attach the already-staged audit record to critical-context denials."),
+    ("core", "src/okto_pulse/core/domain/test_scenarios.py"): (
+        "M01/M02/K15/A46", "Share the typed native conflict for duplicate Board-scoped test scenario identities.",
+    ),
+    ("core", "src/okto_pulse/core/services/main.py"): (
+        "M02/M03/M05/M07/M08/M14/R01/R05/R06/R08/K05/K15/K17/A1-06/A1-09/A1-13/A46",
+        "Apply current-scope gates and admit native Spec validation in Review. Preserve atomic scenario unlink from Cards, board-scoped amendment coverage, exact discussion timestamps, board archive boundaries, mockup provenance and inherited Guidelines thresholds. Treat agent names as literal text in mention searches. Fence Topic merges by both Board and Topic before moving Stories. Compare stored scenario JSON under the Spec fence when repairing a Draft collection without a public snapshot. Attach the already-staged audit record to critical-context denials. Preserve Board-scoped scenario identity validation and type its duplicate errors.",
+    ),
     ("community", "src/okto_pulse/community/api/specs.py"): (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal and preserve native Spec dependency audit snapshots.",
@@ -5220,6 +5226,13 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 REVIEWED_SURFACE_DELTAS = {
     **dict.fromkeys((
+        "api_routes:community:POST:/api/v1/boards/{board_id}/specs",
+        "api_routes:community:PATCH:/api/v1/specs/{spec_id}",
+    ), (
+        "M02/K15/K17/A46",
+        "Return a typed HTTP 409 for a duplicate scenario identity. Preserve the accepted request and response contracts.",
+    )),
+    **dict.fromkeys((
         "api_routes:community:GET:/api/v1/boards",
         "api_routes:community:GET:/api/v1/boards/{board_id}",
         "api_routes:community:PATCH:/api/v1/boards/{board_id}",
@@ -6078,10 +6091,11 @@ def apply_source_delta(entry: dict) -> None:
                 f" {DELIVERY_READINESS_REST_ACTIONS[1]}"
             )
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
-            entry["authority"] += "/M14/K12/K15"
+            entry["authority"] += "/M14/K12/K15/A46"
             entry["justification"] += (
                 f" {SCENARIO_REPLAY_DELTA[1]} "
-                "Bind Project structure collection operations to their native receipts and expose per-ID removal for an assigned agent."
+                "Bind Project structure collection operations to their native receipts and expose per-ID removal for an assigned agent. "
+                "Project native duplicate scenario identities as a typed HTTP conflict."
             )
     elif moved and entry["id"].startswith(("files:", "architecture:")):
         entry.update(

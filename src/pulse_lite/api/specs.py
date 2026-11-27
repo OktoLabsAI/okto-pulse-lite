@@ -88,6 +88,7 @@ from core.domain.spec_validation import (
     SpecValidationConflictError,
 )
 from core.domain.spec_content_lock import SpecLockedError
+from core.domain.test_scenarios import ScenarioIdentityConflict
 from core.domain.verification_report import VerificationReport
 from core.domain.human_validation_cycle import (
     LifecycleTransitionConflictError,
@@ -1137,6 +1138,11 @@ async def create_spec(
             status_code=status.HTTP_409_CONFLICT,
             detail=exc.to_error_dict(),
         ) from exc
+    except ScenarioIdentityConflict as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail={"code": exc.code, "message": exc.public_message},
+        ) from exc
     except PendingQuestionsError as exc:
         raise RESTAdapterContract.http_error(exc) from exc
     except (
@@ -1656,6 +1662,11 @@ async def update_spec(
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
             detail=exc.to_dict(),
+        ) from exc
+    except ScenarioIdentityConflict as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail={"code": exc.code, "message": exc.public_message},
         ) from exc
     except ValueError as e:
         raise HTTPException(

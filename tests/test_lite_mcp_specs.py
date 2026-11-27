@@ -146,6 +146,44 @@ async def test_spec_save_preserves_native_authoring_and_snapshot_fences(tmp_path
             assert created["spec"]["delivery_context_provenance"]["source_spec_id"] == spec_id
             assert created["spec"]["functional_requirements"][0]["text"] == "Show current data"
             url = f"/specs/{spec_id}"
+            conflict_code = "test_scenario_identity_conflict"
+            for request_id, requested in (
+                ("board-scenario-conflict", [scenario]),
+                ("duplicate-scenario-in-spec", [{**scenario, "id": "new"}] * 2),
+            ):
+                rejected_patch = {**create_patch, "title": request_id, "test_scenarios": requested}
+                rejected = await rest.post("/boards/work/specs", json=rejected_patch)
+                assert rejected.status_code == 409, rejected.text
+                assert rejected.json()["detail"]["code"] == conflict_code
+                rejected_mcp = await tool("pulse_spec_save", request_id=request_id, patch=rejected_patch)
+                assert rejected_mcp.isError
+                error_payload = rejected_mcp.structuredContent["error"]
+                assert error_payload["code"] == "CONFLICT" and not error_payload["retryable"]
+                assert error_payload["details"]["reason"] == conflict_code
+                assert error_payload["message"] == rejected.json()["detail"]["message"]
+                async with factory() as session:
+                    assert await session.get(LiteMutationReceiptRow, (
+                        "work", "agent", "owner", "pulse_spec_save", request_id,
+                    )) is None
+            duplicated_edit = {
+                "test_scenarios": [scenario, scenario],
+                "expected_scenario_snapshot": created["spec"]["scenario_snapshot"],
+            }
+            rejected_edit = await rest.patch(url, json={**duplicated_edit, "expected_spec_version": created["revision"]})
+            assert rejected_edit.status_code == 409, rejected_edit.text
+            assert rejected_edit.json()["detail"]["code"] == conflict_code
+            assert (await error(
+                "CONFLICT", "pulse_spec_save", spec_id=spec_id, request_id="duplicate-scenario-edit",
+                expected_revision=created["revision"], patch=duplicated_edit,
+            ))["reason"] == conflict_code
+            async with factory() as session:
+                assert (await session.scalars(select(Spec.id).where(Spec.board_id == "work"))).all() == [spec_id]
+                persisted_spec = await session.get(Spec, spec_id)
+                assert persisted_spec.version == created["revision"]
+                assert [item["id"] for item in persisted_spec.test_scenarios] == [scenario["id"]]
+                assert await session.get(LiteMutationReceiptRow, (
+                    "work", "agent", "owner", "pulse_spec_save", "duplicate-scenario-edit",
+                )) is None
             validation = await rest.get(f"{url}/validation-cycle", params={"include_planning": "true"})
             assert validation.status_code == 200, validation.text
             assert created["validation_summary"] == validation.json()["validation_summary"]

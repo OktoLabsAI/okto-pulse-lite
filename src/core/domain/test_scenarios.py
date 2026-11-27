@@ -28,6 +28,16 @@ VALID_VERIFICATION_METHODS: tuple[str, ...] = get_args(VerificationMethod)
 ADMITTED_VERIFICATION_METHODS = frozenset(VALID_VERIFICATION_METHODS)
 
 
+class ScenarioIdentityConflict(ValueError):
+    """A Spec write would reuse a Board-scoped test scenario identity."""
+
+    code = "test_scenario_identity_conflict"
+    public_message = "Test scenario IDs must be unique within a Board."
+
+    def __init__(self, detail: str) -> None:
+        super().__init__(f"{self.code}: {detail}")
+
+
 def validate_verification_method(value: object) -> str | None:
     if value is None:
         return None
@@ -46,6 +56,7 @@ SCENARIO_TYPE_DESCRIPTION = (
 __all__ = [
     "DEFAULT_SCENARIO_TYPE",
     "SCENARIO_TYPE_DESCRIPTION",
+    "ScenarioIdentityConflict",
     "ScenarioType",
     "VALID_SCENARIO_TYPES",
     "VerificationMethod",

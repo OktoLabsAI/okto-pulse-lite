@@ -14,6 +14,7 @@ from core.domain.delivery_inventory import COLLECTIONS, delivery_digest
 from core.domain.human_validation_cycle import SubjectEditRequiresDraftError
 from core.domain.pending_qa import PendingQuestionsError
 from core.domain.spec_content_lock import SpecLockedError
+from core.domain.test_scenarios import ScenarioIdentityConflict
 from core.models.schemas import SpecCreate, SpecUpdate
 from core.ports.guideline_policy import GuidelinePolicyVersionConflict
 from core.services.effective_resource_propagation import ResourceLineageResolutionError, ResourcePropagationError
@@ -196,6 +197,8 @@ async def save_spec(arguments: dict, actor: ActorContext, uow: CommunityUnitOfWo
                             retryable=exc.retryable) from exc
     except (ResourceLineageResolutionError, PendingQuestionsError, SpecLineagePreflightError, CodeTraceabilityContractError) as exc:
         raise LiteToolError("POLICY_BLOCKED", exc.code, "A native Spec prerequisite blocked this write.") from exc
+    except ScenarioIdentityConflict as exc:
+        raise LiteToolError("CONFLICT", exc.code, exc.public_message) from exc
     except ValueError as exc:
         reason = str(exc).split(":", 1)[0]
         if reason in _STALE_NATIVE_REASONS:

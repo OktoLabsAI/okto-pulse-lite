@@ -16,6 +16,7 @@ from typing import Any, Callable
 
 from core.application.scope import QueryScope
 from core.domain.spec_content_lock import SpecLockedError as SpecLockedError
+from core.domain.test_scenarios import ScenarioIdentityConflict
 from core.services.spec_planning_readiness import require_planning_coverage
 from core.domain.spec_evaluation import (
     SpecEvaluationInput, evaluate_spec_decomposition,
@@ -8936,8 +8937,8 @@ class SpecService:
             }
         )
         if duplicate_ids:
-            raise ValueError(
-                "test_scenario_identity_conflict: duplicate scenario id(s) "
+            raise ScenarioIdentityConflict(
+                "duplicate scenario id(s) "
                 f"inside the spec: {', '.join(duplicate_ids)}"
             )
         if not candidate_ids:
@@ -8960,8 +8961,8 @@ class SpecService:
                 if existing_id is not None and str(existing_id) in candidate_set:
                     conflicts.add(str(existing_id))
         if conflicts:
-            raise ValueError(
-                "test_scenario_identity_conflict: scenario id(s) already exist "
+            raise ScenarioIdentityConflict(
+                "scenario id(s) already exist "
                 f"in this board: {', '.join(sorted(conflicts))}"
             )
 
