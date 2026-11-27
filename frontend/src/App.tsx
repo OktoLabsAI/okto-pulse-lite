@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Quote, Lightbulb, Microscope, FileCheck2, Rocket } from 'lucide-react';
 import { authAdapter, portalAdapter } from '@/adapters';
 import toast from 'react-hot-toast';
@@ -217,6 +217,10 @@ function App() {
   const [portalBarVisible, setPortalBarVisible] = useState(true);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [metricsPromptOpen, setMetricsPromptOpen] = useState(false);
+  const boardContentRef = useRef<HTMLElement>(null);
+  const restoreBoardFocus = useCallback((opener: HTMLElement | null) => (
+    opener?.isConnected && opener !== document.body ? opener : boardContentRef.current
+  ), []);
 
   // Mount the OnboardingModal on the *first* render after Terms is accepted
   // (or skipped via CLI/env), but only if the user has not completed it yet.
@@ -511,13 +515,14 @@ function App() {
       <TermsAcceptanceModal onAccept={terms.accept} />
     )}
     {onboardingOpen && (
-      <OnboardingModal onClose={() => setOnboardingOpen(false)} />
+      <OnboardingModal onClose={() => setOnboardingOpen(false)} restoreFocusFallback={restoreBoardFocus} />
     )}
     {metricsPromptOpen && !terms.needsAcceptance && !onboardingOpen && (
       <MetricsSettingsPanel
         boardId={currentBoard?.id}
         initialPrompt
         onClose={closeMetricsPrompt}
+        restoreFocusFallback={restoreBoardFocus}
       />
     )}
     <div className={`flex h-screen min-h-0 flex-col overflow-hidden bg-surface-50 dark:bg-surface-950 ${terms.needsAcceptance ? 'pointer-events-none select-none' : ''}`}>
@@ -560,7 +565,7 @@ function App() {
           canCreateBoard={canCreateBoard}
         />
 
-        <main className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden p-4">
+        <main ref={boardContentRef} tabIndex={-1} className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden p-4">
           {currentBoard ? (
             <>
               {/* Tab switcher */}

@@ -12,6 +12,7 @@ import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { Sun, Moon, X } from 'lucide-react';
 import { useTheme } from '@/hooks/useTheme';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { markCompleted } from './onboardingStorage';
 import { WelcomeSlide, WELCOME_SLIDE_TITLE_ID } from './WelcomeSlide';
 import { QuickStartSlide, QUICK_START_SLIDE_TITLE_ID } from './QuickStartSlide';
@@ -70,12 +71,13 @@ interface OnboardingModalProps {
   mcpUrl?: string;
   /** Fires when the modal is dismissed via any path (Get started, X, Esc, backdrop). */
   onClose: () => void;
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null;
 }
 
-export function OnboardingModal({ mcpUrl, onClose }: OnboardingModalProps) {
+export function OnboardingModal({ mcpUrl, onClose, restoreFocusFallback }: OnboardingModalProps) {
   const [state, dispatch] = useReducer(reducer, 'slide-1' as SlideState);
   const { theme, toggle: toggleTheme } = useTheme();
-  const containerRef = useRef<HTMLDivElement>(null);
+  const focusTrap = useDialogFocusTrap(state !== 'closed', '[data-testid="onboarding-primary-cta"]', restoreFocusFallback);
   const ctaRef = useRef<HTMLButtonElement>(null);
   const liveRegionRef = useRef<HTMLDivElement>(null);
 
@@ -87,9 +89,7 @@ export function OnboardingModal({ mcpUrl, onClose }: OnboardingModalProps) {
 
   useEscapeToClose(close);
 
-  // Keyboard contract: Left/Right navigate slides (when focus is not in an
-  // input/textarea); Tab/Shift-Tab focus-trap inside the modal. Escape is
-  // handled by the shared modal-layer stack above.
+  // Left/Right navigate slides while focus is outside editable content.
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
@@ -106,21 +106,6 @@ export function OnboardingModal({ mcpUrl, onClose }: OnboardingModalProps) {
         e.preventDefault();
         dispatch({ type: 'BACK' });
         return;
-      }
-      if (e.key === 'Tab' && containerRef.current) {
-        const focusables = containerRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-        );
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
       }
     };
     document.addEventListener('keydown', handler);
@@ -153,16 +138,18 @@ export function OnboardingModal({ mcpUrl, onClose }: OnboardingModalProps) {
 
   return (
     <div
+      ref={focusTrap.dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby={slideTitleId(state)}
+      tabIndex={-1}
+      onKeyDown={focusTrap.onKeyDown}
       data-testid="onboarding-modal"
       data-slide={idx}
       className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
       onMouseDown={handleBackdrop}
     >
       <div
-        ref={containerRef}
         className="w-full max-w-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700/40 rounded-2xl shadow-2xl overflow-hidden"
       >
         {/* Header */}

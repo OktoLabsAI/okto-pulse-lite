@@ -34,7 +34,7 @@ afterEach(() => {
 });
 
 function open(props: Partial<React.ComponentProps<typeof OnboardingModal>> = {}) {
-  return render(<OnboardingModal onClose={props.onClose ?? (() => {})} mcpUrl={props.mcpUrl} />);
+  return render(<OnboardingModal {...props} onClose={props.onClose ?? (() => {})} />);
 }
 
 describe('OnboardingModal — TS-3 (slide navigation)', () => {
@@ -137,6 +137,17 @@ describe('OnboardingModal — TS-6 (English-only copy)', () => {
 });
 
 describe('OnboardingModal — TS-8 (focus trap)', () => {
+  it('moves focus to the board when dismissed without an opener', () => {
+    render(<main tabIndex={-1}><button type="button">Stories</button></main>);
+    const board = screen.getByRole('main');
+    open({ restoreFocusFallback: () => board });
+    expect(screen.getByTestId('onboarding-primary-cta')).toHaveFocus();
+
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByTestId('onboarding-modal')).not.toBeInTheDocument();
+    expect(board).toHaveFocus();
+  });
+
   it('Tab from the last focusable wraps to the first', () => {
     open();
     const modal = screen.getByTestId('onboarding-modal');

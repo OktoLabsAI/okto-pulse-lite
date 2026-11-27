@@ -554,7 +554,7 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
                     </button>
 
                     <button
-                      onClick={() => { setShowMenu(false); setShowMetricsSettings(true); }}
+                      onClick={() => { closeMenuAndRestoreFocus(); setShowMetricsSettings(true); }}
                       disabled={!canReadMetrics}
                       title={canReadMetrics ? 'Metrics' : 'Requires metrics.local.summary.read'}
                       className={`w-full text-left px-4 py-2 text-sm flex items-center gap-2 ${

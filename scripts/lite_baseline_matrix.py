@@ -253,7 +253,11 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {"Action"},
     "frontend/src/components/code-traceability/readinessDiagnostic.ts": {"readinessDiagnostic"},
     "frontend/src/types/delivery-readiness.ts": {"<module>", "ReadinessAction"},
-    "frontend/src/App.tsx": {"GuidedHelpRoot", "GuidedHelpRootProps"},
+    "frontend/src/App.tsx": {"<module>", "GuidedHelpRoot", "GuidedHelpRootProps"},
+    "frontend/src/components/layout/MetricsSettingsPanel.tsx": {"<module>", "MetricsSettingsPanel", "MetricsSettingsPanelProps"},
+    "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {"<module>"},
+    "frontend/src/components/onboarding/OnboardingModal.tsx": {"<module>", "OnboardingModal", "OnboardingModalProps"},
+    "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {"<module>"},
     "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {"GuidedHelpProvider"},
     "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {"GuidedHelpPopover"},
     "frontend/src/components/guided-help/types.ts": {"GuidedHelpProviderProps", "GuidedHelpPopoverProps"},
@@ -2867,7 +2871,7 @@ FILE_DELTAS = {
         "K01/M11/A62", "Verify bounded retries, automatic recovery and one terminal busy notification.",
     ),
     ("community", "frontend/src/App.tsx"): (
-        "K01/K06/K10/A62", "Pause the active guided tour while the Board settings dialog takes focus.",
+        "K01/K06/K10/A62", "Pause the active guided tour while the Board settings dialog takes focus. Restore keyboard focus after onboarding and the initial metrics prompt.",
     ),
     ("community", "frontend/src/components/guided-help/GuidedHelpProvider.tsx"): (
         "K01/K10/A62", "Suspend interaction and tracking during a pause. Retain the requested tour step for resumption.",
@@ -4411,6 +4415,18 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"): (
         "K01/A62", "Verify initial focus on the terms and keyboard cycling around the guarded acceptance action.",
     ),
+    ("community", "frontend/src/components/onboarding/OnboardingModal.tsx"): (
+        "K01/A62", "Reuse the shared focus trap and restore focus when dismissing onboarding.",
+    ),
+    ("community", "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"): (
+        "K01/A62", "Verify focus return to the Board when onboarding opens without a triggering control.",
+    ),
+    ("community", "frontend/src/components/layout/MetricsSettingsPanel.tsx"): (
+        "K01/A62", "Name the metrics dialog and switch, contain keyboard navigation, and return focus on dismissal.",
+    ),
+    ("community", "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"): (
+        "K01/A62", "Verify dialog names, keyboard focus and dismissal without updating metrics consent.",
+    ),
     ("community", "frontend/src/components/shared/ContextSelector.tsx"): (
         "K01/A62", "Name the title field and contain keyboard navigation in existing refinement and Spec derivation dialogs.",
     ),
@@ -4450,6 +4466,7 @@ FILE_DELTAS = {
         "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
         "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item. "
         "Return focus to the menu button when New Dashboard opens the Board creation dialog. "
+        "Use the menu button as the focus return target for Metrics. "
         "Expose the sidebar disclosure state and focus its button on collapse.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (

@@ -2,8 +2,8 @@
   "total_inventory": 31057,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26477,
-    "MODIFY": 4576,
+    "KEEP": 26462,
+    "MODIFY": 4591,
     "REMOVE": 4
   },
   "surfaces": {
@@ -31179,7 +31179,8 @@
         "inventory/r5-help-about-stage-parity.json",
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-tour-pause-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "files:community:frontend/src/adapters/auth/index.ts": {
@@ -33853,23 +33854,24 @@
         "inventory/r5-board-tour-pause-verification.json",
         "inventory/r5-ui-bundle-module-verification.json",
         "inventory/r5-board-creation-keyboard-verification.json",
-        "inventory/r5-sidebar-keyboard-verification.json"
+        "inventory/r5-sidebar-keyboard-verification.json",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "files:community:frontend/src/components/layout/ShareBoardModal.permissions.test.tsx": {
@@ -33938,11 +33940,11 @@
       ]
     },
     "files:community:frontend/src/components/onboarding/OnboardingModal.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "files:community:frontend/src/components/onboarding/QuickStartSlide.tsx": {
@@ -33978,11 +33980,11 @@
       ]
     },
     "files:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "files:community:frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {
@@ -62656,10 +62658,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "frontend_test_files:community:frontend/src/components/layout/ShareBoardModal.permissions.test.tsx": {
@@ -62686,10 +62689,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "frontend_test_files:community:frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {
@@ -167769,17 +167773,19 @@
       ]
     },
     "ui_components:community:frontend/src/App.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-ui-declaration-source-evidence.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App::154": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App:default:697": {
@@ -167792,13 +167798,15 @@
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRoot::50": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRootProps::39": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#METRICS_PROMPT_DISMISSED_KEY::37": {
@@ -176642,7 +176650,8 @@
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
         "inventory/r5-board-creation-keyboard-verification.json",
-        "inventory/r5-sidebar-keyboard-verification.json"
+        "inventory/r5-sidebar-keyboard-verification.json",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
@@ -176655,7 +176664,8 @@
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
         "inventory/r5-board-creation-keyboard-verification.json",
-        "inventory/r5-sidebar-keyboard-verification.json"
+        "inventory/r5-sidebar-keyboard-verification.json",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
@@ -176667,13 +176677,14 @@
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
         "inventory/r5-board-creation-keyboard-verification.json",
-        "inventory/r5-sidebar-keyboard-verification.json"
+        "inventory/r5-sidebar-keyboard-verification.json",
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#ACK_IDS::44": {
@@ -176689,9 +176700,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#ACK_IDS::54": {
@@ -176707,15 +176718,15 @@
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanel:MetricsSettingsPanel:60": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanelProps::15": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/layout/ShareBoardModal.permissions.test.tsx#<module>::1": {
@@ -176877,21 +176888,21 @@
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModalProps::68": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#SlideEvent::28": {
@@ -177003,9 +177014,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx#<module>::1": {
