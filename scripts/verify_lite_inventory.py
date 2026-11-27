@@ -31,7 +31,7 @@ from index_retained_pytest_results import (
 )
 from lite_baseline_inventory import (
     BASELINES, ROOT, dataclass_declarations, dataclass_inventory_fields, enum_declarations, enum_inventory_fields,
-    git, pydantic_inventory_fields, tree_files, write_json,
+    git, pydantic_inventory_fields, tree_files, typing_domain_symbol, typing_inventory_fields, write_json,
 )
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
@@ -48,6 +48,7 @@ from lite_baseline_matrix import (
 from lite_relational_domain_inventory import verify_relational_domain
 from lite_relocate_sources import transform
 from lite_pydantic_inventory import compare_openapi_models, scan_pydantic_models
+from lite_typing_inventory import OPTIONAL_PORT_PARAMETERS, TYPING_KINDS, optional_port_extension, scan_typing_contracts
 from lite_native_gate_inventory import (
     CONTRACTS as NATIVE_GATE_CONTRACT_PATH, CORE as NATIVE_GATE_CORE,
     EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows,
@@ -101,6 +102,7 @@ CODE_EVIDENCE_SKIP_RESTART = INVENTORY / "r5-code-evidence-skip-restart-verifica
 CODE_EVIDENCE_REMEDIATION = INVENTORY / "r5-code-evidence-remediation-verification.json"
 PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
 DATACLASS_DOMAIN_EVIDENCE = INVENTORY / "r5-dataclass-domain-verification.json"
+TYPING_DOMAIN_EVIDENCE = INVENTORY / "r5-typing-domain-verification.json"
 WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
 CHANGED_TEST_EVIDENCE = INVENTORY / "r5-current-changed-test-verification.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
@@ -1725,6 +1727,114 @@ def verify_dataclass_replay(root: Path, snapshots: dict, matrix: dict, entries: 
     return {**counts, "regression_cases": sum(result["passed"] for result in tests.values())}
 
 
+def verify_domain_typing_contracts(domain: dict, matrix: dict) -> tuple[dict, dict]:
+    indexed = {identity: row for identity, row in domain.items() if row["kind"] in TYPING_KINDS}
+    pinned = {(edition, path): blob for edition, (_, ref, _) in BASELINES.items()
+              for path, (_, blob, _) in tree_files(ref).items() if path.startswith("src/") and path.endswith(".py")}
+    candidate = {("lite", path): blob for path, (_, blob, _) in tree_files("HEAD").items()
+                 if path.startswith("src/") and path.endswith(".py")}
+    blobs = read_blobs(set(pinned.values()) | set(candidate.values()))
+    original = scan_typing_contracts({origin: blobs[blob] for origin, blob in pinned.items()})
+    current = scan_typing_contracts({origin: blobs[blob] for origin, blob in candidate.items()})
+    expected = {}
+    changes = {}
+    kinds = Counter()
+    for (edition, path), declarations in original.items():
+        relocated = source_declarations(transform(blobs[pinned[edition, path]]), path)
+        target = destination(edition, path)
+        for name, (kind, node) in declarations.items():
+            symbol = typing_domain_symbol(name, node)
+            identity = f"domain:{edition}:{path}#{symbol}"
+            expected[identity] = {
+                "repository": edition, "path": path, "symbol": symbol, "line": str(node.lineno),
+                **typing_inventory_fields(kind, node),
+            }
+            kinds[kind] += 1
+            source, = [item for item in relocated[name] if item.lineno == node.lineno]
+            found = current.get(("lite", target), {}).get(name)
+            if found is None or found[0] != kind:
+                raise ValueError(f"Missing or retyped pinned contract: {identity}")
+            after = ast.dump(found[1])
+            before = ast.dump(source)
+            if before == after:
+                continue
+            decision = matrix.get(identity, {})
+            if (identity not in OPTIONAL_PORT_PARAMETERS or decision.get("disposition") != "MODIFY"
+                    or decision["authority"] == "DEFAULT KEEP" or not isinstance(source, ast.ClassDef)
+                    or ast.dump(optional_port_extension(identity, source)) != after):
+                raise ValueError(f"Unapproved typing contract difference: {identity}")
+            method, parameter = OPTIONAL_PORT_PARAMETERS[identity]
+            changes[identity] = {
+                "authority": decision["authority"], "candidate_path": target,
+                "method": method, "added_keyword_only": parameter, "default": False,
+                "pinned_ast_sha256": sha256(before.encode()).hexdigest(), "lite_ast_sha256": sha256(after.encode()).hexdigest(),
+            }
+    same_ids("Pinned typing contract inventory", indexed, expected)
+    same_ids("Authorized typing syntax differences", changes, OPTIONAL_PORT_PARAMETERS)
+    for identity, row in expected.items():
+        require_fields(identity, indexed[identity], row)
+    return {"declarations": len(expected), "kinds": dict(kinds), "unchanged": len(expected) - len(changes),
+            "modified": len(changes)}, changes
+
+
+def verify_typing_replay(root: Path, domain: dict, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+    counts, changes = verify_domain_typing_contracts(domain, matrix)
+    report = json.loads((root / TYPING_DOMAIN_EVIDENCE).read_bytes())
+    require_fields("Typing contract verification", report, {
+        "counts": counts, "changes": changes, "tags": {edition: baseline[1] for edition, baseline in BASELINES.items()},
+    })
+    same_ids("Typing change evidence links", changes, (
+        identity for identity, entry in entries.items() if TYPING_DOMAIN_EVIDENCE.as_posix() in entry["evidence"]
+    ))
+    baseline, candidate = (report["runtime"][label]["observed"] for label in ("baseline", "candidate"))
+    for key in ("typed_dicts", "named_tuple", "type_alias"):
+        relocated = json.loads(transform(json.dumps(baseline[key]).encode()))
+        if relocated != candidate[key]:
+            raise ValueError(f"Runtime typing shape differs for {key}")
+    optional = {"kind": "KEYWORD_ONLY", "required": False, "default": False}
+    for method, parameter in (("graph_scope", "existing_only"), ("spec_resource_port", "native_knowledge"),
+                              ("spec_resource_service", "native_knowledge")):
+        before, after = baseline["signatures"][method], candidate["signatures"][method]
+        if parameter in before or after != {**before, parameter: optional}:
+            raise ValueError(f"Runtime typing scope differs for {method}")
+    require_fields("Installed Grafx scope", candidate["signatures"]["graph_adapter"], {"existing_only": optional})
+    require_fields("Installed scope isolation", candidate, {"native_existing_only": True})
+    suites = report["source_regressions"]
+    if verify_artifacts:
+        for name in ("census_terminal", "source_audit_terminal"):
+            if verify_file(root, report[name]).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"Typing inventory preparation failed: {name}")
+        for label, run in report["runtime"].items():
+            if json.loads(verify_file(root, run["result"]).read_bytes()) != run["observed"]:
+                raise ValueError(f"Runtime typing observation differs for {label}")
+            verify_file(root, run["log"])
+            if verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"Runtime typing probe failed for {label}")
+        verify_file(root, report["runtime_runner"])
+        verify_file(root, {"path": report["wheel_path"], "sha256": candidate["wheel"]["wheel_sha256"]})
+        cases = {}
+        for label, group in suites.items():
+            observations = observe_junit(verify_file(root, group["junit"]))
+            outcomes = Counter(value for values in observations.values() for value in values)
+            if outcomes != group["outcomes"]:
+                raise ValueError(f"Typing regression case totals differ for {label}")
+            exit_code = "1" if outcomes["failure"] else "0"
+            if verify_file(root, group["terminal"]).read_text(encoding="utf-8-sig").strip() != exit_code:
+                raise ValueError(f"Typing regression terminal differs for {label}")
+            verify_file(root, group["log"])
+            verify_file(root, group["selection"])
+            cases[label] = observations
+        mixed, core = cases["knowledge"], cases["knowledge-core"]
+        failed = {identity for identity, outcome in mixed.items() if outcome == ["failure"]}
+        if not failed or not failed <= core.keys() or any(outcome != ["passed"] for outcome in core.values()):
+            raise ValueError("The isolated Core replay does not account for the mixed run failures")
+        passed = {identity for observations in cases.values() for identity, outcome in observations.items() if outcome == ["passed"]}
+        if len(passed) != report["unique_source_passes"]:
+            raise ValueError("The number of distinct passing typing regressions differs")
+        verify_file(root, report["source_runner"])
+    return {**counts, "source_regression_cases": report["unique_source_passes"]}
+
+
 def verify_domain_pydantic(domain: dict, matrix: dict) -> tuple[dict, dict]:
     indexed = {identity: row for identity, row in domain.items() if row["kind"].startswith("pydantic_")}
     baseline_paths = {
@@ -2140,6 +2250,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     design_system_keyboard = verify_design_system_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    typing_domain = verify_typing_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
 
@@ -2176,6 +2287,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "domain_enums": domain_enums,
             "domain_pydantic": pydantic_domain,
             "domain_dataclasses": dataclass_domain,
+            "domain_typing_contracts": typing_domain,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),

@@ -1,9 +1,9 @@
 {
-  "total_inventory": 32096,
+  "total_inventory": 32350,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27480,
-    "MODIFY": 4612,
+    "KEEP": 27733,
+    "MODIFY": 4613,
     "REMOVE": 4
   },
   "surfaces": {
@@ -21368,7 +21368,8 @@
     "domain:core:src/okto_pulse/core/kg/interfaces/graph_query_execution.py#GraphQueryExecution": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-resource-declaration-review.json"
+        "inventory/r5-resource-declaration-review.json",
+        "inventory/r5-typing-domain-verification.json"
       ]
     },
     "domain:core:src/okto_pulse/core/kg/interfaces/graph_recovery.py#GraphRecovery": {
@@ -199664,6 +199665,1530 @@
       "disposition": "MODIFY",
       "evidence": [
         "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/global_discovery_bootstrap_marker.py#BootstrapMarkerWrite": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#PreparedRecoveryRevoker": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryNativeInputProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryNativeOperation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryPreparationFenceCheck": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryPreparationOperation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py#BoardGraphOperationWindowFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py#BoardGraphWriteFenceRevalidator": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py#BoardStorageMutationWindowFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py#_BoardMutationOperation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py#_BoardRecoveryOperation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py#_PairedCypherExecutor": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_discovery.py#GlobalDiscoverySharedLock": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_discovery.py#GlobalRuntimeSessionFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_discovery.py#RecoveryAttemptReconciliation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_discovery.py#RecoveryProviderFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_discovery.py#RecoveryWorkerExtensionProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_graph_composition.py#_GlobalLock": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_global_graph_composition.py#_RuntimeLike": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_graph_lifecycle.py#BoardGraphOperationWindowFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_graph_lifecycle.py#BoardGraphWriteFenceRevalidator": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_graph_transaction.py#BoardGraphOperationWindowFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/routed_quarantine_restore.py#_RestoreProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#AuthorityDigestResolver": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment.py#InputDigestResolver": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_research_decision_ledger.py#FaultInjector": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/api/policy_governance.py#PolicyGovernanceFacade": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/api/quality_summary_projection.py#QualitySubjectType": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/api/quality_summary_projection.py#QualitySummary": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:community:src/okto_pulse/community/api/quality_summary_projection.py#QualitySummaryMap": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/boundary/community_smoke.py#CommandRunner": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/boundary/final_clean_core_full_smoke.py#SmokeGateAdapter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/rebuild_ports.py#BoardSourceReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/rebuild_ports.py#RebuildIngestionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/rebuild_processor.py#RebuildEffects": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/authorization.py#PermissionOverride": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/base.py#UseCase": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/composition.py#PulseRuntime": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/discovery_params_schema.py#DiscoveryParamSchema": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/domain/guideline_lifecycle.py#GuidelinePatchResult": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/domain/permissions.py#PermissionFlags": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/domain/test_scenarios.py#ScenarioType": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/domain/test_scenarios.py#VerificationMethod": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/inbound/guideline_policy_cursor.py#GuidelinePolicyCursorSettings": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/kg/query_contract.py#GraphLayer": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/kg/query_contract.py#RelatedContextDirection": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/kg/query_contract.py#TypedArtifactKind": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#BoardEntityType": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#BoardListFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#IdeationBoardFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#KnowledgeEntityType": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#KnowledgeFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#QaEntityType": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#QaFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#QaListFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#RefinementBoardFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#SnapshotEntityType": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#SpecBoardFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#StoryBoardFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/filters.py#TopicBoardFilters": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/mcp/helpers.py#ChoiceOptionInput": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#CardCreateResponse": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#DeriveSpecResponse": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#FlowHealthOverrideState": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/models/schemas.py#QualitySummaryMap": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/amendment_revision.py#AmendmentRevisionStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/analytics_foundation.py#AnalyticsFoundationProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/analytics_read.py#AnalyticsReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/analytics_workspace.py#AnalyticsWorkspaceProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/application_persistence.py#ApplicationPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/application_services.py#AnalyticsOperations": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-typing-domain-verification.json"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/application_services.py#BoardErasureLease": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/application_services.py#KnowledgeGraphOperations": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/architecture_persistence.py#ArchitecturePersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/architecture_snapshot.py#ArchitectureSnapshotReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/authentication.py#AuthenticationPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/board_kg_analytics.py#BoardKgAnalyticsEvidencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/board_kg_analytics.py#BoardKgAnalyticsProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/board_relational_cleanup.py#BoardRelationalCleanupPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_clusters.py#BugClustersGraphReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_clusters.py#BugClustersReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_cognitive_context.py#BugCognitiveContextAssembler": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_cognitive_context.py#BugSemanticWriteSnapshotReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_cognitive_context.py#CanonicalBugNodeReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_cognitive_context.py#CanonicalBugNodeResolver": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/bug_regression_preview.py#BugRegressionPreviewReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/canonical_debt.py#CanonicalDebtStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/canonical_debt.py#ConditionalCanonicalDebtWriter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/capability_descriptor.py#CapabilityDescriptorSource": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/card_repository.py#CardRepositoryPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/checklist.py#ChecklistPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/checklist.py#ChecklistPreflightReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/code_investigation.py#CodeInvestigationReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/code_investigation.py#CodeInvestigationStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/code_traceability.py#CodeTraceabilityReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/code_traceability.py#CodeTraceabilityStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/code_traceability_event_effects.py#CodeTraceabilityEventEffectsPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/cognitive_effectiveness.py#CognitiveEffectivenessReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/consolidation.py#ConsolidationPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/content_ingestion.py#ContentIngestionResolver": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/coordination.py#ClaimRepository": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/coordination.py#LeaseProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/coordination.py#WriteLockPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/coverage_traceability.py#CoverageTraceabilityProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/critical_context.py#CriticalContextReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/default_board_configuration.py#DefaultBoardConfigurationStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_evidence.py#CardDeliveryEvidenceStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_evidence.py#DeliveryEvidenceReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_evidence.py#DeliveryEvidenceStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_evidence.py#DeliveryExecutionSubmitter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_evidence.py#DeliveryReportSubmitter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_evidence.py#HumanDeliveryReportSubmitter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_inventory.py#DeliveryInventoryPolicy": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_ledger.py#DeliveryLedgerPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessCursorPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_readiness.py#DeliveryReadinessReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/delivery_readiness.py#ReadinessClock": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/design_system.py#DesignSystemStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/discovery_catalog.py#DiscoveryCatalogReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/discovery_execution.py#DiscoveryExecutionReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/discovery_selector.py#DiscoverySelectorReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/domain_event_delivery.py#DomainEventDeliveryStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/domain_event_delivery.py#DomainEventFactReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/domain_event_delivery.py#DomainEventPublisher": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/effective_resource.py#EffectiveResourcePersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/entity_export.py#EntityExportReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/f13.py#EditionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/flow_health.py#FlowHealthProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/global_outbox.py#GlobalOutboxStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/guideline_policy.py#GuidelinePolicyPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/guideline_policy.py#SemanticGuidelineAssessmentPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#BoundedCognitiveHistoryReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#CognitiveSourceStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#ConditionalCognitiveSourceWriter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#FingerprintCognitiveSourceReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#HistoricalCognitiveSourceReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#LatestVerifiedCognitiveSourceReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#TransactionalCognitiveHistoryReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_cognitive_source.py#TransactionalCognitiveSourceReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_equivalence_ledger.py#EquivalenceLedger": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_events.py#KGEventsReaderPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_governance.py#KGGovernanceStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_health.py#KGHealthReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_operational.py#KGOperationalReadModelPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_operational.py#KGWorkerAuditPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_operational.py#KGWorkerQueuePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/kg_subtype_registry.py#NodeSubtypeRegistry": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/knowledge_propagation.py#KnowledgeMutationAuditSink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/knowledge_propagation.py#KnowledgePropagationPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/learning_capture.py#LearningCaptureHistoryReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/learning_capture.py#LearningCaptureIdentityReservation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/lineage_query.py#LineageReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/materialization_health.py#MaterializationEvidencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/mcp_auth.py#AuthSession": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/mcp_auth.py#McpAuthenticator": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/mcp_host.py#McpHostProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/mcp_instructions.py#McpInstructionProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/mcp_resources.py#McpResourceCatalog": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/mcp_trace.py#McpTraceSink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/offline_kg_recovery.py#OfflineConsolidationReservation": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/package_version.py#PackageVersionProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/parent_artifact.py#ParentArtifactReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/permission_policy.py#PermissionPolicyPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/permission_preset_reconciliation.py#PermissionPresetReconciliationRepository": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/policy_resource_readiness.py#PolicyResourceReadinessProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/quality_assessment.py#QualityAssessmentPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/quality_assessment.py#QualityAssessmentPreflightReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/quality_assessment_lifecycle.py#QualityAssessmentPurgePersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/queue_health.py#QueueHealthReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/realm_access.py#RealmAccessPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/reconcile_intent.py#ReconcileIntentPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_application.py#AgentAuthenticationGateway": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_application.py#PermissionPresetGateway": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_application.py#RelationalApplicationAdapter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_effects.py#RelationalEffectsPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_runtime.py#RelationalRuntime": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_services.py#ResourceGateAdapterFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_services.py#ResourceGateMetadataLineageAdapter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_services.py#ResourceGateRelationalAdapter": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/relational_services.py#RuntimeSettingsStartupPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/research_decision_ledger.py#ResearchDecisionLedgerPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/research_decision_ledger.py#ResearchDecisionLedgerReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/reviewer_policy.py#DecisionReviewerPolicyPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_control.py#RuntimeCompositionLike": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_control.py#RuntimeControl": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_events.py#RuntimeEventBusPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_workers.py#BlockingExecutionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_workers.py#DeliverySignalPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_workers.py#LeaseRecoveryPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_workers.py#OutboxWorkPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_workers.py#QueueWorkPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/runtime_workers.py#WorkerClockPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/scheduler.py#SchedulerControl": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/semantic_subject_projection.py#SemanticAssessmentV2CapabilityPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/semantic_subject_projection.py#SemanticAssessmentV2PersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/semantic_subject_projection.py#SemanticAssessmentV2ReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/semantic_subject_projection.py#SemanticFindingV2ReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/semantic_subject_projection.py#SemanticSubjectProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/skip_overrides.py#SkipOverrideReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_coverage_query.py#SpecCoverageGraphReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_coverage_query.py#SpecCoverageReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_dependency.py#SpecDependencyPersistencePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_planning_manifest.py#SpecPlanningManifestPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_readiness.py#SpecReadinessProjectionPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_resource_propagation.py#SpecResourcePropagationStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/spec_validation_receipts.py#SpecValidationReceiptStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/stale_sweep.py#StaleSweepPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/structured_spec.py#StructuredSpecStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/takedown_telemetry.py#TakedownTelemetryReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#ProductAggregationPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#PublishHealthSource": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#TelemetryEffectConfigProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#TelemetryEventStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#TelemetryPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#TelemetrySink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#TelemetryStateCarrier": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/telemetry.py#TelemetryStateStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/terminal_debt.py#CanonicalDebtTerminalReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/terminal_debt.py#ConsolidationTerminalDebtReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/terminal_debt.py#GlobalOutboxTerminalDebtReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/terminal_debt.py#PolicyProjectionTerminalDebtReader": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/terminal_debt.py#TerminalDebtCopyExecutor": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/test_evidence.py#TestEvidenceExecutionIssuer": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/test_evidence.py#TestEvidenceWriteVerifier": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/test_evidence.py#TestVerificationReportIssuer": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/tombstone.py#TombstonePort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/traceability.py#CodeTraceabilityReportSummary": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/traceability.py#TraceabilityReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/traceability.py#TraceabilityReport": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/validation_cycle.py#ValidationCycleReadPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/verification_currentness.py#VerificationCurrentnessStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/ports/verification_currentness.py#VerificationReservationPort": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/repositories/interfaces/repositories.py#BoardRepository": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/repositories/interfaces/repositories.py#IdeationRepository": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/repositories/interfaces/repositories.py#RepositoryCatalog": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/repositories/interfaces/repositories.py#SpecRepository": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/repositories/interfaces/unit_of_work.py#PulseUnitOfWork": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/repositories/interfaces/unit_of_work.py#UnitOfWorkFactory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/amendment_revision_api.py#AmendmentRevisionApiBackend": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/analytics_contract.py#CardAnalyticsCategory": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/bug_regression_scenarios.py#Card": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/bug_regression_scenarios.py#Spec": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/code_investigation.py#CodeInvestigationChallengePolicy": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/code_traceability_observability.py#CodeTraceabilityMetricsSink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/cognitive_effectiveness_service.py#CandidateLogSource": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/critical_context_guard.py#FullContextResolver": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/discovery_selector_catalog.py#SelectorAccessPolicy": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/discovery_selector_catalog.py#SelectorMetricsSinkProtocol": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/resource_lineage.py#ResourceLineageMetadataProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/resource_lineage.py#ResourceLineageProvider": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/spec_dependency_observability.py#SpecDependencyMetricsSink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/spec_structured_entities.py#StructuredSpecEntityAckStore": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
+      ]
+    },
+    "domain:core:src/okto_pulse/core/services/spec_structured_entities.py#StructuredSpecEntityMetricsSink": {
+      "disposition": "KEEP",
+      "evidence": [
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     }
   }

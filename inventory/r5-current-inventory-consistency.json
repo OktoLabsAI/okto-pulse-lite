@@ -1,12 +1,12 @@
 {
-  "matrix_sha256": "cf087d530fd29d3659ffb4b9b67e747eeaf01cef1268b2e30b23e39e5f65375a",
+  "matrix_sha256": "be1c89589508d12f45d5f16e43678d78b278272002ca6f1d26ecd8ef0a40d3a9",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
   },
   "source_inventory_counts": {
     "architecture": 1234,
-    "domain": 4073,
+    "domain": 4327,
     "files": 5338,
     "frontend_test_files": 330,
     "gate_candidates": 1166,
@@ -128,23 +128,35 @@
       "modified": 11,
       "regression_cases": 377
     },
+    "domain_typing_contracts": {
+      "declarations": 324,
+      "kinds": {
+        "protocol": 280,
+        "type_alias": 31,
+        "typed_dict": 12,
+        "named_tuple": 1
+      },
+      "unchanged": 322,
+      "modified": 2,
+      "source_regression_cases": 50
+    },
     "addendum_rows": 15,
     "lite_additions": 114
   },
-  "matrix_rows": 32096,
+  "matrix_rows": 32350,
   "change_matrix_replay": {
-    "classifications_verified": 32096,
+    "classifications_verified": 32350,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 27480,
-    "MODIFY": 4612,
+    "KEEP": 27733,
+    "MODIFY": 4613,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 27480,
-    "MODIFY": 4612,
+    "KEEP": 27733,
+    "MODIFY": 4613,
     "REMOVE": 4
   },
   "pinned_source_results": {
@@ -154,7 +166,7 @@
     },
     "linked_surfaces_by_inventory": {
       "architecture": 1035,
-      "domain": 2735,
+      "domain": 2964,
       "files": 4526,
       "gate_candidates": 687,
       "resource_candidates": 316,
@@ -163,11 +175,11 @@
   },
   "pinned_declaration_results": {
     "outcomes": {
-      "unchanged_declaration": 1706,
-      "changed_declaration": 107,
+      "unchanged_declaration": 1730,
+      "changed_declaration": 108,
       "missing_declaration": 4
     },
-    "linked_declarations": 1706,
+    "linked_declarations": 1730,
     "keep_deltas_requiring_semantic_review": 0
   },
   "pinned_ui_declaration_sources": {
@@ -187,7 +199,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 328,
+  "distinct_evidence_paths": 329,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

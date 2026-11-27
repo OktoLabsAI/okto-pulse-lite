@@ -6865,3 +6865,23 @@ retained the same 1,409 members outside the frontend and package
 RECORD. The pinned comparison verified all 27 diagram modules in the
 corrected package. A62 remains partial for the remaining flows.
 [Installed keyboard and package verification](inventory/r5-design-system-keyboard-verification.json).
+
+### Pinned Python typing contracts
+
+The two pinned source trees declare 280 module-level Protocols, 31
+explicit type aliases, 12 TypedDicts and one named tuple. The domain
+inventory added 254 entries and refined 70 existing classifications.
+It now covers 4,327 domain entries within the 32,350-entry matrix.
+
+After package relocation, 322 declarations matched exactly. The
+other two matched the authorized keyword-only parameters
+`existing_only` for graph reads and `native_knowledge` for Spec
+creation. Both default to `False` in the installed runtime. The
+installed and tagged samples matched on dictionary fields and
+required keys, status values and the named tuple fields.
+
+The source replays verified 50 distinct passing cases. A mixed run
+recorded 17 missing-authentication errors in the Core suite. All 20
+Core cases passed in a separate process, and both runs are retained
+in the report. A02 remains partial for the remaining inventory scope.
+[Typing inventory, installed signatures and test results](inventory/r5-typing-domain-verification.json).

@@ -103,6 +103,11 @@ files or exact declarations after package relocation and records the
 11 changes against their matrix entries.
 [Dataclass comparison](inventory/r5-dataclass-domain-verification.json).
 
+The tagged Python typing census records 280 Protocols, 31 explicit type
+aliases, 12 TypedDicts and one named tuple. The inventory adds 254 domain
+identities and identifies 70 existing entries with their typing kinds.
+[Typing contract comparison](inventory/r5-typing-domain-verification.json).
+
 The native graph contract records the ordered node and relationship names,
 directed endpoint pairs, schema metadata and typed query vocabulary from
 the pinned Core. The installed replay preserves each definition and the

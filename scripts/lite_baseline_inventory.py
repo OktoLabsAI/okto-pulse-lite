@@ -14,6 +14,7 @@ import subprocess
 import tomllib
 
 from lite_pydantic_inventory import ModelDeclaration, scan_pydantic_models
+from lite_typing_inventory import Declaration, scan_typing_contracts
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,8 +198,37 @@ def dataclass_inventory_fields(node: ast.ClassDef) -> dict:
             "fields": class_fields(node), "storage_table": ""}
 
 
+def typing_domain_symbol(name: str, node: Declaration) -> str:
+    if isinstance(node, (ast.Assign, ast.AnnAssign)) and DOMAIN_TERMS.search(name):
+        # Retain the existing identity of assignments already in the census.
+        return f"{name}@{node.lineno}"
+    return name
+
+
+def typing_inventory_fields(kind: str, node: Declaration) -> dict:
+    bases = ""
+    if isinstance(node, ast.ClassDef):
+        bases = json.dumps([expression(base) for base in node.bases])
+        fields = {
+            "attributes": json.loads(class_fields(node)),
+            "class_options": [expression(keyword) for keyword in node.keywords],
+            "decorators": [expression(decorator) for decorator in node.decorator_list],
+            "methods": [{
+                "name": item.name, "signature": expression(item.args), "returns": expression(item.returns),
+                "async": isinstance(item, ast.AsyncFunctionDef),
+                "decorators": [expression(decorator) for decorator in item.decorator_list],
+            } for item in node.body if isinstance(item, FUNCTIONS)],
+        }
+    else:
+        fields = {"expression": expression(node.value)}
+        if isinstance(node, ast.AnnAssign):
+            fields["annotation"] = expression(node.annotation)
+    return {"kind": kind, "bases": bases, "fields": json.dumps(fields, ensure_ascii=False), "storage_table": ""}
+
+
 def python_inventory(
     inventory: Inventory, repo: str, path: str, source: str, models: dict[str, ModelDeclaration] | None = None,
+    typing_contracts: dict[str, tuple[str, Declaration]] | None = None,
 ) -> None:
     module = ast.parse(source, filename=path)
     parts = PurePosixPath(path).parts
@@ -208,6 +238,8 @@ def python_inventory(
     dataclasses = set(dataclass_declarations(module)) if is_product and "dataclass" in source else set()
     if models is None:
         models = {}
+    if typing_contracts is None:
+        typing_contracts = {}
     if is_product:
         imports = sorted({
             node.module or "." * node.level
@@ -242,6 +274,9 @@ def python_inventory(
                 inventory.add("domain", repo, path, name, line=node.lineno, **pydantic_inventory_fields(node))
             elif node in dataclasses:
                 inventory.add("domain", repo, path, name, line=node.lineno, **dataclass_inventory_fields(node))
+            elif node.name in typing_contracts and typing_contracts[node.name][1].lineno == node.lineno:
+                inventory.add("domain", repo, path, name, line=node.lineno,
+                              **typing_inventory_fields(typing_contracts[node.name][0], node))
             elif table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
                 inventory.add(
                     "domain", repo, path, name, line=node.lineno,
@@ -270,6 +305,9 @@ def python_inventory(
                         inventory.add("domain", repo, path, target.id, line=node.lineno, **enum_inventory_fields(node))
                     elif target.id in models and models[target.id].lineno == node.lineno:
                         inventory.add("domain", repo, path, target.id, line=node.lineno, **pydantic_inventory_fields(node))
+                    elif target.id in typing_contracts and typing_contracts[target.id][1].lineno == node.lineno:
+                        inventory.add("domain", repo, path, typing_domain_symbol(target.id, node), line=node.lineno,
+                                      **typing_inventory_fields(typing_contracts[target.id][0], node))
                     elif DOMAIN_TERMS.search(target.id):
                         inventory.add(
                             "domain", repo, path, f"{target.id}@{node.lineno}", line=node.lineno,
@@ -285,7 +323,7 @@ RESOURCE_PATH = re.compile(
 JS_TEST = re.compile(r"\.(?:test|spec)\.[cm]?[jt]sx?$")
 
 
-def scan_tag(inventory: Inventory, repo: str, snapshot: Path, models: dict) -> dict:
+def scan_tag(inventory: Inventory, repo: str, snapshot: Path, models: dict, typing_contracts: dict) -> dict:
     slug, expected_commit, expected_tree = BASELINES[repo]
     ref = f"refs/tags/upstream/{repo}/v0.4.3"
     commit = git("rev-parse", f"{ref}^{{commit}}").decode().strip()
@@ -306,7 +344,8 @@ def scan_tag(inventory: Inventory, repo: str, snapshot: Path, models: dict) -> d
             raw = (snapshot / path).read_bytes()
             if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != blob:
                 raise ValueError(f"Snapshot bytes differ from the pinned blob: {repo}:{path}")
-            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"), models.get((repo, path)))
+            python_inventory(inventory, repo, path, raw.decode("utf-8-sig"),
+                             models.get((repo, path)), typing_contracts.get((repo, path)))
         elif path.startswith("frontend/") and JS_TEST.search(path):
             inventory.add("frontend_test_files", repo, path, git_blob=blob)
 
@@ -336,13 +375,15 @@ def main() -> None:
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     inventory = Inventory()
-    models = scan_pydantic_models({
+    sources = {
         (edition, path): (args.snapshots / slug / path).read_bytes()
         for edition, (slug, pin, _) in BASELINES.items() for path in tree_files(pin)
         if path.startswith("src/") and path.endswith(".py")
-    })
+    }
+    models = scan_pydantic_models(sources)
+    typing_contracts = scan_typing_contracts(sources)
     versions = {
-        repo: scan_tag(inventory, repo, args.snapshots / slug, models)
+        repo: scan_tag(inventory, repo, args.snapshots / slug, models, typing_contracts)
         for repo, (slug, _, _) in BASELINES.items()
     }
     inventory.write(args.output)

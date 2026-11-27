@@ -5512,6 +5512,7 @@ REVIEWED_SURFACE_DELTAS = {
         "M02/M11/R08", "Resolve an empty generation selector as the native implicit generation while preserving explicit filters and Board scope.",
     ),
     **dict.fromkeys((
+        "domain:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog",
         "gate_candidates:core:src/okto_pulse/core/application/service_catalog.py#CoreApplicationServiceCatalog.propagate_effective_resources_to_spec",
         "gate_candidates:core:src/okto_pulse/core/ports/application_services.py#ApplicationServiceCatalog.propagate_effective_resources_to_spec",
         "gate_candidates:core:src/okto_pulse/core/services/effective_resource_propagation.py#propagate_effective_resources_to_spec",
