@@ -4050,7 +4050,7 @@
     "architecture:community:src/okto_pulse/community/adapters/grafx_database_pool.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-cross-board-reader-admission-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/grafx_decision_read_filter.py": {
@@ -4611,7 +4611,8 @@
     "architecture:community:src/okto_pulse/community/adapters/routed_board_graph_composition.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-grafx-query-reader-preparation.json"
+        "inventory/r5-grafx-query-reader-preparation.json",
+        "inventory/r5-cross-board-reader-admission-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py": {
@@ -38043,7 +38044,7 @@
     "files:community:src/okto_pulse/community/adapters/grafx_database_pool.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-cross-board-reader-admission-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/grafx_decision_read_filter.py": {
@@ -38607,7 +38608,8 @@
     "files:community:src/okto_pulse/community/adapters/routed_board_graph_composition.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-grafx-query-reader-preparation.json"
+        "inventory/r5-grafx-query-reader-preparation.json",
+        "inventory/r5-cross-board-reader-admission-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/routed_board_graph_facades.py": {
@@ -44351,7 +44353,8 @@
     "files:community:tests/test_routed_board_graph_composition.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-grafx-query-reader-preparation.json"
+        "inventory/r5-grafx-query-reader-preparation.json",
+        "inventory/r5-cross-board-reader-admission-verification.json"
       ]
     },
     "files:community:tests/test_routed_board_graph_facades.py": {
@@ -64081,7 +64084,7 @@
     "gate_candidates:community:src/okto_pulse/community/adapters/grafx_database_pool.py#CommunityGrafxDatabasePool.descriptor_revalidation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/grafx_graph_store.py#CommunityGrafxGraphStore.increment_attestation": {
@@ -98321,7 +98324,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-grafx-query-reader-preparation.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-cross-board-reader-admission-verification.json"
       ]
     },
     "test_baseline:community:tests/test_routed_board_graph_composition.py#test_grafx_common_write_fence_rejects_stale_route": {

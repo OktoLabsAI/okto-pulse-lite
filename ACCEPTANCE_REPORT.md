@@ -6060,6 +6060,26 @@ and an authenticated project read passed. A62 and A68 remain partial,
 and A92 remains pending.
 [Installed graph activation evidence](inventory/r5-board-activation-retry-verification.json).
 
+### Prepared graph readers during another Board's startup
+
+In the previous wheel, opening a native reader for one Board held a pool
+lock and caused the prepared Board's first activation to return HTTP 503
+after 1,025 ms. Its second request selected a different prepared reader
+and succeeded while the first pool was still busy.
+
+The corrected wheel returned HTTP 200 for both requests while the other
+Board's native open was held, in 35 ms and 23 ms. The prepared Board
+acquired no writer. The other Board completed its fenced checkpoint,
+flush and fsync after the fixture released the pool. With no alternate
+prepared reader, the existing observation deadline still applies.
+
+All 184 focused backend cases passed. The installed Chromium replay
+switched Boards by keyboard at 1440 and 390 px. Each captured activation
+reached ready, and all 80 files in the frontend bundle matched the previous
+wheel byte for byte. Cold initialization and contention without an
+alternate prepared reader remain outside this replay's recovery claim.
+[Prepared reader evidence](inventory/r5-cross-board-reader-admission-verification.json).
+
 ### Guideline enforcement across Ideation evaluations
 
 The installed release replay started two Ideations with equivalent content
