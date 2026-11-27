@@ -2,8 +2,8 @@
   "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26149,
-    "MODIFY": 4460,
+    "KEEP": 26145,
+    "MODIFY": 4464,
     "REMOVE": 3
   },
   "surfaces": {
@@ -40836,9 +40836,8 @@
       ]
     },
     "files:community:tests/test_delivery_readiness_error_routes.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:tests/test_delivery_readiness_historical.py": {
@@ -40908,9 +40907,8 @@
       ]
     },
     "files:community:tests/test_delivery_report.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
       ]
     },
     "files:community:tests/test_delivery_resume_limits.py": {
@@ -82547,7 +82545,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]
@@ -82861,7 +82859,7 @@
       ]
     },
     "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv"
       ]

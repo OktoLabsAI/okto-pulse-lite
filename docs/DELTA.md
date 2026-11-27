@@ -972,3 +972,10 @@ conflicts. The action uses the existing Board and Spec read route. The error
 keeps its HTTP status, code, message and domain details. Clients can follow
 `remediation.method` and `remediation.path` to read the current state before
 retrying. Failed writes retain the existing rollback behavior.
+
+Card and Spec completion refusals use the same scoped REST recovery. A
+Delivery gate refusal points to `delivery-evidence?view=readiness`, with a
+Card filter when the assessment applies to a Card. Other atomic report
+gates point to the existing Card detail read and retain the native gate
+details. The native Core error and readiness assessment are shared with
+the original transport. The Lite REST adapter supplies the recovery URL.

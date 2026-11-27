@@ -1280,6 +1280,9 @@ EVIDENCE_ERROR_REST_DELTA = (
     "M02/R08/K17",
     "Point Decision review and Delivery evidence error remediation to the retained Board and Spec scoped REST reads.",
 )
+DELIVERY_CLOSEOUT_REST_GUIDANCE = (
+    "Direct typed Delivery closeout refusals to the retained scoped REST readiness or Card read."
+)
 DELIVERY_REST_ROUTES = {
     "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
     "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
@@ -2891,7 +2894,15 @@ FILE_DELTAS = {
         "M10/K17", "Exercise the canonical coverage response model with its HTTP serialization options.",
     ),
     ("community", "src/okto_pulse/community/inbound/rest_adapter.py"): (
-        BOARD_METRICS_AUTHORITY, "Allow a REST handler to carry a proven agent Board grant to the native analytics reader.",
+        BOARD_METRICS_AUTHORITY,
+        "Allow a REST handler to carry a proven agent Board grant to the native analytics reader. "
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE,
+    ),
+    ("community", "tests/test_delivery_readiness_error_routes.py"): (
+        "M02/R08/K17", "Verify followable REST readiness actions and the original native closure diagnostics.",
+    ),
+    ("community", "tests/test_delivery_report.py"): (
+        "M02/R08/K17", "Verify the current Card recovery route on a rejected atomic Delivery report.",
     ),
     ("core", "src/okto_pulse/core/application/use_cases/base.py"): (
         BOARD_METRICS_AUTHORITY, "Record a verified Board grant in the use case actor context.",
@@ -5071,12 +5082,20 @@ REVIEWED_SURFACE_DELTAS = {
         f"api_routes:community:{operation}": EVIDENCE_ERROR_REST_DELTA
         for operation in (
             DELIVERY_REST_ROUTES["get_delivery_evidence"],
-            DELIVERY_REST_ROUTES["record_delivery_evidence"],
             DELIVERY_REST_ROUTES["get_decision_reviews"],
             DELIVERY_REST_ROUTES["record_decision_reviews"],
             f"POST:{DELIVERY_SPEC_PATH}/delivery-evidence",
         )
     },
+    f"api_routes:community:{DELIVERY_REST_ROUTES['record_delivery_evidence']}": (
+        EVIDENCE_ERROR_REST_DELTA[0], f"{EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE}",
+    ),
+    "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error": (
+        "M02/R08/K17", "Verify REST closeout readiness reads and the original native error envelope.",
+    ),
+    "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate": (
+        "M02/R08/K17", "Verify the REST Card recovery action and atomic rollback after a rejected report.",
+    ),
     "ui_components:community:frontend/src/App.tsx#App::154": FILE_DELTAS["community", "frontend/src/App.tsx"],
     "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": (
         "M08/K06/A1-07/A16", "Type both retained Bug regression settings so the Board and template forms can edit them.",
@@ -5367,8 +5386,9 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/R07", "Build the original graph audit path labels from the package root in _scan_targets.",
     ),
     "api_routes:community:POST:/api/v1/cards/{card_id}/move": (
-        "M08/A1-07",
-        "Return the native Code Traceability conflict envelope with the gate reason and remediation.",
+        "M08/A1-07/M02/R08/K17",
+        "Return the native Code Traceability conflict envelope with the gate reason and remediation. "
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE,
     ),
     "architecture:core:src/okto_pulse/core/application/boundary/persistence_edition_gate.py": (
         "M01",
@@ -5719,13 +5739,15 @@ REVIEWED_SURFACE_DELTAS = {
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/move": (
         "M08/A1-06", "Project native Resource and Code Traceability gate rejections as typed conflicts during Refinement transitions.",
     ),
-    **dict.fromkeys((
-        "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
-        "api_routes:community:POST:/api/v1/specs/{spec_id}/validation",
-    ), (
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/validation": (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer.",
-    )),
+    ),
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/move": (
+        f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
+        f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer. "
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE,
+    ),
     **dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS, (
         "M02/K17", "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",
     )),
@@ -5851,7 +5873,7 @@ def apply_source_delta(entry: dict) -> None:
             entry["justification"] += f" {LINK_GUIDANCE_DELTA}"
         if path == "src/okto_pulse/community/api/code_traceability.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/R08/K17"
-            entry["justification"] += " " + EVIDENCE_ERROR_REST_DELTA[1]
+            entry["justification"] += f" {EVIDENCE_ERROR_REST_DELTA[1]} {DELIVERY_CLOSEOUT_REST_GUIDANCE}"
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/M14/K12/K15"
             entry["justification"] += (

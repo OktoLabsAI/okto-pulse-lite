@@ -245,6 +245,11 @@ async def test_canonical_transports_compose_and_preserve_report_gate(db, monkeyp
             result = {"code": outcome.code} if reject else outcome.payload
         if reject:
             assert result["code"] == "impact_evidence_required"
+            if transport == "rest":
+                assert "report_gate" in result["details"]
+                assert result["remediation"] == [{
+                    "action": "resolve_card_report_gate", "method": "GET", "path": "/api/v1/cards/c",
+                }]
             assert await session.scalar(select(func.count()).select_from(Record)) == 0
         else:
             assert result["report"]["status"] == "validation"

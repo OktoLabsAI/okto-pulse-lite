@@ -31,7 +31,6 @@ import hashlib
 import hmac
 import json
 from typing import Literal, Mapping
-from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
 from fastapi.responses import JSONResponse
@@ -43,7 +42,7 @@ from pulse_lite.api.deps import (
     get_read_unit_of_work,
     get_unit_of_work,
 )
-from pulse_lite.inbound.rest_adapter import RESTAdapterContract
+from pulse_lite.inbound.rest_adapter import RESTAdapterContract, evidence_read_action
 from core import get_settings
 from core.application.use_cases.base import (
     EntityNotFoundError,
@@ -466,16 +465,8 @@ def _native(value: object, *, cursor_binding: str | None = None) -> object:
     )
 
 
-def _evidence_read_action(
-    action: str, route: str, *, board_id: str | None, spec_id: str | None,
-) -> dict[str, str]:
-    board = quote(board_id, safe="") if board_id is not None else "{board_id}"
-    spec = quote(spec_id, safe="") if spec_id is not None else "{spec_id}"
-    return {"action": action, "method": "GET", "path": f"/api/v1/boards/{board}/specs/{spec}/{route}"}
-
-
 def _http_error(
-    exc: Exception, *, board_id: str | None = None, spec_id: str | None = None,
+    exc: Exception, *, board_id: str | None = None, spec_id: str | None = None, card_id: str | None = None,
 ) -> HTTPException:
     if isinstance(exc, READINESS_ERRORS):
         projected = project_readiness_error(exc)
@@ -486,10 +477,10 @@ def _http_error(
         return HTTPException(status_code=status_code, detail=projected,
             headers={'Cache-Control': 'no-store'})
     if isinstance(exc, (DeliveryReportRejected, DeliveryGateBlocked)):
-        return HTTPException(status_code=409, detail=exc.to_error_dict())
+        return RESTAdapterContract.http_error(exc, card_id=card_id)
     if isinstance(exc, ValueError) and str(exc).startswith(("decision_review_", "decision_inspection_")):
         code = str(exc).split(":", 1)[0]
-        remediation = _evidence_read_action("review_decision_verification", "decision-reviews",
+        remediation = evidence_read_action("review_decision_verification", "decision-reviews",
                                             board_id=board_id, spec_id=spec_id)
         return HTTPException(
             status_code=409 if code.endswith("_conflict") else 422,
@@ -497,7 +488,7 @@ def _http_error(
         )
     if isinstance(exc, ValueError) and str(exc).startswith("delivery_"):
         code = str(exc).split(":", 1)[0]
-        remediation = _evidence_read_action("review_delivery_evidence", "delivery-evidence",
+        remediation = evidence_read_action("review_delivery_evidence", "delivery-evidence",
                                             board_id=board_id, spec_id=spec_id)
         return HTTPException(
             status_code=409 if code.endswith("_conflict") else 404 if code.endswith("_not_found") else 422,
@@ -591,7 +582,8 @@ async def _execute(
         ReadinessAccessDenied,
         ValueError,
     ) as exc:
-        raise _http_error(exc, board_id=board_id, spec_id=getattr(command, "spec_id", None)) from exc
+        raise _http_error(exc, board_id=board_id, spec_id=getattr(command, "spec_id", None),
+                          card_id=getattr(command, "card_id", None)) from exc
     return result if json_ready else _native(result, cursor_binding=cursor_binding)
 
 
