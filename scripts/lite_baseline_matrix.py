@@ -305,7 +305,7 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/kanban/__tests__/PathBRemediationPanel.test.tsx": {"<module>"},
     "frontend/src/components/layout/AgentsModal.tsx": {"<module>", "AgentsModal", "PermissionBaseReviewNotice"},
     "frontend/src/components/layout/CreateBoardModal.tsx": {"<module>", "CreateBoardModal"},
-    "frontend/src/components/layout/Sidebar.tsx": {"Sidebar"},
+    "frontend/src/components/layout/Sidebar.tsx": {"Sidebar", "BoardList"},
     "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {"<module>"},
     "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal", "TestScenariosTab"},
     "frontend/src/components/stories/StoriesPanel.tsx": {"<module>", "StoriesPanel"},
@@ -4381,7 +4381,8 @@ FILE_DELTAS = {
         "K01/K06/A62", "Name the retained Board creation dialog and fields. Wrap Tab and restore focus to the opener or the persistent Board launcher.",
     ),
     ("community", "frontend/src/components/layout/Sidebar.tsx"): (
-        "K01/K06/A62", "Keep a focus return target when creating the first Board removes the empty-state launcher.",
+        "K01/K06/A62", "Name Board navigation and identify the current Board. Exclude collapsed controls from keyboard navigation "
+        "and keep a focus return target when creating the first Board removes the empty-state launcher.",
     ),
     ("community", "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx"): (
         "K01/K06/A62", "Verify Board creation dialog labels and keyboard focus, including focus return when the launcher is removed.",
@@ -4389,7 +4390,8 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/layout/Header.tsx"): (
         "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
         "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item. "
-        "Return focus to the menu button when New Dashboard opens the Board creation dialog.",
+        "Return focus to the menu button when New Dashboard opens the Board creation dialog. "
+        "Expose the sidebar disclosure state and focus its button on collapse.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
         "K01/A62",
@@ -4441,7 +4443,8 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/layout/Header.board-settings.test.tsx"): (
         "M08/M13/M14/R04/K06/A1-06/A1-07/A16/A62",
-        "Verify persisted Board policies including Bug regression, synchronized dialog state, narrow updates, About attribution and keyboard navigation.",
+        "Verify persisted Board policies including Bug regression, synchronized dialog state, narrow updates, About attribution and keyboard navigation. "
+        "Check the sidebar disclosure and focused Board navigation before and after collapse.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),

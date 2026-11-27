@@ -31,6 +31,7 @@ function BoardList({
         <li key={board.id}>
           <button
             onClick={() => onSelectBoard(board.id)}
+            aria-current={currentBoard?.id === board.id || undefined}
             className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-left text-sm transition-colors ${
               currentBoard?.id === board.id
                 ? 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-200'
@@ -53,6 +54,8 @@ export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, canCreateBoard =
 
   return (
     <aside
+      id="board-sidebar"
+      {...(!isOpen && { inert: '' })}
       className={`flex h-full min-h-0 shrink-0 flex-col overflow-hidden border-r border-surface-200/50 bg-surface-50/80 backdrop-blur-md transition-all duration-300 ease-in-out dark:border-surface-700/30 dark:bg-surface-900/80 ${
         isOpen ? 'w-64' : 'w-0 border-r-0'
       }`}
@@ -73,7 +76,7 @@ export function Sidebar({ onSelectBoard, onCreateBoard, isOpen, canCreateBoard =
           </div>
         </div>
 
-        <nav className="min-h-0 flex-1 overflow-y-auto p-2">
+        <nav aria-label="Board navigation" className="min-h-0 flex-1 overflow-y-auto p-2">
           {/* My Boards */}
           <div className="mb-4">
             <h3 className="px-3 py-1 text-xs font-medium uppercase tracking-wider text-gray-400 dark:text-gray-500">

@@ -381,7 +381,13 @@ export function Header({ onCreateBoard, onOpenAgents, onShareBoard, onRefreshBoa
         <div className="flex items-center gap-3">
           {onToggleSidebar && (
             <button
-              onClick={onToggleSidebar}
+              type="button"
+              aria-controls="board-sidebar"
+              aria-expanded={sidebarOpen}
+              onClick={(event) => {
+                if (sidebarOpen) event.currentTarget.focus();
+                onToggleSidebar();
+              }}
               className="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 rounded-lg transition-colors"
               title={sidebarOpen ? 'Hide sidebar' : 'Show sidebar'}
             >

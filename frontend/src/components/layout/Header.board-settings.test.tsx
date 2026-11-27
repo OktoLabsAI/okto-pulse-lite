@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Header } from './Header';
 import { AgentsModal } from './AgentsModal';
+import { Sidebar } from './Sidebar';
 import { openContextualHelp } from '@/components/help';
 import type { Board, BoardSettings, CodeTraceabilitySettings } from '@/types';
 
@@ -72,6 +73,8 @@ vi.mock('@/services/api', () => ({
 
 vi.mock('@/store/dashboard', () => ({
   useCurrentBoard: () => boardState.currentBoard,
+  useBoards: () => boardState.currentBoard ? [boardState.currentBoard] : [],
+  useSharedBoards: () => [],
 }));
 
 vi.mock('@/adapters', () => ({
@@ -250,6 +253,40 @@ describe('Header Board settings resource automation', () => {
       'metrics.local.summary.read',
       'board.admin.edit',
     );
+  });
+
+  it('keeps the collapsed Board sidebar out of navigation and returns focus to its control', () => {
+    const selectBoard = vi.fn();
+    function BoardNavigation() {
+      const [open, setOpen] = useState(true);
+      return <>
+        <Header sidebarOpen={open} onToggleSidebar={() => setOpen((value) => !value)} />
+        <Sidebar isOpen={open} onSelectBoard={selectBoard} onCreateBoard={vi.fn()} />
+      </>;
+    }
+    render(<BoardNavigation />);
+
+    const toggle = screen.getByRole('button', { name: 'Hide sidebar' });
+    const navigation = screen.getByRole('navigation', { name: 'Board navigation' });
+    const sidebar = screen.getByRole('complementary');
+    const board = within(navigation).getByRole('button', { name: 'Board One' });
+    expect(toggle).toHaveAttribute('aria-controls', sidebar.id);
+    expect(sidebar.id).not.toBe('');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(sidebar).not.toHaveAttribute('inert');
+    expect(board).toHaveAttribute('aria-current', 'true');
+
+    board.focus();
+    fireEvent.click(toggle);
+    expect(toggle).toHaveFocus();
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(sidebar).toHaveAttribute('inert');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show sidebar' }));
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(sidebar).not.toHaveAttribute('inert');
+    fireEvent.click(board);
+    expect(selectBoard).toHaveBeenCalledWith('board-1');
   });
 
   it('reads the Bug regression policy from the current Board and patches only the edited field', async () => {
