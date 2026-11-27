@@ -6043,9 +6043,18 @@ and reached ready after 10.3 seconds without a refresh. The Board stayed
 visible in both runs. The API returned the original typed busy response
 while the existing reader probe was blocked.
 
-The focused suites passed 69 frontend and 47 backend cases. The two
-wheels had identical non-frontend payloads, and the installed candidate
-served all 79 verified frontend assets. Its live MCP registry exposed
+In a separate rapid-switch and reload replay with the full frontend suite
+running in parallel, the corrected wheel exhausted its four automatic
+attempts for the default Board. The server reported writer admission and
+reader contention. Keyboard switching still worked at 1440 and 390 px.
+After the suite finished, a new isolated run reached ready before the
+manual refresh, and that refresh also returned HTTP 200. Automatic
+recovery during longer contention remains open.
+
+The full frontend suite passed all 3,171 cases across 308 files. All 47
+focused backend cases passed. The two wheels had identical non-frontend
+payloads. The installed candidate served all 79 verified frontend assets.
+Its live MCP registry exposed
 the exact 19 public tools and eight resources from the Lite contracts,
 and an authenticated project read passed. A62 and A68 remain partial,
 and A92 remains pending.

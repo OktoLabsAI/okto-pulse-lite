@@ -39,6 +39,19 @@
     "baseline_registry_tool_count": 290,
     "baseline_evidence": "inventory/baseline-contract-counts.json"
   },
+  "full_frontend_suite": {
+    "source_commit": "db5e408fa94f68735bd9a77eef866cb7e302e12f",
+    "command": "npm test -- --reporter=junit --outputFile=<disposable path> --maxWorkers=6",
+    "node_version": "24.15.0",
+    "suites": 308,
+    "tests": 3171,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "junit_sha256": "64abc0105d05f3860f0b83bc8095745820f0db0b1024362c94ed9638772e6e1d",
+    "log_sha256": "d6e066ab96c00ab018cd54b857fbeeb5aaf46e45c108cb289272e4820fe713da"
+  },
   "direct_installed_api_control": [
     {
       "call": 1,
@@ -147,7 +160,152 @@
       }
     ],
     "subsequent_result_sha256": "56757815541acbc4e142b9c775aa2a2b142353ec219ad434cdcd37602e89190b",
-    "scope_limit": "The later browser observation confirms transient reader contention. The precise cause of each earlier HTTP-only failure was not captured."
+    "scope_limit": "The later browser observation confirms transient reader contention. The precise cause of each earlier HTTP-only failure was not captured.",
+    "candidate_switch_and_reload_with_concurrent_frontend_suite": {
+      "browser_result_sha256": "7c2f0fd0b14ee6dbb5c7d4b2a38228a7530e2a9d381746632ad91506d4e26ac5",
+      "viewport_widths": [
+        1440,
+        390
+      ],
+      "keyboard_switch_and_sidebar_disclosure_passed": true,
+      "served_frontend_assets": 79,
+      "responses": [
+        {
+          "timeMs": 1602,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "Navigation fixture"
+        },
+        {
+          "timeMs": 5528,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "Navigation fixture"
+        },
+        {
+          "timeMs": 6027,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "My Board"
+        },
+        {
+          "timeMs": 7095,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "My Board"
+        },
+        {
+          "timeMs": 9154,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "My Board"
+        },
+        {
+          "timeMs": 14199,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "My Board"
+        }
+      ],
+      "all_server_busy_phases": [
+        "observe_prepared_reader",
+        "observe_prepared_reader",
+        "acquire_writer",
+        "acquire_writer",
+        "acquire_writer",
+        "observe_prepared_reader"
+      ],
+      "scope_limit": "The full frontend suite was running concurrently. The default Board stayed navigable but its automatic graph activation exhausted all four attempts in this observation. The test was not a controlled measurement of CPU load."
+    },
+    "candidate_extended_observation_and_explicit_refresh": {
+      "browser_result_sha256": "3d42cbdc8809dd84ebb29e11a4afa2b0f07e706baae2bb05ad8bc8c17a72f3e1",
+      "viewport_widths": [
+        1440,
+        390
+      ],
+      "keyboard_switch_and_sidebar_disclosure_passed": true,
+      "served_frontend_assets": 79,
+      "responses": [
+        {
+          "timeMs": 585,
+          "http": 200,
+          "state": "ready",
+          "detail": null,
+          "retryAfter": null,
+          "board": "Navigation fixture"
+        },
+        {
+          "timeMs": 2393,
+          "http": 503,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1",
+          "board": "Navigation fixture"
+        },
+        {
+          "timeMs": 10086,
+          "http": 200,
+          "state": "ready",
+          "detail": null,
+          "retryAfter": null,
+          "board": "My Board"
+        },
+        {
+          "timeMs": 19864,
+          "http": 200,
+          "state": "ready",
+          "detail": null,
+          "retryAfter": null,
+          "board": "My Board"
+        }
+      ],
+      "all_server_busy_phases": [
+        "observe_prepared_reader",
+        "observe_prepared_reader"
+      ],
+      "manual_refresh_after_response_index": 3,
+      "terminal_warning_visible_at_refresh": false
+    }
   },
   "installed_browser": {
     "engine": "Chromium via Playwright CLI",
