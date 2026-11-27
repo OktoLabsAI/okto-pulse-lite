@@ -112,9 +112,9 @@
       "complete": true
     },
     "community": {
-      "verified_cases": 7785,
+      "verified_cases": 7962,
       "expected_cases": 7962,
-      "terminal_groups": 25,
+      "terminal_groups": 26,
       "expected_groups": 26,
       "verified_followups_by_basis": {
         "passing_replay": 13
@@ -215,7 +215,7 @@
           "runner_exit_code": 1
         }
       },
-      "complete": false
+      "complete": true
     }
   },
   "verifier_negative_controls": {

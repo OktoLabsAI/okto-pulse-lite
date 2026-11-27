@@ -5170,9 +5170,9 @@ frozen revision from the wheel installation.
 ### Standard test collection and terminal reports
 
 The frozen Core and Community standard plans contain 23,801 cases in
-78 groups. The current snapshot reconciles 23,624 distinct cases in 77
-terminal groups against the collected test identities and the JUnit and
-log hashes. Every expected case in these groups has a matching report.
+78 groups. All 78 groups have terminal reports. The audit checked every
+collected test identity against the JUnit results and verified the JUnit
+and log hashes.
 Core group 028 recorded a failure and a teardown error for one identity
 while the disk was full. The reconciliation preserves both observations
 and counts the identity once as an error.
@@ -5180,9 +5180,10 @@ and counts the identity once as an error.
 All 52 Core groups are terminal. The standard outcomes record 15,819
 direct passes. The follow-up audit verified six passing replays, five
 Community writer-adapter counterparts and nine authorized unified-wheel
-replacements. These cover all 15,839 frozen Core cases. The Community
-census has evidence for all 7,785 cases in its first 25 groups. The
-verifier rejects changed JUnit hashes and unrelated passing selectors.
+replacements. These cover all 15,839 frozen Core cases. The 26 Community
+groups recorded 7,949 direct passes and 13 case-specific passing replays,
+covering all 7,962 cases. The verifier rejects changed JUnit hashes and
+unrelated passing selectors.
 With a replay removed, it identifies the exact unresolved case.
 [Standard follow-up reconciliation](inventory/r5-standard-followup-reconciliation.json).
 
@@ -5204,10 +5205,10 @@ Community group 020 passed all 314 standard selectors on its first run.
 The collection excluded the separately qualified offline installation case.
 [Group 020 terminal evidence](inventory/r5-current-standard-qualification.json).
 
-Community groups 021 through 025 passed all 1,534 standard selectors on their
+Community groups 021 through 026 passed all 1,711 standard selectors on their
 first runs. The audit matched every selected identity and the original JUnit
 and log hashes.
-[Terminal evidence for groups 021 through 025](inventory/r5-current-standard-qualification.json).
+[Terminal evidence for groups 021 through 026](inventory/r5-current-standard-qualification.json).
 
 The Core 028 replay matched all 303 selected case identities and
 recorded 301 passes and two Health failures. The two assertions also
@@ -5230,7 +5231,8 @@ The replay of Community group 014 matched all 315 case identities. It
 recorded 313 passes and two failures, one in the Health test's elapsed
 time assertion and one at the native history rollback deadline. The
 summary uses these replay outcomes and retains the original 288 passes,
-23 errors and four failures. The group remains unqualified. A replay
+23 errors and four failures. Both replay failures have verified passing
+follow-ups. A group replay
 with a missing, unexpected or duplicate identity or an interrupted run
 leaves the original outcomes in the summary.
 
@@ -5262,11 +5264,10 @@ The execution audit matches 14,763 pinned test declarations against the
 frozen collection by module, class and test name. It checks every standard
 variant at each matching selector against terminal JUnit results or a
 verified case-specific follow-up. All standard variants are covered for
-10,163 Core declarations and 4,376 Community declarations. A further
-98 Community declarations have open standard variants. The remaining
-111 declarations have no matching selector in this collection, and 15
-selectors contain only opt-in variants. The existing standalone and opt-in
-reports are tracked separately from these standard totals.
+10,163 Core declarations and 4,474 Community declarations. Another 111
+declarations have no matching selector in this collection, and 15
+declarations have only opt-in variants. The standalone and opt-in reports
+provide separate execution evidence.
 
 The ledger records which test files changed after the frozen run. The
 summary also records the three changed backend modules, so the results can
