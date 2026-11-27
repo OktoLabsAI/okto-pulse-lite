@@ -193,7 +193,7 @@ test('installed Spec expands Integration and Observability requirements by keybo
     }
   }
 
-  const readback = await page.request.get(`/api/v1/boards/board/specs/${id}`);
+  const readback = await page.request.get(`/api/v1/specs/${id}`);
   expect(readback.status(), await readback.text()).toBe(200);
   expect(await readback.json()).toMatchObject({ version,
     integration_requirements: [integration], observability_requirements: [observability],
