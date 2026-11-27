@@ -690,21 +690,23 @@ async def test_list_by_board_spec_structure(seeded_board):
 
     assert data.get("entity_type") == "spec"
     assert "items" in data, f"handler missing 'items': {data}"
-    if data["items"]:
-        expected_keys = {
-            "id",
-            "title",
-            "description",
-            "status",
-            "edition",
-            "version",
-            "assignee_id",
-            "labels",
-            "created_at",
-            "updated_at",
-        }
-        assert expected_keys <= set(data["items"][0].keys())
-        assert data["items"][0]["edition"] == 4
+    seeded = [item for item in data["items"] if item["id"] == seeded_board["spec_id"]]
+    assert len(seeded) == 1
+    spec, = seeded
+    expected_keys = {
+        "id",
+        "title",
+        "description",
+        "status",
+        "edition",
+        "version",
+        "assignee_id",
+        "labels",
+        "created_at",
+        "updated_at",
+    }
+    assert expected_keys <= spec.keys()
+    assert spec["edition"] == 4
 
 
 @pytest.mark.asyncio

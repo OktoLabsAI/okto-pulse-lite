@@ -5229,6 +5229,10 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_spec_structure": (
+        "M01/K17/A03",
+        "Check the seeded Spec by identity while preserving the native list payload and edition assertions.",
+    ),
     "files:community:tests/test_application_persistence_adapter.py": (
         "M08/K15/A16/A47",
         "Verify equivalent SQLite Board settings JSON and reject a real change while acquiring the write fence.",

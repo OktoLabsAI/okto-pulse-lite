@@ -2,8 +2,8 @@
   "total_inventory": 30617,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26065,
-    "MODIFY": 4549,
+    "KEEP": 26064,
+    "MODIFY": 4550,
     "REMOVE": 3
   },
   "surfaces": {
@@ -144703,7 +144703,7 @@
       ]
     },
     "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_list_by_board_spec_structure": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json"
       ]
