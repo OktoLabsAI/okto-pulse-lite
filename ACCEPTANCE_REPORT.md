@@ -7170,3 +7170,30 @@ All 12 restart responses matched their captures in the same edition. All
 186 selected installed tests passed. The inventory has 34 native operations
 with only contract evidence. A03, A04, A16 and A92 remain open.
 [Paired stage validation and report export replay](inventory/r5-stage-validation-rest-replay.json).
+
+### Installed Spec planning, regression links and architecture authoring
+
+The installed editions matched in 45 cases across 11 HTTP operations.
+The single-node Spec write kept its structure revision, returned its
+original receipt on replay and rejected a stale write. The Test Card
+requirement decision moved from required to optional and back to required.
+The retry appended no third history record, and the older note remained
+available through the record-specific read. The Bug kept its second test
+link after the first was removed twice.
+
+Coverage retained five delivery rows and the same structural totals after
+restart. The graph detail grew from 28 to 33 items in both editions while
+the freshness indicator changed from incomplete to unknown. The
+full-projection checkpoint remained unavailable in both editions. The paginated Decision
+impact reads retained the same four confirmed paths. The replay checks the
+returned page order within each edition before comparing normalized targets.
+
+Both editions kept Card architecture read-only and allowed an existing
+Excalidraw canvas to be edited and compared by version. Under A1-10, Lite
+accepted a new Mermaid diagram on a Spec where the tagged server required
+Excalidraw. Lite rejected invalid Mermaid syntax with HTTP 422 and returned
+the current and earlier sources intact after restart.
+
+All 76 selected installed tests passed. The inventory has 23 native
+operations with only contract evidence. A03, A04 and A92 remain open.
+[Paired planning and architecture replay](inventory/r5-planning-authoring-rest-replay.json).

@@ -1,0 +1,350 @@
+{
+  "input_commit": "6eb42146cdb37ea307929c23fa6f0f297f494d6d",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "fixture": "Independent installed packages. All Spec, Card, task requirement and diagram writes used application REST endpoints in isolated data homes. No direct storage manipulation.",
+  "comparison": "Complete retained responses after verifying fixture-derived FR digests and mapping generated identifiers, observation clocks and cursor stamps. Leading Decision impact targets are compared as a tie group after checking the per-edition pages. Native Mermaid edit and history are verified separately against A1-10.",
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/authoring.py",
+      "sha256": "b3dbea8cb4075b9196d89a197b12ff9bf74f22fbe94c748844fee59844d6d4e5"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/complete.py",
+      "sha256": "9032c59a8ea4d6d3ef3a7e7fc08164c09441d1342254228b410304f2c43af7c6"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/legacy.py",
+      "sha256": "5622b0b63f87c5d50388855dc52d5d4754cba4b207effa97f221b812a4700749"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    }
+  ],
+  "observations": {
+    "tagged": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/baseline/raw-before.json",
+        "sha256": "ae1dc3b7446118c74817a41dd81869447acb664600403653ab25c7dff56d0c5b"
+      },
+      "completed": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/baseline/raw-completed.json",
+        "sha256": "044cccda37faf93fbbca87c97e0cdb9b9e19f5577313326fd1c82a38bb5bae9e"
+      },
+      "legacy": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/baseline/raw-legacy.json",
+        "sha256": "9456ed55028db2d664b1e99eb58a2ec2f823af623be2c57606e0445ad5af7de4"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/baseline/raw-restart.json",
+        "sha256": "1dd699b2de5c2ecddf4aef18b84a93dce6cbd1bb9b719d8085a952694de78333"
+      },
+      "identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/baseline/ids-legacy.json",
+        "sha256": "a2e2da21e7dd6bfba18e148ce086c1e29fa817faf9de23418869023af6d6c67a"
+      }
+    },
+    "lite": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/candidate/raw-before.json",
+        "sha256": "6296c823a28cd74e877ac2b9562e6112d3ba1b8b9b166437e4ae1a872de1ac39"
+      },
+      "completed": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/candidate/raw-completed.json",
+        "sha256": "ed5cd49bbe1f21ddfabde866e865f4b0d6ba7c0bda4bf9876f6f17f24e5ddaf6"
+      },
+      "legacy": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/candidate/raw-legacy.json",
+        "sha256": "26329a052977df74bf8ce61970a31afe170c8594fd53aab022d296018ed85847"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/candidate/raw-restart.json",
+        "sha256": "ff6bd79f4bf8f135893f99bd87253c1340681172142c7ff70d2b265cda9e7849"
+      },
+      "identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/candidate/ids-legacy.json",
+        "sha256": "673ab36a38339012f445596f03cc1c35bc077ff128a345cc065c61b7bb596c6d"
+      }
+    }
+  },
+  "installed_tests": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/planning-authoring-6eb42146/installed-tests/junit.xml",
+      "sha256": "ede5ec41ed6dd5179250f3432cd10d92619bc19031c041723204a465b0a725dd"
+    },
+    "passed": 76,
+    "suite": [
+      "test_task_requirement_routes.py",
+      "test_task_requirement_commands.py",
+      "test_task_requirement_decision_store.py",
+      "test_spec_coverage_transport.py",
+      "test_decision_impact_transport.py",
+      "test_structured_spec_transport.py",
+      "test_lite_architecture_mockup_migration.py"
+    ]
+  },
+  "authorized_mermaid_outcome": {
+    "tagged": {
+      "create_status": 422,
+      "format_supported": false
+    },
+    "lite": {
+      "create_status": 201,
+      "format_supported": true,
+      "invalid_edit_status": 422,
+      "historical_payload_verified": true,
+      "current_payload_preserved": true
+    }
+  },
+  "paired_cases": {
+    "structure.create": {
+      "operation": "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}",
+      "status": 200,
+      "response_sha256": "433268b591af5bff780c9f9ff9ec22ce6c43ec040922ac720d4b948a3f17b6da"
+    },
+    "structure.replay": {
+      "operation": "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}",
+      "status": 200,
+      "response_sha256": "1a5a810a69a93da21dd4923da89a4fbd55ae9c920e710e8ef2d3e450016861f3"
+    },
+    "structure.stale": {
+      "operation": "POST:/api/v1/specs/{spec_id}/structured-entities/{entity_type}",
+      "status": 409,
+      "response_sha256": "4d72e69e949c380ffa53162c29b4b58512c39b2c3f02d0ebeefde4d439fcb3bc"
+    },
+    "arch.create": {
+      "operation": "POST:/api/v1/cards/{card_id}/architecture",
+      "status": 409,
+      "response_sha256": "b43db2da86b19943640c038cbb51c54173b88729dc3280dbde3ed4e03b5e5a50"
+    },
+    "task.options.incomplete": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 503,
+      "response_sha256": "0f7f90c45fd34f2bd7216eb7cf1d854f248b9afe7323a62a6c9f31f289fd8f4c"
+    },
+    "tests.link.missing": {
+      "operation": "POST:/api/v1/cards/{card_id}/test-tasks",
+      "status": 404,
+      "response_sha256": "36519dcc0cf490bee05ca003511f637419cc669d8a2b96e54c7885fd9b14ca79"
+    },
+    "tests.link.not_bug": {
+      "operation": "POST:/api/v1/cards/{card_id}/test-tasks",
+      "status": 400,
+      "response_sha256": "d1d88fa0836198bf51b2c4069935db55c8b6d612d036fbe0ab3c17e256a05a2f"
+    },
+    "tests.link.primary": {
+      "operation": "POST:/api/v1/cards/{card_id}/test-tasks",
+      "status": 201,
+      "response_sha256": "c9a48f8cf9868ce9be59a0ccaed6a40848a9c94873442d54a817c61e35455f38"
+    },
+    "tests.link.duplicate": {
+      "operation": "POST:/api/v1/cards/{card_id}/test-tasks",
+      "status": 201,
+      "response_sha256": "c9a48f8cf9868ce9be59a0ccaed6a40848a9c94873442d54a817c61e35455f38"
+    },
+    "tests.link.peer": {
+      "operation": "POST:/api/v1/cards/{card_id}/test-tasks",
+      "status": 201,
+      "response_sha256": "e26c31a093f949f522001a25e52f1fa0a0216cc835ed7c5dc32fa1adeedd4a9b"
+    },
+    "tests.unlink.once": {
+      "operation": "DELETE:/api/v1/cards/{card_id}/test-tasks/{test_task_id}",
+      "status": 204,
+      "response_sha256": "731d9bdc791adfdc8ab56e1045953fc51908588be6dbc3348339601905e29ee6"
+    },
+    "tests.unlink.repeat": {
+      "operation": "DELETE:/api/v1/cards/{card_id}/test-tasks/{test_task_id}",
+      "status": 204,
+      "response_sha256": "731d9bdc791adfdc8ab56e1045953fc51908588be6dbc3348339601905e29ee6"
+    },
+    "task.options.initial": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 200,
+      "response_sha256": "811e29354ad6a9e5717accc952f9c2fa8743160e7f9b514ffdca43819914cae5"
+    },
+    "task.options.bad_selection": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 422,
+      "response_sha256": "1a2dd004250b456b0ff2f93dd4d1842bc095ebaf9d6b17bdd5e46ae1f1396547"
+    },
+    "task.options.foreign": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 404,
+      "response_sha256": "6905e4a413fb13f3c8bfcded4928b23d3a90293d2239521ccdc378b8cc552d83"
+    },
+    "task.apply.optional": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions",
+      "status": 200,
+      "response_sha256": "f87142ef10671f455bc018c2c962fda7d140a9c157fae906040ac1340404b55f"
+    },
+    "task.apply.replay": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions",
+      "status": 200,
+      "response_sha256": "a95d68a919103de15ed983928d91fb3a898ac0af1b668042c92818d080fce10c"
+    },
+    "task.apply.conflict": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions",
+      "status": 409,
+      "response_sha256": "f3eed3a26a825ae040b60831eb922447b4b1d441e5481784a2cbe2c9c608f477"
+    },
+    "task.apply.stale": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions",
+      "status": 409,
+      "response_sha256": "013daad49fd724b6d9301bf641879c8fc469f97d8179d40b579133dd508e2075"
+    },
+    "task.options.optional": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 200,
+      "response_sha256": "36d483533222a361f1a472bb020aa41f9fe4d76a443edeaca732c6f192dc1cb9"
+    },
+    "task.apply.required": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions",
+      "status": 200,
+      "response_sha256": "3e67dcff74b72d44e937b2f51718072c61801a9df679158d3be230b0e304bbe0"
+    },
+    "task.options.final": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 200,
+      "response_sha256": "7035f09bd09e50913a836d71eade6ea285c2ff32856b3f33b0a9d5691c6de4b5"
+    },
+    "task.history.first": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history",
+      "status": 200,
+      "response_sha256": "c71c3d66cb1a6233b553f4fac373e8463d000590463ef7dbd36321a53b43ddd4"
+    },
+    "task.history.next": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history",
+      "status": 200,
+      "response_sha256": "a17d2b8734fd55db8ab21ae023a172d34564eac903c940099397aec2fc414d94"
+    },
+    "task.history.record": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history",
+      "status": 200,
+      "response_sha256": "95563e2571f360a7381dd34f02590f9bcb3fabe1b10efda216001abf9b52d908"
+    },
+    "task.history.peer": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history",
+      "status": 200,
+      "response_sha256": "ec1d36d8970df2534892e48743ad3c6ca192c45741d810ee91f21c991773c80a"
+    },
+    "coverage.first": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "response_sha256": "21106650aa3f7d62d2d3f60362cbddf406b4f9bd6a4d324c3791e5a8cc0c5345"
+    },
+    "coverage.next": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "response_sha256": "c6d05fd2588d6153128946c6eec29b1ddfd74655bd2e119fc04f004e40d720d7"
+    },
+    "coverage.invalid": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 422,
+      "response_sha256": "88eaa9f4a1174ffe19427d84a54e32f8c3797033c5ca2d78614bd6ac37e2752e"
+    },
+    "coverage.detail": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "response_sha256": "413182a9cf389bed54bd641d4fe066fb3f19e9c3ddaf1f079522a02d9665bae4"
+    },
+    "coverage.missing": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 404,
+      "response_sha256": "7592efd5eef2251001ec255b3fb1f2f78b45cdf2d060e1a7335de5c290f255ce"
+    },
+    "impact.first": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "response_sha256": "7945ff8806892c124c88063c5a0f87ffdb7f0531d3bae39a0f1ed79d98b18725"
+    },
+    "impact.next": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "response_sha256": "c105715c4143e6ecbf63b3862c846d0bb5cecc0c244d7b698efb93689adc4f29"
+    },
+    "impact.full": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "response_sha256": "6832fc691862bdeeecccd57dda745e9b412a38e262c9b1b925b2bc0b02bb0de8"
+    },
+    "impact.missing": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 404,
+      "response_sha256": "79f70374e73aa25eaf765356ff5fcd79f0359248cf1cf8f4fac252eaf925aee1"
+    },
+    "arch.payload.legacy_update": {
+      "operation": "PUT:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+      "status": 200,
+      "response_sha256": "61ac1088f33b66dc52d0e9717a957fe66f69d8d1828ff0f2e0cb7763b59151ef"
+    },
+    "arch.payload.legacy_stale": {
+      "operation": "PUT:/api/v1/architecture/{design_id}/diagrams/{diagram_id}/payload",
+      "status": 409,
+      "response_sha256": "907a41308400d8f5c52429bfb23797719cde25c1e5b911b309aab4a62c91d67a"
+    },
+    "arch.diff.legacy": {
+      "operation": "GET:/api/v1/architecture/{design_id}/diff",
+      "status": 200,
+      "response_sha256": "6921da6331ab605467ab5d6e2f3d9ff4f31d07fd87eb66f065e540fa76af360b"
+    },
+    "arch.diff.legacy_missing": {
+      "operation": "GET:/api/v1/architecture/{design_id}/diff",
+      "status": 404,
+      "response_sha256": "270167994186a177f6c53dbec384c7d88bf01f54f73c9ce4351bc8199bd700b0"
+    },
+    "coverage.detail.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/coverage",
+      "status": 200,
+      "response_sha256": "f4c4d8c8720457f556aac28c03a03d66dc69dc6a66dd2b872058f92b998af729"
+    },
+    "task.options.final.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/options",
+      "status": 200,
+      "response_sha256": "7035f09bd09e50913a836d71eade6ea285c2ff32856b3f33b0a9d5691c6de4b5"
+    },
+    "task.history.first.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history",
+      "status": 200,
+      "response_sha256": "c71c3d66cb1a6233b553f4fac373e8463d000590463ef7dbd36321a53b43ddd4"
+    },
+    "task.history.record.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/task-requirement-decisions/history",
+      "status": 200,
+      "response_sha256": "95563e2571f360a7381dd34f02590f9bcb3fabe1b10efda216001abf9b52d908"
+    },
+    "impact.full.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/decisions/{decision_id}/impact",
+      "status": 200,
+      "response_sha256": "c5726ad5bd282e7312a41c67e27496ab587bf2ee8d2bc50f9bbba7d2f30cf28f"
+    },
+    "arch.diff.legacy.restart": {
+      "operation": "GET:/api/v1/architecture/{design_id}/diff",
+      "status": 200,
+      "response_sha256": "6921da6331ab605467ab5d6e2f3d9ff4f31d07fd87eb66f065e540fa76af360b"
+    }
+  }
+}
