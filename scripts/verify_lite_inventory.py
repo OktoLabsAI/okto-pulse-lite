@@ -99,6 +99,7 @@ INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
 BOARD_STAGE_PAGINATION_EVIDENCE = INVENTORY / "r5-board-stage-pagination-replay.json"
+STAGE_QA_MUTATION_EVIDENCE = INVENTORY / "r5-stage-qa-mutation-history-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 KG_HEALTH_PARITY_EVIDENCE = INVENTORY / "r5-kg-health-parity-probe-verification.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
@@ -602,6 +603,83 @@ def verify_board_stage_pagination(root: Path, routes: dict, entries: dict, *, ve
             if any(raw[name] != raw[name.removesuffix(".restart")] for name in restarts):
                 raise ValueError(f"Native response changed after restart in {edition}")
     return {"operations": len(links), "cases": len(cases), "restart_reads_per_edition": len(restarts)}
+
+
+def verify_stage_qa_mutation(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
+    evidence = STAGE_QA_MUTATION_EVIDENCE.as_posix()
+    report = json.loads((root / evidence).read_bytes())
+    previous = json.loads((root / BOARD_STAGE_PAGINATION_EVIDENCE).read_bytes())
+    require_fields("Stage Q&A runtime", report, {
+        field: previous[field] for field in ("tags", "tagged_wheels", "lite_wheel", "lite_source_commit")
+    })
+    cases = report["common_cases"]
+    statuses = {"200": 39, "204": 6, "404": 23, "422": 3}
+    require_fields("Stage Q&A statuses", report, {"common_statuses": statuses})
+    if Counter(str(case["status"]) for case in cases.values()) != statuses:
+        raise ValueError("The Stage Q&A cases omit replies, deletions or refused writes")
+    restarts = {name for name in cases if name.endswith(".restart")}
+    if len(restarts) != 17 or any(cases[name] != cases[name.removesuffix(".restart")] for name in restarts):
+        raise ValueError("Stage Q&A replay must repeat 17 writes' readbacks across process restart")
+    ids = {f"api_routes:community:{case['operation']}" for case in cases.values()}
+    if len(ids) != 22 or not ids <= routes.keys():
+        raise ValueError("Stage Q&A replay contains an operation outside the pinned inventory")
+    same_ids("Stage Q&A coverage links", ids, (
+        identity for identity, row in entries.items() if evidence in row["evidence"]
+    ))
+    coverage = report["coverage"]
+    require_fields("Stage Q&A coverage counts", coverage, {
+        "linked_operations": sorted(ids), "initial_contract_only_total": 174, "remaining_contract_only_total": 167,
+    })
+    newly_qualified = set(coverage["previously_contract_only"])
+    if len(newly_qualified) != 7 or not newly_qualified <= ids:
+        raise ValueError("Stage Q&A has incomplete bindings to the previously contract-only routes")
+    editions = ("tagged", "lite")
+    same_ids("Stage Q&A observed editions", editions, report["artifact_inputs"])
+    same_ids("Stage Q&A policy editions", editions, report["r02_observed"])
+    stages = ("ideations", "refinements", "specs")
+    for edition in editions:
+        tagged = edition == "tagged"
+        expected = {
+            "status": 403 if tagged else 200, "stored_legacy_flag": False,
+            "error_reason": "self_answering_not_allowed" if tagged else None,
+            "recorded_answer": None if tagged else "Same author and responder.", "same_author": not tagged,
+        }
+        require_fields(f"Stage Q&A R02 outcomes in {edition}", report["r02_observed"][edition], {
+            stage: expected for stage in stages
+        })
+        if verify_artifacts:
+            artifacts = report["artifact_inputs"][edition]
+            raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+            generated_ids = json.loads(verify_file(root, artifacts["ids"]).read_bytes())
+            initial = json.loads(verify_file(root, artifacts["initial_title_observation"]).read_bytes())
+            if initial["ideations.title.patch"] != raw["ideations.title.patch"]:
+                raise ValueError("Stage Q&A title change does not match the saved edit")
+            if stage_rest_cases({key: value for key, value in raw.items() if not key.endswith(".policy_answer")},
+                                generated_ids) != cases:
+                raise ValueError(f"Stage Q&A response fingerprints differ in {edition}")
+            if any(raw[name] != raw[name.removesuffix(".restart")] for name in restarts):
+                raise ValueError(f"Stage Q&A response changed after restart in {edition}")
+            flag = raw["disable_self_answering"]["body"]["settings"]["allow_agent_self_answering"]
+            for stage in stages:
+                action = raw[f"{stage}.policy_answer"]
+                stored, = raw[f"{stage}.policy_read"]["body"]
+                question = raw[f"{stage}.policy_question"]["body"]
+                require_fields(f"{edition} {stage} R02 replay", {
+                    "status": action["status"], "stored_legacy_flag": flag,
+                    "error_reason": action["body"].get("detail", {}).get("reason"),
+                    "recorded_answer": stored["answer"], "same_author": stored["answered_by"] == question["asked_by"],
+                }, expected)
+    tests = report["source_tests"]
+    if verify_artifacts:
+        for item in (report["runner"], report["launcher"], report["lite_wheel"], *report["tagged_wheels"].values(),
+                     tests["log"]):
+            verify_file(root, item)
+        results = observe_junit(verify_file(root, tests["junit"]))
+        if (len(results) != tests["passed"] or any(outcome != ["passed"] for outcome in results.values())
+                or verify_file(root, tests["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+            raise ValueError("Stage Q&A source regression outcomes do not match the result")
+    return {"operations": len(ids), "matched_cases": len(cases), "authorized_r02_cases": len(stages),
+            "restart_reads_per_edition": len(restarts), "source_passes": tests["passed"]}
 
 
 def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bool = False) -> dict:
@@ -2528,6 +2606,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    stage_qa_mutation = verify_stage_qa_mutation(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     board_stage_pagination = verify_board_stage_pagination(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2553,6 +2632,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
+            "rest_stage_qa_mutation_history": stage_qa_mutation,
             "rest_board_stage_pagination": board_stage_pagination,
             "kg_worker_recovery": kg_worker_recovery,
             "kg_health_parity": kg_health_parity,

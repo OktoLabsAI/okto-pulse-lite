@@ -6939,3 +6939,20 @@ The fixtures lived in separate temporary SQLite homes. The REST
 inventory now has 174 native operations with only contract evidence,
 down from 182 before this replay. A03 and A92 remain open.
 [Paired Board pagination and lookup replay](inventory/r5-board-stage-pagination-replay.json).
+
+### Stage Q&A writes, deletion and revision history
+
+The installed Lite and the pinned pair matched in 71 cases across 22
+native operations. Choice and text replies were recorded on the correct
+subject. An invalid option returned HTTP 422. Writes using a different
+parent returned HTTP 404 and preserved the actual record. Successful
+deletion removed the selected question or Knowledge entry while its
+sibling survived. Changed Ideation and Refinement titles appeared in
+versioned history. Both editions repeated 17 readbacks after restart.
+
+With the stored legacy switch set to false, the pinned pair returned
+HTTP 403 for a same-author reply on each of the three stages. Lite saved
+all three replies with the author's identity, as required by R02.
+Nine targeted source tests passed. Seven more native operations have
+behavioral evidence, leaving 167 with only a contract comparison.
+[Paired stage mutation and history replay](inventory/r5-stage-qa-mutation-history-replay.json).
