@@ -139,7 +139,7 @@
     },
     "frontend/src/components/board/DesignSystemPanel.tsx": {
       "baseline_blob": "60d4610df284200c9e6ddc9ccc759f75f2213da0",
-      "candidate_blob": "bdeee57771acd23c33451b0bfd4e326f88e0fe5b",
+      "candidate_blob": "ba7a125693c14bc19f06776f1fa63fd3797dae2b",
       "declarations": {
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#Tab::35": "6dc3b41e9bbad9fdae1d3949bf3e401ab7b85ea6393a6f50e44c55d12f74936a",
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a"

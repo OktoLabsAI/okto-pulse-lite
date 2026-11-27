@@ -6843,3 +6843,25 @@ members removed and all 80 embedded frontend members byte-identical.
 The pinned-file comparison found no new unreviewed source deltas.
 All 42 focused Python cases passed.
 [Installed comparison and test results](inventory/r5-code-evidence-remediation-verification.json).
+
+### Design System dialog and form focus
+
+At 1,440 and 390 pixels, the preceding package lost focus when the
+Design System panel opened, when Tab crossed its boundary, and when
+the panel closed. The corrected dialog announces its name, puts focus
+on Close, wraps Tab in both directions, and returns focus to the Header
+menu on Escape.
+
+The Global Catalog and Board Design System views retain their
+keyboard-operated creation and edit forms. Each form names its fields
+and focuses Title on opening. Cancel returns focus to the action that
+opened the form. Both empty creation buttons remained disabled.
+
+The installed paired replay emitted zero writes. Four native REST
+reads per test home confirmed unchanged catalog and Board records.
+All 73 focused frontend tests passed. The installed wheels served
+79 frontend files each, matched all 463 OpenAPI operations and
+retained the same 1,409 members outside the frontend and package
+RECORD. The pinned comparison verified all 27 diagram modules in the
+corrected package. A62 remains partial for the remaining flows.
+[Installed keyboard and package verification](inventory/r5-design-system-keyboard-verification.json).

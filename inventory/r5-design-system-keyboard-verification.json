@@ -1,0 +1,337 @@
+{
+  "scope": "The installed Design System panel and four global or Board form paths, navigated with keyboard at two viewports. The two local test homes are disposable and are read back after the replay.",
+  "source_commit": "fc2019d47afb6168d2979fe815d47cdba4e04315",
+  "preceding_product_commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+  "source_git_blobs": {
+    "frontend/src/components/board/DesignSystemPanel.tsx": "ba7a125693c14bc19f06776f1fa63fd3797dae2b",
+    "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx": "12d13fd6f2e54aa1afeb94736a6de40be92679a9",
+    "frontend/src/components/layout/Header.tsx": "5fc91e7674c186f81a8848ecae36d4a51da682fb"
+  },
+  "browser_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/keyboard.js",
+    "sha256": "ba92e78a8bea3779f8cc418e1dcd3314e529acf661b3ab52afbb782e17f9150a"
+  },
+  "serve_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/serve.py",
+    "sha256": "675232094fe2b737a86326b78d0958f3729943bcdc4acbd3c021df92d81af498"
+  },
+  "baseline": {
+    "observations": {
+      "label": "baseline",
+      "report": [
+        {
+          "width": 1440,
+          "height": 900,
+          "namedDialog": false,
+          "initialCloseFocus": false,
+          "reverseWrap": false,
+          "forwardWrap": false,
+          "globalCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "globalEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": false
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "inlineEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": false
+          },
+          "escapeReturnedToMenu": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "namedDialog": false,
+          "initialCloseFocus": false,
+          "reverseWrap": false,
+          "forwardWrap": false,
+          "globalCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "globalEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": false
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": true,
+            "returnedFocus": false
+          },
+          "inlineEdit": {
+            "titleFocused": false,
+            "namedFields": false,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": false
+          },
+          "escapeReturnedToMenu": false
+        }
+      ],
+      "writeRequests": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline-keyboard.log",
+      "sha256": "77c98852e570bf04a054045b1c3b5e91c78846f48f9c2a3af1bf117f7f73188e"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline/readback.json",
+      "sha256": "79728ba9bd57f3fd806b222cbb7b006b9c8a47fd43eb8783ba05aa54cb431314"
+    },
+    "browser_terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline-keyboard.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "serve_terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/baseline.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "candidate": {
+    "observations": {
+      "label": "candidate",
+      "report": [
+        {
+          "width": 1440,
+          "height": 900,
+          "namedDialog": true,
+          "initialCloseFocus": true,
+          "reverseWrap": true,
+          "forwardWrap": true,
+          "globalCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "globalEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": true
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "inlineEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": true
+          },
+          "escapeReturnedToMenu": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "namedDialog": true,
+          "initialCloseFocus": true,
+          "reverseWrap": true,
+          "forwardWrap": true,
+          "globalCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "globalEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Global",
+            "returnedFocus": true
+          },
+          "boardActivated": true,
+          "inlineCreate": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": true,
+            "returnedFocus": true
+          },
+          "inlineEdit": {
+            "titleFocused": true,
+            "namedFields": true,
+            "disabledEmptySave": false,
+            "originalTitle": "Keyboard Inline",
+            "returnedFocus": true
+          },
+          "escapeReturnedToMenu": true
+        }
+      ],
+      "writeRequests": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate-keyboard.log",
+      "sha256": "274708a48195916f9ecd05dc7ed0151038605bf61c3c0bdbcf9ec27a1d8755b4"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate/readback.json",
+      "sha256": "79728ba9bd57f3fd806b222cbb7b006b9c8a47fd43eb8783ba05aa54cb431314"
+    },
+    "browser_terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate-keyboard.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "serve_terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/candidate.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "wheels": {
+    "baseline": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5"
+    },
+    "candidate": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d"
+    }
+  },
+  "candidate_installed": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1485,
+    "payload_sha256": "0aef5811ce9d43fe9eacf1e138dd34613e7467080967385323af84bf8aa591ba",
+    "wheel_sha256": "59d18bf4f44492effd87debe305fbc6c39186004e7ecdcb5211a9f47d5b7f10d",
+    "installed_member_count": 1489
+  },
+  "checks": {
+    "live-assets": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.log",
+        "sha256": "69950d0fe60e8a53a947fbab326265efbdecf6e42b3f81345062001235488e04"
+      }
+    },
+    "frontend-build": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/frontend-build.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/frontend-build.log",
+        "sha256": "bd2b1028b99f6e005d2ba600754e3061c54f2b1abc9fc65a5a044b130ab1d492"
+      }
+    },
+    "runtime-install": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/runtime-install.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/runtime-install.log",
+        "sha256": "bbdec4246cb4d9b2841f06f2269ac7b5dc2c784404d122ea6a4a420a42b27add"
+      }
+    },
+    "ui-paths": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-paths.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-paths.log",
+        "sha256": "c09d4e8b7ffa007d2643b479f71d47654a8e7668d064b7e7fd41bd931a3197eb"
+      }
+    },
+    "ui-sources": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-sources.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-sources.log",
+        "sha256": "bc3510127fc362f9589c438b4f62cfe10b1771f2b711c503a7cfcd5e119c37ef"
+      }
+    },
+    "diagram-source": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/diagram-source.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/diagram-source.log",
+        "sha256": "4841dc122b49b1776b7835d978f62320376ec1079af1ba6dbd3eac11dca6e1c7"
+      }
+    },
+    "vitest": {
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/vitest.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/vitest.log",
+        "sha256": "6a1e02e1608442bd4f6da311e595b63b2f65c9aa60bf7b2ffc7a65354dbcaed9"
+      }
+    }
+  },
+  "vitest": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/vitest.xml",
+      "sha256": "df7f1ed6641ce13597cd74a05fed419e2ab49ce7e677e8b6b2b5df5435ff81bd"
+    },
+    "passed": 73,
+    "files": 3
+  },
+  "live": {
+    "artifact": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.json",
+      "sha256": "548f1aae84306b8e25d2dbbdfd6d4de8b4cee292e5d45d277949b43a770e1b16"
+    },
+    "script": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/live-assets.py",
+      "sha256": "46a60e70ccc1f84ed2c4bdf99e917c1968f485f3d3def72beca876a42106a812"
+    },
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "openapi_operations": 463,
+    "unchanged_non_frontend_members": 1409,
+    "assets_per_wheel": 79
+  },
+  "ui": {
+    "paths": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-paths.json",
+      "sha256": "82376b7de15ab31c7640b2459269eaa604911657346b20bc3e18be2e25181356"
+    },
+    "declarations": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/ui-sources.json",
+      "sha256": "0bd08812759a8ad1317781d4f229bc6f9608e81665ad34a5c1ded0eb379eacba"
+    },
+    "diagram_source": {
+      "path": "D:/tmp/r5qa-5ff971bc/design-system-focus-72d610d0/diagram-source.json",
+      "sha256": "c613ee6bb85fbe3a0374784655c046d68191c4a7432e8ed373f9fd8fc154bf42"
+    },
+    "diagram_modules": 27
+  }
+}

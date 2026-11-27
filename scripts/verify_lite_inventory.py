@@ -65,7 +65,7 @@ from verify_lite_file_delta import (
     source_evidence_ids,
     source_preservation_scope,
 )
-from verify_lite_frontend_test_qualification import reconcile_case_timeouts
+from verify_lite_frontend_test_qualification import passing_cases, reconcile_case_timeouts
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
@@ -92,6 +92,7 @@ UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
+DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verification.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
@@ -824,6 +825,86 @@ def verify_code_evidence_remediation(root: Path, entries: dict, *, verify_artifa
             raise ValueError("The Code Evidence source tests disagree")
     return {"rest_actions_executed": len(rest_routes), "mcp_tool_count": len(updated["tool_names"]),
             "source_tests": report["source_tests"]["passed"]}
+
+
+def verify_design_system_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / DESIGN_SYSTEM_KEYBOARD_EVIDENCE).read_bytes())
+    source = report["source_commit"]
+    blobs = tree_files(source)
+    paths = report["source_git_blobs"]
+    if any(blobs[path][1] != blob for path, blob in paths.items()):
+        raise ValueError("The Design System source digests differ from the tested Git tree")
+    form_names = ("globalCreate", "inlineCreate", "globalEdit", "inlineEdit")
+    for label in ("baseline", "candidate"):
+        witness = report[label]
+        observed = witness["observations"]
+        fixed = label == "candidate"
+        require_fields(label, observed, {"label": label, "writeRequests": []})
+        if len(observed["report"]) != 2:
+            raise ValueError(f"Expected two Design System viewport observations for {label}")
+        same_ids("Design System viewports", (row["width"] for row in observed["report"]), (1440, 390))
+        for row in observed["report"]:
+            require_fields(label, row, {
+                "namedDialog": fixed, "initialCloseFocus": fixed, "reverseWrap": fixed, "forwardWrap": fixed,
+                "escapeReturnedToMenu": fixed, "boardActivated": True,
+            })
+            for form in form_names:
+                require_fields(form, row[form], {
+                    "titleFocused": fixed, "namedFields": fixed, "returnedFocus": fixed,
+                    "disabledEmptySave": form.endswith("Create"),
+                })
+        if verify_artifacts:
+            log = verify_file(root, witness["log"]).read_text(encoding="utf-8-sig")
+            raw = json.loads(log.split("### Result", 1)[1].split("### Ran Playwright code", 1)[0].strip())
+            readback = json.loads(verify_file(root, witness["readback"]).read_bytes())
+            if raw != observed or readback != {"unchanged": True, "checked_reads": 4}:
+                raise ValueError(f"Design System raw browser or REST evidence differs for {label}")
+            for key in ("browser_terminal", "serve_terminal"):
+                if verify_file(root, witness[key]).read_text(encoding="utf-8-sig").strip() != "0":
+                    raise ValueError(f"Design System process failed for {label}: {key}")
+    expected = {key for key, row in matrix.items()
+                if row["path"] in paths and row["disposition"] == "MODIFY" and "A62" in row["authority"].split("/")}
+    linked = {key for key, entry in entries.items() if DESIGN_SYSTEM_KEYBOARD_EVIDENCE.as_posix() in entry["evidence"]}
+    same_ids("Design System preservation links", linked, expected)
+    live = report["live"]
+    require_fields("Design System live package", report["candidate_installed"], {
+        "wheel_sha256": report["wheels"]["candidate"]["sha256"],
+    })
+    if verify_artifacts:
+        for wheel in report["wheels"].values():
+            verify_file(root, wheel)
+        for key in ("browser_runner", "serve_runner"):
+            verify_file(root, report[key])
+        for label, check in report["checks"].items():
+            verify_file(root, check["log"])
+            if verify_file(root, check["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"The Design System replay failed its {label} check")
+        vitest = report["vitest"]
+        files, cases = passing_cases(verify_file(root, vitest["junit"]))
+        if (len(files), cases.total()) != (vitest["files"], vitest["passed"]):
+            raise ValueError("The Design System test counts differ")
+        raw = json.loads(verify_file(root, live["artifact"]).read_bytes())
+        verify_file(root, live["script"])
+        for label, wheel in report["wheels"].items():
+            require_fields(label, raw[label], {"wheel_sha256": wheel["sha256"],
+                           "openapi_sha256": live["openapi_sha256"], "openapi_operations": live["openapi_operations"]})
+            if len(raw[label]["assets"]) != live["assets_per_wheel"]:
+                raise ValueError(f"Missing installed frontend assets for {label}")
+        require_fields("Unchanged non-frontend content", raw, {
+            "unchanged_non_frontend_members": live["unchanged_non_frontend_members"],
+        })
+        ui = report["ui"]
+        comparison = json.loads(verify_file(root, ui["paths"]).read_bytes())
+        require_fields("Design System pinned UI comparison", comparison, {"candidate_commit": source, "removed_paths": 0})
+        diagrams = json.loads(verify_file(root, ui["diagram_source"]).read_bytes())
+        if len(diagrams["resources"]) != ui["diagram_modules"] or any(
+            module["candidate"]["sha256"] != raw["candidate"]["assets"][module["candidate"]["path"]]["served_sha256"]
+            for module in diagrams["resources"].values()
+        ):
+            raise ValueError("A Design System wheel diagram module is missing or differs")
+        verify_file(root, ui["declarations"])
+    return {"viewports": 2, "form_paths": len(form_names), "linked_surfaces": len(linked),
+            "focused_tests": report["vitest"]["passed"], "served_assets": live["assets_per_wheel"]}
 
 
 def json_pointer(document, pointer: str):
@@ -2056,6 +2137,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_skip = verify_code_evidence_skip_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_remediation = verify_code_evidence_remediation(root, entries, verify_artifacts=verify_replay_artifacts)
+    design_system_keyboard = verify_design_system_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
@@ -2076,6 +2158,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "traceability_policy_restart": traceability_policy,
             "code_evidence_skip_restart": code_evidence_skip,
             "code_evidence_remediation": code_evidence_remediation,
+            "design_system_keyboard": design_system_keyboard,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],
