@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "2020d58077367e4d958bb04debab3d92e858fce2",
+  "candidate_for_test_source_comparison": "932716ef5df35fb5c8e968cc56f916264b76f750",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "ecd73afc82be537a14e26eb3e0b1afb514f3ee4236e810903ceab325b0857308",
+  "results_sha256": "d9ad70c84fa2240654cbd6b316fb68b0f80967f985e7cbe6884ce5a2b6b8fcff",
   "runs": {
     "core": {
       "edition": "core",
@@ -3212,6 +3212,51 @@
           "sha256": "e5a011472bdc0d67e500813e144c4b3041e97d8faca7bab13eb9312be3c0d6dd"
         }
       }
+    },
+    "replay-core-legacy-list-932716ef": {
+      "edition": "core",
+      "source_commit": "932716ef5df35fb5c8e968cc56f916264b76f750",
+      "source_test_files": {
+        "upstream/core/tests/test_mcp_consolidated_list_handlers.py": {
+          "git_blob": "d29f20f38751449d1487dd03342dcb54bef2eeaa",
+          "sha256_lf": "7ea03d69ad278dea135f8137fd928201c9016253ea4e77c030204c8d2a8fe11b"
+        }
+      },
+      "junit_records": 1,
+      "outcomes": {
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/replay-core-legacy-list-932716ef/selection.json",
+          "sha256": "3c89e8772aa16687ce87aca1353c244bf71cef58a94deb9606611a911f42c627"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/replay-core-legacy-list-932716ef/collected.json",
+          "sha256": "09dfe627296f87fed82db553f3f395582661ba00fb224d21a3260a6c9e79b8b1"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/replay-core-legacy-list-932716ef/exit.json",
+          "sha256": "d6e1560211fa3f69a0fceb0b27a9bb731c21cc011d44ee714be7852e61e75217"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/replay-core-legacy-list-932716ef/junit.xml",
+          "sha256": "ff503a85c44c3ef68ef19e3de0c3bebd6bdf83b3772fd8e24c7b5e2b7b00ad5b"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/failure-replay-audit-932716ef/replay-core-legacy-list-932716ef/pytest.log",
+          "sha256": "e7879a537b8ab04124efa09a643c3a3fcefa6a580908de17a94353b5cd99fd87"
+        }
+      }
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
@@ -3857,5 +3902,12 @@
       },
       "verified_installed_members": 1488
     }
+  },
+  "legacy_list_instruction_replay": {
+    "run": "replay-core-legacy-list-932716ef",
+    "id": "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_agent_instructions_do_not_reference_legacy_list_tools",
+    "pytest": "9.1.1",
+    "pytest_asyncio": "1.4.0",
+    "reason": "Recheck the exact selector after the consolidated list test file changed."
   }
 }

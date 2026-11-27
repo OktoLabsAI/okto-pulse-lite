@@ -4918,6 +4918,16 @@ The selection, JUnit and logs are recorded with hashes. A68 remains partial
 and A92 remains pending for qualification of the complete candidate.
 [Current test evidence](inventory/r5-current-historical-failure-replay.json).
 
+The archive was checked against all 18 sets of JUnit results and logs
+and compared with the current Git test blobs. It adds 256 exact passing
+declarations beyond the two retained indexes, with 217 Core and 39
+Community declarations. All three exact archive passes on older test
+files have current-source passes in the retained index, including the
+new replay of the consolidated list instruction test. The comparison
+uses the passing archive classification and exact parameter variants.
+The mixed TS8 verdict remains open.
+[Reconciled evidence](inventory/r5-current-inventory-consistency.json).
+
 ### Mockup Design System gate
 
 The gate matrix now links the Board's Design System mode to the six pinned

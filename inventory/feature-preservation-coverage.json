@@ -145306,7 +145306,8 @@
       "evidence": [
         "inventory/r5-core-relocated-test-qualification.json",
         "inventory/r5-native-bootstrap-budget-verification.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_mcp_consolidated_list_handlers.py#test_consolidated_list_tools_are_registered": {

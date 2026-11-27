@@ -56,6 +56,8 @@ from verify_lite_file_delta import (
     source_evidence_ids,
     source_preservation_scope,
 )
+from verify_lite_standard_followups import verify_file
+from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
 INVENTORY = Path("inventory")
@@ -73,6 +75,7 @@ FRAMEWORK_HTTP_HANDLERS = {
 }
 HIDDEN_APPLICATION_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
 PINNED_ACCEPTANCE_EVIDENCE = INVENTORY / "r5-pinned-acceptance-execution.json"
+HISTORICAL_FAILURE_REPLAY = INVENTORY / "r5-current-historical-failure-replay.json"
 PINNED_ACCEPTANCE_SOURCE_FILES = {"tests/acceptance_v043.py", "tests/task_delivery_scenario_runner.py"}
 PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
 UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
@@ -578,6 +581,107 @@ def current_test_source_evidence(declarations: dict, observations: tuple[dict, .
     }
 
 
+def verify_historical_failure_replay(
+    root: Path, declarations: dict, entries: dict, observations: tuple[dict, ...], *,
+    verify_artifacts: bool = False,
+) -> dict:
+    report = json.loads((root / HISTORICAL_FAILURE_REPLAY).read_bytes())
+    require_fields("Historical failure replay baselines", report, {
+        f"baseline_{edition}": BASELINES[edition][1] for edition in ("core", "community")
+    })
+    if Counter(row["status"] for row in report["declarations"].values()) != report["declaration_counts"]:
+        raise ValueError("Historical failure replay declaration totals disagree")
+    reported_source = tree_files(report["candidate"])
+    current_source = tree_files("HEAD")
+    artifact_refs = [report["selection"]]
+    raw_runs = {}
+    for run_id, run in report["runs"].items():
+        artifact_refs.extend((run["log"], run["junit"]))
+        outcomes = run["outcomes"]
+        if (not outcomes or outcomes.keys() - {"passed", "failure", "error", "skipped"}
+                or min(outcomes.values()) <= 0
+                or run["exit_code"] != int(bool(outcomes.get("failure") or outcomes.get("error")))):
+            raise ValueError(f"Invalid historical replay outcomes for {run_id}")
+        if verify_artifacts:
+            verify_file(root, run["log"])
+            raw_runs[run_id] = observe_junit(verify_file(root, run["junit"]))
+            if Counter(outcome for cases in raw_runs[run_id].values() for outcome in cases) != outcomes:
+                raise ValueError(f"Historical replay JUnit totals disagree for {run_id}")
+    for artifact in artifact_refs:
+        if not artifact["path"] or not re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"]):
+            raise ValueError("Malformed historical failure replay artifact reference")
+    if verify_artifacts:
+        verify_file(root, report["selection"])
+
+    additional = Counter()
+    overlap = Counter()
+    older = []
+    rechecked = []
+    for identity, entry in report["declarations"].items():
+        declaration = declarations[identity]
+        path = retained_test_source(declaration)
+        selector = f"{path}::{declaration['symbol'].replace('.', '::')}"
+        exact_pass = False
+        for record in (*entry["selection"], *entry.get("fixture_replays", ())):
+            run_id, node = record["run"], record["selector"]
+            source_path, separator, _ = node.partition("::")
+            blob = reported_source.get(source_path, (None, None))[1]
+            if not separator or blob is None or blob != record["test_blob"]:
+                raise ValueError(f"Historical replay source disagrees for {node}")
+            module, name = junit_identity(node)
+            variants = record["variants"]
+            tallies = Counter(outcome for _, outcome in variants)
+            if (not variants or len({variant for variant, _ in variants}) != len(variants)
+                    or tallies != record["outcomes"]
+                    or any(count > report["runs"][run_id]["outcomes"].get(outcome, 0)
+                           for outcome, count in tallies.items())):
+                raise ValueError(f"Invalid historical replay variants for {node}")
+            if "[" in name:
+                same_selector = [variant for variant, _ in variants] == [name]
+            else:
+                same_selector = all(variant.partition("[")[0] == name for variant, _ in variants)
+            if not same_selector:
+                raise ValueError(f"Historical replay variants disagree with their selector: {node}")
+            if verify_artifacts:
+                observed = {
+                    variant: outcomes for (owner, variant), outcomes in raw_runs[run_id].items()
+                    if owner == module and (variant == name if "[" in name else variant.partition("[")[0] == name)
+                }
+                if observed != {variant: [outcome] for variant, outcome in variants}:
+                    raise ValueError(f"Historical replay cases disagree for {node} in {run_id}")
+            exact_pass |= node == selector and tallies.keys() == {"passed"}
+
+        if entry["status"] != "passed" or not exact_pass:
+            continue
+        if HISTORICAL_FAILURE_REPLAY.as_posix() not in entries[identity]["evidence"]:
+            raise ValueError(f"Missing historical failure replay evidence link for {identity}")
+        edition = declaration["repository"]
+        current_blob = current_source.get(path, (None, None))[1]
+        current_retained_pass = current_blob is not None and any(
+            row["tested_git_blob"] == current_blob and int(row["passed"])
+            and not any(int(row[outcome]) for outcome in OUTCOMES[1:])
+            for index in observations if (row := index.get(identity)) is not None
+        )
+        if reported_source[path][1] != current_blob:
+            (rechecked if current_retained_pass else older).append(identity)
+        elif current_retained_pass:
+            overlap[edition] += 1
+        else:
+            additional[edition] += 1
+
+    return {
+        "archive": HISTORICAL_FAILURE_REPLAY.as_posix(),
+        "archive_checkout": report["candidate"],
+        "archive_declaration_outcomes": report["declaration_counts"],
+        "archive_runs": len(report["runs"]),
+        "exact_current_test_source_additional": dict(sorted(additional.items())),
+        "exact_current_test_source_already_in_retained_indexes": dict(sorted(overlap.items())),
+        "exact_older_replays_with_current_retained_recheck": sorted(rechecked),
+        "exact_older_replays_without_current_retained_recheck": sorted(older),
+        "scope": "Exact passing selectors with a passing archive classification. Authorized replacements, mixed archive verdicts and changes to application code have separate evidence.",
+    }
+
+
 def verify_pinned_acceptance(root: Path, declarations: dict, entries: dict) -> dict:
     report = json.loads((root / PINNED_ACCEPTANCE_EVIDENCE).read_bytes())
     _, pinned, _ = BASELINES["community"]
@@ -706,7 +810,7 @@ def verify_declaration_results(root: Path, snapshots: dict, matrix: dict, entrie
     }
 
 
-def verify(root: Path) -> dict:
+def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     def document(name: str) -> dict:
         return json.loads((root / INVENTORY / name).read_bytes())
 
@@ -987,6 +1091,10 @@ def verify(root: Path) -> dict:
     current_test_sources = current_test_source_evidence(
         snapshots["test_baseline"], (*observed_pytest, *observed_rechecks),
     )
+    historical_failure_replay = verify_historical_failure_replay(
+        root, snapshots["test_baseline"], entries, (*observed_pytest, *observed_rechecks),
+        verify_artifacts=verify_replay_artifacts,
+    )
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
@@ -1041,6 +1149,7 @@ def verify(root: Path) -> dict:
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
         **({"retained_pytest_rechecks": retained_rechecks} if retained_rechecks else {}),
         "current_pytest_source_evidence": current_test_sources,
+        "historical_failure_replay_source_evidence": historical_failure_replay,
         "pinned_acceptance_methods": pinned_acceptance,
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }
@@ -1049,8 +1158,10 @@ def verify(root: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--verify-replay-artifacts", action="store_true",
+                        help="Recheck the historical failure replay's cited logs and JUnit artifacts.")
     args = parser.parse_args()
-    report = verify(ROOT)
+    report = verify(ROOT, verify_replay_artifacts=args.verify_replay_artifacts)
     if args.output:
         write_json(args.output, report)
     print(f"Verified {report['matrix_rows']} matrix and inventory identities")
