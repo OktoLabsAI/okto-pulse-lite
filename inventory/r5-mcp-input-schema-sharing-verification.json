@@ -1,0 +1,227 @@
+{
+  "scope": "Schema-preserving input definition reuse measured across two authenticated installed MCP catalogs.",
+  "authority": [
+    "M02",
+    "A41",
+    "A42",
+    "A43",
+    "A68",
+    "A92"
+  ],
+  "source_commit": "48a062480dc8b4f6ffa345fe1a45da0bf02bbc1b",
+  "before_commit": "5b4918302ecd85e916b8f6f2f63e6b7e39390f0d",
+  "tokenizer_version": "0.14.0",
+  "tokenizer": "cl100k_base",
+  "before_inputs": {
+    "bytes": 221322,
+    "tokens": 52238,
+    "sha256": "c5a1bab1a16e511df3063b74c8a7c14b2c3a5d4096a856f7f4a2f4b74307e08d"
+  },
+  "after_inputs": {
+    "bytes": 201539,
+    "tokens": 47580,
+    "sha256": "da1f54f097fda77809db86989538accb8f91e20846ee2fc60e46d6e53a3dd5ff"
+  },
+  "output_schemas_identical": 19,
+  "tools": {
+    "pulse_card_save": {
+      "new_local_definitions": [
+        "LiteCardDependencies",
+        "LiteCardKnowledgeSelection",
+        "LiteCardPriority",
+        "LiteCardTitle"
+      ],
+      "before": {
+        "bytes": 17403,
+        "tokens": 4116,
+        "sha256": "a5d06d28900ea7c3598b9193dfee6385bb91c92d3d6b1cefafe15c19e778fd19"
+      },
+      "after": {
+        "bytes": 15363,
+        "tokens": 3640,
+        "sha256": "64411d2ee6e8fa92d2f40b78609ada006b57734567d32359f0b9a5a9d1a5f0d0"
+      },
+      "same_document_when_expanded": true
+    },
+    "pulse_project_save": {
+      "new_local_definitions": [
+        "LiteBoardGatePolicy"
+      ],
+      "before": {
+        "bytes": 15419,
+        "tokens": 3561,
+        "sha256": "0e0b7018ba544163cc76b8a6bbfebf17086797423371383a3b79393d2c331a1e"
+      },
+      "after": {
+        "bytes": 10889,
+        "tokens": 2508,
+        "sha256": "3351c18f7cfa63ebcc5312e1ef1f5891a434891468e820f35d4a5adaa3cc5735"
+      },
+      "same_document_when_expanded": true
+    },
+    "pulse_requirement_save": {
+      "new_local_definitions": [
+        "LiteApiContractPatch",
+        "LiteBusinessRulePatch",
+        "LiteIntegrationRequirementPatch",
+        "LiteObservabilityRequirementPatch",
+        "LiteTextRequirementPatch"
+      ],
+      "before": {
+        "bytes": 21135,
+        "tokens": 4949,
+        "sha256": "eab1d639015d9d1b649999c194ba458d4e046504e765e2e24666545c57a836a1"
+      },
+      "after": {
+        "bytes": 14965,
+        "tokens": 3516,
+        "sha256": "a630c3ba9cfc7f72091d0a74a684852bae9bdaecbdb23303b6bb32d2e2562d2d"
+      },
+      "same_document_when_expanded": true
+    },
+    "pulse_resource_save": {
+      "new_local_definitions": [
+        "LiteAttachmentResourceContentRef",
+        "LiteAttachmentResourceCreatePatch",
+        "LiteAttachmentResourceScope",
+        "LiteDiagramResourceContentRef",
+        "LiteDiagramResourceCreatePatch",
+        "LiteDiagramResourceEditPatch",
+        "LiteDiagramResourceScope",
+        "LiteKnowledgeResourceContentRef",
+        "LiteKnowledgeResourceCreatePatch",
+        "LiteKnowledgeResourceEditPatch",
+        "LiteKnowledgeResourceScope",
+        "LiteMockupResourceContentRef",
+        "LiteMockupResourceCreatePatch",
+        "LiteMockupResourceEditPatch",
+        "LiteMockupResourceScope"
+      ],
+      "before": {
+        "bytes": 26842,
+        "tokens": 6469,
+        "sha256": "7ded5a52b19c9468bc0e8122d4b0c430c067ddea009c8e0703355265e4cfcebb"
+      },
+      "after": {
+        "bytes": 19799,
+        "tokens": 4773,
+        "sha256": "09fa53fbec672b2028b6f93bec343e1c2243c635f5a1042efec7d88fa4c54bc6"
+      },
+      "same_document_when_expanded": true
+    }
+  },
+  "artifacts": {
+    "before": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "276fe121f18eebcd2aab602e66bb0e7f36ed24c22b983283f10a160d6454b107",
+      "wheel_sha256": "57674693aa1c355df3eade71315c150c6003bb379c3c3ed39e6fcb6bc5129900",
+      "installed_member_count": 1488
+    },
+    "after": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "f08dc77f0cdb3f029448e34d88c3e3ab945e7df583ea2928c5de039ce764a78c",
+      "wheel_sha256": "fed9c4ecb951861da2da99ba7776ed99bcffbd8769353d7f0d375b37e763a231",
+      "installed_member_count": 1488
+    },
+    "unchanged_payload_members": 1484
+  },
+  "live": {
+    "before": {
+      "compact_input_schemas": {
+        "bytes": 221322,
+        "tokens": 52238,
+        "sha256": "c5a1bab1a16e511df3063b74c8a7c14b2c3a5d4096a856f7f4a2f4b74307e08d"
+      },
+      "name_description_and_input_catalog": {
+        "bytes": 223657,
+        "tokens": 52685,
+        "sha256": "c391d3afd9e9cbc676c91cc4da71d344326580acf157e964a87b4be2749a58c2"
+      },
+      "initialize_instruction_tokens": 19,
+      "verified_input_and_output_schemas": 38,
+      "live_native_fixtures": [
+        "Project gate policy edit and idempotent replay",
+        "Functional Requirement creation and edit",
+        "Task creation and edit",
+        "Knowledge Resource creation and content reference copy"
+      ],
+      "live_validation_refusals": 4
+    },
+    "after": {
+      "compact_input_schemas": {
+        "bytes": 201539,
+        "tokens": 47580,
+        "sha256": "da1f54f097fda77809db86989538accb8f91e20846ee2fc60e46d6e53a3dd5ff"
+      },
+      "name_description_and_input_catalog": {
+        "bytes": 203874,
+        "tokens": 48027,
+        "sha256": "c4415fed4aff66452d798a921e1a36f7657bb7bbc9ac723ec738ae71cceedf09"
+      },
+      "initialize_instruction_tokens": 19,
+      "verified_input_and_output_schemas": 38,
+      "live_native_fixtures": [
+        "Project gate policy edit and idempotent replay",
+        "Functional Requirement creation and edit",
+        "Task creation and edit",
+        "Knowledge Resource creation and content reference copy"
+      ],
+      "live_validation_refusals": 4
+    },
+    "public_tools": 19,
+    "public_resources": 8
+  },
+  "witnesses": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/live.py",
+      "sha256": "7553ac6b03932f783be62f71fce8db805b07542bb1b057d4f09845d1984bb987"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/verify-sharing.py",
+      "sha256": "0e3e2518f256d91288484f60dd00f452f5e484fc851e55a3bd1d6461d3fb9cc6"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/schema-equivalence.json",
+      "sha256": "3ae2c751cec5672ef8e7054539519425cf2b02ec54be87e2e37e1221d08fded7"
+    }
+  ],
+  "original_user_stores_opened": false,
+  "tests": {
+    "focused_cases_passed": 12,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/pytest.xml",
+      "sha256": "dc2dce06d3f3016c3460f1f2769be0eb7f4f8d097e8bf2154115a6e6aaf421a5"
+    },
+    "files": [
+      "tests.test_lite_card_knowledge_assignment_transport",
+      "tests.test_lite_mcp_cards",
+      "tests.test_lite_mcp_host",
+      "tests.test_lite_mcp_projects",
+      "tests.test_lite_mcp_resources",
+      "tests.test_lite_mcp_spec_children"
+    ],
+    "regeneration": {
+      "contract_files": 40,
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/regeneration.log",
+        "sha256": "ba3608c885b3b2d60e3881024e9b4244960809bf999a5e01d88b3fd863f3b7e7"
+      }
+    },
+    "inventory": {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/inventory-check.json",
+      "sha256": "ea971ae7cc51e79957640ec11ab79260e9cc18af5e5a90ac494c5ce2598a2ab6"
+    },
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/live.log",
+      "sha256": "25c94db7999113e4422666799ffffcbf7b235a006595b2e00ac31e4ca1331be6"
+    }
+  },
+  "aggregate_acceptance": {
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

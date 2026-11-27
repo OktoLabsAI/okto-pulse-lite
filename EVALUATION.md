@@ -72,6 +72,27 @@ The Lite initialize instruction uses 19 tokens. The input schemas occupy
 Resource bodies, model prompt rendering and workflow traffic are outside the
 scope of this recount. [Current catalog evidence](inventory/r5-current-mcp-catalog-evaluation.json).
 
+## Shared definitions on the installed Lite catalog
+
+Local references in the Project, Resource, Requirement and Card save
+inputs remove repeated JSON Schema definitions. The same Draft 2020-12
+definitions, field descriptions and constraints remain available after
+reference expansion. The installed audit exercised valid and invalid MCP
+calls to the four tools using both wheels.
+
+| Metric | Previous Lite | Lite with shared definitions |
+|---|---:|---:|
+| Compact input schema JSON bytes | 221,322 | 201,539 |
+| Compact input schema tokens | 52,238 | 47,580 |
+| Tool name, description and input schema tokens | 52,685 | 48,027 |
+| Public tools / resources | 19 / 8 | 19 / 8 |
+
+The comparison uses authenticated Streamable HTTP, tool-name order,
+compact sorted JSON and `cl100k_base`. The measured catalog is 4,658
+tokens smaller (8.8%). Workflow token use and latency retain
+the Story experiment's earlier measurements.
+[Installed catalog comparison](inventory/r5-mcp-input-schema-sharing-verification.json).
+
 ## Original local Story comparison
 
 Each scenario receives the same synthetic request to locate a Topic, save one

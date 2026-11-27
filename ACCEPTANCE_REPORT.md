@@ -6004,5 +6004,26 @@ All 241 focused Vitest cases and the installed Chromium case passed.
 The wheel served all 79 frontend assets and retained 1,408 byte-identical
 non-frontend members, 19 public MCP tools and eight resources. Both
 disposable databases contained the same misencoded arrow in Ideation
-transition summaries. A62 remains partial and A92 remains pending.
+transition summaries. The pinned Core tag contains the same literal in
+the Story and Ideation history writers. A62 remains partial and A92
+remains pending.
 [Activity heading width verification](inventory/r5-activity-heading-width-verification.json).
+
+### MCP input schema definition reuse
+
+The Project, Resource, Requirement and Card save schemas share local
+definitions across validation branches. Expanding the new references
+reproduces each previous input schema. All 19 output schemas and all 290
+baseline crosswalk entries retain their prior contents.
+
+Both installed wheels returned 19 tools and eight resources and matched
+all 38 published schemas to their own package. The same authenticated MCP
+fixtures verified a Board policy edit and replay, Requirement and Task
+creation and edits, and Knowledge creation and copy by content reference.
+Each wheel rejected four invalid payloads at the schema boundary. All 12
+focused tests passed, and regeneration matched all 40 contract files.
+
+The measured tool names, descriptions and input schemas dropped from
+52,685 to 48,027 tokens (8.8%). The two wheels served separate
+disposable homes. A68 remains partial and A92 remains pending.
+[Installed schema verification](inventory/r5-mcp-input-schema-sharing-verification.json).
