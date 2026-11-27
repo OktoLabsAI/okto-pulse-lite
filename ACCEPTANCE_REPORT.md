@@ -5982,6 +5982,24 @@ frontend suites passed 149 and 42 tests. A16 still covers the remaining
 effective gate decisions, and A92 stays pending for the full functional audit.
 [Policy origin and installed replay](inventory/r5-decomposition-policy-origin-verification.json).
 
+### Installed OpenAPI wire contracts
+
+The installed wheel published all 424 OpenAPI operations from the tagged
+Community snapshot and 39 classified additions. Resolving references
+and comparing requests, responses and security objects yielded 390
+equal contracts and 34 changed contracts. Five existing route entries
+now identify the authorized delta explicitly. Four Board routes inherit
+the Lite defaults for same-agent answering and reviewer separation. The
+lineage response adds `corrects` alongside `precedes` and the other
+baseline relation values.
+
+The installed check exercised Board Settings create, list, read and edit,
+the checklist path converter, and both lineage relations after restart.
+The 110 focused tests passed. The wire census covers the OpenAPI surface.
+Full per-route behavior and cross-surface preservation remain open under
+A02, A03, A04, A68 and A92.
+[Wire comparison and installed REST checks](inventory/r5-current-rest-wire-contracts.json).
+
 ### Guideline enforcement across Ideation evaluations
 
 The installed release replay started two Ideations with equivalent content

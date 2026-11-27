@@ -74,6 +74,7 @@ UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
+INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -206,6 +207,35 @@ def verify_rest_contracts(routes: dict[str, dict], openapi: dict) -> dict:
         "rest_openapi_operations": len(seen),
         "rest_excluded_application_operations": ["POST:" + HIDDEN_APPLICATION_PATH],
     }
+
+
+def verify_installed_wire_contracts(root: Path, routes: dict, matrix: dict, entries: dict) -> dict:
+    report = json.loads((root / INSTALLED_WIRE_CONTRACTS).read_bytes())
+    retained = {f"{row['method']}:{row['openapi_path']}": identity
+                for identity, row in routes.items() if row["include_in_schema"] == "true"}
+    require_fields("Installed OpenAPI coverage", report, {
+        "baseline_commit": BASELINES["community"][1], "retained_operations": retained,
+        "removed_operations": [], "missing_baseline_rows": [],
+        "changed_security_schemes": [], "unclassified_deltas": [],
+    })
+    added = report["added_operations"]
+    changed = report["changed_operations"]
+    same_ids("Installed OpenAPI additions", (identity.removeprefix("api_routes:lite:") for identity in matrix
+                                               if identity.startswith("api_routes:lite:")), added)
+    for prefix, operations in (("lite", added), ("community", changed)):
+        for operation, observation in operations.items():
+            identity = retained[operation] if prefix == "community" else f"api_routes:lite:{operation}"
+            require_fields(operation, observation, {"matrix_id": identity, "disposition": "MODIFY",
+                                                     "authority": matrix[identity]["authority"]})
+            require_fields(operation, matrix[identity], {"disposition": "MODIFY"})
+    expected_links = set(retained.values()) | {item["matrix_id"] for item in added.values()}
+    links = {identity for identity, row in entries.items() if identity.startswith("api_routes:")
+             and INSTALLED_WIRE_CONTRACTS.as_posix() in row["evidence"]}
+    same_ids("Installed OpenAPI evidence links", expected_links, links)
+    expected = {"baseline": len(retained), "candidate": len(expected_links), "retained": len(retained),
+                "wire_equal": len(retained) - len(changed), "wire_changed": len(changed)}
+    require_fields("Installed OpenAPI counts", report["counts"], expected)
+    return expected
 
 
 def verify_framework_http_replay(root: Path, entries: dict) -> int:
@@ -876,6 +906,7 @@ def verify(root: Path) -> dict:
     ui_declaration_sources = verify_ui_declaration_sources(root, ui, entries)
     ui_absence_reviews = verify_ui_absence_reviews(root, matrix, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
+    installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
@@ -889,6 +920,7 @@ def verify(root: Path) -> dict:
             "rest_framework_registrations": sorted(framework_routes),
             "rest_framework_http_replays": framework_http_replay,
             **rest_contracts,
+            "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),

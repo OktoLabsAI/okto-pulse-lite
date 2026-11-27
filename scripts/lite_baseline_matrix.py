@@ -1495,6 +1495,10 @@ LITE_FILE_DELTAS = {
         "", "M01/A02/A03/A04/A68/A92",
         "Measure source module membership, rendered exports and final asset hashes in the Vite production bundle.",
     ),
+    "scripts/compare_lite_rest_contracts.py": (
+        "compare", "M01/A02/A03/A04/A68/A92",
+        "Compare dereferenced wire contracts from the tagged and installed OpenAPI documents against the route matrix.",
+    ),
     "scripts/run_lite_pinned_acceptance.py": (
         "main, ScenarioRuns", "M01/A03/A68/A92",
         "Run the pinned acceptance selectors against the monorepo and retain per-scenario test reports.",
@@ -5179,6 +5183,20 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    **dict.fromkeys((
+        "api_routes:community:GET:/api/v1/boards",
+        "api_routes:community:GET:/api/v1/boards/{board_id}",
+        "api_routes:community:PATCH:/api/v1/boards/{board_id}",
+        "api_routes:community:POST:/api/v1/boards",
+    ), (
+        "M03/M08/R02/K06/A15",
+        "Apply the Lite defaults for same-agent answering and advisory reviewer separation. Preserve typed Board Settings, "
+        "explicit stored values and existing list, read and write contracts.",
+    )),
+    "api_routes:community:GET:/api/v1/boards/{board_id}/lineage": (
+        "M07/K03/A10/A55",
+        "Add the explicitly saved corrects relation to lineage. Preserve precedes, the existing relation types and the response envelope.",
+    ),
     **{
         f"api_routes:community:{operation}": EVIDENCE_ERROR_REST_DELTA
         for operation in (
