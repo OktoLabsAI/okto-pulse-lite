@@ -751,6 +751,19 @@ direct writes on the source entities. The Card copy operations use the native
 propagation rules, with the copied diagram payload available through REST.
 [Transport evidence](../inventory/r5-architecture-resource-transport.json).
 
+### Layout of the imported canvas
+
+The tagged `ArchitectureTab.tsx` always allocated 260 px and 320 px to the
+side panels. In a 390 px viewport the Spec dialog clipped the fullscreen
+button. The Lite workspace uses one column below 640 px of available width,
+two below 940 px, and the original three columns at wider sizes.
+
+The legacy fullscreen wrapper in `ArchitectureDiagramEditor.tsx` inherited
+the embedded canvas dimensions. The fullscreen layout now sizes it from
+the existing 16 px insets. The native Excalidraw import returned the same
+payload in each installation and remained stable through the browser read.
+[Tagged and installed verification](../inventory/r5-architecture-legacy-pair-verification.json).
+
 ## Design System editor
 
 `DesignSystemPanel.tsx` displays a mixed payload as editable structured JSON.

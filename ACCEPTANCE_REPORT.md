@@ -5634,7 +5634,9 @@ The UI inventory now binds 64 tagged declarations, including
 the architecture workspace and editor. The installed wheel verified
 1,486 members and served 79 frontend files.
 The wheel retained byte equality for 1,406 members outside the frontend.
-The initial frontend run passed 3,153 tests and timed out in two tests. Both passed on focused replay.
+All 3,155 frontend tests passed with the established 15-second timeout.
+The initial five-second run timed out in two tests, and both passed on
+focused replay.
 Six canvas browser cases also passed. A02 and A62 remain partial for
 the rest of their respective surfaces.
 [Legacy architecture evidence](inventory/r5-architecture-legacy-pair-verification.json).

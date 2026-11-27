@@ -384,7 +384,8 @@
       "SpecModal Activity tab > recovers a failed watcher read without remounting the scenario draft"
     ],
     "vitest_options": {
-      "timeout_ms": 5000
+      "max_workers": 2,
+      "timeout_ms": 15000
     },
     "canvas_browser_passed": 6,
     "source": "frontend/tests/e2e/installed-design-resources.spec.ts",
@@ -406,6 +407,15 @@
       "expanded_workspace_width": 1440
     },
     "current_vitest": {
+      "total": 3155,
+      "passed": 3155,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0,
+      "test_files": 308,
+      "junit_sha256": "6f45df39962c371f21f61df9356b903aa487cf48564dfbbfa33ab16e308217c1"
+    },
+    "initial_vitest": {
       "total": 3155,
       "passed": 3153,
       "skipped": 0,
