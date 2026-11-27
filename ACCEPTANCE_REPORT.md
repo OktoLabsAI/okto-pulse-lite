@@ -5582,9 +5582,13 @@ on a disposable copy. The browser record supplies the JUnit and terminal
 logs for each group. The wider preservation audit remains open.
 [Browser declarations and execution evidence](inventory/r5-pinned-browser-declarations.json).
 
-The consistency verifier also checked all 30,612 matrix identities and
-matched 830 PNG captures to the UI report. The verifier checks evidence
-links and artifact integrity for the inventory.
+The current consistency verifier checked all 30,616 matrix identities and
+matched 844 PNG captures to the UI report. It independently replays the
+matrix and checks the classifications in all 433 REST registrations and
+3,762 UI declarations. The UI inventory now carries the approved
+justifications for 232 modified declarations. The old export failed the
+new check at the first mismatched declaration. Regeneration preserved every
+source path, symbol, API reference and baseline capture binding.
 [Current inventory consistency](inventory/r5-current-inventory-consistency.json).
 
 ### Board settings and gate decisions on the current wheel

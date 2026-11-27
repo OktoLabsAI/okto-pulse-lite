@@ -37,6 +37,7 @@ from lite_baseline_matrix import (
     TRACEABILITY_PHASE_INVENTORY_EVIDENCE,
     build_matrix,
     pinned_planning_components,
+    ui_inventory_classification,
 )
 from lite_relational_domain_inventory import verify_relational_domain
 from lite_operational_gate_inventory import (
@@ -821,6 +822,11 @@ def verify(root: Path) -> dict:
         require_fields(f"REST inventory classification for {identity}", route, {
             "disposition": matrix[identity]["disposition"],
         })
+    for identity, component in ui.items():
+        require_fields(
+            f"UI inventory classification for {identity}", component,
+            ui_inventory_classification(matrix[identity]),
+        )
 
     for table, symbol_field in ((source, "symbol"), (routes, "handler"), (tools, "handler"),
                                (ui, "symbol"), (resources, "symbol"), (addendum, "baseline_symbol")):
@@ -938,6 +944,7 @@ def verify(root: Path) -> dict:
         "change_matrix_replay": {
             "classifications_verified": len(replayed),
             "rest_inventory_classifications_verified": len(routes),
+            "ui_inventory_classifications_verified": len(ui),
         },
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),

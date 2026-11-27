@@ -6111,7 +6111,7 @@ def build_matrix(
     groups = (
         (routes, "community", lambda row: "KEEP", lambda row: "DEFAULT KEEP",
          "Preserve the HTTP operation and its original consumers."),
-        (read_csv(inventory / "ui_components.csv"), "community", lambda row: row["disposition"],
+        (read_csv(inventory / "ui_components.csv"), "community", lambda row: "KEEP",
          lambda row: "DEFAULT KEEP", "Preserve the Community UI surface."),
         (tools, "core", lambda row: "REMOVE" if row["destination"] == "FORMAL_REMOVAL" else "MODIFY",
          lambda row: row["authority"], "Apply the approved change to MCP exposure."),
@@ -6214,13 +6214,31 @@ def build_matrix(
     return sorted(matrix, key=lambda row: row["id"])
 
 
+def ui_inventory_classification(entry: dict) -> dict[str, str]:
+    return {
+        "disposition": entry["disposition"],
+        "justification": "DEFAULT KEEP" if entry["disposition"] == "KEEP" else entry["justification"],
+    }
+
+
+def write_ui_classifications(path: Path, matrix: dict[str, dict]) -> None:
+    components = read_csv(path)
+    fields = list(components[0])
+    for component in components:
+        component.update(ui_inventory_classification(matrix[component["id"]]))
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        stream.write(",".join(fields) + "\n")
+        csv.DictWriter(stream, fields, lineterminator="\n", quoting=csv.QUOTE_ALL).writerows(components)
+
+
 def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict]) -> None:
     order = build_matrix(INVENTORY, routes, tools, settings, resources)
     write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(order[0]), order)
-    dispositions = {row["id"]: row["disposition"] for row in order}
+    matrix = {row["id"]: row for row in order}
     for route in routes:
-        route["disposition"] = dispositions[route["id"]]
+        route["disposition"] = matrix[route["id"]]["disposition"]
     write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
+    write_ui_classifications(INVENTORY / "ui_components.csv", matrix)
 
     coverage_path = INVENTORY / "feature-preservation-coverage.json"
     recorded = read_json(coverage_path)["surfaces"] if coverage_path.is_file() else {}

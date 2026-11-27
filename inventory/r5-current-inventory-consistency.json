@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "8ef58934d06e97f5d73b8763c692fb2821ec1115d66398fce559c3c423b55750",
+  "matrix_sha256": "8d6311ed533e07f90e66c34e18bcebca845151cb6778186e6db2b2e031ee066d",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -30,6 +30,22 @@
     "rest_excluded_application_operations": [
       "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
     ],
+    "installed_rest_wire_contracts": {
+      "baseline": 424,
+      "candidate": 463,
+      "retained": 424,
+      "wire_equal": 390,
+      "wire_changed": 34
+    },
+    "rest_handler_bindings": {
+      "registrations": 425,
+      "source_modules": 46,
+      "local_helpers": 176,
+      "decorator": 410,
+      "factory": 15,
+      "registrations_with_inline_http_exception_statuses": 221,
+      "registrations_with_project_calls": 421
+    },
     "mcp_tools": 290,
     "mcp_resources": 54,
     "ui_declarations": 3762,
@@ -43,10 +59,10 @@
       "added": 6,
       "total": 84
     },
-    "ui_baseline_capture_bindings": 62,
-    "ui_baseline_capture_files": 42,
-    "ui_report_links": 124,
-    "ui_report_screenshots": 830,
+    "ui_baseline_capture_bindings": 64,
+    "ui_baseline_capture_files": 44,
+    "ui_report_links": 128,
+    "ui_report_screenshots": 844,
     "relational_models": 168,
     "relational_tables": 168,
     "relational_columns": 2250,
@@ -54,50 +70,51 @@
     "relational_relationships": 87,
     "relational_sqlite_objects": 1043,
     "addendum_rows": 15,
-    "lite_additions": 108
+    "lite_additions": 112
   },
-  "matrix_rows": 30612,
+  "matrix_rows": 30616,
   "change_matrix_replay": {
-    "classifications_verified": 30612,
-    "rest_inventory_classifications_verified": 433
+    "classifications_verified": 30616,
+    "rest_inventory_classifications_verified": 433,
+    "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 26154,
-    "MODIFY": 4455,
+    "KEEP": 26070,
+    "MODIFY": 4543,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 26154,
-    "MODIFY": 4455,
+    "KEEP": 26070,
+    "MODIFY": 4543,
     "REMOVE": 3
   },
   "pinned_source_results": {
     "qualified_files_by_kind": {
-      "identical": 2195,
-      "recorded_namespace_rewrite": 2375
+      "identical": 2178,
+      "recorded_namespace_rewrite": 2363
     },
     "linked_surfaces_by_inventory": {
-      "ui_components": 2631,
-      "domain": 1765,
-      "files": 4570,
-      "gate_candidates": 717,
+      "files": 4541,
+      "ui_components": 2544,
+      "domain": 1763,
       "resource_candidates": 316,
-      "architecture": 1041
+      "architecture": 1035,
+      "gate_candidates": 687
     }
   },
   "pinned_declaration_results": {
     "outcomes": {
-      "unchanged_declaration": 1193,
-      "changed_declaration": 84,
+      "unchanged_declaration": 1218,
+      "changed_declaration": 91,
       "missing_declaration": 3
     },
-    "linked_declarations": 1193,
+    "linked_declarations": 1218,
     "keep_deltas_requiring_semantic_review": 0
   },
   "pinned_ui_declaration_sources": {
-    "checked_files": 63,
-    "checked_declarations": 920,
-    "checked_modules": 5
+    "checked_files": 74,
+    "checked_declarations": 973,
+    "checked_modules": 13
   },
   "reviewed_ui_declaration_absences": 22,
   "packaged_diagram_resources": {
@@ -107,7 +124,7 @@
       "lite": 79
     }
   },
-  "distinct_evidence_paths": 279,
+  "distinct_evidence_paths": 306,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
