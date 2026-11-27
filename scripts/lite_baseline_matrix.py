@@ -4159,9 +4159,9 @@ FILE_DELTAS = {
     ),
     ("core", "src/okto_pulse/core/application/use_cases/guideline_import_export.py"): ("A1-13", "Reject imports containing metric definitions and preserve local metrics on a same-identity text import."),
     ("core", "src/okto_pulse/core/application/use_cases/policy_governance.py"): (
-        "M02/R08/A1-12/A1-13",
+        "M02/M03/M08/R01/R08/A1-06/A1-12/A1-13",
         "Allow transports to inherit active legacy thresholds and enforce them during adoption. "
-        "Share the deterministic native retirement identity with REST.",
+        "Share the deterministic native retirement identity with REST. Admit scoped semantic assessments in Review for Refinement and Spec.",
     ),
     ("core", "src/okto_pulse/core/mcp/policy_governance_tools.py"): (
         "M01/M02/R08/A1-12", "Use the same deterministic retirement identity helper as REST.",
@@ -5424,8 +5424,11 @@ REVIEWED_SURFACE_DELTAS = {
         "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle",
         "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_lifecycle_plan",
     ), (
-        "M03/M08/R01/A1-06", "Freeze native lint, Checklist and Guidelines validation scope at Spec Review admission with the same edition and version fences.",
+        "M03/M08/R01/A1-06", "Freeze Guidelines scope at Refinement and Spec Review admission. Freeze native lint and Checklist at Spec Review with the same edition and version fences.",
     )),
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#require_policy_assessment_lifecycle": (
+        "M03/M08/R01/A1-06", "Admit version- and edition-fenced semantic guideline assessments on the authorized Refinement and Spec Review paths.",
+    ),
     "domain:core:src/okto_pulse/core/domain/permissions.py#_VALIDATOR_TRANSITION_GRANTS@902": (
         "M03/M08/R01/R04", "Add Review to Validated to the retained Validator profile for the new native validation entry state.",
     ),

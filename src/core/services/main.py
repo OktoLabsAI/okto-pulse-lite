@@ -16735,8 +16735,11 @@ class RefinementService:
             )
             else "admit_validation"
             if (
-                data.status == RefinementStatus.APPROVED
-                and old_status != RefinementStatus.APPROVED
+                (data.status == RefinementStatus.APPROVED and old_status != RefinementStatus.APPROVED)
+                or (
+                    data.status == RefinementStatus.REVIEW
+                    and old_status == RefinementStatus.DRAFT
+                )
             )
             else None
         )

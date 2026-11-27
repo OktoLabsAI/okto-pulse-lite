@@ -1041,3 +1041,11 @@ shared definitions within their own JSON Schema documents. Each document
 still resolves locally. Expanding the new references yields the previous
 schema, including required fields, defaults, descriptions and edit
 constraints.
+
+## Policy Compliance in Review
+
+Refinement freezes its effective guideline bindings when Draft first enters
+Review, using the existing edition-scoped lifecycle record. Refinement and
+Spec accept semantic guideline assessments in Review with the original
+subject, edition, version and binding fences. Both retain assessment
+admission in Approved.

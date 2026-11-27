@@ -2,8 +2,8 @@
   "total_inventory": 30614,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26094,
-    "MODIFY": 4517,
+    "KEEP": 26093,
+    "MODIFY": 4518,
     "REMOVE": 3
   },
   "surfaces": {
@@ -14211,9 +14211,8 @@
       ]
     },
     "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#require_policy_assessment_lifecycle": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "domain:core:src/okto_pulse/core/application/use_cases/semantic_guideline_governance.py#_transition_waiver": {

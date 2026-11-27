@@ -244,14 +244,16 @@ class AssessmentLifecycleTransition:
                 AssessmentSubjectType.REFINEMENT: "approved",
                 AssessmentSubjectType.SPEC: "approved",
             }[self.after.subject.subject_type]
-            spec_review = (
-                self.after.subject.subject_type is AssessmentSubjectType.SPEC
+            review_admission = (
+                self.after.subject.subject_type in {
+                    AssessmentSubjectType.REFINEMENT, AssessmentSubjectType.SPEC,
+                }
                 and self.before.status == "draft"
                 and self.after.status == "review"
             )
             enters_validation = self.after.status == validation_status and self.before.status != validation_status
             valid = (
-                (spec_review or enters_validation)
+                (review_admission or enters_validation)
                 and self.before.subject.subject_version
                 == self.after.subject.subject_version
                 and self.before.subject.subject_edition
