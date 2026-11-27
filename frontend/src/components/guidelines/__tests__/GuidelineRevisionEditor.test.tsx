@@ -190,6 +190,21 @@ describe('GuidelineRevisionEditor', () => {
     expect(policyApiMock.createGuidelineRevision).not.toHaveBeenCalled();
   });
 
+  it('refuses an unsupported wire target without offering conversion or writing', async () => {
+    const invalid = { ...metric, target_entity_types: ['sprint'] } as unknown as GuidelineMetric;
+    renderEditor(revision([invalid]));
+
+    await screen.findByTestId('semantic-metrics-readonly');
+    expect(screen.queryAllByText('sprint').length).toBeGreaterThan(0);
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'New title' } });
+    const save = screen.getByTestId('create-guideline-revision');
+    expect(save).toBeDisabled();
+    expect(screen.getByRole('alert')).toHaveTextContent('Metric entity type is unsupported.');
+    expect(screen.queryByRole('button', { name: /historical Sprint/i })).not.toBeInTheDocument();
+    fireEvent.click(save);
+    expect(policyApiMock.createGuidelineRevision).not.toHaveBeenCalled();
+  });
+
   it('keeps edits and the idempotency key on retry, but changes the key for a new payload', async () => {
     policyApiMock.createGuidelineRevision.mockRejectedValue(new Error('Connection lost'));
     renderEditor();

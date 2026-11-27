@@ -87,6 +87,10 @@ const POLICY_TARGET_LABELS: Readonly<Record<PolicyEntityType, string>> = {
   test_scenario: 'Test scenario',
 };
 
+function isSupportedMetricTarget(target: string): target is PolicyEntityType {
+  return Object.prototype.hasOwnProperty.call(POLICY_TARGET_LABELS, target);
+}
+
 function SystemConfidenceCard() {
   return (
     <article
@@ -157,7 +161,9 @@ function LegacyMetricCard({ metric }: { metric: GuidelineMetric }) {
         </div>
         <div>
           <dt className="font-semibold">Evaluated entities</dt>
-          <dd>{metric.target_entity_types.map((target) => POLICY_TARGET_LABELS[target] ?? target).join(', ')}</dd>
+          <dd>{metric.target_entity_types.map((target) => (
+            isSupportedMetricTarget(target) ? POLICY_TARGET_LABELS[target] : target
+          )).join(', ')}</dd>
         </div>
         <div>
           <dt className="font-semibold">Default passing threshold</dt>
@@ -497,17 +503,18 @@ export function GuidelineRevisionEditor({
     return changes;
   }, [content, latest, title]);
 
+  const hasUnsupportedMetricTarget = latest?.metrics.some((metric) => (
+    metric.target_entity_types.some((target) => !isSupportedMetricTarget(target))
+  ));
+  const canSaveRevision = !busy
+    && canCreateRevision
+    && currentHeadRevision !== null
+    && changeSummary.length > 0
+    && Boolean(title.trim() && content.trim())
+    && !hasUnsupportedMetricTarget;
+
   const saveRevision = async () => {
-    if (
-      !latest
-      || currentHeadRevision === null
-      || !canCreateRevision
-      || !title.trim()
-      || !content.trim()
-      || changeSummary.length === 0
-    ) {
-      return;
-    }
+    if (!latest || !canSaveRevision) return;
 
     setSaving(true);
     setMutationError(null);
@@ -1019,6 +1026,14 @@ export function GuidelineRevisionEditor({
                       No changes from v{latest.semantic_version}.
                     </p>
                   )}
+                  {hasUnsupportedMetricTarget && (
+                    <div
+                      role="alert"
+                      className="mt-3 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-200"
+                    >
+                      Metric entity type is unsupported.
+                    </div>
+                  )}
                   {mutationError && (
                     <div
                       role="alert"
@@ -1039,14 +1054,7 @@ export function GuidelineRevisionEditor({
                     <button
                       type="button"
                       data-testid="create-guideline-revision"
-                      disabled={
-                        busy
-                        || !canCreateRevision
-                        || currentHeadRevision === null
-                        || changeSummary.length === 0
-                        || !title.trim()
-                        || !content.trim()
-                      }
+                      disabled={!canSaveRevision}
                       onClick={() => void saveRevision()}
                       className="btn btn-primary disabled:cursor-not-allowed disabled:opacity-50"
                     >
