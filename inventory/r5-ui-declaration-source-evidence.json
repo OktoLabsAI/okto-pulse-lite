@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 80,
-  "checked_declarations": 991,
+  "checked_files": 83,
+  "checked_declarations": 994,
   "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -358,6 +358,13 @@
         "ui_components:community:frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx#NestedHelpHarness::8": "dfbe2df37955a711d195a5382ff6ed0e4198eb0bfc6b441e26b99a747733064c"
       }
     },
+    "frontend/src/components/ideations/CreateIdeationModal.tsx": {
+      "baseline_blob": "2ab3b667f3f2472dabac9d6bba50714b840de66b",
+      "candidate_blob": "146c088a62363a070585dc5942cc6b93e37b7c50",
+      "declarations": {
+        "ui_components:community:frontend/src/components/ideations/CreateIdeationModal.tsx#CreateIdeationModalProps::12": "24ec44944d71ecb705f24159cd87f84e528cc2193db4a8c331594a71b65557f8"
+      }
+    },
     "frontend/src/components/ideations/IdeationModal.tsx": {
       "baseline_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
       "candidate_blob": "a5e7341e2211c4c4153bd883a8edc4f0745eafa9",
@@ -617,6 +624,13 @@
         "ui_components:community:frontend/src/components/quality/QualityPanel.tsx#RequirementLintAdvisoryNotice::929": "e2cdcee291bf6025f05312a99c933792c1a11d0ffc397e2960fca8d83d2b7581"
       }
     },
+    "frontend/src/components/refinements/CreateRefinementModal.tsx": {
+      "baseline_blob": "cded1986bd5a75666bb22ca8c1e0d144a164bd34",
+      "candidate_blob": "4dbb42687ffcdcdd4f9ceac5f10d91a6c8b7a3e5",
+      "declarations": {
+        "ui_components:community:frontend/src/components/refinements/CreateRefinementModal.tsx#CreateRefinementModalProps::12": "1b2cb03c298470ff535423049a22114720aa5ede8e24da331ff1ed5abda7c328"
+      }
+    },
     "frontend/src/components/refinements/RefinementModal.tsx": {
       "baseline_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
       "candidate_blob": "d7a0653bfb0caed1493f4407fb5d07d175c37fdd",
@@ -708,6 +722,13 @@
       "module": {
         "id": "ui_components:community:frontend/src/components/specs/ContractsTab.tsx#<module>::1",
         "digest": "2edc34aecc5e06d0c5fb7d9109b85fdeaa4934bb4ae843eb03475f3a30367e38"
+      }
+    },
+    "frontend/src/components/specs/CreateSpecModal.tsx": {
+      "baseline_blob": "9ca2709099785a3645e99fefe8b9fe7e1fe52b35",
+      "candidate_blob": "3879f4b384d7bb397ce00c2ab0b0946dff25dd16",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/CreateSpecModal.tsx#CreateSpecModalProps::12": "741d67c8282c773f978856bc9a2bd192b95f1c72c485ef247e5be9b86bb75159"
       }
     },
     "frontend/src/components/specs/DecisionsTab.tsx": {

@@ -991,3 +991,10 @@ retrying a transient graph activation error. In the installed Chromium
 replay the corrected wheel recovered automatically after the storage window
 reopened and cleared the progress notice.
 [Board graph activation verification](inventory/r5-board-activation-retry-verification.json).
+
+The original New Ideation, New Refinement and New Spec forms expose
+dialog and field names. In desktop and narrow Chromium, they keep
+Tab navigation inside the form and return focus to the launcher after
+Escape. Removing a draft entry in Refinement or Spec returns focus to
+the list input.
+[Stage creation keyboard verification](inventory/r5-stage-creation-keyboard-verification.json).

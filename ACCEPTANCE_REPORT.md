@@ -6749,3 +6749,22 @@ still readable. All three focused source regressions passed. This
 extends A16 with three persisted policy comparisons. The wider gate
 audit remains open.
 [Installed policy decisions and test logs](inventory/r5-board-traceability-mode-verification.json).
+
+### Ideation, Refinement and Spec creation dialogs
+
+The preceding wheel focused Title when the three creation forms opened.
+Tab and Shift+Tab could leave the forms, and Escape lost the opener.
+The corrected installed wheel names each dialog and its existing fields,
+preserves initial Title focus, wraps both Tab directions, and returns
+focus on Escape. Chromium verified all six cases at 1,440 and 390 pixels.
+
+The Refinement decision list and Spec requirement list acquired named
+inputs and actions. Adding a draft item with Enter and then removing
+it returns focus to that list input. The empty Create buttons stayed
+disabled. The browser emitted zero create requests and the installed
+REST readback matched all three stage collections before and after.
+
+All 31 focused frontend tests passed. The wheel served all 79 manifest
+entries and retained the same payload outside the frontend and package
+RECORD. A62 remains partial for the rest of the interface.
+[Installed browser results and matrix bindings](inventory/r5-stage-creation-keyboard-verification.json).
