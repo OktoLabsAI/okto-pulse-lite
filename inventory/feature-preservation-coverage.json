@@ -11566,7 +11566,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-code-evidence-skip-restart-verification.json"
       ]
     },
     "board_setting:skip_cognitive_consolidation": {
@@ -71098,7 +71099,8 @@
       "evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-coverage-override-verification.json",
-        "tests/test_spec_validation_lifecycle_gate.py"
+        "tests/test_spec_validation_lifecycle_gate.py",
+        "inventory/r5-code-evidence-skip-restart-verification.json"
       ]
     },
     "gate_contract:cognitive_readiness": {
@@ -71376,7 +71378,8 @@
       "evidence": [
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-code-evidence-skip-restart-verification.json"
       ]
     },
     "gate_contract:spec_planning_contract_coverage": {

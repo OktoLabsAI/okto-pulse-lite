@@ -96,6 +96,7 @@ INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
+CODE_EVIDENCE_SKIP_RESTART = INVENTORY / "r5-code-evidence-skip-restart-verification.json"
 PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
 DATACLASS_DOMAIN_EVIDENCE = INVENTORY / "r5-dataclass-domain-verification.json"
 WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
@@ -662,6 +663,87 @@ def verify_traceability_policy_restart(root: Path, gates: dict, *, verify_artifa
     )
     return {"effects_after_restart": len(cases), "policy_fields": len(settings),
             "refinement_attestation_effects_after_restart": len(observations), **additional}
+
+
+def verify_code_evidence_skip_restart(root: Path, gates: dict, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / CODE_EVIDENCE_SKIP_RESTART).read_bytes())
+    fixture = report["fixture"]
+    pending = "code_evidence_disposition_required"
+    observations = report["observations"]
+    strict = observations["strict"]
+    same_ids("Code Evidence policy trials", observations, ("strict", "board_override", "spec_override", "strict_restored"))
+    if not report["control_board_unchanged"] or not strict["spec_state"]["source_refinement_snapshot_id"]:
+        raise ValueError("The Code Evidence replay lacks its isolated control or frozen snapshot")
+    for name, outcome in observations.items():
+        board_skip, spec_skip = name == "board_override", name == "spec_override"
+        skipped = board_skip or spec_skip
+        reason = "disabled_by_board_policy" if board_skip else "disabled_by_spec_exception" if spec_skip else pending
+        require_fields(name, outcome, {"board_skip": board_skip, "spec_skip": spec_skip})
+        require_fields(name, outcome["gate"], {
+            "key": "code_evidence", "applicable": True, "reason_codes": [reason],
+            "state": "ready" if skipped else "blocked", "mode": "off" if skipped else "blocking",
+            "native_result": "off" if skipped else "failed",
+        })
+        require_fields(name, outcome["spec_state"], {
+            "status": "draft", "edition": strict["spec_state"]["edition"],
+            "source_refinement_snapshot_id": strict["spec_state"]["source_refinement_snapshot_id"],
+        })
+        require_fields(name, outcome["coverage"], {
+            "total": 1, "linked": 0, "dispositioned": 0, "pending": 1,
+            "pending_ids": [fixture["evidence_id"]], "coverage_pct": 0.0, "skipped": skipped,
+        })
+    if observations["board_override"]["spec_state"] != strict["spec_state"]:
+        raise ValueError("Changing the Board policy mutated the covered Spec")
+
+    transition = report["transition"]
+    require_fields("Spec writer with and without exception", transition, {
+        "spec_id": fixture["spec_id"], "strict_http": 409, "exception_http": 200,
+        "stored_status": "review", "quiescent_after_refusal": True,
+        "coverage_after_review": observations["spec_override"]["coverage"],
+    })
+    require_fields("Strict transition refusal", transition["refusal"], {"code": pending})
+    if (not transition["strict_edge"]["blocked_reason"].startswith(pending + ":")
+            or transition["exception_edge"]["blocked_reason"] is not None):
+        raise ValueError("Transition previews did not distinguish the Code Evidence coverage override")
+    require_fields("Strict transition evidence", transition["refusal"]["details"], {
+        "evidence_pending_ids": [fixture["evidence_id"]],
+        "source_refinement_snapshot_id": strict["spec_state"]["source_refinement_snapshot_id"],
+    })
+    for key in ("board_setting:skip_code_evidence_coverage_global", "gate_contract:spec_planning_code_evidence",
+                "gate_contract:code_traceability_spec_evidence_disposition"):
+        if CODE_EVIDENCE_SKIP_RESTART.as_posix() not in gates[key]["test_evidence"].split("; "):
+            raise ValueError(f"Missing installed Code Evidence replay link for {key}")
+
+    wheel = report["wheel"]
+    latest = json.loads((root / WHEEL_PRESERVATION_EVIDENCE).read_bytes())
+    if report["wheel_source_commit"] != latest["wheel_source_commit"] or wheel["wheel_sha256"] != latest["wheel"]["wheel_sha256"]:
+        raise ValueError("Code Evidence replay did not use the current preservation wheel")
+    runs = report["runs"]
+    same_ids("Code Evidence replay runs", runs, ("policy", "transition", "source", "frontend"))
+    if verify_artifacts:
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        raw = {}
+        for label, run in runs.items():
+            artifacts = {key: verify_file(root, value) for key, value in run.items() if key != "passed"}
+            if artifacts["terminal"].read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"Code Evidence {label} run did not pass")
+            if "observations" in artifacts:
+                raw[label] = json.loads(artifacts["observations"].read_bytes())
+            else:
+                outcomes = observe_junit(artifacts["junit"])
+                expected = {tuple(identity): ["passed"] for identity in run["passed"]}
+                allowed = (["passed"], ["skipped"]) if label == "frontend" else (["passed"],)
+                if (any(outcome not in allowed for outcome in outcomes.values())
+                        or {key: value for key, value in outcomes.items() if value == ["passed"]} != expected):
+                    raise ValueError(f"Code Evidence {label} raw results differ")
+        require_fields("Installed policy raw observations", raw["policy"], {
+            **fixture, "board_untouched": True, "observations": observations,
+            "installed_wheel": {name: value for name, value in wheel.items() if name != "path"},
+        })
+        if raw["transition"] != transition:
+            raise ValueError("Code Evidence raw transition observations differ")
+    return {"planning_observations": len(observations), "transition_trials": 2,
+            "source_tests": len(runs["source"]["passed"]), "frontend_tests": len(runs["frontend"]["passed"])}
 
 
 def json_pointer(document, pointer: str):
@@ -1892,6 +1974,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
+    code_evidence_skip = verify_code_evidence_skip_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
@@ -1910,6 +1993,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_analytics_http_replay": analytics_http_replay,
             "kg_worker_recovery": kg_worker_recovery,
             "traceability_policy_restart": traceability_policy,
+            "code_evidence_skip_restart": code_evidence_skip,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

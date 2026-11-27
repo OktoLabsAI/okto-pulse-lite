@@ -6799,3 +6799,24 @@ browser cases passed, preserved four prior records, and recorded one new
 manual evidence item. The browser also verified keyboard access to six
 Spec sections.
 [Changed Python tests and installed browser results](inventory/r5-current-changed-test-verification.json).
+
+### Pending Code Evidence coverage after restart
+
+An authenticated attestor recorded one Code Evidence item in the
+installed app. Completing the Refinement froze the item, and a new
+Spec inherited it without a link or disposition. REST and public MCP
+reported the same blocking decision.
+
+The saved Board-wide exception and the saved Spec exception each
+disabled the gate after restart. The original item remained pending
+with zero coverage. Restoring strict coverage brought back the same
+blocker. The control Board retained its settings throughout.
+
+REST and public MCP also agreed on the Draft-to-Review transition
+preview. The strict REST write returned HTTP 409 and kept the Spec in
+Draft. The write returned HTTP 200 with the Spec exception and moved it
+to Review with the inherited evidence still pending. The operator
+settings passed 12 targeted Python cases and three frontend cases.
+This adds three matrix bindings to the A16 evidence. The full gate
+audit remains open.
+[Installed policy and transition replay](inventory/r5-code-evidence-skip-restart-verification.json).

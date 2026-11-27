@@ -131,6 +131,7 @@ RELATIONAL_REFERENCE_GATE_EVIDENCE = "inventory/r5-relational-reference-gate-ver
 DECISION_COVERAGE_TRANSPORT_EVIDENCE = "inventory/r5-decision-coverage-transport-verification.json"
 PUBLIC_GATE_METADATA_EVIDENCE = "inventory/r5-public-gate-metadata-verification.json"
 TRACEABILITY_MODE_BOARD_EVIDENCE = "inventory/r5-board-traceability-mode-verification.json"
+CODE_EVIDENCE_SKIP_RESTART = "inventory/r5-code-evidence-skip-restart-verification.json"
 TRACEABILITY_PHASE_INVENTORY_EVIDENCE = "inventory/r5-code-traceability-phase-inventory.json"
 BOARD_QA_POLICY_EVIDENCE = "inventory/r5-board-qa-policy-verification.json"
 EVIDENCE_V2_CURRENTNESS = "inventory/r5-evidence-v2-currentness-verification.json"
@@ -5203,6 +5204,11 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:skip_code_evidence_coverage_global",
         }:
             row["test_evidence"] += f"; {INSTALLED_PLANNING_GATES_EVIDENCE}"
+        if row["id"] in {
+            "board_setting:skip_code_evidence_coverage_global", "gate_contract:spec_planning_code_evidence",
+            "gate_contract:code_traceability_spec_evidence_disposition",
+        }:
+            row["test_evidence"] += f"; {CODE_EVIDENCE_SKIP_RESTART}"
         if row["id"] in {
             "board_setting:require_spec_validation", "gate_contract:spec_validation", "gate_contract:spec_checklist",
         }:

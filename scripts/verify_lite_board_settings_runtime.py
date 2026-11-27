@@ -136,10 +136,15 @@ def serve(python: Path, directory: Path, attempt: int, *, entry_point=("-m", "pu
         try:
             wait_for_api(process, opener, origin, log, 240)
 
-            def call(method: str, path: str, payload=None, *, expect=200):
+            def call(method: str, path: str, payload=None, *, expect=200, headers=None):
                 expected_statuses = (expect,) if isinstance(expect, int) else expect
                 data = None if payload is None else json.dumps(payload).encode("utf-8")
-                request = Request(origin + "/api/v1" + path, data, {"Content-Type": "application/json"}, method=method)
+                request = Request(
+                    origin + "/api/v1" + path,
+                    data,
+                    {"Content-Type": "application/json", **(headers or {})},
+                    method=method,
+                )
                 try:
                     with opener.open(request, timeout=100) as response:
                         assert response.status in expected_statuses, (method, path, response.status, expect)
