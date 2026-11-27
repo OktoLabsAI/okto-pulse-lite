@@ -3205,6 +3205,25 @@ has an authorized M03/R02 replacement for Spec Q&A with the stored allow
 flag. That replacement passed a separate source recheck.
 [Core recheck, superseded observations and replacement](inventory/r5-retained-pytest-rechecks.json).
 
+The remaining Community recheck passed all 105 variants across 38 pinned
+declarations. The first run passed 100 variants and recorded five setup
+errors that required an explicit Grafx wheel. The installed replay supplied
+the wheel pinned by `uv.lock`, verified its hash and the fresh Lite
+installation, and passed all seven selected variants over the installed
+runtime and its release harness. The recovery check verified the 19 public
+MCP tools and their schemas, and the separate resource check verified all
+eight resources against the frozen manifest. The index retains the setup
+errors and all 18 older Community recheck observations.
+
+The two retained Pytest indexes now contain all-passing observations on
+the current test files for 14,373 declarations. One historical-only
+selector has the authorized Spec Q&A replacement described above. Another
+289 declarations lack an all-passing observation in these two indexes and
+100 have no observation here. Other qualification reports have separate
+evidence. A03 and A68 remain partial, and A92 remains pending.
+[Community recheck and installed provenance](inventory/r5-retained-pytest-rechecks.json).
+[Current test-source census](inventory/r5-current-inventory-consistency.json).
+
 Three source rechecks passed all 377 collected cases across 247 previously
 unlinked declarations. They exercised Spec dependencies and coverage, scenario
 lifecycle, checklist and decision persistence, delivery readiness, and native

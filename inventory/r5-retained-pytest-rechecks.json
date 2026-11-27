@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "d73992352b5a998736f3267cb74e5a48da48a51c",
+  "candidate_for_test_source_comparison": "2020d58077367e4d958bb04debab3d92e858fce2",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "fb9857a487fb9e62af03e4f1c2a933025e35e3e328eb2911b69d7889ecc8579c",
+  "results_sha256": "ecd73afc82be537a14e26eb3e0b1afb514f3ee4236e810903ceab325b0857308",
   "runs": {
     "core": {
       "edition": "core",
@@ -3074,6 +3074,144 @@
           "sha256": "c56c42f02cec9387a01173021706d39d4f1f9d5935c2444ad7712a8af2c5987d"
         }
       }
+    },
+    "remaining-community-1-611e1ce2": {
+      "edition": "community",
+      "source_commit": "611e1ce2455b62174f86fa7fde72b206a9f818ec",
+      "source_test_files": {
+        "tests/test_code_traceability_kg_rebuild_e2e.py": {
+          "git_blob": "17b81605f7cb3416667b61ca0f358ac42ea8c7a1",
+          "sha256_lf": "4116047ff5f1090ddf898842b43696b4a08b41f852c37214884a512463473535"
+        },
+        "tests/test_delivery_selection.py": {
+          "git_blob": "383e15f3fb9ae4cb7202b7fafff23dbce24aafdd",
+          "sha256_lf": "dc1570857e4ecf0aa3aac0d7c700eac8b5d47383705f05964be43773737d75f2"
+        },
+        "tests/test_digest_reconciliation_acceptance.py": {
+          "git_blob": "224ddfa710c11327f62285bbd5679afef9e1c073",
+          "sha256_lf": "afcc626c548970198654b981b4a7fd4b2cbfa6ad346a9178fdfcf713839e701d"
+        },
+        "tests/test_global_discovery_recovery_installed_e2e.py": {
+          "git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "sha256_lf": "94dc82b222e98452f53618f4b03a7e07346705f1520e339124b43b5bccd40474"
+        },
+        "tests/test_grafx_composed_store_reads.py": {
+          "git_blob": "a9fa5dc7552ef658be20ca4da595ec3f889358a4",
+          "sha256_lf": "51665642daabf42aee96900264650a60da513497d4ceb3783c1437719d2809a9"
+        },
+        "tests/test_hnd2_credential_surface_gate.py": {
+          "git_blob": "5e35982968fbd0b9681e059a4ca3bb8b832fa9f3",
+          "sha256_lf": "620ae621a0858fb83ea40f06ed9547961c0c2cca38a2a51602e3bdeed0f269fb"
+        },
+        "tests/test_native_target_overlap_projection.py": {
+          "git_blob": "46a782bec9c1aa16ad6cd13a5a693ad3d44f54d6",
+          "sha256_lf": "32ed8e9330b26f6322fd734b3637de74d2b761c0d04c37f6ae33bc550b62529d"
+        },
+        "tests/test_release_artifact_gate.py": {
+          "git_blob": "ccb17b33acb1828f852dd7b086b9ecafbbe2c029",
+          "sha256_lf": "eb4a5f18cfb56a45a38cf82b9c219a6d6350b3a20fe1ff3a5225d00c1f3d9c32"
+        },
+        "tests/test_research_decision_ledger_route.py": {
+          "git_blob": "d0328f1e6d4f2e5f100dd14be246bc117d23e1b9",
+          "sha256_lf": "6351bde3c4476eade635073d0532341f8ef857784c3433c3d617569b48320870"
+        },
+        "tests/test_skm_spec_dependency_persistence.py": {
+          "git_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+          "sha256_lf": "cb75a1b0606d4da19a1160341c482eae138868fd5d7f61dc64eee09b63287fd8"
+        },
+        "tests/test_spec_planning_code_evidence_parity.py": {
+          "git_blob": "f19efa5f2ad04cf17087360f2a33c25f06a20ab7",
+          "sha256_lf": "453948264724050e30a7c655342dd3e4ad7adbd68a07d36f66e94094f8c73f34"
+        },
+        "tests/test_verification_currentness_invalidation.py": {
+          "git_blob": "f27751a8d5f8cf36518b6b806c9a181a11eb88bc",
+          "sha256_lf": "ddb2f17450fc4233a682b6b13e5c04a303a39409c447b49c656d47e77c1ad81d"
+        },
+        "tests/test_verification_issuance_rest_transactions.py": {
+          "git_blob": "0f0c248e4da0ebc75627c58712ec0cbcc706cee6",
+          "sha256_lf": "3efabab86b0005088c6173709ccdfab25b62c66944003624fa3c1a4ac5babd98"
+        }
+      },
+      "junit_records": 105,
+      "outcomes": {
+        "passed": 100,
+        "failures": 0,
+        "errors": 5,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/remaining-community-1-611e1ce2/selection.json",
+          "sha256": "da4eeece4773100d8d89544fc83e1b3dab288014993e46ca9728109070aa273a"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/remaining-community-1-611e1ce2/collected.json",
+          "sha256": "b3ec8b5388dac2fe2b5cbb1dd2003bd644c39ecd7a3b42913117ccb894c0abb1"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/remaining-community-1-611e1ce2/exit.json",
+          "sha256": "9cc3a7ced98aaf27929f86ff6a5ffe94214507e8c2bcd1463b0cc10ba6d6d053"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/remaining-community-1-611e1ce2/junit.xml",
+          "sha256": "8c9a1d15e3b1e16949b046d8da650f1e7ef6331d44420accbb9b0ddaee6f4d03"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/remaining-community-1-611e1ce2/pytest.log",
+          "sha256": "714ee11943d08b1e3ca71987b750944ab8a8cf5e99f1939f3959d3a8dd5e6510"
+        }
+      }
+    },
+    "replay-community-installed-d7399235": {
+      "edition": "community",
+      "source_commit": "d73992352b5a998736f3267cb74e5a48da48a51c",
+      "source_test_files": {
+        "tests/test_global_discovery_recovery_installed_e2e.py": {
+          "git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+          "sha256_lf": "94dc82b222e98452f53618f4b03a7e07346705f1520e339124b43b5bccd40474"
+        }
+      },
+      "junit_records": 7,
+      "outcomes": {
+        "passed": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/replay-community-installed-d7399235/selection.json",
+          "sha256": "1be3f4e291acb35a7e98820d764ed2daa604bff691625a5811903d1ab7e5b0c9"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/replay-community-installed-d7399235/collected.json",
+          "sha256": "4ca02d53353e400c414cd79d6964a0c95e917a241bf62ce01a79b74fa559b252"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/replay-community-installed-d7399235/exit.json",
+          "sha256": "fa592ca66aa03ace433017715ad779261e9f39b7303d44d91d2029e9de5927bc"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/replay-community-installed-d7399235/junit.xml",
+          "sha256": "c120176e28875147269c8e065fede364037ed59a2f126ea70f317bfa9612814f"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/replay-community-installed-d7399235/pytest.log",
+          "sha256": "e5a011472bdc0d67e500813e144c4b3041e97d8faca7bab13eb9312be3c0d6dd"
+        }
+      }
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
@@ -3284,6 +3422,254 @@
         "errors": "0",
         "skipped": "0"
       }
+    },
+    "community-4b5318eb-global-recovery": {
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+        "run_id": "community-4b5318eb-global-recovery",
+        "tested_git_blob": "cbc0d4a67cc682e3679dbea8862af1eecf2ffb6d",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed",
+        "run_id": "community-4b5318eb-global-recovery",
+        "tested_git_blob": "cbc0d4a67cc682e3679dbea8862af1eecf2ffb6d",
+        "same_test_source_at_candidate": "false",
+        "passed": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign",
+        "run_id": "community-4b5318eb-global-recovery",
+        "tested_git_blob": "cbc0d4a67cc682e3679dbea8862af1eecf2ffb6d",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes",
+        "run_id": "community-4b5318eb-global-recovery",
+        "tested_git_blob": "cbc0d4a67cc682e3679dbea8862af1eecf2ffb6d",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+        "run_id": "community-4b5318eb-global-recovery",
+        "tested_git_blob": "cbc0d4a67cc682e3679dbea8862af1eecf2ffb6d",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement",
+        "run_id": "community-4b5318eb-global-recovery",
+        "tested_git_blob": "cbc0d4a67cc682e3679dbea8862af1eecf2ffb6d",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    },
+    "community": {
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_remove_rolls_back_every_sql_effect_after_injected_failure": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_remove_rolls_back_every_sql_effect_after_injected_failure",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_relational_authority_rejects_cross_board_edges_and_spec_reparenting": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_relational_authority_rejects_cross_board_edges_and_spec_reparenting",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incompatible_mutation_receipt_is_refused_without_repair": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incompatible_mutation_receipt_is_refused_without_repair",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "4",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_page_and_batch_are_bounded_and_archived_done_is_a_blocker": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_page_and_batch_are_bounded_and_archived_done_is_a_blocker",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_add_rolls_back_every_sql_effect_after_injected_failure": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_add_rolls_back_every_sql_effect_after_injected_failure",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incoming_lifecycle_guard_keeps_one_bounded_probe_row": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incoming_lifecycle_guard_keeps_one_bounded_probe_row",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_dependency_delete_guards_block_direct_erasure_and_allow_parent_cascades": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_dependency_delete_guards_block_direct_erasure_and_allow_parent_cascades",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_board_lock_serializes_reciprocal_adds_as_one_cycle": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_board_lock_serializes_reciprocal_adds_as_one_cycle",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_page_uses_one_snapshot_across_concurrent_commit": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_page_uses_one_snapshot_across_concurrent_commit",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "2",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_uow_snapshot_starts_before_authorization_read": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_uow_snapshot_starts_before_authorization_read",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_readiness_keeps_exact_blocker_categories_beyond_detail_limit": {
+        "id": "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_readiness_keeps_exact_blocker_categories_beyond_detail_limit",
+        "run_id": "community",
+        "tested_git_blob": "8cad3b6721f081af9eb8a2756dd16cee71fec119",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    },
+    "community-cca665e6-release-catalog-fast-guard": {
+      "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog": {
+        "id": "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog",
+        "run_id": "community-cca665e6-release-catalog-fast-guard",
+        "tested_git_blob": "6d04fd3321c0376c3f8369828a9768f5c3518fd2",
+        "same_test_source_at_candidate": "false",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      }
+    },
+    "remaining-community-1-611e1ce2": {
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+        "run_id": "remaining-community-1-611e1ce2",
+        "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed",
+        "run_id": "remaining-community-1-611e1ce2",
+        "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+        "same_test_source_at_candidate": "true",
+        "passed": "0",
+        "failures": "0",
+        "errors": "2",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign",
+        "run_id": "remaining-community-1-611e1ce2",
+        "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+        "same_test_source_at_candidate": "true",
+        "passed": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes",
+        "run_id": "remaining-community-1-611e1ce2",
+        "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+        "same_test_source_at_candidate": "true",
+        "passed": "0",
+        "failures": "0",
+        "errors": "1",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+        "run_id": "remaining-community-1-611e1ce2",
+        "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+        "same_test_source_at_candidate": "true",
+        "passed": "0",
+        "failures": "0",
+        "errors": "1",
+        "skipped": "0"
+      },
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement": {
+        "id": "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement",
+        "run_id": "remaining-community-1-611e1ce2",
+        "tested_git_blob": "eda63e18f34986df6c4844b8e45d8bf2b0aac6c4",
+        "same_test_source_at_candidate": "true",
+        "passed": "0",
+        "failures": "0",
+        "errors": "1",
+        "skipped": "0"
+      }
     }
   },
   "remaining_core_source_recheck": {
@@ -3394,6 +3780,82 @@
       "junit_sha256": "cf454f0f38d0b60bfbb5359bdabcc0b443988bb00473428c5bbe30a70cf2859d",
       "log_sha256": "800edab169dd3e7ce384a5b1cecabfc95fb515e59b316c360d44c9fbcc3e9eff",
       "result": "passed"
+    }
+  },
+  "remaining_community_source_recheck": {
+    "checkout": "2020d58077367e4d958bb04debab3d92e858fce2",
+    "selection_checkout": "611e1ce2455b62174f86fa7fde72b206a9f818ec",
+    "scope": "Pinned declarations with an all-passing observation on an older test file only. Exact retained selectors expand all parameter variants. The authorized replacement has separate evidence.",
+    "execution": "CPython 3.13 source-checkout tests with the existing Python user site and locked local-cache dependencies. For tests importing the Lite application, the harness exposes the compact reference installation metadata while loading code from the checkout. Installed fixtures have their own setup and verdicts in JUnit.",
+    "local_locked_dependencies": {
+      "authlib": "1.9.1",
+      "filelock": "4.2.4",
+      "mini-racer": "0.14.1"
+    },
+    "added_evidence_links": 38,
+    "rechecked_declarations": 38,
+    "source_files": 13,
+    "historical_observations_preserved": 18,
+    "batch_observations_superseded_by_replay": 6,
+    "selected_original_declarations": 38,
+    "additional_declarations_in_edited_file": [],
+    "initial_failures_replayed": {
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes": "remaining-community-1-611e1ce2",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement": "remaining-community-1-611e1ce2",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http": "remaining-community-1-611e1ce2",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed": "remaining-community-1-611e1ce2"
+    },
+    "replay_scope": {
+      "Community installed recovery": "Qualify the newly built Lite wheel with the explicit Grafx artifact verified against the uv.lock digest. The provenance harness does not export its source import paths to the installed subprocesses."
+    },
+    "by_edition_before": {
+      "community": {
+        "no_all_passing_observation": 40,
+        "no_observation_in_retained_indexes": 81,
+        "passing_observation_at_current_test_blob": 4408,
+        "passing_observation_at_older_test_blob": 38
+      },
+      "core": {
+        "no_all_passing_observation": 249,
+        "no_observation_in_retained_indexes": 19,
+        "passing_observation_at_current_test_blob": 9927,
+        "passing_observation_at_older_test_blob": 1
+      }
+    },
+    "by_edition_after": {
+      "community": {
+        "no_all_passing_observation": 40,
+        "no_observation_in_retained_indexes": 81,
+        "passing_observation_at_current_test_blob": 4446
+      },
+      "core": {
+        "no_all_passing_observation": 249,
+        "no_observation_in_retained_indexes": 19,
+        "passing_observation_at_current_test_blob": 9927,
+        "passing_observation_at_older_test_blob": 1
+      }
+    },
+    "runs": [
+      "remaining-community-1-611e1ce2",
+      "replay-community-installed-d7399235"
+    ],
+    "outcomes": {
+      "passed": 105,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "nonpassing_declarations": {},
+    "installed_release": {
+      "lite_wheel": "okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "lite_wheel_sha256": "22eceb85a2333a35080aab58d8e04fd8df2c1f11d4e06668d56d5056c935f5e8",
+      "grafx_wheel": "okto_grafx-0.0.8-py3-none-any.whl",
+      "grafx_wheel_sha256": "c538949db16faba84067a8b7c00a91efa347d235824c580efe2e5fdcfc283dbd",
+      "installed_provenance": {
+        "path": "D:/tmp/r5qa-5ff971bc/retained-remainder-611e1ce2/replay-community-installed-d7399235/pytest-temp/global-recovery-release0/installed-lite-provenance.json",
+        "sha256": "6586e174f89be50dca7c703bce404f87f182a07969ea7068da962fc05fbe34a3"
+      },
+      "verified_installed_members": 1488
     }
   }
 }
