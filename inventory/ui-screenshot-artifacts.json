@@ -1081,6 +1081,12 @@
       "output/playwright/r5-r64-historical/human-delivery.png",
       "output/playwright/r5-r64-historical/human-update.png",
       "output/playwright/r5-r64-historical/initial-345fd902-1446-574b-9472-5b3c987ca11f-matrix.png"
+    ],
+    "output/playwright/r5-architecture-keyboard/details-1440.png": [
+      "output/playwright/r5-architecture-keyboard/details-1440.png"
+    ],
+    "output/playwright/r5-architecture-keyboard/details-390.png": [
+      "output/playwright/r5-architecture-keyboard/details-390.png"
     ]
   },
   "screenshots": {
@@ -5233,6 +5239,16 @@
       "sha256": "6b5a770cd6a87f551baace0f18b84529f60382a4c1a105413d52dc80b24b0d4c",
       "width": 1280,
       "height": 720
+    },
+    "output/playwright/r5-architecture-keyboard/details-1440.png": {
+      "sha256": "17c34104fa1335c63a01f6518936f42ea62f64ec6dc241f71f703dc4131ee001",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-keyboard/details-390.png": {
+      "sha256": "e0b196bceac9371fca6cec2847996ba75da97a692a90cb7a368eb52099d3265d",
+      "width": 390,
+      "height": 844
     }
   }
 }

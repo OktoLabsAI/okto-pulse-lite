@@ -911,3 +911,13 @@ after both bases were associated again. The app saved both human submissions
 with native receipts. Guided Help is visible in the original captures.
 [Initial matrix, isolated failure, recovery and human submissions](output/playwright/r5-r64-historical) ·
 [Checkpoint and receipt evidence](inventory/r5-historical-r6-fixture-evidence.json).
+
+### Keyboard focus in imported Excalidraw diagrams
+
+The installed Spec Resources dialog opened the original visual canvas for a
+native Excalidraw import. Chromium captured the details dialog with focus on
+Close at desktop and mobile widths. The browser verified the order of
+dismissal and the editor restored focus to the original shape.
+[Desktop](output/playwright/r5-architecture-keyboard/details-1440.png) ·
+[Mobile](output/playwright/r5-architecture-keyboard/details-390.png) ·
+[Installed verification](inventory/r5-architecture-keyboard-verification.json).

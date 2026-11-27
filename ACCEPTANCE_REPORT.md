@@ -5603,3 +5603,19 @@ scenario. Disabling the Board switch allowed the same request to finish the
 first Task. Restoring the switch returned the same blocker for the second
 Task, which stayed in progress. The disposable source database hash matched
 before and after the copy. A16 remains partial for the wider gate inventory.
+
+### Keyboard navigation in the installed Diagram Canvas
+
+Chromium opened a native Excalidraw import from Spec Resources on the
+installed wheel at 1440 × 960 and 390 × 844. Shift+Enter opened element
+details, Tab and Shift+Tab stayed inside the dialog, and closing it returned
+focus to the selected shape. Escape closed details, then fullscreen, then
+the parent Spec. Delete inside details left the underlying diagram intact.
+The keyboard sequence issued no content writes and both native REST reads returned identical
+architecture designs.
+
+All three tagged canvas cases, three supplemental cases and 3,155 frontend
+unit tests passed. The wheel served the 79 declared frontend files and
+retained byte equality for 1,406 members outside the frontend. A62 remains
+partial for the wider accessibility surface.
+[Keyboard and package verification](inventory/r5-architecture-keyboard-verification.json).
