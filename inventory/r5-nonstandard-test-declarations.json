@@ -716,6 +716,11 @@
       "authority": "A1-13",
       "replacement_cases": [
         {
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_accepts_exact_core_alphabet[A-B_C.1:V2]",
+          "group": "022",
+          "basis": "direct_pass"
+        },
+        {
           "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_accepts_exact_core_alphabet[Title.Clarity:v2]",
           "group": "022",
           "basis": "direct_pass"
@@ -726,17 +731,12 @@
           "basis": "direct_pass"
         },
         {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_accepts_exact_core_alphabet[A-B_C.1:V2]",
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_impact_preview_rejects_board_metric_threshold_authoring[None]",
           "group": "022",
           "basis": "direct_pass"
         },
         {
           "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_impact_preview_rejects_board_metric_threshold_authoring[overrides0]",
-          "group": "022",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_impact_preview_rejects_board_metric_threshold_authoring[None]",
           "group": "022",
           "basis": "direct_pass"
         },
@@ -752,7 +752,7 @@
       "authority": "A1-13",
       "replacement_cases": [
         {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[m\\xe9tric]",
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[-segregation]",
           "group": "022",
           "basis": "direct_pass"
         },
@@ -762,12 +762,7 @@
           "basis": "direct_pass"
         },
         {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[_segregation]",
-          "group": "022",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[-segregation]",
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[1segregation]",
           "group": "022",
           "basis": "direct_pass"
         },
@@ -782,12 +777,22 @@
           "basis": "direct_pass"
         },
         {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric$]",
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[_segregation]",
           "group": "022",
           "basis": "direct_pass"
         },
         {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric\\ncode]",
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[m\\xe9tric]",
+          "group": "022",
+          "basis": "direct_pass"
+        },
+        {
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric code]",
+          "group": "022",
+          "basis": "direct_pass"
+        },
+        {
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric$]",
           "group": "022",
           "basis": "direct_pass"
         },
@@ -797,12 +802,7 @@
           "basis": "direct_pass"
         },
         {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[1segregation]",
-          "group": "022",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric code]",
+          "node": "tests/test_skb3_semantic_policy_governance_rest.py::test_rest_historical_metric_record_rejects_codes_outside_core_alphabet[metric\\ncode]",
           "group": "022",
           "basis": "direct_pass"
         }
@@ -829,12 +829,12 @@
       "authority": "M03/M04/M08/R01/A1-06",
       "replacement_cases": [
         {
-          "node": "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history[review]",
+          "node": "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history[approved]",
           "group": "023",
           "basis": "direct_pass"
         },
         {
-          "node": "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history[approved]",
+          "node": "tests/test_spec_planning_lint_parity.py::test_edited_board_thresholds_govern_native_validation_and_preserve_its_history[review]",
           "group": "023",
           "basis": "direct_pass"
         }
@@ -968,7 +968,27 @@
       "authority": "M03/M08/R02",
       "replacement_cases": [
         {
+          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-False-0-None]",
+          "group": "036",
+          "basis": "direct_pass"
+        },
+        {
+          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-True--1-confidence_below_minimum]",
+          "group": "036",
+          "basis": "direct_pass"
+        },
+        {
+          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-True-0-None]",
+          "group": "036",
+          "basis": "direct_pass"
+        },
+        {
           "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-False--1-confidence_below_minimum]",
+          "group": "036",
+          "basis": "direct_pass"
+        },
+        {
+          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-False-0-None]",
           "group": "036",
           "basis": "direct_pass"
         },
@@ -979,26 +999,6 @@
         },
         {
           "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-True-0-None]",
-          "group": "036",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[blocking-False-0-None]",
-          "group": "036",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-True-0-None]",
-          "group": "036",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-True--1-confidence_below_minimum]",
-          "group": "036",
-          "basis": "direct_pass"
-        },
-        {
-          "node": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor[advisory-False-0-None]",
           "group": "036",
           "basis": "direct_pass"
         }
@@ -1218,12 +1218,12 @@
       "authority": "A1-13",
       "replacement_cases": [
         {
-          "node": "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py::test_metric_import_is_refused_before_adapter_access[commit-revision-author]",
+          "node": "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py::test_metric_import_is_refused_before_adapter_access[commit-historical-author]",
           "group": "046",
           "basis": "direct_pass"
         },
         {
-          "node": "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py::test_metric_import_is_refused_before_adapter_access[commit-historical-author]",
+          "node": "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py::test_metric_import_is_refused_before_adapter_access[commit-revision-author]",
           "group": "046",
           "basis": "direct_pass"
         },

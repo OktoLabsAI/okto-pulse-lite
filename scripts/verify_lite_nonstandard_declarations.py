@@ -18,6 +18,10 @@ def artifact(path: Path) -> dict:
     return {"path": path.as_posix(), "sha256": digest(path)}
 
 
+def text_digest(path: Path) -> str:
+    return sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 def check_child(root: Path, child: dict) -> None:
     require(child["status"] == "passed" and child["exit_code"] == 0,
             f"Child run did not pass: {child['id']}")
@@ -189,7 +193,7 @@ def present_standard_variants(root: Path, lab: Path, candidate: str) -> dict:
         manifest = read_json(lab / suite["manifest"]["path"])
         collection = read_json(lab / suite["collection"]["path"])
         verified, groups = standard_outcomes(manifest, collection, suite, qualification["editions"][edition])
-        for node, group in groups.items():
+        for node, group in sorted(groups.items()):
             by_selector[node.partition("[")[0]].append({"node": node, "group": group, "basis": verified.get(node)})
     return by_selector
 
@@ -306,8 +310,9 @@ def non_test_helper(root: Path, candidate: str, frozen_variants: dict) -> dict:
 def compare(root: Path, lab: Path) -> dict:
     inventory = root / "inventory"
     expected = read_json(inventory / "r5-pinned-pytest-execution.json")
-    standard_path = verify_file(inventory, {"path": expected["declaration_results"]["file"],
-                                           "sha256": expected["declaration_results"]["sha256"]})
+    standard_path = inventory / expected["declaration_results"]["file"]
+    require(text_digest(standard_path) == expected["declaration_results"]["sha256"],
+            "Standard execution ledger has changed")
     standard = {row["id"]: row for row in read_csv(standard_path)}
     declarations = {row["id"]: row for row in read_csv(inventory / "test_baseline.csv")}
     require(standard.keys() == declarations.keys(), "The declaration inventory differs from the standard execution ledger")
@@ -338,7 +343,7 @@ def compare(root: Path, lab: Path) -> dict:
     return {
         "scope": "Standalone executions, marked pytest and authorized replacements for pinned Python declarations outside standard pytest. Original standard outcomes remain in the standard execution ledger.",
         "frozen_commit": candidate,
-        "inputs": {path.name: digest(path) for path in (standard_path, release_path, marked_path, matrix_path,
+        "inputs": {path.name: text_digest(path) for path in (standard_path, release_path, marked_path, matrix_path,
                    inventory / "r5-retained-test-replacements.json", inventory / "r5-current-historical-failure-replay.json",
                    inventory / "r5-pinned-outside-standard-review.json")},
         "standalone_wrapper_execution": wrapper_proof,
