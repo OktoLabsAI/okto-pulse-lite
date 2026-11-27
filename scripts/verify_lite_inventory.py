@@ -488,12 +488,12 @@ def retained_test_source(declaration: dict) -> str:
 def verify_retained_pytest_results(
     root: Path, declarations: dict, entries: dict, *,
     results_file: str = RESULTS_FILE, summary_file: str = SUMMARY_FILE,
-) -> tuple[dict, dict]:
+) -> tuple[dict, tuple[dict, ...]]:
     results_path = INVENTORY / results_file
     summary_path = INVENTORY / summary_file
     linked = {identity for identity, entry in entries.items() if results_path.as_posix() in entry["evidence"]}
     if not linked and not (root / summary_path).is_file() and not (root / results_path).is_file():
-        return {}, {}
+        return {}, ()
 
     report = json.loads((root / summary_path).read_bytes())
     results_bytes = (root / results_path).read_bytes().replace(b"\r\n", b"\n")
@@ -502,11 +502,20 @@ def verify_retained_pytest_results(
         "results_sha256": sha256(results_bytes).hexdigest(),
     })
     rows = indexed_csv(root, results_path)
+    archives = report.get("superseded_observations", {})
+    if archives and results_file != RECHECK_RESULTS_FILE:
+        raise ValueError("Only the recheck index can archive superseded observations")
+    for run_id, previous in archives.items():
+        for identity, row in previous.items():
+            if (identity not in rows or rows[identity]["run_id"] == run_id or row["run_id"] != run_id
+                    or row["id"] != identity):
+                raise ValueError(f"Invalid superseded recheck observation for {identity} in {run_id}")
+    observations = (rows, *archives.values())
     comparison = tree_files(report["candidate_for_test_source_comparison"])
     source_overrides = report.get("candidate_test_source_blob_overrides", {})
     eligible = set()
     observed = {run_id: Counter() for run_id in report["runs"]}
-    for identity, row in rows.items():
+    for identity, row in (item for index in observations for item in index.items()):
         run_id = row["run_id"]
         if identity not in declarations or run_id not in observed:
             raise ValueError(f"Unknown test declaration or recorded run for {identity}")
@@ -534,7 +543,10 @@ def verify_retained_pytest_results(
         for outcome in OUTCOMES:
             if observed[run_id][outcome] + run["outside_pinned_declarations"][outcome] != run["outcomes"][outcome]:
                 raise ValueError(f"Retained Pytest outcomes disagree in {run_id}")
-    return {"recorded_declarations": len(rows), "linked_declarations": len(linked)}, rows
+    counts = {"recorded_declarations": len(rows), "linked_declarations": len(linked)}
+    if archives:
+        counts["superseded_observations"] = sum(map(len, archives.values()))
+    return counts, observations
 
 
 def current_test_source_evidence(declarations: dict, observations: tuple[dict, ...], candidate: str = "HEAD") -> dict:
@@ -973,7 +985,7 @@ def verify(root: Path) -> dict:
         results_file=RECHECK_RESULTS_FILE, summary_file=RECHECK_SUMMARY_FILE,
     )
     current_test_sources = current_test_source_evidence(
-        snapshots["test_baseline"], (observed_pytest, observed_rechecks),
+        snapshots["test_baseline"], (*observed_pytest, *observed_rechecks),
     )
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)

@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "aa8989e7f0718385801b473b516e286d52b5dc38debde8bfcbe849bbeb28079a",
+  "matrix_sha256": "2514275278cf4229ba96cd368c77a728bb91f6d82540fef4d4bed750f63ebb56",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -80,13 +80,13 @@
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 26064,
-    "MODIFY": 4550,
+    "KEEP": 26063,
+    "MODIFY": 4551,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 26064,
-    "MODIFY": 4550,
+    "KEEP": 26063,
+    "MODIFY": 4551,
     "REMOVE": 3
   },
   "pinned_source_results": {
@@ -136,8 +136,9 @@
     "linked_declarations": 13189
   },
   "retained_pytest_rechecks": {
-    "recorded_declarations": 1395,
-    "linked_declarations": 1369
+    "recorded_declarations": 2027,
+    "linked_declarations": 2001,
+    "superseded_observations": 11
   },
   "current_pytest_source_evidence": {
     "by_edition": {
@@ -148,14 +149,14 @@
         "passing_observation_at_older_test_blob": 38
       },
       "core": {
-        "no_all_passing_observation": 250,
+        "no_all_passing_observation": 249,
         "no_observation_in_retained_indexes": 19,
-        "passing_observation_at_current_test_blob": 9295,
-        "passing_observation_at_older_test_blob": 632
+        "passing_observation_at_current_test_blob": 9927,
+        "passing_observation_at_older_test_blob": 1
       }
     },
-    "current_test_blobs_sha256": "c239f13d5879c20e5a7f80f84a4e31f36dd15b330c0fcb1bf95809d96e5721a1",
-    "paths_with_passing_observations_only_at_older_test_blobs": 115,
+    "current_test_blobs_sha256": "35922b681ba1a7928af347865a130828e36e65cc8ce522b112174e9d2bed923f",
+    "paths_with_passing_observations_only_at_older_test_blobs": 14,
     "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
   },
   "pinned_acceptance_methods": {

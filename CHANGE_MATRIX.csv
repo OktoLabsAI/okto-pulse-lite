@@ -9460,7 +9460,7 @@ files:core:tests/test_r05d_data_ownership.py,core,tests/test_r05d_data_ownership
 files:core:tests/test_r05e_dependency_conformance.py,core,tests/test_r05e_dependency_conformance.py,,MODIFY,M01/R07,Verify the real Lite Core path and distribution metadata alongside legacy fixtures.
 files:core:tests/test_r05e_imp2_build_reinstall_smoke.py,core,tests/test_r05e_imp2_build_reinstall_smoke.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r06_mcp_auth_context_community_ownership.py,core,tests/test_r06_mcp_auth_context_community_ownership.py,,KEEP,DEFAULT KEEP,Baseline preservation
-files:core:tests/test_r08a_mcp_auth_port.py,core,tests/test_r08a_mcp_auth_port.py,,MODIFY,M01/K17,Resolve the relocated Core import root and verify the credential gate in both package layouts.
+files:core:tests/test_r08a_mcp_auth_port.py,core,tests/test_r08a_mcp_auth_port.py,,MODIFY,M01/K17,Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.
 files:core:tests/test_r08b_auth_context_bridge.py,core,tests/test_r08b_auth_context_bridge.py,,KEEP,DEFAULT KEEP,Baseline preservation
 files:core:tests/test_r08c_facade_migration.py,core,tests/test_r08c_facade_migration.py,,MODIFY,M01/M14/K17,Verify credential references remain inside the tagged shim and the approved public composition hooks.
 files:core:tests/test_r08d_auth_replay_gates.py,core,tests/test_r08d_auth_replay_gates.py,,KEEP,DEFAULT KEEP,Baseline preservation

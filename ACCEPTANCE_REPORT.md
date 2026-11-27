@@ -3190,6 +3190,21 @@ and edition. The same 193 transport variants passed on replay. The
 original failed run remains recorded with its JUnit and log hashes.
 [Grouped source recheck and replay](inventory/r5-retained-pytest-rechecks.json).
 
+The remaining Core recheck passed 907 variants across 632 pinned
+declarations. It covered 631 selectors with passing observations only on
+older source, plus one additional declaration in the edited port test file.
+The subprocess isolation test now derives the import root from the relocated
+Core module and keeps the original forbidden-import assertions. The Windows
+runner was guarded against re-execution in spawned children, and the scheduler
+test passed with the Lite distribution metadata available. Superseded
+observations retain their original run attribution and JUnit totals.
+
+The Core index now has 9,927 declarations with an all-passing observation
+on the current test-file blob. Its one remaining historical-only selector
+has an authorized M03/R02 replacement for Spec Q&A with the stored allow
+flag. That replacement passed a separate source recheck.
+[Core recheck, superseded observations and replacement](inventory/r5-retained-pytest-rechecks.json).
+
 Three source rechecks passed all 377 collected cases across 247 previously
 unlinked declarations. They exercised Spec dependencies and coverage, scenario
 lifecycle, checklist and decision persistence, delivery readiness, and native
