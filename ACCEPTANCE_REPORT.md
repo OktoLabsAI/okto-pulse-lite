@@ -5922,3 +5922,31 @@ byte for byte and served 79 manifest assets. The MCP registry exposed
 19 tools and eight resources. A62 remains partial for other interface
 areas and A92 remains pending.
 [Structured Spec keyboard verification](inventory/r5-structured-spec-keyboard-verification.json).
+
+### Current release preservation replay across UI, REST, MCP and storage
+
+The installed wheel matched all 1,488 package members. Compared with the
+earlier cross-surface replay, eight backend members differed and each mapped
+to an authorized matrix row. The frontend still includes all 736 tagged
+source paths. All 3,161 Vitest cases passed in 308 files. Against the 3,105
+passing cases from the tag, 3,066 matched by file and title. The remaining
+39 matched 27 authorized changes and 12 passing counterparts. Titles in
+changed files establish identity at this granularity.
+
+The replay also passed 87 installed Community cases covering Delivery and
+Readiness changes, 69 focused Core cases against the checkout and two
+Chromium cases against the wheel. The retained Core runner requires source
+imports. The package served all 79 manifest assets and matched the current
+REST contract, preserving all 425 tagged application registrations within
+464 installed registrations. The crosswalk covered all 290 pinned names,
+and the live catalog returned 19 public tools and eight resources.
+
+The runtime verified all 1,681 files of the full backup and restarted from
+the restored home. SQLite preserved all 1,043 tagged schema objects and
+matched the 15 registered additions. Each public copy upgrade preserved
+the input checksum and the populated fixture rows. The runtime refused the
+unsupported copy without changing its database or file list.
+
+A02, A03, A04 and A68 remain partial. The replay adds current artifact
+evidence to A92, which remains pending for the full functional audit.
+[Current release preservation replay](inventory/r5-current-release-preservation-replay.json).
