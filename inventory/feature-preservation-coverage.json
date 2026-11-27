@@ -2645,7 +2645,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-code-evidence-remediation-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase": {
@@ -3205,7 +3206,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-code-evidence-remediation-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
@@ -3377,7 +3379,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-code-evidence-remediation-verification.json"
       ]
     },
     "api_routes:community:PUT:/api/v1/cards/{card_id}/knowledge-assignments": {
@@ -71100,7 +71103,8 @@
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-coverage-override-verification.json",
         "tests/test_spec_validation_lifecycle_gate.py",
-        "inventory/r5-code-evidence-skip-restart-verification.json"
+        "inventory/r5-code-evidence-skip-restart-verification.json",
+        "inventory/r5-code-evidence-remediation-verification.json"
       ]
     },
     "gate_contract:cognitive_readiness": {
@@ -73132,7 +73136,8 @@
       "evidence": [
         "inventory/r5-installed-mcp-crosswalk.json",
         "inventory/r5-code-traceability-transport-crosswalk.json",
-        "inventory/r5-code-traceability-field-parity.json"
+        "inventory/r5-code-traceability-field-parity.json",
+        "inventory/r5-code-evidence-remediation-verification.json"
       ]
     },
     "mcp_tools:core:okto_pulse_link_story_to_ideation": {

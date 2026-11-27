@@ -97,6 +97,7 @@ ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 CODE_EVIDENCE_SKIP_RESTART = INVENTORY / "r5-code-evidence-skip-restart-verification.json"
+CODE_EVIDENCE_REMEDIATION = INVENTORY / "r5-code-evidence-remediation-verification.json"
 PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
 DATACLASS_DOMAIN_EVIDENCE = INVENTORY / "r5-dataclass-domain-verification.json"
 WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
@@ -744,6 +745,85 @@ def verify_code_evidence_skip_restart(root: Path, gates: dict, *, verify_artifac
             raise ValueError("Code Evidence raw transition observations differ")
     return {"planning_observations": len(observations), "transition_trials": 2,
             "source_tests": len(runs["source"]["passed"]), "frontend_tests": len(runs["frontend"]["passed"])}
+
+
+def verify_code_evidence_remediation(root: Path, entries: dict, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / CODE_EVIDENCE_REMEDIATION).read_bytes())
+    earlier, updated = (report[label]["observations"] for label in ("before", "after"))
+    crosswalk = indexed_csv(root, Path("MCP_TOOL_CROSSWALK.csv"))
+    tool_name = "okto_pulse_link_code_evidence"
+    tool_id = f"mcp_tools:core:{tool_name}"
+    require_fields("Native Code Evidence link", crosswalk[tool_id], {"destination": "REST/UI-only"})
+    if (earlier["tool_names"] != updated["tool_names"] or len(set(updated["tool_names"])) != 19
+            or tool_name in updated["tool_names"]):
+        raise ValueError("The Code Evidence replay changed the public tool surface")
+    reason = "code_evidence_disposition_required"
+    for observation in (earlier, updated):
+        require_fields("Spec evidence refusal", observation["rest_error"], {"code": reason})
+        require_fields("Spec evidence MCP error", observation["mcp_error"], {"code": "POLICY_BLOCKED"})
+        require_fields("Spec evidence MCP reason", observation["mcp_error"]["details"], {"reason": reason})
+    native, lite = earlier["rest_error"], updated["rest_error"]
+    action, = lite["remediation"]
+    require_fields("Preceding REST action", native["remediation"][0], {"tool": tool_name})
+    if native["message"] != lite["message"] or earlier["initial_coverage"] != updated["initial_coverage"]:
+        raise ValueError("The Code Evidence remediation changed the native refusal")
+    if ({key: value for key, value in native["details"].items() if key != "blockers"}
+            != {key: value for key, value in lite["details"].items() if key != "blockers"}):
+        raise ValueError("The Code Evidence remediation changed the native refusal facts")
+    require_fields("Lite Code Evidence nested action", lite["details"]["blockers"][0], {"remediation": [action]})
+    require_fields("Lite Code Evidence operator action", action, {
+        "tool": None, "ui": "Code Evidence Matrix", "action": native["remediation"][0]["action"],
+    })
+    require_fields("Lite Code Evidence MCP action", updated["mcp_error"]["details"], {"remediation": action})
+    if "Code Evidence Matrix" not in updated["guide_reason"] or "Code Evidence Matrix" not in updated["mcp_error"]["message"]:
+        raise ValueError("The MCP response does not name the retained UI action")
+    rest_routes = [(item["method"], item["path"]) for item in action["rest_actions"]]
+    if rest_routes != [
+        ("POST", "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"),
+        ("PUT", "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"),
+    ]:
+        raise ValueError("The Code Evidence error advertised different REST actions")
+    require_fields("After linking Code Evidence", updated["after_link"], {"linked": 1, "pending": 0, "skipped": False})
+    require_fields("After dispositioning Code Evidence", updated["after_disposition"], {
+        "dispositioned": 1, "pending": 0, "skipped": False,
+    })
+    require_fields("Accepted Spec transition", updated, {"accepted_state": "review"})
+    linked = {f"api_routes:community:{method}:{path}" for method, path in rest_routes}
+    linked.update({"api_routes:community:POST:/api/v1/specs/{spec_id}/move",
+                   "gate_contract:code_traceability_spec_evidence_disposition", tool_id})
+    same_ids("Code Evidence remediation evidence links", linked, (
+        key for key, entry in entries.items() if CODE_EVIDENCE_REMEDIATION.as_posix() in entry["evidence"]
+    ))
+    require_fields("Code Evidence wheel delta", report["delta"], {
+        "removed": [], "added": ["pulse_lite/inbound/code_evidence_remediation.py"],
+        "modified": ["pulse_lite/api/specs.py", "pulse_lite/inbound/lite_mcp_errors.py",
+                     "pulse_lite/inbound/lite_mcp_transition.py"],
+    })
+    if verify_artifacts:
+        for label in ("before", "after"):
+            run = report[label]
+            wheel = run["wheel"]
+            verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+            observe = json.loads(verify_file(root, run["raw_report"]).read_bytes())
+            if observe != run["observations"] or verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"The Code Evidence replay disagrees for {label}")
+            verify_file(root, run["log"])
+        verify_file(root, report["replay"])
+        verify_file(root, report["fixture_database"])
+        source = json.loads(verify_file(root, report["source_compare"]).read_bytes())
+        require_fields("Current pinned file comparison", source, {
+            "candidate_commit": report["source_commit"], "pinned_git_files": 5338,
+            "keep_files_requiring_review": [], "stale_file_review_ids": [],
+            "m01_files_requiring_review_beyond_namespace_rewrite": [],
+        })
+        tests = report["source_tests"]
+        artifacts = {key: verify_file(root, item) for key, item in tests.items() if key != "passed"}
+        outcomes = observe_junit(artifacts["junit"])
+        if (len(outcomes) != tests["passed"] or any(outcome != ["passed"] for outcome in outcomes.values())
+                or artifacts["terminal"].read_text(encoding="utf-8-sig").strip() != "0"):
+            raise ValueError("The Code Evidence source tests disagree")
+    return {"rest_actions_executed": len(rest_routes), "mcp_tool_count": len(updated["tool_names"]),
+            "source_tests": report["source_tests"]["passed"]}
 
 
 def json_pointer(document, pointer: str):
@@ -1975,6 +2055,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_skip = verify_code_evidence_skip_restart(root, gates, verify_artifacts=verify_replay_artifacts)
+    code_evidence_remediation = verify_code_evidence_remediation(root, entries, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
@@ -1994,6 +2075,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "kg_worker_recovery": kg_worker_recovery,
             "traceability_policy_restart": traceability_policy,
             "code_evidence_skip_restart": code_evidence_skip,
+            "code_evidence_remediation": code_evidence_remediation,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

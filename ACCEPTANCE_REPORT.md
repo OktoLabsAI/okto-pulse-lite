@@ -6820,3 +6820,26 @@ settings passed 12 targeted Python cases and three frontend cases.
 This adds three matrix bindings to the A16 evidence. The full gate
 audit remains open.
 [Installed policy and transition replay](inventory/r5-code-evidence-skip-restart-verification.json).
+
+### Code Evidence remediation on Lite transports
+
+The preceding installed wheel refused Draft-to-Review with the native
+`code_evidence_disposition_required` reason and referred REST callers
+to `okto_pulse_link_code_evidence`, which the public catalog omits.
+Public MCP returned the same reason without an action.
+
+The corrected wheel preserves the refusal reason and evidence facts.
+The REST conflict, its nested blocker, and the public MCP transition
+identify the Code Evidence Matrix and the retained REST actions.
+On the same inherited evidence, the advertised POST linked the item
+to a requirement. Removing that link restored the initial pending
+count, and the advertised PUT recorded a final disposition. Both
+actions reached full coverage with the strict policy still in force.
+Public MCP then moved the Spec to Review.
+
+Both wheels exposed the same 19 public tools. The corrected archive
+contains one new adapter module and three changed modules, with no
+members removed and all 80 embedded frontend members byte-identical.
+The pinned-file comparison found no new unreviewed source deltas.
+All 42 focused Python cases passed.
+[Installed comparison and test results](inventory/r5-code-evidence-remediation-verification.json).

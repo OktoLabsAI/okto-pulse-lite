@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "199e5eb6c720705fd75ff75ea26c1c3310e173051487ca3f48de93d629a0498d",
+  "matrix_sha256": "39e8d2203741bb40c88c0bc908f0dc943f9006ef4061b8ecd3c2476e51dae68b",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -51,6 +51,11 @@
       "transition_trials": 2,
       "source_tests": 12,
       "frontend_tests": 3
+    },
+    "code_evidence_remediation": {
+      "rest_actions_executed": 2,
+      "mcp_tool_count": 19,
+      "source_tests": 42
     },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
@@ -175,7 +180,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 326,
+  "distinct_evidence_paths": 327,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

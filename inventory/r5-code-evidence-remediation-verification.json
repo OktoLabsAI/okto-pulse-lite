@@ -1,0 +1,339 @@
+{
+  "scope": "Spec Draft-to-Review Code Evidence refusal and actions through the installed public REST and MCP transports.",
+  "source_commit": "588f63b58df7eaf31d56ed866d1fd8c4dc4fe5be",
+  "preceding_wheel_source_commit": "a5f6b1ea21ef39b709d60e35e9535d90647942c5",
+  "fixture_database": {
+    "path": "D:/tmp/r5qa-5ff971bc/code-evidence-pending-restart-bc93c02c/run-1/lite-home/data/pulse.db",
+    "sha256": "5785573699cf673ab90acf5ebac71075c7ea9d7a27a972a2f6a65af8473f9302"
+  },
+  "fixture_setup": "Two independent copies of the prior disposable fixture. SHA-256 matched before either replay.",
+  "fixture_report": "inventory/r5-code-evidence-skip-restart-verification.json",
+  "replay": {
+    "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/replay.py",
+    "sha256": "e5fa321b705788d26f1558aade98d007ecdd8c3e672128145e13296e249b9195"
+  },
+  "before": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/stage-creation-focus-a261e100/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+      "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+      "installed_member_count": 1488
+    },
+    "observations": {
+      "installed_wheel": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "dafa5d13c524af2b9a123197bc1247364196472121752b6cd74059ce1d76a9ae",
+        "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
+        "installed_member_count": 1488
+      },
+      "initial_coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": false
+      },
+      "rest_error": {
+        "code": "code_evidence_disposition_required",
+        "message": "Every active inherited Evidence needs a link or final disposition.",
+        "details": {
+          "evidence_pending_ids": [
+            "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+          ],
+          "evidence_disposition_coverage_pct": 0.0,
+          "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978",
+          "gate_phases": [
+            "spec_evidence_disposition"
+          ],
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": "okto_pulse_link_code_evidence"
+                }
+              ]
+            }
+          ]
+        },
+        "remediation": [
+          {
+            "action": "link_evidence_or_set_final_disposition",
+            "tool": "okto_pulse_link_code_evidence"
+          }
+        ]
+      },
+      "mcp_error": {
+        "code": "POLICY_BLOCKED",
+        "message": "The native lifecycle gate blocked this action.",
+        "details": {
+          "reason": "code_evidence_disposition_required"
+        },
+        "retryable": false
+      },
+      "guide_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition.",
+      "tool_names": [
+        "pulse_card_save",
+        "pulse_criterion_save",
+        "pulse_decision_save",
+        "pulse_discovery_save",
+        "pulse_knowledge_propose",
+        "pulse_knowledge_search",
+        "pulse_list",
+        "pulse_message_post",
+        "pulse_next",
+        "pulse_project_save",
+        "pulse_read",
+        "pulse_relation_save",
+        "pulse_report_progress",
+        "pulse_requirement_save",
+        "pulse_resource_save",
+        "pulse_retire",
+        "pulse_scenario_save",
+        "pulse_spec_save",
+        "pulse_transition"
+      ]
+    },
+    "raw_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/before.json",
+      "sha256": "2e9a035b085c7be02b1a210dd881f008314f08857398217e5aeb588d37848e9f"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/before-finalized.log",
+      "sha256": "b5ded1a605b932a9263b0b0e5e8c67f2e9efbe9db6e23ea5d36737c1f582a460"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/before-finalized.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "after": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1485,
+      "payload_sha256": "1031d2d281c5ca4ee53e8513728b3ceff272a4eb8faf894b4a0b41c8215166f3",
+      "wheel_sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5",
+      "installed_member_count": 1489
+    },
+    "observations": {
+      "installed_wheel": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1485,
+        "payload_sha256": "1031d2d281c5ca4ee53e8513728b3ceff272a4eb8faf894b4a0b41c8215166f3",
+        "wheel_sha256": "47c3773d82518f4db8f8129242bab4f984665878af53f9fffccd598b9468b1d5",
+        "installed_member_count": 1489
+      },
+      "initial_coverage": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 0,
+        "pending": 1,
+        "pending_ids": [
+          "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+        ],
+        "coverage_pct": 0.0,
+        "skipped": false
+      },
+      "rest_error": {
+        "code": "code_evidence_disposition_required",
+        "message": "Every active inherited Evidence needs a link or final disposition.",
+        "details": {
+          "evidence_pending_ids": [
+            "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+          ],
+          "evidence_disposition_coverage_pct": 0.0,
+          "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978",
+          "gate_phases": [
+            "spec_evidence_disposition"
+          ],
+          "blockers": [
+            {
+              "code": "code_evidence_disposition_required",
+              "message": "Every active inherited Evidence needs a link or final disposition.",
+              "blocking": true,
+              "details": {
+                "evidence_pending_ids": [
+                  "code_evidence_7969d3d098304ef4a4fa32b8a09035a7"
+                ],
+                "evidence_disposition_coverage_pct": 0.0,
+                "source_refinement_snapshot_id": "6f4654d1-c740-4819-a359-13471b404978"
+              },
+              "remediation": [
+                {
+                  "action": "link_evidence_or_set_final_disposition",
+                  "tool": null,
+                  "ui": "Code Evidence Matrix",
+                  "rest_actions": [
+                    {
+                      "method": "POST",
+                      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+                    },
+                    {
+                      "method": "PUT",
+                      "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "remediation": [
+          {
+            "action": "link_evidence_or_set_final_disposition",
+            "tool": null,
+            "ui": "Code Evidence Matrix",
+            "rest_actions": [
+              {
+                "method": "POST",
+                "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+              },
+              {
+                "method": "PUT",
+                "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+              }
+            ]
+          }
+        ]
+      },
+      "mcp_error": {
+        "code": "POLICY_BLOCKED",
+        "message": "Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+        "details": {
+          "remediation": {
+            "action": "link_evidence_or_set_final_disposition",
+            "tool": null,
+            "ui": "Code Evidence Matrix",
+            "rest_actions": [
+              {
+                "method": "POST",
+                "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links"
+              },
+              {
+                "method": "PUT",
+                "path": "/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition"
+              }
+            ]
+          },
+          "reason": "code_evidence_disposition_required"
+        },
+        "retryable": false
+      },
+      "guide_reason": "code_evidence_disposition_required: Every active inherited Evidence needs a link or final disposition. Open the Spec's Code Evidence Matrix to link each pending item to a Spec entity or record a final disposition, then retry the transition.",
+      "tool_names": [
+        "pulse_card_save",
+        "pulse_criterion_save",
+        "pulse_decision_save",
+        "pulse_discovery_save",
+        "pulse_knowledge_propose",
+        "pulse_knowledge_search",
+        "pulse_list",
+        "pulse_message_post",
+        "pulse_next",
+        "pulse_project_save",
+        "pulse_read",
+        "pulse_relation_save",
+        "pulse_report_progress",
+        "pulse_requirement_save",
+        "pulse_resource_save",
+        "pulse_retire",
+        "pulse_scenario_save",
+        "pulse_spec_save",
+        "pulse_transition"
+      ],
+      "after_link": {
+        "total": 1,
+        "linked": 1,
+        "dispositioned": 0,
+        "pending": 0,
+        "pending_ids": [],
+        "coverage_pct": 100.0,
+        "skipped": false
+      },
+      "after_disposition": {
+        "total": 1,
+        "linked": 0,
+        "dispositioned": 1,
+        "pending": 0,
+        "pending_ids": [],
+        "coverage_pct": 100.0,
+        "skipped": false
+      },
+      "accepted_state": "review"
+    },
+    "raw_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/after.json",
+      "sha256": "3e0b18f0a7bd3080abc36c6f6c498bdd33bc61261cab53e0cc11a9c70fa1ec5e"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/after.log",
+      "sha256": "e30770eaf8efebc63dd2acc82455892f818a874b77fb22c97dc21ebbcf9a64aa"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/after.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "delta": {
+    "removed": [],
+    "added": [
+      "pulse_lite/inbound/code_evidence_remediation.py"
+    ],
+    "modified": [
+      "pulse_lite/api/specs.py",
+      "pulse_lite/inbound/lite_mcp_errors.py",
+      "pulse_lite/inbound/lite_mcp_transition.py"
+    ],
+    "unchanged": 1485,
+    "unchanged_frontend_members": 80
+  },
+  "source_compare": {
+    "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/pinned-source.json",
+    "sha256": "760a9cd7d66b94097eeeb934e73ba6dbf54212a9c748aac54725495d29a17264"
+  },
+  "source_tests": {
+    "passed": 42,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/source-cases.xml",
+      "sha256": "c29bd7ddfa7e79bf8c958cd615aefe2e5c5c228b86a04c7b13ea7551f2396d6e"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/source-cases.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/source-cases.log",
+      "sha256": "7f9ce2764384d7de690bf40da3ddc52c66cd2023f5673ae6ba9051ea9346003f"
+    },
+    "selection": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/source-cases.txt",
+      "sha256": "f4a09b8cdf1bb627750f8c4baee3471054e7004315581f0b1365ba3b13cb0d72"
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/code-evidence-guidance-73eb3f73/pytest_current.py",
+      "sha256": "b02d8a243061194c550cc6b44fbb2965531fb75cd0c48cdb78a3272d35ea3d52"
+    }
+  }
+}
