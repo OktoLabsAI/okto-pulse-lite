@@ -5638,3 +5638,22 @@ listed 19 tools and eight resources. The crosswalk and REST registration
 checks covered 290 pinned names and 464 registrations. A16 remains partial
 across the wider gate inventory.
 [Public ambiguity gate evidence](inventory/r5-public-ambiguity-gate-verification.json).
+
+### Current installed artifact and frontend CI evidence
+
+The default CI declaration and packaged diagram comparisons rejected stale
+evidence on the current frontend. The refreshed records match both Git
+blobs, all 920 checked KEEP declarations and the 27 packaged diagram
+modules. The original comparisons passed against committed evidence. The
+installed app served all 79 Lite frontend files.
+
+The same installed artifact kept all 425 baseline REST registrations. Its
+served OpenAPI matched the measured registry, and all eight framework
+routes responded. The MCP listener listed 19 tools and eight resources,
+and the crosswalk resolved all 290 pinned names.
+
+The storage replay booted from a full backup with 1,681 verified files.
+The disposable SQLite copy upgrades retained 1,043 baseline objects and
+refused to start directly from format 408. The fixture checksum stayed the
+same. The aggregate behavioral qualification under A92 remains open.
+[Current artifact verification](inventory/r5-release-cross-surface-current.json).
