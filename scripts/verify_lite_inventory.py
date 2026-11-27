@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from hashlib import file_digest, sha256
 import json
@@ -26,7 +26,7 @@ from index_retained_pytest_results import (
     RESULTS_FILE,
     SUMMARY_FILE,
 )
-from lite_baseline_inventory import BASELINES, ROOT, git, write_json
+from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_json
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
@@ -480,15 +480,20 @@ def verify_ui_absence_reviews(root: Path, matrix: dict, entries: dict) -> int:
     return len(reviewed)
 
 
+def retained_test_source(declaration: dict) -> str:
+    prefix = "upstream/core/" if declaration["repository"] == "core" else ""
+    return prefix + declaration["path"]
+
+
 def verify_retained_pytest_results(
     root: Path, declarations: dict, entries: dict, *,
     results_file: str = RESULTS_FILE, summary_file: str = SUMMARY_FILE,
-) -> dict:
+) -> tuple[dict, dict]:
     results_path = INVENTORY / results_file
     summary_path = INVENTORY / summary_file
     linked = {identity for identity, entry in entries.items() if results_path.as_posix() in entry["evidence"]}
     if not linked and not (root / summary_path).is_file() and not (root / results_path).is_file():
-        return {}
+        return {}, {}
 
     report = json.loads((root / summary_path).read_bytes())
     results_bytes = (root / results_path).read_bytes().replace(b"\r\n", b"\n")
@@ -497,19 +502,19 @@ def verify_retained_pytest_results(
         "results_sha256": sha256(results_bytes).hexdigest(),
     })
     rows = indexed_csv(root, results_path)
+    comparison = tree_files(report["candidate_for_test_source_comparison"])
+    source_overrides = report.get("candidate_test_source_blob_overrides", {})
     eligible = set()
     observed = {run_id: Counter() for run_id in report["runs"]}
     for identity, row in rows.items():
         run_id = row["run_id"]
         if identity not in declarations or run_id not in observed:
             raise ValueError(f"Unknown test declaration or recorded run for {identity}")
-        if declarations[identity]["repository"] != report["runs"][run_id]["edition"]:
+        declaration = declarations[identity]
+        if declaration["repository"] != report["runs"][run_id]["edition"]:
             raise ValueError(f"Test declaration and run edition disagree for {identity}")
+        path = retained_test_source(declaration)
         if results_file == RECHECK_RESULTS_FILE:
-            declaration = declarations[identity]
-            path = declaration["path"]
-            if declaration["repository"] == "core":
-                path = f"upstream/core/{path}"
             tested = report["runs"][run_id]["source_test_files"].get(path)
             if tested is None or tested["git_blob"] != row["tested_git_blob"]:
                 raise ValueError(f"Rechecked test source disagrees with its run: {identity}")
@@ -518,7 +523,9 @@ def verify_retained_pytest_results(
             raise ValueError(f"Invalid JUnit counts for {identity}")
         observed[run_id].update(totals)
         same_source = row["same_test_source_at_candidate"]
-        if same_source not in {"true", "false"}:
+        comparison_blob = source_overrides.get(path, comparison.get(path, (None, None))[1])
+        same_blob = comparison_blob == row["tested_git_blob"]
+        if same_source != str(same_blob).lower():
             raise ValueError(f"Invalid source comparison for {identity}")
         if same_source == "true" and totals["passed"] == sum(totals.values()):
             eligible.add(identity)
@@ -527,7 +534,36 @@ def verify_retained_pytest_results(
         for outcome in OUTCOMES:
             if observed[run_id][outcome] + run["outside_pinned_declarations"][outcome] != run["outcomes"][outcome]:
                 raise ValueError(f"Retained Pytest outcomes disagree in {run_id}")
-    return {"recorded_declarations": len(rows), "linked_declarations": len(linked)}
+    return {"recorded_declarations": len(rows), "linked_declarations": len(linked)}, rows
+
+
+def current_test_source_evidence(declarations: dict, observations: tuple[dict, ...], candidate: str = "HEAD") -> dict:
+    files = tree_files(candidate)
+    editions = defaultdict(Counter)
+    historical_only = Counter()
+    test_blobs = {}
+    for identity, declaration in declarations.items():
+        path = retained_test_source(declaration)
+        blob = files[path][1] if path in files else None
+        test_blobs[path] = blob
+        tested = [rows[identity] for rows in observations if identity in rows]
+        passing = [row for row in tested if int(row["passed"]) and not any(int(row[k]) for k in OUTCOMES[1:])]
+        if blob is not None and any(blob == row["tested_git_blob"] for row in passing):
+            status = "passing_observation_at_current_test_blob"
+        elif passing:
+            status = "passing_observation_at_older_test_blob"
+            historical_only[path] += 1
+        elif tested:
+            status = "no_all_passing_observation"
+        else:
+            status = "no_observation_in_retained_indexes"
+        editions[declaration["repository"]][status] += 1
+    return {
+        "by_edition": {edition: dict(sorted(counts.items())) for edition, counts in sorted(editions.items())},
+        "current_test_blobs_sha256": sha256(json.dumps(test_blobs, sort_keys=True).encode("utf-8")).hexdigest(),
+        "paths_with_passing_observations_only_at_older_test_blobs": len(historical_only),
+        "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports.",
+    }
 
 
 def verify_pinned_acceptance(root: Path, declarations: dict, entries: dict) -> dict:
@@ -931,10 +967,13 @@ def verify(root: Path) -> dict:
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing preservation evidence: {name}")
-    retained_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)
-    retained_rechecks = verify_retained_pytest_results(
+    retained_pytest, observed_pytest = verify_retained_pytest_results(root, snapshots["test_baseline"], entries)
+    retained_rechecks, observed_rechecks = verify_retained_pytest_results(
         root, snapshots["test_baseline"], entries,
         results_file=RECHECK_RESULTS_FILE, summary_file=RECHECK_SUMMARY_FILE,
+    )
+    current_test_sources = current_test_source_evidence(
+        snapshots["test_baseline"], (observed_pytest, observed_rechecks),
     )
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
@@ -989,6 +1028,7 @@ def verify(root: Path) -> dict:
         "board_settings_persistence_evidence": len(runtime_paths),
         **({"retained_pytest_observations": retained_pytest} if retained_pytest else {}),
         **({"retained_pytest_rechecks": retained_rechecks} if retained_rechecks else {}),
+        "current_pytest_source_evidence": current_test_sources,
         "pinned_acceptance_methods": pinned_acceptance,
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }

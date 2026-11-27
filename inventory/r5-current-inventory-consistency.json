@@ -125,7 +125,7 @@
       "lite": 79
     }
   },
-  "distinct_evidence_paths": 309,
+  "distinct_evidence_paths": 310,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
@@ -136,8 +136,27 @@
     "linked_declarations": 13189
   },
   "retained_pytest_rechecks": {
-    "recorded_declarations": 713,
-    "linked_declarations": 705
+    "recorded_declarations": 896,
+    "linked_declarations": 870
+  },
+  "current_pytest_source_evidence": {
+    "by_edition": {
+      "community": {
+        "no_all_passing_observation": 40,
+        "no_observation_in_retained_indexes": 81,
+        "passing_observation_at_current_test_blob": 4339,
+        "passing_observation_at_older_test_blob": 107
+      },
+      "core": {
+        "no_all_passing_observation": 250,
+        "no_observation_in_retained_indexes": 19,
+        "passing_observation_at_current_test_blob": 8865,
+        "passing_observation_at_older_test_blob": 1062
+      }
+    },
+    "current_test_blobs_sha256": "0f0bcaf1a1d504ea7389076c58af0c52a230edd39985a8b3e72d94223e868c3c",
+    "paths_with_passing_observations_only_at_older_test_blobs": 133,
+    "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
   },
   "pinned_acceptance_methods": {
     "observed": 58,

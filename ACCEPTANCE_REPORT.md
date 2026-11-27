@@ -3158,6 +3158,26 @@ remains pending.
 [declaration results](inventory/r5-retained-pytest-results.csv) and
 [index generator](scripts/index_retained_pytest_results.py).
 
+### Current source recheck for retained Python tests
+
+The recheck passed 180 Core and 119 Community parameter variants across
+183 pinned declarations in 16 files. Four startup selectors already had
+authorized M12 replacements. The first Community collection reported
+those selectors as absent. All four replacement tests passed separately.
+
+Across the two retained Pytest indexes, 13,204 declarations now have a
+passing observation on the current Git test file, up from 13,021.
+Another 1,169 have passing observations only on older test files, 290
+have observations without an all-passing result, and 100 have no
+observation in these indexes. Frozen standard, opt-in, standalone and
+runtime qualification have their own evidence.
+
+Replaying the test-file comparison moved 18 older rechecks to historical
+references. The verifier checks the recorded comparison commits and the
+current Git blobs. A03 and A68 remain partial, and A92 remains pending.
+[Recheck results and provenance](inventory/r5-retained-pytest-rechecks.json).
+[Current test-source census](inventory/r5-current-inventory-consistency.json).
+
 Three source rechecks passed all 377 collected cases across 247 previously
 unlinked declarations. They exercised Spec dependencies and coverage, scenario
 lifecycle, checklist and decision persistence, delivery readiness, and native

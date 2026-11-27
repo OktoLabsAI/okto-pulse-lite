@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "8b99c079039144e865afba838ab83cbe0661fb3f",
+  "candidate_for_test_source_comparison": "95c4c0521e139e8f858e318d76895a992623f66a",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "b3ecdc734d36e9db9c3b637f47c59b65ede278ab11495d11d0bf1cba30bd8ba6",
+  "results_sha256": "82418c111562a4815a379f53f5af8d585bb7b46a3cd78437b911215ea85fd7ec",
   "runs": {
     "core": {
       "edition": "core",
@@ -1948,7 +1948,214 @@
         }
       },
       "candidate_for_test_source_comparison": "39eb5284a99eba8366d17926ffa3d963a87b37b5"
+    },
+    "current-source-core-95c4c052": {
+      "edition": "core",
+      "source_commit": "95c4c0521e139e8f858e318d76895a992623f66a",
+      "source_test_files": {
+        "upstream/core/tests/test_cognitive_policy_preservation.py": {
+          "git_blob": "59dca8018a9ecb410a98ef29ba766deaeadaaff5",
+          "sha256_lf": "4258c2b9c0f4b5bf9e5bef56957831c10e9cdff8bc1bda5d301db6aeda89b710"
+        },
+        "upstream/core/tests/test_flow_health_settings.py": {
+          "git_blob": "bdde939f48a0c9c66974124ef2261413e74f8d9c",
+          "sha256_lf": "eb63d6dea5f3c934db0ca35c59a7183a798b24f2968fd1a515aedc7e1463c82b"
+        },
+        "upstream/core/tests/test_mcp_rest_parity.py": {
+          "git_blob": "59681ecb891009d07e3de8502ff522e3f095055c",
+          "sha256_lf": "002df72ab2cda7c41054443b79c3ba2c2faa8e0a34f6de2cbafe5210c9b4dac2"
+        },
+        "upstream/core/tests/test_presets.py": {
+          "git_blob": "33f517115770b3242cdaba528aebcff32f8c910a",
+          "sha256_lf": "09fd1aa3010ee81b2d9b95d1492d8183ea5d3cb44460ac7beba0a6e5408bfb7f"
+        },
+        "upstream/core/tests/test_spec_planning_readiness.py": {
+          "git_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87",
+          "sha256_lf": "0faeff3cfe80a617ab014acd3f94ed457bb4dff077a6b2e82218a98a2aa04634"
+        }
+      },
+      "junit_records": 180,
+      "outcomes": {
+        "passed": 180,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-core-95c4c052/selection.json",
+          "sha256": "d20c62fc500e412e190f9e529656adb7ca72babd29241a18ab2640bba02af958"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-core-95c4c052/collected.json",
+          "sha256": "44f7d3d24af3cfced91580b77dcde7a7d09228d354c9fd798b1f2dec69aa49f0"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-core-95c4c052/exit.json",
+          "sha256": "a9c4e030dd979ff79cd054627db0a77f957812bdc735d94dbd5262ceee052ee1"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-core-95c4c052/junit.xml",
+          "sha256": "715410842aa46ca420f8228b4fccdf0892ca5180f51cff3d0af9a6bec2ee4622"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-core-95c4c052/pytest.log",
+          "sha256": "5cb9e0c478e3695c90d1c315f1bd1df48a72b54c4e15425fcf2b7086bb56dabd"
+        }
+      }
+    },
+    "current-source-community-retry-95c4c052": {
+      "edition": "community",
+      "source_commit": "95c4c0521e139e8f858e318d76895a992623f66a",
+      "source_test_files": {
+        "tests/test_application_persistence_adapter.py": {
+          "git_blob": "afaa8b916c69065ad29c403778cdc2bf8f617bc6",
+          "sha256_lf": "49e5a1f07218abab10567ea857ec2e4c8672b665d895b989ae4d777aadd85a36"
+        },
+        "tests/test_data_home_identity.py": {
+          "git_blob": "b9995dd14e687c80c2c7ea914dc393bb59876d45",
+          "sha256_lf": "569c775d2f79d9bc2d35d037918b011dba935836aed613973d3ac9a6d3a9df96"
+        },
+        "tests/test_delivery_progress_read.py": {
+          "git_blob": "3e34635383cf83d2451f70d620e5296da8145960",
+          "sha256_lf": "12595ffc028e19aad544670cca8784e5e0da2f5b8c3e6b75af7c13cb4a6dce6e"
+        },
+        "tests/test_delivery_readiness_error_routes.py": {
+          "git_blob": "fa7407937598e42f560682ce3b78904b912e3769",
+          "sha256_lf": "94b982f78cb6cbb972bd2508fdbb34b5411104ad50ecfd5646134152df9b09a4"
+        },
+        "tests/test_delivery_readiness_surfaces.py": {
+          "git_blob": "7accde25615665240b4815744101cad34c66ff22",
+          "sha256_lf": "2a8c7c2560d88dafe889701467a633441863e717796f39f119d46a719bada263"
+        },
+        "tests/test_delivery_report.py": {
+          "git_blob": "997c24c44101c17d756d00a8f63e667ec49ee0e4",
+          "sha256_lf": "d3fe299f9de645e7e908c19e6c545ff5cfc77a0b16229f6d9b318ce56222b41e"
+        },
+        "tests/test_delivery_resume_limits.py": {
+          "git_blob": "7a33e637d15014e7b819c64f2274a35481166806",
+          "sha256_lf": "ca5bf9d80504c92aff24de369c972afa29d8bf60a2abac0aabf7ccd6c8c2f342"
+        },
+        "tests/test_delivery_resume_related_tests.py": {
+          "git_blob": "0bc71d3df5215df0ce130f63a0287364a9cea2ff",
+          "sha256_lf": "4ba94f3c8103286b63f71e1a3e7ee17986402d473ae6889f7d11ea70be852664"
+        },
+        "tests/test_knowledge_propagation_adapter.py": {
+          "git_blob": "ac3262c9bff1eee1a9e616cf33c7b9665d94100d",
+          "sha256_lf": "cc5b64149fb3e38bb2499f81de6590fbb307793a29597de14e9f3ec261df21ca"
+        },
+        "tests/test_skm_spec_dependency_persistence.py": {
+          "git_blob": "9f9a8726d49f16f10858b0db364c833de0a26181",
+          "sha256_lf": "cb75a1b0606d4da19a1160341c482eae138868fd5d7f61dc64eee09b63287fd8"
+        },
+        "tests/test_spec_planning_resource_parity.py": {
+          "git_blob": "c5afc9866a63550c334ac32254b7ca7949351674",
+          "sha256_lf": "fdc44c3d1b7116c244d1ef38a0413e4382916dfd962c5c787c637bbadf4a4d65"
+        }
+      },
+      "junit_records": 119,
+      "outcomes": {
+        "passed": 119,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-community-retry-95c4c052/selection.json",
+          "sha256": "78c60a74885562b9dcee7ecccffe617017a996978bea50dee3a164252595b77c"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-community-retry-95c4c052/collected.json",
+          "sha256": "f4ba00af5c2393582e24f08af6c52c95e959274562500cec6c5532b2d5dadb0c"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-community-retry-95c4c052/exit.json",
+          "sha256": "a9c4e030dd979ff79cd054627db0a77f957812bdc735d94dbd5262ceee052ee1"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-community-retry-95c4c052/junit.xml",
+          "sha256": "373ccbb8814e6876f7bcb4a7d4029ac5f26da4c2144fe1a2cc910be717fd54a1"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/py-source-coverage-95c4c052/current-source-community-retry-95c4c052/pytest.log",
+          "sha256": "7936e61e8d1708ce656cf4143520bf9d3ac0e5f9f497a6f7cb27d78915b12476"
+        }
+      }
     }
   },
-  "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source."
+  "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
+  "current_source_recheck": {
+    "checkout": "95c4c0521e139e8f858e318d76895a992623f66a",
+    "previous_results_sha256": "b3ecdc734d36e9db9c3b637f47c59b65ede278ab11495d11d0bf1cba30bd8ba6",
+    "pinned_test_declarations_rechecked": 183,
+    "variants": {
+      "core": {
+        "passed": 180,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "community": {
+        "passed": 119,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "added_evidence_links": 183,
+    "rechecks_reclassified_as_historical": [
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_final_wheel_mode_reuses_pair_and_authenticates_grafx_before_install",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_grafx_candidate_materializes_board_and_global_routes",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_internal_recovery_and_public_dlq_retirement",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_runtime_paths_override_parent_campaign",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_wheels_serve_exact_frozen_resource_manifest_over_real_http",
+      "test_baseline:community:tests/test_global_discovery_recovery_installed_e2e.py#test_installed_z2_unusable_worker_inputs_terminalize_failed",
+      "test_baseline:community:tests/test_release_artifact_gate.py#test_installed_recovery_e2e_inventory_matches_live_release_catalog",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_add_rolls_back_every_sql_effect_after_injected_failure",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_ac19_remove_rolls_back_every_sql_effect_after_injected_failure",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_dependency_delete_guards_block_direct_erasure_and_allow_parent_cascades",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incoming_lifecycle_guard_keeps_one_bounded_probe_row",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_incompatible_mutation_receipt_is_refused_without_repair",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_page_and_batch_are_bounded_and_archived_done_is_a_blocker",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_readiness_keeps_exact_blocker_categories_beyond_detail_limit",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_relational_authority_rejects_cross_board_edges_and_spec_reparenting",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_board_lock_serializes_reciprocal_adds_as_one_cycle",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_page_uses_one_snapshot_across_concurrent_commit",
+      "test_baseline:community:tests/test_skm_spec_dependency_persistence.py#test_sqlite_uow_snapshot_starts_before_authorization_read"
+    ],
+    "matching_test_blob_declarations_before": 13021,
+    "matching_test_blob_declarations_after": 13204,
+    "original_community_exit": 4,
+    "original_community_log_sha256": "60d49da6708a8379d32e2f67a3e4e3a4b135977bb27e520fe463b56a1d2a5746",
+    "authorized_replacement_report": "inventory/r5-retained-test-replacements.json",
+    "replacement_selectors": {
+      "test_baseline:community:tests/test_data_home_identity.py#test_cmd_serve_default_preflight_exits_two_without_lock_or_directory": [
+        "tests/test_data_home_identity.py::test_cmd_serve_refuses_upstream_home_before_port_or_lock"
+      ],
+      "test_baseline:community:tests/test_data_home_identity.py#test_default_uninitialized_home_fails_before_creating_any_path": [
+        "tests/test_data_home_identity.py::test_default_uninitialized_home_passes_without_creating_any_path"
+      ],
+      "test_baseline:community:tests/test_data_home_identity.py#test_existing_default_serve_prints_warning_and_identity_before_urls": [
+        "tests/test_data_home_identity.py::test_fresh_default_serve_claims_home_and_prints_identity_before_urls"
+      ],
+      "test_baseline:community:tests/test_data_home_identity.py#test_main_run_default_preflight_returns_two_before_lock_or_directory": [
+        "tests/test_data_home_identity.py::test_main_run_refuses_upstream_home_before_lock_or_directory"
+      ]
+    },
+    "replacement_junit_sha256": "9561b98d7728f21bc32a11636bda4b0e49450d9c8a60f7930e1ea7aba4323d67",
+    "replacement_cases_passed": 4
+  }
 }
