@@ -1739,6 +1739,24 @@ listed and removed dependencies on a disposable Board. Its OpenAPI changed
 only the optional fields in two schemas across 375 paths and 801 schemas.
 [Spec dependency evidence](inventory/r5-spec-dependency-rest.json).
 
+The installed Spec-start replay authored three dependent Specs across two
+disposable Boards. REST and MCP agreed on the unfinished prerequisite.
+Both mutation paths refused the start and preserved the Spec version and
+edition. The same blocked decisions survived the first server restart.
+
+In the previous wheel, removing a dependency advanced the Spec to version
+7 and left its semantic policy head at version 6. The transition preview
+returned HTTP 409. The corrected writer records the new semantic revision
+with the existing editor attribution in the dependency transaction.
+
+The replay removed the two prerequisites on the edited Board through REST.
+After the second restart, one Spec started through REST and one through
+`pulse_transition`. The control Board's Spec stayed in Review. A read-only
+SQLite check confirmed the two started editions, both removal receipts and
+one successful MCP transition receipt. All 129 focused tests passed.
+A16 remains partial across the other gates.
+[Installed Spec-start dependency replay](inventory/r5-installed-spec-dependency-gate-verification.json).
+
 Board-assigned agents can read Card prerequisites, dependents and advance
 readiness together through the native projection. The installed wheel
 verified Board assignment, blocker titles, inaccessible subjects and the two

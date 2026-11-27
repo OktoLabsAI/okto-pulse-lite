@@ -5062,7 +5062,7 @@
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-installed-spec-dependency-gate-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/sqlalchemy_spec_planning_manifest.py": {
@@ -13757,7 +13757,7 @@
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py#_status": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_takedown_telemetry.py#_transition_from_row": {
@@ -39059,7 +39059,7 @@
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-installed-spec-dependency-gate-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_spec_planning_manifest.py": {
@@ -44651,7 +44651,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
-        "inventory/r5-mcp-relation-idempotency-verification.json"
+        "inventory/r5-mcp-relation-idempotency-verification.json",
+        "inventory/r5-installed-spec-dependency-gate-verification.json"
       ]
     },
     "files:community:tests/test_skm_spec_dependency_postgresql.py": {
@@ -65320,25 +65321,25 @@
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py#CommunitySqlAlchemySpecDependency._get_readiness_for_snapshot": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py#CommunitySqlAlchemySpecDependency.get_readiness": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py#CommunitySqlAlchemySpecDependency.list_board_readiness": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py#CommunitySqlAlchemySpecDependency.store_mutation_receipt": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-declaration-results.csv"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_spec_validation_receipts.py#CommunitySpecValidationReceiptStore.__init__": {
@@ -71238,7 +71239,8 @@
     "gate_contract:spec_dependencies": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-spec-dependency-rest.json"
+        "inventory/r5-spec-dependency-rest.json",
+        "inventory/r5-installed-spec-dependency-gate-verification.json"
       ]
     },
     "gate_contract:spec_planning_acceptance_coverage": {
