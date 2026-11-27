@@ -32285,7 +32285,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx": {
@@ -32316,7 +32317,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": {
@@ -33618,7 +33620,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx": {
@@ -33679,7 +33682,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": {
@@ -61370,7 +61374,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx": {
@@ -61889,7 +61894,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx": {
@@ -171241,7 +171247,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ACTION_COLORS::162": {
@@ -171282,14 +171289,17 @@
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#HistoryTab::411": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-history-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModal:IdeationModal:970": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModalProps::94": {
@@ -171349,7 +171359,9 @@
     },
     "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#VersionsTab::182": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-history-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationReferencesPanel.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -171464,7 +171476,8 @@
     "ui_components:community:frontend/src/components/ideations/__tests__/IdeationModal.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/__tests__/IdeationModalQaAnswer.test.tsx#<module>::1": {
@@ -176623,7 +176636,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ACTION_COLORS::149": {
@@ -176658,7 +176672,9 @@
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#HistoryTab::314": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-history-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ModalTab::117": {
       "disposition": "KEEP",
@@ -176689,7 +176705,8 @@
       "evidence": [
         "inventory/r5-refinement-detail-visual-verification.json",
         "inventory/r5-ambiguity-gate-visibility-verification.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModalProps::109": {
@@ -176718,7 +176735,9 @@
     },
     "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#VersionsTab::234": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-discovery-history-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementReferencesPanel.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -176956,7 +176975,8 @@
     "ui_components:community:frontend/src/components/refinements/__tests__/RefinementModal.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-discovery-history-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/__tests__/RefinementModalQaAnswer.test.tsx#<module>::1": {

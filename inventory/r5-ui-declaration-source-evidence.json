@@ -2,7 +2,7 @@
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
   "checked_files": 71,
-  "checked_declarations": 969,
+  "checked_declarations": 965,
   "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -364,7 +364,7 @@
     },
     "frontend/src/components/ideations/IdeationModal.tsx": {
       "baseline_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
-      "candidate_blob": "7e595661cb61ca5023bbeb64dfecfeae898210b2",
+      "candidate_blob": "dad66a23f4fefb180d564a339e08be715da5d223",
       "declarations": {
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModalProps::94": "54c804a3fffdd0d1c21be26282a2696e68ab06145aab547f508fcdd06f03a7f1",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ModalTab::102": "6cc4735374a3966814b2997678a3cd6d918a570964a67dd0a029ffc9d99de43d",
@@ -376,9 +376,7 @@
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#COMPLEXITY_COLORS::140": "aa0b9416af11b4bd8109ba7fe5a767faae2805c2da21686cab054446d815b674",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ACTION_LABELS::150": "1509fcce74432fb61735abae9e565d21f41df05455226bebb55c046a342f8680",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ACTION_COLORS::162": "3680f5203f57fb8ffb3eb04d97030cc3bae103214337391fceb5d47c5d8aab0d",
-        "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#VersionsTab::182": "e54d9ed470ba5823c9998bee84010cf9e60f973dcbc98e180278523641c1c6b0",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#KnowledgeTab::303": "97a61129dd3f8aa6f61a391451f741fcf944c013808c24c2a3bb3d1279553554",
-        "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#HistoryTab::411": "0b2d845589708cbf524630b0a3611060230b3b9c1e2c2477d17935ee2ed74e74",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ChoiceOptionsDisplay::527": "055452ce77b625d3527fc225d03570af8c425cd7d97eb4f912bdaafa6ae2c8e3",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ChoiceAnswerForm::552": "2685f982d8e4a517c4ab4fed82203992ce5bea9c7ff69057a8f13be7f662cba4",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#QATab:QATab:627": "67c43728aba4ad9dfcdc4c8b7844bec9cbf32076e71c8314fc6ce22f2b001a35",
@@ -574,7 +572,7 @@
     },
     "frontend/src/components/refinements/RefinementModal.tsx": {
       "baseline_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
-      "candidate_blob": "0db6921c5a39587ce7d52f260fcae2361ed15d17",
+      "candidate_blob": "dff7ef091ddc49d5ff5b185207694e4cf23a830b",
       "declarations": {
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModalProps::109": "9bc8d65ba31d00cefa1aa259a059ab652839c31b28663e12288a040e8d0f339c",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ModalTab::117": "e328755b21b2a92337fd1f9267cc5f7b34aaddd41b4c1fa7f78bd9752ff1d51c",
@@ -584,8 +582,6 @@
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ACTION_LABELS::140": "9f43e22b9022111a81cabdc69065ff4ea45106f9c8a76dc1f84a69a24e52b115",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ACTION_COLORS::149": "e63d8f546913da3a517bc8ec71714cf3ecc614f04acbca626496c57b1a043be5",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#EditableList::168": "158fba98d9a3a8eb6cecebf9f7775bf0e9d0132789991ebd30187765979bbd9f",
-        "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#VersionsTab::234": "c1c88c4077551737273a87ff7b3fa3a7db3147ac5e1b7033220fd48b44a16a0f",
-        "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#HistoryTab::314": "31014ad5e6aea7dd18fc44cf0394a76ad21be52711bf3741cbb5dd2a2f14b145",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ChoiceOptionsDisplay::430": "67fbb7caec3efef4f7cb33077641dac376d84460c725945dbdb846aca3c73d70",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ChoiceAnswerForm::455": "56810df8259248313a6aebbf9b1deb022313a141c4c55c7355eb18226327bc74",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#QATab:QATab:528": "5edc3fdfef87e4976fac505bbeae99a2857724025dc99c6a10367a50d1fa65df",

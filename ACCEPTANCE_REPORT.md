@@ -5972,3 +5972,21 @@ definition intact.
 All 18 installed Community, 18 Core source and 21 frontend guideline
 configuration cases passed. A16 remains partial across the other gates.
 [Guideline binding policy verification](inventory/r5-guideline-binding-policy-verification.json).
+
+### Keyboard access to Discovery activity and versions
+
+The installed Chromium replay used native REST edits and completion
+transitions to create Ideation and Refinement history and snapshots. At
+1,440 × 960 and 390 × 844, Tab reached each disclosure with visible focus.
+Enter opened the diff or snapshot, Space closed it, and Escape restored
+focus to the detail opener. REST readback confirmed the same snapshots,
+versions and lifecycle states. Some narrow Activity headings still
+truncate summaries. The expanded content is readable.
+
+All 91 focused Vitest cases passed. The first browser run found the
+controls in the accessibility tree and failed on the test locator's
+scope. The replay passed with the corrected locator and the same wheel.
+The wheel served all 79 frontend assets and retained 1,408 identical
+non-frontend members, 19 public MCP tools and eight resources. A62
+remains partial and A92 remains pending.
+[Discovery history keyboard verification](inventory/r5-discovery-history-keyboard-verification.json).
