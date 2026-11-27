@@ -167,6 +167,7 @@ from core.application.use_cases import (
     UpdateSpecCommand,
     UpdateSpecUseCase,
 )
+from pulse_lite.inbound.code_evidence_remediation import project_spec_code_traceability_error
 from pulse_lite.inbound.rest_adapter import RESTAdapterContract
 from core.repositories import PulseUnitOfWork, UnitOfWorkFactory
 from core.models.schemas import (
@@ -1899,7 +1900,7 @@ async def move_spec(
     except CodeTraceabilityContractError as exc:
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail=exc.to_error_dict(),
+            detail=project_spec_code_traceability_error(exc),
         ) from exc
     except ValueError as e:
         from core.application.delivery_errors import DeliveryGateBlocked

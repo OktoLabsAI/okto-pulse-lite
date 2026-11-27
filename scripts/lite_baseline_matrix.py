@@ -6105,7 +6105,8 @@ REVIEWED_SURFACE_DELTAS = {
     "api_routes:community:POST:/api/v1/specs/{spec_id}/move": (
         f"{SPEC_VALIDATION_DELTA[0]}/M02/R08/K17",
         f"{SPEC_VALIDATION_DELTA[1]} Return the native Rejected handoff conflict for scenario removal through the Spec collection writer. "
-        + DELIVERY_CLOSEOUT_REST_GUIDANCE,
+        + DELIVERY_CLOSEOUT_REST_GUIDANCE
+        + " Direct pending Code Evidence to the retained Matrix and the scoped REST link or disposition actions.",
     ),
     **dict.fromkeys(REQUIREMENT_LINT_WRITE_ROUTE_IDS, (
         "M02/K17", "Accept the legacy optional evaluated rule count in both Requirement Lint REST submission paths.",

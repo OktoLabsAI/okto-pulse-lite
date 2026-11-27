@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pulse_lite.inbound.code_evidence_remediation import (
+    SPEC_EVIDENCE_DISPOSITION_REQUIRED, SPEC_EVIDENCE_GUIDANCE,
+)
+
 if TYPE_CHECKING:
     from core.application.errors import CardOperationError
     from core.services.critical_context_guard import FullContextGuardError
@@ -17,6 +21,7 @@ _SPEC_VALIDATION_REMEDIATION = (
     "and submission_fence. Call pulse_transition with action=validate and a new request_id."
 )
 _SPEC_GATE_REMEDIATION = {
+    SPEC_EVIDENCE_DISPOSITION_REQUIRED: SPEC_EVIDENCE_GUIDANCE,
     "spec_evaluation_required": (
         "Call pulse_read with target_type=spec and profile=evaluations. "
         "Use its revision as expected_revision in pulse_transition with action=submit_evaluation, "
