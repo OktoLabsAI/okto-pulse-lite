@@ -34297,7 +34297,8 @@
     "files:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/KGValidationTab.tsx": {
@@ -34317,7 +34318,8 @@
     "files:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/ProjectStructureTab.tsx": {
@@ -34632,7 +34634,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
@@ -36186,7 +36189,8 @@
     "files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-native-delivery-browser-verification.json"
+        "inventory/r5-installed-native-delivery-browser-verification.json",
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
@@ -62218,7 +62222,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx": {
@@ -62966,7 +62971,8 @@
     "frontend_test_files:community:frontend/tests/e2e/installed-delivery.spec.ts": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-installed-native-delivery-browser-verification.json"
+        "inventory/r5-installed-native-delivery-browser-verification.json",
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/tests/e2e/kg-canvas-auto-update.spec.ts": {
@@ -178728,36 +178734,43 @@
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTab:IntegrationRequirementsTab:84": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabEditor::88": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabProps::7": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#LinkTaskPicker::47": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#TYPES::25": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#TYPE_LABELS::27": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/KGValidationTab.tsx#<module>::1": {
@@ -178830,36 +178843,43 @@
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#LinkTaskPicker::37": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTab:ObservabilityRequirementsTab:74": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabEditor::78": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabProps::7": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#SIGNAL_LABELS::27": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#SIGNAL_TYPES::25": {
       "disposition": "KEEP",
       "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/ProjectStructureTab.tsx#<module>::1": {
@@ -179994,6 +180014,7 @@
     "ui_components:community:frontend/src/components/specs/__tests__/RequirementTabIdentity.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-operational-requirement-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/RequirementVerificationPanel.test.tsx#<module>::1": {

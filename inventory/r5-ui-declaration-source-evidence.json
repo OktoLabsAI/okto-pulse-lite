@@ -1,9 +1,9 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 66,
-  "checked_declarations": 950,
-  "checked_modules": 7,
+  "checked_files": 68,
+  "checked_declarations": 960,
+  "checked_modules": 9,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
     "frontend/src/App.tsx": {
@@ -617,6 +617,36 @@
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabMountStrategy:AccessibleTabMountStrategy:10": "9bbc83319dc79765ed8310eee0cff7a52f0979b1e42883457152eb19f83a6049",
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanelProps:AccessibleTabPanelProps:33": "1a03bbcff89afa04bc776d7e7cb3fc9c16f39447df30908d744402c259945351",
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251": "7da6f63a7ba035a12d529a2761ff4ced8112bd455b9f25d8140aeff94a331298"
+      }
+    },
+    "frontend/src/components/specs/IntegrationRequirementsTab.tsx": {
+      "baseline_blob": "80100686ec8b5bda962361727bbcb8ee210e587b",
+      "candidate_blob": "0c78d3a95c10654005c79157e1cbd89c941f7f14",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTabProps::7": "a28be1e172ef47dc31bc85bef00cdcea70a24fe65c00f7c98d41f4c7276162f8",
+        "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#TYPES::25": "3954c99c048c563852ed00ade4e2fc07db903c0ebaccf9bcb68948ef79864ffd",
+        "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#TYPE_LABELS::27": "a86ffedd4859d9afaa611861066d3c3bbd0d8f4c599b6d0c8fba58cdd71bea4c",
+        "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#LinkTaskPicker::47": "c69b9cc813e0331f88dfd57ffe534e6d4248eda7343d4744201c5af3df3e62da",
+        "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#IntegrationRequirementsTab:IntegrationRequirementsTab:84": "ab4bc851be332d94b5351819b29cadd5f324678bcc8ed798fcbdb97a11659865"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/specs/IntegrationRequirementsTab.tsx#<module>::1",
+        "digest": "cb470a77099ae062023ed5ce843a7d49a44a1f2e213d4e611a555bc03b884acc"
+      }
+    },
+    "frontend/src/components/specs/ObservabilityRequirementsTab.tsx": {
+      "baseline_blob": "08b0cd731bfd0aabec10bcc23c79ccdce3b2cbc1",
+      "candidate_blob": "62bfa6f44ce243d0bb11349939ffd3a3c07c2ede",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTabProps::7": "9fd083398a0ece95923f86e0f0da79599b1950d31c84130ac23a5740e133c94e",
+        "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#SIGNAL_TYPES::25": "5af58c93c2d9fa33173c039b1819e8bda0ac1a1970e00483cbc74fe1da1e3849",
+        "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#SIGNAL_LABELS::27": "53157aed36c6051c981df20b19001426633df732a8e916b1886e87c9f10f3cc0",
+        "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#LinkTaskPicker::37": "c69b9cc813e0331f88dfd57ffe534e6d4248eda7343d4744201c5af3df3e62da",
+        "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#ObservabilityRequirementsTab:ObservabilityRequirementsTab:74": "b9e6cb6a9a6dba3b3fcc55e04c29fedf7adc6ed3071cbd9cc7c0586d9e3b3551"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/specs/ObservabilityRequirementsTab.tsx#<module>::1",
+        "digest": "70273f4f6522fc4424352fbbe707deac0333b15762a57a6ed2d35e9cfa2ce70c"
       }
     },
     "frontend/src/components/specs/SpecCoveragePanel.tsx": {

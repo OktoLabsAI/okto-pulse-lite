@@ -5889,3 +5889,19 @@ five-second timeout. All 79 frontend manifest responses matched the wheel.
 The package retained 19 public MCP tools and eight resources. A92 remains
 open for aggregate acceptance.
 [Readiness action verification](inventory/r5-readiness-rest-action-projection-verification.json).
+
+### Keyboard navigation for Integration and Observability requirements
+
+Chromium reached the installed Spec disclosures with Tab and toggled them
+with Enter and Space at desktop and mobile widths. The controls kept
+visible focus, exposed their expanded state and left Edit and Remove as
+separate tab stops. The REST readback confirmed the original Spec revision
+and both requirement records. The first replay reached all keyboard
+assertions and received a 404 on the test's readback URL. Both browser
+cases passed after correcting that URL and reusing the same wheel.
+
+All 112 focused frontend cases passed. The wheel served 79 manifest
+assets and retained 1,408 byte-identical non-frontend members. The
+installed MCP registry still exposes 19 public tools and eight resources.
+A62 remains partial and A92 remains pending.
+[Requirement keyboard verification](inventory/r5-operational-requirement-keyboard-verification.json).
