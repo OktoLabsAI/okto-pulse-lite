@@ -38,6 +38,28 @@
         "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-focused.log",
         "sha256": "e65c707c5122dc6867788b04b545bb8aafe03b92b4eed5f007a6d3b4370a60f3"
       }
+    },
+    "full": {
+      "runner_input": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-full-input.json",
+        "sha256": "ea4ee96ad259bf645b9760992a7ca55176b27700cf3fbd679f6a64088c0a417a"
+      },
+      "files": 308,
+      "counts": {
+        "passed": 3155
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-full.xml",
+        "sha256": "3727531a1588b497a5562ba86c0ff18f2f721e50207b507c713b274668b8cd49"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-full.log",
+        "sha256": "aae1770dd1f5f784b0dc2c7d0425d362fb7cb986d954b472748b647e9b98e1eb"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-full-exit.txt",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
     }
   },
   "build": {
@@ -46,10 +68,6 @@
       "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-fidelity-build.log",
       "sha256": "37833ebea114b86f388f88dfe27a7e3a1e0c6ba599b8d6128f645f6d6489b88e"
     }
-  },
-  "wheel": {
-    "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
-    "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
   },
   "previous_wheel": {
     "path": "D:/tmp/r5qa-5ff971bc/graph-sidebar-keyboard/package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
@@ -67,6 +85,29 @@
     "bundle_verifier_log": {
       "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/frontend-dist-verify.log",
       "sha256": "c40e1bf2144be8b20df8cdaa5160b23f80af59691b412da2b63096eac615d1bf"
+    },
+    "installed_http_recheck": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/served-assets.json",
+      "sha256": "c1f14b85a7f2007587e84afb65ebe8f0211100dea2b2c2eff45db2068489f215"
     }
+  },
+  "installed_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+  },
+  "installed_smoke": {
+    "result": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel-smoke.json",
+      "sha256": "9540419f44fc22870480a5ba8dbc662cb03203f08e825f02b7481716009c89f5"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel-smoke-exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "installed_members_verified": 1486,
+    "mcp_tools": 19,
+    "mcp_resources": 8,
+    "restart": true,
+    "full_backup_restored": true
   }
 }

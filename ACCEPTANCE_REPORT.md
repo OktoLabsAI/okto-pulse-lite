@@ -5468,9 +5468,18 @@ stays open. The credential stays hidden during denial. After the second
 list request returns, the modal still offers the previously revealed key
 and uses it in the copied configuration.
 
-All 51 focused cases passed. The new wheel matches the 80 packaged files
-and retains all 1,406 non-frontend payload members byte for byte. The
-packaged diagram check matched 27 modules after resolving generated chunk
-names. The full Vitest run on the new checkout and the installed-wheel
-smoke have separate pending results.
-[Focused evidence and package hashes](inventory/r5-frontend-regression-fidelity-verification.json).
+All 51 focused cases and all 3,155 Vitest cases passed on the new checkout.
+The Agents test ran under its original tag title. The Guideline test ran
+under the updated editor group. The current comparison finds 3,066
+same-title occurrences and reviews the remaining 39 original titles against
+12 passing counterparts and 27 authorized changes. It still lists 25
+original browser and exploratory files outside Vitest.
+[Current Vitest comparison](inventory/r5-frontend-regression-fidelity-reconciliation.json).
+
+The new wheel retains all 1,406 non-frontend payload members byte for byte.
+The install verified 1,486 wheel members, and its app served all 79 manifest
+entries. The diagram check matched 27 modules after resolving generated
+chunk names. The installed smoke confirmed 19 public MCP tools, eight
+resources, and an authenticated Project read after restart and backup restore.
+Full feature acceptance remains open.
+[Test and package evidence](inventory/r5-frontend-regression-fidelity-verification.json).

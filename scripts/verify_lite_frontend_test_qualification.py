@@ -94,13 +94,15 @@ def verify_reviews(review: dict, matrix: dict, baseline_blobs: dict, product_blo
     return counts, pending
 
 
-def compare(repo: Path, *, historical: bool = False) -> dict:
+def compare(repo: Path, *, historical: bool = False,
+            candidate_file: str = "r5-frontend-regression-fidelity-verification.json",
+            review_file: str = "r5-frontend-regression-fidelity-case-review.json") -> dict:
     inventory = repo / "inventory"
     paired_path = inventory / "r5-frontend-v043-paired-results.json"
-    candidate_path = inventory / "r5-graph-sidebar-keyboard-verification.json"
+    candidate_path = inventory / candidate_file
     identity_path = inventory / "baseline-identity.json"
     files_path = inventory / "frontend_test_files.csv"
-    reviews_path = inventory / "r5-current-frontend-case-review.json"
+    reviews_path = inventory / review_file
     matrix_path = repo / "CHANGE_MATRIX.csv"
     paired = read_json(paired_path)
     candidate = read_json(candidate_path)
@@ -114,6 +116,8 @@ def compare(repo: Path, *, historical: bool = False) -> dict:
     baseline_tree = git(repo, "rev-parse", f"{pinned}:frontend").strip()
     product_tree = git(repo, "rev-parse", f"{product}:frontend").strip()
     require(baseline_tree == baseline_run["git_frontend_tree"], "The baseline frontend Git tree differs")
+    require(candidate.get("frontend_tree", product_tree) == product_tree,
+            "The result does not refer to the recorded Lite frontend Git tree")
     if not historical:
         require(product_tree == git(repo, "rev-parse", f"{checkout}:frontend").strip()
                 and not git(repo, "status", "--porcelain", "--untracked-files=all", "--", "frontend"),
@@ -139,6 +143,15 @@ def compare(repo: Path, *, historical: bool = False) -> dict:
             "The original JUnit totals differ from the recorded run")
     require(lite_cases.total() == candidate_run["counts"]["passed"],
             "The Lite JUnit total differs from the recorded run")
+    launch = candidate_run.get("runner_input")
+    if launch is not None:
+        recorded = read_json(verify_file(repo, launch))
+        require((recorded["source_commit"], recorded["frontend_git_tree"]) == (product, product_tree),
+                "The Lite Vitest launch does not match the candidate Git tree")
+    terminal = candidate_run.get("terminal")
+    if terminal is not None:
+        require(verify_file(repo, terminal).read_text(encoding="utf-8-sig").strip() == "0",
+                "The Lite Vitest command did not exit successfully")
     require(original_files <= pinned_blobs.keys() and lite_files <= product_blobs.keys(),
             "A Vitest suite has no inventoried or tracked test file")
     wheel = candidate["installed_wheel"]
@@ -163,6 +176,7 @@ def compare(repo: Path, *, historical: bool = False) -> dict:
         "lite": {"commit": product, "frontend_tree": product_tree, "embedded_frontend_tree": current_payload,
                  "passing_files": len(lite_files), "passing_cases": lite_cases.total(),
                  "junit": candidate_run["junit"], "log": candidate_run["log"],
+                 **({"terminal": terminal} if terminal is not None else {}),
                  "wheel": {name: wheel[name] for name in ("path", "sha256")}},
         "same_title_occurrences": shared.total(),
         "same_title_occurrences_in_unchanged_test_files": sum(count for (path, _), count in shared.items()
@@ -186,8 +200,13 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--historical", action="store_true",
                         help="Verify the recorded candidate commit when the checkout has advanced")
+    parser.add_argument("--candidate-evidence", default="r5-frontend-regression-fidelity-verification.json",
+                        help="Name of the result file under inventory")
+    parser.add_argument("--case-review", default="r5-frontend-regression-fidelity-case-review.json",
+                        help="Name of the original-title review under inventory")
     args = parser.parse_args()
-    report = compare(Path(__file__).resolve().parents[1], historical=args.historical)
+    report = compare(Path(__file__).resolve().parents[1], historical=args.historical,
+                     candidate_file=args.candidate_evidence, review_file=args.case_review)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{report['baseline']['passing_cases']} pinned passes, {report['lite']['passing_cases']} Lite passes, "
           f"{report['same_title_occurrences']} matched occurrences")
