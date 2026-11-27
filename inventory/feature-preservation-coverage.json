@@ -11043,7 +11043,8 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-decision-coverage-transport-verification.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-current-decision-planning-policy-verification.json"
       ]
     },
     "board_setting:skip_ir_coverage_global": {
@@ -70331,7 +70332,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-spec-planning-structural-gate-verification.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-current-decision-planning-policy-verification.json"
       ]
     },
     "gate_contract:spec_planning_integration_coverage": {
