@@ -1,0 +1,328 @@
+{
+  "scope": "Installed REST/MCP Board policies and an active Decision's native planning gate. A16 remains partial across the wider gate inventory.",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "M08",
+    "A16",
+    "A17",
+    "A68",
+    "A92"
+  ],
+  "wheel_source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238",
+  "pinned_core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+  "pinned_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1482,
+    "payload_sha256": "89dbe2ecc9574416ae5171c5e366599950956b8be67a5020de03031e0a1415d6",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "installed_member_count": 1486,
+    "path": "D:/tmp/r5qa-5ff971bc/done-guide-2e5daf26/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "original_databases_used": false,
+  "pinned_decision_predicates": {
+    "planner_paths": [
+      "src/okto_pulse/core/domain/decision_verification.py",
+      "src/core/domain/decision_verification.py"
+    ],
+    "planner_ast_sha256": "2444ec16532566b57c5891e7f2dc4ae356fd87b19576501f8d1c6ce12ae322ea",
+    "admission_paths": [
+      "src/okto_pulse/core/services/main.py",
+      "src/core/services/main.py"
+    ],
+    "admission_method": "CardService.check_decisions_coverage",
+    "admission_method_after_import_relocation_ast_sha256": "7186e45231d6982c67238b83a4de4db149e82ac9ed2a930366da158d2874e891"
+  },
+  "current_board_settings_replay": {
+    "script": {
+      "path": "scripts/verify_lite_board_settings_runtime.py",
+      "sha256": "2a683ae2cc1c1883595e3072eb625c7b28663e72f6be9e4c342545faf5d6eee0"
+    },
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/board-policy-4b9819ab/planning.json",
+      "sha256": "854a9bd452b2a722ff49f51ef5a809fc34f0f141afa9fdddc234ba464deaf66d"
+    },
+    "paths_after_restart": [
+      "allow_agent_self_answering",
+      "analytics",
+      "analytics.flow_health",
+      "analytics.flow_health.general_stale_hours",
+      "analytics.flow_health.overrides",
+      "analytics.flow_health.rejected_stale_hours",
+      "analytics.flow_health.version",
+      "analytics.version",
+      "auto_derive_spec_resource_types",
+      "auto_derive_spec_resources_enabled",
+      "bug_learning_closeout",
+      "bug_test_gate_min_severity",
+      "code_traceability",
+      "code_traceability.accepted_attestor_policy",
+      "code_traceability.evidence_attestation",
+      "code_traceability.minimum_trust",
+      "code_traceability.mode",
+      "code_traceability.observed_state_policy",
+      "code_traceability.overlap_policy",
+      "code_traceability.preflight_freshness_seconds",
+      "code_traceability.receipt_content",
+      "code_traceability.target_resolution",
+      "delivery_evidence_gate",
+      "design_system_gate_mode",
+      "impact_evidence_mode",
+      "kg_query_timeout_ms",
+      "lint_languages",
+      "max_drift",
+      "max_ideation_ambiguity",
+      "max_refinement_ambiguity",
+      "max_scenarios_per_card",
+      "max_spec_ambiguity",
+      "min_completeness",
+      "min_confidence",
+      "min_spec_assertiveness",
+      "min_spec_clarity",
+      "min_spec_confidence",
+      "min_spec_decidability",
+      "missing_link_gate",
+      "require_full_context_for_critical_actions",
+      "require_ideation_ambiguity_gate",
+      "require_refinement_ambiguity_gate",
+      "require_spec_resource_task_coverage",
+      "require_spec_validation",
+      "require_task_validation",
+      "require_test_task_for_bug",
+      "reviewer_separation_mode",
+      "skip_code_evidence_coverage_global",
+      "skip_cognitive_consolidation",
+      "skip_contract_coverage_global",
+      "skip_decisions_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_task_requirement_link_gate_global",
+      "skip_test_coverage_global",
+      "skip_test_evidence_global",
+      "skip_trs_coverage_global"
+    ],
+    "coverage_override_edits": [
+      "skip_contract_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_task_requirement_link_gate_global",
+      "skip_test_coverage_global",
+      "skip_trs_coverage_global"
+    ],
+    "additional_policy_edits": [
+      "require_architecture",
+      "disable_resource_coverage",
+      "reenable_resource_coverage",
+      "derive_mockups_only",
+      "disable_resource_automation",
+      "disable_spec_validation",
+      "skip_code_evidence"
+    ],
+    "rest_mcp_agreed": true,
+    "control_board_unchanged": true,
+    "stale_flow_health_rejection": "flow_health_settings_version_conflict",
+    "rejected_invalid_values": [
+      "impact_evidence_mode",
+      "code_traceability.preflight_freshness_seconds"
+    ]
+  },
+  "decision_qualification": {
+    "script": {
+      "path": "scripts/verify_lite_decision_planning_gate.py",
+      "sha256": "4cc9bd7d4598a5fd4fdc7a1eb8c671935c1b9d899dbe045db35ac25fbf3fd204"
+    },
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/board-policy-4b9819ab/decision.json",
+      "sha256": "ae404ebeb1ec68ef7ff47ac19d4e4630dae5b02823f8f6152ef70d2d61f3c1c6"
+    },
+    "observations": {
+      "without_decisions": {
+        "edited": {
+          "key": "decision_verification",
+          "state": "ready",
+          "mode": "blocking",
+          "applicable": false,
+          "native_result": "not_applicable",
+          "result_ids": [],
+          "reason_codes": [],
+          "message": null,
+          "next_action": null
+        },
+        "control": {
+          "key": "decision_verification",
+          "state": "ready",
+          "mode": "blocking",
+          "applicable": false,
+          "native_result": "not_applicable",
+          "result_ids": [],
+          "reason_codes": [],
+          "message": null,
+          "next_action": null
+        }
+      },
+      "missing_plan": {
+        "edited": {
+          "key": "decision_verification",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "decision_verification_required"
+          ],
+          "message": "decision_verification_plan_incomplete: dec_cd1619ed: decision_verification_required",
+          "next_action": "review_planning_content"
+        },
+        "control": {
+          "key": "decision_verification",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "decision_verification_required"
+          ],
+          "message": "decision_verification_plan_incomplete: dec_1f828123: decision_verification_required",
+          "next_action": "review_planning_content"
+        }
+      },
+      "after_legacy_skip": {
+        "edited": {
+          "key": "decision_verification",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "decision_verification_required"
+          ],
+          "message": "decision_verification_plan_incomplete: dec_cd1619ed: decision_verification_required",
+          "next_action": "review_planning_content"
+        },
+        "control": {
+          "key": "decision_verification",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "decision_verification_required"
+          ],
+          "message": "decision_verification_plan_incomplete: dec_1f828123: decision_verification_required",
+          "next_action": "review_planning_content"
+        }
+      },
+      "after_plan": {
+        "edited": {
+          "key": "decision_verification",
+          "state": "ready",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "passed",
+          "result_ids": [],
+          "reason_codes": [],
+          "message": null,
+          "next_action": null
+        },
+        "control": {
+          "key": "decision_verification",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "decision_verification_required"
+          ],
+          "message": "decision_verification_plan_incomplete: dec_1f828123: decision_verification_required",
+          "next_action": "review_planning_content"
+        }
+      },
+      "after_restart": {
+        "edited": {
+          "key": "decision_verification",
+          "state": "ready",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "passed",
+          "result_ids": [],
+          "reason_codes": [],
+          "message": null,
+          "next_action": null
+        },
+        "control": {
+          "key": "decision_verification",
+          "state": "blocked",
+          "mode": "blocking",
+          "applicable": true,
+          "native_result": "failed",
+          "result_ids": [],
+          "reason_codes": [
+            "decision_verification_required"
+          ],
+          "message": "decision_verification_plan_incomplete: dec_1f828123: decision_verification_required",
+          "next_action": "review_planning_content"
+        }
+      }
+    },
+    "current_verification_plan_required_even_with_legacy_override": true,
+    "settings_and_gate_verified_after_restart": true
+  },
+  "python": {
+    "current_core_source": {
+      "origin": "Current transplanted Core source through its native qualification harness",
+      "passed": 4,
+      "cases": [
+        "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-True-rest]",
+        "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-True-mcp]",
+        "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-False-rest]",
+        "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-False-mcp]"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/board-policy-4b9819ab/source.xml",
+        "sha256": "7bf5ea4f8340bce0e0e1d4ee289cd536111d4e20549b0d3b7e9640d6c421595b"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/board-policy-4b9819ab/source.log",
+        "sha256": "5d79ac6de24efeb246c57944c2836ecb4e119ac74d889070d37ef0ee20799551"
+      }
+    },
+    "installed_community": {
+      "origin": "Installed wheel import paths",
+      "passed": 15,
+      "cases": [
+        "test_native_scope_review_satisfies_without_cards_and_replays",
+        "test_native_review_agrees_with_coverage_and_does_not_add_implementation_credit",
+        "test_board_decision_coverage_preserves_current_proof_and_legacy_skip[native_schema]",
+        "test_conflicting_result_is_not_hidden_until_explicit_reconciliation",
+        "test_forgery_and_stale_fences_rejected_before_insert[source-source_unresolved]",
+        "test_forgery_and_stale_fences_rejected_before_insert[scope-scope_conflict]",
+        "test_forgery_and_stale_fences_rejected_before_insert[version-version_conflict]",
+        "test_forgery_and_stale_fences_rejected_before_insert[revision-revision_conflict]",
+        "test_decision_author_can_record_an_attributed_observation",
+        "test_material_change_and_human_revocation_block_without_erasing_history",
+        "test_comment_or_technical_version_preserves_base_but_new_edition_does_not",
+        "test_narrow_inspection_survives_unrelated_edit_but_not_its_observed_requirement",
+        "test_atomic_batch_and_changed_idempotency_payload",
+        "test_competing_edit_before_fence_cannot_admit_old_scope",
+        "test_native_obligations_and_inspection_are_and_without_extra_card[native_schema]"
+      ],
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/board-policy-4b9819ab/installed.xml",
+        "sha256": "6977872c29d5120cd3b34adc076cff3c3cdff664d6a172576567d24289f18394"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/board-policy-4b9819ab/installed.log",
+        "sha256": "e8db1c8b7debfe1917f48e654f92a38f7846d5c5371039499003951a63fded73"
+      }
+    }
+  }
+}

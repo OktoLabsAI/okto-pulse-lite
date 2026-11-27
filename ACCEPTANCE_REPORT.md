@@ -5793,3 +5793,23 @@ refused to start from the unsupported baseline copy. All 87 focused storage
 tests passed using the installed package. All databases used for this
 replay were disposable fixtures. A92 remains open for the wider audit.
 [Installed storage replay evidence](inventory/r5-current-installed-storage-replay.json).
+
+### Current Board policies and Decision planning
+
+The installed wheel read back all 58 tagged Board Settings paths after
+restart. The replay compared REST and `pulse_next` through seven coverage
+override edits and seven further planning policy edits. The control Board
+retained its original settings.
+
+Two additional disposable Boards each had an active Decision with no
+verification plan. Both transports reported the same blocking result.
+Saving the legacy `skip_decisions_coverage_global` switch left that result
+in place. Adding a scoped inspection plan through `pulse_decision_save`
+cleared the gate on the edited Board. The control Board remained blocked
+after restart, and the decision reads left both Specs intact.
+
+The tagged Decision planner and admission predicate matched after the Core
+import relocation. Fifteen installed Community tests and four Core source
+cases passed, including promotion refusal and rollback with Spec validation
+enabled and disabled. A16 remains partial across the wider gate inventory.
+[Decision planning policy evidence](inventory/r5-current-decision-planning-policy-verification.json).
