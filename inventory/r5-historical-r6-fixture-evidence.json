@@ -1,0 +1,69 @@
+{
+  "scope": "Read-only verification of the historical R6.4 journal for the separate Core and Community installation. The unified Lite journey remains open.",
+  "wrapper": "test_baseline:community:tests/acceptance_v043.py#InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle",
+  "historical_result": {
+    "path": "D:/projetos/Techridy/output/playwright/e2e-remediation-043-20261104/r107-installed-20261107/installed-acceptance.json",
+    "sha256": "d648aeff303f50b208993ec84d2d748803c1c88ad861a27f0a5e3441766aa4ca"
+  },
+  "installed_source_commits": {
+    "community": "e08e115e4e90288f4a96848e6b7451a495f2705f",
+    "core": "8564862814ec0bc4102081276a9b4a34c12005b4"
+  },
+  "journal": {
+    "path": "D:/projetos/Techridy/output/playwright/e2e-remediation-043-20261104/r107-installed-20261107/run.json",
+    "sha256": "baceba57d0deaa084636612438578c7dd29955c29396d9b084560521603f8e8c"
+  },
+  "package_plan": {
+    "path": "D:\\Projetos\\Techridy\\output\\playwright\\e2e-remediation-043-20261104\\r99-package-source-plan.json",
+    "sha256": "238bdc124f116cf5c1f0a9964cc3066486f063e9aed34cbcdacf34c89e0edec5"
+  },
+  "frontend_origin_plan": {
+    "path": "D:\\Projetos\\Techridy\\output\\playwright\\e2e-remediation-043-20261104\\r6u-package-source-plan.json",
+    "sha256": "35b626d882c858a27afd70c24a4be55ed1c10a8c81f00d71a179094d84f34cb7"
+  },
+  "original_frontend_build": {
+    "path": "D:\\Projetos\\Techridy\\output\\playwright\\e2e-remediation-043-20261104\\r6t-package-wheels-verification.json",
+    "sha256": "3cbad4d89216c0b5cf50d6ff7def38118361b05d6f9ecef1008b3dd6f85bff20"
+  },
+  "historical_wheels": {
+    "core": {
+      "path": "D:\\Projetos\\Techridy\\output\\playwright\\e2e-remediation-043-20261104\\r99-wheels\\okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "b9b3b8bc8bc4fa8f29670f6cfce780e8e9df1e2ef6dca1f82feb23de8ba0c52b",
+      "present_at_readback": true
+    },
+    "community": {
+      "path": "D:\\Projetos\\Techridy\\output\\playwright\\e2e-remediation-043-20261104\\r99-wheels\\okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "ac6759b3d8654b008630aa4596a8fc425b33039950f34e3ed33f1da03d6da12e",
+      "present_at_readback": true
+    }
+  },
+  "fixture_targets": {
+    "A": {
+      "commit": "670067eb3d5dde1ce7f24cc83a81d31225dc9320",
+      "sha256": "7c23733b91a4deb7cef55a9c47d506056f858ea33dc45985bd63e1c57a60657b"
+    },
+    "B": {
+      "commit": "876e57c4dc84e06c5227ef67e16193524dc6a1e9",
+      "sha256": "7c23733b91a4deb7cef55a9c47d506056f858ea33dc45985bd63e1c57a60657b"
+    }
+  },
+  "original_frontend_artifacts": 79,
+  "historical_assets_observed": 77,
+  "historical_issued_records": 6,
+  "historical_associations": 5,
+  "historical_ledger_preserved": true,
+  "human_form_images": [
+    {
+      "path": "D:/projetos/Techridy/output/playwright/e2e-remediation-043-20261104/r107-installed-20261107/human-update.png",
+      "sha256": "d3c1fc6e6122666c3808a7dd2c3ece09201a4a5bb9d65fff68a17b4caa915d0d"
+    },
+    {
+      "path": "D:/projetos/Techridy/output/playwright/e2e-remediation-043-20261104/r107-installed-20261107/human-delivery.png",
+      "sha256": "fceb216c6c348276ab5f1acc471ab3e292c10f2ec2afad6c80a7d799ce49d6f5"
+    }
+  ],
+  "lite_related_evidence": [
+    "inventory/r5-installed-two-basis-delivery.json",
+    "inventory/r5-installed-human-delivery-verification.json"
+  ]
+}

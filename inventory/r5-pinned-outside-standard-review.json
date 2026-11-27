@@ -1,0 +1,73 @@
+{
+  "scope": "Source-reviewed replacement selectors for pinned declarations without a same-name case in standard pytest.",
+  "frozen_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "authorized_replacements": {
+    "test_baseline:community:tests/local_readiness_previous_binary.py#test_previous_community_binary_refuses_upgraded_copy": {
+      "authority": "M01/M12",
+      "reason": "SC24 explicitly invokes the retained Community predecessor test along with the rollback assertions. The matched fixture replay uses both v0.4.2 wheels and checks that the upgraded copy remains byte-identical.",
+      "selector": "upstream/core/tests/test_readiness_native_scenarios.py::PersistedReadinessNativeScenarios::test_sc24_read_rollback_and_previous_binary_refusal",
+      "pinned_test_blob": "a0d6cc60cedc99085eb28c84735a7fe3d0cd5a00",
+      "frozen_test_blob": "4caffa149bcd9d39395fc31605925de1890d0919"
+    },
+    "test_baseline:core:tests/test_architecture_repository.py#test_create_rejects_non_excalidraw_diagram_format": {
+      "authority": "A1-10",
+      "reason": "Keep the repository rejection for unsupported payload formats. Use PlantUML after Mermaid was admitted for new diagrams.",
+      "selector": "upstream/core/tests/test_architecture_repository.py::test_create_rejects_unsupported_architecture_authoring_format",
+      "pinned_test_blob": "2675eb343000bf568595510b27b1abb7fe49e722",
+      "frozen_test_blob": "dfe4a3feb92070081f960ee6a8f6b0843d034a37"
+    },
+    "test_baseline:core:tests/test_architecture_rest.py#test_rest_rejects_non_excalidraw_diagram_format": {
+      "authority": "A1-10",
+      "reason": "Preserve both the validation issue and the HTTP 422 write refusal. The same routes reject PlantUML after Mermaid became supported.",
+      "selector": "upstream/core/tests/test_architecture_rest.py::test_rest_rejects_unsupported_architecture_authoring_format",
+      "pinned_test_blob": "72c069461b30ef755daff3d363de7a0b7c25bfae",
+      "frozen_test_blob": "45e6cf9367879039ff4bf009dceae85b5ecb3099"
+    },
+    "test_baseline:core:tests/test_decision_review.py#test_scope_executor_cannot_review_with_enforced_separation": {
+      "authority": "M04/M08/R02",
+      "reason": "A scope executor can submit review, while the original decision_scope_executor conflict stays visible as an attribution warning.",
+      "selector": "upstream/core/tests/test_decision_review.py::test_scope_executor_can_review_with_an_attribution_warning",
+      "pinned_test_blob": "b32586d718cf0c0f39c9c4d6b3d013fa682ef7d3",
+      "frozen_test_blob": "8370e50e56ea66140b0b1bde54275acd9aa016bd"
+    },
+    "test_baseline:core:tests/test_native_semantic_admission.py#test_native_admissibility_preserves_confidence_and_blocking_separation": {
+      "authority": "M03/M08/R02",
+      "reason": "The validation still enforces minimum Confidence for both identities and both enforcement modes. It admits the subject editor at the minimum.",
+      "selector": "upstream/core/tests/test_native_semantic_admission.py::test_native_admissibility_requires_confidence_regardless_of_assessor",
+      "pinned_test_blob": "55d38106c74c57d8b033a249bb6a041f9faa8318",
+      "frozen_test_blob": "904a7c2ec9b053fc1d7920ee5791f3cdb18cb7dd"
+    },
+    "test_baseline:core:tests/test_r5_impl3_qa_role_separation.py#test_ac8_spec_qa_service_flag_off_same_principal_accepted": {
+      "authority": "M03/R02",
+      "reason": "The replacement uses the same stored allow flag, native Spec Q&A service and answer, with an explicit same-actor attribution assertion.",
+      "selector": "upstream/core/tests/test_r5_impl3_qa_role_separation.py::test_spec_qa_accepts_same_actor_with_stored_allow_flag",
+      "pinned_test_blob": "decf2fc3e1bea83bd62da6557908f875713aaa24",
+      "frozen_test_blob": "ee8461d77facdb22d9e4c5911445ea786a8987e9"
+    },
+    "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_registry_preserves_thirteen_live_gate_edges_after_sprint_retirement": {
+      "authority": "M03/M04/M08/R01/A1-06",
+      "reason": "The exact registry set retains the 13 pinned edges and includes the Review edges for Refinement and Spec. The policy contract version stays the same.",
+      "selector": "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py::test_registry_keeps_semantic_gates_on_live_lite_edges",
+      "pinned_test_blob": "03263dfecce124838efc8ff060ae01a7668e6603",
+      "frozen_test_blob": "518e152aa14fe4301972e3edc48c9435a474d4c2"
+    },
+    "test_baseline:core:tests/test_skb_b12_guideline_import_export_use_case.py#test_metric_import_requires_author_capability_before_adapter_access": {
+      "authority": "A1-13",
+      "reason": "Import of custom definitions is refused before boards or storage adapters are consulted. The replacement covers both authority profiles and dry-run versus actual import.",
+      "selector": "upstream/core/tests/test_skb_b12_guideline_import_export_use_case.py::test_metric_import_is_refused_before_adapter_access",
+      "pinned_test_blob": "59cb05f206c2ed1570359c3bd7c2baacfeb158ad",
+      "frozen_test_blob": "b2fb069833e671b15665f2c006422dd4a14738c2"
+    },
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_only_validated_to_in_progress_starts_spec_execution": {
+      "authority": "M03/M08",
+      "reason": "Classify the approved Review execution and Done reopen edges as execution starts for dependency gating. Existing validated execution and other negative edges remain checked.",
+      "selector": "upstream/core/tests/test_spec_dependencies_core.py::test_validated_and_done_specs_can_enter_execution",
+      "pinned_test_blob": "a18bf05233595e7d0339b971e5c8d9c950e15780",
+      "frozen_test_blob": "bcdae330cb256614c2ee83c9444dc2a791dbce99"
+    }
+  }
+}

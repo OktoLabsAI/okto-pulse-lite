@@ -5276,6 +5276,31 @@ partial.
 [Execution audit](inventory/r5-pinned-pytest-execution.json) and
 [per-declaration results](inventory/r5-pinned-pytest-execution.csv).
 
+### Pinned Python declarations outside standard pytest
+
+The supplemental audit resolves 110 of the 111 declarations outside the
+standard collection. It verifies the passing child reports for 58 standalone
+acceptance methods and all stages of three Digest unittests. It binds 48
+declarations to separately observed counterparts within the change matrix.
+The remaining resolved declaration is the portable log filename helper.
+Both source versions explicitly exclude it from pytest discovery, and the
+same helper passed its filesystem portability test. The 15 declarations
+collected only under opt-in markers account for all 16 marked cases.
+[Supplemental execution reconciliation](inventory/r5-nonstandard-test-declarations.json)
+and [reviewed source counterparts](inventory/r5-pinned-outside-standard-review.json).
+
+The installed R6.4 A/B journey is the remaining Python declaration without
+qualified Lite evidence. A read-only verification recovered the historical
+completed journal for the separate Core and Community wheels. The source
+plans and A/B Git blobs match the recorded build, and the journal records six
+issuances, five associations and both human forms with preserved history.
+The Lite two-basis and human form replays provide their own installed
+evidence. The combined Lite replay still needs the original A/B source
+proofs. A03 and A68 remain partial for the wider preservation audit.
+[Historical A/B evidence](inventory/r5-historical-r6-fixture-evidence.json),
+[Lite two-basis replay](inventory/r5-installed-two-basis-delivery.json) and
+[Lite human forms](inventory/r5-installed-human-delivery-verification.json).
+
 ### Current release artifact across UI, REST, MCP and storage
 
 The audit matched all 1,486 installed wheel members byte for byte.
