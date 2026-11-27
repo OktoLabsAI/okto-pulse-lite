@@ -7,14 +7,17 @@ import json
 from pathlib import Path
 import re
 from uuid import UUID
+from zipfile import ZipFile
 
+from lite_baseline_inventory import git
 from verify_lite_planning_rest_replay import digest
-from verify_lite_rest_regressions import contract_only_operations_at
+from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import observe_junit
 
 
 EVIDENCE = Path("inventory/r5-agent-board-admin-rest-replay.json")
+COLD_DELETE_FIX = Path("inventory/r5-cold-board-delete-fix.json")
 BOARD_AUTHORITY = "M03/M08/R02/K06/A15"
 BOARD_OPERATIONS = {"api_routes:community:GET:/api/v1/boards", "api_routes:community:POST:/api/v1/boards"}
 DELETE_OPERATION = "api_routes:community:DELETE:/api/v1/boards/{board_id}"
@@ -157,3 +160,65 @@ def verify_agent_admin_rest(root, routes, entries, matrix, normalize, *, verify_
     return {"paired_cases": len(cases), "newly_qualified_operations": len(linked),
             "remaining_contract_only_operations": report["coverage"]["remaining_contract_only_total"],
             "cold_board_delete_regressions": 1, "installed_test_passes": report["tests"]["installed"]["passed"]}
+
+
+def verify_cold_board_delete_fix(root, entries, matrix, *, verify_artifacts):
+    report = json.loads((root / COLD_DELETE_FIX).read_bytes())
+    prior = json.loads((root / EVIDENCE).read_bytes())
+    if report["baseline_evidence"] != EVIDENCE.as_posix() or report["tags"] != prior["tags"]:
+        raise ValueError("Cold Board deletion must use the same pinned baseline")
+    if matrix[DELETE_OPERATION]["disposition"] != "KEEP" or report["qualified_operation"] != DELETE_OPERATION:
+        raise ValueError("Cold Board deletion fixes startup without changing the retained operation")
+    linked = {identity for identity, row in entries.items() if COLD_DELETE_FIX.as_posix() in row["evidence"]}
+    if linked != {DELETE_OPERATION} or DELETE_OPERATION not in contract_only_operations_at(report["input_commit"]):
+        raise ValueError("Cold Board deletion evidence must qualify the previously untested operation")
+    observations = report["observations"]
+    expected = prior["cold_delete"]["observed"]["tagged"]
+    deletions = {
+        name: {"method": "DELETE", "route": DELETE_OPERATION.split(":", 3)[-1], "status": status, "body": body}
+        for name, status, body in (
+            ("board.delete", 204, None),
+            ("board.delete.missing", 404, {"detail": "Board not found"}),
+            ("board.delete.restart", 404, {"detail": "Board not found"}),
+        )
+    }
+    for edition in ("tagged", "lite"):
+        result = observations[edition]["result"]
+        if result != {
+            "explicit_init_before_serve": edition == "tagged",
+            "after_delete": expected,
+            "deletions": deletions,
+            "surviving_board_after_restart": True,
+            "global_binding_unchanged_after_restart": True,
+        }:
+            raise ValueError(f"Cold Board deletion or its restart readback failed in {edition}")
+        if verify_artifacts and json.loads(verify_file(root, observations[edition]["capture"]).read_bytes()) != result:
+            raise ValueError(f"Cold Board deletion differed from its captured observation in {edition}")
+    stale_execution = report["shared_outbox_observation"]
+    if stale_execution["occurrences"] != {"tagged": 1, "lite": 1}:
+        raise ValueError("The retained outbox warning must be recorded for both editions")
+    if verify_artifacts:
+        verify_file(root, report["runner"])
+        if json.loads(verify_file(root, stale_execution["capture"]).read_bytes()) != stale_execution["occurrences"]:
+            raise ValueError("Outbox warning counts differ from the redacted capture")
+        with ZipFile(verify_file(root, report["lite_wheel"])) as wheel:
+            source = wheel.read("pulse_lite/main.py").replace(b"\r\n", b"\n")
+            if source != git("show", f"{report['lite_source_commit']}:src/pulse_lite/main.py"):
+                raise ValueError("The installed wheel does not contain the committed startup fix")
+        junit = observe_junit(verify_file(root, report["installed_tests"]["junit"]))
+        if Counter(outcome for result in junit.values() for outcome in result) != {"passed": report["installed_tests"]["passed"]}:
+            raise ValueError("The installed startup and graph test results differ from the capture")
+        smoke = json.loads(verify_file(root, report["installed_smoke"]).read_bytes())
+        if (smoke["provenance"]["wheel_sha256"] != report["lite_wheel"]["sha256"]
+                or not all(smoke[key] for key in ("cold_board_deletion_verified", "restart", "init", "full_backup_restored"))
+                or (smoke["runtime"]["tools"], smoke["runtime"]["resources"]) != (19, 8)):
+            raise ValueError("The installed release smoke failed or used a different wheel")
+    return {
+        "paired_delete_cases": len(deletions),
+        "installed_test_passes": report["installed_tests"]["passed"],
+        "newly_qualified_operations": len(linked),
+        "remaining_contract_only_operations": sum(
+            identity.startswith("api_routes:community:") and set(row["evidence"]) == CONTRACT_REPORTS
+            for identity, row in entries.items()
+        ),
+    }

@@ -7070,7 +7070,25 @@ when the strict erasure phase started. Explicit `init` created the binding.
 After the retry became due, the worker completed the existing job and the
 surviving Board, agent grant and share were readable.
 
-Cold Board deletion remains open under A04 and A92. The administration replay
-qualified 16 additional operations. The inventory has 87 operations with
-only contract evidence, including Board deletion.
+The administration replay qualified 16 additional operations and left 87
+operations with only contract evidence at that revision.
 [Agent administration and cold erasure replay](inventory/r5-agent-board-admin-rest-replay.json).
+
+### Cold Board deletion fixed in the installed wheel
+
+First `serve` now uses the same fenced Global Discovery initializer as
+`init` and clears the starter graph bootstrap intent only after both graph
+stores are ready. The new Lite wheel and tagged pair returned HTTP 204 with
+an empty body, then HTTP 404 with the same error body before and after
+restart. Read-only SQLite checks found no residual Board or erasure job.
+The survivor and the Global Discovery binding persisted through restart.
+The installed bootstrap, seed and routing selection passed 45 tests.
+The installed smoke passed backup and restore and confirmed the public
+catalog of 19 MCP tools and eight resources.
+
+Both editions logged one stale outbox execution update when the disposable
+Board was deleted immediately after creation. The deletion and restart
+checks passed in both editions. The fix qualifies Board deletion under
+KEEP and brings the count of native REST operations with only contract
+evidence to 86. A03, A04 and A92 remain open.
+[Installed and tagged Board deletion replay](inventory/r5-cold-board-delete-fix.json).

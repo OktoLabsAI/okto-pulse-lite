@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "553b1515e394f0beb69b503e5fb5c069a8866b5c7da432fa840991a9f37c4b17",
+  "matrix_sha256": "06c8eb1c69d48351d18260eda55460c32a133ec37664821097c9f2869ffd3ac4",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -82,6 +82,12 @@
       "remaining_contract_only_operations": 87,
       "cold_board_delete_regressions": 1,
       "installed_test_passes": 65
+    },
+    "cold_board_delete_fix": {
+      "paired_delete_cases": 3,
+      "installed_test_passes": 45,
+      "newly_qualified_operations": 1,
+      "remaining_contract_only_operations": 86
     },
     "rest_board_stage_pagination": {
       "operations": 8,
@@ -269,7 +275,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 340,
+  "distinct_evidence_paths": 341,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

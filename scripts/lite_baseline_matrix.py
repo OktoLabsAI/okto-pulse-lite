@@ -4203,7 +4203,7 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/config.py"): ("M01/M12", "Resolve the new data home and bundled distribution version."),
     ("community", "src/okto_pulse/community/cli.py"): ("M01/M11/M12", "Add the Lite command, home selection and backup. Complete pending starter graph setup during init."),
     ("community", "src/okto_pulse/community/app.py"): ("M01", "Preserve published OpenAPI component IDs after internal module relocation."),
-    ("community", "src/okto_pulse/community/main.py"): ("M11/M12/M14", "Bootstrap the initial Board graph under Lite data-home ownership and compose active-key authentication for local MCP and the bounded Code Evidence REST operations."),
+    ("community", "src/okto_pulse/community/main.py"): ("M11/M12/M14", "Bootstrap the initial Board and Global Discovery graphs under Lite data-home ownership and compose active-key authentication for local MCP and the bounded Code Evidence REST operations."),
     ("community", "src/okto_pulse/community/seed.py"): ("M11/M12", "Commit the initial graph bootstrap intent alongside the starter Board."),
     ("community", "tests/test_seed_demo.py"): ("M11/M12", "Verify that starter graph setup survives a restart or cancelled seed commit."),
     ("community", "tests/test_cli_init.py"): ("M01/M12", "Run the native graph bootstrap assertions against the relocated CLI and a valid isolated Lite home."),

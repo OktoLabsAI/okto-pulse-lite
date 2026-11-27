@@ -171,7 +171,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-cold-board-delete-fix.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/code-traceability-waivers/{waiver_id}": {

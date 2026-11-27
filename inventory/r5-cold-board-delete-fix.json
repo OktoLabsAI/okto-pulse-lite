@@ -1,0 +1,131 @@
+{
+  "input_commit": "a4b7eece369a34fe118c2a90bc95b2053ca263e5",
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "baseline_evidence": "inventory/r5-agent-board-admin-rest-replay.json",
+  "qualified_operation": "api_routes:community:DELETE:/api/v1/boards/{board_id}",
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/replay.py",
+    "sha256": "4f345b3be79223b3fc4a0c6a88e67492ed3e3c2ea6f42ab5344b459be3b5ea99"
+  },
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "observations": {
+    "tagged": {
+      "capture": {
+        "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/baseline/capture.json",
+        "sha256": "0ce3f0b78f04e0f94174ddbfd3ea099e5f7f6b29b58576b1f3cff305f66ae02c"
+      },
+      "result": {
+        "explicit_init_before_serve": true,
+        "after_delete": {
+          "status": 204,
+          "board_rows": 0,
+          "pending_jobs": 0,
+          "survivor_rows": 1,
+          "global_binding_exists": true
+        },
+        "deletions": {
+          "board.delete": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 204,
+            "body": null
+          },
+          "board.delete.missing": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          },
+          "board.delete.restart": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          }
+        },
+        "surviving_board_after_restart": true,
+        "global_binding_unchanged_after_restart": true
+      }
+    },
+    "lite": {
+      "capture": {
+        "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/candidate/capture.json",
+        "sha256": "1dda6d1acb57a0019059f41d9c853207c2ed373396a7af88da6dcc5201052740"
+      },
+      "result": {
+        "explicit_init_before_serve": false,
+        "after_delete": {
+          "status": 204,
+          "board_rows": 0,
+          "pending_jobs": 0,
+          "survivor_rows": 1,
+          "global_binding_exists": true
+        },
+        "deletions": {
+          "board.delete": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 204,
+            "body": null
+          },
+          "board.delete.missing": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          },
+          "board.delete.restart": {
+            "method": "DELETE",
+            "route": "/api/v1/boards/{board_id}",
+            "status": 404,
+            "body": {
+              "detail": "Board not found"
+            }
+          }
+        },
+        "surviving_board_after_restart": true,
+        "global_binding_unchanged_after_restart": true
+      }
+    }
+  },
+  "installed_tests": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/init-tests/junit.xml",
+      "sha256": "345f52bed83df6c4366eb726509884a40744d9085cd771fdc467428b313db237"
+    },
+    "passed": 45,
+    "suite": [
+      "tests/test_cli_init.py",
+      "tests/test_seed_demo.py",
+      "tests/test_routed_global_discovery.py"
+    ]
+  },
+  "shared_outbox_observation": {
+    "message": "sqlalchemy.orm.exc.StaleDataError: UPDATE statement on table 'domain_event_handler_executions' expected to update 1 row(s); 0 were matched.",
+    "capture": {
+      "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/shared-outbox-counts.json",
+      "sha256": "517ca77a34d8cb0438070bf46d9915b1120705d03e6b81185660dc7dae1e908d"
+    },
+    "occurrences": {
+      "tagged": 1,
+      "lite": 1
+    }
+  },
+  "installed_smoke": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/smoke-result.json",
+    "sha256": "f93b5b162e5276ef1fe5a74a9a8d61746b694bad480223c484759fd541da598e"
+  }
+}
