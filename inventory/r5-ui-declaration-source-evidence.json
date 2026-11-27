@@ -1,23 +1,19 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 77,
-  "checked_declarations": 984,
-  "checked_modules": 13,
+  "checked_files": 80,
+  "checked_declarations": 991,
+  "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
     "frontend/src/App.tsx": {
       "baseline_blob": "3f573fe8a98f21ef2207207549821edb940a2b97",
-      "candidate_blob": "d43cf0e13dd79382412ccb0c1382b80f268b265c",
+      "candidate_blob": "88f2092490ba9d1016671af212c1e2ccfd6925c5",
       "declarations": {
         "ui_components:community:frontend/src/App.tsx#METRICS_PROMPT_DISMISSED_KEY::37": "05cb03958b7be838ebccf8a2f1e6f6321a7b87c3f5db554a544b2f8805a5ee5f",
         "ui_components:community:frontend/src/App.tsx#StageTab::84": "7c9680aea70bdca79bea42850326ea4225430b13d25429263ff9fcc20b108a9f",
         "ui_components:community:frontend/src/App.tsx#STAGE_TABS::106": "ad3c31a2417905804e0283ba43f4d215e2e33a673f2ed8d638734affca84e800",
         "ui_components:community:frontend/src/App.tsx#App:default:697": "9b1c5e45a305523763a5ac8ffe6d38f4bb0bf81751f7b481541cc24cab9866ee"
-      },
-      "module": {
-        "id": "ui_components:community:frontend/src/App.tsx#<module>::1",
-        "digest": "5941775107cd343fdab43f2656b26836b0a17aaca09eb9e0e5bcfd74b31b4cd5"
       }
     },
     "frontend/src/components/analytics/AnalyticsPage.tsx": {
@@ -540,6 +536,22 @@
         "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModalProps::14": "79585062396be6626182aa1fd90d295e7c2f831c8862db920d852910049c543a"
       }
     },
+    "frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
+      "baseline_blob": "948124aa49fec7597c30fb09023379b4df47f919",
+      "candidate_blob": "1e7e8feb941856bada1d74cd3ce67ec0dbc2b935",
+      "declarations": {
+        "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#ACK_IDS::44": "dcdcf65363ad2ced87a50d496f02908a167afeb0ac64492f72a59ef24a5bf41b",
+        "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#MetricsSummaryOverrides::53": "c9ab543a562e87e8037ed091c86336d3f38c418c41404a5d73af251f30c7008b"
+      }
+    },
+    "frontend/src/components/layout/MetricsSettingsPanel.tsx": {
+      "baseline_blob": "1bbf386bca2b5896ad19ee1532c04205a3ff11b7",
+      "candidate_blob": "bf48dcb1ebee0d331141a9ad190aaae6a9be6f92",
+      "declarations": {
+        "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#ACK_ITEMS::21": "5c6cb3d592e25bb1bd1e114485d28f068302751ef8794f863024839d087b2a2b",
+        "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#ACK_IDS::54": "45022dcf6f88cc7b349975b37e6aea578f550b97e9066d9bc65040b9fa767e1a"
+      }
+    },
     "frontend/src/components/layout/Sidebar.tsx": {
       "baseline_blob": "438654a4863aca74bb70116e3df3b691ae80a6c1",
       "candidate_blob": "885b7bb1616fcee88e4e34ed90700e8fe2f2b862",
@@ -567,6 +579,15 @@
       "candidate_blob": "4921194a7090a13ed9473662c04f6e7701ffab1c",
       "declarations": {
         "ui_components:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx#OldLinkProbe::11": "fb8723cfa96bf4f51f205e2a72afe33871aacc82336960e6955321c2e409e6a6"
+      }
+    },
+    "frontend/src/components/onboarding/OnboardingModal.tsx": {
+      "baseline_blob": "01c9ed705c3e7cee8afd49b8bc741505052a68b1",
+      "candidate_blob": "99e338a6216e9946e55b425dfb9cc053bd8b6542",
+      "declarations": {
+        "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#SlideState::27": "6246c8c382327dcd3d09636da4eb6cb5ae82b019d7af0760d2dea8b972fa049f",
+        "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#SlideEvent::28": "b90f46dc272ead15fedc450a0debaedca2217f0531b94dcc9712200c67c51044",
+        "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#TOTAL_SLIDES::30": "101aa77bf6bebd5845d6f9a47f2eeedfc7a3e3e12b60593c8b7eea019541a63f"
       }
     },
     "frontend/src/components/onboarding/TermsAcceptanceModal.tsx": {

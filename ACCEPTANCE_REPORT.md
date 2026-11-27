@@ -6658,3 +6658,20 @@ schemas remained equal.
 
 A02 remains partial for the other domain, gate and UI inventory checks.
 [Source declarations and installed schemas](inventory/r5-pydantic-domain-verification.json).
+
+### Onboarding and Metrics keyboard navigation
+
+The preceding wheel let focus leave both Metrics dialogs and lost the
+return target on dismissal. In the corrected installed wheel, Chromium
+at 1,440 and 390 pixels confirmed that both dialogs receive focus and
+wrap Tab and Shift+Tab. Declining the initial prompt returns focus to
+the Board, and Escape returns focus from the menu-launched panel to the
+application menu button.
+
+Both viewports retained the four onboarding slides and their keyboard
+navigation. Recorded requests showed zero metrics settings writes, and
+the installed API confirmed that consent stayed off. All 78 focused
+tests passed, all 79 frontend manifest entries were served, and the
+wheel payload changes were confined to frontend files. A62 stays
+partial for the remaining interface flows.
+[Installed keyboard replay and source bindings](inventory/r5-startup-metrics-keyboard-verification.json).

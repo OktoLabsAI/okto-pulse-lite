@@ -167776,7 +167776,6 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-ui-declaration-source-evidence.json",
         "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
       ]
     },
@@ -167785,7 +167784,8 @@
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
         "inventory/r5-board-tour-pause-verification.json",
-        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
+        "inventory/r5-startup-metrics-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App:default:697": {
@@ -176665,7 +176665,8 @@
         "inventory/r5-board-tour-pause-verification.json",
         "inventory/r5-board-creation-keyboard-verification.json",
         "inventory/r5-sidebar-keyboard-verification.json",
-        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx",
+        "inventory/r5-startup-metrics-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
@@ -176690,13 +176691,13 @@
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#ACK_IDS::44": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#MetricsSummaryOverrides::53": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#<module>::1": {
@@ -176708,19 +176709,20 @@
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#ACK_IDS::54": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#ACK_ITEMS::21": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanel:MetricsSettingsPanel:60": {
       "disposition": "MODIFY",
       "evidence": [
-        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx"
+        "frontend/src/components/layout/MetricsSettingsPanel.test.tsx",
+        "inventory/r5-startup-metrics-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.tsx#MetricsSettingsPanelProps::15": {
@@ -176896,7 +176898,8 @@
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75": {
       "disposition": "MODIFY",
       "evidence": [
-        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
+        "inventory/r5-startup-metrics-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModalProps::68": {
@@ -176908,19 +176911,19 @@
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#SlideEvent::28": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#SlideState::27": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#TOTAL_SLIDES::30": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/QuickStartSlide.tsx#<module>::1": {
