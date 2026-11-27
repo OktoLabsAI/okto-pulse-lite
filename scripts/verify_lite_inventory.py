@@ -95,6 +95,7 @@ UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verification.json"
+SPEC_VALIDATION_KEYBOARD_EVIDENCE = INVENTORY / "r5-spec-validation-keyboard-verification.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
@@ -1262,6 +1263,71 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         if hashes[capture] != json_pointer(source, entry["sha256_pointer"]):
             raise ValueError(f"Baseline UI screenshot checksum disagrees with its report: {capture}")
     return {"ui_baseline_capture_bindings": len(entries), "ui_baseline_capture_files": len(hashes)}
+
+
+def verify_spec_validation_keyboard(root: Path, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+    path = SPEC_VALIDATION_KEYBOARD_EVIDENCE.as_posix()
+    report = json.loads((root / path).read_bytes())
+    commit = report["source_commit"]
+    for file, blob in report["source_git_blobs"].items():
+        if git("rev-parse", f"{commit}:{file}").decode().strip() != blob:
+            raise ValueError(f"Spec validation keyboard evidence uses a different source blob for {file}")
+    diff = git("diff", "--name-only", report["preceding_checkout"], commit, "--", "frontend/src").decode().splitlines()
+    same_ids("Spec validation keyboard source paths", report["source_git_blobs"], diff)
+    linked = {identity for identity, row in entries.items() if path in row["evidence"]}
+    same_ids("Spec validation keyboard links", linked, report["coverage_bindings"])
+    if len(linked) != 9 or any(matrix[key]["disposition"] != "MODIFY" or "A62" not in matrix[key]["authority"]
+                                for key in linked):
+        raise ValueError("Spec validation keyboard matrix authority is incomplete")
+    for edition in ("before", "after"):
+        after = edition == "after"
+        record = report[edition]
+        steps = record["observations"]["steps"]
+        if [step["width"] for step in steps] != [1440, 390] or record["observations"]["writes"]:
+            raise ValueError(f"Spec validation keyboard coverage differs in {edition}")
+        for step in steps:
+            require_fields(f"Spec validation keyboard {edition}", step, {
+                **dict.fromkeys(("named", "initialClose", "initialVisible", "explicitModal", "parentSuspended",
+                                "backwardToCancel", "forwardToClose", "escapeRestoredFallback", "cancelRestoredOpener"),
+                                after),
+                "description": "Keyboard planning fixture · Edition 1" if after else None,
+                "submitDisabled": True, "parentRestored": True, "escapeRestoredOpener": False,
+            })
+        if verify_artifacts:
+            log = verify_file(root, record["log"]).read_text(encoding="utf-8-sig")
+            observed = json.loads(log.split("### Result", 1)[1].split("### Ran Playwright code", 1)[0].strip())
+            if observed != record["observations"]:
+                raise ValueError(f"Spec validation keyboard log differs in {edition}")
+            require_fields("Spec validation REST readback", json.loads(verify_file(root, record["readback"]).read_bytes()), {
+                "unchanged": True, "status": "review", "version": 2, "edition": 1,
+            })
+            if verify_file(root, record["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError(f"Spec validation browser replay failed in {edition}")
+            if len(record["screenshots"]) != 2:
+                raise ValueError(f"Missing validation dialog screenshots in {edition}")
+            for screenshot in record["screenshots"]:
+                verify_file(root, screenshot)
+    package = report["package"]
+    require_fields("Spec validation installed package", package, {
+        "manifest_entries": 79, "openapi_operations": 463, "unchanged_non_frontend_members": 1409,
+    })
+    tests = report["frontend_tests"]
+    require_fields("Spec validation frontend tests", tests, {"passed": 30, "files": 2})
+    if verify_artifacts:
+        for proof in (*report["wheels"].values(), report["browser_runner"], report["serve_runner"],
+                      report["ui_paths"], report["ui_declarations"], report["diagram_source"], package["runner"], tests["log"]):
+            verify_file(root, proof)
+        installed = json.loads(verify_file(root, package["observations"]).read_bytes())
+        if (len(installed["assets"]) != package["manifest_entries"]
+                or installed["openapi_sha256"] != package["openapi_sha256"]
+                or installed["candidate_installed"]["wheel_sha256"] != report["wheels"]["after"]["sha256"]):
+            raise ValueError("Spec validation package verification does not match the installed wheel")
+        test_files, passed = passing_cases(verify_file(root, tests["junit"]))
+        if len(test_files) != tests["files"] or passed.total() != tests["passed"]:
+            raise ValueError("Spec validation frontend test results disagree with the report")
+        if verify_file(root, tests["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+            raise ValueError("Spec validation frontend test process did not pass")
+    return {"viewports": 2, "linked_surfaces": len(linked), "focused_tests": tests["passed"], "served_assets": 79}
 
 
 def verify_ui_declaration_sources(root: Path, ui: dict, entries: dict) -> dict:
@@ -2614,6 +2680,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     code_evidence_skip = verify_code_evidence_skip_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_remediation = verify_code_evidence_remediation(root, entries, verify_artifacts=verify_replay_artifacts)
     design_system_keyboard = verify_design_system_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    spec_validation_keyboard = verify_spec_validation_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     typing_domain = verify_typing_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -2641,6 +2708,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "code_evidence_skip_restart": code_evidence_skip,
             "code_evidence_remediation": code_evidence_remediation,
             "design_system_keyboard": design_system_keyboard,
+            "spec_validation_keyboard": spec_validation_keyboard,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

@@ -1,0 +1,214 @@
+{
+  "scope": "Keyboard access to Conclude planning validation from a Review Spec in desktop and mobile Chromium.",
+  "authority": [
+    "K01",
+    "A62",
+    "A92"
+  ],
+  "source_commit": "fdbbfb78f15f0d0bb56ab6031eb8463750baf753",
+  "preceding_checkout": "9122fe4c4d3ec849f955c0b02d1acc319ddfc5ba",
+  "source_git_blobs": {
+    "frontend/src/components/specs/SpecModal.tsx": "c00b1b2542ae9de90519d3ba9ba05ba8b0f34283",
+    "frontend/src/components/specs/SubmitSpecValidationModal.tsx": "561bb9f56e6aa3693a4e59c2de81d9eb2a1c7917",
+    "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx": "0a5d3826cf7b9ebfb52af9192ee02a60ba4a8273"
+  },
+  "dist_git_tree": "bd6de34d3b862e98df3674fd27fd82b93bae6a23",
+  "wheels": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/kg-health-reliability-4c38d10d/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "23f7150ca817b8b59809e5289cb1fc8ef024bedb7083b52746ba110dd4f06ead"
+    },
+    "after": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "f8622b6beb17fd985ecdcf8f1f1079de3dc9a2e9a358cf1798aac62ce4d25536"
+    }
+  },
+  "browser_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/keyboard.js",
+    "sha256": "db7a574c2a57c4957a1e4efa28445d18e05ad9b1dc3f3a93d7b8ce65548c0d5b"
+  },
+  "serve_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/serve.py",
+    "sha256": "23da96de3b8545b3cbd20bd1ee6f96c335039db19e342491b19e9f395d33e55b"
+  },
+  "before": {
+    "observations": {
+      "steps": [
+        {
+          "width": 1440,
+          "height": 900,
+          "named": false,
+          "initialClose": false,
+          "initialVisible": false,
+          "explicitModal": false,
+          "description": null,
+          "parentSuspended": false,
+          "submitDisabled": true,
+          "backwardToCancel": false,
+          "forwardToClose": false,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": false,
+          "parentRestored": true,
+          "cancelRestoredOpener": false
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "named": false,
+          "initialClose": false,
+          "initialVisible": false,
+          "explicitModal": false,
+          "description": null,
+          "parentSuspended": false,
+          "submitDisabled": true,
+          "backwardToCancel": false,
+          "forwardToClose": false,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": false,
+          "parentRestored": true,
+          "cancelRestoredOpener": false
+        }
+      ],
+      "writes": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/browser-before.log",
+      "sha256": "7da4699323593eb0888bb75f65886348cbbad3bfe7c5484e43c54c813b330539"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/browser-before.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/before-board/readback.json",
+      "sha256": "cdd6be3b0bc59dd597327f6785eef7d8bececd273c906a1e585ae25bedd51698"
+    },
+    "screenshots": [
+      {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/output/playwright/r5-spec-validation-focus/before-1440.png",
+        "sha256": "2e755d70e960f24ac753465449a2b336cd1c6fd102b527d3a910f61623492434"
+      },
+      {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/output/playwright/r5-spec-validation-focus/before-390.png",
+        "sha256": "bd1fd0145ca60b4f9b09931825d1b41fdba4fd9ada2b0a66dc60f2f6e30cd04a"
+      }
+    ]
+  },
+  "after": {
+    "observations": {
+      "steps": [
+        {
+          "width": 1440,
+          "height": 900,
+          "named": true,
+          "initialClose": true,
+          "initialVisible": true,
+          "explicitModal": true,
+          "description": "Keyboard planning fixture · Edition 1",
+          "parentSuspended": true,
+          "submitDisabled": true,
+          "backwardToCancel": true,
+          "forwardToClose": true,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": true,
+          "parentRestored": true,
+          "cancelRestoredOpener": true
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "named": true,
+          "initialClose": true,
+          "initialVisible": true,
+          "explicitModal": true,
+          "description": "Keyboard planning fixture · Edition 1",
+          "parentSuspended": true,
+          "submitDisabled": true,
+          "backwardToCancel": true,
+          "forwardToClose": true,
+          "escapeRestoredOpener": false,
+          "escapeRestoredFallback": true,
+          "parentRestored": true,
+          "cancelRestoredOpener": true
+        }
+      ],
+      "writes": []
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/browser-final.log",
+      "sha256": "581d2ecef636a190291d4f8225852af859960e533c33d4358aa56c988bb16eba"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/browser-final.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "readback": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final/readback.json",
+      "sha256": "cdd6be3b0bc59dd597327f6785eef7d8bececd273c906a1e585ae25bedd51698"
+    },
+    "screenshots": [
+      {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/output/playwright/r5-spec-validation-focus/after-1440.png",
+        "sha256": "0d87aaa1e52034b504563cc1ba15de93bdef84c02fcd9ee1b2a995a1dd877bac"
+      },
+      {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/output/playwright/r5-spec-validation-focus/after-390.png",
+        "sha256": "74ae0c3e94fb25c763acd75d9e6955d282d42a6f6d9f6b5177b1dcca302adff2"
+      }
+    ]
+  },
+  "frontend_tests": {
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-frontend.xml",
+      "sha256": "50c6d57b994236d469972bedf7392771dbfbb14cc40a1fc3152d31ba7d225d94"
+    },
+    "passed": 30,
+    "files": 2,
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-frontend.log",
+      "sha256": "8ad4ca27ec08e293226b59d04013158eed2ce41312aac3c81170432686ec5cfb"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/final-frontend.exit",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    }
+  },
+  "package": {
+    "observations": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/installed.json",
+      "sha256": "c22f80f3d9396d1dbd78068f9d1ad8f68287303b5a499996147124f47720eb1b"
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/measure.py",
+      "sha256": "6dab9028de60a2764b208ee7586a5ef913810c0c6b4aa77ba75a6e444a9efead"
+    },
+    "manifest_entries": 79,
+    "unchanged_non_frontend_members": 1409,
+    "openapi_operations": 463,
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f"
+  },
+  "ui_paths": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/ui-paths.json",
+    "sha256": "34353a9ec9983f38788cbce9cce6f117d03330720b5f017e19bd64f2786c4339"
+  },
+  "ui_declarations": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/ui-declarations.json",
+    "sha256": "66026ec7d48050f20252a191f7e55069f42aa1ef2eb03038d6b3a47c61845fc2"
+  },
+  "diagram_source": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-validation-dialog-9122fe4c/diagram-source.json",
+    "sha256": "9bcebcdae1b2c75f40ce236366780e13b23692d992f69d1d7eefdb650b882ffc"
+  },
+  "diagram_modules": 27,
+  "coverage_bindings": [
+    "files:community:frontend/src/components/specs/SpecModal.tsx",
+    "files:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx",
+    "files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx",
+    "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx",
+    "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModal:SpecModal:1263",
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#<module>::1",
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133",
+    "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModalProps::30",
+    "ui_components:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx#<module>::1"
+  ]
+}

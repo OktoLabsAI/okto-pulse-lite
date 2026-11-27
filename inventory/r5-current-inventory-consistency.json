@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "960e91b5faa212b08773ba0f7314c01e539b994b250ff6d92ba82ad7d7643b7b",
+  "matrix_sha256": "553b1515e394f0beb69b503e5fb5c069a8866b5c7da432fa840991a9f37c4b17",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -90,6 +90,12 @@
       "focused_tests": 73,
       "served_assets": 79
     },
+    "spec_validation_keyboard": {
+      "viewports": 2,
+      "linked_surfaces": 9,
+      "focused_tests": 30,
+      "served_assets": 79
+    },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
       "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
@@ -176,27 +182,27 @@
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 27732,
-    "MODIFY": 4614,
+    "KEEP": 27725,
+    "MODIFY": 4621,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 27732,
-    "MODIFY": 4614,
+    "KEEP": 27725,
+    "MODIFY": 4621,
     "REMOVE": 4
   },
   "pinned_source_results": {
     "qualified_files_by_kind": {
-      "identical": 2165,
+      "identical": 2163,
       "recorded_namespace_rewrite": 2360
     },
     "linked_surfaces_by_inventory": {
       "architecture": 1034,
       "domain": 2955,
-      "files": 4525,
+      "files": 4523,
       "gate_candidates": 685,
       "resource_candidates": 316,
-      "ui_components": 2498
+      "ui_components": 2487
     }
   },
   "pinned_declaration_results": {
@@ -209,8 +215,8 @@
     "keep_deltas_requiring_semantic_review": 0
   },
   "pinned_ui_declaration_sources": {
-    "checked_files": 83,
-    "checked_declarations": 994,
+    "checked_files": 84,
+    "checked_declarations": 1001,
     "checked_modules": 12
   },
   "reviewed_ui_declaration_absences": 22,
@@ -225,7 +231,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 334,
+  "distinct_evidence_paths": 335,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

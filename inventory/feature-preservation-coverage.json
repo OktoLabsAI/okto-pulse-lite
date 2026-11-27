@@ -35339,7 +35339,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-spec-keyboard-navigation-verification.json",
         "inventory/r5-structured-spec-keyboard-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-spec-validation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx": {
@@ -35379,7 +35380,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-spec-validation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/TechnicalRequirementsTab.tsx": {
@@ -35588,7 +35590,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-spec-validation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": {
@@ -63316,7 +63319,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-spec-validation-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx": {
@@ -182235,7 +182239,8 @@
       "evidence": [
         "inventory/r5-a1-design-resources-verification.json",
         "inventory/r5-spec-keyboard-navigation-verification.json",
-        "inventory/r5-structured-spec-keyboard-verification.json"
+        "inventory/r5-structured-spec-keyboard-verification.json",
+        "inventory/r5-spec-validation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": {
@@ -182442,43 +182447,63 @@
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#ANCHOR_OPTIONS::102": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#METRIC_DEFINITIONS::47": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MIN_JUSTIFICATION_LENGTH::45": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MetricAssessmentField::702": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MetricAssessmentFieldProps::694": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MetricDraft::109": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#PinpointDraft::114": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModal:SubmitSpecValidationModal:133": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#SubmitSpecValidationModalProps::30": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/TechnicalRequirementsTab.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -182766,7 +182791,9 @@
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx#<module>::1": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-spec-validation-keyboard-verification.json"
+      ]
     },
     "ui_components:community:frontend/src/components/specs/__tests__/SpecCoveragePanel.persisted.test.tsx#<module>::1": {
       "disposition": "KEEP",

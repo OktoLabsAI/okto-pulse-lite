@@ -6956,3 +6956,18 @@ all three replies with the author's identity, as required by R02.
 Nine targeted source tests passed. Seven more native operations have
 behavioral evidence, leaving 167 with only a contract comparison.
 [Paired stage mutation and history replay](inventory/r5-stage-qa-mutation-history-replay.json).
+
+### Keyboard access to planning validation
+
+The preceding installed form opened without a dialog name and let Tab
+leave the form. At 1,440 and 390 pixels, the corrected form announces
+its name and Spec edition, puts visible focus on Close, and wraps Tab
+in both directions. Cancel restores the Validate launcher. Escape
+returns focus to Close spec when a transition refresh removes Validate.
+
+Neither browser replay wrote to the Spec or submitted a validation.
+The before and after REST responses matched within each installation.
+All 30 frontend cases passed. The corrected wheel served its 79
+manifest assets, retained 1,409 non-frontend members byte-for-byte,
+and matched all 463 OpenAPI operations. A62 remains partial.
+[Installed keyboard and package results](inventory/r5-spec-validation-keyboard-verification.json).

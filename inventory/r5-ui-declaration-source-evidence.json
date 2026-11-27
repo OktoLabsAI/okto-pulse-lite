@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 83,
-  "checked_declarations": 994,
+  "checked_files": 84,
+  "checked_declarations": 1001,
   "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -799,7 +799,7 @@
     },
     "frontend/src/components/specs/SpecModal.tsx": {
       "baseline_blob": "ffc638edd05c2b2d07ce227564951708dc4c8394",
-      "candidate_blob": "6aa383bb7e7bb5c310b69af8669451a5dc3aafdf",
+      "candidate_blob": "c00b1b2542ae9de90519d3ba9ba05ba8b0f34283",
       "declarations": {
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#SpecModalProps::166": "7d53729e2ed416a36ad6ba5e255c36fa29fc31a7407d5c7b2eb052eb76525228",
         "ui_components:community:frontend/src/components/specs/SpecModal.tsx#ModalTab::177": "93fd710958d94edbef3d530c0b280931293f9a65dbfa3a9b822927af65b00e43",
@@ -849,6 +849,19 @@
         "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SPEC_GROUP_MODE_VALUES::58": "dfa80ce7c7c41e9517c86d1958f12dfa5d5656be1173f420bb6fc8535b63db3f",
         "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_ICON::91": "e94357ef2fd62aa14bf2db155dd5c314cfd4eb2c30485b543100feacf80b37af",
         "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#STATUS_COLORS::101": "466d3b72ca6ba1223266695b3f2c3b0e1252d60f0e02ee189142aa4876ccc3b9"
+      }
+    },
+    "frontend/src/components/specs/SubmitSpecValidationModal.tsx": {
+      "baseline_blob": "86f00805e74baf3259be89140a16240a66b8241b",
+      "candidate_blob": "561bb9f56e6aa3693a4e59c2de81d9eb2a1c7917",
+      "declarations": {
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MIN_JUSTIFICATION_LENGTH::45": "3638e3af29b5a9f2f87211248a57ea1ba9d02510dcc2f64f7d5248490535dd26",
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#METRIC_DEFINITIONS::47": "441f77368f2fb3b7da41f39fd6b325b68104737b2633a75497e73a3ff999611a",
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#ANCHOR_OPTIONS::102": "79bd695d04397378c7e6e5d1829591fc9421fa43bc5d73c4f3b0ac3736777271",
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MetricDraft::109": "9e2dd489c3e9562bd4fa6c33c408cd6a56cfb026aac5a2fe51d77bf684720c4c",
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#PinpointDraft::114": "aaa2d0b11ad99f2ccc2ba7d3d6a7648501afe065e8d1790366842ce6d15b88e5",
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MetricAssessmentFieldProps::694": "87aaa3f387f66b5d323ee4fd78069648d568e396439fc434542b0f8d463cc67e",
+        "ui_components:community:frontend/src/components/specs/SubmitSpecValidationModal.tsx#MetricAssessmentField::702": "e1bfb3fd2cabc5e1148f1ba77036b91bb7172aaf991033717792c2d51d69938f"
       }
     },
     "frontend/src/components/specs/__tests__/SpecModal.activity.test.tsx": {
