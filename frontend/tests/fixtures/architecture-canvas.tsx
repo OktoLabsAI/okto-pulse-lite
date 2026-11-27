@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArchitectureDiagramEditor } from '../../src/components/architecture/ArchitectureDiagramEditor';
+import { useEscapeToClose } from '../../src/hooks/useEscapeToClose';
 import type { ArchitectureDiagram } from '../../src/types';
 import '../../src/index.css';
 
@@ -18,6 +19,8 @@ function Fixture() {
   const [diagram, setDiagram] = useState(initial);
   const [readOnly, setReadOnly] = useState(false);
   const [focusSignal, setFocusSignal] = useState(0);
+  const [parentEscapeCount, setParentEscapeCount] = useState(0);
+  useEscapeToClose(() => setParentEscapeCount((count) => count + 1));
   return <main className="h-screen bg-gray-950 text-gray-100 p-6">
     <h1>Pulse architecture — isolated instance, synthetic data only</h1>
     <div className="flex gap-6 p-2">
@@ -29,6 +32,7 @@ function Fixture() {
         focusElementId={focusSignal ? 'local' : null} focusSignal={focusSignal} />
     </div>
     <output data-testid="stored-diagram" className="hidden">{JSON.stringify(diagram)}</output>
+    <output data-testid="parent-escape-count" className="hidden">{parentEscapeCount}</output>
   </main>;
 }
 createRoot(document.getElementById('root')!).render(<Fixture />);

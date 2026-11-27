@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import {
   Boxes,
   Code2,
@@ -41,6 +41,7 @@ import {
   type ArchitectureVisualTheme,
 } from './architectureVisualRegistry';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { ArchitectureMermaidPreview } from './ArchitectureMermaidPreview';
 
 type DiagramMode = 'visual' | 'raw';
@@ -454,10 +455,6 @@ export function ArchitectureDiagramEditor({
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [detailsElementId, setDetailsElementId] = useState('');
 
-  useEscapeToClose(() => setDetailsElementId(''), {
-    enabled: Boolean(detailsElementId),
-    priority: 10,
-  });
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const resizeRef = useRef<ResizeState | null>(null);
@@ -467,11 +464,14 @@ export function ArchitectureDiagramEditor({
   const visualDiagram = isVisualDiagram(diagram);
   const isMermaid = diagram?.format === 'mermaid';
   useEscapeToClose(() => setIsFullscreen(false), {
-    enabled: isMermaid && isFullscreen,
+    enabled: isFullscreen,
     priority: 12,
   });
   const rawPreview = useMemo(() => rawPayloadText(diagram?.adapter_payload), [diagram]);
   const elements = useMemo(() => getElements(diagram), [diagram]);
+  const detailElement = elements.find((item) => item.id === detailsElementId);
+  const { dialogRef: detailsRef, onKeyDown: trapDetailsFocus } = useDialogFocusTrap(Boolean(detailElement));
+  useEscapeToClose(() => setDetailsElementId(''), { enabled: Boolean(detailElement), priority: 13 });
   const selectedElement = elements.find((item) => item.id === selectedElementId) || null;
   const nodeElements = elements.filter((element) => element.type !== 'arrow');
   const edgeElements = elements.filter((element) => element.type === 'arrow');
@@ -621,7 +621,7 @@ export function ArchitectureDiagramEditor({
   };
 
   useEffect(() => {
-    if (mode !== 'visual' || readOnly || !selectedElementId) return undefined;
+    if (mode !== 'visual' || readOnly || !selectedElementId || detailElement) return undefined;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Delete' && event.key !== 'Backspace') return;
       const target = event.target as HTMLElement | null;
@@ -631,18 +631,25 @@ export function ArchitectureDiagramEditor({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [connectSourceId, elements, mode, payload, readOnly, selectedElementId]);
+  }, [connectSourceId, detailElement, elements, mode, payload, readOnly, selectedElementId]);
 
   const updateSelected = (patch: Partial<ExcalidrawElement>) => {
     if (!selectedElement || readOnly) return;
     updateElements(elements.map((item) => (item.id === selectedElement.id ? { ...item, ...patch } : item)));
   };
 
-  const openElementDetails = (event: ReactMouseEvent<HTMLButtonElement>, element: ExcalidrawElement) => {
+  const openElementDetails = (
+    event: ReactMouseEvent<HTMLButtonElement> | ReactKeyboardEvent<HTMLButtonElement>,
+    element: ExcalidrawElement,
+  ) => {
     event.preventDefault();
     event.stopPropagation();
     setSelectedElementId(element.id);
     setDetailsElementId(element.id);
+  };
+
+  const handleElementKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>, element: ExcalidrawElement) => {
+    if (event.key === 'Enter' && event.shiftKey) openElementDetails(event, element);
   };
 
   const applyRawPayload = () => {
@@ -883,7 +890,6 @@ export function ArchitectureDiagramEditor({
   };
 
   const renderDetailsModal = () => {
-    const detailElement = elements.find((item) => item.id === detailsElementId);
     if (!detailElement) return null;
     const isConnection = detailElement.type === 'arrow';
     const source = isConnection && detailElement.sourceElementId ? elements.find((item) => item.id === detailElement.sourceElementId) : null;
@@ -908,9 +914,12 @@ export function ArchitectureDiagramEditor({
         }}
       >
         <div
+          ref={detailsRef}
           role="dialog"
           aria-modal="true"
           aria-label={isConnection ? 'Connection details' : 'Entity details'}
+          tabIndex={-1}
+          onKeyDown={trapDetailsFocus}
           className="w-full max-w-3xl max-h-[86vh] overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-2xl"
         >
           <div className="flex items-start justify-between gap-4 border-b border-gray-200 dark:border-gray-700 px-4 py-3">
@@ -1047,6 +1056,8 @@ export function ArchitectureDiagramEditor({
         onPointerDown={(event) => beginDrag(event, element)}
         onClick={() => setSelectedElementId(element.id)}
         onDoubleClick={(event) => openElementDetails(event, element)}
+        onKeyDown={(event) => handleElementKeyDown(event, element)}
+        aria-keyshortcuts="Shift+Enter"
         className={`absolute text-gray-700 dark:text-gray-200 ${connected || readOnly ? 'cursor-pointer' : 'cursor-move'} ${selected ? 'ring-2 ring-cyan-500 rounded' : ''}`}
         style={{ left, top, width, height }}
         title={label}
@@ -1153,6 +1164,8 @@ export function ArchitectureDiagramEditor({
           onPointerDown={(event) => beginDrag(event, element)}
           onClick={() => handleNodeClick(element)}
           onDoubleClick={(event) => openElementDetails(event, element)}
+          onKeyDown={(event) => handleElementKeyDown(event, element)}
+          aria-keyshortcuts="Shift+Enter"
           className={`absolute rounded-md border-2 shadow-sm flex items-center justify-center px-2 text-sm font-medium bg-transparent ${readOnly ? 'cursor-default' : 'cursor-move'} ${selected ? 'ring-2 ring-cyan-500' : ''}`}
           style={{ left: box.x, top: box.y, width: box.width, height: box.height, borderColor: visual.stroke, color: visual.text }}
           title={name}
@@ -1171,6 +1184,8 @@ export function ArchitectureDiagramEditor({
         onPointerDown={(event) => beginDrag(event, element)}
         onClick={() => handleNodeClick(element)}
         onDoubleClick={(event) => openElementDetails(event, element)}
+        onKeyDown={(event) => handleElementKeyDown(event, element)}
+        aria-keyshortcuts="Shift+Enter"
         className={`absolute group rounded-md border-2 shadow-sm flex items-center justify-center gap-2 px-3 ${readOnly ? 'cursor-default' : connectMode ? 'cursor-crosshair' : 'cursor-move'} ${usesDefaultFill ? 'bg-white dark:bg-gray-900' : ''} ${selected ? 'ring-2 ring-cyan-500' : ''} ${isConnectSource ? 'ring-2 ring-amber-400' : ''}`}
         style={{
           left: box.x,
