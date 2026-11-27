@@ -101,6 +101,7 @@ ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
 BOARD_STAGE_PAGINATION_EVIDENCE = INVENTORY / "r5-board-stage-pagination-replay.json"
 STAGE_QA_MUTATION_EVIDENCE = INVENTORY / "r5-stage-qa-mutation-history-replay.json"
+STORY_INTAKE_EVIDENCE = INVENTORY / "r5-story-intake-rest-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 KG_HEALTH_PARITY_EVIDENCE = INVENTORY / "r5-kg-health-parity-probe-verification.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
@@ -680,6 +681,84 @@ def verify_stage_qa_mutation(root: Path, routes: dict, entries: dict, *, verify_
                 or verify_file(root, tests["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
             raise ValueError("Stage Q&A source regression outcomes do not match the result")
     return {"operations": len(ids), "matched_cases": len(cases), "authorized_r02_cases": len(stages),
+            "restart_reads_per_edition": len(restarts), "source_passes": tests["passed"]}
+
+
+def verify_story_page_order(raw: dict, *, expect_ties: bool) -> None:
+    pages = {
+        name: case["body"]["items"]
+        for name, case in raw.items()
+        if (case["method"], case["route"], case["status"]) == ("GET", "/api/v1/boards/{board_id}/stories", 200)
+    }
+    full = pages["story.list.default"]
+    timestamps = {story["updated_at"] for story in full}
+    if len(pages) != 14 or (len(timestamps) < len(full)) != expect_ties:
+        raise ValueError("Story page evidence must include the intended timestamp ordering scenario")
+    for name, items in pages.items():
+        order = [(datetime.fromisoformat(story["updated_at"]), story["id"]) for story in items]
+        if order != sorted(order, reverse=True):
+            raise ValueError(f"Story page did not preserve updated_at then ID order: {name}")
+    if pages["story.list.offset"] != full[1:]:
+        raise ValueError("Story offset did not preserve the ordered window")
+
+
+def verify_story_intake_replay(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
+    evidence = STORY_INTAKE_EVIDENCE.as_posix()
+    report = json.loads((root / evidence).read_bytes())
+    keyboard = json.loads((root / SPEC_VALIDATION_KEYBOARD_EVIDENCE).read_bytes())
+    previous = json.loads((root / STAGE_QA_MUTATION_EVIDENCE).read_bytes())
+    require_fields("Story intake wheel provenance", report, {
+        "tags": previous["tags"], "tagged_wheels": previous["tagged_wheels"],
+        "lite_source_commit": keyboard["source_commit"], "lite_wheel": keyboard["wheels"]["after"],
+    })
+    cases = report["cases"]
+    links = {f"api_routes:community:{case['operation']}" for case in cases.values()}
+    if len(links) != 15 or not links <= routes.keys():
+        raise ValueError("Story intake does not cover the 15 pinned operations")
+    same_ids("Story intake coverage links", links, (
+        identity for identity, row in entries.items() if evidence in row["evidence"]
+    ))
+    coverage = report["coverage"]
+    require_fields("Story intake route counts", coverage, {
+        "linked_operations": sorted(links), "initial_contract_only_total": 167, "remaining_contract_only_total": 157,
+    })
+    newly_qualified = set(coverage["previously_contract_only"])
+    if len(newly_qualified) != 10 or not newly_qualified <= links:
+        raise ValueError("Story intake must qualify ten previously contract-only operations")
+    require_fields("Story intake observed statuses", report, {
+        "statuses": dict(Counter(str(case["status"]) for case in cases.values())),
+    })
+    for name, status in {
+        "story.move.forward.ready": 200, "story.link.batch_scope": 404, "story.link.batch_rollback": 200,
+        "story.link.reverse": 200, "story.link.duplicate": 400, "story.convert.create": 200,
+        "story.convert.reuse": 200, "story.archive": 200, "story.restore": 200,
+        "topic.delete.nonempty": 409, "topic.merge": 200,
+    }.items():
+        require_fields(name, cases[name], {"status": status})
+    restarts = {name for name in cases if name.endswith(".restart")}
+    if len(restarts) != 9 or any(cases[name] != cases[name.removesuffix(".restart")] for name in restarts):
+        raise ValueError("Story intake must repeat nine unchanged readbacks across restart")
+    same_ids("Story intake editions", ("tagged", "lite"), report["observations"])
+    same_ids("Story ordering tie editions", report["observations"], report["tie_observations"])
+    tests = report["source_tests"]
+    if verify_artifacts:
+        for item in (report["runner"], report["tie_runner"], report["launcher"], report["runtime_helper"], report["lite_wheel"],
+                     *report["tagged_wheels"].values()):
+            verify_file(root, item)
+        for edition, artifacts in report["observations"].items():
+            raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+            ids = json.loads(verify_file(root, artifacts["ids"]).read_bytes())
+            tied = json.loads(verify_file(root, report["tie_observations"][edition]).read_bytes())
+            verify_story_page_order(raw, expect_ties=False)
+            verify_story_page_order(tied, expect_ties=True)
+            if stage_rest_cases(raw, ids) != cases:
+                raise ValueError(f"Story intake response fingerprints differ in {edition}")
+            if any(raw[name] != raw[name.removesuffix(".restart")] for name in restarts):
+                raise ValueError(f"Story intake response changed after restart in {edition}")
+        results = observe_junit(verify_file(root, tests["junit"]))
+        if len(results) != tests["passed"] or any(outcome != ["passed"] for outcome in results.values()):
+            raise ValueError("Story intake source regression outcomes differ from the recorded results")
+    return {"operations": len(links), "cases": len(cases), "newly_qualified_operations": len(newly_qualified),
             "restart_reads_per_edition": len(restarts), "source_passes": tests["passed"]}
 
 
@@ -2673,6 +2752,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_qa_mutation = verify_stage_qa_mutation(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    story_intake = verify_story_intake_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     board_stage_pagination = verify_board_stage_pagination(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2700,6 +2780,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_analytics_http_replay": analytics_http_replay,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "rest_stage_qa_mutation_history": stage_qa_mutation,
+            "rest_story_intake": story_intake,
             "rest_board_stage_pagination": board_stage_pagination,
             "kg_worker_recovery": kg_worker_recovery,
             "kg_health_parity": kg_health_parity,

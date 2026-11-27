@@ -392,7 +392,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/topics/{topic_id}": {
@@ -400,7 +401,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/agents": {
@@ -1182,14 +1184,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/topics": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/bugs/{bug_id}/learning-capture-context": {
@@ -2083,7 +2087,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-architecture-resource-transport.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/config.js": {
@@ -2261,7 +2266,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/topics/{topic_id}": {
@@ -2269,7 +2275,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/{entity_type}/{entity_id}/screen-mockups/{screen_id}": {
@@ -2752,14 +2759,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/stories/convert-to-ideation": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/topics": {
@@ -2767,7 +2776,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/bugs/{bug_id}/cognitive-closure/evaluate": {
@@ -3013,7 +3023,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/kg/boards/{board_id}/cypher": {
@@ -3365,21 +3376,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/stories/{story_id}/move": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/stories/{story_id}/restore": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/topics/{source_topic_id}/merge": {
@@ -3387,7 +3401,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-topic-discussion-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-story-intake-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/workspace-revisions/query": {

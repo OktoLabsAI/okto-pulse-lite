@@ -6971,3 +6971,19 @@ All 30 frontend cases passed. The corrected wheel served its 79
 manifest assets, retained 1,409 non-frontend members byte-for-byte,
 and matched all 463 OpenAPI operations. A62 remains partial.
 [Installed keyboard and package results](inventory/r5-spec-validation-keyboard-verification.json).
+
+### Topics and Stories through Ideation conversion
+
+The tagged pair and the installed Lite wheel matched in 70 cases across
+all 15 native Topic and Story operations. The replay covered Board scope,
+Topic merge and safe deletion, paginated search, lifecycle transitions,
+archive and restore, linking in both directions, and conversion into new
+and existing Ideations. A cross-Board bulk link left the valid Story
+unchanged. Each edition repeated nine readbacks after restart.
+
+In the first run, several updates landed in the same second. Each edition
+ordered ties by descending generated ID and kept the correct offset window.
+The paired comparison used separate timestamps to compare the exact order
+of equivalent Stories. All 85 targeted tests passed. Ten more native
+operations have behavioral evidence, leaving 157 with only contract evidence.
+[Paired Topic and Story replay](inventory/r5-story-intake-rest-replay.json).
