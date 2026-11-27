@@ -30,11 +30,7 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo conciso do card (1-500 chars)."
+              "$ref": "#/$defs/LiteCardTitle"
             },
             "description": {
               "anyOf": [
@@ -68,9 +64,7 @@
               "default": "not_started"
             },
             "priority": {
-              "$ref": "#/$defs/CardPriority",
-              "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
-              "default": "none"
+              "$ref": "#/$defs/LiteCardPriority"
             },
             "assignee_id": {
               "anyOf": [
@@ -158,66 +152,10 @@
               "description": "Business-rule IDs to backlink atomically during card creation."
             },
             "knowledge_propagation": {
-              "type": "object",
-              "properties": {
-                "contract_version": {
-                  "type": "integer",
-                  "const": 2,
-                  "title": "Contract Version",
-                  "default": 2
-                },
-                "selection_state": {
-                  "$ref": "#/$defs/KnowledgeSelectionState"
-                },
-                "mode": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/$defs/KnowledgePropagationMode"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "knowledge_ids": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array",
-                  "title": "Knowledge Ids"
-                },
-                "justification": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "title": "Justification"
-                },
-                "relevance_links": {
-                  "items": {
-                    "$ref": "#/$defs/KnowledgeRelevanceLinkRequest"
-                  },
-                  "type": "array",
-                  "title": "Relevance Links"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "selection_state"
-              ]
+              "$ref": "#/$defs/LiteCardKnowledgeSelection"
             },
             "depends_on": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
+              "$ref": "#/$defs/LiteCardDependencies"
             }
           },
           "additionalProperties": false,
@@ -270,11 +208,7 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo conciso do card (1-500 chars)."
+              "$ref": "#/$defs/LiteCardTitle"
             },
             "description": {
               "anyOf": [
@@ -301,9 +235,7 @@
               "description": "Novos detalhes tecnicos do card (opcional)."
             },
             "priority": {
-              "$ref": "#/$defs/CardPriority",
-              "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
-              "default": "none"
+              "$ref": "#/$defs/LiteCardPriority"
             },
             "assignee_id": {
               "anyOf": [
@@ -361,13 +293,7 @@
               "description": "Novos IDs de test scenarios vinculados ao card; respeita board.settings.max_scenarios_per_card."
             },
             "depends_on": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
+              "$ref": "#/$defs/LiteCardDependencies"
             }
           },
           "additionalProperties": false,
@@ -411,11 +337,7 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo conciso do card (1-500 chars)."
+              "$ref": "#/$defs/LiteCardTitle"
             },
             "description": {
               "anyOf": [
@@ -449,9 +371,7 @@
               "default": "not_started"
             },
             "priority": {
-              "$ref": "#/$defs/CardPriority",
-              "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
-              "default": "none"
+              "$ref": "#/$defs/LiteCardPriority"
             },
             "assignee_id": {
               "anyOf": [
@@ -533,66 +453,10 @@
               "description": "Business-rule IDs to backlink atomically during card creation."
             },
             "knowledge_propagation": {
-              "type": "object",
-              "properties": {
-                "contract_version": {
-                  "type": "integer",
-                  "const": 2,
-                  "title": "Contract Version",
-                  "default": 2
-                },
-                "selection_state": {
-                  "$ref": "#/$defs/KnowledgeSelectionState"
-                },
-                "mode": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/$defs/KnowledgePropagationMode"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "knowledge_ids": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array",
-                  "title": "Knowledge Ids"
-                },
-                "justification": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "title": "Justification"
-                },
-                "relevance_links": {
-                  "items": {
-                    "$ref": "#/$defs/KnowledgeRelevanceLinkRequest"
-                  },
-                  "type": "array",
-                  "title": "Relevance Links"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "selection_state"
-              ]
+              "$ref": "#/$defs/LiteCardKnowledgeSelection"
             },
             "depends_on": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
+              "$ref": "#/$defs/LiteCardDependencies"
             }
           },
           "additionalProperties": false,
@@ -646,11 +510,7 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo conciso do card (1-500 chars)."
+              "$ref": "#/$defs/LiteCardTitle"
             },
             "description": {
               "anyOf": [
@@ -677,9 +537,7 @@
               "description": "Novos detalhes tecnicos do card (opcional)."
             },
             "priority": {
-              "$ref": "#/$defs/CardPriority",
-              "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
-              "default": "none"
+              "$ref": "#/$defs/LiteCardPriority"
             },
             "assignee_id": {
               "anyOf": [
@@ -731,13 +589,7 @@
               "minItems": 1
             },
             "depends_on": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
+              "$ref": "#/$defs/LiteCardDependencies"
             }
           },
           "additionalProperties": false,
@@ -781,11 +633,7 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo conciso do card (1-500 chars)."
+              "$ref": "#/$defs/LiteCardTitle"
             },
             "description": {
               "anyOf": [
@@ -819,9 +667,7 @@
               "default": "not_started"
             },
             "priority": {
-              "$ref": "#/$defs/CardPriority",
-              "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
-              "default": "none"
+              "$ref": "#/$defs/LiteCardPriority"
             },
             "assignee_id": {
               "anyOf": [
@@ -954,66 +800,10 @@
               "description": "Plano de acao para correcao do bug (apenas bug cards)."
             },
             "knowledge_propagation": {
-              "type": "object",
-              "properties": {
-                "contract_version": {
-                  "type": "integer",
-                  "const": 2,
-                  "title": "Contract Version",
-                  "default": 2
-                },
-                "selection_state": {
-                  "$ref": "#/$defs/KnowledgeSelectionState"
-                },
-                "mode": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/$defs/KnowledgePropagationMode"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ]
-                },
-                "knowledge_ids": {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array",
-                  "title": "Knowledge Ids"
-                },
-                "justification": {
-                  "anyOf": [
-                    {
-                      "type": "string"
-                    },
-                    {
-                      "type": "null"
-                    }
-                  ],
-                  "title": "Justification"
-                },
-                "relevance_links": {
-                  "items": {
-                    "$ref": "#/$defs/KnowledgeRelevanceLinkRequest"
-                  },
-                  "type": "array",
-                  "title": "Relevance Links"
-                }
-              },
-              "additionalProperties": false,
-              "required": [
-                "selection_state"
-              ]
+              "$ref": "#/$defs/LiteCardKnowledgeSelection"
             },
             "depends_on": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
+              "$ref": "#/$defs/LiteCardDependencies"
             }
           },
           "additionalProperties": false,
@@ -1070,11 +860,7 @@
           "type": "object",
           "properties": {
             "title": {
-              "type": "string",
-              "maxLength": 500,
-              "minLength": 1,
-              "title": "Title",
-              "description": "Titulo conciso do card (1-500 chars)."
+              "$ref": "#/$defs/LiteCardTitle"
             },
             "description": {
               "anyOf": [
@@ -1101,9 +887,7 @@
               "description": "Novos detalhes tecnicos do card (opcional)."
             },
             "priority": {
-              "$ref": "#/$defs/CardPriority",
-              "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
-              "default": "none"
+              "$ref": "#/$defs/LiteCardPriority"
             },
             "assignee_id": {
               "anyOf": [
@@ -1232,13 +1016,7 @@
               "description": "IDs dos cards de teste vinculados a este bug (apenas bug cards)."
             },
             "depends_on": {
-              "type": "array",
-              "items": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 255
-              },
-              "uniqueItems": true
+              "$ref": "#/$defs/LiteCardDependencies"
             }
           },
           "additionalProperties": false,
@@ -1317,6 +1095,80 @@
         "explicit_ids"
       ],
       "title": "KnowledgeSelectionState"
+    },
+    "LiteCardDependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "uniqueItems": true
+    },
+    "LiteCardKnowledgeSelection": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 2,
+          "title": "Contract Version",
+          "default": 2
+        },
+        "selection_state": {
+          "$ref": "#/$defs/KnowledgeSelectionState"
+        },
+        "mode": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/KnowledgePropagationMode"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "knowledge_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "title": "Knowledge Ids"
+        },
+        "justification": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Justification"
+        },
+        "relevance_links": {
+          "items": {
+            "$ref": "#/$defs/KnowledgeRelevanceLinkRequest"
+          },
+          "type": "array",
+          "title": "Relevance Links"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "selection_state"
+      ]
+    },
+    "LiteCardPriority": {
+      "$ref": "#/$defs/CardPriority",
+      "description": "Prioridade do card: none, low, medium, high, very_high, critical.",
+      "default": "none"
+    },
+    "LiteCardTitle": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Title",
+      "description": "Titulo conciso do card (1-500 chars)."
     }
   }
 }

@@ -30,88 +30,7 @@
           "minimum": 1
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "text": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "title": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Title"
-            },
-            "locale": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Locale"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Notes"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Linked Task Ids"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteTextRequirementPatch",
           "required": [
             "text"
           ]
@@ -159,88 +78,7 @@
           "maxLength": 255
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "text": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "title": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Title"
-            },
-            "locale": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Locale"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Notes"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Linked Task Ids"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteTextRequirementPatch",
           "minProperties": 1
         }
       },
@@ -282,88 +120,7 @@
           "minimum": 1
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "text": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "title": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Title"
-            },
-            "locale": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Locale"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Notes"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Linked Task Ids"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteTextRequirementPatch",
           "required": [
             "text"
           ]
@@ -411,88 +168,7 @@
           "maxLength": 255
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null
-            },
-            "text": {
-              "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
-            },
-            "title": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Title"
-            },
-            "locale": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Locale"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Notes"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "default": null,
-              "title": "Linked Task Ids"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteTextRequirementPatch",
           "minProperties": 1
         }
       },
@@ -534,85 +210,7 @@
           "minimum": 1
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "title": "Title"
-            },
-            "rule": {
-              "type": "string",
-              "title": "Rule"
-            },
-            "when": {
-              "type": "string",
-              "title": "When"
-            },
-            "then": {
-              "type": "string",
-              "title": "Then"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteBusinessRulePatch",
           "required": [
             "title",
             "rule",
@@ -663,85 +261,7 @@
           "maxLength": 255
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "title": "Title"
-            },
-            "rule": {
-              "type": "string",
-              "title": "Rule"
-            },
-            "when": {
-              "type": "string",
-              "title": "When"
-            },
-            "then": {
-              "type": "string",
-              "title": "Then"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteBusinessRulePatch",
           "minProperties": 1
         }
       },
@@ -783,140 +303,7 @@
           "minimum": 1
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "contract_type": {
-              "type": "string",
-              "enum": [
-                "http",
-                "in_process",
-                "grpc",
-                "event"
-              ],
-              "title": "Contract Type",
-              "default": "http"
-            },
-            "method": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Method"
-            },
-            "path": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Path"
-            },
-            "description": {
-              "type": "string",
-              "title": "Description",
-              "default": ""
-            },
-            "request_body": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Request Body"
-            },
-            "response_success": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Response Success"
-            },
-            "response_errors": {
-              "anyOf": [
-                {
-                  "items": {
-                    "additionalProperties": true,
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Response Errors"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_rules": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Rules"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false
+          "$ref": "#/$defs/LiteApiContractPatch"
         }
       },
       "additionalProperties": false,
@@ -961,140 +348,7 @@
           "maxLength": 255
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "contract_type": {
-              "type": "string",
-              "enum": [
-                "http",
-                "in_process",
-                "grpc",
-                "event"
-              ],
-              "title": "Contract Type",
-              "default": "http"
-            },
-            "method": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Method"
-            },
-            "path": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Path"
-            },
-            "description": {
-              "type": "string",
-              "title": "Description",
-              "default": ""
-            },
-            "request_body": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Request Body"
-            },
-            "response_success": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Response Success"
-            },
-            "response_errors": {
-              "anyOf": [
-                {
-                  "items": {
-                    "additionalProperties": true,
-                    "type": "object"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Response Errors"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_rules": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Rules"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteApiContractPatch",
           "minProperties": 1
         }
       },
@@ -1136,175 +390,7 @@
           "minimum": 1
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "title": "Title"
-            },
-            "integration_type": {
-              "type": "string",
-              "enum": [
-                "api",
-                "queue",
-                "stored_procedure",
-                "data_contract",
-                "event",
-                "file",
-                "external_service",
-                "mcp_tool",
-                "other"
-              ],
-              "title": "Integration Type",
-              "default": "api"
-            },
-            "description": {
-              "type": "string",
-              "title": "Description",
-              "default": ""
-            },
-            "provider": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Provider"
-            },
-            "consumer": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Consumer"
-            },
-            "contract_ref": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Contract Ref"
-            },
-            "endpoint": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Endpoint"
-            },
-            "method": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Method"
-            },
-            "data_contract": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Data Contract"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_api_contracts": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Api Contracts"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteIntegrationRequirementPatch",
           "required": [
             "title"
           ]
@@ -1352,175 +438,7 @@
           "maxLength": 255
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "title": "Title"
-            },
-            "integration_type": {
-              "type": "string",
-              "enum": [
-                "api",
-                "queue",
-                "stored_procedure",
-                "data_contract",
-                "event",
-                "file",
-                "external_service",
-                "mcp_tool",
-                "other"
-              ],
-              "title": "Integration Type",
-              "default": "api"
-            },
-            "description": {
-              "type": "string",
-              "title": "Description",
-              "default": ""
-            },
-            "provider": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Provider"
-            },
-            "consumer": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Consumer"
-            },
-            "contract_ref": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Contract Ref"
-            },
-            "endpoint": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Endpoint"
-            },
-            "method": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Method"
-            },
-            "data_contract": {
-              "anyOf": [
-                {
-                  "additionalProperties": true,
-                  "type": "object"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Data Contract"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_api_contracts": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Api Contracts"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteIntegrationRequirementPatch",
           "minProperties": 1
         }
       },
@@ -1562,161 +480,7 @@
           "minimum": 1
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "title": "Title"
-            },
-            "signal_type": {
-              "type": "string",
-              "enum": [
-                "metric",
-                "log",
-                "trace",
-                "dashboard",
-                "alert",
-                "slo",
-                "other"
-              ],
-              "title": "Signal Type",
-              "default": "metric"
-            },
-            "description": {
-              "type": "string",
-              "title": "Description",
-              "default": ""
-            },
-            "target": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Target"
-            },
-            "metric_name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Metric Name"
-            },
-            "threshold": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Threshold"
-            },
-            "severity": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Severity"
-            },
-            "owner": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Owner"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_integration_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Integration Requirements"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteObservabilityRequirementPatch",
           "required": [
             "title"
           ]
@@ -1764,161 +528,7 @@
           "maxLength": 255
         },
         "patch": {
-          "type": "object",
-          "properties": {
-            "verification": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementVerification"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "implementation_plan": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/RequirementImplementationPlan"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "title": {
-              "type": "string",
-              "title": "Title"
-            },
-            "signal_type": {
-              "type": "string",
-              "enum": [
-                "metric",
-                "log",
-                "trace",
-                "dashboard",
-                "alert",
-                "slo",
-                "other"
-              ],
-              "title": "Signal Type",
-              "default": "metric"
-            },
-            "description": {
-              "type": "string",
-              "title": "Description",
-              "default": ""
-            },
-            "target": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Target"
-            },
-            "metric_name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Metric Name"
-            },
-            "threshold": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Threshold"
-            },
-            "severity": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Severity"
-            },
-            "owner": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Owner"
-            },
-            "linked_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Requirements"
-            },
-            "linked_integration_requirements": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Integration Requirements"
-            },
-            "linked_task_ids": {
-              "anyOf": [
-                {
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Linked Task Ids"
-            },
-            "notes": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Notes"
-            }
-          },
-          "additionalProperties": false,
+          "$ref": "#/$defs/LiteObservabilityRequirementPatch",
           "minProperties": 1
         }
       },
@@ -1982,6 +592,635 @@
         "scope"
       ],
       "title": "ImplementationContribution"
+    },
+    "LiteApiContractPatch": {
+      "type": "object",
+      "properties": {
+        "contract_type": {
+          "type": "string",
+          "enum": [
+            "http",
+            "in_process",
+            "grpc",
+            "event"
+          ],
+          "title": "Contract Type",
+          "default": "http"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Path"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "default": ""
+        },
+        "request_body": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Request Body"
+        },
+        "response_success": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response Success"
+        },
+        "response_errors": {
+          "anyOf": [
+            {
+              "items": {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Response Errors"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_rules": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Rules"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiteBusinessRulePatch": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "rule": {
+          "type": "string",
+          "title": "Rule"
+        },
+        "when": {
+          "type": "string",
+          "title": "When"
+        },
+        "then": {
+          "type": "string",
+          "title": "Then"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiteIntegrationRequirementPatch": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "integration_type": {
+          "type": "string",
+          "enum": [
+            "api",
+            "queue",
+            "stored_procedure",
+            "data_contract",
+            "event",
+            "file",
+            "external_service",
+            "mcp_tool",
+            "other"
+          ],
+          "title": "Integration Type",
+          "default": "api"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "default": ""
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Provider"
+        },
+        "consumer": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Consumer"
+        },
+        "contract_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contract Ref"
+        },
+        "endpoint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endpoint"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Method"
+        },
+        "data_contract": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Data Contract"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_api_contracts": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Api Contracts"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiteObservabilityRequirementPatch": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "signal_type": {
+          "type": "string",
+          "enum": [
+            "metric",
+            "log",
+            "trace",
+            "dashboard",
+            "alert",
+            "slo",
+            "other"
+          ],
+          "title": "Signal Type",
+          "default": "metric"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description",
+          "default": ""
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Target"
+        },
+        "metric_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Metric Name"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Threshold"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Severity"
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Owner"
+        },
+        "linked_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Requirements"
+        },
+        "linked_integration_requirements": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Integration Requirements"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Linked Task Ids"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Notes"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LiteTextRequirementPatch": {
+      "type": "object",
+      "properties": {
+        "verification": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementVerification"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "implementation_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RequirementImplementationPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "locale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locale"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "linked_task_ids": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Linked Task Ids"
+        }
+      },
+      "additionalProperties": false
     },
     "RequirementImplementationPlan": {
       "properties": {

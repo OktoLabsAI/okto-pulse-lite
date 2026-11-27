@@ -1033,3 +1033,11 @@ Activity headings in Ideation, Refinement, Spec and Card wrap their labels,
 summaries and metadata within the panel. Wide panels keep them on the same
 row when they fit. Narrow panels put the summary and metadata below the
 action label.
+
+## Shared MCP input definitions
+
+The Project, Resource, Requirement and Card save contracts now reference
+shared definitions within their own JSON Schema documents. Each document
+still resolves locally. Expanding the new references yields the previous
+schema, including required fields, defaults, descriptions and edit
+constraints.
