@@ -325,6 +325,8 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/specs/specValidationAvailability.ts": {"<module>"},
     "frontend/src/hooks/useDialogFocusTrap.ts": {"<module>", "useDialogFocusTrap"},
     "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {"<module>", "TrappedDialog"},
+    "frontend/src/components/onboarding/TermsAcceptanceModal.tsx": {"<module>", "TermsAcceptanceModal"},
+    "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {"<module>"},
     "frontend/src/components/traceability/lineageQueryTypes.ts": {"<module>", "LineagePathStep"},
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
@@ -4397,6 +4399,12 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/kanban/CreateCardModal.tsx"): ("K01/K06/M08/A16/A62", "Apply the current Board scenario limit in the retained creation form and expose labels, selection and keyboard focus."),
     ("community", "frontend/src/components/kanban/__tests__/CreateCardModal.knowledgePropagation.test.tsx"): ("K01/K06/M08/A16/A62", "Verify existing card creation alongside contextual scenario limits, field names and focus restoration."),
     ("community", "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx"): ("K01/A62", "Verify intentional initial focus, wrapping past hidden controls and restoration to the opener."),
+    ("community", "frontend/src/components/onboarding/TermsAcceptanceModal.tsx"): (
+        "K01/A62", "Focus the scrollable terms and contain keyboard focus while preserving read-to-end acceptance.",
+    ),
+    ("community", "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"): (
+        "K01/A62", "Verify initial focus on the terms and keyboard cycling around the guarded acceptance action.",
+    ),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
     ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),

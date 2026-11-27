@@ -9,7 +9,7 @@
  */
 
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
-import { fireEvent, render, screen, act } from '@testing-library/react';
+import { fireEvent, render, screen, act, waitFor } from '@testing-library/react';
 import { TermsAcceptanceModal } from '../TermsAcceptanceModal';
 import { renderHook } from '@testing-library/react';
 import { useTermsAcceptance } from '@/hooks/useTermsAcceptance';
@@ -35,6 +35,24 @@ afterEach(() => {
 });
 
 describe('TermsAcceptanceModal — TC-1 + TC-2', () => {
+  it('focuses the keyboard-scrollable terms and keeps Tab inside the dialog', async () => {
+    render(<TermsAcceptanceModal onAccept={vi.fn()} />);
+    const text = screen.getByRole('region', { name: 'Terms text' });
+    const accept = screen.getByRole('button', { name: 'I have read, understood and accept' });
+
+    await waitFor(() => expect(text).toHaveFocus());
+    expect(accept).toBeDisabled();
+
+    Object.defineProperty(text, 'scrollTop', { configurable: true, value: 600 });
+    fireEvent.scroll(text);
+    expect(accept).toBeEnabled();
+
+    fireEvent.keyDown(text, { key: 'Tab', shiftKey: true });
+    expect(accept).toHaveFocus();
+    fireEvent.keyDown(accept, { key: 'Tab' });
+    expect(text).toHaveFocus();
+  });
+
   it('consumes Escape without dismissing the required acceptance dialog', () => {
     const onAccept = vi.fn();
     render(<TermsAcceptanceModal onAccept={onAccept} />);
