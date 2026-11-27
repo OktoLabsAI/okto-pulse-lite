@@ -963,3 +963,12 @@ discovery catalog, request data, result rows, graph type filters and
 drill-down keep their existing contracts.
 
 [MCP guidance verification](../inventory/r5-knowledge-mcp-guidance-verification.json).
+
+## Decision review and Delivery evidence error remediation
+
+`src/pulse_lite/api/code_traceability.py` returns a scoped REST `GET` action
+for Decision review and Delivery evidence errors, including idempotency
+conflicts. The action uses the existing Board and Spec read route. The error
+keeps its HTTP status, code, message and domain details. Clients can follow
+`remediation.method` and `remediation.path` to read the current state before
+retrying. Failed writes retain the existing rollback behavior.

@@ -2,8 +2,8 @@
   "total_inventory": 30612,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26154,
-    "MODIFY": 4455,
+    "KEEP": 26149,
+    "MODIFY": 4460,
     "REMOVE": 3
   },
   "surfaces": {
@@ -917,7 +917,7 @@
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json"
@@ -930,7 +930,7 @@
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
@@ -2045,7 +2045,7 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
@@ -2282,14 +2282,14 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-delivery-and-decision-review-transport-parity.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-evidence": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json"
       ]

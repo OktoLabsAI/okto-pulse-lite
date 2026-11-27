@@ -1276,6 +1276,10 @@ CARD_KNOWLEDGE_ASSIGNMENTS_ROUTES = {
 }
 DELIVERY_REST_TRANSPORT_TEST = "inventory/r5-delivery-and-decision-review-transport-parity.json"
 DELIVERY_SPEC_PATH = "/api/v1/boards/{board_id}/specs/{spec_id}"
+EVIDENCE_ERROR_REST_DELTA = (
+    "M02/R08/K17",
+    "Point Decision review and Delivery evidence error remediation to the retained Board and Spec scoped REST reads.",
+)
 DELIVERY_REST_ROUTES = {
     "get_delivery_evidence": f"GET:{DELIVERY_SPEC_PATH}/delivery-evidence",
     "record_delivery_evidence": "POST:/api/v1/boards/{board_id}/cards/{card_id}/specs/{spec_id}/delivery-evidence",
@@ -5063,6 +5067,16 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 
 REVIEWED_SURFACE_DELTAS = {
+    **{
+        f"api_routes:community:{operation}": EVIDENCE_ERROR_REST_DELTA
+        for operation in (
+            DELIVERY_REST_ROUTES["get_delivery_evidence"],
+            DELIVERY_REST_ROUTES["record_delivery_evidence"],
+            DELIVERY_REST_ROUTES["get_decision_reviews"],
+            DELIVERY_REST_ROUTES["record_decision_reviews"],
+            f"POST:{DELIVERY_SPEC_PATH}/delivery-evidence",
+        )
+    },
     "ui_components:community:frontend/src/App.tsx#App::154": FILE_DELTAS["community", "frontend/src/App.tsx"],
     "ui_components:community:frontend/src/types/index.ts#BoardSettings:BoardSettings:3252": (
         "M08/K06/A1-07/A16", "Type both retained Bug regression settings so the Board and template forms can edit them.",
@@ -5835,6 +5849,9 @@ def apply_source_delta(entry: dict) -> None:
         if path == "src/okto_pulse/core/services/main.py" and entry["id"].startswith("files:"):
             entry["authority"] += "/A16"
             entry["justification"] += f" {LINK_GUIDANCE_DELTA}"
+        if path == "src/okto_pulse/community/api/code_traceability.py" and entry["id"].startswith(("files:", "architecture:")):
+            entry["authority"] += "/R08/K17"
+            entry["justification"] += " " + EVIDENCE_ERROR_REST_DELTA[1]
         if path == "src/okto_pulse/community/api/specs.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/M14/K12/K15"
             entry["justification"] += (

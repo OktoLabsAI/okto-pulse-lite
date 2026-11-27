@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 import httpx
 import pytest
+from fastapi import FastAPI
 from sqlalchemy import func, select
 
 from core.domain.realm import RealmScope
@@ -55,9 +56,11 @@ async def test_decision_review_read_and_write_match_native_mcp(reviews):
     record = await catalog.get_tool("okto_pulse_record_decision_reviews")
     identity = {"board_id": command.board_id, "spec_id": command.spec_id}
     body = command.model_dump(mode="json", exclude=set(identity))
-    path = f"/boards/{command.board_id}/specs/{command.spec_id}/decision-reviews"
+    path = f"/api/v1/boards/{command.board_id}/specs/{command.spec_id}/decision-reviews"
+    app = FastAPI()
+    app.mount("/api/v1", rest)
 
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=rest), base_url="http://test") as client:
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
         async def state():
             response = await client.get(path)
             native = await read.fn(**identity)
@@ -76,12 +79,19 @@ async def test_decision_review_read_and_write_match_native_mcp(reviews):
         assert after["review_revision"] != before["review_revision"]
         conflict = await client.post(path, json={**body, "entries": [{**body["entries"][0], "result": "failed"}]})
         assert conflict.status_code == 409, conflict.text
+        detail = conflict.json()["detail"]
+        assert detail["code"] == "decision_review_idempotency_conflict"
+        assert detail["details"] == {}
+        remediation, = detail["remediation"]
+        assert remediation == {"action": "review_decision_verification", "method": "GET", "path": path}
+        recovered = await client.request(remediation["method"], remediation["path"])
+        assert recovered.status_code == 200 and recovered.json() == after
         assert await state() == after
 
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("ledger", ["native_schema"], indirect=True)
-async def test_delivery_evidence_replays_across_rest_and_native_mcp(ledger):
+async def test_delivery_evidence_replays_across_rest_and_native_mcp(ledger, monkeypatch):
     session, store, _ = ledger
     command = delivery.command()
     permissions = ["code_traceability.target.execution_submit"]
@@ -90,7 +100,26 @@ async def test_delivery_evidence_replays_across_rest_and_native_mcp(ledger):
     after = await snapshot(session)
     accepted, replay = await call_delivery("mcp", session, store, command, permissions)
     assert accepted and replay == {"id": first["id"], "replayed": True}, replay
+    conflict = command.model_copy(update={"justification": "A different recorded explanation."})
+    accepted, detail = await call_delivery("rest", session, store, conflict, permissions)
+    assert not accepted and detail["code"] == "delivery_idempotency_conflict", detail
+    assert detail["details"] == {}
+    remediation, = detail["remediation"]
+    assert remediation == {
+        "action": "review_delivery_evidence", "method": "GET",
+        "path": f"/api/v1/boards/{command.board_id}/specs/{command.spec_id}/delivery-evidence",
+    }
     assert await snapshot(session) == after
+
+    rest, read, _ = await surfaces(session, monkeypatch)
+    app = FastAPI()
+    app.mount("/api/v1", rest)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
+        recovered = await client.request(remediation["method"], remediation["path"])
+    native = await read.fn(board_id=command.board_id, spec_id=command.spec_id)
+    assert recovered.status_code == 200 and not native.is_error, recovered.text
+    assert recovered.headers["cache-control"] == "no-store"
+    assert recovered.json() == native.payload
 
 
 @pytest.mark.asyncio
