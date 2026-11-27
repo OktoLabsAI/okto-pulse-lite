@@ -36026,7 +36026,7 @@
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-runtime-activation-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-activation-retry-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useBoardRuntimeActivation.ts": {
@@ -36035,8 +36035,8 @@
         "inventory/r5-kg-cold-visual-verification.json",
         "inventory/ui-preservation-source.json",
         "inventory/r5-board-runtime-activation-verification.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-activation-retry-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useCandidateDecisions.ts": {
@@ -63453,7 +63453,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json",
-        "inventory/r5-board-runtime-activation-verification.json"
+        "inventory/r5-board-runtime-activation-verification.json",
+        "inventory/r5-board-activation-retry-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/lib/__tests__/authFetch.test.ts": {
@@ -182265,21 +182266,21 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-runtime-activation-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-activation-retry-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.ts#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-runtime-activation-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-activation-retry-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useBoardRuntimeActivation.ts#useBoardRuntimeActivation:useBoardRuntimeActivation:15": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-runtime-activation-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-activation-retry-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useCandidateDecisions.ts#<module>::1": {

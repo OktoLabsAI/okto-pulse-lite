@@ -1,0 +1,307 @@
+{
+  "scope": "Automatic recovery from typed graph contention after explicitly opening an existing Board.",
+  "authority": [
+    "K01",
+    "M11",
+    "A62"
+  ],
+  "acceptance": {
+    "A62": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  },
+  "source_commit": "db5e408fa94f68735bd9a77eef866cb7e302e12f",
+  "previous_checkout_commit": "4aa2c98806246f3c7358d52ae38be3c8d3c01d0c",
+  "previous_artifact_source_commit": "3a483dd23a1e5bcbbd47b67e0bf9eb4d65bfbf95",
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "df5025cdc59df57efdea6539f7c7e8f13cc92b58ef49c3d503ef4ae67be6501a",
+    "wheel_sha256": "5e655307aa0138421fbc8de6d9281daa3e13c8b0846f08738671b66c15c5c93d",
+    "installed_member_count": 1488
+  },
+  "previous_artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "85df9841489384031e92cad7a4c647798b178d19a6c717abbb8bbca53791686c",
+    "wheel_sha256": "6bdab1f7adf7649ed3d355eeb781f5a478391d3910640f94a586c3ed7edd67b9",
+    "installed_member_count": 1488
+  },
+  "embedded_frontend_git_tree": "a645de4ca45ec7a4a201027f0fec327441c2fbb9",
+  "non_frontend_wheel_payload_members_byte_identical": 1404,
+  "installed_public_mcp_catalog": {
+    "tool_count": 19,
+    "resource_count": 8,
+    "exact_public_names_and_schemas": true,
+    "authenticated_project_read": true,
+    "baseline_registry_tool_count": 290,
+    "baseline_evidence": "inventory/baseline-contract-counts.json"
+  },
+  "direct_installed_api_control": [
+    {
+      "call": 1,
+      "board": "Navigation fixture",
+      "elapsed_s": 4.843,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    },
+    {
+      "call": 2,
+      "board": "Navigation fixture",
+      "elapsed_s": 0.047,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    },
+    {
+      "call": 3,
+      "board": "My Board",
+      "elapsed_s": 5.797,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    },
+    {
+      "call": 4,
+      "board": "My Board",
+      "elapsed_s": 0.125,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    },
+    {
+      "call": 5,
+      "board": "My Board",
+      "elapsed_s": 0.047,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    },
+    {
+      "call": 6,
+      "board": "My Board",
+      "elapsed_s": 0.016,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    },
+    {
+      "call": 7,
+      "board": "Navigation fixture",
+      "elapsed_s": 0.031,
+      "state": "ready",
+      "detail": null,
+      "http": 200
+    }
+  ],
+  "natural_browser_observations": {
+    "earlier_fixture_http_counts": {
+      "previous": {
+        "Navigation fixture": {
+          "200": 2
+        },
+        "My Board": {
+          "503": 3
+        }
+      },
+      "candidate": {
+        "Navigation fixture": {
+          "200": 2
+        },
+        "My Board": {
+          "503": 3
+        }
+      }
+    },
+    "subsequent_switch_and_reload": [
+      {
+        "timeMs": 542,
+        "http": 200,
+        "state": "ready",
+        "detail": null,
+        "retryAfter": null,
+        "board": "Navigation fixture"
+      },
+      {
+        "timeMs": 2517,
+        "http": 503,
+        "state": null,
+        "detail": {
+          "code": "board_runtime_busy",
+          "message": "Graph information is being updated. Please try again shortly.",
+          "retryable": true
+        },
+        "retryAfter": "1",
+        "board": "Navigation fixture"
+      },
+      {
+        "timeMs": 10166,
+        "http": 200,
+        "state": "ready",
+        "detail": null,
+        "retryAfter": null,
+        "board": "My Board"
+      }
+    ],
+    "subsequent_result_sha256": "56757815541acbc4e142b9c775aa2a2b142353ec219ad434cdcd37602e89190b",
+    "scope_limit": "The later browser observation confirms transient reader contention. The precise cause of each earlier HTTP-only failure was not captured."
+  },
+  "installed_browser": {
+    "engine": "Chromium via Playwright CLI",
+    "action": "Open My Board by keyboard, keep the Board visible and record graph activation and notification behavior without refreshing.",
+    "fixture": "Two REST-warmed Boards per isolated installed wheel. A test-only server launcher acquired the real exclusive Board graph storage window for seven seconds at the first My Board activation. The original REST handler returned the actual HTTP responses.",
+    "previous_observation": {
+      "board": "My Board",
+      "boardVisibleMs": 266,
+      "requests": [
+        257,
+        2342,
+        4374
+      ],
+      "replies": [
+        {
+          "status": 503,
+          "tMs": 1353,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1"
+        },
+        {
+          "status": 503,
+          "tMs": 3373,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1"
+        },
+        {
+          "status": 503,
+          "tMs": 5399,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1"
+        }
+      ],
+      "exhaustionSeen": true
+    },
+    "candidate_observation": {
+      "board": "My Board",
+      "boardVisibleMs": 102,
+      "requests": [
+        96,
+        2239,
+        5262,
+        10284
+      ],
+      "replies": [
+        {
+          "status": 503,
+          "tMs": 1232,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1"
+        },
+        {
+          "status": 503,
+          "tMs": 3259,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1"
+        },
+        {
+          "status": 503,
+          "tMs": 6278,
+          "state": null,
+          "detail": {
+            "code": "board_runtime_busy",
+            "message": "Graph information is being updated. Please try again shortly.",
+            "retryable": true
+          },
+          "retryAfter": "1"
+        },
+        {
+          "status": 200,
+          "tMs": 10302,
+          "state": "ready",
+          "detail": null,
+          "retryAfter": null
+        }
+      ],
+      "exhaustionSeen": false
+    },
+    "previous_fence": {
+      "seconds": 7.0,
+      "busy_phases": [
+        "observe_prepared_reader",
+        "observe_prepared_reader",
+        "observe_prepared_reader"
+      ]
+    },
+    "candidate_fence": {
+      "seconds": 7.0,
+      "busy_phases": [
+        "observe_prepared_reader",
+        "observe_prepared_reader",
+        "observe_prepared_reader"
+      ]
+    },
+    "previous_result_sha256": "0086ee88836abd1924a7761b505ea366f449754503086d425f0012e0d8d63181",
+    "candidate_result_sha256": "c0241e9fc01174a12aa4f19ebbc5f31b76c61c2e05d722a448f89369281761e6",
+    "browser_probe_sha256": "8f11ab0bdbe65ce834bbfb16340e0385755bb60aa55786a035230f8b7fecfc4c",
+    "runner_sha256": "755744454ccd8eff3fe4894adb6014cbc42f3ae4ca09e342aa7e0019767ed991",
+    "controlled_fence_launcher_sha256": "1119dcd75f6a761f88a7e95a34f8d812394c2dbc73c46eb6b33b24e71113578f"
+  },
+  "served_frontend": {
+    "http_responses_verified": 79,
+    "proof": "inventory/r5-packaged-diagram-resources.json"
+  },
+  "vitest": {
+    "focused_candidate": {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "0e921582d6b722b58c831d39d46100d0fb52b2979ad4db509c25bf100fe5e87b"
+    },
+    "red_control": "The previous hook sent its third request before the new backoff boundary.",
+    "files": [
+      "frontend/src/hooks/useBoardRuntimeActivation.test.tsx",
+      "frontend/src/components/layout/Header.board-settings.test.tsx"
+    ]
+  },
+  "pytest": {
+    "focused_candidate": {
+      "tests": 47,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "junit_sha256": "4aad6d5c76a0465bcc095bd31170e06e9e278b25a6e765f2ba6d3c339dc9e821"
+    },
+    "files": [
+      "tests/test_board_runtime_activation_api.py",
+      "upstream/core/tests/test_board_runtime_activation.py"
+    ]
+  }
+}

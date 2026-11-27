@@ -985,3 +985,9 @@ its controls leave the keyboard order. The Header button exposes the
 disclosure state, the navigation landmark has a name, and the selected
 Board is marked current in the list.
 [Board sidebar keyboard verification](inventory/r5-sidebar-keyboard-verification.json).
+
+When opening a Board, the interface keeps its content available while
+retrying a transient graph activation error. In the installed Chromium
+replay the corrected wheel recovered automatically after the storage window
+reopened and cleared the progress notice.
+[Board graph activation verification](inventory/r5-board-activation-retry-verification.json).

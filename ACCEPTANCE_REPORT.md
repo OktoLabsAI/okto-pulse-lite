@@ -6024,9 +6024,32 @@ reopening, the installed Chromium run selected another Board with Enter
 and confirmed that the current marker moved to the newly selected Board.
 The 57 focused tests passed. A62 remains partial across the wider UI.
 The default fixture Board returned HTTP 503 on graph activation in both
-wheels. The second fixture Board returned 200 in both wheels. Graph
-activation remains a separate behavior to verify.
+wheels. The second fixture Board returned 200 in both wheels. The
+following replay isolates graph activation and verifies recovery.
 [Installed sidebar keyboard verification](inventory/r5-sidebar-keyboard-verification.json).
+
+### Board graph activation during temporary contention
+
+All seven direct activation requests against the previous installed wheel
+returned HTTP 200. During rapid Board switching and a browser reload,
+Chromium captured a retryable `board_runtime_busy` response with
+`Retry-After: 1` on the second Board. The default Board reached ready.
+
+Both wheels then opened the default Board by keyboard while a test
+launcher held its real graph storage window for seven seconds. The
+previous wheel received three HTTP 503 responses and asked the operator
+to refresh. The corrected wheel made a fourth request, received HTTP 200
+and reached ready after 10.3 seconds without a refresh. The Board stayed
+visible in both runs. The API returned the original typed busy response
+while the existing reader probe was blocked.
+
+The focused suites passed 69 frontend and 47 backend cases. The two
+wheels had identical non-frontend payloads, and the installed candidate
+served all 79 verified frontend assets. Its live MCP registry exposed
+the exact 19 public tools and eight resources from the Lite contracts,
+and an authenticated project read passed. A62 and A68 remain partial,
+and A92 remains pending.
+[Installed graph activation evidence](inventory/r5-board-activation-retry-verification.json).
 
 ### Guideline enforcement across Ideation evaluations
 
