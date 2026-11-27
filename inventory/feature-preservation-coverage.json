@@ -81,7 +81,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a1-mermaid-verification.json",
-        "inventory/r5-mermaid-schema-diff.json"
+        "inventory/r5-mermaid-schema-diff.json",
+        "inventory/r5-architecture-legacy-pair-verification.json"
       ]
     },
     "A1-11": {
@@ -31079,13 +31080,15 @@
     "files:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-architecture-legacy-pair-verification.json"
       ]
     },
     "files:community:frontend/src/components/architecture/ArchitectureTab.tsx": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-architecture-legacy-pair-verification.json"
       ]
     },
     "files:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
@@ -167009,7 +167012,8 @@
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditor:ArchitectureDiagramEditor:432": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-architecture-legacy-pair-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ArchitectureDiagramEditorProps::114": {
@@ -167183,7 +167187,8 @@
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTab:ArchitectureTab:654": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-architecture-legacy-pair-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/architecture/ArchitectureTab.tsx#ArchitectureTabProps::62": {

@@ -5620,6 +5620,25 @@ retained byte equality for 1,406 members outside the frontend. A62 remains
 partial for the wider accessibility surface.
 [Keyboard and package verification](inventory/r5-architecture-keyboard-verification.json).
 
+### Tagged and installed legacy architecture canvas
+
+The paired Chromium run matched the imported Excalidraw payload across the
+tag and installed Lite. It captured six states per edition and checked
+that both REST designs were unchanged after navigation. The tagged
+fullscreen button required keyboard activation at 390 px. The installed
+regression reproduced the clipped button on the previous Lite wheel and
+passed pointer entry, entity details and exit at 390 and 320 px on the
+corrected wheel. The expanded desktop layout retained three columns.
+
+The UI inventory now binds 64 tagged declarations, including
+the architecture workspace and editor. The installed wheel verified
+1,486 members and served 79 frontend files.
+The wheel retained byte equality for 1,406 members outside the frontend.
+The initial frontend run passed 3,153 tests and timed out in two tests. Both passed on focused replay.
+Six canvas browser cases also passed. A02 and A62 remain partial for
+the rest of their respective surfaces.
+[Legacy architecture evidence](inventory/r5-architecture-legacy-pair-verification.json).
+
 ### Native ambiguity policy in the installed progress guide
 
 On the previous installed wheel, Ideation and Refinement completion returned

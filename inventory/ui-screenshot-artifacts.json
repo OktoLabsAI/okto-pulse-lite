@@ -1087,6 +1087,22 @@
     ],
     "output/playwright/r5-architecture-keyboard/details-390.png": [
       "output/playwright/r5-architecture-keyboard/details-390.png"
+    ],
+    "output/playwright/r5-architecture-legacy-pair/tag": [
+      "output/playwright/r5-architecture-legacy-pair/tag/details-1440.png",
+      "output/playwright/r5-architecture-legacy-pair/tag/details-390.png",
+      "output/playwright/r5-architecture-legacy-pair/tag/embedded-1440.png",
+      "output/playwright/r5-architecture-legacy-pair/tag/embedded-390.png",
+      "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-1440.png",
+      "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-390.png"
+    ],
+    "output/playwright/r5-architecture-legacy-pair/lite": [
+      "output/playwright/r5-architecture-legacy-pair/lite/details-1440.png",
+      "output/playwright/r5-architecture-legacy-pair/lite/details-390.png",
+      "output/playwright/r5-architecture-legacy-pair/lite/embedded-1440.png",
+      "output/playwright/r5-architecture-legacy-pair/lite/embedded-390.png",
+      "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-1440.png",
+      "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-390.png"
     ]
   },
   "screenshots": {
@@ -5247,6 +5263,66 @@
     },
     "output/playwright/r5-architecture-keyboard/details-390.png": {
       "sha256": "e0b196bceac9371fca6cec2847996ba75da97a692a90cb7a368eb52099d3265d",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-architecture-legacy-pair/tag/embedded-1440.png": {
+      "sha256": "9261701aca7a8dc5b3b15092a054ce4e4d661a2378589f1a024ed0b7419c6745",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-legacy-pair/tag/embedded-390.png": {
+      "sha256": "2ad725fa3bd8741504ff09054cef89f15da1e03097dbe7531e4bd0cfbd76084e",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-1440.png": {
+      "sha256": "f32ca5c9b93418176b95fd4db7041d712698652784859fd476d2bfeafe75e7ef",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-390.png": {
+      "sha256": "3c36c34f9156d7ee0a7f6b115116578a02bd54497d123d4d151c7f290b555985",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-architecture-legacy-pair/tag/details-1440.png": {
+      "sha256": "f21c8a332a395900e82177887ea066c6337847a1d28e0b9715a1955d51ea67e9",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-legacy-pair/tag/details-390.png": {
+      "sha256": "1c22ac1b32c247853ab5ada32b2ba7344d67e4ac0db88abc36a54c58efca6614",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-architecture-legacy-pair/lite/embedded-1440.png": {
+      "sha256": "4316365840b24245309ce0119969dd64529f72e4c26ed224367ec26dd21d3311",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-legacy-pair/lite/embedded-390.png": {
+      "sha256": "8a4c5952689f78281a90c197cb4ae54c8aad890ee7f8864ec035c07303840caa",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-1440.png": {
+      "sha256": "0b085e3bd3581f2920fa60e0a16c9121f3dac5852df4542edfb19770d929e219",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-390.png": {
+      "sha256": "fd5fe89c80f6a2e31da296ddb1f81c7f2e5b24568d5a9b53f2d44e34cfd46c39",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-architecture-legacy-pair/lite/details-1440.png": {
+      "sha256": "66646965a7dad9420077a55112f2a696aed0a686962fbdf7508d45391df9bbc0",
+      "width": 1440,
+      "height": 960
+    },
+    "output/playwright/r5-architecture-legacy-pair/lite/details-390.png": {
+      "sha256": "1b40f58114fe633d9c36e30c206b7fe7ef7d858a5175a092ad91d361562b28a0",
       "width": 390,
       "height": 844
     }

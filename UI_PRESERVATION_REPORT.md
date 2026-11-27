@@ -7,7 +7,7 @@ symbols, component areas, and candidate REST call sites. See
 [ui_components.csv](inventory/ui_components.csv) and
 [frontend_api_calls.csv](inventory/frontend_api_calls.csv).
 
-The Git tree contains all 825 PNGs referenced by the 123 screenshot links in
+The Git tree contains all 844 PNGs referenced by the 128 screenshot links in
 this report. The screenshot index records each image's SHA-256 and
 dimensions. The inventory verifier checks both against the actual files.
 [Screenshot index](inventory/ui-screenshot-artifacts.json).
@@ -921,6 +921,25 @@ dismissal and the editor restored focus to the original shape.
 [Desktop](output/playwright/r5-architecture-keyboard/details-1440.png) ·
 [Mobile](output/playwright/r5-architecture-keyboard/details-390.png) ·
 [Installed verification](inventory/r5-architecture-keyboard-verification.json).
+
+### Legacy architecture canvas in Spec Resources
+
+The tagged application and the installed Lite wheel imported the same
+Excalidraw scene into separate disposable Specs. Chromium captured the
+embedded workspace, the fitted fullscreen canvas and the entity details
+dialog at 1440 × 960 and 390 × 844. Both editions presented the same two
+shapes and their connection. Double-click opened the store's details,
+and the REST records were identical before and after viewing.
+
+At 390 px the tagged three-column workspace clipped the fullscreen control
+and required keyboard activation. Lite adapts the columns to the width of
+the Spec dialog, and the fullscreen canvas fits within the viewport insets.
+The installed regression covered pointer entry and exit at 390 and 320 px
+and confirmed three columns in the expanded 1440 px dialog. Some captures
+include an availability notice from the disposable Board.
+[Tagged captures](output/playwright/r5-architecture-legacy-pair/tag) ·
+[Lite captures](output/playwright/r5-architecture-legacy-pair/lite) ·
+[Package and browser verification](inventory/r5-architecture-legacy-pair-verification.json).
 
 ### Current frontend preservation
 

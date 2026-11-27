@@ -1,0 +1,494 @@
+{
+  "baseline": {
+    "core_commit": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+    "installation": "Wheels built from the pinned Git worktrees and loaded with the shared local dependency environment.",
+    "pinned_distribution_files_byte_checked": 79,
+    "frontend_http_count": 78,
+    "frontend_http_sha256": {
+      "assets/arc-DA1FCpuC.js": "8b2602599bebab32dca697535f5d1b30fc6d8b154cf594a00368ea5b0108bf26",
+      "assets/architecture-7EHR7CIX-CTves0zr.js": "f400f4020bff2960544c6fe65c4c06ccc84fa2b21b91e9edc0da752a0f1357f0",
+      "assets/architectureDiagram-3BPJPVTR-Bq1yBWqB.js": "81616ca59c6bf51c89dae594547c16ab3dc767ae43c8099f6fb1d07d1ebe632a",
+      "assets/array-BifhSqXX.js": "63126646dbf611a0cf9e2293a9f636ac3c93c815a8f7d1e97d783151ab8529b9",
+      "assets/blockDiagram-GPEHLZMM-DifYBjJQ.js": "8903817212141ab18927b8d308d6e8f95f8fcdfd86eb116cdccdc9cffa8c817d",
+      "assets/c4Diagram-AAUBKEIU-4QMm07YH.js": "55f55d59420aa227b7f5680b2777cdccc4f6a3bfcef42ae43738c59c51c9c969",
+      "assets/channel-CMe-i6uN.js": "e289962b60d7ea246c773c685272517228ec4de27ec5a5960bee4bbabd8fe715",
+      "assets/chunk-2J33WTMH-Bfd05U9O.js": "05cb8234c996f70ebc1c7178a1e7d0c879aa203d7ce6d9c8a90bba05acbf3a99",
+      "assets/chunk-3OPIFGDE-BXDUXTe8.js": "291e1d29f20ba2090ab608e856d7f76726d32a489124c9ee6f5121aa165548b8",
+      "assets/chunk-4BX2VUAB-CT7Or1GW.js": "eb2de4a85b9265245e296031baf2e61f393ed344b0ccea23c0095623d1be5a63",
+      "assets/chunk-55IACEB6-ChhAL0uI.js": "2269efd15f0095f5f3fe5c8ee4aa1d3b785b685d73bfcc8358eb77cfb5e9f7f7",
+      "assets/chunk-5ZQYHXKU-D0E2hIGz.js": "91bf9c402cf09b76323b9e150b9001a8b5a89d92cf0dd8b63807060884fbc2f3",
+      "assets/chunk-727SXJPM-rwA_xPQy.js": "fd1c3468e6a1d3e7181524e93226feb786319347a00dc17765c3ae24f21831a2",
+      "assets/chunk-AQP2D5EJ-DUgOfGyr.js": "7a50accb475be5400bb0f88334a154f1fdfdc9f206bb292871eb29dbce294dbd",
+      "assets/chunk-BSJP7CBP-ixL7P0PJ.js": "f85cdfbdd7f68e027712a35817b8707d9a3a4010fdf48b02cdaf19c38780a9aa",
+      "assets/chunk-CSCIHK7Q-DlaI-3Hx.js": "ce3026828c507cdb86eb8668daca6d5e127c0b189cde97d61a3ebdd7d2672a8d",
+      "assets/chunk-FMBD7UC4-CLQ2S4Yh.js": "3c219676d27bef7d5c31f3b82c773d316ade37f9cc7d76e185b0f4d6ed7ec9f2",
+      "assets/chunk-L5ZTLDWV-C9FD4JxW.js": "f482bb6097cbcef067b905789eafdb9a57ea1325d113e2659ed2fe1a33e07f95",
+      "assets/chunk-ND2GUHAM-CNan4nKV.js": "4ae1035e659794b205bf25f56461fd3cac21509f4eab5a640b969c8bf53bcbc6",
+      "assets/chunk-NNHCCRGN-DlpIbxXb.js": "a19414b41be079e869a55352edb4b816bd3036f70028f9a119159cd108383caa",
+      "assets/chunk-NZK2D7GU-BEs8jJr4.js": "96aa8b06e82a3b7e2bcea00988673188fc5d8f485d13754dacf056749262597e",
+      "assets/chunk-O5CBEL6O-DJQds4QX.js": "b8973369e5f9e4fe809c61356d38651c28f4dba0608d849b444a292035034b42",
+      "assets/chunk-QZHKN3VN-FRdgp8a5.js": "46ed934c33b22500c8e42a0e5aaec1b09d3288c2f57b91ca5ff80a19db971d96",
+      "assets/classDiagram-4FO5ZUOK-jZMH4ZYg.js": "cb88cb3e115d1a07f7b4c2dc0c3089faf3578f692e5ef04440eb5b457c62a7cc",
+      "assets/classDiagram-v2-Q7XG4LA2-jZMH4ZYg.js": "cb88cb3e115d1a07f7b4c2dc0c3089faf3578f692e5ef04440eb5b457c62a7cc",
+      "assets/cose-bilkent-S5V4N54A-DburZpQV.js": "0a7e05c522defeedccbe7e1bdba87e2131a32ca39e342bc4c3b3634f176cfe09",
+      "assets/cytoscape.esm-DelgaX4f.js": "bb5ba04d7beb253a6c2658d432a866d6adf5165be78d9a5fbacf6b5fe24890c2",
+      "assets/dagre-BM42HDAG-zfBc0CPQ.js": "71a434c170c175028b6e922e44c0979aab189136cd4b10bc9039d826c75a1e6e",
+      "assets/dagre-Bx709z4p.js": "d124a44a0f0025e2fdd27974abd01ff3fe840ed97c0b22bc57aa0e3a87b37255",
+      "assets/diagram-2AECGRRQ-B7pSu2uE.js": "fbea84745b75bfad2a00b77a5a7a2d37b9a33103dd71bf1c3b64582ef46fc1b8",
+      "assets/diagram-5GNKFQAL-Cvc0c4B-.js": "6d9827c7211bb70621621336c202d83863b218f0649e411ada4c98fe72d69e82",
+      "assets/diagram-KO2AKTUF-BEdSJKRk.js": "b137fc02e991a576cb662200e049f7a1e229756559ffa5f74e6cde58e8cbccf9",
+      "assets/diagram-LMA3HP47-DKEbqzxF.js": "8c1d20f39e9cd37afaa8cf6907ce1c7b9018c7599381d8657ca7ca50d51d050e",
+      "assets/diagram-OG6HWLK6-CmRWw41p.js": "ab31c90f0435802063e9900d51875ef78127cf0038fac60be325b1a49f121ff8",
+      "assets/dist-Beqw4fXJ.js": "55a911a2ec5684a3e0a690e39a04b37d1f9d903944aa78da2fcce990e680c2da",
+      "assets/erDiagram-TEJ5UH35-C1b2U52y.js": "561f107420a5adcbe2fb731ea66c88b1cbbfbb01a710a5e8350320d2d88b8233",
+      "assets/eventmodeling-FCH6USID-2F5gwpjH.js": "07e6cbaaafe58ab6b3a630d90b62f684414cad2437329916f730424b1311fc0a",
+      "assets/flowDiagram-I6XJVG4X-DfSqYG6T.js": "ae276c8a783fa2682de1b8073b3c4a05e0edef117577698aad162aabe050c77a",
+      "assets/ganttDiagram-6RSMTGT7-CpffIbt-.js": "874b3e845a3dae1d59354d736abb82c8f587eda838c96765ccbac11a5be9f327",
+      "assets/gitGraph-WXDBUCRP-qkCa_mTh.js": "98821a7ee1c16d37ae3009b143de1172c76202c2cc4017fda9eff2d885de60b2",
+      "assets/gitGraphDiagram-PVQCEYII-BDm0amhk.js": "a91f1d81f2005f5bde28d6084072756cff3d1768af1acbe273da85ac92a32fbd",
+      "assets/graphlib-B8gBHxth.js": "7471e984feeafeb92103bc55f971c5dedb17f28473d1fe11f739d9d249736fe8",
+      "assets/index-ChlOiHX9.css": "678f53885a9fe4bc83bcdaec001dae613579a1a5ee70e0e75da382c96b433eca",
+      "assets/index-gtAlzE4A.js": "e79bd20160ab59ffe62295bf619bc791fd7c93c75a8f3f287bb81a4537358128",
+      "assets/info-J43DQDTF---7BOnfc.js": "76cbe7dd741040b3b0ce06901cb238396408c0c6ee31f0a4bc2332346080df73",
+      "assets/infoDiagram-5YYISTIA-ClE0BmGw.js": "cefa4a7f0e131f2b25bdfbfd0fbee32d2e70684205816a4c2509735b8ba62af7",
+      "assets/ishikawaDiagram-YF4QCWOH-jjj1UxCy.js": "43227ce858fea51b97a5633173c3aee05484b3a010239f9e5dfb0333ff6bfee3",
+      "assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": "102b55f6145215a8d4fe5d511b0ff25f1a68b6ff4c37af15e21a4cc6fdc7ed3b",
+      "assets/kanban-definition-UN3LZRKU-BbcW7ZHQ.js": "ac8691b5d60d4cac7f1f6b6b7ac40af0b0aab51c99f476410549a903687d412f",
+      "assets/katex-B11obVnJ.js": "1f39dfcbb8d924fe80c1251bf3814f0e230327fd47487b0de5efc3fdd95c16ba",
+      "assets/line-CIOEpePV.js": "72217640cbac3787de80b8f5c0f3c5c0cef370ae7993bfd8ed1b2964f2284037",
+      "assets/logo-dark-tDHaTGaZ.png": "28826a08f65ea8f119d99ffe8305cac4b3997de66d4f4a0c4cb12c8a174c6307",
+      "assets/logo-light-D2cCA_Xz.png": "53e267322b2034577afb041d982573c72df1c1c6f2e57e4e20c756da4bda1a79",
+      "assets/mermaid-parser.core-C3RO1Szj.js": "301bc6ca96a7583f4c30939ff0621ab3db419285abc6fe9fc460856dfacc5cc4",
+      "assets/mindmap-definition-RKZ34NQL-DdxtWhbV.js": "60d14e01f881d0568f8af2699df52206fdcbd34e1dd4042c3a20264d60ad5c71",
+      "assets/oktolabs-icon-CTo2UV0H.svg": "43604e942f117fc6c6f02ca3063af5bccf8d59b90095eab1cbf7149ba60fe820",
+      "assets/packet-YPE3B663-DaPSNRUd.js": "ae1a95692123d0484ad89684206793b297fbb3683a2b67b21eadc9e1495d70b7",
+      "assets/path-BWPyau1x.js": "e3b0ca84b7bceaa14bd9d1e7edade835ead13c7e6fa81710e709d299c0784e86",
+      "assets/pie-LRSECV5Y-D5Gwe1ow.js": "761ae2543f4db94a495a6a651e0c256f2206a58ee3d0272d67e407fcebb919f8",
+      "assets/pieDiagram-4H26LBE5-Btc0uSMk.js": "2984b6fbd39bac0036cbde4a0f915c90f7950d85f3ddcb8c13e1f526cf786564",
+      "assets/pulse-icon-DpkC5foU.svg": "b3f34de019c849faf8ac09ae5836486f82c1d97704f8fd63e1d6606e85f22ae4",
+      "assets/quadrantDiagram-W4KKPZXB-CsI8IxgO.js": "23d7e2701887615c66f71a69b9f4479ba97d26dc9ad32acfbb67179d99d73b9d",
+      "assets/radar-GUYGQ44K-DU9f2ZHP.js": "5a163379e9757a65a1a01872dde45a9e431ef7b980823150bf050bfcd953d342",
+      "assets/requirementDiagram-4Y6WPE33-Cs4wZxud.js": "c4b5b8e0c19da30c9e7e3d97015af9f990e5b70fd74418c01f0b1d4b0c7caa80",
+      "assets/rough.esm-CSKSodPl.js": "447fb203355631984196c1886d546c179beeb235230efefbe667080aab58d5e2",
+      "assets/sankeyDiagram-5OEKKPKP-B2HXI8fU.js": "a040e632afb6382582cc6c0e398ac7f9e26b918d3dbb2a1af8379c589c4e145f",
+      "assets/sequenceDiagram-3UESZ5HK-DqdcTFOP.js": "0f212fb2c84f16126fd11cd671ef38836a7b43bd56a137e6d66ddb290468658a",
+      "assets/src-BKR-Ap-5.js": "1cda5c6f9eea0569bf05820224ebe375257f2421fc583befb2095615ca6f6848",
+      "assets/stateDiagram-AJRCARHV-CWrvkdZA.js": "5e189bc8d7ce6b558872179635346bccb00c437b7259febb9880ec7bc45ad59c",
+      "assets/stateDiagram-v2-BHNVJYJU-DUIvASEL.js": "f142e7d89a91db70d6075ad5193762c7fff2342b127a30f0f95751317b57ae9b",
+      "assets/timeline-definition-PNZ67QCA-D9ZCqk5O.js": "c971969aff9486f4a61acc2534b865954a5d193f42c49ba0c5591932254f8c19",
+      "assets/treeView-BLDUP644-CdQGG7Jz.js": "b183e981e09c54113e8d8331bf9114e71f9b872c2d9a909bcfeb075697adc7fc",
+      "assets/treemap-LRROVOQU-D5ZItA_2.js": "50bc3ee74ba71f33706835f397ae97f5003c4e8222ff5cd1146398920cf306f1",
+      "assets/vennDiagram-CIIHVFJN-DKRyIPK9.js": "51d433fd385ca039a22f8a05ec522db2dfdbec9a81bfb5ba3e9cce1e2660b18c",
+      "assets/wardley-L42UT6IY-g8ecCPEa.js": "d05bbe179f168e3077d2e25cab0bdf17271038e90e2e37d44252daba91120151",
+      "assets/wardleyDiagram-YWT4CUSO-DhV49Ey9.js": "95c7143c3fa32001771012425e1dd42272a5e376e5326b281a269aad2d700e32",
+      "assets/xychartDiagram-2RQKCTM6-Dkw_IF0X.js": "650de4f038023ac388ed8c1bf22eacf48385f7ccdbb293c51915bb0b0332ec30",
+      "index.html": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+    },
+    "package": {
+      "core": "okto_pulse/core/__init__.py",
+      "community": "okto_pulse/community/__init__.py",
+      "fastapi": "0.136.1",
+      "fastmcp": "2.14.7",
+      "wheel_sha256": {
+        "okto_pulse-0.4.3-py3-none-any.whl": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+        "okto_pulse_core-0.4.3-py3-none-any.whl": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+      }
+    },
+    "browser": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "canvas": true,
+        "assets_rendered": [
+          "Application adapter",
+          "Project store",
+          "Local persistence"
+        ],
+        "fitted_node_bounds": {
+          "x": 150.79998779296875,
+          "y": 588.0400390625,
+          "width": 357.60003662109375,
+          "height": 149
+        },
+        "fullscreen_opener": "pointer",
+        "pointer_details_and_return": true,
+        "expanded_workspace_columns": null,
+        "browser_domain_writes": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "canvas": true,
+        "assets_rendered": [
+          "Application adapter",
+          "Project store",
+          "Local persistence"
+        ],
+        "fitted_node_bounds": {
+          "x": 74.79998779296875,
+          "y": 422.44000244140625,
+          "width": 153.60000610351562,
+          "height": 64
+        },
+        "fullscreen_opener": "keyboard",
+        "pointer_details_and_return": true,
+        "expanded_workspace_columns": null,
+        "browser_domain_writes": 0,
+        "page_errors": 0
+      }
+    ]
+  },
+  "lite": {
+    "parent_commit": "3aa796b17fe49f33438965ae66a4f9e6ac761af9",
+    "frontend_git_tree": "0044aff22b8e0e58e97d5a2e83a67055f8ae8168",
+    "frontend_manifest_sha256": "1f8a1c0fa837ef835e507bc445be926c51cb61535df1d5653c731d43fbf297a4",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1482,
+      "payload_sha256": "72911294c604beb03bd9be2cb32fb8401eec59fa0a137768ff6970712cfa27fe",
+      "wheel_sha256": "a4ea04f33973c143f341f21efb9f6f056d45f9fe40d0ff28e13e0e91b28b4bd1",
+      "installed_member_count": 1486
+    },
+    "byte_identical_wheel_members_outside_frontend": 1406,
+    "frontend_http_count": 79,
+    "frontend_http_sha256": {
+      "index.html": "b5ca575a59240cddad93d79444c0f30ed057b2cc655f8c4466a1483d984ab373",
+      "assets/arc-DA1FCpuC.js": "8b2602599bebab32dca697535f5d1b30fc6d8b154cf594a00368ea5b0108bf26",
+      "assets/architecture-7EHR7CIX-CTves0zr.js": "f400f4020bff2960544c6fe65c4c06ccc84fa2b21b91e9edc0da752a0f1357f0",
+      "assets/architectureDiagram-3BPJPVTR-B5pOpGcj.js": "8fc0fdbd3d934dc7c21ff2a2434471426e325d1424efd979d946bc7da53f0a88",
+      "assets/array-BifhSqXX.js": "63126646dbf611a0cf9e2293a9f636ac3c93c815a8f7d1e97d783151ab8529b9",
+      "assets/blockDiagram-GPEHLZMM-DifYBjJQ.js": "8903817212141ab18927b8d308d6e8f95f8fcdfd86eb116cdccdc9cffa8c817d",
+      "assets/c4Diagram-AAUBKEIU-4QMm07YH.js": "55f55d59420aa227b7f5680b2777cdccc4f6a3bfcef42ae43738c59c51c9c969",
+      "assets/channel-CMe-i6uN.js": "e289962b60d7ea246c773c685272517228ec4de27ec5a5960bee4bbabd8fe715",
+      "assets/chunk-2J33WTMH-Bfd05U9O.js": "05cb8234c996f70ebc1c7178a1e7d0c879aa203d7ce6d9c8a90bba05acbf3a99",
+      "assets/chunk-3OPIFGDE-BXDUXTe8.js": "291e1d29f20ba2090ab608e856d7f76726d32a489124c9ee6f5121aa165548b8",
+      "assets/chunk-4BX2VUAB-CT7Or1GW.js": "eb2de4a85b9265245e296031baf2e61f393ed344b0ccea23c0095623d1be5a63",
+      "assets/chunk-55IACEB6-ChhAL0uI.js": "2269efd15f0095f5f3fe5c8ee4aa1d3b785b685d73bfcc8358eb77cfb5e9f7f7",
+      "assets/chunk-5ZQYHXKU-D0E2hIGz.js": "91bf9c402cf09b76323b9e150b9001a8b5a89d92cf0dd8b63807060884fbc2f3",
+      "assets/chunk-727SXJPM-EUPupA2S.js": "9bcbe27d4cd9ea3d30e829277700dd9de48b183845a80768651e8456b9cebf18",
+      "assets/chunk-AQP2D5EJ-C3QT3YBi.js": "99eccb37a049a0678a9c44b356f90be3221d8dd767fbc962bf27594c805df638",
+      "assets/chunk-BSJP7CBP-ixL7P0PJ.js": "f85cdfbdd7f68e027712a35817b8707d9a3a4010fdf48b02cdaf19c38780a9aa",
+      "assets/chunk-CSCIHK7Q-DlaI-3Hx.js": "ce3026828c507cdb86eb8668daca6d5e127c0b189cde97d61a3ebdd7d2672a8d",
+      "assets/chunk-FMBD7UC4-CLQ2S4Yh.js": "3c219676d27bef7d5c31f3b82c773d316ade37f9cc7d76e185b0f4d6ed7ec9f2",
+      "assets/chunk-L5ZTLDWV-C9FD4JxW.js": "f482bb6097cbcef067b905789eafdb9a57ea1325d113e2659ed2fe1a33e07f95",
+      "assets/chunk-ND2GUHAM-CNan4nKV.js": "4ae1035e659794b205bf25f56461fd3cac21509f4eab5a640b969c8bf53bcbc6",
+      "assets/chunk-NNHCCRGN-DlpIbxXb.js": "a19414b41be079e869a55352edb4b816bd3036f70028f9a119159cd108383caa",
+      "assets/chunk-NZK2D7GU-BEs8jJr4.js": "96aa8b06e82a3b7e2bcea00988673188fc5d8f485d13754dacf056749262597e",
+      "assets/chunk-O5CBEL6O-DJQds4QX.js": "b8973369e5f9e4fe809c61356d38651c28f4dba0608d849b444a292035034b42",
+      "assets/chunk-QZHKN3VN-FRdgp8a5.js": "46ed934c33b22500c8e42a0e5aaec1b09d3288c2f57b91ca5ff80a19db971d96",
+      "assets/classDiagram-4FO5ZUOK-BXY0POuW.js": "f8f4f931737eec304e98977e6a0a34ace275c0532e3fab18a20b8e04d6747602",
+      "assets/classDiagram-v2-Q7XG4LA2-BXY0POuW.js": "f8f4f931737eec304e98977e6a0a34ace275c0532e3fab18a20b8e04d6747602",
+      "assets/cose-bilkent-S5V4N54A-DburZpQV.js": "0a7e05c522defeedccbe7e1bdba87e2131a32ca39e342bc4c3b3634f176cfe09",
+      "assets/cytoscape.esm-DelgaX4f.js": "bb5ba04d7beb253a6c2658d432a866d6adf5165be78d9a5fbacf6b5fe24890c2",
+      "assets/dagre-BM42HDAG-DXegbBCn.js": "6e551fb03b8b5ea19ffa0446f17a64f054cae3ce98f0446a286f734410cdf744",
+      "assets/dagre-Bx709z4p.js": "d124a44a0f0025e2fdd27974abd01ff3fe840ed97c0b22bc57aa0e3a87b37255",
+      "assets/diagram-2AECGRRQ-C_Ytj4uA.js": "5e6807311d6d8f74f21bc9dc99ff955632f7b1caea462d3e8581216379697416",
+      "assets/diagram-5GNKFQAL-D9zPzm-b.js": "e806615034de2248711156413d22dbd8ad1ca003933e3ab5d7dcabdbebe6dc7d",
+      "assets/diagram-KO2AKTUF-BEdSJKRk.js": "b137fc02e991a576cb662200e049f7a1e229756559ffa5f74e6cde58e8cbccf9",
+      "assets/diagram-LMA3HP47-CrrD_eGT.js": "45c4c0f365f1c3ca0579248818f988af3d17af97d69a747cb75940e6b9604635",
+      "assets/diagram-OG6HWLK6-h-K5GCs7.js": "422f4e8ecdbf5d113b7abaa786cc5360840e3a36d2fd54f22f67d57a9a4755e9",
+      "assets/dist-Beqw4fXJ.js": "55a911a2ec5684a3e0a690e39a04b37d1f9d903944aa78da2fcce990e680c2da",
+      "assets/erDiagram-TEJ5UH35-EzLDXO-h.js": "4f4935255ef5e94b69e9a31d6f4e449fe108027c4ab3a35c376095b837296c25",
+      "assets/eventmodeling-FCH6USID-2F5gwpjH.js": "07e6cbaaafe58ab6b3a630d90b62f684414cad2437329916f730424b1311fc0a",
+      "assets/flowDiagram-I6XJVG4X-DwjVJBZk.js": "059db0f8c7137f8cdfd68a76217e160b33b14e05f82dc9c446aa8bb24b61f2d2",
+      "assets/ganttDiagram-6RSMTGT7-Bmsh5Glz.js": "b035f7f9a92dc5d48790d3b8c073828de5725571c6cba09c075731b5317731da",
+      "assets/gitGraph-WXDBUCRP-qkCa_mTh.js": "98821a7ee1c16d37ae3009b143de1172c76202c2cc4017fda9eff2d885de60b2",
+      "assets/gitGraphDiagram-PVQCEYII-BDm0amhk.js": "a91f1d81f2005f5bde28d6084072756cff3d1768af1acbe273da85ac92a32fbd",
+      "assets/graphlib-B8gBHxth.js": "7471e984feeafeb92103bc55f971c5dedb17f28473d1fe11f739d9d249736fe8",
+      "assets/index-BgoSAaN8.js": "1c3bc33c2c0d8cb4c1206cbadcc2d2e274402cc7cd9574a0e3f4d9eff2cdbcde",
+      "assets/index-C2czIUjP.css": "80b3bb21fecbbda42844fc109d4cc4807b2ae8b8fe46cc6fe90f466d1e6ef36f",
+      "assets/info-J43DQDTF---7BOnfc.js": "76cbe7dd741040b3b0ce06901cb238396408c0c6ee31f0a4bc2332346080df73",
+      "assets/infoDiagram-5YYISTIA-IBAThM8k.js": "9aecb4a97475246c21570a837a2ec34f27e216db99db0c9b9d6563ec3ab4cd81",
+      "assets/ishikawaDiagram-YF4QCWOH-I2EEEjxL.js": "04523810e6053351fd7cac9c93a63a9a19b64f434af069a288d72f0f452718d2",
+      "assets/journeyDiagram-JHISSGLW-DTHWzh7u.js": "102b55f6145215a8d4fe5d511b0ff25f1a68b6ff4c37af15e21a4cc6fdc7ed3b",
+      "assets/kanban-definition-UN3LZRKU-BXBx9f0i.js": "c2cb3ee7f637adcbf82ddada218d80a78b5f0269008d0a867b51ac462dc32e87",
+      "assets/katex-B11obVnJ.js": "1f39dfcbb8d924fe80c1251bf3814f0e230327fd47487b0de5efc3fdd95c16ba",
+      "assets/line-CIOEpePV.js": "72217640cbac3787de80b8f5c0f3c5c0cef370ae7993bfd8ed1b2964f2284037",
+      "assets/logo-dark-tDHaTGaZ.png": "28826a08f65ea8f119d99ffe8305cac4b3997de66d4f4a0c4cb12c8a174c6307",
+      "assets/logo-light-D2cCA_Xz.png": "53e267322b2034577afb041d982573c72df1c1c6f2e57e4e20c756da4bda1a79",
+      "assets/mermaid-parser.core-C3RO1Szj.js": "301bc6ca96a7583f4c30939ff0621ab3db419285abc6fe9fc460856dfacc5cc4",
+      "assets/mermaid-preview.generated-Con7KBO_.js": "85c1d7c88cce4a8368b6291143bc3cc35dd69a2dfba31b62f96a1c2563fab4bf",
+      "assets/mindmap-definition-RKZ34NQL--_Iwp9vX.js": "529bd8a2c4c6e03fdfe7554e572ab299f05f58b1dbfd60f2948777ae26f09a46",
+      "assets/oktolabs-icon-CTo2UV0H.svg": "43604e942f117fc6c6f02ca3063af5bccf8d59b90095eab1cbf7149ba60fe820",
+      "assets/packet-YPE3B663-DaPSNRUd.js": "ae1a95692123d0484ad89684206793b297fbb3683a2b67b21eadc9e1495d70b7",
+      "assets/path-BWPyau1x.js": "e3b0ca84b7bceaa14bd9d1e7edade835ead13c7e6fa81710e709d299c0784e86",
+      "assets/pie-LRSECV5Y-D5Gwe1ow.js": "761ae2543f4db94a495a6a651e0c256f2206a58ee3d0272d67e407fcebb919f8",
+      "assets/pieDiagram-4H26LBE5-BplNLbFJ.js": "e18aa45363a858f8bfc6852e0ca4c8c7f86e3f0fea3f97aee6ad489f598b7e67",
+      "assets/pulse-icon-DpkC5foU.svg": "b3f34de019c849faf8ac09ae5836486f82c1d97704f8fd63e1d6606e85f22ae4",
+      "assets/quadrantDiagram-W4KKPZXB-BHfNs3vW.js": "fea6a267f8d15df47662425f0bbd019a3ef838eb867fbd48d2923b42b0003cfa",
+      "assets/radar-GUYGQ44K-DU9f2ZHP.js": "5a163379e9757a65a1a01872dde45a9e431ef7b980823150bf050bfcd953d342",
+      "assets/requirementDiagram-4Y6WPE33-CfTq3v5T.js": "3cde914b6f0c5050c2dc2ea95d7fb1bc9d98b4c06db4f998fafffb628a07e042",
+      "assets/rough.esm-CSKSodPl.js": "447fb203355631984196c1886d546c179beeb235230efefbe667080aab58d5e2",
+      "assets/sankeyDiagram-5OEKKPKP-Bv79HFGB.js": "2f44eabecac1d93c78b166c18115c111398227ef3e025de3b1c01e9bb60b2fd6",
+      "assets/sequenceDiagram-3UESZ5HK-BBIdHQdx.js": "dad9f8cc3c1cc4e81b83559eb0ee394a70850c546e6cbe032a5f5b9cf473ceea",
+      "assets/src-BKR-Ap-5.js": "1cda5c6f9eea0569bf05820224ebe375257f2421fc583befb2095615ca6f6848",
+      "assets/stateDiagram-AJRCARHV-DBWqssoZ.js": "ec8d2a9888d01c7dacb63f924d69c2e9aa59aa6cb7e02c44e056b26aa4f0a23f",
+      "assets/stateDiagram-v2-BHNVJYJU-CPOo4Nxw.js": "c4336aac3acc9fd4c111f850ee351d58007339e84403c49659bde395a945c372",
+      "assets/timeline-definition-PNZ67QCA-tiyFIMdg.js": "eb6716aec9d8a6034783e646923060fc73ebe92220db78d7cfddad030418d4e0",
+      "assets/treeView-BLDUP644-CdQGG7Jz.js": "b183e981e09c54113e8d8331bf9114e71f9b872c2d9a909bcfeb075697adc7fc",
+      "assets/treemap-LRROVOQU-D5ZItA_2.js": "50bc3ee74ba71f33706835f397ae97f5003c4e8222ff5cd1146398920cf306f1",
+      "assets/vennDiagram-CIIHVFJN-Cmwk2Kwo.js": "e41d8097939c9c39839677a132a7df5757e9430983efab98096d4eab21b3d4af",
+      "assets/wardley-L42UT6IY-g8ecCPEa.js": "d05bbe179f168e3077d2e25cab0bdf17271038e90e2e37d44252daba91120151",
+      "assets/wardleyDiagram-YWT4CUSO-CydR-Caf.js": "d26bb7920777a8bdf3dade137a49a464d825ab6ba54ed766eced9ab443146313",
+      "assets/xychartDiagram-2RQKCTM6-GaJ1QlG0.js": "2c0ddfece7e7b6ed260b57b6a75e124c01114c58b94c484af68e7366ef41581d"
+    },
+    "browser": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 960
+        },
+        "canvas": true,
+        "assets_rendered": [
+          "Application adapter",
+          "Project store",
+          "Local persistence"
+        ],
+        "fitted_node_bounds": {
+          "x": 150.79998779296875,
+          "y": 588.0400390625,
+          "width": 357.60003662109375,
+          "height": 149
+        },
+        "fullscreen_canvas_bounds": {
+          "x": 17,
+          "y": 61,
+          "width": 1406,
+          "height": 810
+        },
+        "fullscreen_opener": "pointer",
+        "pointer_details_and_return": true,
+        "expanded_workspace_columns": [
+          "260px",
+          "708px",
+          "320px"
+        ],
+        "browser_domain_writes": 0,
+        "page_errors": 0
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "canvas": true,
+        "assets_rendered": [
+          "Application adapter",
+          "Project store",
+          "Local persistence"
+        ],
+        "fitted_node_bounds": {
+          "x": 69.59999084472656,
+          "y": 453.67999267578125,
+          "width": 139.1999969482422,
+          "height": 58
+        },
+        "fullscreen_canvas_bounds": {
+          "x": 17,
+          "y": 61,
+          "width": 356,
+          "height": 694
+        },
+        "fullscreen_opener": "pointer",
+        "pointer_details_and_return": true,
+        "expanded_workspace_columns": null,
+        "browser_domain_writes": 0,
+        "page_errors": 0
+      }
+    ]
+  },
+  "fixture": {
+    "workspaces": "Independent disposable SQLite homes. Both import through the native Spec Resources REST endpoints.",
+    "retained_diagram": {
+      "title": "Imported Excalidraw canvas",
+      "format": "excalidraw_json",
+      "diagram_type": "container",
+      "adapter_payload": {
+        "type": "excalidraw",
+        "version": 2,
+        "appState": {},
+        "files": {},
+        "elements": [
+          {
+            "id": "adapter",
+            "type": "rectangle",
+            "x": -360,
+            "y": -240,
+            "width": 240,
+            "height": 100,
+            "text": "Application adapter",
+            "displayType": "Service"
+          },
+          {
+            "id": "local",
+            "type": "rectangle",
+            "x": -540,
+            "y": 24,
+            "width": 240,
+            "height": 100,
+            "text": "Project store",
+            "displayType": "Database"
+          },
+          {
+            "id": "edge",
+            "type": "arrow",
+            "sourceElementId": "adapter",
+            "targetElementId": "local",
+            "text": "Local persistence"
+          }
+        ]
+      }
+    },
+    "equal_normalized_diagram": true,
+    "tagged_design_unchanged_after_browser": true,
+    "installed_design_unchanged_after_browser": true,
+    "browser_writes_exclude": [
+      "Read-only architecture validation",
+      "Board runtime activation"
+    ]
+  },
+  "packaged_asset_review": {
+    "report": "inventory/r5-architecture-legacy-pair-verification.json",
+    "embedded_frontend_git_tree": "0044aff22b8e0e58e97d5a2e83a67055f8ae8168",
+    "verified_reviews": 32,
+    "wheel_members_matched_to_git": 80,
+    "verified_payload_digests": 79,
+    "unchanged_non_frontend_wheel_members": 1406,
+    "wheel_sha256": "a4ea04f33973c143f341f21efb9f6f056d45f9fe40d0ff28e13e0e91b28b4bd1",
+    "previous_wheel_sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7"
+  },
+  "non_style_source_verification": {
+    "frontend/src/components/architecture/ArchitectureTab.tsx": {
+      "jsx_class_attributes": 272,
+      "non_style_source_sha256": "76d784e48a9213f3d67376a0a454ac5553bd2526fd5f28229fb5308b6b96ef33"
+    },
+    "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
+      "jsx_class_attributes": 84,
+      "non_style_source_sha256": "1a03898a3a88eca55feca422cdce520b2db0149d5606970a2db796428751c0a5"
+    }
+  },
+  "regression": {
+    "initial_vitest_timeouts": [
+      "CardModal > clears foreign Spec context during a pending or failed header refresh",
+      "SpecModal Activity tab > recovers a failed watcher read without remounting the scenario draft"
+    ],
+    "focused_timeout_retest_passed": [
+      "CardModal > clears foreign Spec context during a pending or failed header refresh",
+      "SpecModal Activity tab > recovers a failed watcher read without remounting the scenario draft"
+    ],
+    "vitest_options": {
+      "timeout_ms": 5000
+    },
+    "canvas_browser_passed": 6,
+    "source": "frontend/tests/e2e/installed-design-resources.spec.ts",
+    "source_sha256": "47270d4e37eddf0ce9b3be31cf8abc51c3e1afadaee13ee96b9136878901aef9",
+    "before": {
+      "passed": false,
+      "test": "imported architecture canvas remains pointer-accessible in a narrow Spec",
+      "failure": "Fullscreen control outside viewport",
+      "wheel_sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7"
+    },
+    "after": {
+      "passed": true,
+      "test": "imported architecture canvas remains pointer-accessible in a narrow Spec",
+      "failure": null,
+      "pointer_viewports": [
+        390,
+        320
+      ],
+      "expanded_workspace_width": 1440
+    },
+    "current_vitest": {
+      "total": 3155,
+      "passed": 3153,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 2
+    }
+  },
+  "screenshots": {
+    "tag": {
+      "embedded-1440": {
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/embedded-1440.png",
+        "sha256": "9261701aca7a8dc5b3b15092a054ce4e4d661a2378589f1a024ed0b7419c6745",
+        "width": 1440,
+        "height": 960
+      },
+      "embedded-390": {
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/embedded-390.png",
+        "sha256": "2ad725fa3bd8741504ff09054cef89f15da1e03097dbe7531e4bd0cfbd76084e",
+        "width": 390,
+        "height": 844
+      },
+      "fullscreen-1440": {
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-1440.png",
+        "sha256": "f32ca5c9b93418176b95fd4db7041d712698652784859fd476d2bfeafe75e7ef",
+        "width": 1440,
+        "height": 960
+      },
+      "fullscreen-390": {
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/fullscreen-390.png",
+        "sha256": "3c36c34f9156d7ee0a7f6b115116578a02bd54497d123d4d151c7f290b555985",
+        "width": 390,
+        "height": 844
+      },
+      "details-1440": {
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/details-1440.png",
+        "sha256": "f21c8a332a395900e82177887ea066c6337847a1d28e0b9715a1955d51ea67e9",
+        "width": 1440,
+        "height": 960
+      },
+      "details-390": {
+        "path": "output/playwright/r5-architecture-legacy-pair/tag/details-390.png",
+        "sha256": "1c22ac1b32c247853ab5ada32b2ba7344d67e4ac0db88abc36a54c58efca6614",
+        "width": 390,
+        "height": 844
+      }
+    },
+    "lite": {
+      "embedded-1440": {
+        "path": "output/playwright/r5-architecture-legacy-pair/lite/embedded-1440.png",
+        "sha256": "4316365840b24245309ce0119969dd64529f72e4c26ed224367ec26dd21d3311",
+        "width": 1440,
+        "height": 960
+      },
+      "embedded-390": {
+        "path": "output/playwright/r5-architecture-legacy-pair/lite/embedded-390.png",
+        "sha256": "8a4c5952689f78281a90c197cb4ae54c8aad890ee7f8864ec035c07303840caa",
+        "width": 390,
+        "height": 844
+      },
+      "fullscreen-1440": {
+        "path": "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-1440.png",
+        "sha256": "0b085e3bd3581f2920fa60e0a16c9121f3dac5852df4542edfb19770d929e219",
+        "width": 1440,
+        "height": 960
+      },
+      "fullscreen-390": {
+        "path": "output/playwright/r5-architecture-legacy-pair/lite/fullscreen-390.png",
+        "sha256": "fd5fe89c80f6a2e31da296ddb1f81c7f2e5b24568d5a9b53f2d44e34cfd46c39",
+        "width": 390,
+        "height": 844
+      },
+      "details-1440": {
+        "path": "output/playwright/r5-architecture-legacy-pair/lite/details-1440.png",
+        "sha256": "66646965a7dad9420077a55112f2a696aed0a686962fbdf7508d45391df9bbc0",
+        "width": 1440,
+        "height": 960
+      },
+      "details-390": {
+        "path": "output/playwright/r5-architecture-legacy-pair/lite/details-390.png",
+        "sha256": "1b40f58114fe633d9c36e30c206b7fe7ef7d858a5175a092ad91d361562b28a0",
+        "width": 390,
+        "height": 844
+      }
+    }
+  }
+}

@@ -1230,7 +1230,7 @@ export function ArchitectureDiagramEditor({
     : titleCase(diagram.format);
 
   return (
-    <div className={`max-w-full min-w-0 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-900 flex flex-col ${isMermaid && isFullscreen ? '' : 'w-full min-h-[460px] h-full'} ${isFullscreen ? 'fixed inset-4 z-[9999] shadow-2xl' : ''}`}>
+    <div className={`max-w-full min-w-0 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden bg-white dark:bg-gray-900 flex flex-col ${isFullscreen ? 'fixed inset-4 z-[9999] shadow-2xl' : 'w-full min-h-[460px] h-full'}`}>
       <div className="shrink-0 px-3 py-2 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-2 min-w-0">
         <div className="flex items-center gap-1 shrink-0">
           <button

@@ -402,3 +402,74 @@ test('native Refinement editing and Card snapshots preserve mockup ancestry', as
   await expect(checkout).toBeVisible();
   await page.screenshot({ path: info.outputPath('card-mockup-ancestry-mobile.png'), animations: 'disabled' });
 });
+
+test('imported architecture canvas remains pointer-accessible in a narrow Spec', async ({ page }) => {
+  test.skip(!mixedEditor, 'Requires the current architecture workspace in Lite');
+  test.setTimeout(120_000);
+
+  const boards = await json(await page.request.get('/api/v1/boards'));
+  const starter = boards.find((board: { name: string }) => board.name === 'My Board');
+  expect(starter).toBeDefined();
+  const spec = await json(await page.request.post(`/api/v1/boards/${starter.id}/specs`, {
+    data: { title: `${label} Responsive Architecture`, delivery_context: 'greenfield' },
+  }), 201);
+  const design = await json(await page.request.post(`/api/v1/specs/${spec.id}/architecture`, {
+    data: { title: 'Imported container', global_description: 'The application and its local store.' },
+  }), 201);
+  const architecture = `/api/v1/architecture/${design.id}`;
+  await json(await page.request.post(`${architecture}/diagrams/import-excalidraw`, {
+    data: {
+      title: 'Legacy system layout',
+      expected_version: design.version,
+      diagram_type: 'container',
+      payload: {
+        type: 'excalidraw',
+        version: 2,
+        appState: {},
+        files: {},
+        elements: [
+          { id: 'adapter', type: 'rectangle', x: -360, y: -240, width: 240, height: 100, text: 'Application adapter' },
+          { id: 'store', type: 'rectangle', x: -540, y: 24, width: 240, height: 100, text: 'Project store' },
+          { id: 'edge', type: 'arrow', sourceElementId: 'adapter', targetElementId: 'store', text: 'Local persistence' },
+        ],
+      },
+    },
+  }));
+  const readback = `${architecture}?include_payloads=true`;
+  const original = await json(await page.request.get(readback));
+  await page.goto('/?accept_terms=1');
+  await page.getByRole('button', { name: 'My Board', ...exact }).click();
+  const detail = await openResourceTabs(page, spec.title);
+  await detail.getByRole('tab', { name: /^Architecture(?: \d+)?$/ }).click();
+  await detail.getByRole('button', { name: design.title, ...exact }).click();
+  const fullscreen = detail.getByRole('button', { name: 'Fullscreen diagram', ...exact });
+  const exit = detail.getByRole('button', { name: 'Exit fullscreen', ...exact });
+
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 });
+    await fullscreen.click();
+    const canvas = detail.getByTestId('architecture-canvas');
+    await expect.poll(() => canvas.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.left >= 16 && bounds.right <= window.innerWidth - 16;
+    })).toBe(true);
+    await detail.getByRole('button', { name: 'Fit to view', ...exact }).click();
+    const node = detail.getByTestId('architecture-element-store');
+    await node.dblclick();
+    const properties = page.getByRole('dialog', { name: 'Entity details', ...exact });
+    await expect(properties.getByRole('heading', { name: 'Project store', ...exact })).toBeVisible();
+    await properties.getByRole('button', { name: 'Close', ...exact }).click();
+    await exit.click();
+    await expect(fullscreen).toBeVisible();
+  }
+
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await detail.getByRole('button', { name: 'Expand', ...exact }).click();
+  await expect.poll(() => fullscreen.evaluate(button => {
+    const workspace = button.closest('main')?.parentElement;
+    if (!workspace) return [];
+    const tracks = getComputedStyle(workspace).gridTemplateColumns.split(' ');
+    return [tracks.length, tracks[0], tracks.at(-1)];
+  })).toEqual([3, '260px', '320px']);
+  expect(await json(await page.request.get(readback))).toEqual(original);
+});
