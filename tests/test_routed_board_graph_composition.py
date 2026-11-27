@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import os
 import subprocess
+from threading import Event
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -13,6 +15,7 @@ import pytest
 from okto_grafx.errors import GrafxSchemaVersionMismatch, GrafxUnsupportedOperation
 from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
+    GraphQueryTimeout,
 )
 from core.kg.safe_write_lifecycle import STEP_CHECKPOINT, STEP_FLUSH, STEP_FSYNC
 
@@ -65,6 +68,51 @@ def test_coverage_cold_readers_never_open_checkpoint_or_prepare(tmp_path, monkey
         with pytest.raises(GraphCapabilityUnavailable):
             access.write_fence(board, 'checkpoint')
     assert connector.calls == [] and fences == []
+
+
+@pytest.mark.parametrize('alternate_prepared', [True, False])
+def test_existing_reader_tries_another_lane_during_unrelated_open(
+    tmp_path, monkeypatch, alternate_prepared,
+):
+    access, snapshot, pools, connector, fences, _ = _coverage_access(tmp_path, monkeypatch)
+    busy_pool, alternate_pool = pools
+    warm_path = snapshot.active_path
+    other_path = tmp_path / 'other-board'
+    busy_pool.get(warm_path, page_size=PAGE_SIZE)
+    alternate = alternate_pool.get(warm_path, page_size=PAGE_SIZE) if alternate_prepared else None
+    entered, release = Event(), Event()
+    original_open = busy_pool._open_admitted
+
+    def pause_open(path, **kwargs):
+        assert path == other_path
+        entered.set()
+        assert release.wait(5)
+        return original_open(path, **kwargs)
+
+    def borrow():
+        with access.query_execution.scope(snapshot.scope_id, timeout_ms=300, existing_only=True):
+            with access.read_database_scope(snapshot.scope_id) as reader:
+                assert alternate_pool.pin_count(warm_path) == 1
+                return reader
+
+    monkeypatch.setattr(busy_pool, '_open_admitted', pause_open)
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        pending = worker.submit(busy_pool.get, other_path, page_size=PAGE_SIZE)
+        try:
+            assert entered.wait(3)
+            if alternate_prepared:
+                assert borrow() is alternate
+            else:
+                with pytest.raises(GraphQueryTimeout):
+                    borrow()
+            assert not pending.done()
+            assert alternate_pool.pin_count(warm_path) == 0
+        finally:
+            release.set()
+        pending.result(timeout=3)
+    assert busy_pool.pin_count(warm_path) == 0
+    assert len(connector.calls) == 2 + int(alternate_prepared)
+    assert fences == []
 
 
 def test_activation_observation_never_cold_opens_or_acquires_writer(tmp_path, monkeypatch):

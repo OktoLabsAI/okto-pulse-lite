@@ -34,6 +34,7 @@ from okto_grafx.errors import GrafxSchemaVersionMismatch, GrafxUnsupportedOperat
 from core.kg.interfaces.graph_errors import (
     GraphCapabilityUnavailable,
     GraphCorruption,
+    GraphLockContention,
 )
 from core.kg.interfaces.graph_lifecycle import (
     GraphHandle,
@@ -64,6 +65,7 @@ from pulse_lite.adapters.grafx_cypher_executor import (
 )
 from pulse_lite.adapters.grafx_database_pool import (
     CommunityGrafxDatabasePool,
+    GrafxDatabaseLease,
     GrafxDatabasePoolError,
 )
 from pulse_lite.adapters.grafx_graph_lifecycle import (
@@ -483,26 +485,53 @@ class _GrafxBoardAccess:
                 if not self.query_pools:
                     raise GraphCapabilityUnavailable('Prepared graph readers are unavailable.',
                         details={'reason': 'query_readers_not_configured'})
-                for offset in range(len(self.query_pools)):
-                    pool = self.query_pools[(lane + offset) % len(self.query_pools)]
-                    try:
-                        lease = pool.acquire_existing(snapshot.active_path,
-                            page_size=snapshot.page_size,
-                            deadline=self.query_execution.deadline(board_id))
-                    except GrafxDatabasePoolError as failure:
-                        if failure.reason != 'pool_observation_participant_unavailable':
-                            raise
-                        continue
-                    with lease:
-                        self.query_timeout(board_id)
-                        self.resolver.admit_grafx_route(snapshot, lease.database,
-                            operation='borrow_prepared_coverage_reader')
-                        self.query_timeout(board_id)
-                        yield lease.database
-                    return
-                raise GraphCapabilityUnavailable('Prepared graph readers are unavailable.',
-                    details={'reason': 'prepared_reader_unavailable'})
+                lease = self._acquire_prepared_reader(snapshot, lane)
+                if lease is None:
+                    raise GraphCapabilityUnavailable('Prepared graph readers are unavailable.',
+                        details={'reason': 'prepared_reader_unavailable'})
+                with lease:
+                    self.query_timeout(board_id)
+                    self.resolver.admit_grafx_route(snapshot, lease.database,
+                        operation='borrow_prepared_coverage_reader')
+                    self.query_timeout(board_id)
+                    yield lease.database
+                return
             yield self.read_database(board_id, _lane=lane)
+
+    def _acquire_prepared_reader(
+        self, snapshot: CommunityGraphRouteSnapshot, lane: int,
+    ) -> GrafxDatabaseLease | None:
+        deadline = self.query_execution.deadline(snapshot.scope_id)
+        assert snapshot.page_size is not None
+
+        def acquire(pool: CommunityGrafxDatabasePool, *, wait_for_lock: bool) -> GrafxDatabaseLease | None:
+            try:
+                return pool.acquire_existing(
+                    snapshot.active_path, page_size=snapshot.page_size,
+                    deadline=deadline, wait_for_lock=wait_for_lock,
+                )
+            except GrafxDatabasePoolError as failure:
+                if failure.reason != 'pool_observation_participant_unavailable':
+                    raise
+                return None
+
+        # One pool admission can be occupied by a native open on another
+        # Board. Try all prepared lanes before spending the shared deadline.
+        contended = []
+        for offset in range(len(self.query_pools)):
+            pool = self.query_pools[(lane + offset) % len(self.query_pools)]
+            try:
+                lease = acquire(pool, wait_for_lock=False)
+            except GraphLockContention:
+                contended.append(pool)
+                continue
+            if lease is not None:
+                return lease
+        for pool in contended:
+            lease = acquire(pool, wait_for_lock=True)
+            if lease is not None:
+                return lease
+        return None
 
     def prepare_query_readers(self, board_id: str) -> bool:
         """Prepare readers and report whether this generation has an open reader.

@@ -3510,11 +3510,14 @@ FILE_DELTAS = {
     ("core", "tests/test_kg_query_contract_v1.py"): (
         "M01/K17", "Resolve the relocated native Knowledge Graph tool documentation for the machine-readable contract checks.",
     ),
+    ("community", "src/okto_pulse/community/adapters/grafx_database_pool.py"): (
+        "M01/M11/K17/A39", "Let existing-only observers skip a contended pool without opening or changing a participant.",
+    ),
     ("community", "src/okto_pulse/community/adapters/routed_board_graph_composition.py"): (
-        "M01/K15/K17", "Prepare cold Grafx reader lanes through the existing fenced checkpoint recovery.",
+        "M01/M11/K15/K17/A39", "Prepare cold Grafx reader lanes through fenced checkpoint recovery and try alternate prepared lanes before waiting on a contended pool.",
     ),
     ("community", "tests/test_routed_board_graph_composition.py"): (
-        "M01/K15/K17", "Verify checkpoint recovery for both foreground and lifecycle reader admission.",
+        "M01/M11/K15/K17/A39", "Verify fenced checkpoint recovery and existing-only admission during an unrelated Board open.",
     ),
     **{
         ("core", f"tests/{name}"): (
