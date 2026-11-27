@@ -11007,7 +11007,8 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-checklist-gate-board-settings-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
       ]
     },
     "board_setting:require_task_validation": {
@@ -60547,7 +60548,8 @@
       "evidence": [
         "inventory/r5-knowledge-resources-verification.json",
         "inventory/r5-lite-critical-context-denial-verification.json",
-        "inventory/r5-public-gate-remediation-verification.json"
+        "inventory/r5-public-gate-remediation-verification.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_list.py": {
@@ -60648,7 +60650,8 @@
         "inventory/r5-native-spec-validation-replay.json",
         "inventory/r5-lifecycle-receipt-authority.json",
         "inventory/r5-lite-critical-context-denial-verification.json",
-        "inventory/r5-public-gate-remediation-verification.json"
+        "inventory/r5-public-gate-remediation-verification.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/readiness_rest_actions.py": {
@@ -70149,7 +70152,8 @@
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-guideline-binding-policy-verification.json",
-        "inventory/r5-guideline-review-admission-verification.json"
+        "inventory/r5-guideline-review-admission-verification.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
       ]
     },
     "gate_contract:human_control_required": {
@@ -70344,7 +70348,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-checklist-gate-board-settings-verification.json",
-        "inventory/r5-lint-language-board-verification.json"
+        "inventory/r5-lint-language-board-verification.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
       ]
     },
     "gate_contract:spec_dependencies": {
@@ -70491,7 +70496,8 @@
         "inventory/r5-checklist-gate-board-settings-verification.json",
         "inventory/r5-public-gate-remediation-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-installed-planning-gate-census.json"
+        "inventory/r5-installed-planning-gate-census.json",
+        "inventory/r5-native-spec-validation-policy-verification.json"
       ]
     },
     "gate_contract:state_transition": {

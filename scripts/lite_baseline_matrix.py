@@ -5081,6 +5081,10 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:skip_code_evidence_coverage_global",
         }:
             row["test_evidence"] += f"; {INSTALLED_PLANNING_GATES_EVIDENCE}"
+        if row["id"] in {
+            "board_setting:require_spec_validation", "gate_contract:spec_validation", "gate_contract:spec_checklist",
+        }:
+            row["test_evidence"] += "; inventory/r5-native-spec-validation-policy-verification.json"
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
     rows.extend(operational_gate_rows(lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(), board_rows))

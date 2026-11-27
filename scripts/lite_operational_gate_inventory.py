@@ -192,6 +192,7 @@ GATES = {
         runtime_evidence=(
             "inventory/r5-guideline-binding-policy-verification.json",
             "inventory/r5-guideline-review-admission-verification.json",
+            "inventory/r5-native-spec-validation-policy-verification.json",
         ),
     ),
 }

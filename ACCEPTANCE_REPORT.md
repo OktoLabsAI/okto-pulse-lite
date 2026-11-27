@@ -6052,3 +6052,33 @@ Historical metric definitions remained readable. The two wheels used
 disposable stores. All 55 focused cases passed. A16 remains partial and
 A92 remains pending.
 [Installed Review policy verification](inventory/r5-guideline-review-admission-verification.json).
+
+### Native Spec Validation with Policy Compliance and a Blocking Checklist
+
+The previous installed Lite MCP listener reported the Checklist gate code
+and dropped its specific cause. The corrected listener returned the same
+missing-receipt cause and enforcement mode as REST. Its remediation opened
+the current Spec validation cycle through `pulse_next`.
+
+The installed replay used four Specs in Review across two disposable
+Boards. Spec Validation was enabled, and each Spec passed all ten items
+of the Blocking Checklist and recorded current Requirement Lint evidence.
+REST and MCP returned the same planning manifest, submission fence and
+gate verdicts. The test also verified atomic refusals for a missing
+Checklist receipt, a missing semantic assessment and a stale validation
+head.
+
+A semantic score of 60 against a minimum of 70 allowed positive native
+validation under Advisory. Under Blocking, the same positive submissions
+failed before recording validation or decomposition. Negative opinions
+were accepted as failed reviews and left the Specs in Review. Both
+transports replayed the stored conclusions after restart and refused
+changed bodies under the same keys. Read-only SQLite inspection found
+four native validation receipts and two Lite MCP mutation receipts,
+corresponding to the four accepted requests. All 97 focused cases passed.
+
+The Boards seeded with the historical metric had no graph catalogs.
+Their background Policy Constraint projection reported unavailable graph
+capability. The replay covers native validation and relational storage.
+A16 remains partial and A92 remains pending.
+[Installed native validation evidence](inventory/r5-native-spec-validation-policy-verification.json).
