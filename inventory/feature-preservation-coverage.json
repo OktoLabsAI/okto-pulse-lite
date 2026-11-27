@@ -316,7 +316,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/presets/{preset_id}": {
@@ -1086,7 +1087,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-state": {
@@ -1346,14 +1348,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/checklist-templates/{template_version:path}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/default-board-config/active": {
@@ -1368,7 +1372,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/default-board-config/versions": {
@@ -1391,7 +1396,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/design-systems/{design_system_id}": {
@@ -1406,7 +1412,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/discovery/boards/{board_id}/saved-searches": {
@@ -1449,14 +1456,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/guidelines/{guideline_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}": {
@@ -1792,14 +1801,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/metrics/local/summary": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/metrics/publish-health": {
@@ -1975,7 +1986,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/resource-gate/{entity_type}/{entity_id}": {
@@ -2138,14 +2150,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/health": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/agents/{agent_id}": {
@@ -2203,7 +2217,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/shares/{share_id}": {
@@ -2940,7 +2955,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/default-board-config/versions": {
@@ -2979,7 +2995,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/design-systems": {
@@ -2994,7 +3011,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/discovery/intents/{intent_id}/execute": {
@@ -3154,21 +3172,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/metrics/local/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/metrics/settings": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/presets": {
@@ -3506,7 +3527,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-catalog-gate-rest-replay.json"
       ]
     },
     "api_routes:community:PUT:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition": {

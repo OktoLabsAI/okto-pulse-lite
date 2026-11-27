@@ -69,6 +69,7 @@ from verify_lite_file_delta import (
 )
 from verify_lite_frontend_test_qualification import passing_cases, reconcile_case_timeouts
 from verify_lite_agent_rest_replay import verify_agent_admin_rest, verify_cold_board_delete_fix
+from verify_lite_catalog_gate_replay import verify_catalog_gate_replay
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
 from verify_lite_standard_followups import verify_file
@@ -2769,6 +2770,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, routes, entries, matrix, normalize_generated_rest_values, verify_artifacts=verify_replay_artifacts,
     )
     cold_board_delete_fix = verify_cold_board_delete_fix(root, entries, matrix, verify_artifacts=verify_replay_artifacts)
+    catalog_gate_replay = verify_catalog_gate_replay(
+        root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
+    )
     board_stage_pagination = verify_board_stage_pagination(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2802,6 +2806,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "card_spec_native_rest_replay": planning_rest_replay,
             "agent_board_admin_rest_replay": agent_admin_rest,
             "cold_board_delete_fix": cold_board_delete_fix,
+            "catalog_gate_rest_replay": catalog_gate_replay,
             "rest_board_stage_pagination": board_stage_pagination,
             "kg_worker_recovery": kg_worker_recovery,
             "kg_health_parity": kg_health_parity,

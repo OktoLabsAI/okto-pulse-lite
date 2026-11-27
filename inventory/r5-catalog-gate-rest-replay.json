@@ -1,0 +1,401 @@
+{
+  "input_commit": "2f61e11f14033dbb4c62d1ebc5129970ad643938",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "isolation": "Installed editions in separate temporary homes. Each restarted once. Tagged was explicitly initialized. Lite used its supported serve auto-init.",
+  "comparison": "Full status and body agreement after verifying both authorized R02 BoardSettings defaults and normalizing generated fixture identifiers, clocks, paths and configuration port.",
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/catalog_replay.py",
+      "sha256": "53b3853067a7e0548213f87fd8394384cf46a9155d9cfcd247551c1f541e706c"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/resume_resource.py",
+      "sha256": "abc1f644bf1b685620783c420eeba2781006aac2f7a66cd36b8866f8a2e5202e"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/gate_effects.py",
+      "sha256": "cf861d216c52bbce9af5ae9c0daffb306b9adfe28ba45a188335cf4dd6c9ddf8"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/observe_telemetry.py",
+      "sha256": "69c9bec26740fa01b63f467af65d7faa00392a5288b04e741629ce1fe16197fa"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/telemetry_fixtures.py",
+      "sha256": "d193db6d1f1a7f5b9a76f36d8ae8bd28231ba4962b7b6a829afe05a2f535eeb5"
+    }
+  ],
+  "observations": {
+    "tagged": {
+      "before_restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/baseline/raw-1-complete.json",
+        "sha256": "022014c0800998fcdefc14136e273ca711513837cf4c246f75c14bafe326b349"
+      },
+      "after_restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/baseline/raw-2-complete.json",
+        "sha256": "6a23b5d2007ebc758c4f9f145a5fd9819b68bfe2b8ae505e6106034f09a086f3"
+      },
+      "state": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/baseline/state-2-complete.json",
+        "sha256": "25ba47a41d0f3fd3520c98618bd360fa8184014b93cc6096e5e52537026f5fec"
+      },
+      "identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/baseline/ids-2-complete.json",
+        "sha256": "bbb227f65d823cb8c4ece4bf95abb8bf7b9e61638c50505d9c8d3f50e18dcb4e"
+      }
+    },
+    "lite": {
+      "before_restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/candidate/raw-1-complete.json",
+        "sha256": "d824d177f27fc4bb5d2255028412aa9019f3f676e3544bcc3f1cbe9883543943"
+      },
+      "after_restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/candidate/raw-2-complete.json",
+        "sha256": "faf0744d745e8bca259f61ce88e5a57452d01584146d560dff124b5eb54fe3da"
+      },
+      "state": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/candidate/state-2-complete.json",
+        "sha256": "2da460337adbff88a088690e410e334089891516520a0c29feba885e58bcc32a"
+      },
+      "identifiers": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/candidate/ids-2-complete.json",
+        "sha256": "aebb3f80b2fb66b94c79631c85c6f934c2a676b8ea650d4ed8e5c6329ad4add1"
+      }
+    }
+  },
+  "installed_tests": {
+    "installed-gates": {
+      "passed": 67,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/installed-gates/junit.xml",
+        "sha256": "db85f064df33d04c17c76b67deef99233ccfebeb059ccb93e596c1215e547e07"
+      },
+      "suite": [
+        "test_checklist_routes_contract.py",
+        "test_sqlalchemy_checklist.py",
+        "test_skb_b11_default_guideline_community.py",
+        "test_resource_gate_metadata_only_adapter.py"
+      ]
+    },
+    "installed-telemetry": {
+      "passed": 28,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/catalog-gates-2f61e11f/installed-telemetry/junit.xml",
+        "sha256": "008e7f43065ed2d2e442d6eba393996281d97238105193d512dab02dca5e3fe2"
+      },
+      "suite": [
+        "telemetry_behavioral/test_telemetry_local_first.py"
+      ]
+    }
+  },
+  "paired_cases": {
+    "bootstrap.health": {
+      "operation": "GET:/health",
+      "status": 200,
+      "response_sha256": "90fbbf83f7813b844436f056a833b66e15df1cc1fe84af80887dd7e7c21b50b7"
+    },
+    "bootstrap.config": {
+      "operation": "GET:/config.js",
+      "status": 200,
+      "response_sha256": "366b454f77b5d4c44cb16bd26681e2bf6e27dff2c90a758d1a27fea29205d20a"
+    },
+    "bootstrap.flags": {
+      "operation": "GET:/api/v1/me/system-flags",
+      "status": 200,
+      "response_sha256": "47c4f9e06d5cddf80a47f047fc4ccbff47cd9971054f979e88ac26930aaa053b"
+    },
+    "design.single.initial": {
+      "operation": "GET:/api/v1/design-systems/{design_system_id}/export",
+      "status": 200,
+      "response_sha256": "3d88f4d6134b5ca08bb64f02e0f3c548b2affa4edec1de6d671cf5b16568c039"
+    },
+    "design.catalog.initial": {
+      "operation": "GET:/api/v1/design-systems/export",
+      "status": 200,
+      "response_sha256": "d9955a3728fc3b5122d83ac435d7a585b6ae7797011ff9783afbee7be1c64ea3"
+    },
+    "design.single.missing": {
+      "operation": "GET:/api/v1/design-systems/{design_system_id}/export",
+      "status": 404,
+      "response_sha256": "186515c64c5e886ac169a83e37f952be7c304dfb8d81e5d5a463e61370911da2"
+    },
+    "design.import.invalid": {
+      "operation": "POST:/api/v1/design-systems/import",
+      "status": 400,
+      "response_sha256": "4bbec297b41c679d016bd5802f06e198863b14e30a348e4a208bffbbdbc377a8"
+    },
+    "design.import.dry": {
+      "operation": "POST:/api/v1/design-systems/import",
+      "status": 200,
+      "response_sha256": "636e28abab655cd80790482f7d8326d64fd8c260c9e840011fc69c46a4c66fe3"
+    },
+    "design.single.after_dry": {
+      "operation": "GET:/api/v1/design-systems/{design_system_id}/export",
+      "status": 200,
+      "response_sha256": "3d88f4d6134b5ca08bb64f02e0f3c548b2affa4edec1de6d671cf5b16568c039"
+    },
+    "design.import.commit": {
+      "operation": "POST:/api/v1/design-systems/import",
+      "status": 200,
+      "response_sha256": "1af96f2b11103c476fd286098052a792bce69704d4f319b6d414c969e31f40d6"
+    },
+    "design.single.final": {
+      "operation": "GET:/api/v1/design-systems/{design_system_id}/export",
+      "status": 200,
+      "response_sha256": "7ec908f5327c08235456a672607c498d8fe67f88af71396ac91ebe9483f773d3"
+    },
+    "design.catalog.final": {
+      "operation": "GET:/api/v1/design-systems/export",
+      "status": 200,
+      "response_sha256": "91c53cd485a1043f07e1ff8a5b217338d4f9713c199b60d4b9469cca37b157e7"
+    },
+    "template.export.initial": {
+      "operation": "GET:/api/v1/default-board-config/export",
+      "status": 200,
+      "response_sha256": "bd7608b341306ed573b4ac903fca086ad9b56d2bc7e1c18f3be34bd02b9f54de"
+    },
+    "template.import.invalid": {
+      "operation": "POST:/api/v1/default-board-config/import",
+      "status": 400,
+      "response_sha256": "97558f05001a1ba6327c4b528b75c662a92e7d54d4b9a20320d7e0dec950e56a"
+    },
+    "template.import.dry": {
+      "operation": "POST:/api/v1/default-board-config/import",
+      "status": 200,
+      "response_sha256": "2b34d630036f436297955bcc2f6ee1b699a577eca2ec26e532d73afd1c877449"
+    },
+    "template.export.after_dry": {
+      "operation": "GET:/api/v1/default-board-config/export",
+      "status": 200,
+      "response_sha256": "bd7608b341306ed573b4ac903fca086ad9b56d2bc7e1c18f3be34bd02b9f54de"
+    },
+    "template.import.commit": {
+      "operation": "POST:/api/v1/default-board-config/import",
+      "status": 200,
+      "response_sha256": "42bfe47cd7ddf4bbd9cf201107bb899f8d46d88c73d874095b9210ed086dc431"
+    },
+    "template.export.final": {
+      "operation": "GET:/api/v1/default-board-config/export",
+      "status": 200,
+      "response_sha256": "47891aefc14020a7ed2bf969ec32af3ef8a8e221e1ecd4ca350672e269d1d07a"
+    },
+    "guideline.detail": {
+      "operation": "GET:/api/v1/guidelines/{guideline_id}",
+      "status": 200,
+      "response_sha256": "68c3f8da9f5c119af925a325d129b1e4b25dbab8b032e6f2c5ec978fef606a4e"
+    },
+    "guideline.missing": {
+      "operation": "GET:/api/v1/guidelines/{guideline_id}",
+      "status": 404,
+      "response_sha256": "ea80d9638e7c55d1afd6254b5706d291f5330bb02a8c9a84b6d1539df8f4f943"
+    },
+    "guideline.candidates.initial": {
+      "operation": "GET:/api/v1/guidelines/default-candidates",
+      "status": 200,
+      "response_sha256": "e4ec43751820f97e40d0dcf31c6f6569c43dcf0729a95eaf9539725b3296f93c"
+    },
+    "guideline.defaults.malformed": {
+      "operation": "POST:/api/v1/default-board-configurations/{template_id}/guidelines",
+      "status": 422,
+      "response_sha256": "0d75291f667a46f278ee7c67f88362317db957c79077ad5cd000b0931634e7ae"
+    },
+    "guideline.defaults.write": {
+      "operation": "POST:/api/v1/default-board-configurations/{template_id}/guidelines",
+      "status": 200,
+      "response_sha256": "44ba1321c738add3b81b16c5d9606e49687f984d32db4d09a7dd72ad3b9ed605"
+    },
+    "guideline.candidates.final": {
+      "operation": "GET:/api/v1/guidelines/default-candidates",
+      "status": 200,
+      "response_sha256": "72b782b23facf9f67735cc2d553a2b172679e5dcafe0dd46a93b78a3f88742a4"
+    },
+    "checklist.catalog": {
+      "operation": "GET:/api/v1/checklist-templates",
+      "status": 200,
+      "response_sha256": "04cd4bc3c6cbe1018f307cfbd6c799cd219d95075b49a118998f34345743d7c8"
+    },
+    "checklist.template": {
+      "operation": "GET:/api/v1/checklist-templates/{template_version:path}",
+      "status": 200,
+      "response_sha256": "9289a3ec2c66050b48ca9a0739e41b2914a7b6c6f00cb22bf5e3f5c593dc93ad"
+    },
+    "checklist.template.missing": {
+      "operation": "GET:/api/v1/checklist-templates/{template_version:path}",
+      "status": 404,
+      "response_sha256": "d7be6fceec09098eefe1f245e5e7ca4561a985f2efba9db1a32ce01c3d37ceb0"
+    },
+    "checklist.binding.set": {
+      "operation": "PUT:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+      "status": 200,
+      "response_sha256": "719b738566a57fbe08f93707b087cef323c71a9dcd15b200b9e0b1a0f2b5d70b"
+    },
+    "checklist.binding.stale": {
+      "operation": "PUT:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+      "status": 409,
+      "response_sha256": "11e712e2301c63687bbb416e2ed94c51342e2a1ccddf433904919f644f3a2f3a"
+    },
+    "checklist.history.empty": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+      "status": 200,
+      "response_sha256": "c760a8b00dd2052164f8c97c72a41468af16fc1f73c940e7bd3bd8c63de2fc51"
+    },
+    "checklist.history.invalid": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/checklist-executions",
+      "status": 400,
+      "response_sha256": "540598d9ffdae6387ca1c6abcc58763473b2c9aebbd18c246ae3552a5e367078"
+    },
+    "metrics.summary.initial": {
+      "operation": "GET:/api/v1/metrics/local/summary",
+      "status": 200,
+      "response_sha256": "e22771d22e0a9bc0b712b1b9dbb9b5922b42b9de27752c7e76efdeabcf99a9e3"
+    },
+    "metrics.settings.opt_in_incomplete": {
+      "operation": "POST:/api/v1/metrics/settings",
+      "status": 409,
+      "response_sha256": "e8f3e59eadbb03455b3b6fa1546402564de05f57a73e7dba26ada95858897561"
+    },
+    "metrics.settings.disabled": {
+      "operation": "POST:/api/v1/metrics/settings",
+      "status": 200,
+      "response_sha256": "bf26aa9b5cccf6ab1db41effda7d1c2c95c2b130bdf98506c8ce665632d892de"
+    },
+    "metrics.events.invalid": {
+      "operation": "POST:/api/v1/metrics/local/events",
+      "status": 400,
+      "response_sha256": "68f71802ea55dab0b96c3afe304b7e446a233bc301c58cbdf61ef5a66198fe25"
+    },
+    "metrics.events.disabled": {
+      "operation": "POST:/api/v1/metrics/local/events",
+      "status": 200,
+      "response_sha256": "4a7d507d973440893409c3a52971004e369dba875461ef3403f913baa09ec817"
+    },
+    "metrics.export": {
+      "operation": "POST:/api/v1/metrics/local/export",
+      "status": 200,
+      "response_sha256": "fb08278e878f447b94eb8998cdf503124b91ce8a5242e434868d1c09f7e16a35"
+    },
+    "metrics.purge": {
+      "operation": "DELETE:/api/v1/metrics/local",
+      "status": 200,
+      "response_sha256": "43e32e419e24f4f5ee72ee3e3f859516f924af9cc3880716ebc2e95dbfb5a4c2"
+    },
+    "metrics.summary.final": {
+      "operation": "GET:/api/v1/metrics/local/summary",
+      "status": 200,
+      "response_sha256": "ede0bb76cd98851b491b98af50224e4960015dff53a14ad5c739faf7c4949eb9"
+    },
+    "resource.configure.on": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/settings/resource-gate",
+      "status": 200,
+      "response_sha256": "145d9e8c50d1abb286a7d72acc220f2e4a5350c4d6362539e420e558175d7455"
+    },
+    "resource.coverage.on": {
+      "operation": "GET:/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+      "status": 200,
+      "response_sha256": "f7422abbb3a4114637620d79b08b8b5a18387e3fdbd763132432b6baabbe067e"
+    },
+    "resource.configure.off": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/settings/resource-gate",
+      "status": 200,
+      "response_sha256": "7ee907a4720735ee9ff697cbc933ff3e66a22f450fc525b4bb16bf0a42c77dd7"
+    },
+    "resource.coverage.off": {
+      "operation": "GET:/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+      "status": 200,
+      "response_sha256": "11697d7b08c2e345d6545b9ae53482ee926661c2ee6bb170a6ec995f4d8dfece"
+    },
+    "design.catalog.final.restart": {
+      "operation": "GET:/api/v1/design-systems/export",
+      "status": 200,
+      "response_sha256": "91c53cd485a1043f07e1ff8a5b217338d4f9713c199b60d4b9469cca37b157e7"
+    },
+    "design.single.final.restart": {
+      "operation": "GET:/api/v1/design-systems/{design_system_id}/export",
+      "status": 200,
+      "response_sha256": "7ec908f5327c08235456a672607c498d8fe67f88af71396ac91ebe9483f773d3"
+    },
+    "template.export.final.restart": {
+      "operation": "GET:/api/v1/default-board-config/export",
+      "status": 200,
+      "response_sha256": "a3fcb083c9f5810887ef2862e8e055bd31320c0ee7510e220cd8a7c73038fa81"
+    },
+    "guideline.candidates.final.restart": {
+      "operation": "GET:/api/v1/guidelines/default-candidates",
+      "status": 200,
+      "response_sha256": "72b782b23facf9f67735cc2d553a2b172679e5dcafe0dd46a93b78a3f88742a4"
+    },
+    "guideline.detail.restart": {
+      "operation": "GET:/api/v1/guidelines/{guideline_id}",
+      "status": 200,
+      "response_sha256": "68c3f8da9f5c119af925a325d129b1e4b25dbab8b032e6f2c5ec978fef606a4e"
+    },
+    "resource.coverage.off.restart": {
+      "operation": "GET:/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+      "status": 200,
+      "response_sha256": "11697d7b08c2e345d6545b9ae53482ee926661c2ee6bb170a6ec995f4d8dfece"
+    },
+    "metrics.summary.final.restart": {
+      "operation": "GET:/api/v1/metrics/local/summary",
+      "status": 200,
+      "response_sha256": "ede0bb76cd98851b491b98af50224e4960015dff53a14ad5c739faf7c4949eb9"
+    },
+    "checklist.binding.reapply_blocking": {
+      "operation": "PUT:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+      "status": 200,
+      "response_sha256": "6d30781562425ed773d6fa5cc078e8c19b5146c09fc3f8a0401a7f2eac03045a"
+    },
+    "checklist.binding.advisory": {
+      "operation": "PUT:/api/v1/boards/{board_id}/checklist-bindings/{target_type}/{phase}",
+      "status": 200,
+      "response_sha256": "100c6b6a4206d519b8fa4b5793d1dc46c1b130618fba695cda9a61023ba60506"
+    },
+    "resource.mockup.configure.off": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/settings/resource-gate",
+      "status": 200,
+      "response_sha256": "7ee907a4720735ee9ff697cbc933ff3e66a22f450fc525b4bb16bf0a42c77dd7"
+    },
+    "resource.mockup.coverage.off": {
+      "operation": "GET:/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+      "status": 200,
+      "response_sha256": "a552786a4b489cc1082d039f96121aaafeb179931a06e7020dc9089d2d8b9190"
+    },
+    "resource.mockup.configure.on": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/settings/resource-gate",
+      "status": 200,
+      "response_sha256": "145d9e8c50d1abb286a7d72acc220f2e4a5350c4d6362539e420e558175d7455"
+    },
+    "resource.mockup.coverage.on": {
+      "operation": "GET:/api/v1/resource-gate/specs/{spec_id}/task-coverage",
+      "status": 200,
+      "response_sha256": "a94510058990c38e8b14ab3db65de8971d322985443a2d7edea404cbf08bb762"
+    }
+  }
+}

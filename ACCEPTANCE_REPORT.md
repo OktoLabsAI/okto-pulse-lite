@@ -7092,3 +7092,29 @@ checks passed in both editions. The fix qualifies Board deletion under
 KEEP and brings the count of native REST operations with only contract
 evidence to 86. A03, A04 and A92 remain open.
 [Installed and tagged Board deletion replay](inventory/r5-cold-board-delete-fix.json).
+
+### Catalog exchange, Checklist and Resource Gate, and local Metrics
+
+The installed Lite wheel and the two pinned packages matched in 56 cases
+across 22 retained HTTP operations. Design System export preserved the
+authored tokens after a dry run and a committed version update. The default
+Board template import preserved its checklist mode. Setting its default
+guideline appended a version with the selected immutable revision and kept
+the earlier version in export history. The same export, guideline and local
+Metrics state were readable after restart.
+
+Both editions rejected a stale checklist revision with HTTP 409 and
+reopened the blocking mode after restart. The same pending Spec was denied
+in blocking mode and allowed after the board changed to advisory. The
+Resource Gate denied coverage for a Spec with an uncovered mockup while the
+Board requirement was enabled and allowed the same Spec with the setting
+disabled. Both responses retained the mockup obligation.
+
+The local Metrics replay covered disabled consent, incomplete opt-in,
+event admission, export and purge. All 95 selected installed tests passed,
+including the telemetry tests with their repository fixtures. The responses
+matched after checking the two authorized R02 settings defaults and
+normalizing fixture clocks, identifiers, ports and paths. The inventory now
+has 64 retained operations with only contract evidence. A03, A16 and A92
+remain open.
+[Paired catalog, gate and local Metrics replay](inventory/r5-catalog-gate-rest-replay.json).
