@@ -354,13 +354,18 @@
     }
   },
   "storage": {
-    "scope": "Historical direct restore and current wheel payload comparison; no restore was executed in this replay.",
-    "direct_restore_evidence": "inventory/r5-release-cross-surface-current.json",
-    "direct_restore_source_commit": "a20dcc481a2cbc38d4640e0129252ebd3f026ae9",
-    "baseline_objects_preserved_in_direct_restore_qualification": 1043,
-    "backup_files_verified_in_direct_restore_qualification": 1681,
-    "changed_non_frontend_wheel_members_excluding_record": [
-      "pulse_lite/inbound/lite_mcp_progress.py"
-    ]
+    "scope": "Exact installed wheel restarts and offline copy qualification on disposable fixtures.",
+    "direct_restore_evidence": "inventory/r5-current-installed-storage-replay.json",
+    "previous_direct_restore_evidence": "inventory/r5-release-cross-surface-current.json",
+    "source_commit": "f9520cb2cef500dbfed4005c79815c0c43d9e238",
+    "wheel_sha256": "6c92e99adfb2e4a16e0eba8148f989c6cb8c75c4a5410ec85629507791992a0a",
+    "baseline_sqlite_objects_preserved": 1043,
+    "backup_files_verified_before_runtime_restart": 1681,
+    "explicit_backup_files_matched_after_restore": 937,
+    "explicit_restored_grafx_catalog_scopes": [
+      "board",
+      "global_discovery"
+    ],
+    "focused_storage_cases_passed": 87
   }
 }

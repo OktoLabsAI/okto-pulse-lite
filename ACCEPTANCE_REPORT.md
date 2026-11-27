@@ -5775,6 +5775,21 @@ Twelve installed Python cases and 35 retained Core source cases covered the
 reviewed backend and test changes. Chromium verified the installed Delivery
 flow with a disposable database copy and preserved four prior evidence records.
 
-The storage restore evidence still refers to its earlier qualified wheel.
 A04 and A68 remain partial, and A92 remains open for aggregate acceptance.
 [CI and installed wheel evidence](inventory/r5-current-ci-and-installed-candidate-verification.json).
+
+### Current installed storage replay
+
+The installed wheel verified a full backup of 1,681 files and restarted
+successfully from the restored home. A separate offline restore matched
+all 937 recovered files byte for byte, including the upload and both the
+Board and Global Discovery Grafx catalogs. A second restore to the same
+destination was refused.
+
+SQLite retained all 1,043 baseline schema objects. The public `upgrade-copy`
+command preserved the populated fixture through formats 408, 409, 410 and
+411, with the source checksum intact at each step. The installed runtime
+refused to start from the unsupported baseline copy. All 87 focused storage
+tests passed using the installed package. All databases used for this
+replay were disposable fixtures. A92 remains open for the wider audit.
+[Installed storage replay evidence](inventory/r5-current-installed-storage-replay.json).
