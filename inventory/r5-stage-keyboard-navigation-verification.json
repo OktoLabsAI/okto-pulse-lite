@@ -283,5 +283,193 @@
     }
   },
   "browser_scope": "Microsoft Edge through Playwright CLI. Desktop was tested at 1440 CSS px. The candidate replay also used 390 CSS px with the Board sidebar collapsed.",
-  "remaining_scope": "The combined stage journey does not qualify the Tasks modal or the rest of the application for A62."
+  "remaining_scope": "The combined stage journey does not qualify the Tasks modal or the rest of the application for A62.",
+  "nested_derivation_and_cancellation": {
+    "control_runtime_commit": "0a2cbe9c4a42af44e696b674a5ee10035889091b",
+    "corrected_source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "bindings": {
+      "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26": {
+        "flows": [
+          "Refinements → keyboard-open draft Refinement → Cancelled"
+        ],
+        "git_blob": "b0f58702008d2e673b6be7e36069f94ade255275"
+      },
+      "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45": {
+        "flows": [
+          "Ideations → keyboard-open saved Ideation → Create Refinement",
+          "Refinements → keyboard-open completed Refinement → Create Spec Draft"
+        ],
+        "git_blob": "95bab482cbc2381ac02ebb3097e9b8b4c0a945c9"
+      }
+    },
+    "controls": {
+      "before": {
+        "results": [
+          {
+            "width": 1440,
+            "dialog": "Create Refinement",
+            "initialInDialog": true,
+            "namedField": false,
+            "modal": true,
+            "confirmDisabled": true,
+            "reverseWrap": false,
+            "forwardWrap": false,
+            "restored": false,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 1440,
+            "dialog": "Create Spec Draft",
+            "initialInDialog": false,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": false,
+            "reverseWrap": false,
+            "forwardWrap": false,
+            "restored": false,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 1440,
+            "dialog": "Cancellation reason required",
+            "initialInDialog": true,
+            "namedField": false,
+            "modal": false,
+            "confirmDisabled": true,
+            "reverseWrap": false,
+            "forwardWrap": false,
+            "restored": false,
+            "parentStayedOpen": true
+          }
+        ],
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/before-browser-final.log",
+          "sha256": "f495df511784114f635ed28c96f602af3cbd5c9dd261800b991789aa0d117e53"
+        }
+      },
+      "after": {
+        "results": [
+          {
+            "width": 1440,
+            "dialog": "Create Refinement",
+            "initialInDialog": true,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": true,
+            "reverseWrap": true,
+            "forwardWrap": true,
+            "restored": true,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 1440,
+            "dialog": "Create Spec Draft",
+            "initialInDialog": true,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": false,
+            "reverseWrap": true,
+            "forwardWrap": true,
+            "restored": true,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 1440,
+            "dialog": "Cancellation reason required",
+            "initialInDialog": true,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": true,
+            "reverseWrap": true,
+            "forwardWrap": true,
+            "restored": true,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 390,
+            "dialog": "Create Refinement",
+            "initialInDialog": true,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": true,
+            "reverseWrap": true,
+            "forwardWrap": true,
+            "restored": true,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 390,
+            "dialog": "Create Spec Draft",
+            "initialInDialog": true,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": false,
+            "reverseWrap": true,
+            "forwardWrap": true,
+            "restored": true,
+            "parentStayedOpen": true
+          },
+          {
+            "width": 390,
+            "dialog": "Cancellation reason required",
+            "initialInDialog": true,
+            "namedField": true,
+            "modal": true,
+            "confirmDisabled": true,
+            "reverseWrap": true,
+            "forwardWrap": true,
+            "restored": true,
+            "parentStayedOpen": true
+          }
+        ],
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/after-browser-final.log",
+          "sha256": "1b079c12152dc6a7bec96496174592e9a17bed8acd0ba14f0a44f856995fe785"
+        }
+      }
+    },
+    "readback": {
+      "before": {
+        "observed": {
+          "specs_unchanged": true,
+          "refinement_status": "draft"
+        },
+        "artifact": {
+          "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/before/readback.json",
+          "sha256": "700e4f1888f8af3f748a789855aa4b5a86e14480b55bdadbd1554652a074ea20"
+        }
+      },
+      "after": {
+        "observed": {
+          "specs_unchanged": true,
+          "refinement_status": "draft"
+        },
+        "artifact": {
+          "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/after/readback.json",
+          "sha256": "700e4f1888f8af3f748a789855aa4b5a86e14480b55bdadbd1554652a074ea20"
+        }
+      }
+    },
+    "tests": {
+      "source_passes": 43,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/validation.xml",
+        "sha256": "5a73387d024898165d881d454eedf0780cddfa002c46b0c3978330bf4a56e537"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/validation.log",
+        "sha256": "cf87197fb91d2bddd585bdb71c86feb6e9853f527ec99a5351d4fc655da07d91"
+      }
+    },
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488
+    },
+    "wheel_payload_delta": "Packaged frontend assets and wheel RECORD.",
+    "packaged_assets": "inventory/r5-packaged-diagram-resources.json"
+  }
 }

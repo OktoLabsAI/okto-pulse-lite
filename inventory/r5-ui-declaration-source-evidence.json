@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 75,
-  "checked_declarations": 975,
+  "checked_files": 77,
+  "checked_declarations": 984,
   "checked_modules": 13,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -651,6 +651,27 @@
         "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#DEFAULT_ACTION_LABELS::29": "1152f8a6a2ef5077c2857c0bc608237f9b9761b58026af94d4a9622f40378bb2",
         "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#DEFAULT_ACTION_COLORS::44": "6e04a03eef90b2a89dd17d7101a6a21c583ce1d39c50c36f241101a8964c99fa",
         "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#FALLBACK_ACTION_COLOR::55": "33c234afed65022ed36b7f60839392bccaa08b9c0b69b91e852c8072ca54afa0"
+      }
+    },
+    "frontend/src/components/shared/CancellationReasonDialog.tsx": {
+      "baseline_blob": "b0f58702008d2e673b6be7e36069f94ade255275",
+      "candidate_blob": "9c865e1941a0431978ceace0720ef9f1744edf32",
+      "declarations": {
+        "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialogProps::17": "d29bfefd273f56190c9fa4a1e348799e55227d448e35b5ced55182f047ac6b47",
+        "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetailsProps:CancellationDetailsProps:101": "039f9b591120e4af53da2163f50694a9f6905c407c975bba851f03e869278ca6",
+        "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetails:CancellationDetails:104": "5745d9f9868529eb0a642d9d386ae8c9067df94e47498003365509a81664032d"
+      }
+    },
+    "frontend/src/components/shared/ContextSelector.tsx": {
+      "baseline_blob": "95bab482cbc2381ac02ebb3097e9b8b4c0a945c9",
+      "candidate_blob": "5eaecb827787d2577622a0536070b1d480ebeb4b",
+      "declarations": {
+        "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#SelectableItem:SelectableItem:19": "0b3f93f5e374c25beae0732f0284dc3618493cb5dc19a21acb24f8e9baf5d147",
+        "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelectorProps::26": "2a7e1e214ba3d4a1771436bf2995d90cb8045931927a43eff759fa07d268854b",
+        "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextQAItem::280": "bfda56064c59169fa2702e61f181ae220b9de665e664baf17a18cdc4e6ab1110",
+        "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#buildIdeationItems:buildIdeationItems:304": "3189f6160cec371ae85cfc1b8d18b0ae84e0ee8e7264bca5516bbe0913677797",
+        "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#buildRefinementItems:buildRefinementItems:364": "d2382dcaf89f5511c582399dca3108ad9e6018cdb6a8ca4841da65dbc4f536f3",
+        "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#compileSelectedContext:compileSelectedContext:406": "8aa6d1dbc34156d579b6928db6ccfa5af239b6d1932750fac00f1c52343c352f"
       }
     },
     "frontend/src/components/specs/ContractsTab.tsx": {

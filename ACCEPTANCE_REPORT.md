@@ -6523,3 +6523,20 @@ value. Eight focused graph vocabulary and REST cases passed. The census
 rejected a missing declaration and an altered member record. A02 remains
 partial for the remaining domain, gate and UI inventory evidence.
 [Tagged source and runtime results](inventory/r5-baseline-inventory-replay-verification.json).
+
+### Nested derivation and cancellation dialogs
+
+Chromium opened the existing Create Refinement, Create Spec Draft and
+cancellation reason dialogs from saved Ideation and Refinement details.
+All three previously let Tab leave the dialog and lost the opener on
+dismissal. At 1,440 and 390 pixels, the installed candidate moved focus
+inside each dialog, wrapped Tab in both directions and restored focus
+when Escape dismissed the child. The parent stayed open. Native reads
+confirmed that the Spec collection and draft Refinement were unchanged.
+
+The focused frontend suite passed 43 cases. The installed wheel served
+all 79 frontend manifest entries. The wheel comparison located the
+payload delta in the frontend bundle. The two UI declarations now point
+to the rendered flows in the preservation inventory. A02 and A62 remain
+partial.
+[Browser results and source bindings](inventory/r5-stage-keyboard-navigation-verification.json).

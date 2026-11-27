@@ -1,14 +1,14 @@
 {
-  "candidate_commit": "0c1090664ec1f315af6d1f613e1d876d853d4f76",
-  "change_matrix_git_blob": "946d4231c318cc099bcef2a8546eb96886255b10",
+  "candidate_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+  "change_matrix_git_blob": "8b26b1c52af509369e4a6ec881b61256ceab1cb1",
   "pinned_git_files": 5338,
   "pinned_file_outcomes": {
     "KEEP": {
-      "identical": 1869,
+      "identical": 1866,
       "recorded_namespace_rewrite": 1535
     },
     "MODIFY": {
-      "changed": 222,
+      "changed": 225,
       "recorded_namespace_rewrite": 826,
       "identical": 307,
       "further_changes_after_namespace_rewrite": 549,

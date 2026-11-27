@@ -179693,21 +179693,28 @@
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetails:CancellationDetails:104": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetailsProps:CancellationDetailsProps:101": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26": {
       "disposition": "MODIFY",
       "evidence": [
-        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialogProps::17": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ChoiceOptionContent.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -179765,33 +179772,46 @@
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextQAItem::280": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45": {
       "disposition": "MODIFY",
       "evidence": [
-        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
+        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx",
+        "inventory/r5-stage-keyboard-navigation-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelectorProps::26": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#SelectableItem:SelectableItem:19": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#buildIdeationItems:buildIdeationItems:304": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#buildRefinementItems:buildRefinementItems:364": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#compileSelectedContext:compileSelectedContext:406": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/shared/CursorCollectionControls.tsx#<module>::1": {
       "disposition": "KEEP",
