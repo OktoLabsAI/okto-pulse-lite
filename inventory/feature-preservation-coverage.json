@@ -6589,7 +6589,8 @@
     "architecture:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-review-validation-and-settings-verification.json"
+        "inventory/r5-review-validation-and-settings-verification.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py": {
@@ -48579,7 +48580,8 @@
     "files:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/task_requirement_decision.py": {
@@ -60651,7 +60653,8 @@
         "inventory/r5-lifecycle-receipt-authority.json",
         "inventory/r5-lite-critical-context-denial-verification.json",
         "inventory/r5-public-gate-remediation-verification.json",
-        "inventory/r5-native-spec-validation-policy-verification.json"
+        "inventory/r5-native-spec-validation-policy-verification.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/readiness_rest_actions.py": {
@@ -60666,7 +60669,8 @@
         "inventory/r5-lifecycle-receipt-authority.json",
         "inventory/r5-native-gate-outcomes-verification.json",
         "inventory/r5-public-gate-remediation-verification.json",
-        "inventory/r5-pulse-next-done-priority-verification.json"
+        "inventory/r5-pulse-next-done-priority-verification.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
       ]
     },
     "files:lite:tests/test_lite_lifecycle_transition_transport.py": {
@@ -66221,7 +66225,8 @@
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationUseCase.execute": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/application/use_cases/validation_cycle.py#GetValidationCycleCommand.__post_init__": {
@@ -70497,7 +70502,8 @@
         "inventory/r5-public-gate-remediation-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
-        "inventory/r5-native-spec-validation-policy-verification.json"
+        "inventory/r5-native-spec-validation-policy-verification.json",
+        "inventory/r5-spec-validation-race-and-replay-verification.json"
       ]
     },
     "gate_contract:state_transition": {

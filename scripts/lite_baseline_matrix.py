@@ -5088,6 +5088,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "board_setting:require_spec_validation", "gate_contract:spec_validation", "gate_contract:spec_checklist",
         }:
             row["test_evidence"] += "; inventory/r5-native-spec-validation-policy-verification.json"
+        if row["id"] == "gate_contract:spec_validation":
+            row["test_evidence"] += "; inventory/r5-spec-validation-race-and-replay-verification.json"
         if row["id"] in {
             "board_setting:skip_decisions_coverage_global", "gate_contract:spec_planning_decision_verification",
         }:

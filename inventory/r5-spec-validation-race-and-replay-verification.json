@@ -1,0 +1,315 @@
+{
+  "scope": "Installed Spec Validation manifest scope, cross-transport concurrency and current authorization of exact replay.",
+  "authority": [
+    "M02",
+    "M08",
+    "K15",
+    "A46",
+    "A47",
+    "A68"
+  ],
+  "source_commit": "e3fa46d7b1be7c9a34dda7b7e7267da3f7eccac5",
+  "previous_commit": "4efab8a49b31fba485deb84591e57fe168386114",
+  "artifacts": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-validation-policy-e9b178b9/candidate-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "fce5a4ee6b87838222e93d3022a27b28dcce280bc40ae127fa30a16fa12bb42e"
+    },
+    "current": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/candidate-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "b5afde3fb0e94799483325b4d951f5b649daecb4f33ddcbfadf3018248bb79ac"
+    },
+    "changed_members": [
+      "core/application/use_cases/submit_spec_validation.py",
+      "pulse_lite/inbound/lite_mcp_transition.py"
+    ],
+    "unchanged_members": 1486
+  },
+  "manifest_cases": {
+    "before": {
+      "artifact": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "2addac097b78a94fca3c9ee9e8bc6512b6afda808cb165fcfdf19a99b1c784e1",
+        "wheel_sha256": "fce5a4ee6b87838222e93d3022a27b28dcce280bc40ae127fa30a16fa12bb42e",
+        "installed_member_count": 1488
+      },
+      "source_commit": "4efab8a49b31fba485deb84591e57fe168386114",
+      "original_user_stores_opened": false,
+      "scope_error": {
+        "rest_status": 400,
+        "rest": "expected_planning_manifest scope does not match submission",
+        "mcp": {
+          "code": "VALIDATION_ERROR",
+          "message": "expected_planning_manifest scope does not match submission",
+          "details": {
+            "reason": "invalid_spec_validation"
+          },
+          "retryable": false
+        }
+      },
+      "sibling_change_preserved_target_manifest": true,
+      "same_subject_fence_for_sibling": true,
+      "stale_lint": {
+        "rest_status": 409,
+        "rest": {
+          "outcome": "error",
+          "error": "spec_planning_manifest_conflict",
+          "code": "spec_planning_manifest_conflict",
+          "error_code": "spec_planning_manifest_conflict",
+          "message": "Planning inputs changed; read the current validation cycle before submitting again.",
+          "category": "conflict",
+          "retryable": true,
+          "details": {}
+        },
+        "mcp": {
+          "code": "CONFLICT",
+          "message": "The scope changed. Refresh the current revision.",
+          "details": {
+            "reason": "spec_validation_source_changed"
+          },
+          "retryable": true
+        }
+      },
+      "stale_policy": {
+        "rest_status": 409,
+        "rest": {
+          "outcome": "error",
+          "error": "spec_planning_manifest_conflict",
+          "code": "spec_planning_manifest_conflict",
+          "error_code": "spec_planning_manifest_conflict",
+          "message": "Planning inputs changed; read the current validation cycle before submitting again.",
+          "category": "conflict",
+          "retryable": true,
+          "details": {}
+        },
+        "mcp": {
+          "code": "CONFLICT",
+          "message": "The scope changed. Refresh the current revision.",
+          "details": {
+            "reason": "spec_validation_source_changed"
+          },
+          "retryable": true
+        }
+      },
+      "subject_revision": {
+        "before_lint": 8,
+        "after_lint": 10
+      },
+      "board_revision": {
+        "before_policy": 6,
+        "after_policy": 7
+      },
+      "race": {
+        "winner": "mcp",
+        "refusal": {
+          "outcome": "error",
+          "error": "spec_planning_manifest_conflict",
+          "code": "spec_planning_manifest_conflict",
+          "error_code": "spec_planning_manifest_conflict",
+          "message": "Planning inputs changed; read the current validation cycle before submitting again.",
+          "category": "conflict",
+          "retryable": true,
+          "details": {}
+        },
+        "result": {
+          "validation_id": "val_b2c9737b",
+          "validation_edition": 1,
+          "is_current": true,
+          "outcome": "success",
+          "spec_status": "validated",
+          "planning_result": "ready",
+          "decomposition_ids": [
+            "eval_b81ae2be"
+          ],
+          "planning_blockers": []
+        },
+        "lint_receipt": "qar_92e92a3315c2451e8ecebb458937de42",
+        "checklist_receipt": "clr_cd88e79f6932440da74f5672a377ac2a",
+        "validation_head_revision": 1,
+        "min_spec_confidence": 91
+      },
+      "replay_after_restart": true,
+      "native_validation_receipts": 1,
+      "lite_mutation_receipts": 1
+    },
+    "current": {
+      "artifact": {
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "863d47af8d8741e6ed53db4b8a2d42523ca1bd3f54b1b87e894d101f15aab3b1",
+        "wheel_sha256": "b5afde3fb0e94799483325b4d951f5b649daecb4f33ddcbfadf3018248bb79ac",
+        "installed_member_count": 1488
+      },
+      "source_commit": "e3fa46d7b1be7c9a34dda7b7e7267da3f7eccac5",
+      "original_user_stores_opened": false,
+      "scope_error": {
+        "rest_status": 400,
+        "rest": "expected_planning_manifest scope does not match submission",
+        "mcp": {
+          "code": "VALIDATION_ERROR",
+          "message": "expected_planning_manifest scope does not match submission",
+          "details": {
+            "reason": "invalid_spec_validation"
+          },
+          "retryable": false
+        }
+      },
+      "sibling_change_preserved_target_manifest": true,
+      "same_subject_fence_for_sibling": true,
+      "stale_lint": {
+        "rest_status": 409,
+        "rest": {
+          "outcome": "error",
+          "error": "spec_planning_manifest_conflict",
+          "code": "spec_planning_manifest_conflict",
+          "error_code": "spec_planning_manifest_conflict",
+          "message": "Planning inputs changed; read the current validation cycle before submitting again.",
+          "category": "conflict",
+          "retryable": true,
+          "details": {}
+        },
+        "mcp": {
+          "code": "CONFLICT",
+          "message": "The scope changed. Refresh the current revision.",
+          "details": {
+            "reason": "spec_validation_source_changed"
+          },
+          "retryable": true
+        }
+      },
+      "stale_policy": {
+        "rest_status": 409,
+        "rest": {
+          "outcome": "error",
+          "error": "spec_planning_manifest_conflict",
+          "code": "spec_planning_manifest_conflict",
+          "error_code": "spec_planning_manifest_conflict",
+          "message": "Planning inputs changed; read the current validation cycle before submitting again.",
+          "category": "conflict",
+          "retryable": true,
+          "details": {}
+        },
+        "mcp": {
+          "code": "CONFLICT",
+          "message": "The scope changed. Refresh the current revision.",
+          "details": {
+            "reason": "spec_validation_source_changed"
+          },
+          "retryable": true
+        }
+      },
+      "subject_revision": {
+        "before_lint": 8,
+        "after_lint": 10
+      },
+      "board_revision": {
+        "before_policy": 6,
+        "after_policy": 7
+      },
+      "race": {
+        "winner": "mcp",
+        "refusal": {
+          "outcome": "error",
+          "error": "spec_planning_manifest_conflict",
+          "code": "spec_planning_manifest_conflict",
+          "error_code": "spec_planning_manifest_conflict",
+          "message": "Planning inputs changed; read the current validation cycle before submitting again.",
+          "category": "conflict",
+          "retryable": true,
+          "details": {}
+        },
+        "result": {
+          "validation_id": "val_c5c82946",
+          "validation_edition": 1,
+          "is_current": true,
+          "outcome": "success",
+          "spec_status": "validated",
+          "planning_result": "ready",
+          "decomposition_ids": [
+            "eval_ee666657"
+          ],
+          "planning_blockers": []
+        },
+        "lint_receipt": "qar_2b915665cc2b4a3bb6e98f9e92b219c5",
+        "checklist_receipt": "clr_d2e4a7c1895849e4a839ef4bfc1360fb",
+        "validation_head_revision": 1,
+        "min_spec_confidence": 91
+      },
+      "replay_after_restart": true,
+      "native_validation_receipts": 1,
+      "lite_mutation_receipts": 1
+    },
+    "before_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/native/result.json",
+      "sha256": "abc772271e260229ef8b6e4062006dab804861351076d63c32be420d5a9dc9d4"
+    },
+    "current_observation": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/candidate/result.json",
+      "sha256": "7d001e950184bf9c62a9afb01b0fb79ae1219c03b609a6c56f08aa6dc2a61b4f"
+    },
+    "script": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/verify.py",
+      "sha256": "6f73beb56f6651042e17e55b5dbd082bec921da8f4d77d3a95ba08579b43f6b5"
+    }
+  },
+  "authorization": {
+    "requirement_source": "One native read-authorization rule used by SpecValidation receipts and Lite's exact transition retry.",
+    "before": {
+      "failure": "Cached validation returned decomposition IDs without current evaluation read permission.",
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/red.xml",
+        "sha256": "d6f1eb0d83def509a21a5234d9871a8d7a6c81dfcdbb820a3ba5454570b4a751"
+      }
+    },
+    "after": {
+      "revoked_validation_read_refuses_exact_retry_and_native_recovery": true,
+      "revoked_evaluation_read_refuses_exact_retry_and_native_recovery": true,
+      "read_permission_checked_even_if_the_original_request_did_not_submit_decomposition": true,
+      "restoring_read_access_recovers_the_original_conclusion": true,
+      "test_authority": "The retained host fixture changes the current capability set of the same scoped reviewer.",
+      "installed_test": {
+        "passed": 1,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/installed.xml",
+          "sha256": "9a906911e54e582816e390aff1c07609e0667f576a3c5a553565dd1bd5ea6ec8"
+        },
+        "suites": [
+          "test_lite_completion"
+        ]
+      }
+    }
+  },
+  "focused_source_tests": {
+    "passed": 26,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/final-tests.xml",
+      "sha256": "fc361f7494e9dec21a382cdf761b37f31eef412ed928106fdeaf7cbe6331b0df"
+    },
+    "suites": [
+      "tests.test_lite_checklist_rejection",
+      "tests.test_lite_completion",
+      "tests.test_lite_lifecycle_transition_transport",
+      "tests.test_lite_validation_transport",
+      "tests.test_spec_planning_manifest"
+    ]
+  },
+  "matrix_rows": [
+    "architecture:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py",
+    "files:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py",
+    "gate_candidates:core:src/okto_pulse/core/application/use_cases/submit_spec_validation.py#SubmitSpecValidationUseCase.execute",
+    "files:lite:src/pulse_lite/inbound/lite_mcp_transition.py",
+    "files:lite:tests/test_lite_completion.py"
+  ],
+  "declarations": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-manifest-race-4efab8a4/current-declarations.csv",
+    "sha256": "e750983720a898573bb420b6f3d9029ef1ac17cc7fedee8dd9fddc4259ec464c"
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": {
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

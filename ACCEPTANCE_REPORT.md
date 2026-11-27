@@ -6086,3 +6086,33 @@ A16 remains partial and A92 remains pending.
 The gate generator reproduced all 116 committed records by ID and field
 values from the pinned tags. It now includes both previously recorded
 Decision planning policy evidence links.
+
+### Spec Validation manifest scope, concurrent writes and replay access
+
+Both installed wheels rejected a manifest read from another Spec on the
+same Board even though the two Specs had the same edition, version and
+validation head. Recording lint on the sibling preserved the target's
+manifest. Recording lint on the target or changing its Board's confidence
+threshold made the original manifest stale without changing the Spec
+submission fence. REST and MCP refused those submissions and preserved
+both validation and decomposition history.
+
+Each wheel also received simultaneous native REST and Lite MCP validation
+requests with identical planning inputs and distinct request keys. MCP
+committed in both observed races. REST returned a manifest conflict. The
+winner stored exactly one validation, one decomposition and one native
+receipt. After restart, the exact retry returned the same conclusion
+without appending a second result. SQLite confirmed one matching Lite
+mutation receipt for each race.
+
+The previous Lite exact-retry path returned saved decomposition identifiers
+without checking current evaluation read access. The corrected wheel
+shares the native read-authorization rule. The installed regression
+withheld the result from both exact retry and native recovery whenever
+the corresponding read permission was missing. It also withheld an
+earlier conclusion that referenced an existing evaluation submitted
+outside the original validation request. Restoring read access recovered
+the original response. All 26 focused source cases and the installed
+authorization regression passed. A68 remains partial and A92 remains
+pending.
+[Installed manifest and replay evidence](inventory/r5-spec-validation-race-and-replay-verification.json).
