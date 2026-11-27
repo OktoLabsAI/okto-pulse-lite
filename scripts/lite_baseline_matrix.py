@@ -329,6 +329,8 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/components/layout/Sidebar.tsx": {"Sidebar", "BoardList"},
     "frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {"<module>"},
     "frontend/src/components/specs/SpecModal.tsx": {"<module>", "SpecModal", "TestScenariosTab"},
+    "frontend/src/components/specs/SubmitSpecValidationModal.tsx": {"<module>", "SubmitSpecValidationModal", "SubmitSpecValidationModalProps"},
+    "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx": {"<module>", "renderPlanningReview"},
     "frontend/src/components/stories/StoriesPanel.tsx": {"<module>", "StoriesPanel"},
     "frontend/src/components/stories/StoryModal.tsx": {"<module>", "StoryModal"},
     "frontend/src/components/stories/__tests__/StoriesPanel.test.tsx": {"<module>"},
@@ -4392,7 +4394,13 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/kanban/KanbanCard.tsx"): ("K01/A62", "Expose separate native controls for opening the Card and starting the retained drag action."),
     ("community", "frontend/src/components/kanban/__tests__/CardModal.test.tsx"): ("M05/M08/R05/K01/A62", "Verify the native move using recorded progress in the existing Delivery panel and restore focus to the dialog opener."),
     ("community", "frontend/src/components/kanban/__tests__/KanbanCard.rejected.test.tsx"): ("K01/A62", "Check distinct drag and open controls, including archived cards."),
-    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, show the actual start blocker, identify the reference gate's scope and revision, and contain keyboard focus in the loaded Spec dialog. Expose a native Scenario disclosure with a separate delete action."),
+    ("community", "frontend/src/components/specs/SpecModal.tsx"): ("M08/R01/K01/A1-06/A16/A62", "Open native validation directly in Review, retain the start and reference gate explanations and Scenario actions, and restore focus across Spec and validation dialogs."),
+    ("community", "frontend/src/components/specs/SubmitSpecValidationModal.tsx"): (
+        "K01/A62", "Name the retained planning validation dialog, contain keyboard focus and restore the launcher or a stable Spec control.",
+    ),
+    ("community", "frontend/src/components/specs/__tests__/SpecChecklistPanel.test.tsx"): (
+        "K01/A62", "Verify the native validation dialog's accessible name, focus cycling and dismissal when the launcher is replaced.",
+    ),
     ("community", "frontend/src/components/specs/SpecsPanel.tsx"): ("K01/A62", "Open the retained Spec detail from an accessible title button and show the existing Spec actions when they receive keyboard focus."),
     ("community", "frontend/src/components/specs/IntegrationRequirementsTab.tsx"): (
         "K01/A62", "Expose a native keyboard disclosure for Integration Requirements and preserve separate authoring actions and native reference navigation.",

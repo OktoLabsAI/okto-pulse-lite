@@ -1463,6 +1463,10 @@ export function SpecModal({
     !loading && Boolean(spec),
     '[aria-label="Close spec"]',
   );
+  const restoreValidationFocus = useCallback((opener: HTMLElement | null) => {
+    if (opener?.isConnected && !opener.matches(':disabled')) return null;
+    return nativeReferenceRoot.current?.querySelector<HTMLElement>('[aria-label="Close spec"]') ?? null;
+  }, [nativeReferenceRoot]);
   const [readinessReference, setReadinessReference] = useState(focusReadinessRef);
   useNativeReferenceFocus(nativeReferenceRoot, readinessReference, `${specId}:${loading}:${activeTab}`);
   const [resourceTab, setResourceTab] =
@@ -2154,6 +2158,7 @@ export function SpecModal({
     nextStatuses.includes('validated')
     || specValidationSubmissionRequired
   );
+  const submitValidationOpen = showSubmitValidationModal && perms.has('spec.validation.submit');
   const clearDetailsStructuredEditor = () => setDetailsStructuredEditor(null);
 
   const unansweredQA = spec.qa_items?.filter((q) => !q.answered_at).length || 0;
@@ -2227,7 +2232,7 @@ export function SpecModal({
       <div
         role="dialog"
         ref={nativeReferenceRoot}
-        aria-modal="true"
+        aria-modal={submitValidationOpen ? undefined : true}
         aria-labelledby={`spec-${spec.id}-title`}
         tabIndex={-1}
         onKeyDown={trapFocus}
@@ -3296,7 +3301,7 @@ export function SpecModal({
       )}
 
       {/* Spec Validation Gate — submission modal (opens when board opts in and user clicks Validate) */}
-      {showSubmitValidationModal && spec && perms.has('spec.validation.submit') && (
+      {submitValidationOpen && (
         <SubmitSpecValidationModal
           refreshKey={validationHistoryRefreshKey}
           specId={spec.id}
@@ -3308,6 +3313,7 @@ export function SpecModal({
           canReadChecklist={canReadChecklist}
           canExecuteChecklist={canExecuteChecklist}
           canSubmitDecomposition={hasPermissionWithState(perms.has, 'spec.evaluations.submit', 'spec', spec.status)}
+          restoreFocusFallback={restoreValidationFocus}
           onClose={() => setShowSubmitValidationModal(false)}
           onSubmitted={async () => {
             setShowSubmitValidationModal(false);

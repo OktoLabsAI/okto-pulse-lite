@@ -29,11 +29,15 @@ const validationSettings: BoardSettings = {
   min_spec_assertiveness: 80, min_spec_decidability: 80, max_spec_ambiguity: 30,
 };
 
-function renderPlanningReview(canSubmitDecomposition = false) {
+function renderPlanningReview(
+  canSubmitDecomposition = false,
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null,
+) {
   return render(<SubmitSpecValidationModal
     specId="spec-1" specTitle="Planning review" boardId="board-1" specVersion={4}
     settings={validationSettings} canReadChecklist canExecuteChecklist
     canSubmitDecomposition={canSubmitDecomposition}
+    restoreFocusFallback={restoreFocusFallback}
     onClose={() => {}} onSubmitted={() => {}}
   />);
 }
@@ -154,6 +158,45 @@ const currentState = {
 };
 
 describe('SpecChecklistPanel', () => {
+  it('contains keyboard focus in the named planning validation dialog and restores its opener', async () => {
+    render(<button type="button">Validate planning</button>);
+    const opener = screen.getByRole('button', { name: 'Validate planning' });
+    opener.focus();
+
+    const view = renderPlanningReview();
+    const form = screen.getByRole('dialog', { name: 'Conclude planning validation' });
+    const close = within(form).getByRole('button', { name: 'Close validation form' });
+    const cancel = within(form).getByRole('button', { name: 'Cancel' });
+    expect(form).toHaveAccessibleDescription('Planning review · Edition 1');
+    expect(within(form).getByRole('button', { name: 'Conclude planning validation' })).toBeDisabled();
+    await waitFor(() => expect(close).toHaveFocus());
+
+    fireEvent.keyDown(close, { key: 'Tab', shiftKey: true });
+    expect(cancel).toHaveFocus();
+    fireEvent.keyDown(cancel, { key: 'Tab' });
+    expect(close).toHaveFocus();
+
+    view.unmount();
+    expect(opener).toHaveFocus();
+  });
+
+  it('restores focus to the Spec control when a transition refresh removes the launcher', async () => {
+    const controls = render(<div>
+      <button type="button">Close spec</button>
+      <button type="button">Validate planning</button>
+    </div>);
+    const opener = screen.getByRole('button', { name: 'Validate planning' });
+    const fallback = screen.getByRole('button', { name: 'Close spec' });
+    opener.focus();
+
+    const view = renderPlanningReview(false, active => active?.isConnected ? null : fallback);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Close validation form' })).toHaveFocus());
+    controls.rerender(<div><button type="button">Close spec</button></div>);
+    view.unmount();
+
+    expect(fallback).toHaveFocus();
+  });
+
   beforeEach(() => {
     vi.clearAllMocks();
     apiMock.getSpecChecklistState.mockResolvedValue(incompleteState);
