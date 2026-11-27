@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from core.application.use_cases.mcp_mockups_copy_lists import QA_STATUS_VALUES
+from core.services.ambiguity_assessment import AmbiguityGateReason
 from lite_baseline_inventory import ROOT, write_json
 from lite_baseline_matrix import (
     AGENT_ACTIVITY_FIELD_EVIDENCE,
@@ -1856,6 +1857,10 @@ def lite_gate_result_schema() -> dict:
             "policy_compliance": BOOLEAN,
         },
         "relational_source": {"mode": {"enum": ["advisory", "blocking"]}},
+        "core_ambiguity_gate_v1": {
+            "maximum_score": {"type": "integer", "minimum": 1, "maximum": 5},
+            "reason_code": choices(*(reason.value for reason in AmbiguityGateReason)),
+        },
     }
     return closed({
         "id": IDENTIFIER, "enabled": BOOLEAN, "severity": choices("advisory", "blocking"),

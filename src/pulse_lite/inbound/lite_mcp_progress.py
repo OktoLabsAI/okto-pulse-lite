@@ -16,10 +16,12 @@ from core.application.use_cases.card_crud import GetTaskValidationCommand, GetTa
 from core.application.use_cases.missing_link_context import GetMissingLinkContextUseCase, MISSING_LINK_CONTEXT_PERMISSIONS
 from core.application.use_cases.mutation_permissions import entity_state
 from core.domain.delivery_inventory import delivery_digest
+from core.domain.human_validation_cycle import is_current_edition
 from core.domain.scope_progress import ProgressMetric, ScopePending, ScopeProgress
 from core.models.schemas import project_task_validation_public
 from core.models.validation_cycle import project_validation_cycle
 from core.ports.validation_cycle import ValidationCycleReadAccessDenied
+from core.services.ambiguity_assessment import AmbiguityGateError, AmbiguityGateReason, AmbiguityGateService
 from pulse_lite.adapters.lite_operational_resources import operational_resources
 from pulse_lite.adapters.sqlalchemy_lite_progress import PROGRESS_RECEIPT, LiteMutationConflict
 from pulse_lite.adapters.sqlalchemy_unit_of_work import CommunityUnitOfWork
@@ -217,6 +219,41 @@ async def _missing_link_gate(
     }
 
 
+async def _ambiguity_gate(target: _Target, revision: int, uow: CommunityUnitOfWork) -> dict:
+    entity = target.entity
+    skipped = bool(entity.skip_ambiguity_gate) and is_current_edition(
+        entity.skip_ambiguity_gate_edition, entity.edition,
+    )
+    try:
+        decision = await AmbiguityGateService(uow.services.quality_assessments).evaluate(
+            board_id=target.board.id, subject_type=target.native_kind, subject=entity,
+            board_settings=target.board.settings, qa_items=list(entity.qa_items or ()), skipped=skipped,
+        )
+    except AmbiguityGateError as error:
+        threshold = error.details.get("threshold")
+        if threshold is None:
+            raise
+        reason_code = AmbiguityGateReason(error.code)
+        reason, result = str(error), "fail"
+    else:
+        threshold, reason_code = decision.threshold, decision.reason_code
+        reason = {
+            AmbiguityGateReason.DISABLED: "The Board has disabled the ambiguity gate.",
+            AmbiguityGateReason.SKIPPED: "A human skip applies to the current edition.",
+            AmbiguityGateReason.READY: "The current ambiguity assessment satisfies the Board threshold.",
+        }[reason_code]
+        result = "pass" if reason_code is AmbiguityGateReason.READY else "skipped"
+    enabled = reason_code is not AmbiguityGateReason.DISABLED
+    return {
+        "id": f"{target.native_kind}.done.ambiguity", "enabled": enabled,
+        "severity": "blocking" if enabled else "advisory",
+        "scope": {"type": target.kind, "id": entity.id}, "revision": revision,
+        "origin": "core_ambiguity_gate_v1",
+        "configuration": {"maximum_score": threshold, "reason_code": reason_code.value},
+        "evaluation_reason": reason, "result": result,
+    }
+
+
 async def require_gate_replay_access(
     target: _Target, gates: list[dict], actor: ActorContext, uow: CommunityUnitOfWork,
 ) -> None:
@@ -300,6 +337,10 @@ async def _guide(
                 ),
                 "result": "fail" if transition.blocked_reason else ("pass" if gated else "skipped"),
             })
+        if target.native_kind in {"ideation", "refinement"} and any(
+            transition.to_status == "done" for transition in preview.read_model.allowed_transitions
+        ):
+            gates.append(await _ambiguity_gate(target, revision, uow))
 
     guide_names = {"progress", "project-resources"}
     guide_names.add("execution" if target.native_kind == "card" else
