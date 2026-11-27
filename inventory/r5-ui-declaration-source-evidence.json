@@ -62,7 +62,7 @@
     },
     "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx": {
       "baseline_blob": "d15e1d19b2652331b2619b03e907b589275a3bfc",
-      "candidate_blob": "f9d95551be2272351b8dc43866065a89d4068fe5",
+      "candidate_blob": "4ffe444c37280ac36c2b504c8c30d112c40cc1a7",
       "declarations": {
         "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#DiagramMode::45": "7c94e32a0d81b87a5b5786540e0869edde695da90e7195285849f0663aa60158",
         "ui_components:community:frontend/src/components/architecture/ArchitectureDiagramEditor.tsx#ConnectionType::46": "9c582ac01b927f425478367ce9ebabf1f3997a94b24799171170ab1502ed2ecb",
@@ -276,7 +276,7 @@
     },
     "frontend/src/components/guidelines/GuidelineRevisionEditor.tsx": {
       "baseline_blob": "cee64efe1a923062da3745ab809e0b4771baea88",
-      "candidate_blob": "4b891b782dfc7e770a67ee64e041497439b39135",
+      "candidate_blob": "85f4f67a05ce0d351f10c411683aa8a66e78c1d4",
       "declarations": {
         "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#REVISION_PAGE_SIZE::59": "bce1312129afaabe0e09b8dce8f55dc5fe5338bcc19422635d09a9d0abed3e69",
         "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#AdoptedGuidelineRevision:AdoptedGuidelineRevision:61": "d941c8fbdc9f91468b229702c68a25489a1fa1c97fe22d3fb9d6bb28839def8e",
