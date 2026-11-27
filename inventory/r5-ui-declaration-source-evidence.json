@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 74,
-  "checked_declarations": 973,
+  "checked_files": 75,
+  "checked_declarations": 975,
   "checked_modules": 13,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -567,6 +567,14 @@
       "candidate_blob": "4921194a7090a13ed9473662c04f6e7701ffab1c",
       "declarations": {
         "ui_components:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx#OldLinkProbe::11": "fb8723cfa96bf4f51f205e2a72afe33871aacc82336960e6955321c2e409e6a6"
+      }
+    },
+    "frontend/src/components/onboarding/TermsAcceptanceModal.tsx": {
+      "baseline_blob": "0a097991d7a4ba8fb4b6cc57ff8996377bee029a",
+      "candidate_blob": "7f3b8f024b37ba7ceda152ed91f7734cdfc0a35c",
+      "declarations": {
+        "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModalProps::14": "31da029a8ece305e6b12df97c87a452a38995ef2a56ba2eddcb00792a4da2022",
+        "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#SCROLL_TOLERANCE_PX::18": "7be6f72ec99975f7714be58159b34550167819560f395d609835ea5fe099650d"
       }
     },
     "frontend/src/components/quality/QualityPanel.tsx": {

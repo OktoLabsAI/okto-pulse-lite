@@ -176911,7 +176911,9 @@
     },
     "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#SCROLL_TOLERANCE_PX::18": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModal:TermsAcceptanceModal:20": {
       "disposition": "MODIFY",
@@ -176921,7 +176923,9 @@
     },
     "ui_components:community:frontend/src/components/onboarding/TermsAcceptanceModal.tsx#TermsAcceptanceModalProps::14": {
       "disposition": "KEEP",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-ui-declaration-source-evidence.json"
+      ]
     },
     "ui_components:community:frontend/src/components/onboarding/WelcomeSlide.tsx#<module>::1": {
       "disposition": "KEEP",

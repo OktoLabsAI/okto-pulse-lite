@@ -6456,3 +6456,36 @@ the original response. All 26 focused source cases and the installed
 authorization regression passed. A68 remains partial and A92 remains
 pending.
 [Installed manifest and replay evidence](inventory/r5-spec-validation-race-and-replay-verification.json).
+
+### Current R5 acceptance status
+
+The first-run terms dialog now focuses its scrollable text and keeps Tab
+navigation inside the dialog. Twelve focused tests passed. Chromium
+verified that Escape keeps the dialog open, End scrolls to the bottom and
+enables acceptance, and Tab and Shift+Tab cycle through the dialog.
+The updated Core authentication-port review matches the source that passed
+all 11 focused tests. The pinned file check found zero stale reviews across
+5,338 files. The Lite MCP catalog has 19 public tools and eight resources.
+[Terms regression](frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx).
+[Pinned file audit](inventory/r5-pinned-file-delta.json).
+
+The wheel passed integrity checks against 1,484 source members and
+1,488 installed members. The installed app served all 79 frontend
+manifest entries. The diagram comparator verified 27 renderer modules
+after resolving their regenerated import paths.
+[Installed frontend evidence](inventory/r5-packaged-diagram-resources.json).
+
+The acceptance register has 85 passing criteria, six partial criteria and
+one pending criterion.
+
+| Criterion | Evidence still required |
+| --- | --- |
+| A02 | Complete domain and gate semantics and connect the UI declarations to rendered flows. |
+| A03 | Link behavioral evidence to every remaining inventory entry. |
+| A04 | Review the remaining semantic differences against the matrix authorizations. |
+| A16 | Exercise the remaining gate decisions after changing and persisting their settings. |
+| A62 | Verify keyboard navigation and focus across the remaining UI flows. |
+| A68 | Consolidate preservation results for the current candidate across all surfaces. |
+| A92 | Reconcile the final UI, REST, MCP and storage differences with the matrix and prove there were no collateral removals. |
+
+[Acceptance register](inventory/acceptance-cases.csv).
