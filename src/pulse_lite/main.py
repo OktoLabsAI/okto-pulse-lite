@@ -968,9 +968,11 @@ def create_community_app():
             )
             pending_graph_id = await pending_seed_board_graph(db)
         if pending_graph_id is not None:
-            # Seed the first graph through its explicit schema entry point.
-            # Runtime activation and graph queries only open an existing route.
+            from pulse_lite.cli import _bootstrap_global_discovery_graph
+
+            # Keep the first-boot intent until both graph stores are ready.
             await get_current_provider_registry().graph_schema_manager.ensure_bootstrapped(pending_graph_id)
+            _bootstrap_global_discovery_graph()
             async with database_runtime.cancel_safe_session_scope() as db:
                 await complete_seed_board_graph(db, pending_graph_id)
         # Preload the embedding model before serving requests so the first
