@@ -2053,7 +2053,8 @@
         "inventory/r5-delivery-and-decision-review-transport-parity.json",
         "inventory/r5-native-delivery-canvas-verification.json",
         "inventory/r5-installed-native-delivery-browser-verification.json",
-        "inventory/r5-evidence-error-rest-remediation-verification.json"
+        "inventory/r5-evidence-error-rest-remediation-verification.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence": {
@@ -2398,7 +2399,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-bug-regression-severity-verification.json",
         "inventory/r5-cognitive-closeout-board-verification.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks": {
@@ -2752,7 +2754,8 @@
     "api_routes:community:POST:/api/v1/specs/{spec_id}/move": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-a92-installed-rest-contract.json"
+        "inventory/r5-a92-installed-rest-contract.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
@@ -4892,7 +4895,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-boundary-and-adapter-qualification.json",
-        "inventory/r5-evidence-error-rest-remediation-verification.json"
+        "inventory/r5-evidence-error-rest-remediation-verification.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -5258,7 +5262,8 @@
     "architecture:community:src/okto_pulse/community/inbound/rest_adapter.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-collaboration-analytics-field-parity.json"
+        "inventory/r5-collaboration-analytics-field-parity.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/local_secrets.py": {
@@ -38482,7 +38487,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-boundary-and-adapter-qualification.json",
-        "inventory/r5-evidence-error-rest-remediation-verification.json"
+        "inventory/r5-evidence-error-rest-remediation-verification.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -39489,7 +39495,8 @@
     "files:community:src/okto_pulse/community/inbound/rest_adapter.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-collaboration-analytics-field-parity.json"
+        "inventory/r5-collaboration-analytics-field-parity.json",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/local_secrets.py": {
@@ -40838,6 +40845,7 @@
     "files:community:tests/test_delivery_readiness_error_routes.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "files:community:tests/test_delivery_readiness_historical.py": {
@@ -40909,6 +40917,7 @@
     "files:community:tests/test_delivery_report.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "files:community:tests/test_delivery_resume_limits.py": {
@@ -82547,7 +82556,8 @@
     "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_existing_move_routes_and_tools_publish_compact_delivery_error": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_readiness_error_routes.py#test_read_error_http_classification_preserves_the_mcp_code_and_native_reason": {
@@ -82861,7 +82871,8 @@
     "test_baseline:community:tests/test_delivery_report.py#test_canonical_transports_compose_and_preserve_report_gate": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_report.py#test_concurrent_identical_submissions_share_one_batch_and_report": {

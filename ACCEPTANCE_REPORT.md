@@ -5827,3 +5827,18 @@ changed runtime module. The installed registry still exposed 464 REST
 registrations and 19 public MCP tools, and its OpenAPI schema matched the
 previous wheel. A92 remains open for wider behavioral acceptance.
 [REST recovery evidence](inventory/r5-evidence-error-rest-remediation-verification.json).
+
+### Typed Delivery closeout recovery
+
+Card and Spec completion refusals return an authenticated REST readiness
+action for the assessed scope. The Card action includes its Card filter.
+Both actions returned HTTP 200 with `Cache-Control: no-store` after the
+native worker published readiness in the disposable fixture. A rejected
+atomic report returned the existing Card detail path with its gate details
+and created no Delivery record. The native Core error envelope retained
+the original diagnostic and MCP action.
+
+All 56 focused tests passed on the installed wheel. The HTTP 503 response
+from a readiness read before its projection is published was reproduced
+and still names the former tool. A92 remains open.
+[Typed delivery recovery evidence](inventory/r5-typed-delivery-closeout-rest-recovery-verification.json).

@@ -10,6 +10,8 @@ from fastapi import FastAPI, HTTPException
 
 import test_delivery_evidence_integration as delivery
 from test_delivery_readiness_surfaces import surfaces
+from pulse_lite.adapters.readiness_projection_worker import ReadinessProjectionProcessor
+from pulse_lite.adapters.worker_runners import TrackedBlockingExecution
 from pulse_lite.api import cards, specs, code_traceability
 from core.application import use_cases
 from core.domain.delivery_assessment import assess_delivery_gate, assess_obligation_delivery
@@ -40,6 +42,8 @@ def test_read_error_http_classification_preserves_the_mcp_code_and_native_reason
 async def test_existing_move_routes_and_tools_publish_compact_delivery_error(ledger, monkeypatch, entity):
     session, store, _ = ledger
     rest_app, _, _ = await surfaces(session, monkeypatch)
+    worker = ReadinessProjectionProcessor(session.bind, TrackedBlockingExecution())
+    assert await worker.process_once() == 1
     facts = await store.load_snapshot(DeliveryScope(delivery.BOARD_ID, delivery.SPEC_ID, 1))
     assessed = assess_obligation_delivery(facts, **({'card_id': 'task', 'card_type': 'normal'} if entity == 'card' else {}))
     error = DeliveryGateBlocked(assessed, assess_delivery_gate(assessed))
