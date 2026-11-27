@@ -6,8 +6,8 @@ import type { KGEdge, KGNode } from './src/types/knowledge-graph';
 async function openGraphHelp(page: Page) {
   const graph = await openKnowledgeGraph(page, disposableGraphBoard());
   await graph.getByRole('button', { name: 'Learn How It Works' }).click();
-  const help = graph.getByTestId('kg-help-modal');
-  await expect(help.getByRole('heading', { name: 'Knowledge Graph Help' })).toBeVisible();
+  const help = page.getByRole('dialog', { name: 'Knowledge Graph Help', exact: true });
+  await expect(help).toBeVisible();
   return help;
 }
 
