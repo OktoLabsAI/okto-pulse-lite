@@ -83,6 +83,9 @@ LITE_FRONTEND_ADDITIONS = {
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": (
         "M13/A62", "Verify the Lite Quickstart, native Board default and responsive keyboard navigation in Help.",
     ),
+    "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx": (
+        "K01/A62", "Verify initial focus, Tab wrapping and reopening focus for the two native context selector modes.",
+    ),
     "frontend/src/services/__tests__/api.guidelineUnlink.test.ts": (
         "K07", "Verify the original guideline unlink route and HTTP 204 response.",
     ),
@@ -327,6 +330,9 @@ UI_DELTA_SYMBOLS = {
     "frontend/src/hooks/__tests__/useDialogFocusTrap.test.tsx": {"<module>", "TrappedDialog"},
     "frontend/src/components/onboarding/TermsAcceptanceModal.tsx": {"<module>", "TermsAcceptanceModal"},
     "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx": {"<module>"},
+    "frontend/src/components/shared/ContextSelector.tsx": {"<module>", "ContextSelector"},
+    "frontend/src/components/shared/CancellationReasonDialog.tsx": {"<module>", "CancellationReasonDialog"},
+    "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx": {"<module>"},
     "frontend/src/components/traceability/lineageQueryTypes.ts": {"<module>", "LineagePathStep"},
     "frontend/src/components/analytics/BoardDashboard.tsx": {"<module>", "BoardDashboard"},
     "frontend/src/components/analytics/AnalyticsPage.tsx": {"<module>", "AnalyticsPage"},
@@ -4404,6 +4410,15 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/onboarding/__tests__/TermsAcceptanceModal.test.tsx"): (
         "K01/A62", "Verify initial focus on the terms and keyboard cycling around the guarded acceptance action.",
+    ),
+    ("community", "frontend/src/components/shared/ContextSelector.tsx"): (
+        "K01/A62", "Name the title field and contain keyboard navigation in existing refinement and Spec derivation dialogs.",
+    ),
+    ("community", "frontend/src/components/shared/CancellationReasonDialog.tsx"): (
+        "K01/A62", "Keep keyboard navigation in the cancellation confirmation and restore the triggering control on dismissal.",
+    ),
+    ("community", "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"): (
+        "K01/A62", "Verify the cancellation confirmation's focus, keyboard cycle and dismissal without changing its reason validation.",
     ),
     ("community", "frontend/src/components/traceability/LineagePathsPanel.test.tsx"): ("M07", "Verify the corrective Bug edge and its declared source in the native lineage panel."),
     ("community", "frontend/src/components/traceability/lineageQueryTypes.ts"): ("M07", "Expose the native corrects relation in source lineage paths."),

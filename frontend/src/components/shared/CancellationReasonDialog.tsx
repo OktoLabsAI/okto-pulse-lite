@@ -12,6 +12,7 @@ import {
   CancellationPanel,
   type CancellationPanelProps,
 } from '@/components/shared/CancellationPanel';
+import { useDialogFocusTrap } from '@/hooks/useDialogFocusTrap';
 import { useEscapeToClose } from '@/hooks/useEscapeToClose';
 
 interface CancellationReasonDialogProps {
@@ -31,6 +32,7 @@ export function CancellationReasonDialog({
   onCancel,
 }: CancellationReasonDialogProps) {
   const [reason, setReason] = useState('');
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(open);
 
   useEscapeToClose(onCancel, { enabled: open, canClose: !submitting, priority: 20 });
 
@@ -46,8 +48,12 @@ export function CancellationReasonDialog({
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[80] p-4">
       <div
+        ref={dialogRef}
         role="dialog"
+        aria-modal="true"
         aria-label="Cancellation reason required"
+        tabIndex={-1}
+        onKeyDown={onKeyDown}
         className="bg-white dark:bg-gray-800 rounded-xl shadow-xl w-full max-w-lg flex flex-col"
       >
         <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center gap-2">
@@ -61,12 +67,12 @@ export function CancellationReasonDialog({
         </div>
         <div className="px-6 py-4">
           <textarea
+            aria-label="Cancellation reason"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Why is this being cancelled? (markdown supported)"
             className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 resize-none"
             rows={5}
-            autoFocus
             data-testid="cancellation-reason-input"
           />
           {!trimmed && (

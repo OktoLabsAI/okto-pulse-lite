@@ -1,9 +1,9 @@
 {
-  "total_inventory": 30719,
+  "total_inventory": 30720,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26159,
-    "MODIFY": 4557,
+    "KEEP": 26150,
+    "MODIFY": 4567,
     "REMOVE": 3
   },
   "surfaces": {
@@ -34533,11 +34533,11 @@
       ]
     },
     "files:community:frontend/src/components/shared/CancellationReasonDialog.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
       ]
     },
     "files:community:frontend/src/components/shared/ChoiceOptionContent.tsx": {
@@ -34565,11 +34565,11 @@
       ]
     },
     "files:community:frontend/src/components/shared/ContextSelector.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
       ]
     },
     "files:community:frontend/src/components/shared/CursorCollectionControls.tsx": {
@@ -34796,11 +34796,11 @@
       ]
     },
     "files:community:frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
       ]
     },
     "files:community:frontend/src/components/shared/__tests__/ContextSelector.qa.test.ts": {
@@ -62928,10 +62928,11 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
       ]
     },
     "frontend_test_files:community:frontend/src/components/shared/__tests__/ContextSelector.qa.test.ts": {
@@ -179685,34 +179686,28 @@
       ]
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetails:CancellationDetails:104": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationDetailsProps:CancellationDetailsProps:101": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialog:CancellationReasonDialog:26": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/shared/CancellationReasonDialog.tsx#CancellationReasonDialogProps::17": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ChoiceOptionContent.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -179763,52 +179758,40 @@
       ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextQAItem::280": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelector:ContextSelector:45": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#ContextSelectorProps::26": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#SelectableItem:SelectableItem:19": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#buildIdeationItems:buildIdeationItems:304": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#buildRefinementItems:buildRefinementItems:364": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/ContextSelector.tsx#compileSelectedContext:compileSelectedContext:406": {
       "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/shared/CursorCollectionControls.tsx#<module>::1": {
       "disposition": "KEEP",
@@ -180411,9 +180394,9 @@
       ]
     },
     "ui_components:community:frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "frontend/src/components/shared/__tests__/CancellationReasonDialog.test.tsx"
       ]
     },
     "ui_components:community:frontend/src/components/shared/__tests__/ContextSelector.qa.test.ts#<module>::1": {
@@ -191068,6 +191051,12 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv"
+      ]
+    },
+    "files:lite:frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "frontend/src/components/shared/__tests__/ContextSelector.keyboard.test.tsx"
       ]
     }
   }
