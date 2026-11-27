@@ -1,0 +1,140 @@
+{
+  "input_commit": "83a462c0288e1a5a85f72fb8eb2ee073b7694395",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "fixture": "Independent loopback services on isolated homes, with all writes through the installed application REST or pinned MCP endpoints.",
+  "comparison": "HTTP status and typed errors for paired REST cases, plus named entity, scope, replay and persistence invariants. Receipt qualification compares tagged MCP persistence and Lite REST persistence, covering the authorized credential delta.",
+  "operations": [
+    "api_routes:community:DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/{evidence_id}/disposition",
+    "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts",
+    "api_routes:community:GET:/api/v1/boards/{board_id}/code-traceability-projection",
+    "api_routes:community:GET:/api/v1/boards/{board_id}/implementation-targets/{target_id}",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/revoke",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}/revoke",
+    "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts"
+  ],
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/replay.py",
+      "sha256": "a19a8b89d7db8d8a19c83e1e58ed3f44ed9457b2dbdc691bc2d6b1126c55c984"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/observe-execution.py",
+      "sha256": "8803a5ffdf48eb7f423b9551b2cbff123a56fea04b0b020fad70c2245bf16edf"
+    }
+  ],
+  "installed_tests": {
+    "passed": 111,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/installed/junit.xml",
+      "sha256": "2733faaad0977164e6ff62d72d88cad563de169d729be5d5e1f2499866b0f193"
+    },
+    "route_observations": {
+      "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/execution/observed.json",
+      "sha256": "968a70819f901936fcf9f6aae8a80b3ab1de54adbb6a9748d4bfa678a6d79b58"
+    }
+  },
+  "editions": {
+    "tagged": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/baseline/initial.json",
+        "sha256": "f124e50479d38c32d0381422a2d044f97cd8ec217d5876d2a0a7b1a0831db5f4"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/baseline/restart.json",
+        "sha256": "df0843975a84ee2a679060c1e273ad6cf12f70edc36a8b749d65d56a21ec5548"
+      },
+      "result": {
+        "paired_rest_cases": 21,
+        "stable_reads_after_restart": 5,
+        "receipt_facts": [
+          [
+            "spec",
+            1,
+            "evidence_applicable",
+            "accepted",
+            "single_attestation",
+            1
+          ],
+          [
+            "card",
+            1,
+            "evidence_applicable",
+            "accepted",
+            "single_attestation",
+            1
+          ]
+        ],
+        "receipt_write_transport": "MCP",
+        "unassigned_key_receipt_list_http": 200,
+        "receipt_detail_currentness": "revoked",
+        "projected_head_state": "current",
+        "target_execution_agent_http": 403
+      }
+    },
+    "lite": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/lite/initial.json",
+        "sha256": "3c76f14a80fbb41cef77630ccb0b1ee235e77fd366a0cbbc264dceccf2992c0b"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/evidence-83a462c0/lite/restart.json",
+        "sha256": "c5ba7464a5139d8f6523df2585fa35a77be8d3b19c5953017411f10f570c59f4"
+      },
+      "result": {
+        "paired_rest_cases": 21,
+        "stable_reads_after_restart": 5,
+        "receipt_facts": [
+          [
+            "spec",
+            1,
+            "evidence_applicable",
+            "accepted",
+            "single_attestation",
+            1
+          ],
+          [
+            "card",
+            1,
+            "evidence_applicable",
+            "accepted",
+            "single_attestation",
+            1
+          ]
+        ],
+        "receipt_write_transport": "REST",
+        "unassigned_key_receipt_list_http": 404,
+        "receipt_detail_currentness": "revoked",
+        "projected_head_state": "current",
+        "target_execution_agent_http": 403
+      }
+    }
+  }
+}

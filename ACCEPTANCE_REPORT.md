@@ -7197,3 +7197,29 @@ the current and earlier sources intact after restart.
 All 76 selected installed tests passed. The inventory has 23 native
 operations with only contract evidence. A03, A04 and A92 remain open.
 [Paired planning and architecture replay](inventory/r5-planning-authoring-rest-replay.json).
+
+### Installed Code Traceability mutations and reads
+
+Two isolated installed services qualified seven REST operations, with 21 paired
+REST cases and five stable reads per package after restart. Both cleared a
+Code Evidence disposition with the current Spec version, rejected stale and
+repeated clears, preserved the implementation target, and retained Evidence
+and receipt revocations across restart. Repeating either revocation returned
+the original record. The receipt list preserved the original accepted row,
+and the detail returned revoked currentness. The Spec projection continued
+to label the receipt head as current in both editions.
+
+The pinned local REST principal refused receipt submissions with HTTP 403.
+The tagged MCP accepted the agent, created one receipt per Spec or Card,
+and replayed each submission. Lite REST achieved the same receipt facts and
+rejected a human principal and an invalid challenge. Assigned keys read the
+list and projection. An unassigned key received HTTP 404 on Lite for both
+reads. The tagged receipt list returned an empty HTTP 200 from the local
+principal. This credential delta is covered by M02/M14/A1-01/A1-02.
+
+The implementation-target execution REST route returned HTTP 403 with
+`code_investigation_actor_kind_required` for an assigned agent key in both
+packages. Its positive installed route remains open. All 111 selected
+installed tests passed. Sixteen pinned REST operations still only have
+contract evidence. A03 and A04 remain partial, and A92 remains pending.
+[Code Traceability replay](inventory/r5-code-traceability-rest-replay.json).

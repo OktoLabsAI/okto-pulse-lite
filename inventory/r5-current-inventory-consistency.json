@@ -87,31 +87,38 @@
       "paired_delete_cases": 3,
       "installed_test_passes": 45,
       "newly_qualified_operations": 1,
-      "remaining_contract_only_operations": 23
+      "remaining_contract_only_operations": 16
     },
     "catalog_gate_rest_replay": {
       "paired_cases": 56,
       "newly_qualified_operations": 22,
-      "remaining_contract_only_operations": 23,
+      "remaining_contract_only_operations": 16,
       "installed_test_passes": 95
     },
     "lineage_discovery_exploration_rest_replay": {
       "paired_cases": 58,
       "newly_qualified_operations": 12,
-      "remaining_contract_only_operations": 23,
+      "remaining_contract_only_operations": 16,
       "installed_test_passes": 67
     },
     "stage_validation_rest_replay": {
       "paired_cases": 67,
       "newly_qualified_operations": 18,
-      "remaining_contract_only_operations": 23,
+      "remaining_contract_only_operations": 16,
       "installed_test_passes": 186
     },
     "planning_authoring_rest_replay": {
       "paired_cases": 45,
       "newly_qualified_operations": 11,
-      "remaining_contract_only_operations": 23,
+      "remaining_contract_only_operations": 16,
       "installed_test_passes": 76
+    },
+    "code_traceability_rest_replay": {
+      "newly_qualified_operations": 7,
+      "paired_rest_cases": 21,
+      "stable_reads_after_restart_per_edition": 5,
+      "installed_test_passes": 111,
+      "remaining_contract_only_operations": 16
     },
     "rest_board_stage_pagination": {
       "operations": 8,
@@ -299,7 +306,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 345,
+  "distinct_evidence_paths": 346,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
