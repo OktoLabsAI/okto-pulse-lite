@@ -138,14 +138,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/agents/{agent_id}/boards/{board_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/architecture/{design_id}": {
@@ -200,7 +202,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:DELETE:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence-links/{link_id}": {
@@ -412,21 +415,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/agents/board/{board_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/agents/{agent_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/analytics/overview": {
@@ -488,7 +494,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}": {
@@ -1030,7 +1037,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs": {
@@ -2143,14 +2151,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/agents/{agent_id}/boards/{board_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/architecture/{design_id}": {
@@ -2199,7 +2209,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure": {
@@ -2328,21 +2339,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/agents/{agent_id}/boards/{board_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/agents/{agent_id}/regenerate-key": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/architecture/validate": {
@@ -2373,7 +2387,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore": {
@@ -2682,7 +2697,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-agent-board-admin-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs": {

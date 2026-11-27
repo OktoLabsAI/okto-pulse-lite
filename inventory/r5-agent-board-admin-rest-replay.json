@@ -1,0 +1,452 @@
+{
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828"
+  },
+  "fixture": "Two separate temporary SQLite homes. Agents, Board grants and shares were authored over the installed REST endpoints.",
+  "comparison": "Responses match after mapping generated identifiers and clock values. New Boards use the approved R02 same-author and advisory-review defaults. Both editions added the retained cancellation/rework permission field to the primary agent's flag layers on restart. Four captured before/after reads matched after checking the shared additions, and both restarted editions returned the same surviving Board list.",
+  "lite_credential_statuses": {
+    "credential.initial": 200,
+    "credential.old_refused": 401,
+    "credential.new_accepted": 200
+  },
+  "credential_capture": "Issued credentials were used only in memory and replaced with a marker before capture.",
+  "observations": {
+    "tagged": {
+      "raw": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/baseline/after-complete.json",
+        "sha256": "dbdf3fc86b534c7e6fb1cc60f4d603b400d6e42b6f1e7eb39b475f9b4abc7371"
+      },
+      "ids": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/baseline/ids-complete.json",
+        "sha256": "7ef76b52fb2f930f580b891ccdec28263535edff7ffbd332217b47857d0d92df"
+      },
+      "cold_delete": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/baseline/cold-delete.json",
+        "sha256": "6c6b7f3de4ff3883497b9fe0d10f58e78213c8e8ec9851c3be24945e61e802d3"
+      },
+      "auth": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/baseline/auth-complete.json",
+        "sha256": "e3566b3a06430868d71e9287dfd6c6c520a3da027aabea01951d407ee131dc2f"
+      }
+    },
+    "lite": {
+      "raw": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/candidate/after-complete.json",
+        "sha256": "e2f04f4e7f9cc6c91a4cbb8d57e02f703b3ccab17d307a3880c67fb0989eb866"
+      },
+      "ids": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/candidate/ids-complete.json",
+        "sha256": "57b36738c35642fbbfde8d30e8e6944fef3c4efc9a4824781961811445fcdd00"
+      },
+      "cold_delete": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/candidate/cold-delete.json",
+        "sha256": "b0dde9497cbcc42d071f9f3934e922ed462e288234b3988c7d27d18029729891"
+      },
+      "auth": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/candidate/auth-complete.json",
+        "sha256": "ac6dc1279060b8563ab0a859979c6009c795fb97ac6b838899b26c28576482b5"
+      }
+    }
+  },
+  "cold_delete": {
+    "operation": "api_routes:community:DELETE:/api/v1/boards/{board_id}",
+    "observed": {
+      "tagged": {
+        "status": 204,
+        "board_rows": 0,
+        "pending_jobs": 0,
+        "survivor_rows": 1,
+        "global_binding_exists": true
+      },
+      "lite": {
+        "status": 500,
+        "board_rows": 0,
+        "pending_jobs": 1,
+        "survivor_rows": 1,
+        "global_binding_exists": false
+      }
+    },
+    "cause": "The Lite implicit startup path left Global Discovery unbound. The strict post-commit erasure then refused the missing graph binding.",
+    "scope": "The tagged runtime ran the v0.4.3 init step. The Lite runtime exercised the supported serve auto-init path.",
+    "explicit_init_recovery": {
+      "before_due": {
+        "capture": {
+          "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/recovery/recovery.json",
+          "sha256": "fe2bed80212b4980983ab3d554516e33ab18e669ba5bc13babcce063c4daf216"
+        },
+        "result": {
+          "after_manual_init_before_serve": {
+            "pending_erasure_jobs": 1,
+            "deleted_board_rows": 0,
+            "surviving_board_rows": 1
+          },
+          "after_restart": {
+            "pending_erasure_jobs": 1,
+            "deleted_board_rows": 0,
+            "surviving_board_rows": 1
+          },
+          "surviving_agent_and_share_verified": true,
+          "global_binding_present": true
+        }
+      },
+      "after_due": {
+        "capture": {
+          "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/recovery-after-due/recovery.json",
+          "sha256": "d1eb74deff5217c003ba4efc7c6fbc48b26746529d423bb639b9ae65d55223c8"
+        },
+        "result": {
+          "after_manual_init_before_serve": {
+            "pending_erasure_jobs": 1,
+            "deleted_board_rows": 0,
+            "surviving_board_rows": 1
+          },
+          "after_restart": {
+            "pending_erasure_jobs": 0,
+            "deleted_board_rows": 0,
+            "surviving_board_rows": 1
+          },
+          "surviving_agent_and_share_verified": true,
+          "global_binding_present": true
+        }
+      }
+    }
+  },
+  "coverage": {
+    "input_commit": "223071f91c47b93759316232f4c66dfff0e58eba",
+    "linked_operations": [
+      "api_routes:community:DELETE:/api/v1/agents/{agent_id}",
+      "api_routes:community:DELETE:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "api_routes:community:DELETE:/api/v1/boards/{board_id}/shares/{share_id}",
+      "api_routes:community:GET:/api/v1/agents",
+      "api_routes:community:GET:/api/v1/agents/board/{board_id}",
+      "api_routes:community:GET:/api/v1/agents/{agent_id}",
+      "api_routes:community:GET:/api/v1/boards",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/shares",
+      "api_routes:community:PATCH:/api/v1/agents/{agent_id}",
+      "api_routes:community:PATCH:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "api_routes:community:PATCH:/api/v1/boards/{board_id}/shares/{share_id}",
+      "api_routes:community:POST:/api/v1/agents",
+      "api_routes:community:POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "api_routes:community:POST:/api/v1/agents/{agent_id}/regenerate-key",
+      "api_routes:community:POST:/api/v1/boards",
+      "api_routes:community:POST:/api/v1/boards/{board_id}/shares"
+    ],
+    "remaining_contract_only_total": 87
+  },
+  "tests": {
+    "installed": {
+      "passed": 65,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/installed-final/junit.xml",
+        "sha256": "7343c470a311bf24cb286a493cad2bcf31756540a8197d5a9e8cc989c0f680f0"
+      }
+    },
+    "source_origin": {
+      "passed": 1,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/source-origin.xml",
+        "sha256": "909e553bd39f1f82d3c049226629816957d8d8ccb43d517fb1c8abb9a63e341c"
+      }
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/replay.py",
+      "sha256": "e9f7d7f12d54ed3204ab1c35038eec8163821955a176e1cf3db2917a07c5f370"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/capture-restart.py",
+      "sha256": "e17ee132c8320a35deab671142c46c9afe76b356582a390476f1608bce2f95aa"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/observe-installed.py",
+      "sha256": "45c97145578528805a1bc672dcdace9ae2b46264444cc34296977ca9de014050"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/recover.py",
+      "sha256": "ab84e6fc1eae74dacee87e29dd68a3a6df9fd4cb4e9e51208d9dec16ace1120a"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/agent-rest-223071f9/recover-after-due.py",
+      "sha256": "57cf26465bdac8f7532ab54e030ed4a767051e3aac439e25ab542bf97523a816"
+    }
+  ],
+  "paired_cases": {
+    "board.create.work": {
+      "operation": "POST:/api/v1/boards",
+      "status": 201,
+      "response_sha256": "96f1758587a8915c91aa5c5a554f86a1eea06fdaf09858971ab2557dce1d24ae"
+    },
+    "board.create.control": {
+      "operation": "POST:/api/v1/boards",
+      "status": 201,
+      "response_sha256": "a2e32ea6d284ad1ddcfa6cc9963967200184c977a0991708556e8e2446150aba"
+    },
+    "agent.list.work.initial": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "d80a84d59ddc4fc73b4f5e4b657f0c7722b86bd1e1401e8af9722cce201b617c"
+    },
+    "agent.list.board_missing": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 404,
+      "response_sha256": "d0c56af5c12ec8aab200c93cb850153068d0f26c9dfd6db111822d66dd32537e"
+    },
+    "agent.create.primary": {
+      "operation": "POST:/api/v1/agents",
+      "status": 201,
+      "response_sha256": "74fa0eba88685f86533b4057b2eda005450a4c144d83a1741c990cc7ed88a5dd"
+    },
+    "agent.create.disposable": {
+      "operation": "POST:/api/v1/agents",
+      "status": 201,
+      "response_sha256": "7b9baaf195da47b59eab5eeaa3f06a039305f9b863b4925eca8daf717b48b9c7"
+    },
+    "agent.list.catalog": {
+      "operation": "GET:/api/v1/agents",
+      "status": 200,
+      "response_sha256": "dc0d2d5669215394c2202f16b398fdf02da4ad5c49303cc4b8b57e4783ec2079"
+    },
+    "agent.get.created": {
+      "operation": "GET:/api/v1/agents/{agent_id}",
+      "status": 200,
+      "response_sha256": "0e4d9b1f565f58c8a0a57df4ba928ff492a27bcca8dc095cc75afbe10392014e"
+    },
+    "agent.get.missing": {
+      "operation": "GET:/api/v1/agents/{agent_id}",
+      "status": 404,
+      "response_sha256": "12f78d57215958641bcbc316ee5744c74c92aa8e1b8d34abfa8b1f9906f69344"
+    },
+    "agent.update.nonboolean": {
+      "operation": "PATCH:/api/v1/agents/{agent_id}",
+      "status": 422,
+      "response_sha256": "37da1b46bb4942331e8368b7553ae167dd5b3cde20350da00a025002c90e9220"
+    },
+    "agent.update.profile": {
+      "operation": "PATCH:/api/v1/agents/{agent_id}",
+      "status": 200,
+      "response_sha256": "6b13d927b11863873af2ead614558d695e5180e5640af6454a847685b5f65cd6"
+    },
+    "agent.update.missing": {
+      "operation": "PATCH:/api/v1/agents/{agent_id}",
+      "status": 404,
+      "response_sha256": "6cf3eedd81ee389f753b1e4d2dd67a03397b8e13f2ce5ec81887fcd2c762ee36"
+    },
+    "grant.primary_work": {
+      "operation": "POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 201,
+      "response_sha256": "e81028286dede783347448fc9a840441f66ea4f50c3e86289b7cb10c0f9d258e"
+    },
+    "grant.primary_control": {
+      "operation": "POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 201,
+      "response_sha256": "52d9e355af9266a787dd6150f70d62b3ff083b5d443d04e9dfa6e04dd0138c59"
+    },
+    "grant.disposable_work": {
+      "operation": "POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 201,
+      "response_sha256": "7c5904fc25b644ea3ffc577df28e12392b331274f19546cc50f706fb9c46a324"
+    },
+    "grant.duplicate": {
+      "operation": "POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 409,
+      "response_sha256": "4870a6e0ff17fced046b85b2213d9f0027a2824100413dd4f6af5ad3d3626803"
+    },
+    "grant.missing_board": {
+      "operation": "POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 404,
+      "response_sha256": "15632cb4bc20287f3230ed71f7d2cf2e4d570044e716c330a1fcdedf5b42d9b4"
+    },
+    "grant.missing_agent": {
+      "operation": "POST:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 404,
+      "response_sha256": "2b9d19c68b00a1f847d8c66c2dbbf87c0d043db54da6d1669917e572a1a1b26a"
+    },
+    "grant.patch": {
+      "operation": "PATCH:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 200,
+      "response_sha256": "ade059c517ef381941a3c0bde649d600ec7262f04e93bd70efe2c2aefc699a4b"
+    },
+    "grant.patch.invalid": {
+      "operation": "PATCH:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 422,
+      "response_sha256": "72aca2dee98290d06c8fdf8fe2231b291fc31d06fc2388917e4c311c1ed3aa4e"
+    },
+    "agent.list.work.overridden": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "1d70b3b21471884f4da2e641a25e4d47f4e805966eecbe847add14e96d500536"
+    },
+    "agent.list.control.unmodified": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "6c065cb227d4de3cff63c11bddfebeb56e385439bd21f4e364e4fdbf2d9588f2"
+    },
+    "agent.rotate": {
+      "operation": "POST:/api/v1/agents/{agent_id}/regenerate-key",
+      "status": 200,
+      "response_sha256": "08ef5da7a38c17b5f67921f8e4ac7d572ca46fb8a4e4d6813da7f49afd7254b1"
+    },
+    "agent.rotate.missing": {
+      "operation": "POST:/api/v1/agents/{agent_id}/regenerate-key",
+      "status": 404,
+      "response_sha256": "45b97e433af39df4dd965cc1857c669661fd9d37f5bd8b9852525f2166d801e4"
+    },
+    "agent.delete.disposable": {
+      "operation": "DELETE:/api/v1/agents/{agent_id}",
+      "status": 204,
+      "response_sha256": "1e2f6ae5a01279048a92956462be9a0791a582ce5d719127cd76032a207eb42f"
+    },
+    "agent.delete.already_missing": {
+      "operation": "DELETE:/api/v1/agents/{agent_id}",
+      "status": 404,
+      "response_sha256": "f42bc279fd9e31bc0f496c125d86d50fd2542ed1a9bd830fe089385241df7480"
+    },
+    "agent.list.work.after_delete": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "64747cac8ff0be0bc2e429e6730f3588db1056ffedd68b56f6d83882c7091fa1"
+    },
+    "agent.list.catalog.final": {
+      "operation": "GET:/api/v1/agents",
+      "status": 200,
+      "response_sha256": "b12e6babe16d5d05df5c89034f9d4b0ce2ed739a04d6a30d87579c40272d37fa"
+    },
+    "grant.revoke.control": {
+      "operation": "DELETE:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 204,
+      "response_sha256": "ac50e2f9c7406f7f163a18c85350b16feaf5b0ee74e6639fa5644a76c4590214"
+    },
+    "grant.revoke.already_missing": {
+      "operation": "DELETE:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 404,
+      "response_sha256": "019f5fcad25d916a715be27f8f1687a55483c52970e1df1503f7cfa009d60e65"
+    },
+    "grant.patch.revoked": {
+      "operation": "PATCH:/api/v1/agents/{agent_id}/boards/{board_id}",
+      "status": 404,
+      "response_sha256": "16b26124b0937fc2ab0d53990319eac209f65d119506d489a678b621c5fed0ad"
+    },
+    "agent.list.control.final": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "d80a84d59ddc4fc73b4f5e4b657f0c7722b86bd1e1401e8af9722cce201b617c"
+    },
+    "agent.list.work.final": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "64747cac8ff0be0bc2e429e6730f3588db1056ffedd68b56f6d83882c7091fa1"
+    },
+    "agent.get.final": {
+      "operation": "GET:/api/v1/agents/{agent_id}",
+      "status": 200,
+      "response_sha256": "48cb3b9befc94f63043c123d525ffb43d87904e38f2cd860c86ce958b2e8e210"
+    },
+    "shares.list.empty": {
+      "operation": "GET:/api/v1/boards/{board_id}/shares",
+      "status": 200,
+      "response_sha256": "ad7b032c73558d6bae18ac0d9257c2900aca24b62dd51f32f0f68719ed5913cd"
+    },
+    "shares.create": {
+      "operation": "POST:/api/v1/boards/{board_id}/shares",
+      "status": 201,
+      "response_sha256": "ad4a6df47f05cb785ca53785f7984037f6d87eedd2807c3ecbd12c2b5d5c2e9e"
+    },
+    "shares.create.peer": {
+      "operation": "POST:/api/v1/boards/{board_id}/shares",
+      "status": 201,
+      "response_sha256": "bd85592c5f02382883908a854475b2d3e47b7c069e899bb10cb826ccd90d08f1"
+    },
+    "shares.update": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/shares/{share_id}",
+      "status": 200,
+      "response_sha256": "61d726ed85ba4bd524624652aa4a6418cbb75f43bf96541f26bcfa2fb55886a9"
+    },
+    "shares.update.foreign": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/shares/{share_id}",
+      "status": 404,
+      "response_sha256": "1f5afe2b2b3e4a3c681f7280a98a4606137ff26d834e8454618e94f678bfc2ac"
+    },
+    "shares.revoke.foreign": {
+      "operation": "DELETE:/api/v1/boards/{board_id}/shares/{share_id}",
+      "status": 404,
+      "response_sha256": "44175bb7628cf478faf062c2f28f22cbca87ea9db27fed44d28583803fabd2e4"
+    },
+    "shares.update.invalid": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/shares/{share_id}",
+      "status": 422,
+      "response_sha256": "0eb7c92a808a461f06c5f6347b071020d353db2e699b7c4eb3bd1f549a2bd2c2"
+    },
+    "shares.revoke.peer": {
+      "operation": "DELETE:/api/v1/boards/{board_id}/shares/{share_id}",
+      "status": 204,
+      "response_sha256": "91b09b3ae1213b268aa8664e905f1eb678415d1e0068a9f0cb47e4387f70232c"
+    },
+    "shares.revoke.missing": {
+      "operation": "DELETE:/api/v1/boards/{board_id}/shares/{share_id}",
+      "status": 404,
+      "response_sha256": "44175bb7628cf478faf062c2f28f22cbca87ea9db27fed44d28583803fabd2e4"
+    },
+    "shares.list.final": {
+      "operation": "GET:/api/v1/boards/{board_id}/shares",
+      "status": 200,
+      "response_sha256": "be15e2588f633d85ba0fb1a79e05c571378779e09c947c67ffabc1cd0a7d7308"
+    },
+    "shares.list.control": {
+      "operation": "GET:/api/v1/boards/{board_id}/shares",
+      "status": 200,
+      "response_sha256": "ad7b032c73558d6bae18ac0d9257c2900aca24b62dd51f32f0f68719ed5913cd"
+    },
+    "agent.list.catalog.final.restart": {
+      "operation": "GET:/api/v1/agents",
+      "status": 200,
+      "response_sha256": "2a9925b80150b6184aae00587fb392529d0745348102108c4661501f8ca4294b"
+    },
+    "agent.list.work.final.restart": {
+      "operation": "GET:/api/v1/agents/board/{board_id}",
+      "status": 200,
+      "response_sha256": "e3f96f9da43ceca35d2feb897c3cb0a951d31c3ee3917f95e1bbf44eaa2a973f"
+    },
+    "agent.get.final.restart": {
+      "operation": "GET:/api/v1/agents/{agent_id}",
+      "status": 200,
+      "response_sha256": "001ae7acede8dc84c26f4d87aabce334387ecf48d3f4da99b146015aac32dec7"
+    },
+    "shares.list.final.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/shares",
+      "status": 200,
+      "response_sha256": "be15e2588f633d85ba0fb1a79e05c571378779e09c947c67ffabc1cd0a7d7308"
+    },
+    "board.list.final.restart": {
+      "operation": "GET:/api/v1/boards",
+      "status": 200,
+      "response_sha256": "27ea6af75621503c474ef4fcb44804640ccef3a754cf69782ea6e3b3e25f9466"
+    }
+  }
+}

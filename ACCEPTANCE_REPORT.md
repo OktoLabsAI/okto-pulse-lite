@@ -7048,3 +7048,29 @@ seen markers and bidirectional scenario unlink. The new links give
 20 more native operations behavioral evidence. The inventory has 103
 operations with only contract evidence. A03 and A92 remain open.
 [Installed and pinned REST results](inventory/r5-card-spec-native-rest-replay.json).
+
+### Agent administration, Board sharing and cold Board deletion
+
+The two installed editions matched in 50 cases across 16 REST operations.
+The replay covered agent editing and deletion, Board grants and overrides,
+credential rotation, Board creation and listing, and sharing with role
+updates and revocation. Cross-Board share writes were refused. The surviving
+grant and share were readable after restart. The new Board defaults differed
+only as authorized by R02. Both editions performed the same legacy Card
+transition flag refresh when restarting. Lite refused the previous credential
+with HTTP 401 and accepted its replacement. The capture stores a redaction
+marker for issued credentials. All 65 installed tests and the source
+checkout's import-origin check passed.
+
+On a fresh Lite home started with `serve` auto-init, deleting a disposable
+Board removed its SQLite row and returned HTTP 500 with one erasure job
+pending. The tagged pair used its normal `init` sequence and returned
+HTTP 204 with no pending job. Lite's Global Discovery binding was absent
+when the strict erasure phase started. Explicit `init` created the binding.
+After the retry became due, the worker completed the existing job and the
+surviving Board, agent grant and share were readable.
+
+Cold Board deletion remains open under A04 and A92. The administration replay
+qualified 16 additional operations. The inventory has 87 operations with
+only contract evidence, including Board deletion.
+[Agent administration and cold erasure replay](inventory/r5-agent-board-admin-rest-replay.json).
