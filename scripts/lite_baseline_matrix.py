@@ -1570,7 +1570,7 @@ LITE_FILE_DELTAS = {
     "src/pulse_lite/inbound/lite_mcp_progress.py": (
         "next_progress, _guide, report_progress, read_scope_progress", "M02/M05/M09/R08/K15/K17/A16",
         "Project native gate explanations, origins and effective requirements with Lite operations and the scoped REST read. "
-        "Show authorized relational reference gate metadata. Preserve planning revisions and replay progress with the original Spec and reference context read fences.",
+        "Show authorized relational reference gate metadata. Preserve planning revisions and replay progress with the original Spec and reference context read fences. Recommend an admitted Done edge first.",
     ),
     "tests/test_lite_mcp_progress.py": (
         "test_report_commits_the_same_guide_as_next_and_preserves_scope", "M05/K15/A46/A47",

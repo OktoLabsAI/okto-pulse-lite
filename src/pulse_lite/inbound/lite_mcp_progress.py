@@ -345,12 +345,16 @@ async def _guide(
     guide_names = {"progress", "project-resources"}
     guide_names.add("execution" if target.native_kind == "card" else
                     "specification" if target.native_kind == "spec" else "discovery")
+    next_actions = [item["next_action"] for item in pending] + recommended
+    if "transition:done" in recommended:
+        # An admitted Done edge takes priority over advice about optional work or other edges.
+        next_actions.insert(0, "transition:done")
     payload = {
         "target": reference, "revision": revision, "lifecycle": target.status,
         "policy": policy, "policy_revision": delivery_digest(policy), "gates": gates,
         "metrics": {"implementation": _metric(progress.implementation), "validation": _metric(progress.validation)},
         "total_pending": len(pending),
-        "next_actions": list(dict.fromkeys([item["next_action"] for item in pending] + recommended))[:3],
+        "next_actions": list(dict.fromkeys(next_actions))[:3],
         "resources": [
             {"uri": guide.uri, "revision": guide.version, "sha256": guide.sha256}
             for guide in operational_resources() if guide.name in guide_names

@@ -5626,6 +5626,21 @@ inventory.
 
 [Installed Test Card coverage verification](inventory/r5-test-card-coverage-policy-verification.json).
 
+### Done in the Lite progress guide
+
+The previous Test Card replay found an admitted Done transition below the
+three suggested actions. The current installed guide recommends Done first
+when native admission and current scope allow it. Reporting the unrun
+scenario remains visible. A Blocking policy and the unchanged control
+Board kept the same recommendations and rejected completion.
+
+After restart the edited Board kept the recommendation and both transports
+completed separate Test Cards. Both scenarios remained unrun with zero
+completed validation. The new ordering test failed on the previous wheel
+and all 45 focused cases passed on the current one. The wheel comparison
+found one changed payload member, the progress guide module.
+[Installed recommendation evidence](inventory/r5-pulse-next-done-priority-verification.json).
+
 ### Keyboard navigation in the installed Diagram Canvas
 
 Chromium opened a native Excalidraw import from Spec Resources on the

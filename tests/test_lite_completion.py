@@ -608,9 +608,12 @@ async def test_lite_completion_uses_current_scope_for_rest_and_mcp(tmp_path, mon
                 else:
                     assert (progress_gate["enabled"], progress_gate["result"]) == (False, "skipped")
                     assert done_edge["blocked_reason"] is None
-                    assert done_gate["result"] in {"pass", "skipped"} and "transition:done" in next_work["next_actions"]
-                    assert any(item["kind"] == "card_without_criteria" and not item["blocking"]
-                               for item in next_work["pending"])
+                    assert done_gate["result"] in {"pass", "skipped"}
+                    actions = next_work["next_actions"]
+                    assert actions[0] == "transition:done"
+                    assert len(actions) == len(set(actions)) <= 3
+                    advisory_item = next(item for item in next_work["pending"] if item["kind"] == "card_without_criteria")
+                    assert not advisory_item["blocking"] and advisory_item["next_action"] in actions
 
             advisory_actor = agents["advisory"]
             agents["advisory"] = ActorContext(

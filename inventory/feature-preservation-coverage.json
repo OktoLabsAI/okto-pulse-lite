@@ -43,7 +43,8 @@
         "inventory/r5-scope-progress-verification.json",
         "inventory/r5-board-scope-progress-verification.json",
         "inventory/r5-installed-native-delivery-browser-verification.json",
-        "inventory/r5-evidence-v2-currentness-verification.json"
+        "inventory/r5-evidence-v2-currentness-verification.json",
+        "inventory/r5-pulse-next-done-priority-verification.json"
       ]
     },
     "A1-06": {
@@ -60521,7 +60522,8 @@
       "evidence": [
         "inventory/r5-spec-planning-authority-unavailable.json",
         "inventory/r5-progress-relink-replay.json",
-        "inventory/r5-public-gate-remediation-verification.json"
+        "inventory/r5-public-gate-remediation-verification.json",
+        "inventory/r5-pulse-next-done-priority-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_read.py": {
@@ -60602,7 +60604,8 @@
       "evidence": [
         "inventory/r5-lifecycle-receipt-authority.json",
         "inventory/r5-native-gate-outcomes-verification.json",
-        "inventory/r5-public-gate-remediation-verification.json"
+        "inventory/r5-public-gate-remediation-verification.json",
+        "inventory/r5-pulse-next-done-priority-verification.json"
       ]
     },
     "files:lite:tests/test_lite_lifecycle_transition_transport.py": {

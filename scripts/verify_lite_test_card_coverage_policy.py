@@ -131,8 +131,12 @@ def observation(api, mcp, fixture, card, *, policy, state="in_progress"):
             if item["id"] == f"card.done.{native_edge['gate']}" and item["origin"] != "lite_scope_progress"
         ]
         assert done_gate["result"] == ("fail" if expected == "fail" else "pass"), done_gate
+        actions = guide["next_actions"]
+        assert len(actions) == len(set(actions)) <= 3, actions
         if expected == "fail":
-            assert "transition:done" not in guide["next_actions"], guide["next_actions"]
+            assert "transition:done" not in actions and "report_scenario_result" in actions, actions
+        else:
+            assert actions[0] == "transition:done" and "report_scenario_result" in actions, actions
     assert card_read(api, card_id) == before
     native_transition = (
         {key: native_edge[key] for key in ("to_status", "gate", "blocked_reason")} if native_edge is not None else None

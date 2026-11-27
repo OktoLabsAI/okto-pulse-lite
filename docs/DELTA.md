@@ -272,6 +272,13 @@ regression Test Card. For direct links, completion requires a conforming pass
 recorded after Bug creation. These paths keep the underlying configuration,
 scope checks and existing Test Card flows.
 
+The Lite progress guide used to place every pending item's action before
+its available transitions. In a Test Card with waived coverage, the
+three-action limit could hide an admitted Done edge. The guide now places
+`transition:done` first when the native preview and the current scope
+allow it. Scenario results, their blocking flags and both transport
+decisions are still evaluated by the existing policy.
+
 ## Transition gate diagnostics
 
 The Card move route uses the native Code Traceability error envelope on

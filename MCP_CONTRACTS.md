@@ -363,6 +363,9 @@ previews, effective board policy, versioned guide references and paginated
 pending items. Implementation and validation use separate denominators.
 A Spec counts a shared scenario once. A Card counts the scenarios linked to
 it and the criteria it owns. A zero denominator returns `unknown`.
+The guide recommends up to three distinct next actions. When the native
+preview and current scope allow Done, `transition:done` comes first.
+Advisory work stays visible in the pending list.
 
 To report progress, pass the Card guide's `revision` as `expected_revision`
 and its `spec_revision` as `expected_spec_revision`. A scenario patch also
