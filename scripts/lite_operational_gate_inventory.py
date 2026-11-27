@@ -29,6 +29,7 @@ class Gate:
     spec_fields: tuple[str, ...] = ()
     configuration_ui: tuple[str, ...] = ()
     runtime_evidence: tuple[str, ...] = ()
+    test_repository: str = "core"
 
 
 AMBIGUITY = "services/ambiguity_assessment.py"
@@ -41,6 +42,7 @@ MISSING_LINK = "services/missing_link_gate.py"
 IMPACT = "services/impact_evidence.py"
 DELIVERY = "services/delivery_evidence.py"
 MAIN = "services/main.py"
+TRACEABILITY = "application/use_cases/code_traceability.py"
 
 GATES = {
     "ideation_ambiguity": Gate(
@@ -195,6 +197,18 @@ GATES = {
             "inventory/r5-native-spec-validation-policy-verification.json",
         ),
     ),
+    "code_attestor_admission": Gate(
+        "Code Investigation", "investigation and receipt admission, including replays",
+        "The stricter Board policy also requires the authorized attestor to have a current Board assignment.",
+        ("code_traceability.accepted_attestor_policy",),
+        ((TRACEABILITY, "_require_attestor_policy"), (TRACEABILITY, "StartCodeInvestigationUseCase.execute"),
+         (TRACEABILITY, "SubmitCodeInvestigationReceiptUseCase.execute")),
+        ("tests/test_delivery_inline_execution.py", "test_replay_rechecks_current_attestor_allowlist"),
+        "Native Board Code Investigation and receipt routes",
+        "Recheck the saved attestor policy before reuse. The REST transport also requires agent Board assignment in both policy modes.",
+        "DEFAULT KEEP/K06/K17/A1-01",
+        test_repository="community",
+    ),
 }
 
 # Each approved dispatch serves the Lite progress store and leaves the
@@ -239,9 +253,11 @@ class SourceDeclarations:
         return f"core:{self.prefix}/{path}:{node.lineno}"
 
 
-def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) -> list[dict]:
+def operational_gate_rows(
+    load: Callable[[str], bytes], load_community: Callable[[str], bytes], board_rows: list[dict],
+) -> list[dict]:
     core = SourceDeclarations(load, CORE)
-    tests = SourceDeclarations(load, "tests")
+    tests = {"core": SourceDeclarations(load, "tests"), "community": SourceDeclarations(load_community, "tests")}
     settings = {row["setting"]: row for row in board_rows}
     rows = []
     for name, gate in GATES.items():
@@ -252,6 +268,7 @@ def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) 
         ))
         historical = dict.fromkeys(path for field in fields for path in field["test_evidence"].split("; "))
         test_file, test_name = gate.test
+        _, test = tests[gate.test_repository].declaration(test_file.removeprefix("tests/"), test_name)
         contract = {
             "entity": gate.entity, "stage": gate.stage, "condition": gate.condition,
             "scope": gate.scope, "board_settings": {
@@ -267,7 +284,7 @@ def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) 
             "baseline_contract": json.dumps(contract, sort_keys=True),
             "ui_references": json.dumps(policy_refs),
             "service_reference_candidates": json.dumps(sources),
-            "test_reference_candidates": json.dumps([tests.reference(test_file.removeprefix("tests/"), test_name)]),
+            "test_reference_candidates": json.dumps([f"{gate.test_repository}:{test_file}:{test.lineno}"]),
             "disposition": gate.disposition, "authority": gate.authority,
             "resulting_rule": gate.resulting_rule,
             "test_evidence": "; ".join((*historical, EVIDENCE, *gate.runtime_evidence)),

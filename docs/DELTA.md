@@ -1064,6 +1064,11 @@ Spec accept semantic guideline assessments in Review with the original
 subject, edition, version and binding fences. Both retain assessment
 admission in Approved.
 
+The Refinement source compatibility resolver recognizes the exact
+Draft-to-Review projection audit written by that admission. The existing
+adjacent-version and equal-content digest checks still determine whether
+an attestation applies to the reviewed version.
+
 ## Checklist diagnostics on Spec transitions
 
 Lite MCP keeps the native Checklist cause, enforcement mode and stale

@@ -860,18 +860,22 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     ui = indexed_csv(root, INVENTORY / "ui_components.csv")
     gates = indexed_csv(root, Path("GATE_MATRIX.csv"))
     pinned = origins["core"]["git_commit"]
+    pinned_community = origins["community"]["git_commit"]
 
     def pinned_source(path: str) -> bytes:
         return git("show", f"{pinned}:{path}")
 
+    def pinned_community_source(path: str) -> bytes:
+        return git("show", f"{pinned_community}:{path}")
+
     operational_rows = operational_gate_rows(
-        pinned_source, [row for identity, row in gates.items() if identity.startswith("board_setting:")],
+        pinned_source, pinned_community_source,
+        [row for identity, row in gates.items() if identity.startswith("board_setting:")],
     )
     baseline_openapi = document("baseline-openapi.json")
     baseline_schemas = baseline_openapi["components"]["schemas"]
     board_fields = baseline_schemas["BoardSettings"]["properties"]
-    pinned_community = origins["community"]["git_commit"]
-    native_rows = native_gate_rows(pinned_source, lambda path: git("show", f"{pinned_community}:{path}"), board_fields)
+    native_rows = native_gate_rows(pinned_source, pinned_community_source, board_fields)
     same_ids("Pinned normalized gate contracts", (row["id"] for row in native_rows), (
         identity for identity, row in gates.items()
         if row["schema"].startswith(f"core:{NATIVE_GATE_CORE}/{NATIVE_GATE_CONTRACT_PATH}:")
@@ -897,9 +901,16 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
                 raise ValueError(f'{row["id"]} has unindexed {column}: {sorted(missing)}')
     for row in operational_rows:
         require_fields(row["id"], gates[row["id"]], row)
+        if missing := set(json.loads(row["test_reference_candidates"])) - test_lines:
+            raise ValueError(f'{row["id"]} has unindexed test references: {sorted(missing)}')
         contract = json.loads(row["baseline_contract"])
         for field, default in contract["board_settings"].items():
-            require_fields(f'{row["id"]} Board default for {field}', board_fields[field], {"default": default})
+            schema = baseline_schemas["BoardSettings"]
+            for part in field.split("."):
+                if reference := schema.get("$ref"):
+                    schema = baseline_schemas[reference.rsplit("/", 1)[-1]]
+                schema = schema["properties"][part]
+            require_fields(f'{row["id"]} Board default for {field}', schema, {"default": default})
         for schema in ("SpecUpdate", "SpecResponse"):
             fields = baseline_schemas[schema]["properties"]
             for field in contract.get("spec_overrides", ()):

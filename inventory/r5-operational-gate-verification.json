@@ -15,7 +15,8 @@
     "gate_contract:test_scenario_evidence",
     "gate_contract:test_card_scenario_limit",
     "gate_contract:bug_learning_closeout",
-    "gate_contract:guideline_semantic_transition"
+    "gate_contract:guideline_semantic_transition",
+    "gate_contract:code_attestor_admission"
   ],
   "declarations": {
     "src/okto_pulse/core/services/ambiguity_assessment.py#resolve_ambiguity_gate_configuration": {
@@ -211,6 +212,21 @@
     "src/okto_pulse/core/services/main.py#GuidelineService.preview_policy_transition": {
       "baseline_sha256": "151178fd7b994cfdd95359a4332ff4dc62e6d3d3bcf8f2b8eb494ac074f9ae3b",
       "candidate_sha256": "151178fd7b994cfdd95359a4332ff4dc62e6d3d3bcf8f2b8eb494ac074f9ae3b",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/code_traceability.py#_require_attestor_policy": {
+      "baseline_sha256": "8ef1f045fa4ba808a8b5d42ae4b92a1dae4a76b2ecdb2e4253a3b997d21eec05",
+      "candidate_sha256": "8ef1f045fa4ba808a8b5d42ae4b92a1dae4a76b2ecdb2e4253a3b997d21eec05",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/code_traceability.py#StartCodeInvestigationUseCase.execute": {
+      "baseline_sha256": "f81efbdef7f0b1a2ac9c1b6e4fd08582e150662311cacc19fb3b806062f1c5fe",
+      "candidate_sha256": "f81efbdef7f0b1a2ac9c1b6e4fd08582e150662311cacc19fb3b806062f1c5fe",
+      "comparison": "preserved_after_namespace_relocation"
+    },
+    "src/okto_pulse/core/application/use_cases/code_traceability.py#SubmitCodeInvestigationReceiptUseCase.execute": {
+      "baseline_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
+      "candidate_sha256": "ad74f0ac2d331cb1d86789185e2cc9992c9b91682c3b9482c9867151f91cde22",
       "comparison": "preserved_after_namespace_relocation"
     }
   },

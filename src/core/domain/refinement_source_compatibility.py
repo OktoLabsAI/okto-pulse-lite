@@ -182,13 +182,11 @@ def quality_audit_receipt_id(row: object) -> str | None:
 
 def _neutral_audit(subject: object, row: object, receipts: Mapping) -> bool:
     if _field(row, "action") == "quality_assessment_lifecycle":
-        return _field(row, "changes") == [
-            {
-                "field": "quality_assessment_projection",
-                "old": "review",
-                "new": "approved",
-            }
-        ]
+        changes = _field(row, "changes")
+        return any(
+            changes == [{"field": "quality_assessment_projection", "old": before, "new": after}]
+            for before, after in (("draft", "review"), ("review", "approved"))
+        )
     receipt_id = quality_audit_receipt_id(row)
     receipt = receipts.get(receipt_id)
     return bool(

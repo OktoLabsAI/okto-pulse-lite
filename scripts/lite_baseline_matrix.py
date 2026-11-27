@@ -5167,7 +5167,11 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             row["test_evidence"] += "; inventory/r5-current-decision-planning-policy-verification.json"
         if row["id"].startswith("gate_contract:") and row["setting"] in ADDENDUM_GATE_AUTHORITIES:
             row["authority"] += f'/{ADDENDUM_GATE_AUTHORITIES[row["setting"]]}'
-    rows.extend(operational_gate_rows(lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(), board_rows))
+    rows.extend(operational_gate_rows(
+        lambda path: (snapshots / "okto-pulse-core" / path).read_bytes(),
+        lambda path: (snapshots / "okto-pulse" / path).read_bytes(),
+        board_rows,
+    ))
     pinned_source = snapshots / "okto-pulse-core" / "src" / "okto_pulse"
     registry_source = (pinned_source / REGISTRY_SOURCE).read_bytes()
     _, pinned_edges = read_registry(registry_source, (pinned_source / ENUM_SOURCE).read_bytes())

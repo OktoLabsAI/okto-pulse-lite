@@ -22,8 +22,8 @@ from pulse_lite.adapters.lite_mcp_host import build_lite_mcp_host
 from pulse_lite.adapters.relational_application import CommunityRelationalApplicationAdapter
 from pulse_lite.adapters.relational_effects import register_community_relational_effects
 from pulse_lite.adapters.sqlalchemy_models import (
-    Agent, AgentBoard, Board, Card, CodeEvidenceRow, Ideation, ImplementationTargetExecutionRecordRow,
-    Refinement, RefinementSnapshot,
+    Agent, AgentBoard, Board, Card, CodeEvidenceRow, CodeInvestigationRequestRow,
+    Ideation, ImplementationTargetExecutionRecordRow, Refinement, RefinementSnapshot,
 )
 from pulse_lite.adapters.sqlalchemy_resource_gate_service import CommunitySqlAlchemyResourceGateAdapter
 from pulse_lite.adapters.sqlalchemy_semantic_guideline_assessment import CommunitySqlAlchemySemanticGuidelineAssessment
@@ -34,9 +34,11 @@ from pulse_lite.api import cards as cards_api
 from pulse_lite.api import code_traceability as api
 from pulse_lite.config import CommunitySettings
 from core.application.use_cases.base import ActorContext
+from core.application.use_cases.code_traceability import StartCodeInvestigationUseCase
 from core.domain.code_traceability import (
     CodeInvestigationSubmissionLimitExceeded,
     CodeInvestigationUnavailable,
+    CodeTraceabilityContractError,
     CodeTraceabilityPageCursor,
     CodeTraceabilityRemediation,
     CodeTraceabilitySubjectType,
@@ -46,6 +48,7 @@ from core.domain.enums import CardStatus, RefinementStatus
 from core.domain.guideline_policy import PolicyEntityType
 from core.domain.quality_canonicalization import canonical_sha256
 from core.domain.realm import RealmScope
+from core.models.code_traceability import StartCodeInvestigationInput
 from core.ports.code_traceability import (
     CodeTraceabilityRevisionConflict,
 )
@@ -494,6 +497,61 @@ async def _save_traceability_policy(client, db_factory, board_id, **policy):
     async with db_factory() as db:
         board = await db.get(Board, board_id)
         assert policy.items() <= board.settings["code_traceability"].items()
+
+
+@pytest.mark.asyncio
+async def test_saved_attestor_policy_rechecks_membership_on_investigation_replay(
+    db_factory, traceability_policy_client,
+):
+    client, board_id, agent_id, uow_factory = traceability_policy_client
+    spec_id = "spec-attestor-policy"
+    async with db_factory.begin() as db:
+        db.add(_new_spec(id=spec_id, board_id=board_id, title="Attestor policy", created_by=USER_ID))
+
+    strict = "granular_permission_and_board_allowlist"
+    await _save_traceability_policy(client, db_factory, board_id, accepted_attestor_policy=strict)
+    route = f"/boards/{board_id}/code-investigations"
+    payload = {
+        "subject_type": "spec", "subject_id": spec_id, "expected_subject_version": 1,
+        "idempotency_key": "attestor-policy-replay",
+    }
+    started = await client.post(route, json=payload)
+    assert started.status_code == 201, started.text
+    request_id = started.json()["request"]["id"]
+
+    async with db_factory.begin() as db:
+        membership = await db.scalar(select(AgentBoard).where(
+            AgentBoard.agent_id == agent_id, AgentBoard.board_id == board_id,
+        ))
+        await db.delete(membership)
+
+    command = StartCodeInvestigationInput(board_id=board_id, **payload)
+    actor = ActorContext(
+        agent_id, "mcp", actor_kind="agent", board_id=board_id,
+        realm_scope=RealmScope.local(), permissions=registered_permission_flags(),
+    )
+    use_case = StartCodeInvestigationUseCase(api._investigation_service())
+    async with uow_factory(actor=actor) as uow:
+        with pytest.raises(CodeTraceabilityContractError) as denied:
+            await use_case.execute(command, actor=actor, uow=uow)
+        assert denied.value.code == "code_investigation_attestor_mismatch"
+        assert denied.value.details == {"reason": "actor_not_in_board_allowlist"}
+
+    await _save_traceability_policy(
+        client, db_factory, board_id, accepted_attestor_policy="granular_permission",
+    )
+    async with uow_factory(actor=actor) as uow:
+        replayed = await use_case.execute(command, actor=actor, uow=uow)
+        assert replayed.request.id == request_id
+
+    outside_board = await client.post(route, json=payload)
+    assert outside_board.status_code == 404, outside_board.text
+    assert outside_board.json()["detail"]["code"] == "not_found"
+    async with db_factory() as db:
+        requests = await db.scalars(select(CodeInvestigationRequestRow.id).where(
+            CodeInvestigationRequestRow.board_id == board_id,
+        ))
+        assert requests.all() == [request_id]
 
 
 async def _capture_policy_receipt(

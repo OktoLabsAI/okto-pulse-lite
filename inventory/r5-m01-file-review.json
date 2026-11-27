@@ -312,8 +312,8 @@
       "authority": "M03/M04/M08/A1-06",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "508bd92fa08264fbdf441bf03778c6b679a67bc3",
-      "candidate_blob": "aa548ceebb2dd77565e15d0856512d97663db685",
-      "review": "Treat direct Review-to-Done as a forward Refinement move under the same source compatibility check.",
+      "candidate_blob": "8ec4c08ca3aa91e89e3cc9189bb2c95d0775f92d",
+      "review": "Preserve source compatibility on direct Review-to-Done and recognize the exact Draft-to-Review quality assessment audit introduced at Review admission. Keep the contiguous source digest checks.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
