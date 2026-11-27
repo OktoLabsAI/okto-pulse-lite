@@ -1,0 +1,176 @@
+{
+  "authority": [
+    "A02",
+    "A03",
+    "A04",
+    "A68",
+    "A92"
+  ],
+  "scope": "Module-level classes decorated with standard-library dataclasses.dataclass in the two tagged product trees. Class comparison follows the recorded Core or Lite package relocation.",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "counts": {
+    "class_declarations": 1726,
+    "unchanged_declaration": 357,
+    "unchanged_file": 1358,
+    "modified": 11
+  },
+  "added_domain_identities": 1039,
+  "previously_classified_as_generic_classes": 687,
+  "changes": {
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess": {
+      "authority": "M02/M14",
+      "justification": "Honor the caller's native permission predicate when projecting planning and validation fields.",
+      "candidate_path": "src/pulse_lite/adapters/sqlalchemy_validation_cycle.py",
+      "candidate_blob": "c6879b100eff96673eb4309fda737ab98cabda7e"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/operational_rest.py#EvaluateBugCognitiveClosureByBugIdCommand": {
+      "authority": "M02/M11/M14/R08/K17",
+      "justification": "Bind the optional native Board selector to the Bug's actual Board and accept nullable evidence before native validation.",
+      "candidate_path": "src/core/application/use_cases/operational_rest.py",
+      "candidate_blob": "98bb500d0ef98aad81bcac4d3ba7f765c93a993c"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#AdoptGuidelineRevisionCommand": {
+      "authority": "A1-13",
+      "justification": "Allow adoption to request preservation of the active legacy thresholds, with the original default for existing callers.",
+      "candidate_path": "src/core/application/use_cases/policy_governance.py",
+      "candidate_blob": "2baffbda9cc5083a2ca4c774668c3b7321d1085a"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#PreviewGuidelineImpactCommand": {
+      "authority": "A1-13",
+      "justification": "Accept omitted threshold overrides for the preview that inherits the active revision's legacy thresholds.",
+      "candidate_path": "src/core/application/use_cases/policy_governance.py",
+      "candidate_blob": "2baffbda9cc5083a2ca4c774668c3b7321d1085a"
+    },
+    "domain:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py#RemoveSpecDependencyCommand": {
+      "authority": "M02/K15/K17",
+      "justification": "Accept the edge's target Spec for Lite callers while keeping the original dependency identity accepted.",
+      "candidate_path": "src/core/application/use_cases/spec_dependencies.py",
+      "candidate_blob": "e5f14f08ff8efe5198b34961598177ccec2d6c3e"
+    },
+    "domain:core:src/okto_pulse/core/domain/quality_assessment.py#AssessmentCommitResult": {
+      "authority": "M02/R08/K15/K17",
+      "justification": "Carry the immutable assessment input digest in a replay lookup result.",
+      "candidate_path": "src/core/domain/quality_assessment.py",
+      "candidate_blob": "9d1ee73faf965e4c2c844b1c5f83e9f60b832a2a"
+    },
+    "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Freeze Guidelines scope at Refinement and Spec Review admission. Freeze native lint and Checklist at Spec Review with the same edition and version fences.",
+      "candidate_path": "src/core/domain/quality_assessment_lifecycle.py",
+      "candidate_blob": "630eeee3ad97aab32a695f3861ca81e544d2f3ec"
+    },
+    "domain:core:src/okto_pulse/core/domain/spec_evaluation.py#SpecDecompositionVerdict": {
+      "authority": "M02/M08/A1-06",
+      "justification": "Publish stable codes for the existing rejection, missing approval and insufficient score conditions.",
+      "candidate_path": "src/core/domain/spec_evaluation.py",
+      "candidate_blob": "2d9e508ca54a98803cca60fdf6be4e3accfb1a01"
+    },
+    "domain:core:src/okto_pulse/core/domain/validation_cycle.py#RequirementLintPreflight": {
+      "authority": "M03/M08/R01/A1-06",
+      "justification": "Admit Requirement Lint preflight in Review while preserving the ruleset, edition and digest constraints.",
+      "candidate_path": "src/core/domain/validation_cycle.py",
+      "candidate_blob": "e48becd1092fa594411d7d73b897ca99543f254f"
+    },
+    "domain:core:src/okto_pulse/core/services/architecture.py#ArchitecturePropagationEligibilityPolicy": {
+      "authority": "A1-10",
+      "justification": "Run the existing critique outside the event loop during propagation revalidation.",
+      "candidate_path": "src/core/services/architecture.py",
+      "candidate_blob": "90286248f8de0cac5a6416715f290200a0e9ed80"
+    },
+    "domain:core:src/okto_pulse/core/services/board_governance.py#BoardGovernanceSettings": {
+      "authority": "M01/M03/R02",
+      "justification": "Share the previously declared settings record with the application layer, retain the service import and resolve repeat Q&A authorship.",
+      "candidate_path": "src/core/application/board_policy.py",
+      "candidate_blob": "ef6311bee1276e0deaa6b72031b48ae957e424e5"
+    }
+  },
+  "regression_source_commit": "8e0414b5680f076c1a0dc3d3fd7f4c81597bee4b",
+  "regressions": {
+    "core": {
+      "passed": 172,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/core.xml",
+        "sha256": "0d1db1fc588b2863d0878c539c9666b34468006996cb3a80c390bbaccf8a0c8f"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/core.log",
+        "sha256": "83d1c78001cb57a144681a34b45fb96432ee68c36be8291fe7e527730e5ba309"
+      },
+      "files": [
+        "upstream/core/tests/test_architecture_propagation_eligibility.py",
+        "upstream/core/tests/test_board_governance_settings.py",
+        "upstream/core/tests/test_cognitive_policy_preservation.py",
+        "upstream/core/tests/test_skb_b08_guideline_impact.py",
+        "upstream/core/tests/test_quality_assessment_lifecycle.py",
+        "upstream/core/tests/test_quality_assessment_service.py",
+        "upstream/core/tests/test_validation_cycle_contract.py"
+      ]
+    },
+    "community": {
+      "passed": 205,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/community.xml",
+        "sha256": "e225d22652beaec73f09e41a44f517bf4b6df8590a84a7361e993d765b492085"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/community.log",
+        "sha256": "828766e69adcd559e97df91847c966c4a0480c97578eb3c7a929d3fa49a941ba"
+      },
+      "files": [
+        "tests/test_bug_cognitive_context_adapter.py",
+        "tests/test_skb_b08_guideline_impact_persistence.py",
+        "tests/test_skm_spec_dependency_rest.py",
+        "tests/test_skb3_semantic_policy_governance_rest.py",
+        "tests/test_validation_cycle_routes_authorization.py",
+        "tests/test_sqlalchemy_validation_cycle.py",
+        "tests/test_spec_planning_lint_parity.py",
+        "tests/test_spec_admission_missing_checklist.py"
+      ]
+    }
+  },
+  "census_negative_checks": {
+    "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/census-negative.log",
+    "sha256": "325563677e994fad0456bb5a1390b3867a7ed71b9795d83b49ff9b33d3907cd8"
+  },
+  "installed": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "5eafcf83faf09fdbbcc8e5af831d2e54ff08a2c38d2129d4ef1fcbd96a9a85e6",
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/startup-focus-6ca8f1a1/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "wheel_source_commit": "ff8b62c015f23940f90a02d807df23c010939840",
+    "observed": {
+      "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+      "legacy_board_import_retained": true,
+      "board_fields": [
+        "allow_agent_self_answering",
+        "require_full_context_for_critical_actions",
+        "settings"
+      ],
+      "board_policy": {
+        "repeat_authorship": true,
+        "require_full_context": false
+      },
+      "native_command_defaults": {
+        "target_spec_id": null,
+        "expected_board_id": null,
+        "preserve_metric_overrides": false
+      }
+    },
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/installed.json",
+      "sha256": "56446d18cb760a24f0b1b2de424d7b2629c4f28f16a64bdcad82856f36c104c1"
+    },
+    "script": {
+      "path": "D:/tmp/r5qa-5ff971bc/dataclass-census-8e0414b5/installed.py",
+      "sha256": "02d0bad81324a407d5b7adafd6804e494daeb8ad824cc9f616b8977d3f7b08ed"
+    }
+  }
+}

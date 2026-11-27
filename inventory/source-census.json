@@ -1,15 +1,15 @@
 {
   "counts": {
     "architecture": 1234,
-    "domain": 3034,
+    "domain": 4073,
     "files": 5338,
     "frontend_test_files": 330,
     "gate_candidates": 1166,
     "resource_candidates": 407,
     "test_baseline": 14763
   },
-  "total": 26272,
+  "total": 27311,
   "dispositions": {
-    "KEEP": 26272
+    "KEEP": 27311
   }
 }

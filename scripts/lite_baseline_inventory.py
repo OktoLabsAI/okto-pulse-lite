@@ -178,6 +178,25 @@ def pydantic_inventory_fields(node: ModelDeclaration) -> dict:
             "fields": json.dumps({"expression": expression(node.value)})}
 
 
+def dataclass_declarations(module: ast.Module) -> list[ast.ClassDef]:
+    decorators = set()
+    for node in module.body:
+        if isinstance(node, ast.Import):
+            decorators.update(f"{name.asname or name.name}.dataclass" for name in node.names if name.name == "dataclasses")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "dataclasses":
+            decorators.update(name.asname or name.name for name in node.names if name.name == "dataclass")
+    return [
+        node for node in module.body if isinstance(node, ast.ClassDef)
+        and any(expression(decorator.func if isinstance(decorator, ast.Call) else decorator) in decorators
+                for decorator in node.decorator_list)
+    ]
+
+
+def dataclass_inventory_fields(node: ast.ClassDef) -> dict:
+    return {"kind": "dataclass", "bases": json.dumps([expression(base) for base in node.bases]),
+            "fields": class_fields(node), "storage_table": ""}
+
+
 def python_inventory(
     inventory: Inventory, repo: str, path: str, source: str, models: dict[str, ModelDeclaration] | None = None,
 ) -> None:
@@ -186,6 +205,7 @@ def python_inventory(
     is_tests = parts[0] == "tests"
     is_product = parts[0] == "src"
     enums = enum_declarations(module) if is_product and "enum" in source else {}
+    dataclasses = set(dataclass_declarations(module)) if is_product and "dataclass" in source else set()
     if models is None:
         models = {}
     if is_product:
@@ -220,6 +240,8 @@ def python_inventory(
                 inventory.add("domain", repo, path, name, line=node.lineno, **enum_inventory_fields(node))
             elif node.name in models and models[node.name].lineno == node.lineno:
                 inventory.add("domain", repo, path, name, line=node.lineno, **pydantic_inventory_fields(node))
+            elif node in dataclasses:
+                inventory.add("domain", repo, path, name, line=node.lineno, **dataclass_inventory_fields(node))
             elif table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
                 inventory.add(
                     "domain", repo, path, name, line=node.lineno,

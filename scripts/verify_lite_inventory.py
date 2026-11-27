@@ -30,7 +30,8 @@ from index_retained_pytest_results import (
     SUMMARY_FILE,
 )
 from lite_baseline_inventory import (
-    BASELINES, ROOT, enum_declarations, enum_inventory_fields, git, pydantic_inventory_fields, tree_files, write_json,
+    BASELINES, ROOT, dataclass_declarations, dataclass_inventory_fields, enum_declarations, enum_inventory_fields,
+    git, pydantic_inventory_fields, tree_files, write_json,
 )
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
@@ -95,6 +96,7 @@ ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
+DATACLASS_DOMAIN_EVIDENCE = INVENTORY / "r5-dataclass-domain-verification.json"
 WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
@@ -1147,6 +1149,82 @@ def verify_domain_enums(domain: dict, matrix: dict) -> dict:
             "factory_declarations": sum(row["kind"] == "enum_factory" for row in expected.values()), **observed}
 
 
+def verify_domain_dataclasses(root: Path, domain: dict, files: dict, matrix: dict) -> tuple[dict, dict]:
+    indexed = {identity: row for identity, row in domain.items() if row["kind"] == "dataclass"}
+    product_files = [row for row in files.values() if row["path"].startswith("src/") and row["path"].endswith(".py")]
+    blobs = read_blobs({row["git_blob"] for row in product_files})
+    expected = {}
+    for row in product_files:
+        path, edition = row["path"], row["repository"]
+        raw = blobs[row["git_blob"]]
+        if b"dataclass" not in raw:
+            continue
+        for node in dataclass_declarations(ast.parse(raw, filename=path)):
+            identity = f"domain:{edition}:{path}#{node.name}"
+            if identity in expected:
+                raise ValueError(f"Duplicate pinned dataclass declaration: {identity}")
+            expected[identity] = {"path": path, "repository": edition, "symbol": node.name,
+                                  "line": str(node.lineno), **dataclass_inventory_fields(node)}
+    same_ids("Pinned dataclass declarations", expected, indexed)
+    source_proofs = indexed_csv(root, Path(SOURCE_PROOFS))
+    declaration_proofs = indexed_csv(root, Path(DECLARATION_RESULTS))
+    changes = {}
+    counts = Counter()
+    for identity, row in expected.items():
+        require_fields(identity, indexed[identity], row)
+        file = f"files:{row['repository']}:{row['path']}"
+        if file in source_proofs:
+            counts["unchanged_file"] += 1
+            continue
+        comparison = declaration_proofs[identity]
+        if comparison["observed"] == "unchanged_declaration":
+            counts["unchanged_declaration"] += 1
+            continue
+        decision = matrix[identity]
+        if (comparison["observed"] != "changed_declaration" or decision["disposition"] != "MODIFY"
+                or decision["authority"] == "DEFAULT KEEP"):
+            raise ValueError(f"Unapproved dataclass declaration difference: {identity}")
+        changes[identity] = {"authority": decision["authority"], "justification": decision["justification"],
+                             "candidate_path": comparison["candidate_path"], "candidate_blob": comparison["candidate_blob"]}
+        counts["modified"] += 1
+    return {"class_declarations": len(expected), **counts}, dict(sorted(changes.items()))
+
+
+def verify_dataclass_replay(root: Path, snapshots: dict, matrix: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+    counts, changes = verify_domain_dataclasses(root, snapshots["domain"], snapshots["files"], matrix)
+    report = json.loads((root / DATACLASS_DOMAIN_EVIDENCE).read_bytes())
+    require_fields("Dataclass verification", report, {
+        "counts": counts, "changes": changes, "tags": {edition: baseline[1] for edition, baseline in BASELINES.items()},
+    })
+    same_ids("Dataclass change evidence links", changes, {
+        identity for identity, entry in entries.items() if DATACLASS_DOMAIN_EVIDENCE.as_posix() in entry["evidence"]
+    })
+    tests = report["regressions"]
+    same_ids("Dataclass verification suites", BASELINES, tests)
+    installed = report["installed"]
+    require_fields("Installed dataclass probe", installed["observed"], {
+        "wheel_sha256": installed["wheel"]["wheel_sha256"],
+        "legacy_board_import_retained": True,
+        "board_fields": ["allow_agent_self_answering", "require_full_context_for_critical_actions", "settings"],
+        "board_policy": {"repeat_authorship": True, "require_full_context": False},
+        "native_command_defaults": {"target_spec_id": None, "expected_board_id": None, "preserve_metric_overrides": False},
+    })
+    if verify_artifacts:
+        verify_file(root, report["census_negative_checks"])
+        for edition, result in tests.items():
+            observed = observe_junit(verify_file(root, result["junit"]))
+            if Counter(outcome for values in observed.values() for outcome in values) != {"passed": result["passed"]}:
+                raise ValueError(f"Dataclass regression observations differ for {edition}")
+            verify_file(root, result["log"])
+        wheel = installed["wheel"]
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        verify_file(root, installed["script"])
+        observed = json.loads(verify_file(root, installed["report"]).read_bytes())
+        if observed != installed["observed"]:
+            raise ValueError("Installed dataclass observations differ from the replay")
+    return {**counts, "regression_cases": sum(result["passed"] for result in tests.values())}
+
+
 def verify_domain_pydantic(domain: dict, matrix: dict) -> tuple[dict, dict]:
     indexed = {identity: row for identity, row in domain.items() if row["kind"].startswith("pydantic_")}
     baseline_paths = {
@@ -1555,6 +1633,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
+    dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
 
@@ -1587,6 +1666,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **relational_domain,
             "domain_enums": domain_enums,
             "domain_pydantic": pydantic_domain,
+            "domain_dataclasses": dataclass_domain,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),

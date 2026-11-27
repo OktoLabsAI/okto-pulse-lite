@@ -32,6 +32,7 @@ DECLARATION_OUTCOMES = {
 }
 DECLARATION_DESTINATIONS = {
     "domain:core:src/okto_pulse/core/services/story_permissions.py#status_value": "src/core/domain/story_permissions.py",
+    "domain:core:src/okto_pulse/core/services/board_governance.py#BoardGovernanceSettings": "src/core/application/board_policy.py",
     **dict.fromkeys((
         "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_build_cognitive_readiness_service",
         "gate_candidates:core:src/okto_pulse/core/mcp/server.py#_gate_content_section_metadata",

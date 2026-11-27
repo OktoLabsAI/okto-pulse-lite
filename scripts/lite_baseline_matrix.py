@@ -5498,6 +5498,24 @@ REVIEWED_SURFACE_DELTAS = {
     "gate_candidates:core:src/okto_pulse/core/services/architecture.py#ArchitectureDesignRepository._diagrams_for_validation": (
         "A1-10", "Keep the structured topology loader for legacy diagrams and use the separate Mermaid text contract.",
     ),
+    "domain:core:src/okto_pulse/core/services/architecture.py#ArchitecturePropagationEligibilityPolicy": (
+        "A1-10", "Run the existing critique outside the event loop during propagation revalidation.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/operational_rest.py#EvaluateBugCognitiveClosureByBugIdCommand": (
+        KG_BUG_COGNITIVE_DELTA[0], KG_BUG_COGNITIVE_DELTA[1],
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#PreviewGuidelineImpactCommand": (
+        "A1-13", "Accept omitted threshold overrides for the preview that inherits the active revision's legacy thresholds.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#AdoptGuidelineRevisionCommand": (
+        "A1-13", "Allow adoption to request preservation of the active legacy thresholds, with the original default for existing callers.",
+    ),
+    "domain:core:src/okto_pulse/core/application/use_cases/spec_dependencies.py#RemoveSpecDependencyCommand": (
+        "M02/K15/K17", "Accept the edge's target Spec for Lite callers while keeping the original dependency identity accepted.",
+    ),
+    "domain:core:src/okto_pulse/core/services/board_governance.py#BoardGovernanceSettings": (
+        "M01/M03/R02", "Share the previously declared settings record with the application layer, retain the service import and resolve repeat Q&A authorship.",
+    ),
     **dict.fromkeys((
         "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate",
         "domain:core:src/okto_pulse/core/application/boundary/lifecycle_fallback_gate.py#LifecycleFallbackGate.run",
@@ -5664,6 +5682,9 @@ REVIEWED_SURFACE_DELTAS = {
         "M01/M02", "Reuse the same persisted check projection in the authorized REST and Lite context reads.",
     ),
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess.has": (
+        "M02/M14", "Honor the caller's native permission predicate when projecting planning and validation fields.",
+    ),
+    "domain:community:src/okto_pulse/community/adapters/sqlalchemy_validation_cycle.py#_ValidationCycleAccess": (
         "M02/M14", "Honor the caller's native permission predicate when projecting planning and validation fields.",
     ),
     "domain:core:src/okto_pulse/core/services/story_permissions.py#status_value": (

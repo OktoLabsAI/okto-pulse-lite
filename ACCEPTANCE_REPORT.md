@@ -6712,3 +6712,18 @@ kept the Refinement in Review at the same version. The control Board
 kept its settings. This adds one persisted gate setting to the A16
 evidence.
 [Refinement policy replay](inventory/r5-board-traceability-mode-verification.json).
+
+### Pinned standard-library dataclasses
+
+The two tags declare 1,726 module-level dataclasses. The domain
+inventory adds 1,039 entries and identifies 687 existing entries as
+dataclasses. Whole-file comparisons cover 1,358 unchanged declarations.
+Another 357 match after package relocation, and the remaining 11 match
+approved changes in the matrix. The inventory now covers 32,096 entries.
+
+The installed wheel retained the original Board governance import, the
+three fields of its settings record and the defaults used by existing
+native command callers. The focused suites passed 172 Core and 205
+Community cases. This completes the dataclass comparison within A02.
+The remaining domain, gate and rendered UI inventory checks stay open.
+[Dataclass source, runtime and regression evidence](inventory/r5-dataclass-domain-verification.json).

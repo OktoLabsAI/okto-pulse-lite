@@ -96,6 +96,13 @@ and imports across both tagged sources and records each declaration
 under its stable domain ID.
 [Source and installed OpenAPI comparison](inventory/r5-pydantic-domain-verification.json).
 
+The pinned Python sources also declare 1,726 module-level standard-library
+dataclasses. The inventory adds 1,039 distinct domain IDs and identifies
+687 previously listed classes as dataclasses. The replay checks whole
+files or exact declarations after package relocation and records the
+11 changes against their matrix entries.
+[Dataclass comparison](inventory/r5-dataclass-domain-verification.json).
+
 The native graph contract records the ordered node and relationship names,
 directed endpoint pairs, schema metadata and typed query vocabulary from
 the pinned Core. The installed replay preserves each definition and the

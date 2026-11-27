@@ -1,12 +1,12 @@
 {
-  "matrix_sha256": "cd774de78803cffc5f426520f904e43c012f4a9341fad0b747c4e01cac85fc35",
+  "matrix_sha256": "4ce5197b1e167cb602abf1cafb09d41e13f87a9a2d2b4c5434596b3ff4e8c1bb",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
   },
   "source_inventory_counts": {
     "architecture": 1234,
-    "domain": 3034,
+    "domain": 4073,
     "files": 5338,
     "frontend_test_files": 330,
     "gate_candidates": 1166,
@@ -100,23 +100,30 @@
       "modify": 16,
       "remove": 1
     },
+    "domain_dataclasses": {
+      "class_declarations": 1726,
+      "unchanged_declaration": 357,
+      "unchanged_file": 1358,
+      "modified": 11,
+      "regression_cases": 377
+    },
     "addendum_rows": 15,
     "lite_additions": 114
   },
-  "matrix_rows": 31057,
+  "matrix_rows": 32096,
   "change_matrix_replay": {
-    "classifications_verified": 31057,
+    "classifications_verified": 32096,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 26462,
-    "MODIFY": 4591,
+    "KEEP": 27494,
+    "MODIFY": 4598,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
-    "KEEP": 26462,
-    "MODIFY": 4591,
+    "KEEP": 27494,
+    "MODIFY": 4598,
     "REMOVE": 4
   },
   "pinned_source_results": {
@@ -126,7 +133,7 @@
     },
     "linked_surfaces_by_inventory": {
       "architecture": 1035,
-      "domain": 1956,
+      "domain": 2735,
       "files": 4530,
       "gate_candidates": 687,
       "resource_candidates": 316,
@@ -135,11 +142,11 @@
   },
   "pinned_declaration_results": {
     "outcomes": {
-      "unchanged_declaration": 1453,
-      "changed_declaration": 100,
+      "unchanged_declaration": 1706,
+      "changed_declaration": 107,
       "missing_declaration": 4
     },
-    "linked_declarations": 1453,
+    "linked_declarations": 1706,
     "keep_deltas_requiring_semantic_review": 0
   },
   "pinned_ui_declaration_sources": {
@@ -159,7 +166,7 @@
     "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 319,
+  "distinct_evidence_paths": 320,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
