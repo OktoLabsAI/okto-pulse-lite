@@ -5595,3 +5595,11 @@ The resolver is byte-identical to the pinned Core source. Fifteen Core,
 six Community and 152 frontend cases passed. The source audit reviewed
 all 5,338 pinned files with zero unresolved KEEP or distribution moves.
 [Threshold and inheritance evidence](inventory/r5-task-validation-thresholds-verification.json).
+
+A second installed replay prepared an in-progress Spec on a copy of the
+disposable fixture. Both linked Tasks started through REST. With Task
+Validation required, completion returned HTTP 409 and identified the missing
+scenario. Disabling the Board switch allowed the same request to finish the
+first Task. Restoring the switch returned the same blocker for the second
+Task, which stayed in progress. The disposable source database hash matched
+before and after the copy. A16 remains partial for the wider gate inventory.

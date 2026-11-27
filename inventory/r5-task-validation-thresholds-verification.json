@@ -216,6 +216,39 @@
           "sha256": "8a1315fdfe64331a024c0d75c71b8670a6d7c739086804cab61179ef21e86a80"
         }
       }
+    },
+    "effective_completion_gate": {
+      "scope": "Native Task start and completion on linked Cards. The original test fixture was opened read-only and copied. Only the parent Spec state was prepared as in-progress on the clone; all subsequent actions used REST.",
+      "runner": {
+        "path": "scripts/verify_lite_task_validation_completion.py",
+        "sha256": "9ea82440541cb52997e67f5da6d02ae08c9b0e1a009a984076b3ce395c221635"
+      },
+      "report": {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/linked-completion-v3.json",
+        "sha256": "075c95b522f1b6e31c6f5a1cd43f81c17403427a3eb6c9af04f8c20078a734a2"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/linked-completion-v3.log",
+        "sha256": "f76e280fcad8693bfaf61286fc37e653690639d75c7280de03522b9f79aa275a"
+      },
+      "server_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/linked-completion-v3-home/serve-1.log",
+        "sha256": "fd57d1f594dad3cb55a12e033c6fb2e6bebcd066f6d928db3d4f8f99fc4ca6d0"
+      },
+      "disposable_source_unchanged": true,
+      "source_sha256": "86a6ee518760613fc08d88a42e718cb94986cc312dc6de1eb5c1f09107e0adcd",
+      "required": {
+        "status": 409,
+        "blocking_kind": "card_without_scenarios"
+      },
+      "disabled": {
+        "status": 200,
+        "persisted_card_status": "done"
+      },
+      "required_restored": {
+        "status": 409,
+        "blocking_kind": "card_without_scenarios"
+      }
     }
   }
 }
