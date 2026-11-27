@@ -560,6 +560,12 @@ propagates eligible resources, verifies the current Spec version and
 uses the native scenario and mockup collection fences. The saved Spec,
 validation summary and replay receipt share the write transaction.
 
+Spec creation and bulk updates return HTTP 409 with
+`test_scenario_identity_conflict` when a test scenario ID is duplicated
+within a Board. `pulse_spec_save` returns a non-retryable `CONFLICT` with
+the same reason. A corrected MCP submission can reuse its request ID.
+[Installed scenario identity verification](../inventory/r5-spec-scenario-identity-conflict-verification.json).
+
 `pulse_card_save` uses native Card authoring, traceability links and
 optional Knowledge selection. It can replace a Card's prerequisites in
 the same transaction as its content. A `precedes` edge between Cards

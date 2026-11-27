@@ -2,8 +2,8 @@
   "total_inventory": 30616,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26072,
-    "MODIFY": 4541,
+    "KEEP": 26070,
+    "MODIFY": 4543,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2162,11 +2162,12 @@
       ]
     },
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-legacy-scenario-fence-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status": {
@@ -2564,10 +2565,11 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-classifications": {
@@ -5644,7 +5646,8 @@
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
         "inventory/r5-scenario-and-bug-repair-transport-parity.json",
-        "inventory/r5-structured-spec-assessment-field-parity.json"
+        "inventory/r5-structured-spec-assessment-field-parity.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/stories.py": {
@@ -7670,7 +7673,7 @@
     "architecture:core:src/okto_pulse/core/domain/test_scenarios.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/domain/validation_cycle.py": {
@@ -39645,7 +39648,8 @@
       "evidence": [
         "inventory/r5-spec-dependency-rest.json",
         "inventory/r5-scenario-and-bug-repair-transport-parity.json",
-        "inventory/r5-structured-spec-assessment-field-parity.json"
+        "inventory/r5-structured-spec-assessment-field-parity.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/stories.py": {
@@ -50051,7 +50055,7 @@
     "files:core:src/okto_pulse/core/domain/test_scenarios.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/domain/validation_cycle.py": {
@@ -53526,7 +53530,8 @@
         "inventory/r5-topic-discussion-transport-parity.json",
         "inventory/r5-legacy-scenario-fence-verification.json",
         "inventory/r5-lite-critical-context-denial-verification.json",
-        "inventory/r5-board-gate-explanations-verification.json"
+        "inventory/r5-board-gate-explanations-verification.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -61503,7 +61508,8 @@
     "files:lite:src/pulse_lite/inbound/lite_mcp_specs.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_task_links.py": {
@@ -61606,7 +61612,8 @@
     "files:lite:tests/test_lite_mcp_specs.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-delivery-and-board-qualification.json"
+        "inventory/r5-delivery-and-board-qualification.json",
+        "inventory/r5-spec-scenario-identity-conflict-verification.json"
       ]
     },
     "files:lite:tests/test_lite_task_link_transport.py": {

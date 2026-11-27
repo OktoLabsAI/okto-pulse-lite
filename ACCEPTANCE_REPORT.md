@@ -1757,6 +1757,20 @@ one successful MCP transition receipt. All 129 focused tests passed.
 A16 remains partial across the other gates.
 [Installed Spec-start dependency replay](inventory/r5-installed-spec-dependency-gate-verification.json).
 
+The installed wheel returned HTTP 409 with `test_scenario_identity_conflict`
+when a Spec creation repeated an ID in the submitted list, another Spec in
+the same Board already owned the ID, or a bulk update attempted to claim that
+ID. `pulse_spec_save` returned a non-retryable `CONFLICT` with the same
+reason in all three cases. Creation accepted the same ID on another Board.
+
+A corrected MCP submission reused the rejected request ID, and an exact retry
+replayed its response. After restart, a read-only SQLite check found two
+Specs on the first Board, one on the second and one committed MCP receipt.
+All 41 focused tests passed across separate Core and Lite runs. Two Core
+status tests lost their configured authentication provider in the mixed run
+and passed in isolation on both wheels.
+[Installed scenario identity verification](inventory/r5-spec-scenario-identity-conflict-verification.json).
+
 Board-assigned agents can read Card prerequisites, dependents and advance
 readiness together through the native projection. The installed wheel
 verified Board assignment, blocker titles, inaccessible subjects and the two
