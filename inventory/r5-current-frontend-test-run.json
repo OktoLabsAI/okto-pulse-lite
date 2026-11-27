@@ -1,0 +1,38 @@
+{
+  "scope": "Current frontend with Vitest results bound by exact source and lockfile equality.",
+  "product_commit": "a60aaba3b0d814ef6c83e8327e25797d24a7619b",
+  "frontend_tree": "4970cec0d596a100fe3fa7be89e7b0867ba79ca9",
+  "unit_tests": {
+    "full": {
+      "files": 308,
+      "counts": {
+        "passed": 3155
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.xml",
+        "sha256": "52e017540be246c7fdf692c38d4d022961debeae4c0c4bafcf23bbed061fa2bf"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.log",
+        "sha256": "902a55d8816ba42dcf09e6a1d561e8ec655f7a26f87a9f43779a48e42c58cc15"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/architecture-keyboard-3e92a2a0/vitest.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "reused_from": "inventory/r5-architecture-keyboard-verification.json",
+      "changes_outside_vitest": [
+        "frontend/tests/canvas/architecture-keyboard.spec.ts",
+        "frontend/tests/canvas/architecture-margins.spec.ts",
+        "frontend/tests/fixtures/architecture-canvas.tsx"
+      ]
+    }
+  },
+  "installed_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/ambiguity-guide-0592fb4c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43f7490c7513725b5c629d565141e88e10dea37eb61014d9919af8f3989eb8c7"
+  },
+  "embedded_bundle_equivalence": {
+    "embedded_frontend_git_tree": "a602d540d668b6aabf332c0c4b8fe1aeead80c53"
+  }
+}
