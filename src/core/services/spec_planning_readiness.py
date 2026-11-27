@@ -182,9 +182,14 @@ async def read_spec_planning_readiness(
             next_action=None if verdict.allowed else action("spec.evaluations.submit", "submit_spec_evaluation"),
         )
 
+    decomposition_disabled_reason = None
+    if settings.get("auto_validate", False):
+        decomposition_disabled_reason = "decomposition_disabled_by_board_policy"
+    elif getattr(spec, "skip_qualitative_validation", False):
+        decomposition_disabled_reason = "decomposition_disabled_by_spec_exception"
     await observe("decomposition", "spec.evaluations.read", decomposition_result,
-                  enabled=not settings.get("auto_validate", False) and not getattr(spec, "skip_qualitative_validation", False),
-                  interpret=interpret_decomposition)
+                  enabled=decomposition_disabled_reason is None,
+                  interpret=interpret_decomposition, disabled_reason=decomposition_disabled_reason)
     await observe("requirement_lint", "spec.quality.read",
                   lambda: specs.require_planning_lint(spec), enabled=quality_enabled,
                   disabled_reason=quality_disabled_reason,

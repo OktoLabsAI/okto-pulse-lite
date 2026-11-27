@@ -219,7 +219,9 @@ GATE_TEST_EVIDENCE = {
     ),
     "gate_contract:spec_checklist": CHECKLIST_BOARD_EVIDENCE,
     "gate_contract:spec_dependencies": "inventory/r5-spec-dependency-rest.json",
-    "gate_contract:spec_qualitative_evaluation": NATIVE_GATE_OUTCOMES_EVIDENCE,
+    "gate_contract:spec_qualitative_evaluation": (
+        f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; inventory/r5-decomposition-policy-origin-verification.json"
+    ),
     "gate_contract:state_transition": (
         f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}; {SDLC_TRANSITION_CENSUS}"
     ),
@@ -2817,14 +2819,16 @@ REFINEMENT_AMBIGUITY_DOCS = {
 
 SPEC_RESOURCE_STATUS_DELTA = (
     "M08/K06/A16/A1-06",
-    "Distinguish checks disabled by Board policy from native inapplicability in Spec planning diagnostics.",
+    "Distinguish checks disabled by Board policy from native inapplicability in Spec planning diagnostics. "
+    "Explain whether a Board policy or a Spec exception disables Task decomposition.",
 )
 SPEC_PLANNING_READINESS_DELTA = (
     "M01/M08/K06/A16/A1-06",
     "Show Off and its policy source for planning coverage checks, including the Board-wide Task requirement-link override. "
     "Report the native Architecture N/A mark independently from disabled policy. "
     "Preserve native predicates, per-Task exceptions and Code Evidence integrity checks. "
-    "Count Spec coverage exceptions only when they determine an effective gate result.",
+    "Count Spec coverage exceptions only when they determine an effective gate result. "
+    "Report the effective Board or Spec origin when Task decomposition is Off.",
 )
 LINK_GUIDANCE_DELTA = "Point retained Card and Spec diagnostics to the Lite Task link and Card update tools."
 
@@ -4212,7 +4216,12 @@ FILE_DELTAS = {
     ("community", "tests/test_skb_b13_policy_governance_rest.py"): ("A1-13", "Verify metric authoring restrictions and preservation of metric fields in impact and export responses."),
     ("community", "tests/test_skb3_semantic_policy_governance_rest.py"): ("A1-13", "Verify preview rejects threshold maps and historical metric codes retain the native alphabet."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
-    ("core", "src/okto_pulse/core/services/board_governance.py"): ("M03/R02", "Allow repeat Q&A authorship while preserving stored settings."),
+    ("core", "src/okto_pulse/core/services/board_governance.py"): (
+        "M03/R02/K06/A16", "Allow repeat Q&A authorship and preserve the stored cognitive and decomposition policies across typed settings edits.",
+    ),
+    ("core", "tests/test_cognitive_policy_preservation.py"): (
+        "K06/A16", "Verify that typed edits preserve existing legacy decomposition policy without authorizing a new patch field.",
+    ),
     ("core", "src/okto_pulse/core/models/schemas.py"): ("M03/M08/R01/R02/A1-06", "Use Lite reviewer and Q&A defaults and decode legacy values. Report the actual Spec status after assessment in Review."),
     ("core", "src/okto_pulse/core/domain/sdlc_registry.py"): ("M03/M04/R01/A1-06", "Allow direct Ideation evaluation and governed Spec validation and start from Review."),
     ("core", "src/okto_pulse/core/domain/permissions.py"): ("M03/M04/R01/A1-06", "Introduce separately versioned Ideation and Spec lifecycle permissions while translating existing validator grants."),
@@ -5400,7 +5409,8 @@ REVIEWED_SURFACE_DELTAS = {
     )),
     "files:core:tests/test_spec_planning_readiness.py": (
         "M03/M08/R01/K06/A16/A1-06",
-        "Check readiness, coverage policy explanations and retained Code Evidence integrity. Verify that clearing the Board-wide Task-link override restores the native blocker.",
+        "Check readiness, effective decomposition exceptions, coverage policy explanations and retained Code Evidence integrity. "
+        "Verify that clearing the Board-wide Task-link override restores the native blocker.",
     ),
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": (
         "K06/A16/A1-06", "Verify the projected policy reason only after the native Code Evidence projection passes integrity checks.",

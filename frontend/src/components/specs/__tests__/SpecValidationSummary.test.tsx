@@ -52,6 +52,10 @@ describe('Canonical validation result', () => {
 
 describe('Planning readiness explanations', () => {
   it.each([
+    ['Task decomposition', 'decomposition', 'off', true, 'off', 'decomposition_disabled_by_board_policy',
+      'Off', 'Board policy does not require a Task decomposition review.'],
+    ['Task decomposition', 'decomposition', 'off', true, 'off', 'decomposition_disabled_by_spec_exception',
+      'Off', 'A recorded exception skips Task decomposition review for this Spec.'],
     ['Architecture', 'architecture', 'off', true, 'off', 'architecture_not_required_by_board_policy',
       'Off', 'Board policy does not require Architecture for Spec validation.'],
     ['Architecture', 'architecture', 'blocking', false, 'not_applicable', 'architecture_marked_not_applicable',

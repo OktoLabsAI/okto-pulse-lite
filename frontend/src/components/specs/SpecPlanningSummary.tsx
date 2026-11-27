@@ -14,6 +14,8 @@ const labels: Record<string, string> = {
 };
 const humanize = (value: string) => value.replace(/_/g, ' ');
 const reasonDescriptions = new Map([
+  ['decomposition_disabled_by_board_policy', 'Board policy does not require a Task decomposition review.'],
+  ['decomposition_disabled_by_spec_exception', 'A recorded exception skips Task decomposition review for this Spec.'],
   ['architecture_not_required_by_board_policy', 'Board policy does not require Architecture for Spec validation.'],
   ['architecture_marked_not_applicable', 'Architecture was marked not applicable on this Spec.'],
   ['resource_task_coverage_disabled_by_board_policy', 'The Board has disabled resource task coverage.'],

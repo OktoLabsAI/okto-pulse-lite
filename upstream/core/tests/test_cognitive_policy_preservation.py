@@ -36,6 +36,16 @@ def test_unsupported_patch_does_not_author_policy(attempt):
     assert "cognitive_readiness_policy" not in BoardSettings.model_fields
 
 
+@pytest.mark.parametrize("policy", [True, False])
+def test_board_patch_preserves_the_existing_decomposition_policy(policy):
+    patch = {"auto_validate": not policy, "max_scenarios_per_card": 4}
+    merged = BoardGovernanceService.merge_settings_patch({"auto_validate": policy}, patch)
+    assert merged["max_scenarios_per_card"] == 4
+    assert merged["auto_validate"] is policy
+    assert "auto_validate" not in BoardGovernanceService.merge_settings_patch({}, patch)
+    assert "auto_validate" not in BoardSettings.model_fields
+
+
 @pytest.mark.asyncio
 async def test_board_service_roundtrip_keeps_existing_blocking_policy(db_factory):
     from sqlalchemy_test_models import Board

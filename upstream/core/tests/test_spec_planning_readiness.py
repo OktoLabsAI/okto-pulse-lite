@@ -192,6 +192,28 @@ async def test_disabled_quality_and_decomposition_do_not_require_read_permission
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("board_bypass,spec_exception,reason", [
+    (True, False, "decomposition_disabled_by_board_policy"),
+    (False, True, "decomposition_disabled_by_spec_exception"),
+    (True, True, "decomposition_disabled_by_board_policy"),
+])
+async def test_decomposition_off_reports_the_effective_source(board_bypass, spec_exception, reason):
+    inputs = rig()
+    inputs["board"].settings = {"auto_validate": board_bypass}
+    inputs["spec"].skip_qualitative_validation = spec_exception
+    inputs["can_read"] = lambda permission: permission != "spec.evaluations.read"
+    result = await read_spec_planning_readiness(**inputs)
+    component = by_key(result)["decomposition"]
+    assert (component.state, component.mode, component.native_result) == ("ready", "off", "off")
+    assert component.reason_codes == (reason,)
+    assert component.result_ids == () and component.next_action is None
+    assert count_effective_planning_exceptions(
+        spec=inputs["spec"], board=inputs["board"], planning=result,
+        policy_counts=None, can_read_waivers=False,
+    ) == (0 if board_bypass else 1)
+
+
+@pytest.mark.asyncio
 async def test_malformed_quality_edition_is_unavailable_not_authored_rejection():
     inputs = rig()
     inputs["spec"].validations[0]["validation_edition"] = 2
