@@ -6509,3 +6509,17 @@ receipt in the completed snapshot. The source regression passed 80 cases.
 Both focused cases passed on the installed wheel. The wider A16 gate
 qualification remains open.
 [Board policies and installed regression](inventory/r5-board-traceability-mode-verification.json).
+
+### Pinned domain Enum declarations
+
+The two upstream tags declare 368 module-level standard-library Enum
+classes and two Enum factories. The domain inventory now classifies
+all 370. The 101 added rows are KEEP. Whole-file comparisons cover
+71 of those rows and declaration comparisons cover the other 30.
+
+The R5 comparison preserved 369 declarations. The cognitive pending
+audit retains every original member and adds the authorized REST update
+value. Eight focused graph vocabulary and REST cases passed. The census
+rejected a missing declaration and an altered member record. A02 remains
+partial for the remaining domain, gate and UI inventory evidence.
+[Tagged source and runtime results](inventory/r5-baseline-inventory-replay-verification.json).

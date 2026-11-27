@@ -83,6 +83,13 @@ definitions. The schema fingerprint matches the earlier disposable database
 probe. [Relational catalog](inventory/baseline-relational-domain.json) ·
 [Installed comparison](inventory/r5-relational-domain-verification.json).
 
+The domain inventory includes 368 module-level standard-library Enum
+classes and two Enum factory declarations from the pinned tags. The
+comparison checks the declarations against R5, including the approved
+REST update audit value and every original member in that enum.
+[Domain inventory](inventory/domain.csv) ·
+[Current inventory replay](inventory/r5-current-inventory-consistency.json).
+
 The native graph contract records the ordered node and relationship names,
 directed endpoint pairs, schema metadata and typed query vocabulary from
 the pinned Core. The installed replay preserves each definition and the
@@ -94,8 +101,8 @@ evidence. Spec validation, decomposition and Checklist use the existing
 contract rows. Requirement Lint, Policy Compliance, Architecture and resource
 task coverage have dedicated entries. The native Bug regression gate is
 bound to the Board switch, severity threshold and execution predicates.
-The matrix has 38 gate contracts and 58 typed Board Settings paths. The
-operational gate replay covers 31 Core declarations, including Task validation
+The matrix has 59 gate contracts and 58 typed Board Settings paths. The
+operational gate replay covers 42 Core declarations, including Task validation
 thresholds inherited from the Board and overridden by the Spec, the evidence
 requirement when writing a Test Scenario, and the Board's scenario limit for
 Test Card creation and link changes.

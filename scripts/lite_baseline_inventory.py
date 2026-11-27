@@ -95,6 +95,7 @@ def tree_files(ref: str) -> dict[str, tuple[str, str, int]]:
 
 
 FUNCTIONS = (ast.FunctionDef, ast.AsyncFunctionDef)
+ENUM_TYPES = frozenset({"Enum", "IntEnum", "StrEnum", "Flag", "IntFlag", "ReprEnum"})
 REVIEW_TERMS = re.compile(
     r"gate|threshold|readiness|validation|attestation|receipt|separation|approval",
     re.IGNORECASE,
@@ -123,6 +124,39 @@ def class_fields(node: ast.ClassDef) -> str:
     return json.dumps(fields, ensure_ascii=False)
 
 
+def enum_declarations(module: ast.Module) -> dict[str, ast.ClassDef | ast.Assign | ast.AnnAssign]:
+    enum_names, enum_modules = set(), set()
+    for node in ast.walk(module):
+        if isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "enum":
+            enum_names.update(alias.asname or alias.name for alias in node.names if alias.name in ENUM_TYPES)
+        elif isinstance(node, ast.Import):
+            enum_modules.update(alias.asname or alias.name for alias in node.names if alias.name == "enum")
+
+    def refers_to_enum(node: ast.expr) -> bool:
+        if isinstance(node, ast.Name):
+            return node.id in enum_names
+        return (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                and node.value.id in enum_modules and node.attr in ENUM_TYPES)
+
+    declarations = {}
+    for node in module.body:
+        if isinstance(node, ast.ClassDef) and any(refers_to_enum(base) for base in node.bases):
+            declarations[node.name] = node
+        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+            if isinstance(node.value, ast.Call) and refers_to_enum(node.value.func):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                declarations.update((target.id, node) for target in targets if isinstance(target, ast.Name))
+    return declarations
+
+
+def enum_inventory_fields(node: ast.ClassDef | ast.Assign | ast.AnnAssign) -> dict:
+    if isinstance(node, ast.ClassDef):
+        return {"kind": "enum", "bases": json.dumps([expression(base) for base in node.bases]),
+                "fields": class_fields(node), "storage_table": ""}
+    return {"kind": "enum_factory", "bases": "", "storage_table": "",
+            "fields": json.dumps({"expression": expression(node.value)})}
+
+
 def declared_storage_table(node: ast.ClassDef) -> str:
     for item in node.body:
         if not isinstance(item, (ast.Assign, ast.AnnAssign)):
@@ -139,6 +173,7 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
     parts = PurePosixPath(path).parts
     is_tests = parts[0] == "tests"
     is_product = parts[0] == "src"
+    enums = enum_declarations(module) if is_product and "enum" in source else {}
     if is_product:
         imports = sorted({
             node.module or "." * node.level
@@ -167,7 +202,9 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             continue
         if isinstance(node, ast.ClassDef):
             table = declared_storage_table(node)
-            if table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
+            if enums.get(node.name) is node:
+                inventory.add("domain", repo, path, name, line=node.lineno, **enum_inventory_fields(node))
+            elif table or layer in {"domain", "models", "kg"} or DOMAIN_TERMS.search(name):
                 inventory.add(
                     "domain", repo, path, name, line=node.lineno,
                     kind="class", bases=json.dumps([expression(base) for base in node.bases]),
@@ -189,7 +226,11 @@ def python_inventory(inventory: Inventory, repo: str, path: str, source: str) ->
             if isinstance(node, (ast.Assign, ast.AnnAssign)):
                 targets = node.targets if isinstance(node, ast.Assign) else [node.target]
                 for target in targets:
-                    if isinstance(target, ast.Name) and DOMAIN_TERMS.search(target.id):
+                    if not isinstance(target, ast.Name):
+                        continue
+                    if enums.get(target.id) is node:
+                        inventory.add("domain", repo, path, target.id, line=node.lineno, **enum_inventory_fields(node))
+                    elif DOMAIN_TERMS.search(target.id):
                         inventory.add(
                             "domain", repo, path, f"{target.id}@{node.lineno}", line=node.lineno,
                             kind="assignment", bases="", fields=json.dumps({"expression": expression(node.value)}),

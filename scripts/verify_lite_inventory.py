@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 from collections import Counter, defaultdict
 import csv
 from hashlib import file_digest, sha256
@@ -26,7 +27,9 @@ from index_retained_pytest_results import (
     RESULTS_FILE,
     SUMMARY_FILE,
 )
-from lite_baseline_inventory import BASELINES, ROOT, git, tree_files, write_json
+from lite_baseline_inventory import (
+    BASELINES, ROOT, enum_declarations, enum_inventory_fields, git, tree_files, write_json,
+)
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
@@ -40,6 +43,7 @@ from lite_baseline_matrix import (
     ui_inventory_classification,
 )
 from lite_relational_domain_inventory import verify_relational_domain
+from lite_relocate_sources import transform
 from lite_native_gate_inventory import (
     CONTRACTS as NATIVE_GATE_CONTRACT_PATH, CORE as NATIVE_GATE_CORE,
     EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows,
@@ -53,6 +57,7 @@ from verify_lite_file_delta import (
     SOURCE_PROOF_FIELDS,
     SOURCE_PROOFS,
     destination,
+    read_blobs,
     source_evidence_ids,
     source_preservation_scope,
 )
@@ -810,6 +815,59 @@ def verify_declaration_results(root: Path, snapshots: dict, matrix: dict, entrie
     }
 
 
+def verify_domain_enums(domain: dict, matrix: dict) -> dict:
+    indexed = {identity: row for identity, row in domain.items() if row["kind"] in {"enum", "enum_factory"}}
+    expected = {}
+    original_declarations = {}
+    for edition, (_, baseline, _) in BASELINES.items():
+        paths = {path: entry[1] for path, entry in tree_files(baseline).items()
+                 if path.startswith("src/") and path.endswith(".py")}
+        blobs = read_blobs(set(paths.values()))
+        for path, blob in paths.items():
+            source = blobs[blob]
+            if b"enum" not in source:
+                continue
+            original = enum_declarations(ast.parse(source, filename=path))
+            if not original:
+                continue
+            relocated = enum_declarations(ast.parse(transform(source), filename=path))
+            for name, node in original.items():
+                identity = f"domain:{edition}:{path}#{name}"
+                expected[identity] = {"repository": edition, "path": path, "symbol": name,
+                                      "line": str(node.lineno), **enum_inventory_fields(node)}
+                original_declarations[identity] = relocated[name]
+    same_ids("Pinned Enum declarations", expected, indexed)
+    current_tree = tree_files("HEAD")
+    destinations = {destination(row["repository"], row["path"]) for row in expected.values()}
+    candidate_paths = {path: current_tree[path][1] for path in destinations if path in current_tree}
+    blobs = read_blobs(set(candidate_paths.values()))
+    current = {path: enum_declarations(ast.parse(blobs[blob], filename=path)) for path, blob in candidate_paths.items()}
+
+    surface = "domain:core:src/okto_pulse/core/kg/rebuild_audit.py#CognitiveUnsafePayloadSurface"
+    rest_update = ast.dump(ast.parse('REST_UPDATE = "rest_update"').body[0])
+    observed = Counter()
+    for identity, row in expected.items():
+        require_fields(identity, indexed[identity], row)
+        candidate_path = destination(row["repository"], row["path"])
+        actual = current.get(candidate_path, {}).get(row["symbol"])
+        if actual is None:
+            raise ValueError(f"Missing retained Enum: {identity}")
+        original = original_declarations[identity]
+        if identity == surface and isinstance(actual, ast.ClassDef):
+            require_fields(identity, matrix[identity], {"disposition": "MODIFY", "authority": "M02/M11/R08"})
+            additions = [item for item in actual.body if ast.dump(item) == rest_update]
+            if len(additions) != 1:
+                raise ValueError(f"Missing or duplicate approved REST audit member: {identity}")
+            actual.body.remove(additions[0])
+            observed["approved_rest_audit_addition"] += 1
+        else:
+            observed["preserved"] += 1
+        if ast.dump(actual) != ast.dump(original):
+            raise ValueError(f"Unexpected Enum contract delta: {identity}")
+    return {"class_declarations": sum(row["kind"] == "enum" for row in expected.values()),
+            "factory_declarations": sum(row["kind"] == "enum_factory" for row in expected.values()), **observed}
+
+
 def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     def document(name: str) -> dict:
         return json.loads((root / INVENTORY / name).read_bytes())
@@ -994,6 +1052,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     ui_captures = verify_ui_captures(root, ui, document("ui-baseline-captures.json"))
     ui_screenshots = verify_ui_report_screenshots(root, document("ui-screenshot-artifacts.json"))
     matrix = indexed_csv(root, Path("CHANGE_MATRIX.csv"))
+    domain_enums = verify_domain_enums(snapshots["domain"], matrix)
     additions = {key for key, row in matrix.items() if row["repository"] == "lite"}
     for identity in additions:
         if not identity.startswith(("files:lite:", "api_routes:lite:")) or not (root / matrix[identity]["path"]).is_file():
@@ -1139,6 +1198,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             **ui_captures,
             **ui_screenshots,
             **relational_domain,
+            "domain_enums": domain_enums,
             "addendum_rows": len(addendum), "lite_additions": len(additions),
         },
         "matrix_rows": len(matrix),
