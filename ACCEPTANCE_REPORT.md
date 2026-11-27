@@ -5869,6 +5869,23 @@ outside the follow-up entries.
 
 A multibyte resume response stayed within 128 KiB. Its progress cursor
 returned the remaining checkpoint without skipping any of the 21 records.
-All 26 installed tests passed. The separate readiness diagnostic action
-graph still contains native tool names. A92 remains open.
+All 26 installed tests passed. A92 remains open.
 [Installed Card resume evidence](inventory/r5-rest-card-resume-follow-up-verification.json).
+
+### Readiness diagnostic actions in REST and the UI
+
+The successful REST readiness summary and issue detail now expose the
+retained REST operations for the five action kinds that had native MCP
+references. The projection retains action IDs, permissions, dependencies,
+states and known inputs. The UI shows the method, path and evidence body
+reference in the action context and copied diagnosis. The readiness page
+budget includes the projected action size before choosing its cursor.
+
+The wheel passed 59 focused Python tests and the installed Delivery case
+in Chromium. Forty Core source tests passed with the native renderer.
+The full frontend run passed 3,151 of 3,156 cases initially. The five
+timeouts passed when their files ran with one worker and the same
+five-second timeout. All 79 frontend manifest responses matched the wheel.
+The package retained 19 public MCP tools and eight resources. A92 remains
+open for aggregate acceptance.
+[Readiness action verification](inventory/r5-readiness-rest-action-projection-verification.json).

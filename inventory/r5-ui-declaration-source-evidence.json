@@ -1,9 +1,9 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 63,
-  "checked_declarations": 920,
-  "checked_modules": 5,
+  "checked_files": 66,
+  "checked_declarations": 950,
+  "checked_modules": 7,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
     "frontend/src/App.tsx": {
@@ -149,6 +149,25 @@
         "ui_components:community:frontend/src/components/board/DesignSystemPanel.tsx#GateMode::36": "c9b4697541ac958fce7d3a1f0cb440ca52da0fc2a9c712ebb3f1bff082204f6a"
       }
     },
+    "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {
+      "baseline_blob": "9731ea8a872d9b3eb63b5d00a751fe3ee25f4a93",
+      "candidate_blob": "6799f7e9be2f72a7ccc731d33c0b76e9b9094f18",
+      "declarations": {
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#ReadinessDestination:ReadinessDestination:7": "a1b99ae9cd3b36ee4c0d1d0864caa1da614bae2d5a046dfba0b948cf555faa1a",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Navigate::9": "fa317ab1f35d7874aa6132fe698e7cdc55bb106fd055f72ca63937e7638c019b",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Reference::17": "90cbaf890d13a3a6600751c8ce2c7d3b991781043cfa33ee50de1ddb5117869c",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Fact::22": "653e194bdc5fabff5019ed47a3024a5c8e6360e1e3437b903a2ac4994fcbb4a0",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Pinpoint::29": "8d4944057da09803b4ac0d0108573bd3fb2dda482ad53e6288f183a9deb0d307",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Actions::64": "c7ed081031f4140ee9e55ebffcf0912b88edd62f4f237bfe40f82ff3c46f6a4d",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#Entry::78": "10b65c005278f68f680877d927f7bf862029d5fdfa740623a0cc43726d40e35d",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssue:DeliveryReadinessIssue:88": "e8ca8ac1c33c56a1646679dd479a8a76199aca8d89e35cd16c070f8ff1597a0b",
+        "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#DeliveryReadinessIssues:DeliveryReadinessIssues:169": "de85c996390e8fc0028fa8844a7eeed23be49da2f2d966ae572b967ae2ed2147"
+      },
+      "module": {
+        "id": "ui_components:community:frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx#<module>::1",
+        "digest": "82b5215d8c2dfa0ee8444da9433161236f1b2d79961188b34e52872d2cc66afc"
+      }
+    },
     "frontend/src/components/code-traceability/DeliveryReadinessView.tsx": {
       "baseline_blob": "38481bffe8781bfebe27ff12438a538035c5ca9b",
       "candidate_blob": "74e01f8ef076f35c54e51b3a3f2c921f398fc1f0",
@@ -162,6 +181,15 @@
       "declarations": {
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseNextStep::7": "c574c085a1d590e6176d37edc4d1d27b87e3f7b6d1b1c4740124a20a7f5069a0",
         "ui_components:community:frontend/src/components/code-traceability/TaskDeliveryMatrix.tsx#PhaseState::17": "8927ef51552fe74ab2484b3be1983fc7751617d5efb3f9387b6775b7a3b49a5b"
+      }
+    },
+    "frontend/src/components/code-traceability/readinessDiagnostic.ts": {
+      "baseline_blob": "2a3de0745d207b1e39c69abec89bd5a80583cabf",
+      "candidate_blob": "cc5e78bdf396330beff88f5d11ded9e70e43f9ba",
+      "declarations": {},
+      "module": {
+        "id": "ui_components:community:frontend/src/components/code-traceability/readinessDiagnostic.ts#<module>::1",
+        "digest": "b28b0a27cae3d306a73a242b0da68073915220ece184e41aa908ec2d8f5086d5"
       }
     },
     "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {
@@ -763,6 +791,33 @@
         "ui_components:community:frontend/src/services/policy-governance-api.ts#PolicyGovernanceApiError:PolicyGovernanceApiError:23": "a7e27361e2178db334bbe591a45e9498f004ecc9ad63944cd89c47d5ba08ce07",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#createPolicyGovernanceApi:createPolicyGovernanceApi:380": "3c61d0cbdf06f3c71d482cd4f32654532e49116ba4c3a743ccb1da8f09599cad",
         "ui_components:community:frontend/src/services/policy-governance-api.ts#usePolicyGovernanceApi:usePolicyGovernanceApi:727": "f04d5c1ecf04939167841fb205a1cf1702a3e7af523933a74738cfd016551d5e"
+      }
+    },
+    "frontend/src/types/delivery-readiness.ts": {
+      "baseline_blob": "8cb1f7c737e0095166969272ef31f25f239589bd",
+      "candidate_blob": "75e6024e254e04ddf4161cde64694ab1e9b36e1f",
+      "declarations": {
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessCounts:ReadinessCounts:2": "e70691a06d8882c933d6653a58013bc6c682698a010713054a6fe9066cb3ca96",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessMetric:ReadinessMetric:6": "aa1338865a21a79837d5e8706998bd787ec3872f8e3cedc0c82bbcf1508122be",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#DeliveryState:DeliveryState:12": "b149aae0e85c0428968ec28a8f97ff97dd4a23101195de6fa2b957a3e525871e",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#DeliveryReadiness:DeliveryReadiness:14": "768b00592fecc88cc6bbe824826135b906800d38f6150ffa815590eea02486d2",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#DeliveryReadinessBoardSummary:DeliveryReadinessBoardSummary:30": "881490fa51c0ef7415caaa52700ec38eb3243c08f4e79d2d657bfac0a45eb8bb",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#PersistedReadinessSummary:PersistedReadinessSummary:36": "ad5f620067a941f9f2804613b2213cc2a3b85404e60bbf2ac2f364bbbd60b28f",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#PersistedReadinessProjection:PersistedReadinessProjection:41": "c06aa2be939f739687f27075b25e9d013e0f01cdf2747879b9ed7c08427ad876",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#isPersistedReadinessProjection:isPersistedReadinessProjection:59": "2e5c0aaa65249ff8b005f5bfe0b026514d6b4c1c6e849d6d826db7cc740d4298",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessQuery:ReadinessQuery:71": "053870c6020eecaca5e6c10ce3677a77f3ee207edaa6194f80c1fb8d6a9ae5aa",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessPage:ReadinessPage:75": "b6200df6ec261984e11300068a9cc7948b5e9316be3f4b818f43866016189091",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessUnit:ReadinessUnit:86": "23c2844a4bcfb455b6799185f5c346f2aa490dd17fe8ff515392c6d40ae998fd",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessEvidence:ReadinessEvidence:87": "ad1611eb2c81407f4c0f027a7d0e84a7628429b7d312daba1477ae49ff3f70c4",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessFact:ReadinessFact:88": "06ce829c0ef024f6774dd3d233cd12f17f1ddd20c6761da8795111c39016e3ac",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessPinpoint:ReadinessPinpoint:95": "91f2bc983df6c201b388ea365c7da9b3884c206417e65cc3b405c463844be623",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessIssue:ReadinessIssue:101": "871e1d6ec3ac763227fb00bd4d1dfe15bc297b5d571f0595e7faeeb1eb68184c",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessResponse:ReadinessResponse:118": "2d0db5487377bcc53477292e976bc4c1066116e0a0a3c2b144ef57124720541a",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessEntry:ReadinessEntry:121": "483a598ac8ee3cfc27157c328c468440a59167c837c9d64d71f4f8cbb0b8aeec",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#ReadinessDetail:ReadinessDetail:128": "21142bf5db08a632c1633e460f0931639f9bc9b18a25486d924e12e2e0c466d5",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#isReadinessResponse:isReadinessResponse:139": "c579df85ca9ec409945085b3b045064a71effce9411456062af0e9171719a8c1",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#isReadinessDetail:isReadinessDetail:158": "3209de78ce80e7ef8f3a177fd669eb3176532dcbb398ad276b757482e11c6d84",
+        "ui_components:community:frontend/src/types/delivery-readiness.ts#isDeliveryReadiness:isDeliveryReadiness:179": "68bbe0fa5a6890c58050d95cb7ad6a272a8a566952c07e96304447a42bcf5002"
       }
     },
     "frontend/src/types/index.ts": {
