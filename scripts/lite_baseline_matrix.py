@@ -218,7 +218,9 @@ GATE_TEST_EVIDENCE = {
         f"{SPEC_THRESHOLD_EVIDENCE}; {BOARD_COVERAGE_OVERRIDE_EVIDENCE}; {SPEC_VALIDATION_REPLAY_EVIDENCE}"
     ),
     "gate_contract:spec_checklist": CHECKLIST_BOARD_EVIDENCE,
-    "gate_contract:spec_dependencies": "inventory/r5-spec-dependency-rest.json",
+    "gate_contract:spec_dependencies": (
+        "inventory/r5-spec-dependency-rest.json; inventory/r5-installed-spec-dependency-gate-verification.json"
+    ),
     "gate_contract:spec_qualitative_evaluation": (
         f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; inventory/r5-decomposition-policy-origin-verification.json"
     ),
@@ -3229,9 +3231,13 @@ FILE_DELTAS = {
         "M11/K15/K17",
         "Exercise the declared reflective query deadline while retaining the rejected terminal result.",
     ),
+    ("community", "src/okto_pulse/community/adapters/sqlalchemy_spec_dependency.py"): (
+        "M01/M08/K06/A1-06/A1-07",
+        "Record the current semantic subject revision in the same transaction as each successful Spec dependency edit.",
+    ),
     ("community", "tests/test_skm_spec_dependency_persistence.py"): (
-        "M02/R08/K04/K15/K17",
-        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove.",
+        "M02/R08/K04/K15/K17/A1-06/A16",
+        "Compare native and REST Spec dependency ledgers and verify Lite precedence uses native revisions and rejects request ID reuse across add and remove. Verify semantic editor attribution for each committed version.",
     ),
     ("community", "tests/test_skm_spec_dependency_schema.py"): (
         "M05/M08/K15",
