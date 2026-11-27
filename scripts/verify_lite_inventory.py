@@ -88,6 +88,7 @@ UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
+ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -280,6 +281,49 @@ def verify_framework_http_replay(root: Path, entries: dict) -> int:
     }
     same_ids("Framework HTTP replay links", (f"api_routes:dependency:{key}" for key in expected), links)
     return len(links)
+
+
+def verify_analytics_http_replay(root: Path, routes: dict, entries: dict) -> dict:
+    report = json.loads((root / ANALYTICS_HTTP_EVIDENCE).read_bytes())
+    release = json.loads((root / INVENTORY / "r5-release-cross-surface-replay.json").read_bytes())
+    candidate = release["current_installed_comparison"]
+    require_fields("Analytics HTTP replay", report, {
+        "tags": {edition: baseline[1] for edition, baseline in BASELINES.items()},
+        "lite_wheel": candidate["wheel"], "lite_wheel_build_commit": candidate["source_commit"],
+    })
+    cases = report["cases"]
+    if len({case["name"] for case in cases}) != len(cases) or any(
+        not re.fullmatch(r"[0-9a-f]{64}", case[key])
+        for case in cases for key in ("tagged_sha256", "lite_sha256")
+    ):
+        raise ValueError("Invalid Analytics HTTP case identifiers or fingerprints")
+    replayed_reads = {case["operation"] for case in cases}
+    matching_reads = {
+        case["operation"] for case in cases
+        if case["tagged_sha256"] == case["lite_sha256"] and case["status"] == 200
+    }
+    differing_reads = {
+        case["operation"] for case in cases if case["tagged_sha256"] != case["lite_sha256"]
+    }
+    writes = set(report["flow_health_policy"]["operations"])
+    if report["flow_health_policy"]["tagged"] != report["flow_health_policy"]["lite"]:
+        raise ValueError("Analytics Flow Health replay has different policy outcomes")
+    prefix = "api_routes:community:"
+    same_ids("Analytics replayed reads and policy writes", (identity.removeprefix(prefix) for identity in routes
+             if identity.startswith(prefix) and "/analytics/" in identity), replayed_reads | writes)
+    qualified = (matching_reads - differing_reads) | writes
+    require_fields("Analytics behavior classifications", report, {
+        "linked_successful_operations": sorted(qualified), "remaining_differences": sorted(differing_reads),
+    })
+    expected_links = {prefix + operation for operation in qualified}
+    links = {identity for identity, row in entries.items() if ANALYTICS_HTTP_EVIDENCE.as_posix() in row["evidence"]}
+    same_ids("Analytics HTTP replay links", expected_links, links)
+    return {
+        "read_operations": len(replayed_reads),
+        "read_cases": len(cases),
+        "matched_read_cases": sum(case["tagged_sha256"] == case["lite_sha256"] for case in cases),
+        "linked_operations": len(links),
+    }
 
 
 def json_pointer(document, pointer: str):
@@ -1172,6 +1216,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     ui_absence_reviews = verify_ui_absence_reviews(root, matrix, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
+    analytics_http_replay = verify_analytics_http_replay(root, routes, entries)
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
@@ -1184,6 +1229,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_application_registrations": len(app_routes),
             "rest_framework_registrations": sorted(framework_routes),
             "rest_framework_http_replays": framework_http_replay,
+            "rest_analytics_http_replay": analytics_http_replay,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

@@ -6566,3 +6566,25 @@ on the v408 fixture refused before modifying it.
 A68 and A92 require further behavioral coverage for the remaining
 inventory entries.
 [Same-wheel comparison and test artifacts](inventory/r5-release-cross-surface-replay.json).
+
+### Paired Analytics HTTP replay
+
+The two tagged distributions and the same R5 wheel served the
+30 original Analytics GET routes with equivalent synthetic Boards.
+Thirty-four of 38 cases matched, including success, error and CSV
+responses. Funnel counts, date filtering, paginated Spec search and
+drilldowns resolved the seeded Ideation, Specs and Task. The overview
+CSV neutralized the synthetic formula-like Board name in both editions.
+
+Flow Health returned the same policy after saving and restoring it.
+Both editions rejected the stale revision with 409 and advanced the
+version on restore. The inventory now links behavioral evidence to 28
+operations, including the two policy writers.
+
+Four Knowledge Graph analytics reads and exports remain open. After
+restart and Board runtime activation, the Lite report reached zero
+active items while the tagged report stayed at three across 12 samples.
+The exports also differed in queue ages and one parity probe's
+availability. These results require a comparison with equivalent queue
+and probe state. A03, A16, A68 and A92 retain their wider acceptance scope.
+[Paired HTTP observations](inventory/r5-analytics-transport-replay.json).

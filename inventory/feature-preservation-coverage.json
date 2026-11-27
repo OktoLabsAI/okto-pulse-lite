@@ -422,14 +422,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/analytics/overview/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/architecture/propagation-report": {
@@ -498,7 +500,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/blockers": {
@@ -506,21 +509,24 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-board-blockers-transport-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/bug-clusters": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage/canonical": {
@@ -528,7 +534,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-decision-coverage-transport-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/coverage/canonical/export": {
@@ -536,49 +543,56 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-decision-coverage-transport-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/entities": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/flow-health": {
@@ -586,14 +600,16 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-flow-health-policy-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/flow-health/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
@@ -601,14 +617,16 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-flow-health-policy-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/funnel": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/kg": {
@@ -643,56 +661,64 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/readiness/spec": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/readiness/spec/export": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/spec/{spec_id}": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/validations": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/velocity": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/bugs/{bug_id}/amendment-revisions": {
@@ -2073,7 +2099,8 @@
         "inventory/r5-flow-health-policy-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-legacy-qualitative-threshold-verification.json",
-        "inventory/r5-compact-board-settings-verification.json"
+        "inventory/r5-compact-board-settings-verification.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}": {
@@ -2272,7 +2299,8 @@
         "inventory/r5-flow-health-policy-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-legacy-qualitative-threshold-verification.json",
-        "inventory/r5-compact-board-settings-verification.json"
+        "inventory/r5-compact-board-settings-verification.json",
+        "inventory/r5-analytics-transport-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}": {

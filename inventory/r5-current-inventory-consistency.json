@@ -26,6 +26,12 @@
       "HEAD:/redoc"
     ],
     "rest_framework_http_replays": 8,
+    "rest_analytics_http_replay": {
+      "read_operations": 30,
+      "read_cases": 38,
+      "matched_read_cases": 34,
+      "linked_operations": 28
+    },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
       "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
@@ -131,7 +137,7 @@
       "lite": 79
     }
   },
-  "distinct_evidence_paths": 313,
+  "distinct_evidence_paths": 314,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

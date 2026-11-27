@@ -1,0 +1,628 @@
+{
+  "scope": "Native Analytics HTTP reads, CSV responses and Flow Health policy writes with disposable seeded Boards under the two paired tags and the current installed Lite wheel.",
+  "authority": [
+    "K06",
+    "K14",
+    "K15",
+    "K17",
+    "M08",
+    "M10",
+    "A02",
+    "A03",
+    "A16",
+    "A68",
+    "A92"
+  ],
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tag_wheels": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    }
+  ],
+  "lite_wheel": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+    "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+  },
+  "lite_wheel_build_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+  "fixture": "Both editions initialized explicitly, including Global Discovery. Both Boards contain one Ideation, two Specs with separately ordered creation times, and one Task attached to the first Spec. The board name exercises CSV formula neutralization.",
+  "comparison": "Compare parsed JSON and CSV after mapping fixture and event IDs by role, retaining calendar dates while normalizing local times, and validating the shape of each run-specific query fingerprint. Flow Health ages are checked as integer seconds in the disposable fresh-episode window before being normalized. Exact ages are in the referenced observations.",
+  "artifacts": {
+    "tagged": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-transport-bedd3a85-05/tagged.json",
+      "sha256": "7a7db9f3f83faaea30e7f21053837e9f99c51b83e78c47bc3bd1157fca6d01ea"
+    },
+    "lite": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-transport-bedd3a85-05/lite.json",
+      "sha256": "dd122f8e81ad42071a783d87e4b481c245850e02bd7b97a6d0fc13a5646518bd"
+    },
+    "comparison": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-transport-bedd3a85-05/comparison.json",
+      "sha256": "aee9bddb2d70f225dfcc95dac9fbd5c7824f1192b7e149e8a01650460f7c239d"
+    }
+  },
+  "cases": [
+    {
+      "name": "overview",
+      "operation": "GET:/api/v1/analytics/overview",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "da5525f968781d71214029ddee40d33c315cff66f78766dec63bf765dc71df74",
+      "lite_sha256": "da5525f968781d71214029ddee40d33c315cff66f78766dec63bf765dc71df74"
+    },
+    {
+      "name": "overview export",
+      "operation": "GET:/api/v1/analytics/overview/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "3383669703a516a22fa0d660901847eadcd572c3f7752ee55b2cf2ff0596d755",
+      "lite_sha256": "3383669703a516a22fa0d660901847eadcd572c3f7752ee55b2cf2ff0596d755"
+    },
+    {
+      "name": "agents",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/agents",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "39dae28bc7773b87433dabc9f3a4c0b2083da98bad245ab840b07a1f5447f50a",
+      "lite_sha256": "39dae28bc7773b87433dabc9f3a4c0b2083da98bad245ab840b07a1f5447f50a"
+    },
+    {
+      "name": "blockers",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/blockers",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "d93e12be56d96fd1dbc2d34cebc68a399bb88f2ea97435b96c89533d77581c9b",
+      "lite_sha256": "d93e12be56d96fd1dbc2d34cebc68a399bb88f2ea97435b96c89533d77581c9b"
+    },
+    {
+      "name": "bug-clusters",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/bug-clusters",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "23578c184a5c2fe0186c0456b22d77d5adb537712b00bdd1a99795b4f1b0eb37",
+      "lite_sha256": "23578c184a5c2fe0186c0456b22d77d5adb537712b00bdd1a99795b4f1b0eb37"
+    },
+    {
+      "name": "coverage",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/coverage",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "977c74bd6d7618501a908d386aac435b61b6b954aa900f8c5976c3740c13ff43",
+      "lite_sha256": "977c74bd6d7618501a908d386aac435b61b6b954aa900f8c5976c3740c13ff43"
+    },
+    {
+      "name": "coverage/canonical",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/coverage/canonical",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "df69366ef34a7c5febc84e5cbb09acf3f96392279c0ca743e882fa0a7adb2cec",
+      "lite_sha256": "df69366ef34a7c5febc84e5cbb09acf3f96392279c0ca743e882fa0a7adb2cec"
+    },
+    {
+      "name": "coverage/canonical/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/coverage/canonical/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "1e2fe2e045cd13874b370fc4f8637be35b9fc3713cc1d1ff2de7c01af07f2a1e",
+      "lite_sha256": "1e2fe2e045cd13874b370fc4f8637be35b9fc3713cc1d1ff2de7c01af07f2a1e"
+    },
+    {
+      "name": "delivery-intelligence",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "eeba0544e078ea0469ba22e637f0c3861222f820fc18371c34dba1877ea40882",
+      "lite_sha256": "eeba0544e078ea0469ba22e637f0c3861222f820fc18371c34dba1877ea40882"
+    },
+    {
+      "name": "delivery-intelligence/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "d4a260330e113b2fbe50b9b724404f82c12d2d27e0c3a609df5161f42a10baea",
+      "lite_sha256": "d4a260330e113b2fbe50b9b724404f82c12d2d27e0c3a609df5161f42a10baea"
+    },
+    {
+      "name": "entities first page",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entities",
+      "query": "from=2026-11-25&to=2026-11-27&type=spec&limit=1",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "1fbc2fda555f8e8310c867c1b80a74c81d522bb99ca14650d8b96645c7b83a55",
+      "lite_sha256": "1fbc2fda555f8e8310c867c1b80a74c81d522bb99ca14650d8b96645c7b83a55"
+    },
+    {
+      "name": "entities invalid type",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entities",
+      "query": "type=unsupported",
+      "status": 400,
+      "media_type": "application/json",
+      "tagged_sha256": "9966123c16e66304681136704d3e306a8b1e24fcfd2615e9ee95cfd4fba12cf2",
+      "lite_sha256": "9966123c16e66304681136704d3e306a8b1e24fcfd2615e9ee95cfd4fba12cf2"
+    },
+    {
+      "name": "entities outside fixture dates",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entities",
+      "query": "from=2000-01-01&to=2000-01-02&type=spec",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "d2dd0f75d76c190a72340ecc6cf1b8265f2838b9ddf63a78d7ab623d5dcdf6d3",
+      "lite_sha256": "d2dd0f75d76c190a72340ecc6cf1b8265f2838b9ddf63a78d7ab623d5dcdf6d3"
+    },
+    {
+      "name": "entities search bypasses dates",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entities",
+      "query": "from=2000-01-01&to=2000-01-02&type=spec&search=RETAINED",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "d1affa99f61877ebf6a1b4e17111b7879a9c93d48ef7db12b66fb2dfc7a554da",
+      "lite_sha256": "d1affa99f61877ebf6a1b4e17111b7879a9c93d48ef7db12b66fb2dfc7a554da"
+    },
+    {
+      "name": "entities second page",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entities",
+      "query": "from=2026-11-25&to=2026-11-27&type=spec&limit=1&offset=1",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "d7eaecabb6cdd006b19f9c9c6847dbf7c79d3d1b395dc9508c66997481148b04",
+      "lite_sha256": "d7eaecabb6cdd006b19f9c9c6847dbf7c79d3d1b395dc9508c66997481148b04"
+    },
+    {
+      "name": "entity missing",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}",
+      "query": "",
+      "status": 404,
+      "media_type": "application/json",
+      "tagged_sha256": "e1cf946ba577cc272c5db2ea60b67803a345e167e1c729d912f79dcf0e95bfe8",
+      "lite_sha256": "e1cf946ba577cc272c5db2ea60b67803a345e167e1c729d912f79dcf0e95bfe8"
+    },
+    {
+      "name": "entity/{entity_type}/{entity_id}",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}",
+      "query": "",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "fdae02ff54964ba5d1ead3e4f09324cd39e1023745469e5494c37c57f72c653e",
+      "lite_sha256": "fdae02ff54964ba5d1ead3e4f09324cd39e1023745469e5494c37c57f72c653e"
+    },
+    {
+      "name": "entity/{entity_type}/{entity_id}/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}/export",
+      "query": "",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "9dcf9154ae47646307684750719deecd584f61d5daeaf99e01a07c39bd4ea802",
+      "lite_sha256": "9dcf9154ae47646307684750719deecd584f61d5daeaf99e01a07c39bd4ea802"
+    },
+    {
+      "name": "export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "d2cc72ca6673765330ba0c326cc692fff978b4846942b347dd0f724a47b561dd",
+      "lite_sha256": "d2cc72ca6673765330ba0c326cc692fff978b4846942b347dd0f724a47b561dd"
+    },
+    {
+      "name": "flow-health",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/flow-health",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "f9bbce126124bb9b13571e4c65a7a56fb85fe293e0a9a5d06568d653879fc565",
+      "lite_sha256": "f9bbce126124bb9b13571e4c65a7a56fb85fe293e0a9a5d06568d653879fc565"
+    },
+    {
+      "name": "flow-health/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/flow-health/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "b68c936c2d351eda6625887d4754045c580414994248b741c0579ce5721176e5",
+      "lite_sha256": "b68c936c2d351eda6625887d4754045c580414994248b741c0579ce5721176e5"
+    },
+    {
+      "name": "flow-health/settings",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/flow-health/settings",
+      "query": "",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "213001cc9fcaededfed70da0e8243705c251b33ee8275474f9505df1da61b9c7",
+      "lite_sha256": "213001cc9fcaededfed70da0e8243705c251b33ee8275474f9505df1da61b9c7"
+    },
+    {
+      "name": "funnel",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/funnel",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "80abf05a7babe937ed5c8ab28b8951a4a6195f014adb3d537ac1ffe9c9579bbf",
+      "lite_sha256": "80abf05a7babe937ed5c8ab28b8951a4a6195f014adb3d537ac1ffe9c9579bbf"
+    },
+    {
+      "name": "funnel outside fixture dates",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/funnel",
+      "query": "from=2000-01-01&to=2000-01-02",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "845ba20441a26d94ca874dd7da32341942e00febc56ed2a02ddc0367f0d40d9c",
+      "lite_sha256": "845ba20441a26d94ca874dd7da32341942e00febc56ed2a02ddc0367f0d40d9c"
+    },
+    {
+      "name": "kg",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/kg",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "6925c9a68d5880604373c4746cd2f60a428c559639cce0c54a2d7b69507b4e48",
+      "lite_sha256": "bdec2eab39e41b2c2a84c5aa3a6104ccf16c92203204d3c60959b2855542cf2e"
+    },
+    {
+      "name": "kg-effectiveness",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "6443b2ada3fcbe930f75638c4de80d36f253eb2046c985742ae22e24b1626938",
+      "lite_sha256": "de41f48d798e384464e1a738b0329814035cc87f74b436168681368172aa9395"
+    },
+    {
+      "name": "kg-effectiveness/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "6b756e68b15a89724b25b8fb69f7a023486a64595e46fc6aa4b36849622515da",
+      "lite_sha256": "c269afcf0ea92d809f6fda05ec8017ff591a6b1501bb3002f84c7c089a12997b"
+    },
+    {
+      "name": "kg/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/kg/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "5f27450f1401d12e6a78cb58f46bd67540f8bfd457f26e3f42e4080cd93a92dc",
+      "lite_sha256": "3448c14c7a78c4673923d0a5fa45dc568053c741564e43cd2db1c0d15891bc00"
+    },
+    {
+      "name": "quality",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/quality",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "1661795bc1f9a7da3c37c18e5985bf2694b4e92c07ece79945cc9ea631a4c250",
+      "lite_sha256": "1661795bc1f9a7da3c37c18e5985bf2694b4e92c07ece79945cc9ea631a4c250"
+    },
+    {
+      "name": "readiness/policy-resource",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "f335bc517352128c917eedd8922624e36ea3bee1d5a6f915afe9d73b0a027ebf",
+      "lite_sha256": "f335bc517352128c917eedd8922624e36ea3bee1d5a6f915afe9d73b0a027ebf"
+    },
+    {
+      "name": "readiness/policy-resource/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "3fd494fe391b3c01d17483616dd39e80b7c1f2e83a03aa2c12aa099ff3434d79",
+      "lite_sha256": "3fd494fe391b3c01d17483616dd39e80b7c1f2e83a03aa2c12aa099ff3434d79"
+    },
+    {
+      "name": "readiness/spec",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/readiness/spec",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "a54e75f1fa077ca0ff4217e7cea27071b0b4a226fb7d8b4f02f6771004aa28e1",
+      "lite_sha256": "a54e75f1fa077ca0ff4217e7cea27071b0b4a226fb7d8b4f02f6771004aa28e1"
+    },
+    {
+      "name": "readiness/spec/export",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/readiness/spec/export",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "text/csv",
+      "tagged_sha256": "ef4da1d46407f68d6be97c9cd18b271615b5a6fe3477a8c5aaf97f1a053793d6",
+      "lite_sha256": "ef4da1d46407f68d6be97c9cd18b271615b5a6fe3477a8c5aaf97f1a053793d6"
+    },
+    {
+      "name": "spec/{spec_id}",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/spec/{spec_id}",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "98ebd9448f85a3be78d09134459c3e57d312c57f662b088929cfa4b94f3156d3",
+      "lite_sha256": "98ebd9448f85a3be78d09134459c3e57d312c57f662b088929cfa4b94f3156d3"
+    },
+    {
+      "name": "validations",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/validations",
+      "query": "from=2026-11-25&to=2026-11-27",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "3524fb81b57286e16265b4648203fc4f605f3c52b5a1600e83ade6e353e66dcd",
+      "lite_sha256": "3524fb81b57286e16265b4648203fc4f605f3c52b5a1600e83ade6e353e66dcd"
+    },
+    {
+      "name": "velocity daily",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/velocity",
+      "query": "from=2026-11-25&to=2026-11-27&granularity=day&days=3",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "7e2a554a4f21a375fb3c634f26e1a76349bec0ee8695d7bca42a9bb1f0806f6b",
+      "lite_sha256": "7e2a554a4f21a375fb3c634f26e1a76349bec0ee8695d7bca42a9bb1f0806f6b"
+    },
+    {
+      "name": "velocity invalid granularity",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/velocity",
+      "query": "granularity=hour",
+      "status": 400,
+      "media_type": "application/json",
+      "tagged_sha256": "c9f97b59bcdffb761f0f1c2d5079f81360090e280585b968894bef22024dc889",
+      "lite_sha256": "c9f97b59bcdffb761f0f1c2d5079f81360090e280585b968894bef22024dc889"
+    },
+    {
+      "name": "velocity weekly",
+      "operation": "GET:/api/v1/boards/{board_id}/analytics/velocity",
+      "query": "from=2026-11-25&to=2026-11-27&granularity=week&weeks=2",
+      "status": 200,
+      "media_type": "application/json",
+      "tagged_sha256": "33ceee4a3eb680670a42091a4dd2e396a74fa87ed4da30453f314ddb9fa112c4",
+      "lite_sha256": "33ceee4a3eb680670a42091a4dd2e396a74fa87ed4da30453f314ddb9fa112c4"
+    }
+  ],
+  "flow_health_policy": {
+    "tagged": {
+      "saved": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "board_id": "<board_id>",
+          "settings": {
+            "version": 2,
+            "general_stale_hours": 40,
+            "rejected_stale_hours": 24,
+            "overrides": {
+              "pending": 12
+            }
+          }
+        }
+      },
+      "stale": {
+        "status": 409,
+        "content_type": "application/json",
+        "body": {
+          "detail": {
+            "code": "flow_health_settings_version_conflict",
+            "expected_version": 1,
+            "current_version": 2
+          }
+        }
+      },
+      "restored": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "board_id": "<board_id>",
+          "settings": {
+            "version": 3,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        }
+      }
+    },
+    "lite": {
+      "saved": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "board_id": "<board_id>",
+          "settings": {
+            "version": 2,
+            "general_stale_hours": 40,
+            "rejected_stale_hours": 24,
+            "overrides": {
+              "pending": 12
+            }
+          }
+        }
+      },
+      "stale": {
+        "status": 409,
+        "content_type": "application/json",
+        "body": {
+          "detail": {
+            "code": "flow_health_settings_version_conflict",
+            "expected_version": 1,
+            "current_version": 2
+          }
+        }
+      },
+      "restored": {
+        "status": 200,
+        "content_type": "application/json",
+        "body": {
+          "board_id": "<board_id>",
+          "settings": {
+            "version": 3,
+            "general_stale_hours": 72,
+            "rejected_stale_hours": 96,
+            "overrides": {}
+          }
+        }
+      }
+    },
+    "matched": true,
+    "operations": [
+      "PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings",
+      "POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore"
+    ]
+  },
+  "linked_successful_operations": [
+    "GET:/api/v1/analytics/overview",
+    "GET:/api/v1/analytics/overview/export",
+    "GET:/api/v1/boards/{board_id}/analytics/agents",
+    "GET:/api/v1/boards/{board_id}/analytics/blockers",
+    "GET:/api/v1/boards/{board_id}/analytics/bug-clusters",
+    "GET:/api/v1/boards/{board_id}/analytics/coverage",
+    "GET:/api/v1/boards/{board_id}/analytics/coverage/canonical",
+    "GET:/api/v1/boards/{board_id}/analytics/coverage/canonical/export",
+    "GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence",
+    "GET:/api/v1/boards/{board_id}/analytics/delivery-intelligence/export",
+    "GET:/api/v1/boards/{board_id}/analytics/entities",
+    "GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}",
+    "GET:/api/v1/boards/{board_id}/analytics/entity/{entity_type}/{entity_id}/export",
+    "GET:/api/v1/boards/{board_id}/analytics/export",
+    "GET:/api/v1/boards/{board_id}/analytics/flow-health",
+    "GET:/api/v1/boards/{board_id}/analytics/flow-health/export",
+    "GET:/api/v1/boards/{board_id}/analytics/flow-health/settings",
+    "GET:/api/v1/boards/{board_id}/analytics/funnel",
+    "GET:/api/v1/boards/{board_id}/analytics/quality",
+    "GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource",
+    "GET:/api/v1/boards/{board_id}/analytics/readiness/policy-resource/export",
+    "GET:/api/v1/boards/{board_id}/analytics/readiness/spec",
+    "GET:/api/v1/boards/{board_id}/analytics/readiness/spec/export",
+    "GET:/api/v1/boards/{board_id}/analytics/spec/{spec_id}",
+    "GET:/api/v1/boards/{board_id}/analytics/validations",
+    "GET:/api/v1/boards/{board_id}/analytics/velocity",
+    "PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings",
+    "POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore"
+  ],
+  "remaining_differences": [
+    "GET:/api/v1/boards/{board_id}/analytics/kg",
+    "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness",
+    "GET:/api/v1/boards/{board_id}/analytics/kg-effectiveness/export",
+    "GET:/api/v1/boards/{board_id}/analytics/kg/export"
+  ],
+  "kg_observations": {
+    "pending_queue_items_at_json_sample": {
+      "tagged": {
+        "kg": 3,
+        "kg-effectiveness": 3
+      },
+      "lite": {
+        "kg": 2,
+        "kg-effectiveness": 2
+      }
+    },
+    "remaining_differences": "The live reads and exports sampled different operational queues and age quantiles. After restarting and activating both Boards, Lite reached zero in the report and the tagged edition remained at three across 12 checks. The first Effectiveness CSV also differed on stale-canonical-parity probe availability. A controlled replay needs equivalent queue and probe state to qualify these routes.",
+    "activated_runtime_recheck": {
+      "scope": "Restart the same two disposable homes, activate the respective Board runtime through REST, and sample the live KG analytics queue before repeating the four HTTP calls.",
+      "probe": {
+        "path": "D:/tmp/r5qa-5ff971bc/analytics-transport-bedd3a85-05/recheck_kg.py",
+        "sha256": "e118622623578b926f506bffd3854c990b873834075e678c899aeb9d49a1409c"
+      },
+      "historical_as_of": "Both live KG projections returned 409 analytics_historical_as_of_unsupported when asked to freeze the query clock.",
+      "editions": {
+        "tagged": {
+          "artifact": {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-transport-bedd3a85-05/settled-tagged.json",
+            "sha256": "0fd0aab938fbba14f6f15503fb00038e0368c05308e5b4eea67008b88f1690e9"
+          },
+          "active_queue_observations": [
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ],
+            [
+              "available",
+              3
+            ]
+          ]
+        },
+        "lite": {
+          "artifact": {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-transport-bedd3a85-05/settled-lite.json",
+            "sha256": "993af9ea56d09664bdc2e057fe8accba5ad4cb1976bfdc8dabd673406dd60da6"
+          },
+          "active_queue_observations": [
+            [
+              "available",
+              1
+            ],
+            [
+              "available",
+              1
+            ],
+            [
+              "available",
+              1
+            ],
+            [
+              "empty",
+              0
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
