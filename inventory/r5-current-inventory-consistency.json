@@ -166,10 +166,10 @@
     }
   },
   "installed_wheel_preservation": {
-    "wheel_sha256": "0e6812d769d3b7a92f1b9f24d4abad50492b8f4db06c37ad018309a9062e531d",
+    "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 324,
+  "distinct_evidence_paths": 325,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
@@ -231,6 +231,14 @@
     ],
     "exact_older_replays_without_current_retained_recheck": [],
     "scope": "Exact passing selectors with a passing archive classification. Authorized replacements, mixed archive verdicts and changes to application code have separate evidence."
+  },
+  "current_changed_test_replay": {
+    "files": 28,
+    "standard_passes": 387,
+    "frozen_variants_retained": 347,
+    "open_standard_variants": 1,
+    "installed_opt_in_passes": 1,
+    "linked_declarations": 224
   },
   "pinned_acceptance_methods": {
     "observed": 58,

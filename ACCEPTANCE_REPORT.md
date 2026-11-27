@@ -6768,3 +6768,31 @@ All 31 focused frontend tests passed. The wheel served all 79 manifest
 entries and retained the same payload outside the frontend and package
 RECORD. A62 remains partial for the rest of the interface.
 [Installed browser results and matrix bindings](inventory/r5-stage-creation-keyboard-verification.json).
+
+### Current wheel and changed test files
+
+The installed wheel from `a5f6b1ea` retains all 425 original REST
+registrations and adds 39. The resolved OpenAPI comparison matches 390
+original operations exactly and reconciles 34 authorized changes. MCP
+exposes 19 public tools and eight resources. The SQLite v408-to-v411
+copy and restore replay preserved 1,043 original schema objects.
+[Installed wheel and preservation results](inventory/r5-current-wheel-preservation.json).
+
+The full frontend run passed 3,176 cases directly. Two CardModal cases
+exceeded the five-second limit. Both passed in an isolated replay of all
+95 cases in that file with the same limit, bringing verified coverage
+to 3,178 cases across 309 files.
+[Frontend run and isolated replay](inventory/r5-current-wheel-preservation.json#frontend).
+
+The 28 Python test files changed since frozen qualification ran 388
+standard cases. The selection included all 347 frozen cases and 41
+additional cases. Of these, 387 passed. The KG health case failed in the
+group run after reconciliation and again in isolation before
+reconciliation. A traced run saw a routed graph read refused and then
+passed both assertions. The regular regression result remains open.
+
+The installed Delivery replay used an existing disposable fixture. Both
+browser cases passed, preserved four prior records, and recorded one new
+manual evidence item. The browser also verified keyboard access to six
+Spec sections.
+[Changed Python tests and installed browser results](inventory/r5-current-changed-test-verification.json).

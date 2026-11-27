@@ -65,6 +65,7 @@ from verify_lite_file_delta import (
     source_evidence_ids,
     source_preservation_scope,
 )
+from verify_lite_frontend_test_qualification import reconcile_case_timeouts
 from verify_lite_standard_followups import verify_file
 from verify_lite_standard_qualification import junit_identity, observe_junit
 
@@ -98,6 +99,7 @@ TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verificat
 PYDANTIC_DOMAIN_EVIDENCE = INVENTORY / "r5-pydantic-domain-verification.json"
 DATACLASS_DOMAIN_EVIDENCE = INVENTORY / "r5-dataclass-domain-verification.json"
 WHEEL_PRESERVATION_EVIDENCE = INVENTORY / "r5-current-wheel-preservation.json"
+CHANGED_TEST_EVIDENCE = INVENTORY / "r5-current-changed-test-verification.json"
 BASELINE_FRONTEND_DIST = "src/okto_pulse/community/frontend_dist/"
 
 
@@ -147,14 +149,28 @@ def verify_wheel_preservation_report(root: Path, *, verify_artifacts: bool) -> d
     require_fields("Preserved MCP", mcp, {"native_tool_count": 290, "public_tool_count": 19,
                                         "public_resources_read_through_both_paths": 8})
     require_fields("Preserved storage", storage, {"removed_or_changed_objects": 0, "original_user_stores_used": False})
+    unit_tests = frontend["unit_tests"]
+    recheck = unit_tests.get("timeout_recheck")
     if verify_artifacts:
         if git("diff", "--name-only", report["wheel_source_commit"], report["reviewed_checkout"], "--",
                "src", "frontend", "tests", "contracts", "pyproject.toml", "uv.lock"):
             raise ValueError("The reviewed checkout differs from the wheel's product sources")
         for name, terminal in report["terminals"].items():
             verify_file(root, report["execution_logs"][name])
-            if verify_file(root, terminal).read_text(encoding="utf-8-sig").strip() != "0":
+            expected_exit = "1" if name == "frontend" and recheck else "0"
+            if verify_file(root, terminal).read_text(encoding="utf-8-sig").strip() != expected_exit:
                 raise ValueError(f"The preservation replay failed its {name} check")
+        if recheck:
+            test_files, cases, outcome = reconcile_case_timeouts(
+                verify_file(root, unit_tests["current_evidence"]), verify_file(root, recheck["junit"]),
+            )
+            require_fields("Frontend timeout replay", recheck, outcome)
+            require_fields("Frontend reconciled totals", unit_tests, {
+                "current_passes": cases.total(), "current_files": len(test_files),
+            })
+            verify_file(root, recheck["log"])
+            if verify_file(root, recheck["terminal"]).read_text(encoding="utf-8-sig").strip() != "0":
+                raise ValueError("The frontend timeout replay did not pass")
         wheel = report["wheel"]
         verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
         for section, key in ((rest, "registrations"), (mcp, "installed_crosswalk"), (storage, "sqlite_copy_comparison")):
@@ -857,6 +873,138 @@ def verify_ui_absence_reviews(root: Path, matrix: dict, entries: dict) -> int:
 def retained_test_source(declaration: dict) -> str:
     prefix = "upstream/core/" if declaration["repository"] == "core" else ""
     return prefix + declaration["path"]
+
+
+def verify_changed_test_replay(root: Path, declarations: dict, entries: dict, *, verify_artifacts: bool) -> dict:
+    report = json.loads((root / CHANGED_TEST_EVIDENCE).read_bytes())
+    census = json.loads((root / INVENTORY / "r5-current-pytest-collection-census.json").read_bytes())
+    require_fields("Current changed test comparison", report, {
+        "frozen_commit": census["candidate"], "marker_expression": "not e2e and not stress",
+        "missing_standard_variants": [],
+    })
+    frozen, candidate = report["frozen_commit"], report["candidate"]
+    paths = git("diff", "--name-only", "--no-renames", "-z", frozen, candidate, "--",
+                "tests", "upstream/core/tests").decode().split("\0")
+    recorded = report["changed_test_files"]
+    same_ids("Changed application test paths", recorded, filter(None, paths))
+    before, after = tree_files(frozen), tree_files(candidate)
+    for path, selection in recorded.items():
+        require_fields(path, selection, {
+            "frozen_test_blob": before.get(path, (None, None))[1], "current_test_blob": after[path][1],
+        })
+    expected_frozen = sum(row["frozen_standard_variants"] for row in recorded.values())
+    require_fields("Retained frozen variants", report, {
+        "retained_standard_variants": expected_frozen, "completed_runs": len(report["runs"]),
+    })
+    total = report["current_observation_count"]
+    additional = report["current_only_variants"]
+    if expected_frozen + len(additional) != total:
+        raise ValueError("The summary does not account for all current test variants")
+
+    open_variants = {
+        junit_identity(case["node"]): case for case in report["open_standard_variants"]
+    }
+    if len(open_variants) != len(report["open_standard_variants"]):
+        raise ValueError("Duplicate open changed test variants")
+    cases = {}
+    covered_paths = set()
+    measured = Counter()
+    for label, run in report["runs"].items():
+        outcomes = run["outcomes"]
+        expected_failures = {identity for identity, case in open_variants.items() if case["run"] == label}
+        require_fields(label, run, {"exit": int(bool(expected_failures))})
+        if (set(outcomes) - {"passed", "failure"} or outcomes.get("failure", 0) != len(expected_failures)
+                or not outcomes.get("passed") or covered_paths.intersection(run["files"])):
+            raise ValueError(f"Invalid changed test run: {label}")
+        covered_paths.update(run["files"])
+        measured.update(outcomes)
+        if verify_artifacts:
+            observed = observe_junit(verify_file(root, run["junit"]))
+            if (Counter(status for statuses in observed.values() for status in statuses) != outcomes
+                    or len(observed) != sum(outcomes.values())
+                    or {identity for identity, statuses in observed.items() if statuses == ["failure"]}
+                    != expected_failures):
+                raise ValueError(f"The raw results differ for {label}")
+            cases[label] = observed
+            verify_file(root, run["log"])
+            if verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() != str(run["exit"]):
+                raise ValueError(f"The {label} process exit disagrees with the report")
+            if verify_file(root, run["selection"]).read_text(encoding="utf-8-sig").splitlines() != run["files"]:
+                raise ValueError(f"The raw file selection differs for {label}")
+    same_ids("Changed test files selected", recorded, covered_paths)
+    if (measured.total() != total or measured["passed"] != report["current_pass_count"]
+            or measured["failure"] != len(open_variants)):
+        raise ValueError("Changed test totals differ from the run reports")
+    if verify_artifacts:
+        for identity, case in open_variants.items():
+            replay = case["isolated_recheck"]
+            if observe_junit(verify_file(root, replay["junit"])) != {identity: ["failure"]}:
+                raise ValueError(f"The isolated recheck disagrees with the recorded failure: {case['node']}")
+            if verify_file(root, replay["terminal"]).read_text(encoding="utf-8-sig").strip() != "1":
+                raise ValueError(f"The isolated recheck process disagrees with the recorded failure: {case['node']}")
+            verify_file(root, replay["log"])
+            diagnostic = case["instrumented_diagnostic"]
+            if (observe_junit(verify_file(root, diagnostic["junit"])) != {identity: ["passed"]}
+                    or verify_file(root, diagnostic["terminal"]).read_text(encoding="utf-8-sig").strip() != "0"):
+                raise ValueError(f"The instrumented diagnostic differs for {case['node']}")
+            for name in ("log", "runner"):
+                verify_file(root, diagnostic[name])
+        frozen_cases = {
+            junit_identity(case["node"])
+            for edition in census["editions"].values()
+            for case in json.loads(verify_file(root, edition["collection"]).read_bytes())
+            if not case["opt_in"] and case["node"].partition("::")[0] in recorded
+        }
+        current_cases = {identity for observed in cases.values() for identity in observed}
+        if len(frozen_cases) != expected_frozen or len(current_cases) != total or not frozen_cases <= current_cases:
+            raise ValueError("The raw results do not preserve the frozen standard variants")
+        same_ids("Additional changed test variants", current_cases - frozen_cases, (
+            junit_identity(case["node"]) for case in additional
+        ))
+        for case in additional:
+            identity = junit_identity(case["node"])
+            if case["outcome"] != ("failure" if identity in open_variants else "passed"):
+                raise ValueError(f"The additional test outcome differs for {case['node']}")
+
+    installed = report["installed_opt_in"]
+    same_ids("Changed test opt-in selection", report["frozen_opt_in_variants"], (installed["node"],))
+    wheel = installed["wheel"]
+    require_fields("Installed Delivery observations", installed["observations"], {
+        "wheel_provenance": {key: value for key, value in wheel.items() if key != "path"},
+        "served_entrypoint_matches_wheel": True, "browser_returncode": 0,
+        "prior_records_preserved": 4, "new_records": 1,
+        "fixture_sha256": installed["fixture"]["sha256"],
+    })
+    if verify_artifacts:
+        verify_file(root, {"path": wheel["path"], "sha256": wheel["wheel_sha256"]})
+        for key in ("fixture", "test_log", "browser_log"):
+            verify_file(root, installed[key])
+        raw = json.loads(verify_file(root, installed["result"]).read_bytes())
+        browser = observe_junit(verify_file(root, installed["browser_junit"]))
+        cases["installed_opt_in"] = observe_junit(verify_file(root, installed["junit"]))
+        if (raw != installed["observations"]
+                or browser != {("installed-delivery.spec.ts", name): ["passed"] for name in installed["browser_cases"]}
+                or cases["installed_opt_in"] != {junit_identity(installed["node"]): ["passed"]}):
+            raise ValueError("Installed Delivery raw observations disagree with their summary")
+        verify_file(root, report["standard_runner"])
+        if json.loads(verify_file(root, report["runner_versions_capture"]).read_bytes()) != report["runner_versions"]:
+            raise ValueError("The changed test runner versions differ from the capture")
+    linked = {identity for identity, entry in entries.items() if CHANGED_TEST_EVIDENCE.as_posix() in entry["evidence"]}
+    bindings = report["pinned_test_declarations"]
+    same_ids("Current changed test links", bindings, linked)
+    for identity, proof in bindings.items():
+        declaration = declarations[identity]
+        path = retained_test_source(declaration)
+        if path not in recorded or proof["source_blob"] != after[path][1]:
+            raise ValueError(f"Incorrect changed test blob for {identity}")
+        module, name = junit_identity(f"{path}::{declaration['symbol'].replace('.', '::')}")
+        variants = proof["variants"]
+        if not variants or any(variant.partition("[")[0] != name for variant in variants):
+            raise ValueError(f"Incorrect changed test selectors for {identity}")
+        if verify_artifacts and any(cases[proof["run"]].get((module, variant)) != ["passed"] for variant in variants):
+            raise ValueError(f"Missing passing evidence for {identity}")
+    return {"files": len(recorded), "standard_passes": measured["passed"], "frozen_variants_retained": expected_frozen,
+            "open_standard_variants": len(open_variants), "installed_opt_in_passes": 1, "linked_declarations": len(linked)}
 
 
 def verify_retained_pytest_results(
@@ -1707,6 +1855,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         root, snapshots["test_baseline"], entries, (*observed_pytest, *observed_rechecks),
         verify_artifacts=verify_replay_artifacts,
     )
+    changed_test_replay = verify_changed_test_replay(
+        root, snapshots["test_baseline"], entries, verify_artifacts=verify_replay_artifacts,
+    )
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
@@ -1775,6 +1926,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         **({"retained_pytest_rechecks": retained_rechecks} if retained_rechecks else {}),
         "current_pytest_source_evidence": current_test_sources,
         "historical_failure_replay_source_evidence": historical_failure_replay,
+        "current_changed_test_replay": changed_test_replay,
         "pinned_acceptance_methods": pinned_acceptance,
         "scope": "Inventory identities, counts, crosswalk, replayed classifications and evidence links. Functional coverage requires separate evidence.",
     }

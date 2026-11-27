@@ -52,6 +52,42 @@ def passing_cases(path: Path) -> tuple[set[str], Counter]:
     return files, cases
 
 
+def reconcile_case_timeouts(initial: Path, replay: Path) -> tuple[set[str], Counter, dict]:
+    report = ET.parse(initial).getroot()
+    require(report.tag == "testsuites" and report.get("name") == "vitest tests", f"Invalid Vitest report: {initial}")
+    files = set()
+    cases: Counter = Counter()
+    failed: Counter = Counter()
+    for suite in report:
+        path = suite.attrib["name"]
+        module = f"frontend/{path}"
+        require(suite.tag == "testsuite" and module not in files and len(suite) == int(suite.attrib["tests"]),
+                f"Incomplete Vitest suite: {path}")
+        for case in suite:
+            title = case.attrib["name"]
+            require(case.tag == "testcase" and case.attrib["classname"] == path
+                    and all(child.tag in ("failure", "system-out", "system-err") for child in case),
+                    f"Unexpected Vitest outcome: {path} {title}")
+            cases[module, title] += 1
+            failures = case.findall("failure")
+            if failures:
+                require(len(failures) == 1 and failures[0].get("message", "").startswith("Test timed out in 5000ms."),
+                        f"Only timed-out cases can be reconciled: {path} {title}")
+                failed[module, title] += 1
+        files.add(module)
+    require(failed and cases.total() == int(report.attrib["tests"])
+            and failed.total() == int(report.attrib["failures"]) and report.get("errors", "0") == "0",
+            f"Invalid Vitest timeout counts: {initial}")
+    replay_files, replay_cases = passing_cases(replay)
+    require(replay_files == {path for path, _ in failed}
+            and replay_cases == Counter({key: count for key, count in cases.items() if key[0] in replay_files}),
+            "The isolated replay must pass all original cases in every affected file")
+    return files, cases, {
+        "direct_passes": cases.total() - failed.total(), "timeouts": records(failed),
+        "isolated_passes": replay_cases.total(),
+    }
+
+
 def records(cases: Counter) -> list[dict]:
     return [{"file": path, "title": name, "occurrences": count}
             for (path, name), count in sorted(cases.items())]
