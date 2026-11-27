@@ -5990,3 +5990,19 @@ The wheel served all 79 frontend assets and retained 1,408 identical
 non-frontend members, 19 public MCP tools and eight resources. A62
 remains partial and A92 remains pending.
 [Discovery history keyboard verification](inventory/r5-discovery-history-keyboard-verification.json).
+
+### Activity headings at narrow panel widths
+
+The previous installed wheel clipped the Ideation summary at 390 × 844.
+The shared Activity heading now wraps the action, summary and metadata
+according to the space in its panel. The installed replay exercised
+Ideation, Refinement, Spec and Card at 320 × 768, 390 × 844 and 1,440 × 960.
+All four preserved visible focus, keyboard disclosure and before/after
+values. REST readback preserved entity versions and Discovery snapshots.
+
+All 241 focused Vitest cases and the installed Chromium case passed.
+The wheel served all 79 frontend assets and retained 1,408 byte-identical
+non-frontend members, 19 public MCP tools and eight resources. Both
+disposable databases contained the same misencoded arrow in Ideation
+transition summaries. A62 remains partial and A92 remains pending.
+[Activity heading width verification](inventory/r5-activity-heading-width-verification.json).

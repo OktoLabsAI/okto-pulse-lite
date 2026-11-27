@@ -1,8 +1,8 @@
 {
   "baseline": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
   "typescript": "5.6.3",
-  "checked_files": 71,
-  "checked_declarations": 965,
+  "checked_files": 72,
+  "checked_declarations": 971,
   "checked_modules": 12,
   "scope": "Matched KEEP declarations and, for modules classified KEEP, the ordered top-level syntax outside approved standalone declarations. Digests exclude comments.",
   "files": {
@@ -364,7 +364,7 @@
     },
     "frontend/src/components/ideations/IdeationModal.tsx": {
       "baseline_blob": "0385b9ce7a619ae8a200b00ac361448933152995",
-      "candidate_blob": "dad66a23f4fefb180d564a339e08be715da5d223",
+      "candidate_blob": "a5e7341e2211c4c4153bd883a8edc4f0745eafa9",
       "declarations": {
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#IdeationModalProps::94": "54c804a3fffdd0d1c21be26282a2696e68ab06145aab547f508fcdd06f03a7f1",
         "ui_components:community:frontend/src/components/ideations/IdeationModal.tsx#ModalTab::102": "6cc4735374a3966814b2997678a3cd6d918a570964a67dd0a029ffc9d99de43d",
@@ -572,7 +572,7 @@
     },
     "frontend/src/components/refinements/RefinementModal.tsx": {
       "baseline_blob": "71f0be76d167e780e74eaea7d892694a74bc591d",
-      "candidate_blob": "dff7ef091ddc49d5ff5b185207694e4cf23a830b",
+      "candidate_blob": "d7a0653bfb0caed1493f4407fb5d07d175c37fdd",
       "declarations": {
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#RefinementModalProps::109": "9bc8d65ba31d00cefa1aa259a059ab652839c31b28663e12288a040e8d0f339c",
         "ui_components:community:frontend/src/components/refinements/RefinementModal.tsx#ModalTab::117": "e328755b21b2a92337fd1f9267cc5f7b34aaddd41b4c1fa7f78bd9752ff1d51c",
@@ -613,6 +613,18 @@
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabMountStrategy:AccessibleTabMountStrategy:10": "9bbc83319dc79765ed8310eee0cff7a52f0979b1e42883457152eb19f83a6049",
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanelProps:AccessibleTabPanelProps:33": "1a03bbcff89afa04bc776d7e7cb3fc9c16f39447df30908d744402c259945351",
         "ui_components:community:frontend/src/components/shared/AccessibleTabs.tsx#AccessibleTabPanel:AccessibleTabPanel:251": "7da6f63a7ba035a12d529a2761ff4ced8112bd455b9f25d8140aeff94a331298"
+      }
+    },
+    "frontend/src/components/shared/ActivityHistoryList.tsx": {
+      "baseline_blob": "9928563c7bb5d60b5230dd22701b67008f283312",
+      "candidate_blob": "c835d9886d21cd71e16f6466c2e89c4fc2a18c85",
+      "declarations": {
+        "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#ActivityHistoryChange:ActivityHistoryChange:4": "ac3d67c74604b6637ffe4a89ec5d5ff585e48e3333516a0a39634f2b086489f6",
+        "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#ActivityHistoryEntry:ActivityHistoryEntry:10": "95f1f22ec5532373c25285e14bd373a8068804a85c6c8b9f0861898ca07bd04d",
+        "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#ActivityHistoryListProps:ActivityHistoryListProps:21": "cfe7059af7964cd89e4cf390bded39aef5757145391974855c16dc683360eafc",
+        "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#DEFAULT_ACTION_LABELS::29": "1152f8a6a2ef5077c2857c0bc608237f9b9761b58026af94d4a9622f40378bb2",
+        "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#DEFAULT_ACTION_COLORS::44": "6e04a03eef90b2a89dd17d7101a6a21c583ce1d39c50c36f241101a8964c99fa",
+        "ui_components:community:frontend/src/components/shared/ActivityHistoryList.tsx#FALLBACK_ACTION_COLOR::55": "33c234afed65022ed36b7f60839392bccaa08b9c0b69b91e852c8072ca54afa0"
       }
     },
     "frontend/src/components/specs/ContractsTab.tsx": {
