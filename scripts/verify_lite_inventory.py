@@ -606,9 +606,10 @@ def verify_source_results(root: Path, files: dict, matrix: dict, entries: dict) 
     eligible = source_evidence_ids(matrix.values(), set(results))
     linked = {identity for identity, entry in entries.items() if SOURCE_PROOFS in entry["evidence"]}
     same_ids("Pinned source preservation links", eligible, linked)
+    linked_counts = Counter(identity.partition(":")[0] for identity in linked)
     return {
         "qualified_files_by_kind": dict(kinds),
-        "linked_surfaces_by_inventory": dict(Counter(identity.partition(":")[0] for identity in linked)),
+        "linked_surfaces_by_inventory": dict(sorted(linked_counts.items())),
     }
 
 

@@ -94,12 +94,12 @@
       "recorded_namespace_rewrite": 2363
     },
     "linked_surfaces_by_inventory": {
-      "files": 4541,
-      "ui_components": 2544,
-      "domain": 1763,
-      "resource_candidates": 316,
       "architecture": 1035,
-      "gate_candidates": 687
+      "domain": 1763,
+      "files": 4541,
+      "gate_candidates": 687,
+      "resource_candidates": 316,
+      "ui_components": 2544
     }
   },
   "pinned_declaration_results": {
