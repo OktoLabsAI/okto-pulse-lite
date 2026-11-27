@@ -5950,3 +5950,25 @@ unsupported copy without changing its database or file list.
 A02, A03, A04 and A68 remain partial. The replay adds current artifact
 evidence to A92, which remains pending for the full functional audit.
 [Current release preservation replay](inventory/r5-current-release-preservation-replay.json).
+
+### Guideline enforcement across Ideation evaluations
+
+The installed release replay started two Ideations with equivalent content
+and Blocking bindings. Editing one Board to Advisory advanced the binding
+revision. Both already-open evaluations kept their original Blocking
+scope after the edit and after a restart.
+
+Two new Ideations captured the different current Board policies. The
+missing-assessment blocker applied to both. After recording the same
+current score of 60 against a threshold of 70, REST and MCP agreed that
+the Advisory policy allowed the transition and the Blocking policy
+refused it. At restart the decisions held. The Advisory Ideation moved to
+Done through REST. The control Ideation rejected both a REST move and
+`pulse_transition` with the native Policy Compliance reason, preserving
+its version and status. The comparison used explicit not-applicable
+decisions for Architecture and Mockup and kept the historical metric
+definition intact.
+
+All 18 installed Community, 18 Core source and 21 frontend guideline
+configuration cases passed. A16 remains partial across the other gates.
+[Guideline binding policy verification](inventory/r5-guideline-binding-policy-verification.json).

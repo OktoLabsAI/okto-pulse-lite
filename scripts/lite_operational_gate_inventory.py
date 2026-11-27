@@ -28,6 +28,7 @@ class Gate:
     scope: str = "Board"
     spec_fields: tuple[str, ...] = ()
     configuration_ui: tuple[str, ...] = ()
+    runtime_evidence: tuple[str, ...] = ()
 
 
 AMBIGUITY = "services/ambiguity_assessment.py"
@@ -188,6 +189,7 @@ GATES = {
             "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:639",
             "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:1082",
         ),
+        runtime_evidence=("inventory/r5-guideline-binding-policy-verification.json",),
     ),
 }
 
@@ -263,7 +265,8 @@ def operational_gate_rows(load: Callable[[str], bytes], board_rows: list[dict]) 
             "service_reference_candidates": json.dumps(sources),
             "test_reference_candidates": json.dumps([tests.reference(test_file.removeprefix("tests/"), test_name)]),
             "disposition": gate.disposition, "authority": gate.authority,
-            "resulting_rule": gate.resulting_rule, "test_evidence": "; ".join((*historical, EVIDENCE)),
+            "resulting_rule": gate.resulting_rule,
+            "test_evidence": "; ".join((*historical, EVIDENCE, *gate.runtime_evidence)),
         })
     return rows
 

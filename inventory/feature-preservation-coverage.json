@@ -70133,7 +70133,8 @@
     "gate_contract:guideline_semantic_transition": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-guideline-binding-policy-verification.json"
       ]
     },
     "gate_contract:human_control_required": {
