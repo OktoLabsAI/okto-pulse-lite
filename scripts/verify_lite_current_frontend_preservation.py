@@ -90,7 +90,9 @@ def compare(repo: Path, audit: Path) -> dict:
             and declared.keys() - passed == unsupported,
             "Current browser outcomes contain an unresolved declaration or an unexpected failure")
 
-    vitest = compare_vitest(repo, candidate_file="r5-current-frontend-test-run.json")
+    vitest = compare_vitest(
+        repo, candidate_file="r5-current-frontend-test-run.json", review_file="r5-current-frontend-case-review.json",
+    )
     require(not vitest["original_files_missing_in_lite_junit"]
             and not vitest["original_only_cases_requiring_followup"],
             "The pinned unit test reconciliation has unresolved cases")

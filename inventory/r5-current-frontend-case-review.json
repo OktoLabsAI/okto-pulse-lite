@@ -102,7 +102,7 @@
     },
     "frontend/src/components/guidelines/__tests__/GuidelineRevisionEditor.test.tsx": {
       "pinned_test_blob": "5f8172b4f250cbec4d9f3c36c9ae9584b080e998",
-      "lite_test_blob": "bfbaf4eea44bbeaf8c4521ae090c52fa51ba6deb",
+      "lite_test_blob": "506e9f19b7c609fb0739401ac5f498b633a22a0f",
       "cases": {
         "GuidelineRevisionEditor semantic authoring > creates a semantic revision using the native REST patch": {
           "status": "authorized_change",
@@ -197,12 +197,14 @@
           "observation": "The old action discarded custom metric definitions on a new revision. The current text revision preserves existing definitions."
         },
         "GuidelineRevisionEditor semantic authoring > refuses an unsupported wire target without offering conversion or writing": {
-          "status": "requires_followup",
+          "status": "passing_counterpart",
           "authority": [
             "A1-13"
           ],
-          "lite_titles": [],
-          "observation": "The old test injected a malformed metric target into a loaded revision and checked that editing its title could not issue a write. The read-only valid-history case does not exercise the malformed transport response."
+          "lite_titles": [
+            "GuidelineRevisionEditor > refuses an unsupported wire target without offering conversion or writing"
+          ],
+          "observation": "After restoring the pinned guard, this passing case displays the raw unsupported target, keeps the write disabled after an edit, and verifies that no revision mutation was called."
         },
         "GuidelineRevisionEditor semantic authoring > rejects a threshold outside 0..100": {
           "status": "authorized_change",
@@ -322,7 +324,7 @@
     },
     "frontend/src/components/layout/AgentsModal.reveal-once.test.tsx": {
       "pinned_test_blob": "22c32667db0d34bb53d4d3ca498eb336e98b09e5",
-      "lite_test_blob": "f576ae79eafb3f1b6d9526713acd6b3a6dbed20b",
+      "lite_test_blob": "68b1a95a9f0a317a1dad6aa72095d8d1c8c1dc93",
       "cases": {
         "AgentsModal reveal-once credentials > edits Full Control from its real preset base and stores a sparse delta": {
           "status": "authorized_change",
@@ -374,17 +376,6 @@
           ],
           "observation": "This fixture exercised invalid role flags in the removed editor. Binary assignment performs no role-flag edit."
         },
-        "AgentsModal reveal-once credentials > keeps the reveal-once buffer through refetch while the modal stays open": {
-          "status": "requires_followup",
-          "authority": [
-            "M14",
-            "R04"
-          ],
-          "lite_titles": [
-            "AgentsModal reveal-once credentials > keeps the reveal-once buffer while switching between agent panels"
-          ],
-          "observation": "The preset change that forced a My Agents refresh was removed under R04. The current test checks buffer and clipboard survival across tabs, leaving refresh after a read-authority change to verify separately."
-        },
         "AgentsModal reveal-once credentials > resolves a preset-less delta from Full Control when built-ins are shuffled": {
           "status": "authorized_change",
           "authority": [
@@ -409,7 +400,7 @@
     },
     "frontend/src/components/layout/Header.board-settings.test.tsx": {
       "pinned_test_blob": "32e042694b8eb8a071ab23ed46ea6d46e76b4f19",
-      "lite_test_blob": "655ea059e1dd63176227371d5c048f8c61dbef86",
+      "lite_test_blob": "6291d74aaa73c0d96cd9be2bb667c418b682866e",
       "cases": {
         "Header Board settings resource automation > persists agent self-answering through the existing board update flow": {
           "status": "authorized_change",
@@ -507,6 +498,25 @@
             "frontend credential surface gate > scans the generated Mermaid bundle for standalone credentials"
           ],
           "observation": "The credential scan keeps the original allowlist and verifies that the generated asset excludes only the exact dependency literal while still detecting an unrelated fixture."
+        }
+      }
+    },
+    "frontend/src/hooks/useBoardRuntimeActivation.test.tsx": {
+      "pinned_test_blob": "78b2707c03763500b14f4e21f1814135e322ea6d",
+      "lite_test_blob": "a54fb6bf3c4d1c014029cdca1eb9300fe2340eef",
+      "cases": {
+        "exhausts typed busy after three attempts and reports it separately from unavailable": {
+          "status": "authorized_change",
+          "authority": [
+            "K01",
+            "M11",
+            "A62"
+          ],
+          "lite_titles": [
+            "exhausts typed busy after four attempts and reports it separately from unavailable",
+            "recovers when a busy graph outlasts the first two retries"
+          ],
+          "observation": "The approved graph activation retry uses three delays of one, two and four seconds. The terminal test still requires a single distinct busy notification and no later retry. The added success case checks a fourth attempt with no error notification."
         }
       }
     }

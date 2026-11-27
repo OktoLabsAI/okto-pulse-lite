@@ -486,5 +486,334 @@
         "sha256": "233100a229d5ac1f3b4e52f745b65b9718e53004302b6a435b2a5eb6f5e5976e"
       }
     }
+  },
+  "current_installed_comparison": {
+    "scope": "Same installed artifact across frontend, HTTP/OpenAPI, MCP and SQLite schema and recovery. Source inventory, test and catalog comparisons have their stated coverage.",
+    "source_commit": "096c5d3f9ac47e76b032e3a1db200c7db9516adc",
+    "reviewed_checkout": "faa43b5a2a42734e2aeec9a56a37f518a706d54e",
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1484,
+      "payload_sha256": "c332a1ef0321ffee91a6a6d1bfe346f972b5d77f5fd86a2e949c41ec4fce71e7",
+      "wheel_sha256": "20363db654fa6aa29abb017e6dffc05604c77041b87573f5b91647fb722910a0",
+      "installed_member_count": 1488,
+      "path": "D:/tmp/r5qa-5ff971bc/shared-dialogs-13ca2689/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl"
+    },
+    "runtime_environment": "A disposable isolated Python virtual environment installed the candidate wheel and reused the previously hash-checked lock dependencies. The interpreter processed the dependency directory's PyWin32 bootstrap.",
+    "frontend": {
+      "original_paths": 736,
+      "unchanged_paths": 616,
+      "modified_paths": 120,
+      "added_paths": 7,
+      "removed_paths": 0,
+      "file_comparison": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/ui-files.json",
+        "sha256": "033c976ef2d16669d5e6a113f60a28d7c1fa2997cc671d216c1a53b1959f993c"
+      },
+      "declaration_comparison": {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-ui-declaration-source-evidence.json",
+        "sha256": "e64c2734b08731c14857b5008f52407b2fc70944422a7f71e10b3babba12c12d"
+      },
+      "retained_declarations_compared": 984,
+      "manifest_entries_served": 79,
+      "asset_evidence": {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-packaged-diagram-resources.json",
+        "sha256": "670ac459573c02df59d93ec2b7ce9e6a3b6bd768a19bb5befe877047bc63ccfc"
+      },
+      "installed_keyboard_checks": {
+        "path": "D:/Projetos/Techridy/okto-pulse-lite/.worktrees/r5/inventory/r5-stage-keyboard-navigation-verification.json",
+        "sha256": "79f750b4f8ab668641c5bb1c72770e956916e3ecf6bc1b0ad58eef7ebb63ae7c"
+      },
+      "vitest": {
+        "files": 309,
+        "passed": 3175,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.xml",
+          "sha256": "8f11e968753208b96801e6d4e1e8c21c48999e98eab1a3a85507b48ad6bfdac0"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.log",
+          "sha256": "c88ff1d95140c1f890532e72c81d20cad2e36b7514a376cf7e537b6bb0417948"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/frontend.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "pinned_files": 305,
+        "pinned_passes": 3105,
+        "same_title_occurrences": 3065,
+        "pinned_only_case_dispositions": {
+          "authorized_change": 28,
+          "passing_counterpart": 12
+        },
+        "requires_followup": [],
+        "frontend_git_tree": "3a80c1289f21680864f3fac97df7a5b0b8a300f1",
+        "shared_package_lock_git_blob": "d77a73a0f13914af3a161487244675e37493724a"
+      }
+    },
+    "rest": {
+      "baseline_route_registrations": 425,
+      "installed_route_registrations": 464,
+      "removed_operations": [],
+      "installed_openapi_canonical_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+      "added_operations": 39,
+      "changed_operations": 18,
+      "framework_http": {
+        "GET:/docs": 200,
+        "HEAD:/docs": 200,
+        "GET:/docs/oauth2-redirect": 200,
+        "HEAD:/docs/oauth2-redirect": 200,
+        "GET:/openapi.json": 200,
+        "HEAD:/openapi.json": 200,
+        "GET:/redoc": 200,
+        "HEAD:/redoc": 200
+      },
+      "registry": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/rest.json",
+        "sha256": "6f1019fec3b0a964d83663faf18ade2b593812efc470b680251131e79490e2cc"
+      },
+      "live_http": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/live.json",
+        "sha256": "fcc855a78dc5ab0a0c96e50af0179464a40fd5fd76d90f5c0fb35d47e55d42d5"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/registry-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "mcp": {
+      "native_tools": 290,
+      "unchanged_native_tool_schemas": 289,
+      "public_tools": 19,
+      "published_and_fallback_resources": {
+        "pulse-lite://guides/bootstrap": {
+          "version": 2,
+          "bytes": 693,
+          "sha256": "530a6be115f9fde91c85a89aeb3afcba1c53dad48479ae2380e60d7f35d72d80",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/discovery": {
+          "version": 9,
+          "bytes": 1283,
+          "sha256": "a77f2084aa7bbf929888777d82ea8a9527cd3a344980199fdecd68ab5b2fd07c",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/specification": {
+          "version": 9,
+          "bytes": 2727,
+          "sha256": "1912feb5f83d589c7f90e46f2ea913186170dcbcb8c30b18532f69f3ea5d99c2",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/execution": {
+          "version": 9,
+          "bytes": 1525,
+          "sha256": "73d5ad8f9f0b128b4076a74962dcefe8aad72bc2eebd7a3c5f388da4a390a30a",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/progress": {
+          "version": 1,
+          "bytes": 631,
+          "sha256": "181ebf7b5f0bef26749bcece6345300615e106b454b5dab726aefcbffb3bfe7b",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/project-resources": {
+          "version": 9,
+          "bytes": 3286,
+          "sha256": "653beae984ff9929a51e74a35e6d463f2cb7e72e5b6b95ad008d9a051d41d73a",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/knowledge": {
+          "version": 5,
+          "bytes": 951,
+          "sha256": "00cc324325475d463ace136ca4b7c4c2a85f8075c7ac97a54938e1006e556080",
+          "identical_tool_fallback": true
+        },
+        "pulse-lite://guides/recovery": {
+          "version": 3,
+          "bytes": 665,
+          "sha256": "99e95f189e1cf5ff78520540170118a6010a75cf30cd8bd49fab54dfeb23cb7f",
+          "identical_tool_fallback": true
+        }
+      },
+      "unassigned_board_refused": true,
+      "rest_ui_only_tools_with_verified_routes": 181,
+      "crosswalk": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/mcp.json",
+        "sha256": "40f16ff78d6063298ac044e85d92ee6c483c8b03728cc6e62e8764f208aac97e"
+      },
+      "live_http": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/live.json",
+        "sha256": "fcc855a78dc5ab0a0c96e50af0179464a40fd5fd76d90f5c0fb35d47e55d42d5"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/live-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    },
+    "storage_and_recovery": {
+      "disposable_stores_only": true,
+      "baseline_fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/fixture-v408.db",
+        "sha256": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea"
+      },
+      "preserved_sqlite_objects": 1043,
+      "installed_sqlite_objects": 1058,
+      "copy_upgrade_steps": [
+        {
+          "source_version": 408,
+          "target_version": 409,
+          "authority": [
+            "M01",
+            "M05",
+            "M12",
+            "R03",
+            "A1-05"
+          ],
+          "target_schema_sha256": "a07eecb78020b7cc8683ebc0dfc79cd4244e2f9b20f52ea73089f43d371a9bc4",
+          "unchanged_schema_objects": 1043,
+          "preserved_tables": 168,
+          "preserved_tables_sha256": "a315a635d1d3e3e63fed19a585d6641f599b0dcde8a28ba9d7f8e86c77639afa",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "index",
+              "name": "ix_lite_progress_board",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "index",
+              "name": "ix_lite_progress_card",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "table",
+              "name": "lite_mutation_receipts",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "table",
+              "name": "lite_progress_results",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_mutation_receipt_delete",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_mutation_receipt_update",
+              "table": "lite_mutation_receipts"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_progress_scope_insert",
+              "table": "lite_progress_results"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_progress_scope_update",
+              "table": "lite_progress_results"
+            }
+          ]
+        },
+        {
+          "source_version": 409,
+          "target_version": 410,
+          "authority": [
+            "M06",
+            "M07",
+            "M12"
+          ],
+          "target_schema_sha256": "856f4fa3f19897e3919dc9d89ed5d2ff51d981318cf42082ada15f3f444af988",
+          "unchanged_schema_objects": 1051,
+          "preserved_tables": 170,
+          "preserved_tables_sha256": "0b9b89ff301eed22f7a14cefbc842560cdfc2a35f7b6a7c88601b6535eb9c47d",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "index",
+              "name": "ix_lite_corrective_origin",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "index",
+              "name": "ix_lite_corrective_spec",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "index",
+              "name": "ux_lite_corrective_bug_active",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "table",
+              "name": "lite_corrective_links",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_corrective_history_update",
+              "table": "lite_corrective_links"
+            },
+            {
+              "kind": "trigger",
+              "name": "trg_lite_corrective_scope_insert",
+              "table": "lite_corrective_links"
+            }
+          ]
+        },
+        {
+          "source_version": 410,
+          "target_version": 411,
+          "authority": [
+            "M05",
+            "M08",
+            "M12",
+            "A1-07"
+          ],
+          "target_schema_sha256": "d5fe3660f3aed9f53fdaffdbd46528af9a6064fecd5496da686abd9f89c21b19",
+          "unchanged_schema_objects": 1057,
+          "preserved_tables": 171,
+          "preserved_tables_sha256": "46b41276b31c6de539b547a2c135330183350540aa4955971588dbbea5d8dc47",
+          "source_database_unchanged": true,
+          "added_objects": [
+            {
+              "kind": "table",
+              "name": "lite_card_progress_revisions",
+              "table": "lite_card_progress_revisions"
+            }
+          ]
+        }
+      ],
+      "startup_refusal": {
+        "exit_code": 2,
+        "reason": "STORE_INCOMPATIBLE",
+        "database_sha256_before_and_after": "3672954db0048d96e491fa35679045d36511635a3c07a8d0421a43cadd539fea",
+        "home_paths_before_and_after": [
+          "data",
+          "data/pulse.db"
+        ]
+      },
+      "graph_reopened_after_restart_and_restore": true,
+      "backup_files_checked": 1681,
+      "installed_smoke": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/smoke-current.json",
+        "sha256": "09f2cbb31548e4498e2f32eecf19912df32f0677e8e47543311c2a9c1655a997"
+      },
+      "smoke_terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/smoke-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "sqlite_and_copy_validation": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/storage-current.json",
+        "sha256": "1928ad192e6cb227e6e71ca57d63c3025f938ae97792e721b171444aa916403e"
+      },
+      "sqlite_terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/release-faa43b5a/storage-current.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      }
+    }
   }
 }

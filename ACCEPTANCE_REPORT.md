@@ -6540,3 +6540,29 @@ payload delta in the frontend bundle. The two UI declarations now point
 to the rendered flows in the preservation inventory. A02 and A62 remain
 partial.
 [Browser results and source bindings](inventory/r5-stage-keyboard-navigation-verification.json).
+
+### Same-wheel frontend, REST, MCP and storage verification
+
+The installed R5 wheel served 79 frontend manifest entries. Its
+source comparison covered the 736 tagged frontend paths. The full
+current Vitest suite passed 3,175 cases in 309 files.
+Its results matched 3,065 pinned passing test titles in the same
+files. The original-only title reviews accounted for the remaining
+pinned cases.
+
+The wheel registered 464 application HTTP operations, including the
+425 pinned operations and 39 classified additions. All eight
+framework GET and HEAD endpoints responded. The served OpenAPI
+fingerprint matched the installed declaration comparison. MCP listed
+290 native tool definitions internally and 19 public tools. All eight
+public guide bodies matched the packaged manifest and the corresponding
+`pulse_read` responses.
+
+The same package restarted and opened the restored copy of the
+disposable Board. SQLite retained all 1,043 pinned schema objects.
+The copy upgrade verified formats 408 through 411 and a direct start
+on the v408 fixture refused before modifying it.
+
+A68 and A92 require further behavioral coverage for the remaining
+inventory entries.
+[Same-wheel comparison and test artifacts](inventory/r5-release-cross-surface-replay.json).
