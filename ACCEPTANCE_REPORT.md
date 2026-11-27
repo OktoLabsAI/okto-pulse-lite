@@ -5554,3 +5554,18 @@ The consistency verifier also checked all 30,612 matrix identities and
 matched 830 PNG captures to the UI report. The verifier checks evidence
 links and artifact integrity for the inventory.
 [Current inventory consistency](inventory/r5-current-inventory-consistency.json).
+
+### Board settings and gate decisions on the current wheel
+
+The current installed wheel preserved all 58 tagged Board Settings schema
+paths after restart on a disposable home. The replay exercised seven
+coverage overrides and seven further planning policy edits. The scoped
+decisions agreed between REST and `pulse_next`, and the control Board
+retained its settings. The test rejected invalid policy values and an
+outdated Flow Health edit. Restoring the Task-link policy reintroduced the
+blocker until the test added the missing link through MCP.
+
+The current source passed 108 Checklist and Spec validation backend cases
+and 36 cases for Board Settings, Spec Checklist, Help and the REST client.
+[Installed Board Settings replay](inventory/r5-board-settings-runtime-verification.json) ·
+[Checklist regression reports](inventory/r5-checklist-gate-board-settings-verification.json).

@@ -255,5 +255,60 @@
         "sha256": "0319f886a497e0d0d96491828ada30bbeeddf2e09b5a7bd6e32fa7740d37fbd3"
       }
     }
+  },
+  "latest_installed_release_replay": {
+    "source_commit": "3f357f11125cc9c567730ba65463f905d758ab4b",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+    },
+    "runtime_report": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-report.json",
+      "sha256": "a5631105d8f882de093cb53816b48718dcb69974124d84961114d8cc153c5c71"
+    },
+    "terminal_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-run.log",
+      "sha256": "2461972c1ef3975f77914e2676dec7eb3a0798a29020e5cf11df00e0e02cf99b"
+    },
+    "startup_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-home/serve-1.log",
+        "sha256": "873aaec17759afdb65d8ad0bf2411a5346646cf57db20674f6f100740588004a"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/settings-home/serve-2.log",
+        "sha256": "6cf763c7f969bee9d6487c9a57d33a12728e565da5c099c4143f98f81d37bdda"
+      }
+    ],
+    "settings_paths_verified_after_restart": 58,
+    "coverage_override_edits": [
+      "skip_test_coverage_global",
+      "skip_rules_coverage_global",
+      "skip_trs_coverage_global",
+      "skip_contract_coverage_global",
+      "skip_ir_coverage_global",
+      "skip_or_coverage_global",
+      "skip_task_requirement_link_gate_global"
+    ],
+    "extended_planning_edits": [
+      "require_architecture",
+      "disable_resource_coverage",
+      "reenable_resource_coverage",
+      "derive_mockups_only",
+      "disable_resource_automation",
+      "disable_spec_validation",
+      "skip_code_evidence"
+    ],
+    "rest_and_mcp_planning_agreed": true,
+    "task_link_remediation_accepted": true,
+    "matched_prior_settings_and_contract_fields": [
+      "paths_verified_after_restart",
+      "planning_policy_components",
+      "planning_decision_fields",
+      "partial_edit_preserved_other_fields",
+      "control_board_unchanged",
+      "rejected_flow_health_revision",
+      "rejected_invalid_values"
+    ]
   }
 }

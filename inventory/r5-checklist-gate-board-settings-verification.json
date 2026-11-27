@@ -135,5 +135,30 @@
       "sha256": "53ddd309e69a1c569bc224c5ad92eb49da6847d125c385e6d4e1f1d140e8a402"
     }
   },
-  "scope_limit": "The retained Checklist gate and seeded Board activation are verified on this candidate. Aggregate Board-gate and release acceptance remain open."
+  "scope_limit": "The retained Checklist gate and seeded Board activation are verified on this candidate. Aggregate Board-gate and release acceptance remain open.",
+  "current_source_regressions": {
+    "source_commit": "3f357f11125cc9c567730ba65463f905d758ab4b",
+    "backend": {
+      "passed": 108,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/retained.xml",
+        "sha256": "f56d0ab5465640e5d3e169389905b73b1c65a168a97e52cb7a2f5961794b0ac5"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/retained-run.log",
+        "sha256": "a113a9e328dbd23adc172de0c241d927c0bcf67990285b1865ae50947f2aa82e"
+      }
+    },
+    "frontend": {
+      "passed": 36,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-ui.xml",
+        "sha256": "be50eed0c8e8ad77ab84c62f09706ef3089bddaeed3298ede04e19db93c0e371"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-current-replay-3f357f11/checklist-ui.log",
+        "sha256": "7de3bdc8944f509112dfca2bab15bd645de9cb63eeea355e0cd54b9a87331c1c"
+      }
+    }
+  }
 }
