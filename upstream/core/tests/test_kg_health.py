@@ -2011,9 +2011,14 @@ async def test_each_blocking_health_probe_respects_endpoint_budget(
         "stale_canonical_parity": [],
         "digest_layer_parity": {
             "status": "available",
-            "reason": "no_digests",
-            "digests": [],
-            "board_meta": {},
+            "reason": "ok",
+            "digests": [{
+                "board_id": kg_health_board,
+                "digest_id": "decision-digest",
+                "original_node_id": "decision",
+                "actual_layer": "canonical",
+            }],
+            "board_meta": {"decision": {"node_type": "Decision", "graph_layer": "working"}},
             "needs_overlay": False,
         },
     }
@@ -2112,6 +2117,18 @@ async def test_each_blocking_health_probe_respects_endpoint_budget(
         assert diagnostic["status"] == "unavailable"
         assert "probe_budget_exceeded" in diagnostic["reason"]
         assert result["metric_status"] == "unavailable"
+        if blocked_probe in {"graph_metrics", "digest_layer_parity"}:
+            mismatch_counts = [
+                issue["count"] for issue in result["health_issues"]
+                if issue["code"] == "digest_vs_board_layer_mismatch"
+            ]
+            digest_status = result["probe_diagnostics"]["digest_layer_parity"]["status"]
+            if blocked_probe == "graph_metrics":
+                assert digest_status == "available"
+                assert mismatch_counts == [1]
+            else:
+                assert digest_status == "unavailable"
+                assert mismatch_counts == []
         if blocked_probe in {"cognitive_items", "rebuild_source_diagnostics"}:
             assert result["current_kg_generation_id"] == "generation-probe-test"
             current_generation = result["probe_diagnostics"]["current_generation"]

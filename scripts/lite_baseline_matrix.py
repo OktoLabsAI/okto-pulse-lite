@@ -468,6 +468,9 @@ TEST_DELTA_SYMBOLS = {
         "test_test_scenario_same_status_evidence_uses_execute_permission",
     },
     **CORE_RELOCATED_SOURCE_TESTS,
+    "tests/test_kg_health.py": CORE_RELOCATED_SOURCE_TESTS["tests/test_kg_health.py"] | {
+        "test_each_blocking_health_probe_respects_endpoint_budget",
+    },
     "tests/test_kg_spec_draft_canonical_leak.py": {
         "test_done_spec_materializes_canonical_positive_control",
         "test_non_final_spec_never_materializes_canonical",
@@ -2940,6 +2943,12 @@ FILE_DELTAS = {
         )
         for path in CORE_RELOCATED_SOURCE_TESTS
     },
+    ("core", "tests/test_kg_health.py"): (
+        "M01/K17", "Retain the relocated assertions and verify digest parity independently of unrelated metrics timeouts.",
+    ),
+    ("core", "src/okto_pulse/core/services/kg_health_service.py"): (
+        "M01/M11/K17", "Preserve evaluated native digest parity when the separate graph metrics probe is unavailable.",
+    ),
     ("core", "tests/test_kg_spec_draft_canonical_leak.py"): (
         "M01/K17", "Seed stable child IDs and an empty architecture source and history for the retained KG visibility checks.",
     ),
