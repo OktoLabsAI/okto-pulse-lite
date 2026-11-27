@@ -6926,3 +6926,16 @@ limited to the Health service and its RECORD entry. The fresh install
 served the SPA, returned HTTP 200 on KG Health, and exposed 463 OpenAPI
 operations, 19 public MCP tools and eight resources.
 [Regression and installed package evidence](inventory/r5-kg-health-parity-probe-verification.json).
+
+### Board collections, lookups and column windows
+
+The pinned pair and installed Lite matched across 59 requests on eight
+native GET routes. Board lists returned 25 records and then two, with
+stable totals and no duplicates. The replay covered search, archives,
+parent and Board scope, Card-to-Spec filters, column continuation and
+typed errors. Each edition repeated 13 reads unchanged after restart.
+
+The fixtures lived in separate temporary SQLite homes. The REST
+inventory now has 174 native operations with only contract evidence,
+down from 182 before this replay. A03 and A92 remain open.
+[Paired Board pagination and lookup replay](inventory/r5-board-stage-pagination-replay.json).

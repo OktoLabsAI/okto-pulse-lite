@@ -745,7 +745,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps": {
@@ -820,7 +821,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/default-config-diff": {
@@ -890,14 +892,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/ideations/lookup": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/implementation-targets": {
@@ -954,7 +958,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/semantic-guideline-assessments": {
@@ -1014,14 +1019,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/lookup": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/architecture-candidates": {
@@ -1486,7 +1493,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-board-stage-pagination-replay.json"
       ]
     },
     "api_routes:community:GET:/api/v1/ideations/{ideation_id}/snapshots": {

@@ -98,6 +98,7 @@ DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verific
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
+BOARD_STAGE_PAGINATION_EVIDENCE = INVENTORY / "r5-board-stage-pagination-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 KG_HEALTH_PARITY_EVIDENCE = INVENTORY / "r5-kg-health-parity-probe-verification.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
@@ -448,8 +449,7 @@ def stage_knowledge_hash(record: dict) -> str:
     return sha256(body.encode()).hexdigest()
 
 
-def stage_rest_cases(raw: dict, generated_ids: dict) -> dict:
-    """Check UUID-dependent Knowledge hashes before comparing them across editions."""
+def normalize_generated_rest_values(raw: dict, generated_ids: dict) -> dict:
     def normalize(value, field=""):
         if isinstance(value, dict):
             return {key: normalize(child, key) for key, child in value.items()}
@@ -463,7 +463,12 @@ def stage_rest_cases(raw: dict, generated_ids: dict) -> dict:
                 value = value.replace(identifier, f"<{label}>")
         return value
 
-    normalized = {name: normalize(case) for name, case in raw.items() if case["route"] is not None}
+    return {name: normalize(case) for name, case in raw.items() if case["route"] is not None}
+
+
+def stage_rest_cases(raw: dict, generated_ids: dict) -> dict:
+    """Check UUID-dependent Knowledge hashes before comparing them across editions."""
+    normalized = normalize_generated_rest_values(raw, generated_ids)
     cases = {}
     for name, original in raw.items():
         if original["route"] is None:
@@ -547,6 +552,56 @@ def verify_stage_rest_replay(root: Path, routes: dict, entries: dict, *, verify_
                 if name.endswith(".restart") and raw[name] != raw[name.removesuffix(".restart")]:
                     raise ValueError(f"Stage REST response changed after restarting {edition}: {name}")
     return {"operations": len(expected_links), "cases": len(cases), "restart_reads_per_edition": restarts}
+
+
+def verify_board_stage_pagination(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
+    evidence = BOARD_STAGE_PAGINATION_EVIDENCE.as_posix()
+    report = json.loads((root / evidence).read_bytes())
+    candidate = json.loads((root / KG_HEALTH_PARITY_EVIDENCE).read_bytes())
+    require_fields("Board pagination wheel", report, {
+        "tags": {edition: pin[1] for edition, pin in BASELINES.items()},
+        "lite_source_commit": candidate["candidate_commit"],
+        "lite_wheel": {"path": candidate["wheel"]["path"], "sha256": candidate["wheel"]["wheel_sha256"]},
+    })
+    expected_routes = {
+        f"/api/v1/boards/{{board_id}}/{suffix}"
+        for suffix in ("ideations", "refinements", "specs", "cards", "ideations/lookup", "specs/lookup", "columns")
+    } | {"/api/v1/ideations/{ideation_id}/refinements"}
+    cases = report["cases"]
+    same_ids("Board pagination replayed routes", expected_routes, {case["route"] for case in cases.values()})
+    links = {f"api_routes:community:GET:{route}" for route in expected_routes}
+    if not links <= routes.keys():
+        raise ValueError("Board pagination encountered an operation outside the pinned inventory")
+    same_ids("Board pagination coverage", links, (
+        key for key, row in entries.items() if evidence in row["evidence"]
+    ))
+    counts = Counter(str(case["status"]) for case in cases.values())
+    require_fields("Board pagination statuses", report, {"observed_statuses": {"200": 51, "400": 3, "404": 5}})
+    if counts != report["observed_statuses"]:
+        raise ValueError("Board pagination response counts differ from the exercised cases")
+    restarts = {name for name in cases if name.endswith(".restart")}
+    if len(restarts) != 13 or any(cases[name] != cases[name.removesuffix(".restart")] for name in restarts):
+        raise ValueError("Board pagination replay must repeat 13 unchanged reads across restart")
+    require_fields("Board pagination gap count", report["coverage"], {
+        "initial_contract_only": 182, "remaining_contract_only": 174, "linked_operations": sorted(links),
+    })
+    same_ids("Board pagination replayed editions", ("tagged", "lite"), report["raw_artifacts"])
+    if verify_artifacts:
+        for artifact in (report["lite_wheel"], report["runner"], report["launcher"], *report["tagged_wheels"].values()):
+            verify_file(root, artifact)
+        for edition, proof in report["raw_artifacts"].items():
+            raw = json.loads(verify_file(root, proof["raw"]).read_bytes())
+            ids = json.loads(verify_file(root, proof["ids"]).read_bytes())
+            observations = normalize_generated_rest_values(raw, ids)
+            same_ids(edition, cases, observations)
+            for name, observation in observations.items():
+                body = json.dumps(observation["body"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                require_fields(f"{edition} {name}", cases[name], {
+                    "route": observation["route"], "status": observation["status"], "body_sha256": sha256(body.encode()).hexdigest(),
+                })
+            if any(raw[name] != raw[name.removesuffix(".restart")] for name in restarts):
+                raise ValueError(f"Native response changed after restart in {edition}")
+    return {"operations": len(links), "cases": len(cases), "restart_reads_per_edition": len(restarts)}
 
 
 def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bool = False) -> dict:
@@ -2473,6 +2528,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    board_stage_pagination = verify_board_stage_pagination(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     critical_context_policy = verify_critical_context_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2497,6 +2553,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
+            "rest_board_stage_pagination": board_stage_pagination,
             "kg_worker_recovery": kg_worker_recovery,
             "kg_health_parity": kg_health_parity,
             "traceability_policy_restart": traceability_policy,
