@@ -4918,15 +4918,21 @@ The selection, JUnit and logs are recorded with hashes. A68 remains partial
 and A92 remains pending for qualification of the complete candidate.
 [Current test evidence](inventory/r5-current-historical-failure-replay.json).
 
-The archive was checked against all 18 sets of JUnit results and logs
-and compared with the current Git test blobs. It adds 256 exact passing
-declarations beyond the two retained indexes, with 217 Core and 39
-Community declarations. All three exact archive passes on older test
-files have current-source passes in the retained index, including the
-new replay of the consolidated list instruction test. The comparison
+The audit at `b07de027` checked the 18 sets of JUnit results and logs
+against the Git test blobs and added 256 exact passing declarations
+beyond the two retained indexes. All three exact archive passes on older
+test files had current-source passes in the retained index, including
+the replay of the consolidated list instruction test. The comparison
 uses the passing archive classification and exact parameter variants.
-The mixed TS8 verdict remains open.
+The earlier TS8 archive records both passing and failing outcomes.
 [Reconciled evidence](inventory/r5-current-inventory-consistency.json).
+
+Three declarations with evidence in the frozen standard suite were
+rechecked on the current checkout. Both README ownership and source-map
+checks passed. The two native WAL variants preserved the corrupt data and
+refused rebootstrap. The retained index preserves the older skipped WAL
+observation and records all four current variants as passed.
+[Exact selector rechecks](inventory/r5-retained-pytest-rechecks.json).
 
 Two grouped runs on the current TS8 test source used the locked
 pytest and pytest-asyncio versions. The first passed nine cases and
@@ -4939,9 +4945,28 @@ assertion. Both runs remain in the evidence.
 Two further grouped runs recorded native exceptions at the pool-open
 boundary and passed all ten cases each. Each run observed 18 retryable
 Grafx index-open errors during TS8. Those observations show that this
-error also occurs during successful runs. The failing worker's native
-exception remains unconfirmed.
+error also occurs during successful runs.
+
+A subsequent worker-boundary trace captured `OSError 24` while reading
+the Global Discovery backend binding. The test fixture now closes cached
+Grafx participants between independent cases, after the previous case's
+health probes have drained. The ten selected variants passed in two
+grouped runs with the locked test stack. The instrumented run started
+each case with zero cached participants and observed a peak of eleven
+after a case. The tagged Community composition uses uncapped participant
+residency. Long-lived Windows process behavior under handle pressure
+still needs qualification.
 [Current TS8 group results](inventory/r5-current-historical-failure-replay.json).
+
+The retained indexes now record 14,383 all-passing declarations on the
+current test files. The historical failure archive adds 251 distinct
+exact-source passes. The frozen qualification verifier accounted for all
+23,801 standard variants and the nonstandard verifier accounted for all
+111 declarations outside standard collection, including the recorded
+helper and authorized replacements. A03, A68 and A92 remain open for
+the wider candidate audit.
+[Inventory and source coverage](inventory/r5-current-inventory-consistency.json).
+[Nonstandard verification](inventory/r5-nonstandard-test-declarations.json).
 
 ### Mockup Design System gate
 
@@ -5350,6 +5375,16 @@ auditor accepted the built metadata and blocked a copy with `asyncpg`
 reintroduced. The frozen outcomes remain visible.
 [Current offline qualification](inventory/r5-unified-offline-install-verification.json).
 
+The historical qualification wheel was removed during build cleanup.
+Rebuilding its recorded commit produced a different archive digest.
+The eight M01/R07 packaging counterparts and AF41 were verified against
+the separately authenticated current Lite wheel. A clean Python 3.13
+installation used 122 hash-pinned dependency wheels with cache and index
+disabled. The installed runtime passed restart and backup restoration,
+and the ownership gate audited the manifest, lock, source, ledger and
+wheel. The follow-up register preserves the previous artifact references.
+[Current offline replay and provenance](inventory/r5-unified-offline-install-verification.json).
+
 The replay of Community group 014 matched all 315 case identities. It
 recorded 313 passes and two failures, one in the Health test's elapsed
 time assertion and one at the native history rollback deadline. The
@@ -5367,6 +5402,8 @@ evidence. A68 remains partial.
 The follow-up register links 29 original nonpassing cases to their verified
 results without changing the frozen JUnit outcomes. Five Core filesystem
 cases have passing counterparts in the pinned Community adapter suite.
+All five adapter counterpart selectors passed again on the current checkout.
+[Writer adapter recheck](inventory/r5-retained-writer-adapter-verification.json).
 The current unified wheel passed the AF41 ownership ledger and the offline
 F14 install. The first AF41 invocation selected the legacy split-package
 profile through explicit arguments. The replay used Lite detection and

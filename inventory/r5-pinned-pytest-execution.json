@@ -3,22 +3,68 @@
   "evidence_root": "D:/tmp/r5qa-5ff971bc",
   "frozen_commit": "5ff971bce960164d13f8ceb50f784f26b6203d6e",
   "frozen_wheel_sha256": "d6c4e68126fec102ee4b6b007cd70c5c021ce393ebda1c93e5d16c200ef7644e",
-  "compared_commit": "51e23d6750f50f742481fa3299a4189df133eb0f",
+  "compared_commit": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
   "changed_backend_and_test_paths": [
+    "src/core/application/use_cases/delivery_evidence.py",
+    "src/core/application/use_cases/policy_governance.py",
+    "src/core/application/use_cases/submit_spec_validation.py",
+    "src/core/domain/quality_assessment_lifecycle.py",
+    "src/core/domain/test_scenarios.py",
+    "src/core/services/board_governance.py",
+    "src/core/services/delivery_readiness.py",
+    "src/core/services/main.py",
+    "src/core/services/spec_planning_readiness.py",
+    "src/pulse_lite/adapters/delivery_resume_reader.py",
+    "src/pulse_lite/adapters/grafx_database_pool.py",
+    "src/pulse_lite/adapters/routed_board_graph_composition.py",
+    "src/pulse_lite/adapters/sqlalchemy_application_persistence.py",
+    "src/pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py",
+    "src/pulse_lite/adapters/sqlalchemy_spec_dependency.py",
+    "src/pulse_lite/api/code_traceability.py",
+    "src/pulse_lite/api/specs.py",
+    "src/pulse_lite/delivery_resume_budget.py",
     "src/pulse_lite/inbound/lite_mcp_cards.py",
     "src/pulse_lite/inbound/lite_mcp_errors.py",
+    "src/pulse_lite/inbound/lite_mcp_progress.py",
+    "src/pulse_lite/inbound/lite_mcp_specs.py",
     "src/pulse_lite/inbound/lite_mcp_task_links.py",
+    "src/pulse_lite/inbound/lite_mcp_transition.py",
+    "src/pulse_lite/inbound/readiness_rest_actions.py",
+    "src/pulse_lite/inbound/rest_adapter.py",
+    "tests/test_application_persistence_adapter.py",
+    "tests/test_delivery_progress_read.py",
+    "tests/test_delivery_readiness_error_routes.py",
+    "tests/test_delivery_readiness_surfaces.py",
+    "tests/test_delivery_report.py",
+    "tests/test_delivery_resume_limits.py",
+    "tests/test_delivery_resume_related_tests.py",
+    "tests/test_installed_delivery_browser.py",
+    "tests/test_lite_checklist_rejection.py",
+    "tests/test_lite_completion.py",
+    "tests/test_lite_delivery_transport.py",
     "tests/test_lite_mcp_cards.py",
+    "tests/test_lite_mcp_specs.py",
+    "tests/test_lite_readiness_recovery.py",
+    "tests/test_lite_readiness_rest_actions.py",
+    "tests/test_lite_review_policy.py",
     "tests/test_lite_task_link_transport.py",
+    "tests/test_routed_board_graph_composition.py",
+    "tests/test_skm_spec_dependency_persistence.py",
+    "upstream/core/tests/test_cognitive_policy_preservation.py",
+    "upstream/core/tests/test_flow_health_settings.py",
     "upstream/core/tests/test_kg_r1_imp2.py",
-    "upstream/core/tests/test_mcp_rest_parity.py"
+    "upstream/core/tests/test_mcp_consolidated_list_handlers.py",
+    "upstream/core/tests/test_mcp_rest_parity.py",
+    "upstream/core/tests/test_r08a_mcp_auth_port.py",
+    "upstream/core/tests/test_spec_planning_readiness.py",
+    "upstream/core/tests/test_spec_takedown_ts1_ts8.py"
   ],
   "embedded_frontend_paths_changed": 62,
   "pinned_test_inventory_sha256": "6ede1e33d48e3c77eefd6e1f7bda50d782fc5b5013fb7b2a2ced465a0bbdb941",
   "collection_census_sha256": "9edd76b3495537ca3436595bdd6d942e227d2417f80d4926ff29be240f69c5b4",
   "followup_ledger": {
     "path": "inventory/r5-standard-case-followups.json",
-    "sha256": "e9243ec37d7ef777ca32f460a13b771beb0085b278d50373f1fbe91a6313b13e"
+    "sha256": "bc52eef7f2b046f9a11e711cf8e45561ce6c31dbaa8876c8b83dfded904b7441"
   },
   "editions": {
     "core": {
@@ -31,11 +77,11 @@
       "by_current_disposition": {
         "KEEP": {
           "opt_in_only": 2,
-          "all_standard_variants_verified": 9932,
+          "all_standard_variants_verified": 9929,
           "outside_collection": 1
         },
         "MODIFY": {
-          "all_standard_variants_verified": 231,
+          "all_standard_variants_verified": 234,
           "outside_collection": 30
         }
       },
@@ -438,12 +484,12 @@
       "by_current_disposition": {
         "KEEP": {
           "outside_collection": 60,
-          "all_standard_variants_verified": 4364,
+          "all_standard_variants_verified": 4357,
           "opt_in_only": 5
         },
         "MODIFY": {
           "outside_collection": 20,
-          "all_standard_variants_verified": 110,
+          "all_standard_variants_verified": 117,
           "opt_in_only": 8
         }
       },
@@ -655,6 +701,6 @@
   },
   "declaration_results": {
     "file": "r5-pinned-pytest-execution.csv",
-    "sha256": "55797c64c7f3eddb079af6479d55ccc64e066abeb71d2c56de9495ac94b3f444"
+    "sha256": "789a57e85cb0b1471fe6abaeb4db35b9e344ed01d27d2d17537872d4c54a802d"
   }
 }

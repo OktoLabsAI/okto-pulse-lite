@@ -132548,7 +132548,8 @@
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-kg-pipeline-release-verification.json"
+        "inventory/r5-kg-pipeline-release-verification.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_decision_digest_carries_graph_layer": {
@@ -157854,7 +157855,8 @@
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_api_route_module_counter_documents_infrastructure_exclusions": {
@@ -157868,7 +157870,8 @@
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_community_readme_live_mcp_count_and_source_map_match_filesystem": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_readme_live_counters_guard.py#test_core_architecture_documents_live_counter_maintenance_sources": {
@@ -164762,41 +164765,47 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts1_spec_done_rolls_back_at_each_uow_phase": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts45_targeted_intent_crash_retry_is_order_independent": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-core-historical-failure-retest.json"
+        "inventory/r5-core-historical-failure-retest.json",
+        "inventory/r5-retained-pytest-rechecks.csv"
       ]
     },
     "test_baseline:core:tests/test_spec_takedown_ts9_ts16.py#test_ts11_partial_and_final_runs_share_delete_event_but_not_attempt": {

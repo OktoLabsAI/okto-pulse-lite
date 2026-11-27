@@ -8296,6 +8296,65 @@
           }
         }
       }
+    },
+    "participant_lifecycle_recheck": {
+      "before_fixture_change": {
+        "checkout": "b45b0745ad928e5d2bdf61edc4e5eeec02df00e4",
+        "observer": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/observe_ts8_event.py",
+          "sha256": "277a36d2d25e999cd9ae182dac6eb122644877b0fe0f17de719c49e07332786e"
+        },
+        "passing_group": {
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/event-group-1.xml",
+            "sha256": "da01be75c1e40f3544b49df601bddbfcaed4ff8cbf60461ce7e4c1e163a5066b"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/event-group-1.log",
+            "sha256": "a816c2517979085963eabbdb2e20d3e91db8dec6d6ef0fae89894bcc582f90db"
+          }
+        },
+        "failing_group": {
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/event-group-2.xml",
+            "sha256": "ee9182bbcde2c1c3f5729ca7036641c6a2b1621fa4508dc2fffb655e01c7c4c1"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/event-group-2.log",
+            "sha256": "3a7f4bfc7584ea3dd3dd4ef0e5e16303655205c2f480658ca2c2ba812b70ddbb"
+          },
+          "exception": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/event-group-2.jsonl",
+            "sha256": "59a7117135a58a3b4d6ade6f86a4c1b50701623bfc7514f5b7d5b27ba779c63a"
+          },
+          "os_error": 24,
+          "operation": "acquire_graph_backend_binding"
+        }
+      },
+      "after_fixture_change": {
+        "checkout": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
+        "retained_pytest_run": "replay-core-takedown-ed9941d4",
+        "group_with_participant_observer": {
+          "transcript": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/takedown-participant-recheck.jsonl",
+            "sha256": "6458e7c3bc8764f94e20f18550d07810b94ab1cd0b44cbb6637c930a6733ee32"
+          },
+          "junit": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/takedown-participant-recheck.xml",
+            "sha256": "75b8ff76eba0a680548874ebe4b0ef3be97c1dd67b1e1e907fbed6b54c6a7e2f"
+          },
+          "log": {
+            "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/takedown-participant-recheck.log",
+            "sha256": "791447307a1c04766dff9f53b988a14918cb6c0ade2c82649a870bcdd568575d"
+          }
+        },
+        "cases_starting_with_zero_cached_participants": 10,
+        "maximum_cached_participants_after_case": 11,
+        "process_handles_after_case_max": 2732
+      },
+      "scope": "Test fixture isolation between independent scenarios. The tagged composition has uncapped per-role participant residency. This recheck does not establish behavior under long-lived Windows process handle pressure.",
+      "original_community_commit": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "routed_composition_git_blob": "f65e9da55ee8a13034876cffcaf3060ca5a07d70"
     }
   }
 }

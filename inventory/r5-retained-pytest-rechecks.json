@@ -1,7 +1,7 @@
 {
-  "candidate_for_test_source_comparison": "932716ef5df35fb5c8e968cc56f916264b76f750",
+  "candidate_for_test_source_comparison": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
   "results_file": "r5-retained-pytest-rechecks.csv",
-  "results_sha256": "d9ad70c84fa2240654cbd6b316fb68b0f80967f985e7cbe6884ce5a2b6b8fcff",
+  "results_sha256": "cc73d7d1979bbd098f0ffe0da774bdf4e96ec9ff7810c0c3a586119194397c6f",
   "runs": {
     "core": {
       "edition": "core",
@@ -3257,6 +3257,100 @@
           "sha256": "e7879a537b8ab04124efa09a643c3a3fcefa6a580908de17a94353b5cd99fd87"
         }
       }
+    },
+    "replay-core-frozen-residuals-b45b0745": {
+      "edition": "core",
+      "source_commit": "b45b0745ad928e5d2bdf61edc4e5eeec02df00e4",
+      "source_test_files": {
+        "upstream/core/tests/test_readme_live_counters_guard.py": {
+          "git_blob": "e5e5ec9c125db991c1324648203dd3f3994386a3",
+          "sha256_lf": "c5350f934cc9a128e9f81459f4af5ed5976a59c965d2733ed9bbac87956b20f9"
+        },
+        "upstream/core/tests/test_kg_global_discovery.py": {
+          "git_blob": "8a5aa8b19b217c0f9f5eed0616664dc14a2d0765",
+          "sha256_lf": "f7f0f98357745cac9efc0e27610dcd8f23374efe5ff66fd8d0cd75afb79166cf"
+        }
+      },
+      "junit_records": 4,
+      "outcomes": {
+        "passed": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-frozen-residuals-b45b0745/selection.json",
+          "sha256": "2a93860a205b6a0030037e795b9aff497bab9245d4a91c0383ba32987e14361e"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-frozen-residuals-b45b0745/collected.json",
+          "sha256": "00c10a7367d078604bcfd45cedc8951b9bde7d0e541504980af9a81bd6823954"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-frozen-residuals-b45b0745/exit.json",
+          "sha256": "4c308600bd7d1b5648a81d7376e1abe5693407f7b1bfdde0edefb250f6af5906"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-frozen-residuals-b45b0745/junit.xml",
+          "sha256": "c33d02818b86829ca2fb29d8c3ffabe8e565bd937b7301882deb649edd8e6247"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-frozen-residuals-b45b0745/pytest.log",
+          "sha256": "ffbe0be4ac04dc8d7f3d02b70d38ffb8279aea9dd62c837cb575e40587631253"
+        }
+      }
+    },
+    "replay-core-takedown-ed9941d4": {
+      "edition": "core",
+      "source_commit": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
+      "source_test_files": {
+        "upstream/core/tests/test_spec_takedown_ts1_ts8.py": {
+          "git_blob": "d83867dcb6799dd63b7e050016cdbc629277f029",
+          "sha256_lf": "c417ca05c8454526267cdcdf5098d13737f1e7bb5ccb0a64053923ecb0a3c2d4"
+        }
+      },
+      "junit_records": 10,
+      "outcomes": {
+        "passed": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "outside_pinned_declarations": {
+        "passed": 0,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "artifacts": {
+        "selection": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-takedown-ed9941d4/selection.json",
+          "sha256": "bc75befc608f4c9a5d6f6336554f53fd9352324848537a0b7bde8b30241692ca"
+        },
+        "collected": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-takedown-ed9941d4/collected.json",
+          "sha256": "64bd2fe34687abf1228442397e60f62e5c0ac597bba77124066107b3932f7b2b"
+        },
+        "exit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-takedown-ed9941d4/exit.json",
+          "sha256": "f3f04b6b1bda3515044c67dd99f9a52f3f48453d96723dfdacc5690ba2eaff76"
+        },
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-takedown-ed9941d4/junit.xml",
+          "sha256": "34dd4cc49c4d50f20121331a263d55328f5b00ab24e164cc51a0dc1c291a83a2"
+        },
+        "pytest": {
+          "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/replay-core-takedown-ed9941d4/pytest.log",
+          "sha256": "4995929cfc250e75ec0e66e596be8afacf6367ce2cca158dd5fe62e7502d72b9"
+        }
+      }
     }
   },
   "scope": "Explicitly selected pinned test declarations and all their collected variants on the rechecked source.",
@@ -3715,6 +3809,18 @@
         "errors": "1",
         "skipped": "0"
       }
+    },
+    "core-retained-native-followup": {
+      "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap": {
+        "id": "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap",
+        "run_id": "core-retained-native-followup",
+        "tested_git_blob": "cb8372ae2c2879066e7a11b2279d23e87b3061ad",
+        "same_test_source_at_candidate": "false",
+        "passed": "0",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "1"
+      }
     }
   },
   "remaining_core_source_recheck": {
@@ -3909,5 +4015,30 @@
     "pytest": "9.1.1",
     "pytest_asyncio": "1.4.0",
     "reason": "Recheck the exact selector after the consolidated list test file changed."
+  },
+  "frozen_residual_exact_recheck": {
+    "run": "replay-core-frozen-residuals-b45b0745",
+    "declarations": [
+      "test_baseline:core:tests/test_kg_global_discovery.py#TestGlobalSchema.test_corrupt_global_discovery_wal_is_preserved_and_blocks_rebootstrap",
+      "test_baseline:core:tests/test_readme_live_counters_guard.py#test_af41_readmes_pin_mcp_runtime_ownership_and_provider_preservation",
+      "test_baseline:core:tests/test_readme_live_counters_guard.py#test_community_readme_live_mcp_count_and_source_map_match_filesystem"
+    ],
+    "variants": 4,
+    "pytest": "9.1.1",
+    "pytest_asyncio": "1.4.0"
+  },
+  "takedown_participant_isolation_recheck": {
+    "run": "replay-core-takedown-ed9941d4",
+    "declarations": [
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_spec_delete_mints_only_spec_takedown_without_sprint_lookup",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts1_spec_done_rolls_back_at_each_uow_phase",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts45_targeted_intent_crash_retry_is_order_independent",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts6_deleted_bug_preserves_learning_and_persists_visible_debt",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts7_three_delete_uows_converge_independent_intents",
+      "test_baseline:core:tests/test_spec_takedown_ts1_ts8.py#test_ts8_fast_path_and_stale_sweep_converge_same_graph_and_digest"
+    ],
+    "variants": 10,
+    "pytest": "9.1.1",
+    "pytest_asyncio": "1.4.0"
   }
 }

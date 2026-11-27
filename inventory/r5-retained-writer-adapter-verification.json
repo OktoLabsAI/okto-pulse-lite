@@ -68,5 +68,26 @@
       "pinned_community_adapter": "test_baseline:community:tests/test_af29_s2_write_lock_quarantine_adapters.py#test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
       "executed_node": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary"
     }
+  },
+  "current_checkout_recheck": {
+    "checkout": "ed9941d45322cacc7ca5eaf38c2fe4272567eeae",
+    "test_source": "tests/test_af29_s2_write_lock_quarantine_adapters.py",
+    "git_blob": "9dd66aeed6e7fe53ce59be567218d03cc7c08231",
+    "pinned_to_community_selectors": {
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_concurrent_recoverers_with_stale_recovery_lock_never_corrupt_primary": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_concurrent_stale_recoverers_do_not_corrupt_primary",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_manifest_file_is_human_readable_json": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_write_lock_manifest_is_human_readable_json",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_does_not_delete_fresh_lock_placed_by_other_recoverer": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_cas_preserves_fresh_primary",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_blocks_with_explicit_error_no_auto_reclaim": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_stale_recovery_lock_requires_manual_intervention",
+      "upstream/core/tests/test_kg_single_writer_lock.py::test_stale_recovery_lock_serialises_recoverers": "tests/test_af29_s2_write_lock_quarantine_adapters.py::test_af29_s2_community_recovery_lock_serializes_fresh_holder"
+    },
+    "passed": 5,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/writer-counterparts.xml",
+      "sha256": "8cb3ec91c47a3b15c1fdc85df1efccd344a824d92d77b9d7aa244c80bad1af96"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/ts8-event-boundary-b45b0745/writer-counterparts.log",
+      "sha256": "fa46f6804b1f5aba9dbfcd47555a7923c6f072067152b4c34616a0751bdc568a"
+    }
   }
 }

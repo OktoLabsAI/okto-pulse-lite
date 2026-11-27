@@ -65,12 +65,18 @@ def verify_case(lab: Path, repo: Path, node: str, result: dict) -> str:
         verify_file(lab, {"path": wheels[0], "sha256": result["wheel_sha256"]})
     else:
         require(basis == "authorized_unified_offline_replacement", f"Unexpected replacement for {node}")
-        binding = reference["current_artifact_replay"]
-        require(binding["verified_offline_result"] == result["report"]
-                and reference["authorized_replays"][identity]["authority"] == result["authority"]
+        binding = next(
+            (reference[key] for key in ("current_checkout_artifact_recheck", "current_artifact_replay")
+             if key in reference and reference[key]["verified_offline_result"] == result["report"]),
+            None,
+        )
+        require(binding is not None, f"No matching offline replay for {node}")
+        require(reference["authorized_replays"][identity]["authority"] == result["authority"]
                 and binding["authorized_cases"][node]["commands"] == result["validated_commands"],
                 f"Unbound offline replacement for {node}")
-        require(proof["wheel"]["sha256"] == result["wheel_sha256"], f"Incorrect replacement wheel for {node}")
+        require(proof["wheel"] == binding["wheel"] and proof["wheel"]["sha256"] == result["wheel_sha256"],
+                f"Incorrect replacement wheel for {node}")
+        verify_file(lab, proof["wheel"])
         for command in result["validated_commands"]:
             observation = proof["commands"][command]
             require(observation["exit_code"] == 0, f"Replacement command {command} failed for {node}")
