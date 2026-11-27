@@ -68,6 +68,14 @@ declarations to tagged screenshots and their recorded checksums.
 [UI capture catalog](inventory/ui-baseline-captures.json) ·
 [Pinned inventory replay](inventory/r5-baseline-inventory-replay-verification.json).
 
+The handler catalog uses those same route IDs to bind all 425 application
+registrations to tagged functions. It checks 410 method decorators and
+reconstructs the other 15 registered names and paths from the Quality and
+Validation Cycle factories. It records the declared HTTP success statuses,
+direct project calls, inline HTTP exception statuses and the reachable
+local helpers. CI regenerates and compares the catalog against the tag.
+[REST handler bindings](inventory/baseline-rest-handler-bindings.json).
+
 The relational inventory binds the table name of every registered model
 to its declaration in `domain.csv`. Its catalog records mapped attributes,
 ORM relationships, foreign keys, columns and the materialized SQLite
@@ -110,6 +118,7 @@ python -B scripts/lite_relational_domain_inventory.py --snapshots <snapshots> --
 node scripts/lite_baseline_ui.mjs <snapshots>/okto-pulse
 python -B scripts/lite_baseline_matrix.py --snapshots <snapshots>
 python -B scripts/verify_lite_inventory.py
+python -B scripts/lite_baseline_rest_handlers.py --output <file>
 python -B scripts/verify_lite_file_delta.py --candidate HEAD --check
 python -B scripts/audit_lite_declarations.py --candidate HEAD --check
 node scripts/verify_lite_ui_declarations.mjs HEAD

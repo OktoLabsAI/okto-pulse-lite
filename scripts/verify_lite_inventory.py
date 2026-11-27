@@ -27,6 +27,7 @@ from index_retained_pytest_results import (
     SUMMARY_FILE,
 )
 from lite_baseline_inventory import BASELINES, ROOT, git, write_json
+from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS, build as build_rest_handler_bindings
 from lite_baseline_matrix import (
     BOARD_SETTINGS_RUNTIME_EVIDENCE,
     INSTALLED_PLANNING_GATES_EVIDENCE,
@@ -753,6 +754,9 @@ def verify(root: Path) -> dict:
     if len(routes) != len(app_routes) + len(framework_routes):
         raise ValueError("REST inventory has routes outside the application and framework registrations")
     rest_contracts = verify_rest_contracts(routes, baseline_openapi)
+    rest_handlers = build_rest_handler_bindings(routes, baseline_openapi, origins["community"]["git_commit"])
+    if json.loads((root / REST_HANDLER_BINDINGS).read_bytes()) != rest_handlers:
+        raise ValueError("Pinned REST handler bindings differ from the registered routes and tagged source")
     require_fields("Pinned registry counts", document("baseline-contract-counts.json"), {
         "core_and_transport_tool_count": len(tools),
         "community_resource_count": len(recorded_resources),
@@ -885,6 +889,7 @@ def verify(root: Path) -> dict:
             "rest_framework_registrations": sorted(framework_routes),
             "rest_framework_http_replays": framework_http_replay,
             **rest_contracts,
+            "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
             "spec_planning_gate_components": planning_gate_count,
