@@ -88,7 +88,7 @@ class BoardGovernanceService:
         normalized = cls.normalize_settings({**persisted, **patch_raw})
         # Keep legacy switches that the lifecycle reads from storage. The typed
         # Board Settings patch authorizes changes only to its declared fields.
-        for key in ("cognitive_readiness_policy", "auto_validate"):
+        for key in ("cognitive_readiness_policy", "auto_validate", "validation_threshold_global"):
             if key in current_raw:
                 normalized[key] = current_raw[key]
         return normalized

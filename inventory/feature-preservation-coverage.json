@@ -2,8 +2,8 @@
   "total_inventory": 30616,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26070,
-    "MODIFY": 4543,
+    "KEEP": 26066,
+    "MODIFY": 4547,
     "REMOVE": 3
   },
   "surfaces": {
@@ -2062,15 +2062,17 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-flow-health-policy-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/cards/{card_id}/implementation-targets/{target_id}": {
@@ -2263,11 +2265,12 @@
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-flow-health-policy-verification.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/archive/{entity_type}/{entity_id}": {
@@ -10431,7 +10434,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-delivery-and-board-qualification.json",
-        "inventory/r5-decomposition-policy-origin-verification.json"
+        "inventory/r5-decomposition-policy-origin-verification.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/services/board_kg_analytics.py": {
@@ -53184,7 +53188,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-delivery-and-board-qualification.json",
-        "inventory/r5-decomposition-policy-origin-verification.json"
+        "inventory/r5-decomposition-policy-origin-verification.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/board_kg_analytics.py": {
@@ -53531,7 +53536,8 @@
         "inventory/r5-legacy-scenario-fence-verification.json",
         "inventory/r5-lite-critical-context-denial-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-spec-scenario-identity-conflict-verification.json"
+        "inventory/r5-spec-scenario-identity-conflict-verification.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/missing_link_gate.py": {
@@ -55670,7 +55676,8 @@
     "files:core:tests/test_cognitive_policy_preservation.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-decomposition-policy-origin-verification.json"
+        "inventory/r5-decomposition-policy-origin-verification.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "files:core:tests/test_cognitive_projection.py": {
@@ -56765,9 +56772,9 @@
       ]
     },
     "files:core:tests/test_flow_health_settings.py": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "files:core:tests/test_frozen_spec_link_suggestions.py": {
@@ -71373,7 +71380,8 @@
       "evidence": [
         "inventory/r5-native-gate-outcomes-verification.json",
         "inventory/r5-public-gate-remediation-verification.json",
-        "inventory/r5-decomposition-policy-origin-verification.json"
+        "inventory/r5-decomposition-policy-origin-verification.json",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "gate_contract:spec_validation": {
@@ -124878,9 +124886,10 @@
       ]
     },
     "test_baseline:core:tests/test_flow_health_settings.py#test_board_service_write_fences_the_full_settings_document": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-legacy-qualitative-threshold-verification.json"
       ]
     },
     "test_baseline:core:tests/test_flow_health_settings.py#test_board_settings_publish_closed_versioned_flow_health_defaults": {

@@ -46,6 +46,15 @@ def test_board_patch_preserves_the_existing_decomposition_policy(policy):
     assert "auto_validate" not in BoardSettings.model_fields
 
 
+def test_board_patch_preserves_the_existing_decomposition_threshold():
+    existing = {"validation_threshold_global": 95}
+    patch = {"validation_threshold_global": 10, "max_scenarios_per_card": 4}
+    merged = BoardGovernanceService.merge_settings_patch(existing, patch)
+    assert merged["validation_threshold_global"] == 95
+    assert merged["max_scenarios_per_card"] == 4
+    assert "validation_threshold_global" not in BoardGovernanceService.merge_settings_patch({}, patch)
+
+
 @pytest.mark.asyncio
 async def test_board_service_roundtrip_keeps_existing_blocking_policy(db_factory):
     from sqlalchemy_test_models import Board

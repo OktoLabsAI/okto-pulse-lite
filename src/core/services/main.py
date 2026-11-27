@@ -3124,7 +3124,8 @@ class BoardService:
                 current_version=latest_version,
             )
 
-        board.settings = next_root.model_dump(mode="json")
+        # The typed projection omits legacy lifecycle settings stored on the Board.
+        board.settings = {**persisted, **next_root.model_dump(mode="json")}
         board.mark_dirty("settings")
         actor_name = await resolve_actor_name(self.db, user_id, board_id)
         await self._log_activity(

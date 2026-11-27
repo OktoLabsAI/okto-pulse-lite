@@ -98,6 +98,7 @@ NATIVE_GATE_OUTCOMES_EVIDENCE = "inventory/r5-native-gate-outcomes-verification.
 SPEC_PLANNING_STRUCTURAL_GATE_EVIDENCE = "inventory/r5-spec-planning-structural-gate-verification.json"
 BOARD_GATE_EFFECT_EVIDENCE = "inventory/r5-board-gate-effect-verification.json"
 BOARD_GATE_EXPLANATIONS = "inventory/r5-board-gate-explanations-verification.json"
+QUALITATIVE_THRESHOLD_EVIDENCE = "inventory/r5-legacy-qualitative-threshold-verification.json"
 SPEC_COVERAGE_EXCEPTION_EVIDENCE = "inventory/r5-planning-exception-precedence-verification.json"
 SPEC_PLANNING_BOARD_READ_EVIDENCE = "inventory/r5-mcp-planning-board-read-verification.json"
 SPEC_RESOURCE_STATUS_EVIDENCE = "inventory/r5-spec-planning-resource-status-verification.json"
@@ -222,7 +223,8 @@ GATE_TEST_EVIDENCE = {
         "inventory/r5-spec-dependency-rest.json; inventory/r5-installed-spec-dependency-gate-verification.json"
     ),
     "gate_contract:spec_qualitative_evaluation": (
-        f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; inventory/r5-decomposition-policy-origin-verification.json"
+        f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; inventory/r5-decomposition-policy-origin-verification.json; "
+        f"{QUALITATIVE_THRESHOLD_EVIDENCE}"
     ),
     "gate_contract:state_transition": (
         f"{NATIVE_GATE_OUTCOMES_EVIDENCE}; {PUBLIC_GATE_METADATA_EVIDENCE}; {SDLC_TRANSITION_CENSUS}"
@@ -4241,7 +4243,8 @@ FILE_DELTAS = {
     ("community", "tests/test_skb3_semantic_policy_governance_rest.py"): ("A1-13", "Verify preview rejects threshold maps and historical metric codes retain the native alphabet."),
     ("core", "src/okto_pulse/core/services/reviewer_separation.py"): ("M04/M08/R02", "Keep attribution and use advisory warning modes."),
     ("core", "src/okto_pulse/core/services/board_governance.py"): (
-        "M03/R02/K06/A16", "Allow repeat Q&A authorship and preserve the stored cognitive and decomposition policies across typed settings edits.",
+        "M03/R02/K06/A16",
+        "Allow repeat Q&A authorship and preserve stored cognitive and decomposition policies, including the qualitative threshold, across typed settings edits.",
     ),
     ("core", "tests/test_cognitive_policy_preservation.py"): (
         "K06/A16", "Verify that typed edits preserve existing legacy decomposition policy without authorizing a new patch field.",
@@ -5226,6 +5229,20 @@ OFFLINE_ARTIFACT_CASE_DELTAS = {
 
 REVIEWED_SURFACE_DELTAS = {
     **dict.fromkeys((
+        "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings",
+        "api_routes:community:POST:/api/v1/boards/{board_id}/analytics/flow-health/settings/restore",
+    ), (
+        "M08/K06/K15/A16",
+        "Preserve preexisting legacy lifecycle settings when saving or restoring Flow Health under the existing revision fence.",
+    )),
+    **dict.fromkeys((
+        "files:core:tests/test_flow_health_settings.py",
+        "test_baseline:core:tests/test_flow_health_settings.py#test_board_service_write_fences_the_full_settings_document",
+    ), (
+        "K06/K15/A16",
+        "Verify that the revisioned Flow Health save preserves stored legacy lifecycle settings.",
+    )),
+    **dict.fromkeys((
         "api_routes:community:POST:/api/v1/boards/{board_id}/specs",
         "api_routes:community:PATCH:/api/v1/specs/{spec_id}",
     ), (
@@ -5235,13 +5252,17 @@ REVIEWED_SURFACE_DELTAS = {
     **dict.fromkeys((
         "api_routes:community:GET:/api/v1/boards",
         "api_routes:community:GET:/api/v1/boards/{board_id}",
-        "api_routes:community:PATCH:/api/v1/boards/{board_id}",
         "api_routes:community:POST:/api/v1/boards",
     ), (
         "M03/M08/R02/K06/A15",
         "Apply the Lite defaults for same-agent answering and advisory reviewer separation. Preserve typed Board Settings, "
         "explicit stored values and existing list, read and write contracts.",
     )),
+    "api_routes:community:PATCH:/api/v1/boards/{board_id}": (
+        "M03/M08/R02/K06/A15",
+        "Apply Lite Board defaults and preserve stored cognitive and decomposition policy, including the legacy qualitative threshold, "
+        "across typed settings edits.",
+    ),
     "api_routes:community:GET:/api/v1/boards/{board_id}/lineage": (
         "M07/K03/A10/A55",
         "Add the explicitly saved corrects relation to lineage. Preserve precedes, the existing relation types and the response envelope.",
@@ -6083,6 +6104,8 @@ def apply_source_delta(entry: dict) -> None:
         if path == "src/okto_pulse/core/services/main.py" and entry["id"].startswith("files:"):
             entry["authority"] += "/A16"
             entry["justification"] += f" {LINK_GUIDANCE_DELTA}"
+        if path == "src/okto_pulse/core/services/main.py" and entry["id"].startswith(("files:", "architecture:")):
+            entry["justification"] += " Keep stored lifecycle settings across revisioned Flow Health writes."
         if path == "src/okto_pulse/community/api/code_traceability.py" and entry["id"].startswith(("files:", "architecture:")):
             entry["authority"] += "/R08/K17"
             entry["justification"] += (

@@ -6018,6 +6018,21 @@ frontend suites passed 149 and 42 tests. A16 still covers the remaining
 effective gate decisions, and A92 stays pending for the full functional audit.
 [Policy origin and installed replay](inventory/r5-decomposition-policy-origin-verification.json).
 
+### Legacy Spec evaluation threshold after Board edits
+
+The previous wheel dropped the Board's stored qualitative threshold when
+saving a typed Board settings edit or a Flow Health policy. The native
+start preview then accepted a current review scored 90 on both Boards.
+
+The corrected wheel preserved the stored thresholds of 95 and 96 after
+both writes, restart and Flow Health restore. The start preview and MCP
+guide agreed. REST and MCP refused both starts, leaving the Spec editions
+and revisions unchanged and recording no MCP mutation receipts. The
+control Board with a threshold of 85 allowed its Spec to start. Flow Health
+still rejected a stale policy revision and advanced its revision on restore.
+All 44 focused tests passed. The wider A16 gate qualification remains open.
+[Installed threshold persistence evidence](inventory/r5-legacy-qualitative-threshold-verification.json).
+
 ### Installed OpenAPI wire contracts
 
 The installed wheel published all 424 OpenAPI operations from the tagged

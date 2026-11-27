@@ -310,6 +310,11 @@ returned by the service. When the service reports blocked dependencies, the
 existing link still opens the Dependencies tab.
 [Installed gate and restart verification](../inventory/r5-gate-policy-verification.json).
 
+Typed Board Settings edits preserve the stored qualitative threshold for
+Spec evaluation. Flow Health saves and restores preserve that threshold
+under the existing policy revision check.
+[Installed threshold persistence evidence](../inventory/r5-legacy-qualitative-threshold-verification.json).
+
 ## Guideline board association
 
 Removing a default-materialized Guideline from a board appends an unlink
