@@ -96,6 +96,7 @@ PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verification.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
+STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
 KG_WORKER_RECOVERY_EVIDENCE = INVENTORY / "r5-kg-worker-recovery-replay.json"
 TRACEABILITY_POLICY_EVIDENCE = INVENTORY / "r5-board-traceability-mode-verification.json"
 CODE_EVIDENCE_SKIP_RESTART = INVENTORY / "r5-code-evidence-skip-restart-verification.json"
@@ -437,6 +438,113 @@ def verify_analytics_http_replay(root: Path, routes: dict, entries: dict, *, ver
         "controlled_kg_read_cases": controlled["success_cases"] + controlled["error_cases"] + controlled["cognitive_requests"],
         "linked_operations": len(links),
     }
+
+
+def stage_knowledge_hash(record: dict) -> str:
+    fields = ("id", "title", "description", "content", "mime_type")
+    body = json.dumps({key: record[key] for key in fields}, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return sha256(body.encode()).hexdigest()
+
+
+def stage_rest_cases(raw: dict, generated_ids: dict) -> dict:
+    """Check UUID-dependent Knowledge hashes before comparing them across editions."""
+    def normalize(value, field=""):
+        if isinstance(value, dict):
+            return {key: normalize(child, key) for key, child in value.items()}
+        if isinstance(value, list):
+            return [normalize(child, field) for child in value]
+        if isinstance(value, str):
+            if field in {"created_at", "updated_at", "asked_at", "answered_at"}:
+                timestamp = datetime.fromisoformat(value)
+                return {"generated_timestamp": True, "aware": timestamp.utcoffset() is not None}
+            for identifier, label in generated_ids.items():
+                value = value.replace(identifier, f"<{label}>")
+        return value
+
+    normalized = {name: normalize(case) for name, case in raw.items() if case["route"] is not None}
+    cases = {}
+    for name, original in raw.items():
+        if original["route"] is None:
+            continue
+        case = normalized[name]
+        body, original_body = case["body"], original["body"]
+        if original["status"] in {200, 201} and "/knowledge" in original["route"] and original_body:
+            if isinstance(original_body, list):
+                item, = original_body
+                normalized_item, = body
+                detail_name = name.replace(".knowledge.list", ".knowledge.detail")
+                detail = raw[detail_name]["body"]
+                if any(item[key] != detail[key] for key in ("id", "title", "description", "mime_type", "content_hash")):
+                    raise ValueError(f"Knowledge summary differs from detail: {name}")
+                envelope = {**item, "content": detail["content"]}
+                normalized_envelope = {**normalized_item, "content": normalized[detail_name]["body"]["content"]}
+                target = normalized_item
+            else:
+                envelope, normalized_envelope, target = original_body, body, body
+            if envelope["content_hash"] != stage_knowledge_hash(envelope):
+                raise ValueError(f"Knowledge hash differs from the canonical envelope: {name}")
+            substituted_hash = stage_knowledge_hash(normalized_envelope)
+            body = [{**target, "content_hash": substituted_hash}] if isinstance(body, list) else {
+                **target, "content_hash": substituted_hash,
+            }
+        serialized = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        cases[name] = {
+            "operation": f"{case['method']}:{case['route']}", "status": case["status"],
+            "body_sha256": sha256(serialized.encode()).hexdigest(),
+        }
+    return cases
+
+
+def verify_stage_rest_replay(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
+    report = json.loads((root / STAGE_REST_EVIDENCE).read_bytes())
+    keyboard = json.loads((root / DESIGN_SYSTEM_KEYBOARD_EVIDENCE).read_bytes())
+    require_fields("Stage REST replay", report, {
+        "tags": {edition: baseline[1] for edition, baseline in BASELINES.items()},
+        "wheel_source_commit": keyboard["source_commit"],
+        "wheel_sha256": keyboard["candidate_installed"]["wheel_sha256"],
+    })
+    cases = report["cases"]
+    prefix = "api_routes:community:"
+    expected_operations = {
+        f"{method}:/api/v1/{stage}/{{{parent}_id}}/{suffix}"
+        for stage, parent in (("ideations", "ideation"), ("refinements", "refinement"), ("specs", "spec"))
+        for method, suffix in (("GET", "knowledge"), ("GET", "knowledge/{knowledge_id}"),
+                               ("GET", "qa"), ("POST", "knowledge"), ("POST", "qa"))
+    }
+    same_ids("Stage REST operations", expected_operations, {case["operation"] for case in cases.values()})
+    expected_links = {prefix + operation for operation in expected_operations}
+    if not expected_links <= routes.keys():
+        raise ValueError("Stage REST replay contains an operation absent from the pinned inventory")
+    same_ids("Stage REST coverage links", expected_links, (
+        identity for identity, row in entries.items() if STAGE_REST_EVIDENCE.as_posix() in row["evidence"]
+    ))
+    statuses = Counter(case["status"] for case in cases.values())
+    if statuses != {200: 48, 201: 12, 404: 12}:
+        raise ValueError("Stage REST replay must witness successful, empty and parent-scoped responses")
+    for name, case in cases.items():
+        digest = case["body_sha256"]
+        if not re.fullmatch(r"[0-9a-f]{64}", digest):
+            raise ValueError(f"Malformed Stage REST digest for {name}")
+        if name.endswith(".restart") and case != cases[name.removesuffix(".restart")]:
+            raise ValueError(f"Stage REST changed after restart: {name}")
+    restarts = sum(name.endswith(".restart") for name in cases)
+    if restarts != 18:
+        raise ValueError("Stage REST replay must reopen all populated reads")
+    same_ids("Stage REST editions", ("tagged", "lite"), report["observations"])
+    same_ids("Stage REST baseline wheels", BASELINES, report["tagged_wheels"])
+    if verify_artifacts:
+        verify_file(root, report["observation_runner"])
+        for proof in report["tagged_wheels"].values():
+            verify_file(root, proof)
+        for edition, artifacts in report["observations"].items():
+            raw = json.loads(verify_file(root, artifacts["raw"]).read_bytes())
+            generated_ids = json.loads(verify_file(root, artifacts["generated_identifiers"]).read_bytes())
+            if stage_rest_cases(raw, generated_ids) != cases:
+                raise ValueError(f"Stage REST response fingerprints differ in {edition}")
+            for name in cases:
+                if name.endswith(".restart") and raw[name] != raw[name.removesuffix(".restart")]:
+                    raise ValueError(f"Stage REST response changed after restarting {edition}: {name}")
+    return {"operations": len(expected_links), "cases": len(cases), "restart_reads_per_edition": restarts}
 
 
 def verify_kg_worker_recovery(root: Path, entries: dict, *, verify_artifacts: bool = False) -> dict:
@@ -2243,6 +2351,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
     code_evidence_skip = verify_code_evidence_skip_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2265,6 +2374,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_registrations": sorted(framework_routes),
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
+            "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "kg_worker_recovery": kg_worker_recovery,
             "traceability_policy_restart": traceability_policy,
             "code_evidence_skip_restart": code_evidence_skip,
