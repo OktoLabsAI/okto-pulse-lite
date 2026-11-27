@@ -146,5 +146,76 @@
   "scope_limits": [
     "Both parent Specs were prepared in progress in a disposable database to isolate Task policy. Cards, criterion and scenario authoring, progress, resource applicability and validation went through the running package.",
     "The fresh Board's unrelated unconfigured Spec Checklist binding returned HTTP 422. Aggregate A16 remains partial."
-  ]
+  ],
+  "current_spec_and_board_policy_replay": {
+    "scope": "Live REST updates of a Board and one Spec, and agreement of the exact native Task Validation policy on Card REST and authenticated Lite MCP context reads. Both Specs are on the same disposable Board.",
+    "source_commit": "5014ce117da780a7a8cf200dd6886fb2fa132a07",
+    "tagged_resolver_and_current_blob": "7f91a7c6d3722c9a469841ae3efb9280f37d09b7",
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/standard-closeout-026/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "3270120e6030422264a7732d1a6989feec15dbce87646d1d7cd3521ccef61904"
+    },
+    "report": {
+      "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed.json",
+      "sha256": "5a0bdf54c1c7aa5e8632c317bc2a71fb0b8fa9cbc9de93334d9ed50ea86c3220"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed.log",
+      "sha256": "9e5d9872f198c4763b538bd90582c40300305f1f7a0c40f6fdb92c11067bcdcc"
+    },
+    "server_logs": [
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed-home/serve-1.log",
+        "sha256": "cbb167a38496d4a8e28909a61bc7ed34d37730dbcdccac023c78b4d8e6f71d35"
+      },
+      {
+        "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/installed-home/serve-2.log",
+        "sha256": "b44283a35d927b88986ad584b4a3e1f232e1152372233db03db395d112fce9c8"
+      }
+    ],
+    "server_processes": [
+      36408,
+      15572
+    ],
+    "runner": {
+      "path": "scripts/verify_lite_task_validation_policy.py",
+      "sha256": "6259a4f3558922ef1074115b532682dcf4c8bc725c82e3fc26896810be3cf4cb"
+    },
+    "matched_readbacks": 15,
+    "supporting_tests": {
+      "core": {
+        "passed": 15,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/core.xml",
+          "sha256": "8e033b4259a826448c6a0711aa694e03a8997f2c5b4cf3e897a9107d9158d54d"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/core.log",
+          "sha256": "292d733f426b521ed19d38cb9959627412ec575dbd8659f7119286fc72c0f709"
+        }
+      },
+      "community": {
+        "passed": 6,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/community.xml",
+          "sha256": "97e957c611d57b57a68119b12f1ac0dc0524d3ac50f32143a1d602190b9d318e"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/community.log",
+          "sha256": "d5d8523bb2e7c98431603fef9c8304504e2739869fed4a82657b2421b47e6276"
+        }
+      },
+      "frontend": {
+        "passed": 152,
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/frontend.xml",
+          "sha256": "8f3491fe8f60724db48cc72300dc81c2519c3a4f68c5743e1a1aebf38005809a"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/validation-policy-5014ce11/frontend.log",
+          "sha256": "8a1315fdfe64331a024c0d75c71b8670a6d7c739086804cab61179ef21e86a80"
+        }
+      }
+    }
+  }
 }

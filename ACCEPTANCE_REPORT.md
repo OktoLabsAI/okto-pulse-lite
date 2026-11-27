@@ -5580,3 +5580,18 @@ query of the disposable SQLite store matched all four edition snapshots and
 the edited and control Board histories. A16 remains partial for the other
 gate families.
 [Installed Checklist mode and persistence evidence](inventory/r5-checklist-gate-board-settings-verification.json).
+
+### Task Validation inheritance on the installed wheel
+
+The current wheel returned the same effective Task Validation policy and
+field sources through Card REST and authenticated MCP context in 15 paired
+reads. Two Tasks on the edited Spec kept its explicit `false` and zero
+overrides while inheriting the Board's changed completeness threshold. A
+Task on a second Spec inherited all four Board values. The edited policy
+survived restart. Setting the overrides to `null` restored Board inheritance
+on both Tasks. All writes used the public REST API in a disposable home.
+
+The resolver is byte-identical to the pinned Core source. Fifteen Core,
+six Community and 152 frontend cases passed. The source audit reviewed
+all 5,338 pinned files with zero unresolved KEEP or distribution moves.
+[Threshold and inheritance evidence](inventory/r5-task-validation-thresholds-verification.json).
