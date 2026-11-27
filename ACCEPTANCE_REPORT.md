@@ -7028,3 +7028,23 @@ The audit checked 5,338 pinned files and refreshed 25 bindings in the
 under A04. The wider A04 review remains open, and 123 REST operations still
 have only contract evidence.
 [Manifest, installed package and REST verification](inventory/r5-spec-preset-manifest-verification.json).
+
+### Card collaboration, dependencies, Knowledge and Spec structure
+
+The installed Lite wheel and pinned pair matched across 55 cases on
+17 native REST operations. Both rejected cyclic and cross-Board dependency
+writes, kept the sibling dependency after removal, and saved the latest
+choice response and the Card's Q&A answer. The Knowledge reference produced
+the same Markdown attachment and a sibling Card could not download it.
+
+The Spec structure batch replay kept the authored revision. A stale
+batch returned HTTP 409. The Card structure projection included its
+directly referenced file and the enclosing folder. Both editions
+repeated 11 persisted reads after restart in separate temporary homes.
+
+The installed suite passed 102 tests. The retained SQLite route tests
+also passed 12 cases, including append-only validation history, grouped
+seen markers and bidirectional scenario unlink. The new links give
+20 more native operations behavioral evidence. The inventory has 103
+operations with only contract evidence. A03 and A92 remain open.
+[Installed and pinned REST results](inventory/r5-card-spec-native-rest-replay.json).

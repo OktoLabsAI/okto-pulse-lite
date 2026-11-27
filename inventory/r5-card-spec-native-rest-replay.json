@@ -1,0 +1,581 @@
+{
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "221f24e2c55357e606306de514ba8b8893e264d0",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/preset-manifest-b24e5d96/release-wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "346d681531850bf98a4ec7afb6e073e974099eca10020a5450056e62e5ae7828"
+  },
+  "fixture": "Separate temporary SQLite homes. Boards, Specs, Card dependencies, comments, questions, Knowledge entries and project structure were created over the installed REST endpoints. Retried cases reused disposable Boards created in a prior attempt after confirming the required Spec link and the bundle request shape.",
+  "comparison": "Full bodies, statuses and Markdown download headers were compared. Generated identifiers and clock values were normalized. Card scenario fingerprints, Knowledge digests and project tree digests were computed from the original fixture values before recomputing them with normalized identifiers. The 11 restart readbacks reproduced the captured response values and download headers within each edition.",
+  "observations": {
+    "tagged": {
+      "collaboration": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/collaboration-retained.json",
+          "sha256": "7763779f5603ca901b0d479e59bdcfbad5c8abfcec2022a2dd5d95b00fc79245"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/collaboration-retained-restart.json",
+          "sha256": "dadc7f14aec3c55dacb7c2dd7500e56b6299bda49b7e74766d73f83bb24267cc"
+        }
+      },
+      "knowledge": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/knowledge-retained.json",
+          "sha256": "0f7ff22526f13d829cd8b30efaae41a6d6a9da4863eb1084084d08b8d30ffbbb"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/knowledge-retained-restart.json",
+          "sha256": "296444e30e021ab9bec4f095c5636c0b5a3a3893fbd615a212a3021aa2b0b320"
+        }
+      },
+      "dependencies": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/dependencies-complete.json",
+          "sha256": "0b485ae8ea7f7288542ae5e9b1ab460a1ddaec122749df9005819336b4562141"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/dependencies-complete-restart.json",
+          "sha256": "f2f6cc25946f86a1d7c1134ca3004b27eb3b0733d47ef70480e782860c392c82"
+        }
+      },
+      "structure": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/structure-authored.json",
+          "sha256": "2f04d1f17638c75e2f60412cc3ddf0dd125241fffc3ddb1b3854b60ac1710d86"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/baseline/structure-authored-restart.json",
+          "sha256": "16a2be2fb2a60a84bc9f515442b111e26352b36d19b08257e9939d62260328bf"
+        }
+      }
+    },
+    "lite": {
+      "collaboration": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/collaboration-retained.json",
+          "sha256": "51970b22d6310ef13e8d062678d121915a64467be12f082604b7cb54fd625c59"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/collaboration-retained-restart.json",
+          "sha256": "9e6b13c5882d898a64a5d8650afafed1b36fa474d4a42e9673b088f39729265c"
+        }
+      },
+      "knowledge": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/knowledge-retained.json",
+          "sha256": "06ff1a7ce0da25c97e8c3fdc076fb41ba35166586fe7087974cda41f4adf1982"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/knowledge-retained-restart.json",
+          "sha256": "eabdbf038ef82dfb4108c58c96c5645f5217f29dc60b837d3c9c049f3f0a7784"
+        }
+      },
+      "dependencies": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/dependencies-complete.json",
+          "sha256": "362d941f1cc36f0676d9913a1a79a2ebe4af1aebb015f1fcf36f029fddb84b9c"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/dependencies-complete-restart.json",
+          "sha256": "75d0dc08a09dfb47bf29a4c07d279bf23dcc2f7debe0fe06ef5f836c8ff14564"
+        }
+      },
+      "structure": {
+        "exercise": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/structure-authored.json",
+          "sha256": "0183b0e7318c1a18e3c1bc38e16e163c62cc79b1d1b95c166e79ec21a2af722a"
+        },
+        "restart": {
+          "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/candidate/structure-authored-restart.json",
+          "sha256": "ead66a38c10c881138b2f532a63540f13a93a1c9edd8db46ae9d3b217a0fbecd"
+        }
+      }
+    }
+  },
+  "paired_cases": {
+    "collaboration.comment.choice": {
+      "operation": "POST:/api/v1/comments/card/{card_id}",
+      "status": 201,
+      "response_sha256": "2dfd793cfe45db2b67be363648f1f5162e6909e85815336b53f676fa49d148c8"
+    },
+    "collaboration.reply.invalid": {
+      "operation": "POST:/api/v1/comments/{comment_id}/respond",
+      "status": 422,
+      "response_sha256": "9975e66f630a7fe0ad40f42e01de778335231f63161f93c3e854374d24677425"
+    },
+    "collaboration.reply.first": {
+      "operation": "POST:/api/v1/comments/{comment_id}/respond",
+      "status": 200,
+      "response_sha256": "941d62b2a15d09b914f339b6dabe820a61648c6bc52ac1a7ca95ebc2d4ace11d"
+    },
+    "collaboration.reply.replace": {
+      "operation": "POST:/api/v1/comments/{comment_id}/respond",
+      "status": 200,
+      "response_sha256": "09d169aedf3f22058a20b13e55cfa144b0bff70e999d73a28906ba81cf1428c6"
+    },
+    "collaboration.reply.missing": {
+      "operation": "POST:/api/v1/comments/{comment_id}/respond",
+      "status": 404,
+      "response_sha256": "1c79be51594d21d2fa505a3b2bd45d3f15684d0602f8f401ae884ac0efed4178"
+    },
+    "collaboration.qa.ask": {
+      "operation": "POST:/api/v1/qa/card/{card_id}",
+      "status": 201,
+      "response_sha256": "7992f1a2dda8857990ff337eefc7ed170f4548be200533fa400da6936c94ac27"
+    },
+    "collaboration.qa.answer": {
+      "operation": "POST:/api/v1/qa/{qa_id}/answer",
+      "status": 200,
+      "response_sha256": "6851b6282d88155bdfccbca16371d9498bcff622fb0094755df546189c6657a1"
+    },
+    "collaboration.qa.answer_missing": {
+      "operation": "POST:/api/v1/qa/{qa_id}/answer",
+      "status": 404,
+      "response_sha256": "514790cbb437bb902432e9353f85e2605b31fffaffdd095e353e5ef3723df91e"
+    },
+    "collaboration.comment.parent_missing": {
+      "operation": "POST:/api/v1/comments/card/{card_id}",
+      "status": 404,
+      "response_sha256": "06050d73fd5fe0f3c0c261e05db506a78c9529368d5babefe0b0f5d4f6dd04ba"
+    },
+    "collaboration.qa.parent_missing": {
+      "operation": "POST:/api/v1/qa/card/{card_id}",
+      "status": 404,
+      "response_sha256": "8b5904346fc79ec3897a03a21a1dc6c8633a6b51174dc493a5e1329add791689"
+    },
+    "collaboration.seen.populated": {
+      "operation": "GET:/api/v1/cards/{card_id}/seen",
+      "status": 200,
+      "response_sha256": "4576c091862234c99e55231f64f2ed83e7db8130fa483a977d1d16f744e3119d"
+    },
+    "collaboration.seen.missing": {
+      "operation": "GET:/api/v1/cards/{card_id}/seen",
+      "status": 404,
+      "response_sha256": "dd848a4daca3b456d5b395b3bb9fc432fb81cc02c0a0138e9d696b7e42a2698c"
+    },
+    "collaboration.readback": {
+      "operation": "GET:/api/v1/cards/{card_id}",
+      "status": 200,
+      "response_sha256": "50985556a2096d458e42a83e5faca41229ef6bc4fd5c7cb0220ae61c213c4ed9"
+    },
+    "collaboration.seen.populated.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}/seen",
+      "status": 200,
+      "response_sha256": "4576c091862234c99e55231f64f2ed83e7db8130fa483a977d1d16f744e3119d"
+    },
+    "collaboration.readback.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}",
+      "status": 200,
+      "response_sha256": "50985556a2096d458e42a83e5faca41229ef6bc4fd5c7cb0220ae61c213c4ed9"
+    },
+    "knowledge.knowledge.empty": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge",
+      "status": 200,
+      "response_sha256": "3230eaa501bab6c046dc7fb56746a7a5f0a0ebdd21e3f217ccbbd27f68bd94c2"
+    },
+    "knowledge.knowledge.list": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge",
+      "status": 200,
+      "response_sha256": "ae9ae7b20ffbf720c97ea4f0733b00c263f6f30825b6b746f753ccc376e268e9"
+    },
+    "knowledge.knowledge.detail": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "status": 200,
+      "response_sha256": "de53c0026eb1ef9dde49edee2bd0300882c0c412ad742ff2a31ab79fca1f7d48"
+    },
+    "knowledge.knowledge.download": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "status": 200,
+      "response_sha256": "fcdc419f3cfdb38e283e9bbb33e9c3dfcabcabdc2744e3ecb7f03a481b05f16c"
+    },
+    "knowledge.knowledge.sibling": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "status": 404,
+      "response_sha256": "f592c8b48ea92194be3dd88b8a9104433f7fa6dea9329bc7c38266ca7c1c74c7"
+    },
+    "knowledge.download.sibling": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "status": 404,
+      "response_sha256": "769381efb758663aa3386d8603f761bcd2a42cd935c9c800a6168d77ff51a019"
+    },
+    "knowledge.knowledge.no_card": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge",
+      "status": 404,
+      "response_sha256": "7f20a0f5edaf7ec4b329ffd6dc8c333337b55791cffcc71612b145c3e6dc3bd6"
+    },
+    "knowledge.knowledge.list.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge",
+      "status": 200,
+      "response_sha256": "ae9ae7b20ffbf720c97ea4f0733b00c263f6f30825b6b746f753ccc376e268e9"
+    },
+    "knowledge.knowledge.detail.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "status": 200,
+      "response_sha256": "de53c0026eb1ef9dde49edee2bd0300882c0c412ad742ff2a31ab79fca1f7d48"
+    },
+    "knowledge.knowledge.download.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "status": 200,
+      "response_sha256": "fcdc419f3cfdb38e283e9bbb33e9c3dfcabcabdc2744e3ecb7f03a481b05f16c"
+    },
+    "dependencies.add.current": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 201,
+      "response_sha256": "718761dd860983f942356ab1ce1474562230fe31e2ebdc4d370ac040f91d0865"
+    },
+    "dependencies.add.idempotent": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 201,
+      "response_sha256": "718761dd860983f942356ab1ce1474562230fe31e2ebdc4d370ac040f91d0865"
+    },
+    "dependencies.add.extra": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 201,
+      "response_sha256": "305b5c6bf15c6d610124b00db640e5f7cf660128787e2cc48a76c35b57f89349"
+    },
+    "dependencies.add.reverse_cycle": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 409,
+      "response_sha256": "9376d941bad652d90e6428daf348ceb61cd384f923192ffab688a80af673f2a5"
+    },
+    "dependencies.add.self": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 409,
+      "response_sha256": "b631762b6999946806e026f1b0dcabda0754ec84464b308b70f2e8f1db4b7717"
+    },
+    "dependencies.add.cross_board": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "response_sha256": "99c9f25a5363d578a0744b2edd6f5d89deb30b70ee9c9dfd52ba6af69c482a77"
+    },
+    "dependencies.add.missing": {
+      "operation": "POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "response_sha256": "99c9f25a5363d578a0744b2edd6f5d89deb30b70ee9c9dfd52ba6af69c482a77"
+    },
+    "dependencies.list.before": {
+      "operation": "GET:/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "response_sha256": "c7d80b797d3f3d1f2f8d315175f921e711882723fe114fda09705463e23dfced"
+    },
+    "dependencies.delete.current": {
+      "operation": "DELETE:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 204,
+      "response_sha256": "9e1572c2343cabb922d5bbf1a8ec6c52043d52cd5032174c6246ae7d2bb41275"
+    },
+    "dependencies.delete.absent": {
+      "operation": "DELETE:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "response_sha256": "128398bc216be68ce4dd2aa41d444325f1004b8d335c81b618399d798e4e49a1"
+    },
+    "dependencies.delete.cross": {
+      "operation": "DELETE:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "status": 404,
+      "response_sha256": "128398bc216be68ce4dd2aa41d444325f1004b8d335c81b618399d798e4e49a1"
+    },
+    "dependencies.list.after": {
+      "operation": "GET:/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "response_sha256": "8f66954ddbf28cc1fb6bdea96dbde3f49db81f481d2f09ddd2e70bc27f90b82b"
+    },
+    "dependencies.list.peer": {
+      "operation": "GET:/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "response_sha256": "c7d80b797d3f3d1f2f8d315175f921e711882723fe114fda09705463e23dfced"
+    },
+    "dependencies.list.after.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "response_sha256": "8f66954ddbf28cc1fb6bdea96dbde3f49db81f481d2f09ddd2e70bc27f90b82b"
+    },
+    "dependencies.list.peer.restart": {
+      "operation": "GET:/api/v1/cards/{card_id}/dependencies",
+      "status": 200,
+      "response_sha256": "c7d80b797d3f3d1f2f8d315175f921e711882723fe114fda09705463e23dfced"
+    },
+    "structure.structure.empty": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "response_sha256": "898f967cae09dd23b5b63dcff5ce9511ab5bf5cd1db60cbb3e6b75ab8b4059a6"
+    },
+    "structure.structure.batch": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "response_sha256": "0e1623223e8ef08e05788d5fa1f0be56a83d60cdf76cce847595d7701a2df7d9"
+    },
+    "structure.structure.replay": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "response_sha256": "b079d5a00b8cc12182b3ed7d8d379d454e21fbe682f9eff9d1e7d38874ef4079"
+    },
+    "structure.structure.stale": {
+      "operation": "PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 409,
+      "response_sha256": "90fd9f36e7567d5c370369c427db2b2e301fb2b2d8b20a775e90b9e1af8519cc"
+    },
+    "structure.structure.spec": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "response_sha256": "4df24b2ac80a26893d6df17b3b357d0fe0e620083a821311967351eaaa66c038"
+    },
+    "structure.structure.card": {
+      "operation": "GET:/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "status": 200,
+      "response_sha256": "d2b0e5fecb3abda0a1df690a29f5efedad5e62d5c1a356a82af1d96612f5e73e"
+    },
+    "structure.structure.card_foreign": {
+      "operation": "GET:/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "status": 404,
+      "response_sha256": "86cac0de0a33925d82177620dc60cc1d68ae4be4480165bcdf604a7e7ba2b1cb"
+    },
+    "structure.validation.history_empty": {
+      "operation": "GET:/api/v1/specs/{spec_id}/validations",
+      "status": 200,
+      "response_sha256": "acc7c355d7aad927887f0e89e529613e07756465d71b9b248372acd1d085e268"
+    },
+    "structure.validation.current_pending": {
+      "operation": "GET:/api/v1/specs/{spec_id}/validations/current",
+      "status": 200,
+      "response_sha256": "472b574718cc8d8cbc563c2d424078298fcd4d455f5c3a2a788a78771d405010"
+    },
+    "structure.validation.bad_filter": {
+      "operation": "GET:/api/v1/specs/{spec_id}/validations",
+      "status": 422,
+      "response_sha256": "bb0bc58a44aca34356248810a84f589b577e16b232a2e43137919d1aa5c6ba44"
+    },
+    "structure.validation.missing_current": {
+      "operation": "GET:/api/v1/specs/{spec_id}/validations/current",
+      "status": 404,
+      "response_sha256": "bddb497deb79514c2f9df00c84c27b3b2f28896431c9adb48d93358954ce59eb"
+    },
+    "structure.structure.spec.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "status": 200,
+      "response_sha256": "4df24b2ac80a26893d6df17b3b357d0fe0e620083a821311967351eaaa66c038"
+    },
+    "structure.structure.card.restart": {
+      "operation": "GET:/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "status": 200,
+      "response_sha256": "d2b0e5fecb3abda0a1df690a29f5efedad5e62d5c1a356a82af1d96612f5e73e"
+    },
+    "structure.validation.history_empty.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/validations",
+      "status": 200,
+      "response_sha256": "acc7c355d7aad927887f0e89e529613e07756465d71b9b248372acd1d085e268"
+    },
+    "structure.validation.current_pending.restart": {
+      "operation": "GET:/api/v1/specs/{spec_id}/validations/current",
+      "status": 200,
+      "response_sha256": "472b574718cc8d8cbc563c2d424078298fcd4d455f5c3a2a788a78771d405010"
+    }
+  },
+  "installed_witnesses": [
+    {
+      "suite": "installed",
+      "test_source": {
+        "path": "tests/test_lite_validation_transport.py",
+        "sha256": "a6d80a3d16c69ba18968f8ac281f5ad7602db3d67940fbbfee678abbb55776f3"
+      },
+      "test": "test_task_validation_submit_and_retained_history_across_transports",
+      "operation": "POST:/api/v1/cards/{card_id}/validate",
+      "http_statuses": [
+        201,
+        409
+      ]
+    },
+    {
+      "suite": "installed",
+      "test_source": {
+        "path": "tests/test_lite_validation_transport.py",
+        "sha256": "a6d80a3d16c69ba18968f8ac281f5ad7602db3d67940fbbfee678abbb55776f3"
+      },
+      "test": "test_task_validation_submit_and_retained_history_across_transports",
+      "operation": "GET:/api/v1/cards/{card_id}/validations",
+      "http_statuses": [
+        200
+      ]
+    },
+    {
+      "suite": "installed",
+      "test_source": {
+        "path": "tests/test_lite_validation_transport.py",
+        "sha256": "a6d80a3d16c69ba18968f8ac281f5ad7602db3d67940fbbfee678abbb55776f3"
+      },
+      "test": "test_task_validation_submit_and_retained_history_across_transports",
+      "operation": "GET:/api/v1/cards/{card_id}/validations/{validation_id}",
+      "http_statuses": [
+        200
+      ]
+    },
+    {
+      "suite": "installed",
+      "test_source": {
+        "path": "tests/test_lite_validation_transport.py",
+        "sha256": "a6d80a3d16c69ba18968f8ac281f5ad7602db3d67940fbbfee678abbb55776f3"
+      },
+      "test": "test_spec_validation_cycle_and_history_across_transports",
+      "operation": "GET:/api/v1/specs/{spec_id}/validations",
+      "http_statuses": [
+        200
+      ]
+    }
+  ],
+  "source_witnesses": [
+    {
+      "suite": "retained_relations",
+      "test_source": {
+        "path": "upstream/core/tests/test_r01a_cards_lifecycle_uow.py",
+        "sha256": "4435ff998482d408381837e8d4258c8ee84560b2e1ab2d5c572f0f83422599a7"
+      },
+      "test": "test_delete_validation_is_rejected_as_append_only_history",
+      "operation": "DELETE:/api/v1/cards/{card_id}/validations/{validation_id}"
+    },
+    {
+      "suite": "retained_relations",
+      "test_source": {
+        "path": "upstream/core/tests/test_r01a_specs_card_scenario_linking_uow.py",
+        "sha256": "c3e41e6eb8a9ec66ebc3bb13a7cd8d6bf85d8a0bdfdbb5f65ceae08145af4bf3"
+      },
+      "test": "test_unlink_card_from_spec_200",
+      "operation": "POST:/api/v1/specs/{spec_id}/unlink-card/{card_id}"
+    },
+    {
+      "suite": "retained_relations",
+      "test_source": {
+        "path": "upstream/core/tests/test_r01a_specs_card_scenario_linking_uow.py",
+        "sha256": "c3e41e6eb8a9ec66ebc3bb13a7cd8d6bf85d8a0bdfdbb5f65ceae08145af4bf3"
+      },
+      "test": "test_unlink_task_from_scenario_200_bidirectional",
+      "operation": "POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/unlink-task/{card_id}"
+    },
+    {
+      "suite": "retained_seen",
+      "test_source": {
+        "path": "upstream/core/tests/test_r01a_cards_knowledge_activity_uow.py",
+        "sha256": "9acc4e3926bc1fd10f0e2c8cb5ffc6ccc004d097c7274b207bdbc20ba07f04f7"
+      },
+      "test": "test_seen_200_grouped_by_item",
+      "operation": "GET:/api/v1/cards/{card_id}/seen"
+    }
+  ],
+  "test_suites": {
+    "installed": {
+      "passed": 102,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/installed/junit.xml",
+        "sha256": "cc033c03f99ebd379189dff563f2536a50a7c251fd12ec98bbfb851374f25c55"
+      },
+      "capture": {
+        "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/installed/observed.json",
+        "sha256": "940744e04901fc27733fb67744fe5071eaee156bdc458fb0603e8cea74c5fdfd"
+      }
+    },
+    "retained_relations": {
+      "passed": 10,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/source-routes.xml",
+        "sha256": "c4898158bca504637d0b9b41f03e733e9e5138216b1e10259c6ebd39c7b3c613"
+      }
+    },
+    "retained_seen": {
+      "passed": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/source-seen.xml",
+        "sha256": "97b74082a99a7c2d4b0c5c8b765b4da26e64c11f18d3b2bec9d1efc92772399a"
+      }
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/replay.py",
+      "sha256": "ae66e2de1e7012aec625de69c23e43f889636a8ed20fb12e041c8654d846cf09"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/third-runner.py",
+      "sha256": "8788a092b2f8766f2ef49ffc51c376fb05343386a92968cc54f0eb3581ae40a4"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/fourth-runner.py",
+      "sha256": "f18ba327433f7602fb50196ad2992099c1bfeeaa29214083c6199171993f538e"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/native-planning-rest-6109b355/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "coverage": {
+    "input_commit": "6109b3553e2ffdd7cb28682d951b0b004bd11cd1",
+    "linked_operations": [
+      "api_routes:community:DELETE:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "api_routes:community:DELETE:/api/v1/cards/{card_id}/validations/{validation_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "api_routes:community:GET:/api/v1/cards/{card_id}",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/dependencies",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/seen",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/validations",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/validations/{validation_id}",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/validations",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/validations/current",
+      "api_routes:community:PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "api_routes:community:POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "api_routes:community:POST:/api/v1/cards/{card_id}/validate",
+      "api_routes:community:POST:/api/v1/comments/card/{card_id}",
+      "api_routes:community:POST:/api/v1/comments/{comment_id}/respond",
+      "api_routes:community:POST:/api/v1/qa/card/{card_id}",
+      "api_routes:community:POST:/api/v1/qa/{qa_id}/answer",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/unlink-task/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/unlink-card/{card_id}"
+    ],
+    "newly_qualified": [
+      "api_routes:community:DELETE:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "api_routes:community:DELETE:/api/v1/cards/{card_id}/validations/{validation_id}",
+      "api_routes:community:GET:/api/v1/boards/{board_id}/cards/{card_id}/project-structure",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge/{kb_id}",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/knowledge/{kb_id}/download",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/seen",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/validations",
+      "api_routes:community:GET:/api/v1/cards/{card_id}/validations/{validation_id}",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/validations",
+      "api_routes:community:GET:/api/v1/specs/{spec_id}/validations/current",
+      "api_routes:community:PATCH:/api/v1/boards/{board_id}/specs/{spec_id}/project-structure",
+      "api_routes:community:POST:/api/v1/cards/{card_id}/dependencies/{depends_on_id}",
+      "api_routes:community:POST:/api/v1/cards/{card_id}/validate",
+      "api_routes:community:POST:/api/v1/comments/card/{card_id}",
+      "api_routes:community:POST:/api/v1/comments/{comment_id}/respond",
+      "api_routes:community:POST:/api/v1/qa/card/{card_id}",
+      "api_routes:community:POST:/api/v1/qa/{qa_id}/answer",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/unlink-task/{card_id}",
+      "api_routes:community:POST:/api/v1/specs/{spec_id}/unlink-card/{card_id}"
+    ],
+    "remaining_contract_only_total": 103
+  }
+}
