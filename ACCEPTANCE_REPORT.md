@@ -6027,3 +6027,28 @@ The measured tool names, descriptions and input schemas dropped from
 52,685 to 48,027 tokens (8.8%). The two wheels served separate
 disposable homes. A68 remains partial and A92 remains pending.
 [Installed schema verification](inventory/r5-mcp-input-schema-sharing-verification.json).
+
+### Policy Compliance in Refinement and Spec Review
+
+On the previous installed wheel, changing a Board binding from Blocking
+to Advisory changed the policy of a Refinement already in Review. The two
+focused admission cases also rejected semantic assessments for Refinement
+and Spec in Review.
+
+The corrected wheel froze the policy when each subject entered Review.
+Editing a binding left the original Review subjects on Blocking. New
+subjects used their current Board policies. Both modes required a current
+assessment. A score of 60 against a threshold of 70 permitted transitions
+under Advisory and blocked them under Blocking. REST allowed transitions,
+`pulse_read` and `pulse_next` agreed on the Policy Compliance verdict.
+
+After restart, the Advisory Refinement moved directly to Done and the
+Advisory Spec moved directly to Validated through the native REST moves.
+REST and `pulse_transition` refused both Blocking transitions and preserved
+their versions and editions. The Spec fixture supplied an approved
+decomposition evaluation and used the configured direct-move path with
+the separate Spec Validation requirement disabled and Checklist set to Off.
+Historical metric definitions remained readable. The two wheels used
+disposable stores. All 55 focused cases passed. A16 remains partial and
+A92 remains pending.
+[Installed Review policy verification](inventory/r5-guideline-review-admission-verification.json).

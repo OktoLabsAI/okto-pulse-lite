@@ -1,0 +1,818 @@
+{
+  "scope": "Frozen guideline authority and semantic assessment writing through the installed Refinement and Spec Review paths.",
+  "authority": [
+    "M03",
+    "M08",
+    "R01",
+    "K07",
+    "A1-06",
+    "A16",
+    "A17",
+    "A81",
+    "A89"
+  ],
+  "source_commit": "f99a76958db17efdcc3aa6ba318ac9539fe7efa3",
+  "previous_commit": "515dd0a63614614d6666484bd77b99132cfe2fad",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "artifact": {
+    "name": "okto-pulse-lite",
+    "version": "0.4.3",
+    "source_member_count": 1484,
+    "payload_sha256": "bdcf4a001fb93986411a085e616822d95f42068cff7c97c81f095e2c0d82b7ce",
+    "wheel_sha256": "0c469c0ec56589d15651f6e819dce53a2530dbcc17fbc6f9e78060ae8b51f2a2",
+    "installed_member_count": 1488,
+    "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/candidate-package/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "modified_payload_members": [
+      "core/application/use_cases/policy_governance.py",
+      "core/domain/quality_assessment_lifecycle.py",
+      "core/services/main.py",
+      "pulse_lite/adapters/sqlalchemy_quality_assessment_lifecycle.py"
+    ],
+    "unchanged_payload_members": 1484
+  },
+  "source_inventory": {
+    "reviewed": [
+      "architecture:core:src/okto_pulse/core/application/use_cases/policy_governance.py",
+      "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle",
+      "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_lifecycle_plan",
+      "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#require_policy_assessment_lifecycle",
+      "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition",
+      "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition.__post_init__",
+      "files:core:src/okto_pulse/core/application/use_cases/policy_governance.py"
+    ],
+    "declaration_replay": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/candidate-declarations.csv",
+      "sha256": "8114c116db63f544779f1df462aaf1939f4842ab28a589db261ba0829196b811"
+    }
+  },
+  "fixture": {
+    "settings": {
+      "require_refinement_ambiguity_gate": false,
+      "skip_cognitive_consolidation": true,
+      "require_spec_validation": false,
+      "skip_task_requirement_link_gate_global": true
+    },
+    "spec_checklist_mode": "off",
+    "spec_decomposition": {
+      "recommendation": "approve",
+      "score": 90
+    },
+    "resources": {
+      "refinement": [
+        "architecture_not_applicable",
+        "mockup_not_applicable"
+      ],
+      "spec": [
+        "architecture_not_applicable"
+      ]
+    },
+    "metric_origin": "The retained test fixture seeds a historical legacy metric in a disposable store.",
+    "metric_score": 60,
+    "metric_minimum": 70
+  },
+  "negative_control": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/catalog-share-5b49/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "fed9c4ecb951861da2da99ba7776ed99bcffbd8769353d7f0d375b37e763a231"
+    },
+    "frozen_refinement_policy": {
+      "before_edit": "blocking",
+      "after_edit": "advisory",
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/red/run.log",
+        "sha256": "d56e77766776d966e8e511b9bbb723a0892bd638deb625dfcd3ff1fa78cafbe3"
+      },
+      "script": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/verify-replay.py",
+        "sha256": "8717e9a55e80a32b950e333a86961bdec599bf024f0b061889d221061b0d669b"
+      }
+    },
+    "semantic_assessment_admission": {
+      "refused_review_cases": 2,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/assessment-baseline.xml",
+        "sha256": "954b5eb5a958d05cb7cc8c5fc02f4866eb2efa2a22c39e71dac68379bc1d51a7"
+      }
+    }
+  },
+  "current": {
+    "observations": {
+      "refinement": {
+        "before_policy_edit": {
+          "edited": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 826804446890310,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 594889401424938,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "existing_review_after_policy_edit": {
+          "edited": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 826804446890310,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 594889401424938,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "new_review_without_assessment": {
+          "edited": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "enforcement": "advisory",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 2885729597089708,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4323503708826979,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "new_review_after_assessment": {
+          "edited": {
+            "state": "policy_compliance_advisory_only",
+            "allowed": true,
+            "reason_codes": [
+              "policy_compliance_advisory_only"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 0,
+            "enforcement": "advisory",
+            "receipt_id": "e4cb85155a595bb34c241fe38d18807346ecb8ebe4970d0fe9942609accc632f",
+            "blocked_reason": null,
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "pass"
+            },
+            "guide": {
+              "transition_revision": 2885729597089708,
+              "next_actions": [
+                "transition:done"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_blocked",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_blocked"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": "8283ff42895f3008d51cfcfd140dbf16eecb6f8771e0afa9a84fd458126f21fc",
+            "blocked_reason": "policy_compliance_blocked: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4323503708826979,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "after_restart": {
+          "edited": {
+            "state": "policy_compliance_advisory_only",
+            "allowed": true,
+            "reason_codes": [
+              "policy_compliance_advisory_only"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 0,
+            "enforcement": "advisory",
+            "receipt_id": "e4cb85155a595bb34c241fe38d18807346ecb8ebe4970d0fe9942609accc632f",
+            "blocked_reason": null,
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "pass"
+            },
+            "guide": {
+              "transition_revision": 2885729597089708,
+              "next_actions": [
+                "transition:done"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_blocked",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_blocked"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": "8283ff42895f3008d51cfcfd140dbf16eecb6f8771e0afa9a84fd458126f21fc",
+            "blocked_reason": "policy_compliance_blocked: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "refinement.done.refinement_done",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4323503708826979,
+              "next_actions": [
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 2,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "blocked_rest": "policy_compliance_blocked",
+        "blocked_mcp": "POLICY_BLOCKED",
+        "advisory_final_state": {
+          "title": "Specify the repository port",
+          "description": "Keep storage behind the domain boundary.",
+          "version": 3,
+          "edition": 1,
+          "status": "done"
+        }
+      },
+      "spec": {
+        "before_policy_edit": {
+          "edited": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4163289286291211,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 2132551768418770,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "existing_review_after_policy_edit": {
+          "edited": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4163289286291211,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 2132551768418770,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "new_review_without_assessment": {
+          "edited": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 0,
+            "enforcement": "advisory",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 3398867394859465,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_receipt_missing",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_receipt_missing"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 0,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": null,
+            "blocked_reason": "policy_compliance_receipt_missing: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4435474209402308,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "new_review_after_assessment": {
+          "edited": {
+            "state": "policy_compliance_advisory_only",
+            "allowed": true,
+            "reason_codes": [
+              "policy_compliance_advisory_only"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 0,
+            "enforcement": "advisory",
+            "receipt_id": "ffbc508a67321859a32ba2eae05c266e1f496f53e4eab0ba9791ee95208b7cd4",
+            "blocked_reason": null,
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "pass"
+            },
+            "guide": {
+              "transition_revision": 3398867394859465,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate",
+                "transition:validated"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_blocked",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_blocked"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": "1267789ae9d007d04e045f4e7869a7752eb813450c4a99ae5211dc288f2e5a2b",
+            "blocked_reason": "policy_compliance_blocked: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4435474209402308,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "after_restart": {
+          "edited": {
+            "state": "policy_compliance_advisory_only",
+            "allowed": true,
+            "reason_codes": [
+              "policy_compliance_advisory_only"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 0,
+            "enforcement": "advisory",
+            "receipt_id": "ffbc508a67321859a32ba2eae05c266e1f496f53e4eab0ba9791ee95208b7cd4",
+            "blocked_reason": null,
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "pass"
+            },
+            "guide": {
+              "transition_revision": 3398867394859465,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate",
+                "transition:validated"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          },
+          "control": {
+            "state": "policy_compliance_blocked",
+            "allowed": false,
+            "reason_codes": [
+              "policy_compliance_blocked"
+            ],
+            "applicable_metric_count": 1,
+            "failed_metric_count": 1,
+            "applicable_blocking_metric_count": 1,
+            "enforcement": "blocking",
+            "receipt_id": "1267789ae9d007d04e045f4e7869a7752eb813450c4a99ae5211dc288f2e5a2b",
+            "blocked_reason": "policy_compliance_blocked: Policy Compliance blocks this transition.",
+            "gate": {
+              "id": "spec.validated.spec_validation",
+              "result": "fail"
+            },
+            "guide": {
+              "transition_revision": 4435474209402308,
+              "next_actions": [
+                "author_criterion",
+                "resolve_gate"
+              ]
+            },
+            "state_after_read": {
+              "title": "Specify the repository port",
+              "description": "Keep storage behind the domain boundary.",
+              "version": 3,
+              "edition": 1,
+              "status": "review"
+            },
+            "legacy_guideline_revision_available": true
+          }
+        },
+        "blocked_rest": "policy_compliance_blocked",
+        "blocked_mcp": "POLICY_BLOCKED",
+        "advisory_final_state": {
+          "title": "Specify the repository port",
+          "description": "Keep storage behind the domain boundary.",
+          "version": 4,
+          "edition": 1,
+          "status": "validated"
+        }
+      }
+    },
+    "fixture_results": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/final/result.json",
+      "sha256": "bd511546afbfed69a6656378bf0c3e51d5d2a024d5395b29d4c44644037ebcab"
+    },
+    "observed_through": [
+      "REST allowed transitions",
+      "pulse_read allowed_transitions",
+      "pulse_next",
+      "native REST move",
+      "pulse_transition"
+    ],
+    "script": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/verify-final.py",
+      "sha256": "a4f60894a55eb85b00115061824cd59315ea4c883325f273ff3b587f23d65437"
+    },
+    "terminal": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/final/run.log",
+      "sha256": "6d6468d59d9c2aa626dc254bf758e929364f625c6cb12ad6725bebd9300b00ce"
+    }
+  },
+  "focused_tests": {
+    "passed": 55,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/guideline-review-515dd0a6/fixed-tests.xml",
+      "sha256": "2b6fafe11596dad2abd2f1b24b9f0a1c0a11155c0674bb3183368ee95d7cffbd"
+    },
+    "suites": [
+      "tests.test_lite_mcp_allowed_transitions",
+      "tests.test_lite_review_policy",
+      "tests.test_skb31_semantic_guideline_v2_transport",
+      "upstream.core.tests.test_quality_assessment_lifecycle",
+      "upstream.core.tests.test_skb3_semantic_policy_transition_gate"
+    ]
+  },
+  "original_user_stores_opened": false,
+  "aggregate_acceptance": {
+    "A16": "PARTIAL",
+    "A68": "PARTIAL",
+    "A92": "PENDING"
+  }
+}

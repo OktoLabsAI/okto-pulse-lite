@@ -189,7 +189,10 @@ GATES = {
             "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:639",
             "frontend/src/components/guidelines/GuidelineImpactDialog.tsx:1082",
         ),
-        runtime_evidence=("inventory/r5-guideline-binding-policy-verification.json",),
+        runtime_evidence=(
+            "inventory/r5-guideline-binding-policy-verification.json",
+            "inventory/r5-guideline-review-admission-verification.json",
+        ),
     ),
 }
 

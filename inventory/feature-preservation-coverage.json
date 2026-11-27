@@ -6510,7 +6510,8 @@
     "architecture:core:src/okto_pulse/core/application/use_cases/policy_governance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "architecture:core:src/okto_pulse/core/application/use_cases/project_structure.py": {
@@ -13205,7 +13206,8 @@
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.__init__": {
@@ -13247,7 +13249,8 @@
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_lifecycle_plan": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py#CommunitySqlAlchemyQualityAssessmentLifecycle.apply_purge_plan": {
@@ -14213,6 +14216,7 @@
     "domain:core:src/okto_pulse/core/application/use_cases/policy_governance.py#require_policy_assessment_lifecycle": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "domain:core:src/okto_pulse/core/application/use_cases/semantic_guideline_governance.py#_transition_waiver": {
@@ -17794,13 +17798,15 @@
     "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition.__post_init__": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-lifecycle-declaration-review.json"
+        "inventory/r5-lifecycle-declaration-review.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "domain:core:src/okto_pulse/core/domain/quality_assessment_lifecycle.py#AssessmentLifecycleTransition.transition_digest": {
@@ -48492,7 +48498,8 @@
     "files:core:src/okto_pulse/core/application/use_cases/policy_governance.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-guideline-field-parity.json"
+        "inventory/r5-guideline-field-parity.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "files:core:src/okto_pulse/core/application/use_cases/project_structure.py": {
@@ -70141,7 +70148,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-guideline-binding-policy-verification.json"
+        "inventory/r5-guideline-binding-policy-verification.json",
+        "inventory/r5-guideline-review-admission-verification.json"
       ]
     },
     "gate_contract:human_control_required": {
