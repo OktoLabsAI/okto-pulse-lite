@@ -22,8 +22,6 @@ import {
   Layers,
   Send,
   Trash2,
-  ChevronDown,
-  ChevronUp,
   MessageCircleQuestion,
   History,
   ArrowRight,
@@ -61,6 +59,7 @@ import type {
 import { REFINEMENT_STATUSES, REFINEMENT_STATUS_LABELS } from '@/types';
 import { MentionInput, type Mentionable } from '@/components/shared/MentionInput';
 import { MarkdownContent } from '@/components/shared/MarkdownContent';
+import { ActivityHistoryHeading } from '@/components/shared/ActivityHistoryList';
 import { CancellationDetails, CancellationReasonDialog } from '@/components/shared/CancellationReasonDialog';
 import { ContextSelector, buildRefinementItems, type SelectableItem } from '@/components/shared/ContextSelector';
 import {
@@ -356,7 +355,7 @@ function HistoryTab({ refinementId }: { refinementId: string }) {
         return (
           <div
             key={entry.id}
-            className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
+            className="[container-type:inline-size] border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden"
           >
             <HistoryRow
               type={hasChanges ? 'button' : undefined}
@@ -364,37 +363,13 @@ function HistoryTab({ refinementId }: { refinementId: string }) {
               className={`flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-700/30 ${hasChanges ? 'cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-sky-500' : ''}`}
               onClick={hasChanges ? () => setExpandedId(isExpanded ? null : entry.id) : undefined}
             >
-              {/* Timeline dot */}
-              <span className="w-2 h-2 rounded-full bg-gray-400 dark:bg-gray-500 shrink-0" />
-
-              {/* Action badge */}
-              <span className={`text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0 ${actionColor}`}>
-                {ACTION_LABELS[entry.action] || entry.action}
-              </span>
-
-              {/* Summary */}
-              <span className="text-sm text-gray-700 dark:text-gray-300 truncate flex-1">
-                {entry.summary || entry.action}
-              </span>
-
-              {/* Actor + time */}
-              <span className="flex items-center gap-2 shrink-0 text-[10px] text-gray-400">
-                <span className={`px-1 py-0.5 rounded ${
-                  entry.actor_type === 'agent'
-                    ? 'bg-violet-100 text-violet-600 dark:bg-violet-900/30 dark:text-violet-300'
-                    : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
-                }`}>
-                  {entry.actor_name}
-                </span>
-                {entry.version && <span>v{entry.version}</span>}
-                <span>{new Date(entry.created_at).toLocaleString()}</span>
-              </span>
-
-              {hasChanges && (
-                <span className="text-gray-400 shrink-0" aria-hidden="true">
-                  {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                </span>
-              )}
+              <ActivityHistoryHeading
+                entry={entry}
+                actionColor={actionColor}
+                actionLabel={ACTION_LABELS[entry.action] || entry.action}
+                displayedVersion={entry.version ? { text: `v${entry.version}` } : undefined}
+                expanded={hasChanges ? isExpanded : undefined}
+              />
             </HistoryRow>
 
             {/* Expanded diff view */}

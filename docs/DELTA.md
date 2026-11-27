@@ -1028,3 +1028,8 @@ Activity entries with a diff and saved versions in Ideation and Refinement
 use native disclosure buttons. Tab reaches each control with visible focus.
 Enter and Space open or close its details, with an expanded state exposed
 to assistive technology. Entries without changes remain static.
+
+Activity headings in Ideation, Refinement, Spec and Card wrap their labels,
+summaries and metadata within the panel. Wide panels keep them on the same
+row when they fit. Narrow panels put the summary and metadata below the
+action label.

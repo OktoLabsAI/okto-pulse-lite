@@ -231,6 +231,7 @@ GATE_TEST_EVIDENCE = {
     ),
 }
 UI_DELTA_SYMBOLS = {
+    "frontend/src/components/shared/ActivityHistoryList.tsx": {"<module>", "ActivityHistoryList"},
     "frontend/src/components/specs/ContractsTab.tsx": {"ContractsTabEditor"},
     "frontend/src/components/specs/DecisionsTab.tsx": {"DecisionsTabEditor"},
     "frontend/src/components/specs/IntegrationRequirementsTab.tsx": {"IntegrationRequirementsTabEditor"},
@@ -3909,11 +3910,14 @@ FILE_DELTAS = {
     ),
     **{
         ("community", f"frontend/src/components/{folder}/{modal}.tsx"): (
-            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[0]}/K01/A62",
-            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus. Expose keyboard controls for historical changes and saved versions.",
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[0]}/K01/A60/A62",
+            f"{AMBIGUITY_GATE_VISIBILITY_DELTA[1]} Give the loaded detail a dialog name and manage keyboard focus. Expose keyboard controls for historical changes and saved versions. Wrap Activity summaries and metadata in narrow panels.",
         )
         for folder, modal in (("ideations", "IdeationModal"), ("refinements", "RefinementModal"))
     },
+    ("community", "frontend/src/components/shared/ActivityHistoryList.tsx"): (
+        "K01/A60/A62", "Share the Activity heading layout across Discovery, Spec and Card. Wrap labels and metadata in narrow panels and make keyboard focus visible.",
+    ),
     **{
         ("community", f"frontend/src/components/{folder}/{panel}.tsx"): (
             "K01/A62", "Open the retained detail from a native title button and make the title focus visible.",
