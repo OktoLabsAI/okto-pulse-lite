@@ -146,6 +146,27 @@ describe('DesignSystemPanel', () => {
     });
   });
 
+  it('names the dialog and restores keyboard focus after cancelling a form and closing the panel', async () => {
+    render(<button type="button">Open Design System</button>);
+    const launcher = screen.getByRole('button', { name: 'Open Design System' });
+    launcher.focus();
+    const { unmount } = render(<DesignSystemPanel boardId="b1" onClose={() => {}} />);
+    expect(screen.getByRole('dialog', { name: 'Design System' })).toHaveAttribute('aria-modal', 'true');
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Close Design System' })).toHaveFocus());
+
+    const create = await screen.findByRole('button', { name: 'New design system' });
+    fireEvent.click(create);
+    expect(create).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('textbox', { name: 'Design System title' })).toHaveFocus();
+    expect(screen.getByRole('textbox', { name: 'Design System content' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(create).toHaveAttribute('aria-expanded', 'false');
+    expect(create).toHaveFocus();
+
+    unmount();
+    expect(launcher).toHaveFocus();
+  });
+
   it('renders global catalog, board inline, and effective from REAL api data', async () => {
     render(<DesignSystemPanel boardId="b1" onClose={() => {}} />);
     await screen.findByTestId('design-system-panel');

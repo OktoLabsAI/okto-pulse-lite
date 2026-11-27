@@ -4085,9 +4085,13 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/api/code_traceability.py"): CODE_ATTESTATION_DELTA,
     ("community", "frontend/src/components/board/DesignSystemPanel.tsx"): (
         "K01/A1-14/A60/A62",
-        "Preserve mixed payload editing and keep native Design System search and actions reachable on narrow screens.",
+        "Preserve mixed payload editing and keep native Design System search and actions reachable on narrow screens. "
+        "Label the dialog and retain keyboard focus within it, including the global and Board forms.",
     ),
-    ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): ("A1-14", "Verify that editing prose preserves the structured fields from the native payload."),
+    ("community", "frontend/src/components/board/__tests__/DesignSystemPanel.test.tsx"): (
+        "A1-14/A62",
+        "Verify that editing prose preserves structured payload fields and cancelling a form restores keyboard focus.",
+    ),
     ("core", "src/okto_pulse/core/services/architecture.py"): ("A1-10", "Validate native Mermaid source and preserve it in design revision snapshots. Keep Excalidraw scene authoring and validation."),
     ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and count the Card copy summary inside the copy transaction."),
     ("community", "src/okto_pulse/community/api/architecture.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and offer the native copy profiles alongside the existing design array."),
@@ -4483,7 +4487,7 @@ FILE_DELTAS = {
         "M03/M08/M13/M14/R02/R04/K06/A1-06/A1-07/A16/A62",
         "Display stored Board policies including Bug regression, coordinate Board settings and its keyboard navigation with the app, fit About to short viewports and remove the agent preset menu item. "
         "Return focus to the menu button when New Dashboard opens the Board creation dialog. "
-        "Use the menu button as the focus return target for Metrics. "
+        "Use the menu button as the focus return target for Metrics and Design System. "
         "Expose the sidebar disclosure state and focus its button on collapse.",
     ),
     ("community", "frontend/src/components/shared/AccessibleTabs.tsx"): (
