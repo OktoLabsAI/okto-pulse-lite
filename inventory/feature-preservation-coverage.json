@@ -33762,8 +33762,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/Header.board-settings.test.tsx": {
@@ -33790,7 +33790,8 @@
         "inventory/r5-board-tab-navigation-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-board-tour-pause-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -33829,8 +33830,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx": {
@@ -33838,7 +33839,7 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/index.ts": {
@@ -36057,7 +36058,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-spec-keyboard-navigation-verification.json",
         "inventory/r5-help-keyboard-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/hooks/useEscapeToClose.ts": {
@@ -62582,7 +62584,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/modals/__tests__/ModalStackRenderer.test.tsx": {
@@ -175135,19 +175138,19 @@
     "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModalProps::14": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.board-settings.test.tsx#<module>::1": {
@@ -175168,7 +175171,8 @@
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#Header:Header:58": {
@@ -175179,7 +175183,8 @@
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Header.tsx#HeaderProps::40": {
@@ -175189,7 +175194,8 @@
         "inventory/r5-header-keyboard-verification.json",
         "inventory/r5-about-scroll-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-board-tour-pause-verification.json"
+        "inventory/r5-board-tour-pause-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx#<module>::1": {
@@ -175267,32 +175273,32 @@
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#BoardList::17": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#Sidebar:Sidebar:49": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-dark-theme-pair-verification.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/Sidebar.tsx#SidebarProps::10": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-ui-declaration-source-evidence.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/__tests__/CreateBoardModal.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/index.ts#<module>::1": {
@@ -182313,7 +182319,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-keyboard-navigation-verification.json",
-        "inventory/r5-help-keyboard-verification.json"
+        "inventory/r5-help-keyboard-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useDialogFocusTrap.ts#DialogFocusTrap:DialogFocusTrap:27": {
@@ -182326,7 +182333,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-spec-keyboard-navigation-verification.json",
-        "inventory/r5-help-keyboard-verification.json"
+        "inventory/r5-help-keyboard-verification.json",
+        "inventory/r5-board-creation-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/hooks/useEscapeToClose.ts#<module>::1": {

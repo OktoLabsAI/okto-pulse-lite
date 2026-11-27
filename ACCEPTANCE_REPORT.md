@@ -6000,6 +6000,21 @@ Full per-route behavior and cross-surface preservation remain open under
 A02, A03, A04, A68 and A92.
 [Wire comparison and installed REST checks](inventory/r5-current-rest-wire-contracts.json).
 
+### Board creation keyboard navigation
+
+The previous wheel focused the Name input, but the dialog had no accessible
+name and the fields were missing label associations. Tab could leave the dialog and Escape could
+leave focus outside the opening control. The corrected wheel names the
+dialog and fields, wraps Tab in both directions and restores focus to the
+Header menu or sidebar launcher when it closes.
+
+Chromium created one Board entirely by keyboard at 1440 px and 390 px,
+then read back its name and description through the installed REST API.
+The component suite also checked the fallback when the first-Board
+launcher is removed. All 66 focused tests passed. A62 remains partial
+across the wider UI.
+[Installed Board creation keyboard verification](inventory/r5-board-creation-keyboard-verification.json).
+
 ### Guideline enforcement across Ideation evaluations
 
 The installed release replay started two Ideations with equivalent content

@@ -973,3 +973,9 @@ decomposition check in its existing disclosure. It distinguishes Board
 policy from an exception recorded for the Spec. The validation summary
 and panel tests passed against both explanations.
 [Task decomposition policy verification](inventory/r5-decomposition-policy-origin-verification.json).
+
+The existing New Board form now has an accessible dialog name and
+associated field labels. The installed Chromium run verified initial
+focus, wrapping Tab and Shift+Tab, and focus return on Escape from the
+menu and sidebar. It also created and read back a Board at both widths.
+[Board creation keyboard verification](inventory/r5-board-creation-keyboard-verification.json).
