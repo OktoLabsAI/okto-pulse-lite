@@ -5857,3 +5857,18 @@ its requested revision intact. All 50 focused installed tests passed.
 The OpenAPI schema and the 19 public MCP tools matched the prior package.
 A92 remains open.
 [Installed readiness recovery evidence](inventory/r5-readiness-rest-retry-verification.json).
+
+### Card resume follow-up actions
+
+The installed REST resume response now points to five kinds of retained
+REST reads and the public `pulse_read` Card gate context. The ledger and
+progress links returned HTTP 200 and `Cache-Control: no-store`. The
+related Test Card ledger kept the Test Card identity from the verification
+plan. The paired REST and native read preserved the same resume data
+outside the follow-up entries.
+
+A multibyte resume response stayed within 128 KiB. Its progress cursor
+returned the remaining checkpoint without skipping any of the 21 records.
+All 26 installed tests passed. The separate readiness diagnostic action
+graph still contains native tool names. A92 remains open.
+[Installed Card resume evidence](inventory/r5-rest-card-resume-follow-up-verification.json).

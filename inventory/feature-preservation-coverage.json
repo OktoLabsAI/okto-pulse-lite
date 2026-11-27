@@ -938,7 +938,8 @@
         "inventory/r5-native-delivery-canvas-verification.json",
         "inventory/r5-installed-native-delivery-browser-verification.json",
         "inventory/r5-evidence-error-rest-remediation-verification.json",
-        "inventory/r5-readiness-rest-retry-verification.json"
+        "inventory/r5-readiness-rest-retry-verification.json",
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection": {
@@ -3414,6 +3415,7 @@
     "architecture:community:src/okto_pulse/community/adapters/delivery_resume_reader.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/adapters/delivery_verification.py": {
@@ -4902,7 +4904,8 @@
         "inventory/r5-boundary-and-adapter-qualification.json",
         "inventory/r5-evidence-error-rest-remediation-verification.json",
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
-        "inventory/r5-readiness-rest-retry-verification.json"
+        "inventory/r5-readiness-rest-retry-verification.json",
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "architecture:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -36985,6 +36988,7 @@
     "files:community:src/okto_pulse/community/adapters/delivery_resume_reader.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/delivery_verification.py": {
@@ -38494,7 +38498,8 @@
         "inventory/r5-boundary-and-adapter-qualification.json",
         "inventory/r5-evidence-error-rest-remediation-verification.json",
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
-        "inventory/r5-readiness-rest-retry-verification.json"
+        "inventory/r5-readiness-rest-retry-verification.json",
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/cognitive_action_center.py": {
@@ -40797,6 +40802,7 @@
     "files:community:tests/test_delivery_progress_read.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "files:community:tests/test_delivery_protocol_budget.py": {
@@ -40928,6 +40934,7 @@
     "files:community:tests/test_delivery_resume_limits.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "files:community:tests/test_delivery_resume_proofs.py": {
@@ -40945,6 +40952,7 @@
     "files:community:tests/test_delivery_resume_related_tests.py": {
       "disposition": "MODIFY",
       "evidence": [
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "files:community:tests/test_delivery_reused_impact.py": {
@@ -60491,7 +60499,9 @@
     },
     "files:lite:src/pulse_lite/delivery_resume_budget.py": {
       "disposition": "MODIFY",
-      "evidence": []
+      "evidence": [
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
+      ]
     },
     "files:lite:src/pulse_lite/inbound/lite_mcp_access.py": {
       "disposition": "MODIFY",
@@ -82220,7 +82230,8 @@
     "test_baseline:community:tests/test_delivery_progress_read.py#test_rest_mcp_read_parity_and_no_cache": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_protocol_budget.py#test_fixed_mcp_trajectory_preserves_audit_facts_and_measures_payload": {
@@ -82921,7 +82932,8 @@
     "test_baseline:community:tests/test_delivery_resume_limits.py#test_multibyte_manifest_is_capped_without_skipping_progress_cursor": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_resume_proofs.py#test_resume_keeps_partial_proof_author_and_invalidates_it_after_dirty_work": {
@@ -82963,7 +82975,8 @@
     "test_baseline:community:tests/test_delivery_resume_related_tests.py#test_related_signed_tests_respect_split_contributions_and_inherited_rule": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-rest-card-resume-follow-up-verification.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_reused_impact.py#test_completion_impact_policy_is_independent_of_advisory_delivery": {
