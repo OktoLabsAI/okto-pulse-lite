@@ -2,8 +2,8 @@
   "total_inventory": 30614,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 26116,
-    "MODIFY": 4495,
+    "KEEP": 26115,
+    "MODIFY": 4496,
     "REMOVE": 3
   },
   "surfaces": {
@@ -183930,7 +183930,7 @@
       ]
     },
     "ui_components:community:frontend/src/types/delivery-readiness.ts#<module>::1": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
       ]
     },

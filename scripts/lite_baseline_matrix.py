@@ -233,7 +233,7 @@ GATE_TEST_EVIDENCE = {
 UI_DELTA_SYMBOLS = {
     "frontend/src/components/code-traceability/DeliveryReadinessIssues.tsx": {"Action"},
     "frontend/src/components/code-traceability/readinessDiagnostic.ts": {"readinessDiagnostic"},
-    "frontend/src/types/delivery-readiness.ts": {"ReadinessAction"},
+    "frontend/src/types/delivery-readiness.ts": {"<module>", "ReadinessAction"},
     "frontend/src/App.tsx": {"GuidedHelpRoot", "GuidedHelpRootProps"},
     "frontend/src/components/guided-help/GuidedHelpProvider.tsx": {"GuidedHelpProvider"},
     "frontend/src/components/guided-help/GuidedHelpPopover.tsx": {"GuidedHelpPopover"},
