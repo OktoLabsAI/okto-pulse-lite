@@ -1675,8 +1675,8 @@
       "authority": "M01/K17",
       "observed": "further_changes_after_namespace_rewrite",
       "baseline_blob": "35539ea42e0124b4a13078c5ab49f246a038cc0b",
-      "candidate_blob": "31f430dd9dded6e45a9f96864b9ebed3c267ba40",
-      "review": "Verify that the credential gate rejects forbidden references in both package layouts and refuses a missing source tree.",
+      "candidate_blob": "66d4ec30cc9135a182ed07362e58bb3a2ff68bb1",
+      "review": "Resolve the isolated subprocess import root from the relocated Core auth port. Preserve the forbidden-import assertions and the credential gate checks for both layouts and missing source.",
       "baseline_mode": "100644",
       "candidate_mode": "100644"
     },
