@@ -6082,3 +6082,7 @@ Their background Policy Constraint projection reported unavailable graph
 capability. The replay covers native validation and relational storage.
 A16 remains partial and A92 remains pending.
 [Installed native validation evidence](inventory/r5-native-spec-validation-policy-verification.json).
+
+The gate generator reproduced all 116 committed records by ID and field
+values from the pinned tags. It now includes both previously recorded
+Decision planning policy evidence links.
