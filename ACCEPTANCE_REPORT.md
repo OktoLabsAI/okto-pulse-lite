@@ -6489,3 +6489,23 @@ one pending criterion.
 | A92 | Reconcile the final UI, REST, MCP and storage differences with the matrix and prove there were no collateral removals. |
 
 [Acceptance register](inventory/acceptance-cases.csv).
+
+### Saved attestor policy and Refinement Review evidence
+
+The gate matrix now identifies the Code Investigation attestor admission
+rule, its original Board control, Core declarations and retained
+Community replay test. Removing the agent's Board assignment refused the
+same Core request under the saved allowlist policy. The granular-permission
+policy let the pre-authorized Core command return the existing request.
+The REST transport still required Board membership and SQLite held one
+request throughout.
+
+A Draft-to-Review audit previously caused a current Code Evidence receipt
+to be reported missing. The corrected resolver accepts the exact
+projection audit while checking the contiguous source digests.
+An uncited receipt produces the materiality blocker. Citing the current
+receipt lets the MCP transition finish and preserves the evidence and
+receipt in the completed snapshot. The source regression passed 80 cases.
+Both focused cases passed on the installed wheel. The wider A16 gate
+qualification remains open.
+[Board policies and installed regression](inventory/r5-board-traceability-mode-verification.json).

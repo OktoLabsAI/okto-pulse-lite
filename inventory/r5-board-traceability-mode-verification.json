@@ -1131,5 +1131,106 @@
       },
       "test_import_scope": "All loaded Core and Pulse Lite modules resolve from the installed wheel outside the checkout."
     }
+  },
+  "current_attestor_and_refinement_verification": {
+    "previous_runtime_commit": "122fa69cf2dd49227140fcfa5476c485e1e06762",
+    "runtime_commit": "0a2cbe9c4a42af44e696b674a5ee10035889091b",
+    "gate_inventory": "gate_contract:code_attestor_admission",
+    "test_source": "tests/test_code_traceability_rest.py",
+    "test_source_sha256_lf": "b4a3f76d9bd97afa20fe29845e6da54c1d598907e32f99385f9fb0616451da8b",
+    "scope": "The isolated SQLite fixture supplies the authenticated Board owner and agent. Native REST Board Settings, the real Unit of Work, investigation admission, and the public Refinement transitions run in the new candidate.",
+    "attestor_admission": {
+      "assigned_under_board_allowlist": "Native REST opened the investigation.",
+      "revoked_under_board_allowlist": "Core refused replay with code_investigation_attestor_mismatch and actor_not_in_board_allowlist.",
+      "revoked_under_granular_permission": "The pre-authorized Core command replayed the original request. REST still refused with 404. SQLite contained exactly one request."
+    },
+    "refinement_review_compatibility": {
+      "previous": "The saved evidence appeared missing after Draft to Review wrote a quality assessment projection history row.",
+      "current": "A current uncited receipt reports code_evidence_materiality_link_required. A later cited current receipt passes and the completed snapshot preserves historical evidence and the current receipt.",
+      "compatibility_rule": "Ignore only the exact Review admission projection audit when evaluating the contiguous equal-digest source history. Preserve the existing Review-to-Approved audit compatibility."
+    },
+    "previous_source_regression": {
+      "outcomes": {
+        "passed": 32,
+        "failure": 1
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 18,
+        "tests.test_delivery_inline_execution": 15
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/regression.xml",
+        "sha256": "3e535921c83260b9518dbc8432e6d56c2033566c3fee15b32c569ef452339d1c"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/regression.log",
+        "sha256": "a4ff9429a5fce2ab5393158214f056f2370b8f84cf36c4ead9d81fde8a6474c1"
+      }
+    },
+    "isolated_previous_reproduction": {
+      "outcomes": {
+        "failure": 1
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 1
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/refinement-alone.xml",
+        "sha256": "18b709c5cc65a1abd2b18ecf8968f50bf8c7b391dcc6993f753b61a1fd6044ef"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/refinement-alone.log",
+        "sha256": "f653fcbe3ec2a3d8849130bbb459c8bb6520ac27a9d33e38d840cc59593240da"
+      }
+    },
+    "current_source_regression": {
+      "outcomes": {
+        "passed": 80
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 18,
+        "tests.test_delivery_inline_execution": 15,
+        "tests.test_lite_review_policy": 2,
+        "upstream.core.tests.test_e2e043_source_context": 45
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/corrected.xml",
+        "sha256": "55a60851eeb1dd74aad6a8fcc4db6af2ba287f1de87f9c8b412217ad159f1bdd"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/corrected.log",
+        "sha256": "3c42a96110b52a1b5fb978c95d97b0c63209684b1e87b97e491ec864e566b5fb"
+      }
+    },
+    "installed_regression": {
+      "outcomes": {
+        "passed": 2
+      },
+      "cases_by_module": {
+        "tests.test_code_traceability_rest": 2
+      },
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/installed-fixed.xml",
+        "sha256": "8a5fac3a8a4ffc48ce5da9f9c7c035877ab6b2d3583aab97fae6d532d3ffab5f"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/installed-fixed.log",
+        "sha256": "dfbcc4a074b77815437bc8d86a3f81808708f0c7f79e05852f0828e399337060"
+      },
+      "changed_runtime_payload": [
+        "core/domain/refinement_source_compatibility.py"
+      ],
+      "application_import_provenance": "881 modules resolved within the installation outside the checkout.",
+      "wheel": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-122fa69c/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "name": "okto-pulse-lite",
+        "version": "0.4.3",
+        "source_member_count": 1484,
+        "payload_sha256": "7121f6a5e8a6087ea7db78de7ea49c7331b7573d32d4542f445a80058afe7f5a",
+        "wheel_sha256": "ccebfdd06041287c26271d1f05f45bbcb93da5267601662a23d4c23768a71c36",
+        "installed_member_count": 1488
+      }
+    },
+    "previous_board_restart": "inventory/r5-board-settings-runtime-verification.json"
   }
 }

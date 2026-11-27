@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "d4e69ca27147e4d60da529115bb954fd43a42fb2015bba2fa83b23a6cfbae51e",
+  "matrix_sha256": "96a8f717b13dbebb36d8408f2b8c22bec15ce620846b0dfd51b0d610ecd1e9c3",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -49,12 +49,12 @@
     "mcp_tools": 290,
     "mcp_resources": 54,
     "ui_declarations": 3762,
-    "gate_contract_and_setting_rows": 116,
+    "gate_contract_and_setting_rows": 117,
     "normalized_gate_contracts": 9,
     "spec_planning_gate_components": 17,
     "sdlc_transition_gate_contracts": 18,
-    "operational_gate_contracts": 12,
-    "operational_gate_declarations": 39,
+    "operational_gate_contracts": 13,
+    "operational_gate_declarations": 42,
     "sdlc_transition_counts": {
       "retained": 78,
       "added": 6,
@@ -73,19 +73,19 @@
     "addendum_rows": 15,
     "lite_additions": 113
   },
-  "matrix_rows": 30617,
+  "matrix_rows": 30618,
   "change_matrix_replay": {
-    "classifications_verified": 30617,
+    "classifications_verified": 30618,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
-    "KEEP": 26057,
+    "KEEP": 26058,
     "MODIFY": 4557,
     "REMOVE": 3
   },
   "rows_with_evidence_links": {
-    "KEEP": 26057,
+    "KEEP": 26058,
     "MODIFY": 4557,
     "REMOVE": 3
   },
@@ -145,7 +145,8 @@
       "community": {
         "no_all_passing_observation": 40,
         "no_observation_in_retained_indexes": 81,
-        "passing_observation_at_current_test_blob": 4446
+        "passing_observation_at_current_test_blob": 4436,
+        "passing_observation_at_older_test_blob": 10
       },
       "core": {
         "no_all_passing_observation": 239,
@@ -154,8 +155,8 @@
         "passing_observation_at_older_test_blob": 1
       }
     },
-    "current_test_blobs_sha256": "d8354431762ee4497f7c42ddfd374b2339e1f8a33a2904fb253d6306c80f875c",
-    "paths_with_passing_observations_only_at_older_test_blobs": 1,
+    "current_test_blobs_sha256": "e2b64c91c812f873edf44d3e2ed6d8eff34e5532f540ff03654c74064598788b",
+    "paths_with_passing_observations_only_at_older_test_blobs": 2,
     "scope": "Compare retained Pytest observation files with the candidate test blobs. Frozen standard, opt-in, standalone and application runtime qualification have separate reports."
   },
   "historical_failure_replay_source_evidence": {
