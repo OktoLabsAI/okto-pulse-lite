@@ -456,6 +456,27 @@
     "openapi_operations": 463,
     "guides_checked": 8
   },
+  "installed_release_qualification": {
+    "baseline_files": 5338,
+    "checked_ui_declarations": 1005,
+    "served_assets": 79,
+    "diagram_modules": 27,
+    "frontend_files": 309,
+    "frontend_passes": 3185,
+    "native_auth_tests": 48,
+    "rest_registered": 464,
+    "rest_baseline_openapi": 424,
+    "rest_current_openapi": 463,
+    "rest_wire_changes": 34,
+    "rest_authorized_additions": 39,
+    "rest_removed": 0,
+    "mcp_catalog_entries": 290,
+    "mcp_public_tools": 19,
+    "mcp_public_guides": 8,
+    "sqlite_baseline_objects": 1043,
+    "sqlite_current_objects": 1058,
+    "sqlite_removed_or_changed_objects": 0
+  },
   "installed_agent_guidance": {
     "identical_backend_members": 1405,
     "frontend_passes": 45,

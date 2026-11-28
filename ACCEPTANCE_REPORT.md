@@ -7751,3 +7751,30 @@ after resolving regenerated import paths. The backend payload and live
 OpenAPI matched the preceding release candidate. This covers clipboard
 access for these two guides. A62 remains partial across the rest of the UI.
 [Installed clipboard evidence](inventory/r5-guide-clipboard-verification.json).
+
+### Same-wheel release qualification
+
+The installed wheel from `036fbe8e` served all 79 frontend assets. The
+complete frontend run on the corresponding source passed 3,185 tests in
+309 files. The pinned comparisons checked 5,338 files, 1,005 UI
+declarations and 27 packaged diagram modules. The seven source files
+changed since the preceding full release audit resolve to MODIFY entries.
+
+The live OpenAPI retained all 424 tagged operations. The matrix accounts
+for 34 changes to those contracts and 39 additions. The installation
+registered 464 application routes. Its 48 focused REST tests reproduced
+the previously qualified target receipt dispatch. The MCP listener
+advertised 19 public tools and all eight guides. Each guide returned the
+same content through the resource URI and its authorized tool fallback.
+
+The same package reopened both test Boards after restart. The first
+activation of a Board graph after restoring the backup returned HTTP
+503. Both Board graphs opened on the next start of the restored copy.
+The upload and backup manifest were preserved. SQLite retained all 1,043
+tagged schema objects through the explicit copy upgrades from version
+408 to 411. The upgrade and restoration used disposable stores.
+
+These checks qualify the current package across the four surfaces.
+A03 still requires the four positive REST replays above. A04 and A92
+remain open for the remaining functional comparisons beyond this run.
+[Installed release qualification](inventory/r5-installed-release-qualification.json).

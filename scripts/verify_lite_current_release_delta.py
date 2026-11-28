@@ -1,5 +1,6 @@
-"""Bind the current installed release to the previous full preservation audit."""
+"""Bind the installed release candidates to their preservation audits."""
 
+from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -7,15 +8,19 @@ import re
 from zipfile import ZipFile
 
 from lite_baseline_inventory import git
+from verify_lite_agent_guidance import CHANGED as GUIDANCE_AUTHORITIES, CLIPBOARD_REPORT
 from verify_lite_frontend_test_qualification import (
     passing_cases, reconcile_case_timeouts, records, verify_terminal_log,
 )
 from verify_lite_standard_followups import require, verify_file
+from verify_lite_standard_qualification import observe_junit
+from verify_lite_target_receipt_rest import MODULES as RECEIPT_MODULES, TEST as RECEIPT_TEST
 
 
 REPORT = "inventory/r5-current-release-delta-audit.json"
 PREVIOUS = "inventory/r5-current-wheel-preservation.json"
 LATEST = "inventory/r5-excalidraw-import-keyboard.json"
+QUALIFICATION = "inventory/r5-installed-release-qualification.json"
 DIST = "pulse_lite/frontend_dist/"
 DIST_INFO = "okto_pulse_lite-0.4.3.dist-info/"
 SOURCE_AUTHORITIES = {
@@ -218,3 +223,153 @@ def verify_current_release_delta(root, matrix, *, verify_artifacts):
             "identical_backend_members": report["backend_payload"]["identical_non_frontend_payload_members"],
             "authorized_changed_frontend_files": len(report["source_delta"]),
             "openapi_operations": rest["openapi_operations"], "guides_checked": mcp["guide_count"]}
+
+
+def qualified_source_delta(previous, current, matrix):
+    sources = {path: f"files:community:{path}" for path in (*GUIDANCE_AUTHORITIES, RECEIPT_TEST)}
+    sources.update({f"src/{module}": "files:community:src/okto_pulse/community/" + module.split("/", 1)[1]
+                    for module in RECEIPT_MODULES})
+    changed = git("diff", "--name-only", previous, current, "--", *SOURCE_SCOPE).decode().splitlines()
+    require(set(changed) == sources.keys(), "The installed release has an unreviewed source change")
+    result = {}
+    for path in sorted(sources):
+        identity = sources[path]
+        row = matrix[identity]
+        require(row["disposition"] == "MODIFY" and row["authority"] not in ("", "DEFAULT KEEP"),
+                f"Missing R5 authority for {path}")
+        result[path] = {"matrix_id": identity, "authority": row["authority"],
+                        "baseline_blob": git("rev-parse", f"{previous}:{path}").decode().strip(),
+                        "qualified_blob": git("rev-parse", f"{current}:{path}").decode().strip()}
+    return result
+
+
+def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
+    report = read(root / QUALIFICATION)
+    prior = read(root / REPORT)
+    clipboard = read(root / CLIPBOARD_REPORT)
+    full = read(root / PREVIOUS)
+    current, previous = clipboard["product_commit"], prior["current_product_commit"]
+    require(report["wheel"] == clipboard["wheel"] and report["source_commit"] == current
+            and report["previous_wheel"] == prior["current_wheel"] and report["previous_source"] == previous
+            and report["original_stores_used"] is False
+            and not git("diff", "--name-only", current, report["input_commit"], "--",
+                        "src", "frontend", "tests", "contracts", "pyproject.toml", "uv.lock").strip(),
+            "Release qualification must use the audited product and disposable stores")
+    require(report["source_delta"] == qualified_source_delta(previous, current, matrix),
+            "The release source changes differ from the R5 matrix")
+    metrics = report["metrics"]
+    require(metrics == {
+        "baseline_files": 5338, "checked_ui_declarations": 1005, "served_assets": 79, "diagram_modules": 27,
+        "frontend_files": 309, "frontend_passes": 3185, "native_auth_tests": 48,
+        "rest_registered": 464, "rest_baseline_openapi": 424, "rest_current_openapi": 463,
+        "rest_wire_changes": 34, "rest_authorized_additions": 39, "rest_removed": 0,
+        "mcp_catalog_entries": 290, "mcp_public_tools": 19, "mcp_public_guides": 8,
+        "sqlite_baseline_objects": 1043, "sqlite_current_objects": 1058, "sqlite_removed_or_changed_objects": 0,
+    }, "The installed release witness omitted or miscounted a required check")
+    require(report["restored_graph"] == {
+        "first_start_activation_http": 503, "next_start_activation_http": [200, 200],
+        "backup_manifest_preserved": True, "upload_preserved": True,
+    }, "The release report must retain the initial graph activation failure and its successful repeat")
+    if verify_artifacts:
+        proofs = report["artifacts"]
+        captures = {key: verify_file(root, proof) for key, proof in proofs.items()}
+        for stage in ("frontend", "live", "storage", "targets", "source", "registry", "rest", "restored_probe"):
+            require(captures[f"{stage}_exit"].read_text(encoding="utf-8-sig").strip() == "0",
+                    f"Current release check failed: {stage}")
+        old, new = (verify_file(root, report[key]) for key in ("previous_wheel", "wheel"))
+        with ZipFile(old) as predecessor, ZipFile(new) as wheel:
+            backend = {name for name in wheel.namelist() if not name.startswith((DIST, DIST_INFO))}
+            old_backend = {name for name in predecessor.namelist() if not name.startswith((DIST, DIST_INFO))}
+            require(backend == old_backend
+                    and {name for name in backend if wheel.read(name) != predecessor.read(name)} == RECEIPT_MODULES,
+                    "The current package changed native code outside the scoped REST receipts")
+            live = read(captures["live"])
+            verify_served_assets(wheel, live["served_frontend_assets"], metrics["served_assets"])
+
+        older_live = read(verify_file(root, full["mcp"]["authenticated_transport"]))
+        openapi = read(captures["openapi"])
+        require(live["wheel_sha256"] == report["wheel"]["sha256"] and live["wheel_source_commit"] == current
+                and live["original_stores_used"] is False
+                and live["openapi_canonical_sha256"] == sha256(json.dumps(openapi, sort_keys=True).encode()).hexdigest()
+                and all(live[key] == older_live[key] for key in (
+                    "framework_http", "openapi_canonical_sha256", "public_tools", "published_and_fallback_resources",
+                    "unassigned_board_fallback_refused",
+                )), "Installed REST and authenticated MCP observations differ from the pinned comparison")
+        registry, native = (read(captures[name]) for name in ("rest_registry", "mcp_registry"))
+        previous_registry = read(verify_file(root, full["mcp"]["installed_crosswalk"]))
+        require(registry["installed_route_registrations"] == metrics["rest_registered"]
+                and registry["wheel_sha256"] == native["wheel_sha256"] == report["wheel"]["sha256"]
+                and registry["wheel_source_commit"] == native["wheel_source_commit"] == current
+                and native["baseline_tool_count"] == native["native_tool_count"] == metrics["mcp_catalog_entries"]
+                and native["public_tools"] == live["public_tools"]
+                and all(native[key] == previous_registry[key] for key in (
+                    "native_schema_changes", "destination_counts", "formal_removals",
+                    "installed_rest_routes_for_verified_destinations",
+                )), "Current installed catalog or REST registration changed beyond its matrix")
+        resolved = read(captures["rest_complete"])
+        previous_wire = read(verify_file(root, full["rest"]["complete_wire_diff"]))
+        require(all(resolved[key] == value for key, value in previous_wire.items()
+                    if key != "openapi_sha256")
+                and not any(resolved[key] for key in ("removed_operations", "unclassified_deltas", "missing_baseline_rows")),
+                "The full resolved OpenAPI diff changed")
+
+        frontend_files, frontend_cases = passing_cases(captures["frontend_junit"])
+        historic = prior["frontend"]
+        old_files, old_cases, _ = reconcile_case_timeouts(verify_file(root, historic["junit"]),
+                                                        verify_file(root, historic["isolated_replay"]["junit"]))
+        require(frontend_files == old_files and len(frontend_files) == metrics["frontend_files"]
+                and frontend_cases.total() == metrics["frontend_passes"] and not old_cases - frontend_cases
+                and records(frontend_cases - old_cases) == [{
+                    "file": next(path for path in GUIDANCE_AUTHORITIES if path.endswith("CodeTraceabilityPanels.test.tsx")),
+                    "title": "Code Traceability passive Community surfaces > provides the exact workflow for manual copying when clipboard access is denied",
+                    "occurrences": 1,
+                }], "The complete frontend run lost or added an unreviewed test case")
+        verify_terminal_log(captures["frontend_log"], len(frontend_files), frontend_cases.total())
+        targets = read(captures["targets_observed"])
+        receipt = read(root / "inventory/r5-target-receipt-rest-admission.json")
+        old_targets = read(verify_file(root, receipt["captures"]["test_routes"]))
+        verdicts = observe_junit(captures["targets_junit"])
+        require(Counter(outcome for results in verdicts.values() for outcome in results)
+                == {"passed": metrics["native_auth_tests"]} and targets["exit"] == 0
+                and targets["cases"] == old_targets["cases"] and targets["suite"] == old_targets["suite"],
+                "The current wheel changed the qualified receipt REST dispatch")
+
+        storage = read(captures["storage"])
+        old_storage = read(verify_file(root, full["storage"]["sqlite_copy_comparison"]))
+        require(storage["wheel_sha256"] == report["wheel"]["sha256"]
+                and storage["wheel_source_commit"] == current
+                and all(storage[key] == old_storage[key] for key in (
+                    "steps", "baseline_startup_refusal", "baseline_objects_preserved", "installed_objects",
+                    "removed_or_changed_baseline_objects",
+                ))
+                and storage["databases"]["baseline"] == old_storage["databases"]["baseline"]
+                and storage["databases"]["installed"]["schema_sha256"] == storage["databases"]["restored"]["schema_sha256"],
+                "SQLite copy upgrades differ from the previous audit")
+        restored = read(captures["restored_probe"])
+        failure = captures["smoke_log"].read_text(encoding="utf-8-sig")
+        require(captures["smoke_exit"].read_text(encoding="utf-8-sig").strip() == "1"
+                and "assert serve(3, recovered_home) == first" in failure
+                and "HTTP Error 503: Service Unavailable" in failure,
+                "Unexpected failure in the initial restored runtime check")
+        activation = restored["activation"]
+        require(sorted(activation) == restored["board_ids"] and len(activation) == 2
+                and all(rows == [{"status": 200, "body": {"board_id": board, "state": "ready"}, "retry_after": None}]
+                        for board, rows in activation.items())
+                and restored["backup_sha256"] == proofs["backup_manifest"]["sha256"]
+                and restored["backup_manifest_preserved"] and restored["upload_preserved"],
+                "The restored board graphs or backup did not pass the follow-up probe")
+        for name, statuses in (("first", [200, 200]), ("restart", [200, 200]), ("restore", [503])):
+            log = captures[f"{name}_server_log"].read_text(encoding="utf-8-sig", errors="replace")
+            observed = re.findall(r'POST /api/v1/boards/([^/]+)/runtime/activate HTTP/1\.1" (\d+)', log)
+            require([int(code) for _, code in observed] == statuses
+                    and {board for board, _ in observed} <= activation.keys(),
+                    f"Unexpected Board ID or activation results in the {name} runtime")
+        source, ui, diagrams = (read(captures[name]) for name in ("source", "ui_declarations", "diagram_modules"))
+        require(source["candidate_commit"] == report["input_commit"] and source["pinned_git_files"] == metrics["baseline_files"]
+                and not any(source[key] for key in ("stale_file_review_ids", "keep_files_requiring_review",
+                                                    "m01_files_requiring_review_beyond_namespace_rewrite"))
+                and ui == json.loads(git("show", f'{report["input_commit"]}:inventory/r5-ui-declaration-source-evidence.json'))
+                and ui["checked_declarations"] == metrics["checked_ui_declarations"]
+                and diagrams["candidate_bundle_git_tree"] == git("rev-parse", f"{current}:src/pulse_lite/frontend_dist").decode().strip()
+                and len(diagrams["resources"]) == metrics["diagram_modules"], "Current pinned source or UI audit changed")
+    return metrics

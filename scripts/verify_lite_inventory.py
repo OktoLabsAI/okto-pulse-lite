@@ -89,7 +89,7 @@ from verify_lite_design_system_gate_restart import verify_design_system_gate_res
 from verify_lite_stage_creation_visual_pair import verify_stage_creation_visual_pair
 from verify_lite_story_form_accessibility import verify_story_form_accessibility
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
-from verify_lite_current_release_delta import verify_current_release_delta
+from verify_lite_current_release_delta import verify_current_release_delta, verify_installed_release_qualification
 from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
 from verify_lite_rendered_baseline import verify_rendered_baseline
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
@@ -2960,6 +2960,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     packaged_diagrams = verify_packaged_diagram_resources(root, snapshots["resource_candidates"], entries)
     wheel_preservation = verify_wheel_preservation_report(root, verify_artifacts=verify_replay_artifacts)
     current_release_delta = verify_current_release_delta(root, matrix, verify_artifacts=verify_replay_artifacts)
+    release_qualification = verify_installed_release_qualification(root, matrix, verify_artifacts=verify_replay_artifacts)
     agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     guide_clipboard = verify_submission_guide_clipboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
 
@@ -3048,6 +3049,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "packaged_diagram_resources": packaged_diagrams,
         "installed_wheel_preservation": wheel_preservation,
         "current_release_delta": current_release_delta,
+        "installed_release_qualification": release_qualification,
         "installed_agent_guidance": agent_guidance,
         "submission_guide_clipboard": guide_clipboard,
         "distinct_evidence_paths": len(evidence_paths),
