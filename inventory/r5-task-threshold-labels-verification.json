@@ -56,5 +56,92 @@
       "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/output/playwright/task-validation-global.png",
       "sha256": "2790ed7bffbbfe248d2f55c27e0ca46d33fa4759938c6d3e055f410d67531011"
     }
-  ]
+  ],
+  "release_qualification": {
+    "prior_wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/lineage-node-keyboard-25f5e7cd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7c330cb57cb994ae351c82235b334ae03837a1c03221ce7b6efc83ba54a3a1be"
+    },
+    "frontend": {
+      "passed": 3191,
+      "files": 309,
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/full-frontend.xml",
+        "sha256": "cfdcd524e9e3fc4af41ddcaf9ee8e96d4e6bc8f60587e47bf830e0633b364345"
+      },
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/full-frontend.log",
+        "sha256": "d0dc6a55b442200a1767ab1eb7be1f416d496d6696a887f777d35cbe130b113b"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/full-frontend.exit",
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "initial_passed": 3189,
+      "resolved_timeouts": 2,
+      "timeout_recheck": {
+        "junit": {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/frontend-recheck.xml",
+          "sha256": "ef9d045a652f3fa6d46ade2b95eb597910f33f5a670ff7bc0495d4fab2abf816"
+        },
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/frontend-recheck.log",
+          "sha256": "a2f7c1d2bf62da66ff2f7357afd42f0ec5c39710b0bda9e0076fd856da53e329"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/frontend-recheck.exit",
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      }
+    },
+    "installation_smoke": {
+      "tools": 19,
+      "resources": 8,
+      "backup_source_files": 1789,
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial.json",
+        "sha256": "5b31b275e63ce4f50c8059f6b515f7edd3ce5469fa9614134eab99c6115f14cc"
+      },
+      "terminal": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "initial_timeout": {
+        "log": {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke.json",
+          "sha256": "45171f21799cd8dbaaea97be52fdaee6013a21848c115688dd8500e689726f7e"
+        },
+        "terminal": {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke.exit",
+          "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+        }
+      },
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-runner.py",
+        "sha256": "f1ff121ee1ff88285c6eb63aa7f10e17f4ac9182c75a4fa3956e1779beffda0a"
+      },
+      "manifest": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/backups/complete/manifest.json",
+        "sha256": "04b1f71bbc1fa71dbed30abbdd66ef4916cc84d591ccba4077eec7a0b56fe92d"
+      },
+      "restored_upload": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/recovered-home/uploads/local-smoke-fixture.bin",
+        "sha256": "2622a99ee2bf6ee43a593bffc7aa1506a8cf04ac3f188268f65bd82ef956be8a"
+      },
+      "server_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/serve-1.log",
+          "sha256": "a9c4131eacf6a15598fc91cdec6c2659464635d552c1f6a5aa94825344cef30f"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/serve-2.log",
+          "sha256": "af0a61af5212f9f1b2f18297054df0ca4fb678803860aa5515be7bfbab5bb1ed"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/release-smoke-serial/serve-3.log",
+          "sha256": "ddfe57c28573c8ec7d96a24d4fc4a7c117d9e88f1d9ba9fa597fe45cbb834537"
+        }
+      ]
+    }
+  }
 }

@@ -8120,3 +8120,16 @@ Min Confidence after a keyboard edit. Global Default saved Max Drift in
 a new template version. Native REST confirmed both values in the
 disposable store. A62 remains partial across the wider interface.
 [Installed Task Validation form evidence](inventory/r5-task-threshold-labels-verification.json).
+
+The same wheel passed installation, restart, SQLite backup and full-home
+restore. The restored server reopened both Board graphs, returned the
+saved Topic, passed authenticated MCP reads, and recovered an upload
+matching the 1,789-file manifest. The first installation run timed out
+creating a disposable Board while the frontend suite was running. The
+isolated replay passed the same steps within the original limits.
+
+The frontend suite retained all 3,188 prior cases and added the three
+threshold tests across the same 309 files. Two cases that exceeded five
+seconds in the full run passed an exact isolated recheck with the same
+limit. This brings the verified total to 3,191.
+[Full frontend and installed recovery evidence](inventory/r5-task-threshold-labels-verification.json).

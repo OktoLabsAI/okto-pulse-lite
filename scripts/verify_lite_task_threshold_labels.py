@@ -1,8 +1,10 @@
 """Verify keyboard use of Task Validation thresholds on the installed wheel."""
 
+from collections import Counter
 import json
 from pathlib import Path
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from lite_baseline_inventory import git
 from verify_lite_standard_followups import require, verify_file
@@ -15,6 +17,96 @@ FILES = {
 }
 FIELDS = {"Min Confidence": "min_confidence", "Min Completeness": "min_completeness", "Max Drift": "max_drift"}
 FAILED = {"failure", "error", "skipped"}
+
+
+def verify_release_qualification(root, report, *, verify_artifacts):
+    release = report["release_qualification"]
+    previous = json.loads((root / "inventory/r5-lineage-node-keyboard-verification.json").read_bytes())
+    prior_frontend = previous["full_frontend"]
+    frontend = release["frontend"]
+    smoke = release["installation_smoke"]
+    require(release["prior_wheel"] == previous["wheel"] and frontend["files"] == prior_frontend["files"]
+            and frontend["passed"] == prior_frontend["passed"] + len(FIELDS),
+            "Threshold release frontend selection differs beyond the three added tests")
+    require(smoke["tools"] == 19 and smoke["resources"] == 8 and smoke["backup_source_files"] > 0,
+            "Threshold release smoke lacks the expected catalog and backup")
+    if verify_artifacts:
+        before_xml = ElementTree.parse(verify_file(root, prior_frontend["junit"]))
+        current_xml = ElementTree.parse(verify_file(root, frontend["junit"]))
+        def identity(case):
+            return case.attrib["classname"], case.attrib["name"]
+
+        before = Counter(map(identity, before_xml.iter("testcase")))
+        tests = list(current_xml.iter("testcase"))
+        current = Counter(map(identity, tests))
+        new = current - before
+        require(not (before - current) and sum(new.values()) == 3
+                and all(any(f"announces {name}" in test for _, test in new) for name in FIELDS)
+                and len(tests) == frontend["passed"] and len(list(current_xml.iter("testsuite"))) == frontend["files"],
+                "The full frontend run lost coverage")
+        unresolved = {identity(case): case for case in tests if any(child.tag in FAILED for child in case)}
+        require(len(unresolved) == frontend["resolved_timeouts"]
+                and frontend["initial_passed"] == frontend["passed"] - len(unresolved)
+                and all(case.find("failure") is not None and case.find("skipped") is None and case.find("error") is None
+                        and "Test timed out in 5000ms" in case.find("failure").get("message", "")
+                        for case in unresolved.values()), "The full frontend run had unexplained failures or skips")
+        if unresolved:
+            isolated = frontend["timeout_recheck"]
+            replay = ElementTree.parse(verify_file(root, isolated["junit"]))
+            executed = [case for case in replay.iter("testcase") if case.find("skipped") is None]
+            require(Counter(map(identity, executed)) == Counter(unresolved.keys())
+                    and all(child.tag not in FAILED for case in executed for child in case),
+                    "The isolated frontend replay did not pass the exact timed-out cases")
+            verify_file(root, isolated["log"])
+            require(verify_file(root, isolated["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    "The isolated frontend replay did not finish successfully")
+        verify_file(root, frontend["log"])
+        for job, status in ((frontend, str(int(bool(unresolved)))), (smoke, "0")):
+            require(verify_file(root, job["terminal"]).read_text(encoding="utf-8-sig").strip() == status,
+                    "A Threshold release qualification process exited unexpectedly")
+
+        initial = smoke["initial_timeout"]
+        timeout = verify_file(root, initial["log"]).read_text(encoding="utf-8-sig")
+        require("opener.open(create_board, timeout=30)" in timeout and "TimeoutError: timed out" in timeout
+                and verify_file(root, initial["terminal"]).read_text(encoding="utf-8-sig").strip() == "1",
+                "The archived initial installation timeout differs from the rerun rationale")
+        prior_wheel = verify_file(root, release["prior_wheel"])
+        wheel = verify_file(root, report["wheel"])
+        with ZipFile(prior_wheel) as prior_zip, ZipFile(wheel) as current_zip:
+            def nonfrontend(archive):
+                return {name for name in archive.namelist() if not name.startswith("pulse_lite/frontend_dist/")
+                        and not name.endswith(".dist-info/RECORD")}
+
+            members = nonfrontend(current_zip)
+            require(len(members) == report["identical_nonfrontend_members"] and members == nonfrontend(prior_zip)
+                    and all(current_zip.read(name) == prior_zip.read(name) for name in members),
+                    "Wheel members outside the generated frontend changed")
+        run = json.loads(verify_file(root, smoke["result"]).read_bytes())
+        require(run["provenance"]["wheel_sha256"] == report["wheel"]["sha256"]
+                and all(run[key] is True for key in (
+                    "init", "restart", "cold_board_deletion_verified", "preserved_unmarked_store",
+                    "sqlite_backup_verified", "full_backup_verified", "full_backup_restored",
+                )), "The installed wheel did not pass lifecycle and recovery")
+        runtime = run["runtime"]
+        require(len(set(runtime["boards"])) == 2 and runtime["tools"] == smoke["tools"]
+                and runtime["resources"] == smoke["resources"]
+                and all(runtime[key] is True for key in (
+                    "authenticated_project_read", "board_graph_ready",
+                    "created_project_graph_ready", "local_operator_topic_persisted",
+                )), "The installed wheel did not retain both graphs, the saved Topic and authenticated reads")
+        manifest = json.loads(verify_file(root, smoke["manifest"]).read_bytes())
+        require(manifest["format"] == "pulse-lite-home-backup/1"
+                and len(manifest["sha256"]) == run["backup_source_files"] == smoke["backup_source_files"]
+                and manifest["sha256"]["uploads/local-smoke-fixture.bin"] == smoke["restored_upload"]["sha256"],
+                "The restored upload does not match the full-backup manifest")
+        verify_file(root, smoke["restored_upload"])
+        verify_file(root, smoke["runner"])
+        require(len(smoke["server_logs"]) == 3, "Missing an installed startup log")
+        for log in smoke["server_logs"]:
+            verify_file(root, log)
+    return {"full_frontend_passed": frontend["passed"], "full_frontend_files": frontend["files"],
+            "frontend_timeouts_rechecked": frontend["resolved_timeouts"],
+            "backup_source_files": smoke["backup_source_files"], "tools": smoke["tools"], "resources": smoke["resources"]}
 
 
 def verify_task_threshold_labels(root, matrix, entries, *, verify_artifacts):
@@ -63,4 +155,5 @@ def verify_task_threshold_labels(root, matrix, entries, *, verify_artifacts):
                 and set(failures) <= {case.attrib["name"] for case in after},
                 "Task threshold labels were not reproduced and verified in the focused tests")
     return {"named_thresholds": len(FIELDS), "installed_forms": 2, "focused_tests": 87,
-            "identical_nonfrontend_members": report["identical_nonfrontend_members"]}
+            "identical_nonfrontend_members": report["identical_nonfrontend_members"],
+            "release": verify_release_qualification(root, report, verify_artifacts=verify_artifacts)}

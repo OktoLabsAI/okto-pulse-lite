@@ -418,7 +418,15 @@
       "named_thresholds": 3,
       "installed_forms": 2,
       "focused_tests": 87,
-      "identical_nonfrontend_members": 1409
+      "identical_nonfrontend_members": 1409,
+      "release": {
+        "full_frontend_passed": 3191,
+        "full_frontend_files": 309,
+        "frontend_timeouts_rechecked": 2,
+        "backup_source_files": 1789,
+        "tools": 19,
+        "resources": 8
+      }
     },
     "excalidraw_import_keyboard": {
       "viewports": 2,
