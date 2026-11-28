@@ -8239,3 +8239,19 @@ All 61 normalized gates now have direct passing evidence across 71
 Pytest selectors and 209 cases. This qualifies the mapped assertions.
 The broader A02, A03 and A16 requirements still include complete
 behavioral coverage and persisted policy decisions. [Gate results](inventory/r5-gate-test-execution.json).
+
+### Parallel overlap after pausing the active Task
+
+The installed wheel evaluated a single high target overlap after four
+restarts. With the peer in progress, `off` and `warn` allowed the
+transition preview. `block_parallel` returned
+`implementation_overlap_blocking` in both REST and MCP and preserved
+the subject in Not Started.
+
+The REST move paused the peer. After another restart, the same saved
+`block_parallel` policy and overlap remained visible. The public MCP
+transition moved the subject to In Progress, and REST confirmed both
+stored states. Policy edits sent the full Code Traceability object
+used by Board Settings. The replay used a disposable store and a
+control Board that kept its settings. A16 remains partial.
+[Installed overlap evidence](inventory/r5-card-overlap-policy-restart.json).

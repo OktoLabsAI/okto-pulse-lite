@@ -1,0 +1,141 @@
+{
+  "scope": "Three saved overlap modes and the effect of the peer lifecycle on the same high target overlap after process restart.",
+  "checked_out_commit": "052b6bdda5d59327f2c497b31fad0d798f6fcdb5",
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "original_stores_used": false,
+  "runner": {
+    "path": "scripts/verify_lite_overlap_policy_restart.py",
+    "sha256": "575124d79e76f99fd533b5c91a0ea2116b8d3498ef12a7e92df6e8e4c601c9fa"
+  },
+  "runtime": {
+    "path": "D:/tmp/r5qa-5ff971bc/overlap-policy-052b6bdd-qualification/overlap-policy-restart.json",
+    "sha256": "d9317b5cc42ec2598e086f450b18bb99d2d65f4804911ae7557216fd4bd2904e"
+  },
+  "process_logs": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/overlap-policy-052b6bdd-qualification/serve-1.log",
+      "sha256": "ed8ad79264ac252c11cd1c599b7dd7f42610dfbaefa8ea18830570a6c1799a17"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/overlap-policy-052b6bdd-qualification/serve-2.log",
+      "sha256": "49d213a1c84da5f72c1e478582a0d8b950fa13683e8e1ceaac9fcef38b3e0624"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/overlap-policy-052b6bdd-qualification/serve-3.log",
+      "sha256": "e61588e9b9c387d9238b4f0d9a8f77ca8665c878f2925c8a58c6daf6e7267733"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/overlap-policy-052b6bdd-qualification/serve-4.log",
+      "sha256": "b3c1fc2a0a7b1861a8f35a8dcd0574006d064afac2e0a002632e37e0b28dd574"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/overlap-policy-052b6bdd-qualification/serve-5.log",
+      "sha256": "2f889f77f2381e28dd875d644af1513a0f3b70bd33213c41db998e6822fc8bb4"
+    }
+  ],
+  "outcome": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1485,
+      "payload_sha256": "3bdcc063739366bbddd1062da919cf8c9881b9f6195cf01f50ae919926dd7bfd",
+      "wheel_sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7",
+      "installed_member_count": 1489
+    },
+    "overlap": {
+      "target_ids": [
+        "target-1",
+        "target-2"
+      ],
+      "severity": "high",
+      "acknowledged": false
+    },
+    "decisions": {
+      "off": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "off",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": null,
+        "mcp_gate": "pass",
+        "mcp_transition": null,
+        "rest_transition_http": null,
+        "stored_status": "not_started",
+        "card_unchanged": true,
+        "peer_status": "in_progress"
+      },
+      "warn": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "warn",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": null,
+        "mcp_gate": "pass",
+        "mcp_transition": null,
+        "rest_transition_http": null,
+        "stored_status": "not_started",
+        "card_unchanged": true,
+        "peer_status": "in_progress"
+      },
+      "peer_active": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "block_parallel",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": "implementation_overlap_blocking: Another active Card has a high overlap on the current target.",
+        "mcp_gate": "fail",
+        "mcp_transition": "refused",
+        "rest_transition_http": 409,
+        "stored_status": "not_started",
+        "card_unchanged": true,
+        "peer_status": "in_progress"
+      },
+      "peer_paused": {
+        "policy": {
+          "mode": "blocking",
+          "evidence_attestation": "preferred",
+          "target_resolution": "required_current_receipt",
+          "accepted_attestor_policy": "granular_permission",
+          "minimum_trust": "single_attestation",
+          "preflight_freshness_seconds": 1800,
+          "overlap_policy": "block_parallel",
+          "observed_state_policy": "allow_dirty_attestation",
+          "receipt_content": "safe_excerpt"
+        },
+        "rest_blocked_reason": null,
+        "mcp_gate": "pass",
+        "mcp_transition": "started",
+        "rest_transition_http": null,
+        "stored_status": "in_progress",
+        "card_unchanged": false,
+        "peer_status": "on_hold"
+      }
+    },
+    "control_unchanged": true
+  }
+}

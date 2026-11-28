@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
 from lite_operational_gate_inventory import (
-    ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     SPEC_MISSING_LINK_POLICY,
 )
 from lite_sdlc_transition_census import CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
@@ -268,6 +268,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     )
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    card_overlap = verify_card_overlap_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
     ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
@@ -283,9 +284,59 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
             "card_target_receipt_policy": card_receipts,
+            "card_overlap_policy": card_overlap,
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_card_overlap_policy(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / CARD_OVERLAP_POLICY)
+    related = {"gate_contract:code_traceability_card_target", "board_setting:code_traceability.overlap_policy"}
+    require({identity for identity, row in gates.items() if CARD_OVERLAP_POLICY in row["test_evidence"].split("; ")}
+            == related and all(CARD_OVERLAP_POLICY in entries[identity]["evidence"] for identity in related),
+            "Installed overlap policy evidence is missing from its gate or Board setting")
+    release = read_json(root / "inventory/r5-task-threshold-labels-verification.json")
+    require(report["wheel"] == release["wheel"] and report["wheel_source_commit"] == release["source_commit"],
+            "The overlap replay used a different wheel")
+    require(not git("diff", "--name-only", report["wheel_source_commit"], report["checked_out_commit"], "--",
+                    "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "The installed overlap replay differs from the product source")
+    outcome = report["outcome"]
+    require(outcome["wheel"]["wheel_sha256"] == report["wheel"]["sha256"]
+            and outcome["control_unchanged"] is True and report["original_stores_used"] is False,
+            "Overlap replay differs from the wheel or the isolated Board fixture")
+    require(outcome["overlap"] == {"target_ids": ["target-1", "target-2"], "severity": "high", "acknowledged": False},
+            "The fixture did not preserve the same high unacknowledged overlap")
+    require([Path(item["path"]).name for item in report["process_logs"]] == [f"serve-{n}.log" for n in range(1, 6)],
+            "The overlap replay is missing a server process")
+    decisions = outcome["decisions"]
+    require(set(decisions) == {"off", "warn", "peer_active", "peer_paused"}, "Incomplete overlap policy trials")
+    base = decisions["off"]["policy"]
+    require(base["target_resolution"] == "required_current_receipt", "Overlap test bypassed receipt admission")
+    for label, mode, peer in (("off", "off", "in_progress"), ("warn", "warn", "in_progress"),
+                              ("peer_active", "block_parallel", "in_progress"), ("peer_paused", "block_parallel", "on_hold")):
+        decision = decisions[label]
+        blocking = label == "peer_active"
+        started = label == "peer_paused"
+        reason = decision["rest_blocked_reason"]
+        require((isinstance(reason, str) and reason.startswith("implementation_overlap_blocking:"))
+                if blocking else reason is None,
+                f"Unexpected REST explanation for {label}")
+        require(decision == {
+            "policy": {**base, "overlap_policy": mode}, "rest_blocked_reason": reason,
+            "mcp_gate": "fail" if blocking else "pass",
+            "mcp_transition": "refused" if blocking else ("started" if started else None),
+            "rest_transition_http": 409 if blocking else None,
+            "stored_status": "in_progress" if started else "not_started", "card_unchanged": not started,
+            "peer_status": peer,
+        }, f"The overlap outcome differed for {label}")
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["runtime"])) == outcome,
+                "Raw installed overlap results differ from the report")
+        for proof in (report["wheel"], report["runner"], *report["process_logs"]):
+            verify_file(root, proof)
+    return {"decisions_after_restart": len(decisions), "blocked_writes": 2, "starts_after_peer_pause": 1}
 
 
 def verify_independent_ambiguity(root, gates, entries, *, verify_artifacts):

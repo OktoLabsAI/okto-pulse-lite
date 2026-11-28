@@ -1,9 +1,9 @@
 {
-  "total_inventory": 32399,
+  "total_inventory": 32400,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4686,
+    "MODIFY": 4687,
     "REMOVE": 4
   },
   "surfaces": {
@@ -11916,7 +11916,8 @@
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-card-overlap-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.preflight_freshness_seconds": {
@@ -62110,6 +62111,12 @@
         "inventory/r5-delivery-and-board-qualification.json"
       ]
     },
+    "files:lite:scripts/verify_lite_overlap_policy_restart.py": {
+      "disposition": "MODIFY",
+      "evidence": [
+        "inventory/r5-card-overlap-policy-restart.json"
+      ]
+    },
     "files:lite:scripts/verify_lite_file_delta.py": {
       "disposition": "MODIFY",
       "evidence": [
@@ -71897,7 +71904,8 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-target-receipt-policy-restart.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-card-overlap-policy-restart.json"
       ]
     },
     "gate_contract:code_traceability_refinement_evidence": {

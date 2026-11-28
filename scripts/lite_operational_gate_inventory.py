@@ -15,6 +15,7 @@ SPEC_MISSING_LINK_POLICY = "inventory/r5-spec-missing-link-policy-restart.json"
 CARD_MISSING_LINK_POLICY = "inventory/r5-card-missing-link-policy-restart.json"
 ATTESTOR_POLICY = "inventory/r5-code-attestor-policy-restart.json"
 CARD_TARGET_RECEIPT_POLICY = "inventory/r5-card-target-receipt-policy-restart.json"
+CARD_OVERLAP_POLICY = "inventory/r5-card-overlap-policy-restart.json"
 CARD_EXECUTION_RECEIPT_POLICY = "inventory/r5-card-execution-policy-restart.json"
 ARCHITECTURE_CLOSEOUT = "inventory/r5-architecture-closeout-gate-verification.json"
 
