@@ -7359,3 +7359,19 @@ cases reached the retained HTTP handler and persisted a receipt with an
 agent principal supplied by the test fixture. Stock REST still lacks a
 positive replay. A03 and A04 remain partial, and A92 remains pending.
 [Target execution credential replay](inventory/r5-target-execution-credential-replay.json).
+
+
+### Board settings, contextual Help and About keyboard navigation
+
+Chromium replayed the Header menu and its dialogs in the tagged and Lite
+packages at 1440×900 and 390×844. Both packages let users open contextual
+Help from Board Config and Global Default, dismiss it with Escape, and
+return focus to the invoking control. Board settings stayed unchanged in
+the REST readbacks. Browser writes were limited to runtime activation.
+
+The Lite menu had an accessible name. Board settings and About placed and
+contained visible focus and returned it to the menu on dismissal. Board
+settings exposed labelled tab panels. Arrow keys, Home and End moved
+focus, while Enter or Space selected the tab. The 71 focused frontend
+tests passed. A62 remains partial for the rest of the interface.
+[Installed Board settings keyboard replay](inventory/r5-board-settings-help-keyboard-verification.json).

@@ -79,6 +79,7 @@ from verify_lite_code_traceability_rest import (
 from verify_lite_cognitive_rest import verify_cognitive_inventory_replay, verify_cognitive_rest
 from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
 from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
+from verify_lite_board_settings_help_keyboard import verify_board_settings_help_keyboard
 from verify_lite_spec_cancellation_keyboard import verify_spec_cancellation_keyboard
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
@@ -2819,6 +2820,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     design_system_keyboard = verify_design_system_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     spec_validation_keyboard = verify_spec_validation_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     spec_cancellation_keyboard = verify_spec_cancellation_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    board_settings_help_keyboard = verify_board_settings_help_keyboard(
+        root, matrix, entries, verify_artifacts=verify_replay_artifacts,
+    )
     pydantic_domain = verify_pydantic_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
     dataclass_domain = verify_dataclass_replay(root, snapshots, matrix, entries, verify_artifacts=verify_replay_artifacts)
     typing_domain = verify_typing_replay(root, snapshots["domain"], matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -2864,6 +2868,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "design_system_keyboard": design_system_keyboard,
             "spec_validation_keyboard": spec_validation_keyboard,
             "spec_cancellation_keyboard": spec_cancellation_keyboard,
+            "board_settings_help_keyboard": board_settings_help_keyboard,
             **rest_contracts,
             "installed_rest_wire_contracts": installed_wire_contracts,
             "rest_handler_bindings": rest_handlers["counts"],

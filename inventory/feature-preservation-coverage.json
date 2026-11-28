@@ -32029,7 +32029,8 @@
       "evidence": [
         "inventory/ui-preservation-source.json",
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-settings-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/ChecklistModeSelector.tsx": {
@@ -32046,7 +32047,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-global-default-responsive-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-settings-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/board/DesignSystemPanel.tsx": {
@@ -33029,7 +33031,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-help-keyboard-verification.json",
         "inventory/r5-knowledge-mcp-guidance-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-settings-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/help/__tests__/ContextualHelpLink.test.tsx": {
@@ -34092,7 +34095,8 @@
         "inventory/r5-board-creation-keyboard-verification.json",
         "inventory/r5-sidebar-keyboard-verification.json",
         "frontend/src/components/layout/MetricsSettingsPanel.test.tsx",
-        "inventory/r5-design-system-keyboard-verification.json"
+        "inventory/r5-design-system-keyboard-verification.json",
+        "inventory/r5-board-settings-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/layout/MetricsSettingsPanel.test.tsx": {
@@ -34785,7 +34789,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-tab-navigation-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-board-settings-help-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/shared/ActivityHistoryList.tsx": {

@@ -1,0 +1,365 @@
+{
+  "authority": [
+    "A62",
+    "K01",
+    "K06",
+    "M08",
+    "M13"
+  ],
+  "input_commit": "6ffcc529b6702c2232aa1b741e7ae3a8843e6eef",
+  "lite_wheel_source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+  },
+  "fixture": {
+    "method": "Playwright CLI with Chromium against disposable loopback CLIs. Board Settings and About were opened from the Header menu with Tab and Enter. Setup selects the disposable Board and dismisses startup-only overlays.",
+    "tab_activation": "The Lite tab list moves focus with Arrow, Home and End. Enter and Space activate panels; the packaged baseline uses native Tab and button activation.",
+    "state_check": "Board settings read through REST before and after every viewport run. Runtime activation was the only non-read request from the browser.",
+    "original_stores_used": false
+  },
+  "source_bindings": {
+    "frontend/src/components/layout/Header.tsx": "5fc91e7674c186f81a8848ecae36d4a51da682fb",
+    "frontend/src/components/help/HelpPanel.tsx": "4a1c8737c69246d76602faf1d3fa61ce5377107f",
+    "frontend/src/components/board/ChecklistBindingSettings.tsx": "06435d37f62fc566bcc46cda8eb0ddb72cd72d3b",
+    "frontend/src/components/board/DefaultBoardConfigPanel.tsx": "691c4a883fba7b651e3f24f3bbb612042c9e4859",
+    "frontend/src/components/shared/AccessibleTabs.tsx": "96e4bbb1ef8417f2bafeac221b3cef634195ab86"
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/settings.js",
+    "sha256": "08f932ffae70f661e89f720b4d9f159e52ffcfb9940aa8b070fc25e2ae01aa39"
+  },
+  "frontend_tests": {
+    "passed": 71,
+    "suites": 6,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/frontend.xml",
+      "sha256": "198ab23ea66a3aeac4d4ec073ff123773fe73a27c5724627f7d2d0989f5e828e"
+    }
+  },
+  "editions": {
+    "tagged": {
+      "fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/baseline/fixture.json",
+        "sha256": "874dc7eb7a5b0445d197bc6f9d57b9b0880c53245d48d246c23c72916f6eb094"
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/baseline/settings-browser-final.log",
+        "sha256": "4d206a0f4da7e19d84f92ebf2306c69b16c2e455708d617c1f049898361e4512"
+      },
+      "observed": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "menuNamed": false,
+            "menuToBoardTabs": 9,
+            "settingsInitialFocus": false,
+            "settingsName": true,
+            "settingsWrapBackward": false,
+            "settingsWrapForward": true,
+            "tabsToSelectedConfig": 1,
+            "arrowFocusGlobal": false,
+            "movementKeepsBoardSelected": true,
+            "homeFocusBoard": false,
+            "endFocusGlobal": false,
+            "arrowWraps": false,
+            "globalSelected": true,
+            "relatedPanel": false,
+            "tabsToContextHelp": 67,
+            "helpInitialFocus": true,
+            "contextHeading": true,
+            "oneModal": true,
+            "contextualHelpTabStaysInside": true,
+            "helpEscape": true,
+            "settingsRestoredAfterHelp": true,
+            "helpReturns": true,
+            "focusAfterHelp": {
+              "tag": "BUTTON",
+              "label": "Learn about Curated Spec Checklist",
+              "testid": "dbc-checklist-help-link",
+              "focusVisible": true
+            },
+            "globalTabRetained": true,
+            "settingsEscape": true,
+            "settingsReturns": false,
+            "boardPanelReturns": true,
+            "tabsToBoardHelp": 61,
+            "boardHelpContext": true,
+            "boardHelpInitialFocus": true,
+            "boardHelpReturns": true,
+            "settingsInsideViewport": true,
+            "menuToAboutTabs": 13,
+            "aboutNamed": false,
+            "aboutInitialFocus": false,
+            "aboutWraps": false,
+            "aboutEscape": true,
+            "aboutReturns": false,
+            "settingsUnchanged": true
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "menuNamed": false,
+            "menuToBoardTabs": 9,
+            "settingsInitialFocus": false,
+            "settingsName": true,
+            "settingsWrapBackward": false,
+            "settingsWrapForward": true,
+            "tabsToSelectedConfig": 1,
+            "arrowFocusGlobal": false,
+            "movementKeepsBoardSelected": true,
+            "homeFocusBoard": false,
+            "endFocusGlobal": false,
+            "arrowWraps": false,
+            "globalSelected": true,
+            "relatedPanel": false,
+            "tabsToContextHelp": 67,
+            "helpInitialFocus": true,
+            "contextHeading": true,
+            "oneModal": true,
+            "contextualHelpTabStaysInside": true,
+            "helpEscape": true,
+            "settingsRestoredAfterHelp": true,
+            "helpReturns": true,
+            "focusAfterHelp": {
+              "tag": "BUTTON",
+              "label": "Learn about Curated Spec Checklist",
+              "testid": "dbc-checklist-help-link",
+              "focusVisible": true
+            },
+            "globalTabRetained": true,
+            "settingsEscape": true,
+            "settingsReturns": false,
+            "boardPanelReturns": true,
+            "tabsToBoardHelp": 61,
+            "boardHelpContext": true,
+            "boardHelpInitialFocus": true,
+            "boardHelpReturns": true,
+            "settingsInsideViewport": true,
+            "menuToAboutTabs": 13,
+            "aboutNamed": false,
+            "aboutInitialFocus": false,
+            "aboutWraps": false,
+            "aboutEscape": true,
+            "aboutReturns": false,
+            "settingsUnchanged": true
+          }
+        ],
+        "writes": [
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          }
+        ]
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49796-1440-global.png",
+          "sha256": "fdf04a56ab785cba8fd57dd5b53920861f6981b16ffe021d713d6a012f702689",
+          "width": 1440,
+          "state": "global"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49796-1440-help.png",
+          "sha256": "88a0471286b3b25f2272c87da6d7f8c341fdc27761126a9cdca89ede5430a96a",
+          "width": 1440,
+          "state": "help"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49796-390-global.png",
+          "sha256": "0b163167ff8e31cdb786464fbb41ba77592a81831dd13b9ce437b948ec65c8e0",
+          "width": 390,
+          "state": "global"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49796-390-help.png",
+          "sha256": "ca11ca833581f797ff25c39a6621f68239dcde207f3c1ffbbb9d85fa4e30bc9f",
+          "width": 390,
+          "state": "help"
+        }
+      ]
+    },
+    "lite": {
+      "fixture": {
+        "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/lite/fixture.json",
+        "sha256": "241ace8efe7574ccdaa8f83cd72611b5cf2c07badc016fa4430902aa2a578c5e"
+      },
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/lite/settings-browser-final.log",
+        "sha256": "1f57d1c9eaab50bf349465f63a13950392fd385e533d2c075dea3c9341e3d8ec"
+      },
+      "observed": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "menuNamed": true,
+            "menuToBoardTabs": 8,
+            "settingsInitialFocus": true,
+            "settingsName": true,
+            "settingsWrapBackward": true,
+            "settingsWrapForward": true,
+            "tabsToSelectedConfig": 1,
+            "arrowFocusGlobal": true,
+            "movementKeepsBoardSelected": true,
+            "homeFocusBoard": true,
+            "endFocusGlobal": true,
+            "arrowWraps": true,
+            "globalSelected": true,
+            "relatedPanel": true,
+            "tabsToContextHelp": 68,
+            "helpInitialFocus": true,
+            "contextHeading": true,
+            "oneModal": true,
+            "contextualHelpTabStaysInside": true,
+            "helpEscape": true,
+            "settingsRestoredAfterHelp": true,
+            "helpReturns": true,
+            "focusAfterHelp": {
+              "tag": "BUTTON",
+              "label": "Learn about Curated Spec Checklist",
+              "testid": "dbc-checklist-help-link",
+              "focusVisible": true
+            },
+            "globalTabRetained": true,
+            "settingsEscape": true,
+            "settingsReturns": true,
+            "boardPanelReturns": true,
+            "tabsToBoardHelp": 61,
+            "boardHelpContext": true,
+            "boardHelpInitialFocus": true,
+            "boardHelpReturns": true,
+            "settingsInsideViewport": true,
+            "menuToAboutTabs": 12,
+            "aboutNamed": true,
+            "aboutInitialFocus": true,
+            "aboutWraps": true,
+            "aboutEscape": true,
+            "aboutReturns": true,
+            "settingsUnchanged": true
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "menuNamed": true,
+            "menuToBoardTabs": 8,
+            "settingsInitialFocus": true,
+            "settingsName": true,
+            "settingsWrapBackward": true,
+            "settingsWrapForward": true,
+            "tabsToSelectedConfig": 1,
+            "arrowFocusGlobal": true,
+            "movementKeepsBoardSelected": true,
+            "homeFocusBoard": true,
+            "endFocusGlobal": true,
+            "arrowWraps": true,
+            "globalSelected": true,
+            "relatedPanel": true,
+            "tabsToContextHelp": 68,
+            "helpInitialFocus": true,
+            "contextHeading": true,
+            "oneModal": true,
+            "contextualHelpTabStaysInside": true,
+            "helpEscape": true,
+            "settingsRestoredAfterHelp": true,
+            "helpReturns": true,
+            "focusAfterHelp": {
+              "tag": "BUTTON",
+              "label": "Learn about Curated Spec Checklist",
+              "testid": "dbc-checklist-help-link",
+              "focusVisible": true
+            },
+            "globalTabRetained": true,
+            "settingsEscape": true,
+            "settingsReturns": true,
+            "boardPanelReturns": true,
+            "tabsToBoardHelp": 61,
+            "boardHelpContext": true,
+            "boardHelpInitialFocus": true,
+            "boardHelpReturns": true,
+            "settingsInsideViewport": true,
+            "menuToAboutTabs": 12,
+            "aboutNamed": true,
+            "aboutInitialFocus": true,
+            "aboutWraps": true,
+            "aboutEscape": true,
+            "aboutReturns": true,
+            "settingsUnchanged": true
+          }
+        ],
+        "writes": [
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          },
+          {
+            "method": "POST",
+            "route": "/api/v1/boards/<board>/runtime/activate"
+          }
+        ]
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49715-1440-global.png",
+          "sha256": "3e034c6daff752d19d56fa6caaf712194dff9ad1b739007b57464359cf2589d3",
+          "width": 1440,
+          "state": "global"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49715-1440-help.png",
+          "sha256": "13eb833393d07f7fe09929dff34a87d8efeded0de8d9264f2bd857c7b69afdf0",
+          "width": 1440,
+          "state": "help"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49715-390-global.png",
+          "sha256": "06d05f84bba386c5762c28a43e41276ffbb2fdf5d25f811ac2182157991883e9",
+          "width": 390,
+          "state": "global"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/settings-keyboard-6ffcc529/output/playwright/49715-390-help.png",
+          "sha256": "dbc5e1aa6b94a5d1252fef1c1b3521397e8bee6458465e204d88289f2219b00e",
+          "width": 390,
+          "state": "help"
+        }
+      ]
+    }
+  },
+  "a62_status": "PARTIAL"
+}

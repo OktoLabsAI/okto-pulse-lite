@@ -214,6 +214,14 @@
       "assets_verified": 79,
       "api_operations": 463
     },
+    "board_settings_help_keyboard": {
+      "tested_editions": 2,
+      "viewports_per_edition": 2,
+      "lite_checkpoint_passes_per_viewport": 33,
+      "tagged_missing_checkpoints_per_viewport": 13,
+      "frontend_test_passes": 71,
+      "a62_status": "PARTIAL"
+    },
     "rest_openapi_operations": 424,
     "rest_excluded_application_operations": [
       "POST:/api/v1/boards/{board_id}/specs/{spec_id}/delivery-readiness-projection/requeue"
@@ -349,7 +357,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 351,
+  "distinct_evidence_paths": 352,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
