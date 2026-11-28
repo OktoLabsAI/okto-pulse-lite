@@ -214,6 +214,12 @@
       "assets_verified": 79,
       "api_operations": 463
     },
+    "bug_learning_board_policy": {
+      "paired_cases": 5,
+      "lite_guide_matches": 5,
+      "restart_cases_per_edition": 3,
+      "a16_status": "PARTIAL"
+    },
     "board_settings_help_keyboard": {
       "tested_editions": 2,
       "viewports_per_edition": 2,
@@ -357,7 +363,7 @@
     "wheel_sha256": "09a8e233cc69015fbd16614e0719c04f2d8810fad1a736cf7ba514b5166ce686",
     "terminal_checks": 8
   },
-  "distinct_evidence_paths": 352,
+  "distinct_evidence_paths": 353,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

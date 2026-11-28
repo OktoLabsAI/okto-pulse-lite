@@ -1,0 +1,200 @@
+{
+  "input_commit": "28f8317f",
+  "authority": [
+    "A16",
+    "K06",
+    "K11",
+    "A1-07",
+    "DEFAULT KEEP"
+  ],
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "716931378abcee46b45a37ef8be06f86884f6626",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+  },
+  "gate_ids": [
+    "board_setting:bug_learning_closeout",
+    "gate_contract:bug_learning_closeout"
+  ],
+  "fixture": {
+    "method": "The two installed CLIs use independent disposable homes. REST created the Boards, Specs, origin Tasks and Bugs. The test seeded in-progress Spec and legacy Bug state in disposable SQLite, then used native REST and Lite pulse_next for the actual policy decisions.",
+    "legacy_scope": "Bugs and their origin Tasks had no Spec link at closeout to isolate this gate from independent Spec delivery. Required Architecture and Mockup were marked not applicable through the native Resource Gate operation.",
+    "edit": "Both Boards start blocking. One Board changes to advisory through PATCH. GET and the same Bug mutation verify the stored configuration after restart. The control Board stays blocking and also tests its independent cognitive-consolidation skip.",
+    "original_stores_used": false,
+    "learning_binding": "No Learning was submitted. Existing compound write tests cover positive capture and binding."
+  },
+  "cases_per_edition": 5,
+  "native_rest": {
+    "before": {
+      "edited": {
+        "policy": "blocking",
+        "has_learning_precondition": true,
+        "rest_http": 409,
+        "rest_code": "bug_learning_capture_required",
+        "preview_reason": null,
+        "guide": null,
+        "after": {
+          "status": "validation",
+          "conclusions": 0
+        }
+      },
+      "control": {
+        "policy": "blocking",
+        "has_learning_precondition": true,
+        "rest_http": 409,
+        "rest_code": "bug_learning_capture_required",
+        "preview_reason": null,
+        "guide": null,
+        "after": {
+          "status": "validation",
+          "conclusions": 0
+        }
+      },
+      "edit": {
+        "invalid_http": 422,
+        "edited": "advisory",
+        "control": "blocking"
+      }
+    },
+    "restart": {
+      "edited": {
+        "policy": "advisory",
+        "has_learning_precondition": false,
+        "rest_http": 200,
+        "rest_code": null,
+        "preview_reason": null,
+        "guide": null,
+        "after": {
+          "status": "done",
+          "conclusions": 1
+        }
+      },
+      "control": {
+        "policy": "blocking",
+        "has_learning_precondition": true,
+        "rest_http": 409,
+        "rest_code": "bug_learning_capture_required",
+        "preview_reason": null,
+        "guide": null,
+        "after": {
+          "status": "validation",
+          "conclusions": 0
+        }
+      },
+      "control_with_cognitive_skip": {
+        "policy": "blocking",
+        "has_learning_precondition": true,
+        "rest_http": 409,
+        "rest_code": "bug_learning_capture_required",
+        "preview_reason": null,
+        "guide": null,
+        "after": {
+          "status": "validation",
+          "conclusions": 0
+        }
+      }
+    }
+  },
+  "lite_pulse_next": {
+    "before": {
+      "edited": {
+        "id": "card.done.task_validation",
+        "preconditions": [
+          "task_validation_approved_or_disabled",
+          "completion_ready",
+          "cognitive_gate_ready",
+          "valid_durable_learning_capture"
+        ],
+        "result": "pass"
+      },
+      "control": {
+        "id": "card.done.task_validation",
+        "preconditions": [
+          "task_validation_approved_or_disabled",
+          "completion_ready",
+          "cognitive_gate_ready",
+          "valid_durable_learning_capture"
+        ],
+        "result": "pass"
+      }
+    },
+    "restart": {
+      "edited": {
+        "id": "card.done.task_validation",
+        "preconditions": [
+          "task_validation_approved_or_disabled",
+          "completion_ready",
+          "cognitive_gate_ready"
+        ],
+        "result": "pass"
+      },
+      "control": {
+        "id": "card.done.task_validation",
+        "preconditions": [
+          "task_validation_approved_or_disabled",
+          "completion_ready",
+          "cognitive_gate_ready",
+          "valid_durable_learning_capture"
+        ],
+        "result": "pass"
+      },
+      "control_with_cognitive_skip": {
+        "id": "card.done.task_validation",
+        "preconditions": [
+          "task_validation_approved_or_disabled",
+          "completion_ready",
+          "cognitive_gate_ready",
+          "valid_durable_learning_capture"
+        ],
+        "result": "pass"
+      }
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/bug-learning-28f8317f/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/bug-learning-28f8317f/replay.py",
+      "sha256": "cc1ef3045b99c28a786b16525aa54ad656ddb67504d45624be43d03792fb1dfe"
+    }
+  ],
+  "captures": {
+    "tagged": {
+      "before": {
+        "path": "D:/tmp/r5qa-5ff971bc/bug-learning-28f8317f/baseline/observed-1.json",
+        "sha256": "30596590e3482a33254ba483b71aaffea690c601a6ae404fd56d6c5a4e8b3c05"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/bug-learning-28f8317f/baseline/observed-2.json",
+        "sha256": "6c3460920ede3c5362de894bbedb35f87bd1fbbe5aea2726fbd9fc020006eadf"
+      }
+    },
+    "lite": {
+      "before": {
+        "path": "D:/tmp/r5qa-5ff971bc/bug-learning-28f8317f/lite/observed-1.json",
+        "sha256": "6fb50185eccd17a4fa7d94b6350947a852626fc18e0724dead8ef3516a96988a"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/bug-learning-28f8317f/lite/observed-2.json",
+        "sha256": "5fc1d3da0212910af5206d4610e01537e95fc028b3511ed52175080dbb2455e0"
+      }
+    }
+  },
+  "a16_status": "PARTIAL"
+}

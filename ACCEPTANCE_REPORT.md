@@ -7392,3 +7392,22 @@ and zero unreviewed KEEP or namespace changes. The 1,853 declaration
 comparisons matched the committed results. This resolves the stale package
 review check. The wider A02, A04 and A92 release criteria remain open.
 [Current pinned file comparison](inventory/r5-pinned-file-delta.json).
+
+
+### Installed Bug Learning policy after restart
+
+The tagged and Lite installations agreed in five decisions on two
+disposable Boards. Both initially refused Bug closeout without a Learning,
+and an invalid policy edit returned 422. Changing one Board to Advisory
+through REST persisted across restart and allowed that Bug to reach Done
+with one conclusion. The unchanged Blocking policy still refused the
+control Bug. Setting the separate cognitive consolidation skip on that
+control did not bypass the Learning requirement.
+
+Lite `pulse_next` projected the same request-local precondition as the
+native transition preview in every case. On the blocked writes, the
+Bug stayed in Validation without a new conclusion. The replay used
+legacy Bugs without a Spec link to isolate Learning from independent Spec
+delivery gates. It tested the requirement and optionality through REST.
+The wider A16 acceptance remains partial.
+[Installed Bug Learning policy replay](inventory/r5-bug-learning-board-restart-verification.json).

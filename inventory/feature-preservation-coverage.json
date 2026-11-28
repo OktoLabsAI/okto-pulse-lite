@@ -11493,7 +11493,8 @@
       "evidence": [
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-cognitive-closeout-board-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-bug-learning-board-restart-verification.json"
       ]
     },
     "board_setting:bug_test_gate_min_severity": {
@@ -71305,7 +71306,8 @@
         "inventory/r5-board-policy-controls-verification.json",
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-bug-learning-board-restart-verification.json"
       ]
     },
     "gate_contract:bug_regression": {

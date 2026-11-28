@@ -121,6 +121,7 @@ BUG_REGRESSION_SETTINGS_EVIDENCE = "inventory/r5-bug-regression-settings-ui-veri
 BUG_REGRESSION_BOARD_AUTHORITY = "M07/M08/R06/K06/A1-07/A16"
 BUG_REGRESSION_BOARD_FIELDS = ("require_test_task_for_bug", "bug_test_gate_min_severity")
 COGNITIVE_CLOSEOUT_BOARD_EVIDENCE = "inventory/r5-cognitive-closeout-board-verification.json"
+BUG_LEARNING_BOARD_REPLAY = "inventory/r5-bug-learning-board-restart-verification.json"
 SCENARIO_LIMIT_BOARD_EVIDENCE = "inventory/r5-scenario-limit-board-verification.json"
 IMPACT_EVIDENCE_BOARD_EVIDENCE = "inventory/r5-impact-evidence-board-verification.json"
 CRITICAL_CONTEXT_DENIAL_EVIDENCE = "inventory/r5-lite-critical-context-denial-verification.json"
@@ -168,7 +169,9 @@ GATE_TEST_EVIDENCE = {
             "observed_state_policy", "receipt_content",
         )
     },
-    "board_setting:bug_learning_closeout": f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}",
+    "board_setting:bug_learning_closeout": (
+        f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; {BUG_LEARNING_BOARD_REPLAY}"
+    ),
     "board_setting:kg_query_timeout_ms": f"{BOARD_POLICY_READBACK_EVIDENCE}; {KG_QUERY_TIMEOUT_EVIDENCE}",
     "board_setting:skip_task_requirement_link_gate_global": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
