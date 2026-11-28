@@ -14,6 +14,7 @@ from lite_baseline_matrix import (
 )
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    CARD_OBSERVED_STATE_POLICY,
     REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
     SCENARIO_BOARD_POLICIES, SPEC_DISPOSITION_POLICY, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
 )
@@ -318,6 +319,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     )
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    observed_state = verify_card_observed_state_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_receipts = verify_refinement_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_modes = verify_refinement_receipt_modes(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_disposition = verify_spec_disposition_policy(root, gates, entries, verify_artifacts=verify_artifacts)
@@ -352,6 +354,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
             "card_target_receipt_policy": card_receipts,
+            "card_observed_state_policy": observed_state,
             "refinement_receipt_policy": refinement_receipts,
             "refinement_receipt_modes": refinement_modes,
             "spec_disposition_policy": spec_disposition,
@@ -803,6 +806,70 @@ def verify_spec_completion_coverage(root, gates, entries, *, verify_artifacts):
             verify_two_restarts(root, capture["process_logs"], edition)
     return {"paired_decisions": len(reasons), "typed_diagnostics": len(contract["native_diagnostics"]),
             "completed_per_edition": sum(reason is None for reason in reasons.values())}
+
+
+def verify_card_observed_state_policy(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / CARD_OBSERVED_STATE_POLICY)
+    tagged = read_json(root / CARD_TARGET_RECEIPT_POLICY)
+    release = read_json(root / PROGRESS_PAGINATION)
+    require(report["tags"] == tagged["tagged_commits"] and report["tagged_wheels"] == tagged["tagged_wheels"]
+            and report["lite_source_commit"] == release["source_commit"] and report["lite_wheel"] == release["wheel"]
+            and report["original_stores_used"] is False
+            and not git("diff", "--name-only", release["source_commit"], "--",
+                        "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "Observed-workspace policy used unexpected packages or stores")
+    related = {SETTING_PREFIX + "code_traceability.observed_state_policy", GATE_PREFIX + "code_traceability_card_target"}
+    routes = {
+        "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
+        "api_routes:community:PATCH:/api/v1/boards/{board_id}",
+        "api_routes:community:POST:/api/v1/cards/{card_id}/move",
+    }
+    require(set(report["coverage_bindings"]) == related | routes
+            and {identity for identity, row in gates.items() if CARD_OBSERVED_STATE_POLICY in row["test_evidence"].split("; ")}
+            == related and {identity for identity, row in entries.items() if CARD_OBSERVED_STATE_POLICY in row["evidence"]}
+            == related | routes, "Observed-workspace policy evidence links differ")
+
+    def move(policy, refused=False):
+        return {"policy": policy, "reason": "code_investigation_unavailable" if refused else None,
+                "move_http": 409 if refused else 200, "status": "not_started" if refused else "in_progress",
+                "history": 0 if refused else 1}
+
+    permissive = "allow_dirty_attestation"
+    strict = "require_committed_attestation"
+    require(set(report["editions"]) == {"baseline", "lite"}, "An observed-workspace edition is missing")
+    for edition, record in report["editions"].items():
+        dirty = {"declared_dirty": True, "reproducibility_claim": "worktree_snapshot"}
+        committed = {"declared_dirty": False, "reproducibility_claim": "committed"}
+        denial = move(strict, refused=True)
+        if edition == "lite":
+            denial["mcp_preview_matches"] = True
+        outcomes = record["outcomes"]
+        require(record["receipt_workspace"] == {"edited": dirty, "control": dirty, "committed": committed}
+                and outcomes["strict_after_restart"] == {"edited": denial, "control": move(permissive), "committed": move(strict)}
+                and outcomes["after_restoration_and_restart"] == move(permissive)
+                and outcomes["final"] == dict.fromkeys(("edited", "control", "committed"),
+                                                       {"moves": 1, "resolutions": 1, "receipts": 1})
+                and outcomes["receipt_storage_unchanged"] is True and len(record["process_logs"]) == 3,
+                f"Observed-workspace restart or restoration differs in {edition}")
+        if verify_artifacts:
+            raw = read_json(verify_file(root, record["observations"]))
+            expected_wheels = report["tagged_wheels"] if edition == "baseline" else {"lite": report["lite_wheel"]}
+            wheels = {name: {field: item[field] for field in ("path", "sha256")} for name, item in raw["wheels"].items()}
+            require(all(raw[key] == value for key, value in outcomes.items())
+                    and raw["original_stores_used"] is False and wheels == expected_wheels
+                    and {name: item["members"] for name, item in raw["wheels"].items()} == record["installed_members"]
+                    and verify_file(root, record["runner_exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"Observed-workspace replay changed for {edition}")
+            wire = read_json(verify_file(root, record["wire"]))
+            require([wire[f"{phase}.move"]["status"] for phase in
+                     ("edited.reopened", "control.reopened", "committed.reopened", "edited.recovered")] == [409, 200, 200, 200],
+                    f"Observed-workspace moves changed for {edition}")
+            for artifact in (record["runner_log"], *record["process_logs"]):
+                verify_file(root, artifact)
+    if verify_artifacts:
+        for runner in report["runners"]:
+            verify_file(root, runner)
+    return {"editions": len(report["editions"]), "restarts_per_edition": 2, "starts_per_edition": 3}
 
 
 def verify_card_overlap_policy(root, gates, entries, *, verify_artifacts):

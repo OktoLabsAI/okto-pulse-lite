@@ -2514,7 +2514,7 @@ Installed Board Settings persistence after restart is verified separately.
 Aggregate A16 remains partial.
 [Additional Code Traceability controls](inventory/r5-board-traceability-mode-verification.json#advanced_policy_controls_verification).
 
-The observed-state policy now has a separate runtime check with one
+The observed-state policy has a separate runtime check with one
 technical receipt for a dirty worktree. The Board allowed the same Task
 under `allow_dirty_attestation` and blocked it under
 `require_committed_attestation`. Native evaluation reported
@@ -2524,6 +2524,16 @@ start with `code_investigation_unavailable`. The Task stayed in
 `in_progress`. Both receipt variants and six retained graph cases passed.
 Aggregate A16 remains partial.
 [Observed workspace state policy evidence](inventory/r5-board-traceability-mode-verification.json#observed_state_gate_verification).
+
+The installed Community and Lite replay verified the saved workspace
+policy across two restarts per edition. After the first restart, the
+strict Board rejected a Task with a dirty workspace receipt and kept it
+in Not Started. The permissive Board accepted the same kind of receipt.
+A third Board under the strict policy accepted a committed receipt.
+Restoring the permissive policy and restarting again admitted the
+original Task. Each Task wrote one transition to In Progress, and all
+receipt rows remained unchanged.
+[Installed workspace policy replay](inventory/r5-card-observed-state-restart.json).
 
 The Board overlap policy was checked with two Cards targeting the same
 file. `off` and `warn` allowed the second Card to start. With

@@ -379,6 +379,11 @@
         "mcp_preview_matches": 2,
         "invalid_board_edit_status": 422
       },
+      "card_observed_state_policy": {
+        "editions": 2,
+        "restarts_per_edition": 2,
+        "starts_per_edition": 3
+      },
       "refinement_receipt_policy": {
         "independent_controls": 3,
         "restarts": 2,
@@ -1055,7 +1060,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 426,
+  "distinct_evidence_paths": 427,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

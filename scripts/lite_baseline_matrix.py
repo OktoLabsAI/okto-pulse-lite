@@ -20,6 +20,7 @@ from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    CARD_OBSERVED_STATE_POLICY,
     RECEIPT_CONTENT_PAIRED_EVIDENCE,
     REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
     CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_DISPOSITION_POLICY, SPEC_MISSING_LINK_POLICY,
@@ -178,14 +179,12 @@ GATE_TEST_EVIDENCE = {
     ),
     "board_setting:code_traceability": TRACEABILITY_MODE_BOARD_EVIDENCE,
     "board_setting:code_traceability.mode": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_EXECUTION_RECEIPT_POLICY}",
-    **{
-        f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
-        for field in (
-            "evidence_attestation",
-            "observed_state_policy", "receipt_content",
-        )
-    },
+    "board_setting:code_traceability.evidence_attestation": TRACEABILITY_MODE_BOARD_EVIDENCE,
+    "board_setting:code_traceability.receipt_content": TRACEABILITY_MODE_BOARD_EVIDENCE,
     "board_setting:code_traceability.overlap_policy": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_OVERLAP_POLICY}",
+    "board_setting:code_traceability.observed_state_policy": (
+        f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_OBSERVED_STATE_POLICY}"
+    ),
     **{
         f"board_setting:code_traceability.{field}": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_TARGET_RECEIPT_POLICY}"
         for field in ("target_resolution", "preflight_freshness_seconds")
@@ -5297,7 +5296,8 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_card_target_blockers",
             "test": "test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
             "changed": False,
-            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE, CARD_TARGET_RECEIPT_POLICY, CARD_OVERLAP_POLICY),
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE, CARD_TARGET_RECEIPT_POLICY, CARD_OVERLAP_POLICY,
+                         CARD_OBSERVED_STATE_POLICY),
         },
         "card_execution": {
             "entity": "Card",

@@ -557,7 +557,8 @@
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-target-receipt-policy-restart.json",
-        "inventory/r5-card-overlap-policy-restart.json"
+        "inventory/r5-card-overlap-policy-restart.json",
+        "inventory/r5-card-observed-state-restart.json"
       ]
     },
     "gate_contract:code_traceability_card_execution": {

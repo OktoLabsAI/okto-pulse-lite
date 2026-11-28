@@ -558,7 +558,8 @@
         "inventory/r5-spec-completion-coverage-restart.json",
         "inventory/r5-refinement-receipt-policy-restart.json",
         "inventory/r5-refinement-receipt-mode-restart.json",
-        "inventory/r5-spec-disposition-policy-restart.json"
+        "inventory/r5-spec-disposition-policy-restart.json",
+        "inventory/r5-card-observed-state-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/agents": {
@@ -2437,7 +2438,8 @@
         "inventory/r5-requirement-lint-board-controls.json",
         "inventory/r5-refinement-receipt-policy-restart.json",
         "inventory/r5-refinement-receipt-mode-restart.json",
-        "inventory/r5-spec-disposition-policy-restart.json"
+        "inventory/r5-spec-disposition-policy-restart.json",
+        "inventory/r5-card-observed-state-restart.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
@@ -3260,7 +3262,8 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-typed-delivery-closeout-rest-recovery-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-card-observed-state-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/cards/{card_id}/test-tasks": {
@@ -11953,7 +11956,8 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-refinement-receipt-policy-restart.json"
+        "inventory/r5-refinement-receipt-policy-restart.json",
+        "inventory/r5-card-observed-state-restart.json"
       ]
     },
     "board_setting:code_traceability.overlap_policy": {
@@ -74342,7 +74346,8 @@
         "inventory/r5-card-target-receipt-policy-restart.json",
         "inventory/r5-gate-source-references.json",
         "inventory/r5-gate-test-execution.json",
-        "inventory/r5-card-overlap-policy-restart.json"
+        "inventory/r5-card-overlap-policy-restart.json",
+        "inventory/r5-card-observed-state-restart.json"
       ]
     },
     "gate_contract:code_traceability_refinement_evidence": {

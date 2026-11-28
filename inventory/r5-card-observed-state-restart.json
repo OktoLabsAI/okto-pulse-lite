@@ -1,0 +1,250 @@
+{
+  "scope": "Saved Board observed-workspace policy, native Task start preview and mutation, and restoration after a second restart.",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/replay.py",
+      "sha256": "a17fb01d31c88603fac810a9854579888816a7f226afc11d289300c9adb6377c"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/card-receipt-policy-ce5e54a1/replay.py",
+      "sha256": "77f92a475183aa1bb34907341bd8b7f4d542cb7ba2f7d073a7d96af9ab8e97ad"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "baseline": {
+      "runner_exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline.log",
+        "sha256": "5c1328fcb163fe2ef8c26e1cf8d7254ee2058c9146b90d733e701337c804b23c"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/result.json",
+        "sha256": "8f090eed9e942dd3987681ce3217203bc2b9377b7e19147d7cc5aaff9e99decb"
+      },
+      "wire": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/http.json",
+        "sha256": "48841ba1f1434ca7ba894586c88753a30696482be104109c9a7f20f17eb77d37"
+      },
+      "process_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/serve-1.log",
+          "sha256": "6beed4ac84b66a6856ad29d5df634cb4eee70c15e9b7154ad5e13c72dc4289a9"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/serve-2.log",
+          "sha256": "5e4b3d1437f3a57f66e85a4181cb2610b9f1e8500214c933a35599e9327cced5"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/baseline/serve-3.log",
+          "sha256": "3e3267c42e11da292cf0570d645d81cc850743508f20922d814f37972cf1b39c"
+        }
+      ],
+      "outcomes": {
+        "strict_after_restart": {
+          "edited": {
+            "policy": "require_committed_attestation",
+            "reason": "code_investigation_unavailable",
+            "move_http": 409,
+            "status": "not_started",
+            "history": 0
+          },
+          "control": {
+            "policy": "allow_dirty_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          },
+          "committed": {
+            "policy": "require_committed_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          }
+        },
+        "after_restoration_and_restart": {
+          "policy": "allow_dirty_attestation",
+          "reason": null,
+          "move_http": 200,
+          "status": "in_progress",
+          "history": 1
+        },
+        "final": {
+          "edited": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "control": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "committed": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          }
+        },
+        "receipt_storage_unchanged": true
+      },
+      "receipt_workspace": {
+        "edited": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "control": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "committed": {
+          "declared_dirty": false,
+          "reproducibility_claim": "committed"
+        }
+      },
+      "installed_members": {
+        "core": 948,
+        "community": 432
+      }
+    },
+    "lite": {
+      "runner_exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite.exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite.log",
+        "sha256": "698e3846630295f6d4bbddb32badc9106e726041f394cb87afb82d20c67bc459"
+      },
+      "observations": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/result.json",
+        "sha256": "03d3398e81ef47c9a3d30f32c17274aa3129a7c81c4cf77e4075dab9d5bb6c19"
+      },
+      "wire": {
+        "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/http.json",
+        "sha256": "e09e5f8dc6ef87dc0bbb577cc10f61215c295b7706d0e0201856b3a45fe760db"
+      },
+      "process_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/serve-1.log",
+          "sha256": "c32a5a3e7abb41f0a369391bfc09f26b3bd15136fa8aea40b2a0c913c7c97e40"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/serve-2.log",
+          "sha256": "ccc557bbede13fbf0045aea7b40f234a645e7aaa4c14304c79a6e4442658755f"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/observed-state-20f17915/lite/serve-3.log",
+          "sha256": "51c74b72d8e166edae04ce256a08a63a4da907424f747cd268872fad13917a40"
+        }
+      ],
+      "outcomes": {
+        "strict_after_restart": {
+          "edited": {
+            "policy": "require_committed_attestation",
+            "reason": "code_investigation_unavailable",
+            "move_http": 409,
+            "status": "not_started",
+            "history": 0,
+            "mcp_preview_matches": true
+          },
+          "control": {
+            "policy": "allow_dirty_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          },
+          "committed": {
+            "policy": "require_committed_attestation",
+            "reason": null,
+            "move_http": 200,
+            "status": "in_progress",
+            "history": 1
+          }
+        },
+        "after_restoration_and_restart": {
+          "policy": "allow_dirty_attestation",
+          "reason": null,
+          "move_http": 200,
+          "status": "in_progress",
+          "history": 1
+        },
+        "final": {
+          "edited": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "control": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          },
+          "committed": {
+            "moves": 1,
+            "resolutions": 1,
+            "receipts": 1
+          }
+        },
+        "receipt_storage_unchanged": true
+      },
+      "receipt_workspace": {
+        "edited": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "control": {
+          "declared_dirty": true,
+          "reproducibility_claim": "worktree_snapshot"
+        },
+        "committed": {
+          "declared_dirty": false,
+          "reproducibility_claim": "committed"
+        }
+      },
+      "installed_members": {
+        "lite": 1485
+      }
+    }
+  },
+  "coverage_bindings": [
+    "board_setting:code_traceability.observed_state_policy",
+    "gate_contract:code_traceability_card_target",
+    "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
+    "api_routes:community:PATCH:/api/v1/boards/{board_id}",
+    "api_routes:community:POST:/api/v1/cards/{card_id}/move"
+  ]
+}
