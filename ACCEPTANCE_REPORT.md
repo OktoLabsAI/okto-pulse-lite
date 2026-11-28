@@ -8727,3 +8727,18 @@ HTTP 422 for an authored `off` mode and preserved the saved policy.
 This evidence and the earlier attestation and receipt-policy replays
 cover the six Board settings listed for the Refinement evidence gate.
 [Refinement receipt mode replay](inventory/r5-refinement-receipt-mode-restart.json).
+
+### Spec Code Evidence disposition after restart
+
+Three disposable Specs inherited one pending Evidence item each and
+initially could not move from Draft to Review. The installed replay edited
+two Boards and reopened the same store. Blocking still refused both REST
+and MCP writes on the first Board. Advisory let the second Spec move to
+Review through MCP and retained the pending item as a nonblocking
+diagnostic. The third Board's saved coverage bypass allowed the REST move.
+
+The independent planning coverage check stayed blocking under Advisory
+and switched off with the coverage bypass. All three projections retained
+their original pending item with zero disposition coverage. The pinned
+Core and Lite use the same disposition and blocker predicates.
+[Installed Spec disposition replay](inventory/r5-spec-disposition-policy-restart.json).

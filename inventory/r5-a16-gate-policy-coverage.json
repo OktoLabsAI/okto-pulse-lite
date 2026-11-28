@@ -534,6 +534,7 @@
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-coverage-override-verification.json",
         "tests/test_spec_validation_lifecycle_gate.py",
+        "inventory/r5-spec-disposition-policy-restart.json",
         "inventory/r5-code-evidence-skip-restart-verification.json"
       ]
     },

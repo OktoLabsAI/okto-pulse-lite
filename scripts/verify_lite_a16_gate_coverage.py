@@ -15,7 +15,7 @@ from lite_baseline_matrix import (
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
-    SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
+    SCENARIO_BOARD_POLICIES, SPEC_DISPOSITION_POLICY, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
 )
 from lite_sdlc_transition_census import (
     CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, SPEC_COMPLETION_COVERAGE,
@@ -56,6 +56,11 @@ SCENARIO_POLICY_ROUTES = {
 SPEC_COMPLETION_ROUTES = {
     "api_routes:community:GET:/api/v1/boards/{board_id}/allowed-transitions",
     "api_routes:community:POST:/api/v1/specs/{spec_id}/move",
+}
+SPEC_DISPOSITION_ROUTES = SPEC_COMPLETION_ROUTES | {
+    "api_routes:community:GET:/api/v1/boards/{board_id}/code-traceability-projection",
+    "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle",
+    "api_routes:community:PATCH:/api/v1/boards/{board_id}",
 }
 REQUIREMENT_LINT_ROUTES = {
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle",
@@ -315,6 +320,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_receipts = verify_refinement_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     refinement_modes = verify_refinement_receipt_modes(root, gates, entries, verify_artifacts=verify_artifacts)
+    spec_disposition = verify_spec_disposition_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_overlap = verify_card_overlap_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
@@ -348,6 +354,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_target_receipt_policy": card_receipts,
             "refinement_receipt_policy": refinement_receipts,
             "refinement_receipt_modes": refinement_modes,
+            "spec_disposition_policy": spec_disposition,
             "card_overlap_policy": card_overlap,
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
@@ -1465,6 +1472,95 @@ def verify_refinement_receipt_modes(root, gates, entries, *, verify_artifacts):
             require(case["completed"]["status"] == "done" and case["completed"]["analysis"] == before["analysis"],
                     f"Refinement completion lost the evidence citation for {name}")
     return {"receipt_content_and_mode": 2, "refinement_gate_fields": len(verified), "restarts": 2}
+
+
+def verify_spec_disposition_policy(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / SPEC_DISPOSITION_POLICY)
+    gate_id = GATE_PREFIX + "code_traceability_spec_evidence_disposition"
+    fields = {"code_traceability.mode", "skip_code_evidence_coverage_global"}
+    contract = json.loads(gates[gate_id]["baseline_contract"])
+    require(set(contract["board_settings"]) == fields
+            and SPEC_DISPOSITION_POLICY in gates[gate_id]["test_evidence"].split("; "),
+            "Spec disposition policy evidence differs from the gate matrix")
+    related = {gate_id, *(SETTING_PREFIX + field for field in fields)} | SPEC_DISPOSITION_ROUTES
+    require({key for key, row in entries.items() if SPEC_DISPOSITION_POLICY in row["evidence"]} == related,
+            "Spec disposition policy is missing the exact settings and route links")
+    release = read_json(root / REFINEMENT_RECEIPT_MODES)
+    require(report["wheel"] == release["wheel"] and report["source_commit"] == release["source_commit"]
+            and report["fixture_runner"] == release["runners"][1] and report["original_stores_used"] is False,
+            "Spec disposition replay used a different release or fixture authority")
+    path = "services/code_traceability_gate.py"
+    tagged = SourceDeclarations(
+        lambda _: git("show", f"{BASELINES['core'][1]}:src/okto_pulse/core/{path}"), "core",
+    )
+    installed = SourceDeclarations(lambda _: git("show", f"{report['source_commit']}:src/core/{path}"), "core")
+    for name in ("_spec_disposition_blockers", "_blocker"):
+        symbol = "CodeTraceabilityGateEvaluator." + name
+        require(ast.dump(tagged.declaration(path, symbol)[1]) == ast.dump(installed.declaration(path, symbol)[1]),
+                f"Spec disposition policy changes the pinned evaluator: {symbol}")
+    trials = {"blocking": ("blocking", False), "advisory": ("advisory", False), "bypass": ("blocking", True)}
+    if verify_artifacts:
+        for proof in (report["runner"], report["fixture_runner"], report["wheel"], report["log"]):
+            verify_file(root, proof)
+        require(verify_file(root, report["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "The Spec disposition replay did not exit successfully")
+        verify_two_restarts(root, report["server_logs"], "Spec disposition policy")
+        observed = read_json(verify_file(root, report["observed"]))
+        require(observed["wheel"] == report["wheel"] and observed["original_stores_used"] is False
+                and observed["server_starts"] == 3 and observed["control_board_unchanged"]
+                and observed["cases"].keys() == trials.keys(),
+                "The Spec disposition replay lacks versioned installed or control evidence")
+        for name, (mode, bypass) in trials.items():
+            case = observed["cases"][name]
+            original = case["original"]
+            saved = {**original, "code_traceability": {**original["code_traceability"], "mode": mode},
+                     "skip_code_evidence_coverage_global": bypass}
+            require(case["saved"] == saved == case["reopened"]["settings"] and case["before"]["settings"] == original
+                    and case["before"]["snapshot"] == case["reopened"]["snapshot"]
+                    and case["before"]["snapshot"]["status"] == "draft",
+                    f"The saved {name} policy or draft Spec changed across restart")
+            pending = [case["evidence_id"]]
+            reason = "code_evidence_disposition_required"
+            for phase, value, skipped in (("before", "blocking", False), ("reopened", mode, bypass)):
+                item = case[phase]
+                allowed = value == "advisory" or skipped
+                gate = item["gate"]
+                preview = item["preview"]["blocked_reason"]
+                public_preview = item["public_preview"]["blocked_reason"]
+                require((gate["mode"], gate["evidence_coverage_skipped"], gate["allowed"], gate["passed"])
+                        == (value, skipped, allowed, skipped) and gate["phases"] == ["spec_evidence_disposition"]
+                        and item["coverage"]["pending_ids"] == pending and item["coverage"]["coverage_pct"] == 0
+                        and ((allowed and preview is None) or (not allowed and preview.startswith(reason + ":"))),
+                        f"The {name} {phase} preview or projected Code Evidence state differs")
+                require(item["public_preview"] == {**item["preview"], "blocked_reason": public_preview}
+                        and ((allowed and public_preview is None)
+                             or (not allowed and public_preview.startswith(preview + " ")
+                                 and "Code Evidence Matrix" in public_preview[len(preview):])),
+                        f"The {name} {phase} MCP preview disagrees with the native REST edge")
+                require([(row["code"], row["blocking"], row["details"]["evidence_pending_ids"])
+                         for row in gate["blockers"]] == ([] if skipped else [(reason, not allowed, pending)]),
+                        f"The {name} {phase} projection misstates the unresolved evidence")
+                planning = item["planning"]
+                expected_planning = ("ready", "off", "off", ["disabled_by_board_policy"]) if skipped else (
+                    "blocked", "blocking", "failed", [reason],
+                )
+                require(tuple(planning[field] for field in ("state", "mode", "native_result", "reason_codes"))
+                        == expected_planning, f"The {name} {phase} changed the separate planning coverage gate")
+            decision = case["decision"]
+            after = case["after"]
+            require(after["coverage"]["pending_ids"] == pending and after["coverage"]["coverage_pct"] == 0,
+                    f"The {name} decision changed pending evidence coverage")
+            if name == "blocking":
+                require(decision["rest_status"] == 409 and decision["rest_error"]["code"] == reason
+                        and decision["mcp_error"]["details"]["reason"] == reason
+                        and after == case["reopened"], "Blocking lookups and writes must preserve Draft")
+            elif name == "advisory":
+                require(decision["mcp"]["state"] == after["status"] == "review",
+                        "Advisory mode must allow the MCP move to Review")
+            else:
+                require(decision["rest_status"] == 200 and decision["state"] == after["status"] == "review",
+                        "The saved Board bypass must allow the REST move to Review")
+    return {"board_controls": len(fields), "decisions_after_restart": len(trials), "restarts": 2}
 
 
 def verify_attestor_policy(root, gates, entries, *, verify_artifacts):

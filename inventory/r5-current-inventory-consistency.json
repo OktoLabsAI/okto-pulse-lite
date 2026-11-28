@@ -381,6 +381,11 @@
         "refinement_gate_fields": 6,
         "restarts": 2
       },
+      "spec_disposition_policy": {
+        "board_controls": 2,
+        "decisions_after_restart": 3,
+        "restarts": 2
+      },
       "card_overlap_policy": {
         "decisions_after_restart": 4,
         "blocked_writes": 2,
@@ -841,7 +846,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 411,
+  "distinct_evidence_paths": 412,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

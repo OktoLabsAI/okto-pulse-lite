@@ -1,0 +1,43 @@
+{
+  "scope": "Draft-to-Review Code Evidence disposition, advisory mode and the saved Board bypass on the installed Lite runtime after restart. Planning coverage remains a separate native gate.",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified.py",
+    "sha256": "7c8f49f94728dcb0fbe0e0fc8daa701ea76020f917f6784186904287e45bf801"
+  },
+  "fixture_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/replay.py",
+    "sha256": "49a2c1e71f4ff6f7f3437ecea3b12842c4f7c01e90da80c22ac9a6714c08e21a"
+  },
+  "observed": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified/observed.json",
+    "sha256": "dbb42dcb8b0094030728da209ea896ee96e9ae9adb82582ffafbcd80cc561773"
+  },
+  "log": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified.log",
+    "sha256": "b746cc2e3dfd6bbdf871ff7baff5b59667bb6497eac551977afc0bbc3cc6564e"
+  },
+  "terminal": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified.exit",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "server_logs": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified/serve-1.log",
+      "sha256": "344ad9297ab02456cfbaab4efb3c26c8cf02121c979f0b339fad40645b320edd"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified/serve-2.log",
+      "sha256": "338f3633772096ecc735f07659b1fdcc37e083cbda2faf199adb712e3ac91f90"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-disposition-policy-c58bbc26/qualified/serve-3.log",
+      "sha256": "f502ec0e2b08b246d28d06726e82be317ee9bb6cd87d3b978be267e1a98c33b5"
+    }
+  ]
+}

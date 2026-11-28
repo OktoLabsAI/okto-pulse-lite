@@ -19,6 +19,7 @@ CARD_OVERLAP_POLICY = "inventory/r5-card-overlap-policy-restart.json"
 CARD_EXECUTION_RECEIPT_POLICY = "inventory/r5-card-execution-policy-restart.json"
 REFINEMENT_RECEIPT_POLICY = "inventory/r5-refinement-receipt-policy-restart.json"
 REFINEMENT_RECEIPT_MODES = "inventory/r5-refinement-receipt-mode-restart.json"
+SPEC_DISPOSITION_POLICY = "inventory/r5-spec-disposition-policy-restart.json"
 REFINEMENT_RECEIPT_FIELDS = (
     "preflight_freshness_seconds", "minimum_trust", "observed_state_policy",
 )

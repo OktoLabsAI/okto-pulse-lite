@@ -557,7 +557,8 @@
         "inventory/r5-frontend-rest-consumer-bindings.json",
         "inventory/r5-spec-completion-coverage-restart.json",
         "inventory/r5-refinement-receipt-policy-restart.json",
-        "inventory/r5-refinement-receipt-mode-restart.json"
+        "inventory/r5-refinement-receipt-mode-restart.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/agents": {
@@ -909,7 +910,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-code-traceability-rest-replay.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/columns": {
@@ -2357,7 +2359,8 @@
         "inventory/r5-frontend-rest-consumer-bindings.json",
         "inventory/r5-requirement-lint-edition-restart.json",
         "inventory/r5-spec-validation-cycle-review-projection.json",
-        "inventory/r5-requirement-lint-board-controls.json"
+        "inventory/r5-requirement-lint-board-controls.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit": {
@@ -2431,7 +2434,8 @@
         "inventory/r5-frontend-rest-consumer-bindings.json",
         "inventory/r5-requirement-lint-board-controls.json",
         "inventory/r5-refinement-receipt-policy-restart.json",
-        "inventory/r5-refinement-receipt-mode-restart.json"
+        "inventory/r5-refinement-receipt-mode-restart.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
@@ -3746,7 +3750,8 @@
         "inventory/r5-code-evidence-remediation-verification.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
         "inventory/r5-spec-completion-coverage-restart.json",
-        "inventory/r5-requirement-lint-edition-restart.json"
+        "inventory/r5-requirement-lint-edition-restart.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/observability-requirements/{requirement_id}/link-task/{card_id}": {
@@ -11934,7 +11939,8 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-execution-policy-restart.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-refinement-receipt-mode-restart.json"
+        "inventory/r5-refinement-receipt-mode-restart.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.observed_state_policy": {
@@ -12235,7 +12241,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-code-evidence-skip-restart-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "board_setting:skip_cognitive_consolidation": {
@@ -73255,7 +73262,8 @@
         "inventory/r5-code-evidence-skip-restart-verification.json",
         "inventory/r5-code-evidence-remediation-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-spec-disposition-policy-restart.json"
       ]
     },
     "gate_contract:cognitive_readiness": {

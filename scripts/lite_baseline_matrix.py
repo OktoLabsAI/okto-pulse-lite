@@ -21,7 +21,8 @@ from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
-    CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
+    CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_DISPOSITION_POLICY, SPEC_MISSING_LINK_POLICY,
+    SourceDeclarations,
     operational_gate_rows,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
@@ -5283,7 +5284,8 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_spec_disposition_blockers",
             "test": "test_spec_inheritance_includes_prior_active_evidence_from_snapshot",
             "changed": True,
-            "evidence": (BOARD_COVERAGE_OVERRIDE_EVIDENCE, "tests/test_spec_validation_lifecycle_gate.py"),
+            "evidence": (BOARD_COVERAGE_OVERRIDE_EVIDENCE, "tests/test_spec_validation_lifecycle_gate.py",
+                         SPEC_DISPOSITION_POLICY),
         },
         "card_target": {
             "entity": "Card",
