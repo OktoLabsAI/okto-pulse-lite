@@ -1140,6 +1140,7 @@ export function LineageGraphModal({ boardId }: Props) {
     ],
   );
   const { nodes, onNodesChange } = useMeasuredLineageNodes<LineageFlowNode>(nodeLayout);
+  const nodeSelectionDescription = 'Press Enter or Space to select this node. Use Show details to open the selected entity.';
   const handleNodesChange = useCallback<OnNodesChange<LineageFlowNode>>((changes) => {
     onNodesChange(changes);
     const selections = changes.filter((change) => change.type === 'select' && change.selected);
@@ -1526,7 +1527,8 @@ export function LineageGraphModal({ boardId }: Props) {
                   onPaneClick={() => setSelectedNodeId(null)}
                   onNodeDoubleClick={handleNodeDoubleClick}
                   ariaLabelConfig={{
-                    'node.a11yDescription.default': 'Press Enter or Space to select this node. Use Show details to open the selected entity.',
+                    'node.a11yDescription.default': nodeSelectionDescription,
+                    'node.a11yDescription.keyboardDisabled': nodeSelectionDescription,
                   }}
                   proOptions={{ hideAttribution: true }}
                 >
