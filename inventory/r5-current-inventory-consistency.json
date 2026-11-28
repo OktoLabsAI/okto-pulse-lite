@@ -256,6 +256,11 @@
         "blocked_writes_per_edition": 7,
         "completed_writes_per_edition": 2
       },
+      "spec_missing_link_closeout": {
+        "paired_cases": 5,
+        "blocked_writes_per_edition": 4,
+        "completed_writes_per_edition": 1
+      },
       "board_settings_frontend_tests": 134
     },
     "added_rest_replay": {
@@ -500,7 +505,7 @@
     "browser_runs": 4,
     "served_assets": 79
   },
-  "distinct_evidence_paths": 366,
+  "distinct_evidence_paths": 367,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

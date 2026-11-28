@@ -13,7 +13,7 @@ from lite_baseline_inventory import ROOT, write_csv, write_json
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
-from lite_operational_gate_inventory import operational_gate_rows
+from lite_operational_gate_inventory import SPEC_MISSING_LINK_POLICY, operational_gate_rows
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
     ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
@@ -158,7 +158,7 @@ GATE_TEST_EVIDENCE = {
     },
     "board_setting:missing_link_gate": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {MISSING_REFERENCE_CLOSEOUT_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {RELATIONAL_REFERENCE_GATE_EVIDENCE}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {RELATIONAL_REFERENCE_GATE_EVIDENCE}; {SPEC_MISSING_LINK_POLICY}"
     ),
     "board_setting:skip_decisions_coverage_global": (
         f"{DECISION_COVERAGE_TRANSPORT_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"

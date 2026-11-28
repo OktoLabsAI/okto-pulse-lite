@@ -11,6 +11,7 @@ import json
 
 CORE = "src/okto_pulse/core"
 EVIDENCE = "inventory/r5-operational-gate-verification.json"
+SPEC_MISSING_LINK_POLICY = "inventory/r5-spec-missing-link-policy-restart.json"
 
 
 @dataclass(frozen=True)

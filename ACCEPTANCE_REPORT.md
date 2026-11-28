@@ -7811,3 +7811,21 @@ Analytics dashboard, Board list and Design System import and export
 controls gained their first tagged screenshots. The Lite capture commit
 is `252d2136`. A02 remains partial across the wider inventory.
 [Overview capture audit](inventory/r5-overview-capture-coverage.json).
+
+### Spec missing-reference gate after restart
+
+The installed tagged and Lite packages exercised the same five Spec
+completion cases. With both Boards set to Blocking, the native preview
+reported `missing_links_open` and the move returned HTTP 409. After
+the edited Board's switch to Advisory persisted through restart, its
+Spec reached Done. The control Board still refused completion.
+Restoring Blocking refused a fresh Spec with the same missing reference.
+
+The diagnostic identified the missing requirement through the
+relational source in both modes. The decision and its declared
+reference survived every move attempt. Each denied move preserved
+the Spec and its history. The successful move added one status
+entry. The disposable fixtures used Advisory for the independent
+delivery evidence gate. This qualifies the missing-link Spec closeout
+path for A16.
+[Spec missing-link replay](inventory/r5-spec-missing-link-policy-restart.json).

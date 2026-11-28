@@ -11719,7 +11719,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-missing-reference-closeout-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
-        "inventory/r5-relational-reference-gate-verification.json"
+        "inventory/r5-relational-reference-gate-verification.json",
+        "inventory/r5-spec-missing-link-policy-restart.json"
       ]
     },
     "board_setting:require_full_context_for_critical_actions": {
@@ -71453,7 +71454,8 @@
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-relational-reference-gate-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-spec-missing-link-policy-restart.json"
       ]
     },
     "gate_contract:mockup_design_system": {

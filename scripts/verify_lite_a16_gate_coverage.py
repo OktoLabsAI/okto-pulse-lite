@@ -5,6 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
+from lite_operational_gate_inventory import SPEC_MISSING_LINK_POLICY
 from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
@@ -254,12 +255,93 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
                                          verify_artifacts=verify_artifacts)
     cognitive_closeout = verify_refinement_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_closeout = verify_spec_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    spec_references = verify_spec_missing_link_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
+            "spec_missing_link_closeout": spec_references,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_spec_missing_link_policy(root, gates, entries, *, verify_artifacts):
+    field = "missing_link_gate"
+    gate = GATE_PREFIX + field
+    setting = SETTING_PREFIX + field
+    related = {gate, setting}
+    replay = read_json(root / SPEC_MISSING_LINK_POLICY)
+    require(set(replay["gate_ids"]) == related and {identity for identity, row in gates.items()
+             if SPEC_MISSING_LINK_POLICY in row["test_evidence"].split("; ")} == related
+            and all(SPEC_MISSING_LINK_POLICY in entries[identity]["evidence"] for identity in related),
+            "The Spec missing-link replay must qualify its Board control and operational gate")
+    require(json.loads(gates[setting]["baseline_contract"])["enum"] == ["advisory", "blocking"]
+            and json.loads(gates[gate]["baseline_contract"])["board_settings"] == {field: "advisory"},
+            "The missing-link replay changed the tagged policy contract")
+    current = read_json(root / "inventory/r5-guide-clipboard-verification.json")
+    tagged = read_json(root / "inventory/r5-bug-learning-board-restart-verification.json")
+    require(replay["lite_wheel"] == current["wheel"] and replay["lite_source_commit"] == current["product_commit"]
+            and replay["tagged_wheels"] == tagged["tagged_wheels"] and replay["tagged_commits"] == tagged["tagged_commits"]
+            and replay["original_stores_used"] is False, "Unexpected missing-link replay installation or store")
+    outcomes = replay["outcomes"]
+    require(outcomes["settings"] == {"initial": "blocking", "edited_after_restart": "advisory",
+                                     "control_after_restart": "blocking", "restored": "blocking",
+                                     "unrelated_preserved": True}, "The Spec missing-link Board edit did not persist")
+    cases = {"edited.restored": (outcomes["restored"], False)}
+    for phase, label in (("before", "initial"), ("after_restart", "restarted")):
+        require(set(outcomes[phase]) == {"edited.decision", "control.decision"}, f"Missing Board comparison in {phase}")
+        for name, result in outcomes[phase].items():
+            cases[f"{name}.{label}"] = result, phase == "after_restart" and name == "edited.decision"
+    blocker = "missing_links_open"
+    for case, (result, allowed) in cases.items():
+        require(result == {"preview_blocked": not allowed, "reason": None if allowed else blocker,
+                           "move_http": 200 if allowed else 409, "status": "done" if allowed else "in_progress",
+                           "status_history": int(allowed), "mode": "advisory" if allowed else "blocking",
+                           "authority": "relational_source", "findings": 1, "source_ref_preserved": True},
+                f"Unexpected missing-link completion decision in {case}")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["lite_wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        require(set(replay["editions"]) == {"tagged", "lite"}, "A pinned or Lite capture is missing")
+        for edition, capture in replay["editions"].items():
+            actual = read_json(verify_file(root, capture["result"]))
+            packages = replay["tagged_wheels"].values() if edition == "tagged" else [replay["lite_wheel"]]
+            require(actual == {**outcomes, "packages": actual["packages"], "original_stores_used": False}
+                    and [item["proof"] for item in actual["packages"]] == list(packages)
+                    and all(item["package_members"] > 0 for item in actual["packages"]),
+                    f"The missing-link runtime results or package identities differ in {edition}")
+            raw = read_json(verify_file(root, capture["http"]))
+            for board in ("edited", "control"):
+                initial = raw[f"{board}.decision.initial.before"]["body"]
+                restarted = raw[f"{board}.decision.restarted.before"]["body"]
+                require(all(initial[key] == restarted[key] for key in ("id", "board_id", "version", "decisions")),
+                        f"The Spec identity or declared reference changed after restart in {edition} {board}")
+            for case, (result, allowed) in cases.items():
+                preview, move, before, after = (raw[f"{case}.{step}"]["body"] for step in ("preview", "move", "before", "after"))
+                edge, = [item for item in preview["allowed_transitions"] if item["to_status"] == "done"]
+                decision, = before["decisions"]
+                context = before["missing_link_context"]
+                require((edge["blocked_reason"] is None) == allowed and before["status"] == "in_progress"
+                        and raw[f"{case}.move"]["status"] == result["move_http"] and after["status"] == result["status"]
+                        and before["decisions"] == after["decisions"] and decision["linked_requirements"] == ["fr_absent"]
+                        and context == after["missing_link_context"] and context["would_block_done"] == (not allowed)
+                        and context["mode"] == result["mode"] and context["authority"] == "relational_source"
+                        and context["findings"] == [{
+                            "source_ref": f"spec:{before['id']}:decisions:{decision['id']}",
+                            "field": "linked_requirements", "target_ref": "fr_absent", "reason": "target_absent",
+                            "correction_operation": "update_spec_entity",
+                        }], f"The raw Spec missing-link transport differs in {edition} {case}")
+                if not allowed:
+                    require(blocker in edge["blocked_reason"] and blocker in str(move["detail"]) and before == after,
+                            f"The blocked Spec changed in {edition} {case}")
+            edited, control, edited_restart, control_restart, rollback = (
+                raw[f"{name}.read"]["body"]["settings"] for name in (
+                    "edited.initial", "control.initial", "edited.restarted", "control.restarted", "edited.disable",
+                )
+            )
+            require(edited[field] == control[field] == "blocking" and edited_restart == {**edited, field: "advisory"}
+                    and control_restart == control and rollback == edited, f"Missing-link settings differ in {edition}")
+    return {"paired_cases": len(cases), "blocked_writes_per_edition": 4, "completed_writes_per_edition": 1}
 
 
 def verify_spec_cognitive_policy(root, gates, entries, *, verify_artifacts):
