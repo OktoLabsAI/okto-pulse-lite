@@ -325,6 +325,7 @@ UI_DELTA_SYMBOLS = {
         "<module>", "ExcalidrawImportDialog", "ExcalidrawImportDialogProps",
     },
     "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {"<module>"},
+    "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {"<module>"},
     "frontend/src/components/help/HelpPanel.tsx": {"<module>", "HelpPanel", "MCP_URL_EXAMPLE_KEY"},
     "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {"<module>"},
@@ -4017,6 +4018,9 @@ FILE_DELTAS = {
     ),
     ("community", "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx"): (
         "K13/A62", "Verify focus enters the native import dialog and returns to its launcher after Escape.",
+    ),
+    ("community", "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx"): (
+        "K13/A62", "Verify focus returns to the architecture toolbar after a confirmed import.",
     ),
     **{
         ("community", f"frontend/src/components/{folder}/__tests__/{test}.test.tsx"): (

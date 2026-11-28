@@ -713,8 +713,12 @@ export function ArchitectureTab({
   const [focusRequest, setFocusRequest] = useState<{ diagramId: string; elementId: string; signal: number } | null>(null);
   const [showImport, setShowImport] = useState(false);
   const refreshButtonRef = useRef<HTMLButtonElement>(null);
+  const importSaved = useRef(false);
+  // A confirmed import also refreshes the parent resources, which can disable
+  // the launcher again after the dialog closes. Refresh stays available.
   const restoreImportFocus = useCallback((opener: HTMLElement | null) =>
-    opener instanceof HTMLButtonElement && opener.disabled ? refreshButtonRef.current : null, []);
+    importSaved.current || (opener instanceof HTMLButtonElement && opener.disabled)
+      ? refreshButtonRef.current : null, []);
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newDiagramFormat, setNewDiagramFormat] = useState<AuthoringDiagramFormat>('mermaid');
@@ -1325,6 +1329,7 @@ export function ArchitectureTab({
     });
       if (!isCurrent()) throw new Error('Architecture context changed. Read the original resource to inspect the outcome.');
       const receipt = { id: updated.id, version: updated.version, kind: 'import' as const };
+      importSaved.current = true;
       setConfirmedSave(receipt);
       await reloadSavedArchitecture(receipt);
       if (isCurrent()) setShowImport(false);
@@ -1729,7 +1734,10 @@ export function ArchitectureTab({
             </button>
           )}
           {!lockedProp && !cardSnapshotReadOnly && (
-            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft || newTitle)} onClick={() => setShowImport(true)} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" title="Import Excalidraw">
+            <button type="button" disabled={entityAuthoringLocked || draftDirty || Boolean(entityDraft || interfaceDraft || newTitle)} onClick={() => {
+              importSaved.current = false;
+              setShowImport(true);
+            }} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-50" title="Import Excalidraw">
               <FileUp size={15} />
             </button>
           )}
