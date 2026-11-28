@@ -9,7 +9,7 @@ from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY,
     SPEC_MISSING_LINK_POLICY,
 )
-from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
+from lite_sdlc_transition_census import CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
 
@@ -267,6 +267,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
@@ -277,7 +278,69 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "code_attestor_admission": attestor_policy,
             "card_target_receipt_policy": card_receipts,
             "card_execution_receipt_policy": execution_receipts,
+            "card_cognitive_readiness": card_readiness,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_card_cognitive_readiness(root, gates, entries, *, verify_artifacts):
+    evidence = CARD_COGNITIVE_POLICY
+    setting = "skip_cognitive_consolidation"
+    readiness = "gate_contract:cognitive_readiness"
+    related = {readiness, "gate_contract:sdlc_completion", SETTING_PREFIX + setting}
+    replay = read_json(root / evidence)
+    require(set(replay["gate_ids"]) == related
+            and {identity for identity, row in gates.items() if evidence in row["test_evidence"].split("; ")} == related
+            and all(evidence in entries[identity]["evidence"] for identity in related),
+            "Card readiness evidence is missing from the completion, readiness or Board setting inventory")
+    contract = json.loads(gates[readiness]["baseline_contract"])
+    start = read_json(root / CARD_TARGET_RECEIPT_POLICY)
+    require(contract["global_defaults"] == {"cognitive_readiness_blocking_enabled": False}
+            and contract["stored_board_defaults"] == {"cognitive_readiness_policy": "advisory"}
+            and all(replay[key] == start[key] for key in ("wheel", "source_commit", "tagged_wheels", "tagged_commits"))
+            and replay["original_stores_used"] is False and set(replay["editions"]) == {"tagged", "lite"},
+            "Unexpected Card readiness rollout, release or store")
+    passes = ("pending_with_skip", "valid", "ready", "advisory_expired", "rollout_disabled")
+    outcomes = {name: {"reason": None, "http": 200, "status": "done", "moves": 2} for name in passes}
+    for name, code in (("pending", "cognitive_consolidation_pending"), ("expired", "skip_expired")):
+        outcomes[name] = {"reason": code, "http": 409, "status": "in_progress", "moves": 1}
+    saved = {"raw_legacy_policy": "blocking", "skip_consolidation": True}
+    require(replay["decisions"] == outcomes and replay["before_toggle"] == {**saved, "skip_consolidation": False}
+            and replay["after_toggle"] == replay["after_restart"] == saved,
+            "Card readiness evidence changed a completion or stored control")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, capture in replay["editions"].items():
+            result = read_json(verify_file(root, capture["result"]))
+            packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
+            require([package["proof"] for package in result["packages"]] == packages
+                    and all(package["package_members"] > 0 for package in result["packages"])
+                    and result["original_stores_used"] is False and result["ledger_unchanged"] is True
+                    and result["decisions"] == outcomes and result["completion_count"] == len(passes)
+                    and all(result[key] == replay[key] for key in ("before_toggle", "after_toggle", "after_restart")),
+                    f"Card readiness results changed in {edition}")
+            raw = read_json(verify_file(root, capture["http"]))
+            for label, skip in (("strict.typed_settings", False), ("advisory.typed_settings", True), ("strict.toggle_skip", True)):
+                settings = raw[label]["body"]["settings"]
+                require(raw[label]["status"] == 200 and settings[setting] is skip and "cognitive_readiness_policy" not in settings,
+                        f"Card readiness replay misstates the public policy contract in {edition} {label}")
+            for label, decision in outcomes.items():
+                before, preview, move, after = (raw[f"{label}.{step}"] for step in ("before", "preview", "move", "after"))
+                edge, = [row for row in preview["body"]["allowed_transitions"] if row["to_status"] == "done"]
+                code, reason = decision["reason"], edge["blocked_reason"]
+                require(before["body"]["status"] == "in_progress" and move["status"] == decision["http"]
+                        and after["body"]["status"] == decision["status"], f"Card readiness write changed in {edition} {label}")
+                if code:
+                    require(reason.startswith(code + ":") and move["body"]["detail"].startswith(code + ":") and after == before,
+                            f"Card readiness refusal changed in {edition} {label}")
+                else:
+                    require(reason is None and move["body"]["status"] == "done", f"Unexpected Card readiness blocker in {edition} {label}")
+                if edition == "lite":
+                    mcp = raw[f"{label}.mcp"]
+                    require(mcp["gate"]["result"] == ("fail" if code else "pass")
+                            and (not code or (not mcp["has_completion_action"] and mcp["gate"]["evaluation_reason"] == reason)),
+                            f"Card readiness MCP and REST previews disagree in {label}")
+    return {"blocked_moves_per_edition": 2, "completed_moves_per_edition": len(passes), "mcp_previews_matched": len(outcomes)}
 
 
 def verify_card_execution_receipt_policy(root, gates, entries, *, verify_artifacts):

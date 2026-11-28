@@ -19,7 +19,7 @@ from lite_operational_gate_inventory import (
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
-    ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
+    CARD_COGNITIVE_POLICY, ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
     read_registry, transition_gate_rows,
 )
 
@@ -197,7 +197,7 @@ GATE_TEST_EVIDENCE = {
     "board_setting:require_full_context_for_critical_actions": CRITICAL_CONTEXT_DENIAL_EVIDENCE,
     "board_setting:lint_languages": LINT_LANGUAGE_BOARD_EVIDENCE,
     "board_setting:skip_cognitive_consolidation": "; ".join(
-        (COGNITIVE_CLOSEOUT_BOARD_EVIDENCE, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY)
+        (COGNITIVE_CLOSEOUT_BOARD_EVIDENCE, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, CARD_COGNITIVE_POLICY)
     ),
     "board_setting:bug_test_gate_min_severity": BUG_REGRESSION_SEVERITY_EVIDENCE,
     **{
@@ -263,7 +263,7 @@ GATE_TEST_EVIDENCE = {
     "gate_contract:test_card_completion": f"{GATE_POLICY_VERIFICATION}; {TEST_CARD_COVERAGE_POLICY_EVIDENCE}",
     "gate_contract:cognitive_readiness": (
         f"{COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; "
-        "inventory/r5-cognitive-readiness-rollout-verification.json"
+        f"inventory/r5-cognitive-readiness-rollout-verification.json; {CARD_COGNITIVE_POLICY}"
     ),
     "gate_contract:resource_gate": (
         f"inventory/r5-a1-resource-gate-verification.json; {GATE_POLICY_VERIFICATION}; {RESOURCE_COVERAGE_BOARD_EVIDENCE}"

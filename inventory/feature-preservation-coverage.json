@@ -11822,7 +11822,8 @@
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-refinement-cognitive-policy-restart.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-spec-cognitive-policy-restart.json"
+        "inventory/r5-spec-cognitive-policy-restart.json",
+        "inventory/r5-card-cognitive-readiness-restart.json"
       ]
     },
     "board_setting:skip_contract_coverage_global": {
@@ -71399,7 +71400,8 @@
       "evidence": [
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-cognitive-readiness-rollout-verification.json",
-        "inventory/r5-native-gate-bindings-verification.json"
+        "inventory/r5-native-gate-bindings-verification.json",
+        "inventory/r5-card-cognitive-readiness-restart.json"
       ]
     },
     "gate_contract:critical_context": {
@@ -71511,7 +71513,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-card-cognitive-readiness-restart.json"
       ]
     },
     "gate_contract:sdlc_completion_rejection": {

@@ -7936,3 +7936,21 @@ used native MCP to submit the execution record. Lite used the assigned
 agent's REST credential. The replay used disposable stores and leaves A16
 partial for the gate policies outside this run.
 [Installed Task completion replay](inventory/r5-card-execution-policy-restart.json).
+
+### Cognitive readiness at Task completion after restart
+
+Both installed editions completed the Tasks with a future revisit or
+no readiness obligation. An expired revisit blocked under the saved
+blocking policy with the global rollout enabled. The advisory Board
+completed a Task with an expired revisit. After restarting with the
+rollout disabled, the blocking Board completed the same previously
+refused Task and retained its saved policy.
+
+Pending consolidation blocked independently. The public Board setting
+allowed a retry after enabling the consolidation skip, while the expired
+revisit still blocked. The inherited readiness policy remains absent from
+the public settings schema and was seeded only in disposable stores.
+Both editions recorded two refusals and five completions. The cognitive
+ledgers stayed intact, and all seven Lite `pulse_next` decisions matched
+REST. A16 remains partial across the wider gate inventory.
+[Installed cognitive completion replay](inventory/r5-card-cognitive-readiness-restart.json).

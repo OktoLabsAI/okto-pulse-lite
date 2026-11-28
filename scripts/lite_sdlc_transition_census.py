@@ -19,6 +19,7 @@ CENSUS = "inventory/r5-sdlc-transition-census.json"
 VERIFICATION = "inventory/r5-sdlc-transition-verification.json"
 REFINEMENT_COGNITIVE_POLICY = "inventory/r5-refinement-cognitive-policy-restart.json"
 SPEC_COGNITIVE_POLICY = "inventory/r5-spec-cognitive-policy-restart.json"
+CARD_COGNITIVE_POLICY = "inventory/r5-card-cognitive-readiness-restart.json"
 TRANSITION_GATE_PREFIX = "gate_contract:sdlc_"
 DOMAIN = "core/domain"
 REGISTRY_SOURCE = f"{DOMAIN}/sdlc_registry.py"
@@ -48,6 +49,7 @@ TRANSITION_BOARD_CONTROLS = {
     "test_scenario_progression": ("skip_test_evidence_global",),
 }
 TRANSITION_RUNTIME_EVIDENCE = {
+    "completion": (CARD_COGNITIVE_POLICY,),
     "coverage_and_tasks": (SPEC_COGNITIVE_POLICY,),
     "refinement_done": (REFINEMENT_COGNITIVE_POLICY,),
 }

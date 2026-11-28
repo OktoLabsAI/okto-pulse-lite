@@ -287,6 +287,11 @@
         "mcp_previews_matched": 6,
         "execution_records_per_edited_board": 1
       },
+      "card_cognitive_readiness": {
+        "blocked_moves_per_edition": 2,
+        "completed_moves_per_edition": 5,
+        "mcp_previews_matched": 7
+      },
       "board_settings_frontend_tests": 134
     },
     "added_rest_replay": {
@@ -559,7 +564,7 @@
     "served_asset_count": 79,
     "original_stores_used": false
   },
-  "distinct_evidence_paths": 373,
+  "distinct_evidence_paths": 374,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
