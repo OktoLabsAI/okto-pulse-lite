@@ -280,6 +280,13 @@
         "mcp_preview_matches": 2,
         "invalid_board_edit_status": 422
       },
+      "card_execution_receipt_policy": {
+        "previews_per_edition": 6,
+        "blocked_completions_per_edition": 2,
+        "completed_tasks_per_edition": 2,
+        "mcp_previews_matched": 6,
+        "execution_records_per_edited_board": 1
+      },
       "board_settings_frontend_tests": 134
     },
     "added_rest_replay": {
@@ -552,7 +559,7 @@
     "served_asset_count": 79,
     "original_stores_used": false
   },
-  "distinct_evidence_paths": 372,
+  "distinct_evidence_paths": 373,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

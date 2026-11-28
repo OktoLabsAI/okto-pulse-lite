@@ -7919,3 +7919,20 @@ expired. Both editions recorded one transition per Board. In Lite,
 `pulse_next` agreed with the REST preview on both blocked starts.
 The replay used disposable stores, and A16 remains partial.
 [Installed Task receipt policy replay](inventory/r5-card-target-receipt-policy-restart.json).
+
+### Task execution receipt at completion after restart
+
+The installed tagged and Lite editions retained the saved blocking policy
+after restarting. Both refused to complete the edited Board's Task
+without an execution record. The advisory control Board completed its
+Task with the same missing record. Requiring corroboration also refused
+the edited Task's single-attestor result. Restoring single-attestation
+trust allowed completion with that same record.
+
+Both editions wrote one completion per Board and retained exactly one
+execution record and its audit event on the edited Board. All six Lite
+`pulse_next` decisions matched the REST previews. The tagged edition
+used native MCP to submit the execution record. Lite used the assigned
+agent's REST credential. The replay used disposable stores and leaves A16
+partial for the gate policies outside this run.
+[Installed Task completion replay](inventory/r5-card-execution-policy-restart.json).

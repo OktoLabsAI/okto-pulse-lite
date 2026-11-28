@@ -14,7 +14,7 @@ from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_id
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
-    ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY,
     SPEC_MISSING_LINK_POLICY, operational_gate_rows,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
@@ -168,7 +168,7 @@ GATE_TEST_EVIDENCE = {
         f"{DECISION_COVERAGE_TRANSPORT_EVIDENCE}; {TRACEABILITY_MODE_BOARD_EVIDENCE}"
     ),
     "board_setting:code_traceability": TRACEABILITY_MODE_BOARD_EVIDENCE,
-    "board_setting:code_traceability.mode": TRACEABILITY_MODE_BOARD_EVIDENCE,
+    "board_setting:code_traceability.mode": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_EXECUTION_RECEIPT_POLICY}",
     **{
         f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
         for field in (
@@ -178,8 +178,11 @@ GATE_TEST_EVIDENCE = {
     },
     **{
         f"board_setting:code_traceability.{field}": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_TARGET_RECEIPT_POLICY}"
-        for field in ("target_resolution", "preflight_freshness_seconds", "minimum_trust")
+        for field in ("target_resolution", "preflight_freshness_seconds")
     },
+    "board_setting:code_traceability.minimum_trust": (
+        f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {CARD_TARGET_RECEIPT_POLICY}; {CARD_EXECUTION_RECEIPT_POLICY}"
+    ),
     "board_setting:code_traceability.accepted_attestor_policy": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {ATTESTOR_POLICY}",
     "board_setting:bug_learning_closeout": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; {BUG_LEARNING_BOARD_REPLAY}"
@@ -5106,7 +5109,8 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_card_execution_blockers",
             "test": "test_card_execution_requires_current_agent_result_receipt",
             "changed": False,
-            "evidence": ("upstream/core/tests/test_code_traceability_gate.py", TRACEABILITY_MODE_BOARD_EVIDENCE),
+            "evidence": ("upstream/core/tests/test_code_traceability_gate.py", TRACEABILITY_MODE_BOARD_EVIDENCE,
+                         CARD_EXECUTION_RECEIPT_POLICY),
         },
     }
     if contracts.keys() != phase_lines.keys():

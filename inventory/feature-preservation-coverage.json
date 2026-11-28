@@ -11546,14 +11546,16 @@
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-card-target-receipt-policy-restart.json"
+        "inventory/r5-card-target-receipt-policy-restart.json",
+        "inventory/r5-card-execution-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.mode": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-card-execution-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.observed_state_policy": {
@@ -71363,7 +71365,8 @@
       "evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
         "upstream/core/tests/test_code_traceability_gate.py",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-card-execution-policy-restart.json"
       ]
     },
     "gate_contract:code_traceability_card_target": {

@@ -6,7 +6,8 @@ from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
 from lite_operational_gate_inventory import (
-    ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY, SPEC_MISSING_LINK_POLICY,
+    ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    SPEC_MISSING_LINK_POLICY,
 )
 from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
@@ -265,6 +266,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     )
     attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     card_receipts = verify_card_target_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
+    execution_receipts = verify_card_execution_receipt_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
@@ -274,7 +276,101 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
             "card_target_receipt_policy": card_receipts,
+            "card_execution_receipt_policy": execution_receipts,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_card_execution_receipt_policy(root, gates, entries, *, verify_artifacts):
+    evidence = CARD_EXECUTION_RECEIPT_POLICY
+    denial_text = "Every active target needs a current agent execution receipt."
+    related = {"gate_contract:code_traceability_card_execution",
+               SETTING_PREFIX + "code_traceability.mode", SETTING_PREFIX + "code_traceability.minimum_trust"}
+    replay = read_json(root / evidence)
+    require(set(replay["gate_ids"]) == related
+            and {identity for identity, row in gates.items() if evidence in row["test_evidence"].split("; ")} == related
+            and all(evidence in entries[identity]["evidence"] for identity in related),
+            "Card execution evidence must bind the completion gate and both saved policy settings")
+    start = read_json(root / CARD_TARGET_RECEIPT_POLICY)
+    require(all(replay[key] == start[key] for key in ("wheel", "source_commit", "tagged_wheels", "tagged_commits"))
+            and replay["original_stores_used"] is False and set(replay["editions"]) == {"tagged", "lite"},
+            "Card execution replay used a different release or store")
+    waiting = {"reason": None, "status": "in_progress", "write_status": None}
+    completed = {"reason": None, "status": "done", "write_status": 200}
+    outcomes = {
+        "initial": {"edited": waiting, "control": waiting},
+        "missing": {**waiting, "reason": "target_execution_disposition_required", "write_status": 409},
+        "control": completed,
+        "trust": {**waiting, "reason": "code_investigation_trust_insufficient", "write_status": 409},
+        "completion": completed,
+    }
+    require(replay["native_decisions"] == outcomes, "Unexpected Card execution gate decisions")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, capture in replay["editions"].items():
+            result = read_json(verify_file(root, capture["result"]))
+            packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
+            require([package["proof"] for package in result["packages"]] == packages
+                    and all(package["package_members"] > 0 for package in result["packages"])
+                    and result["original_stores_used"] is False and all(result[key] == value for key, value in outcomes.items()),
+                    f"Card execution result or package provenance changed in {edition}")
+            edited, control = (result["ledger"][name] for name in ("edited", "control"))
+            execution, = edited["records"]
+            require(edited["moves"] == control["moves"] == [["not_started", "in_progress"], ["in_progress", "done"]]
+                    and control["records"] == [] and control["execution_events"] == 0
+                    and edited["execution_events"] == 1 and len(execution) == 6 and execution[2] == 1
+                    and execution[4] == "touched" and all(execution),
+                    f"Card execution artifacts and move history changed in {edition}")
+            http = read_json(verify_file(root, capture["http"]))
+            if edition == "tagged":
+                receipt_write = http["edited.execution_tagged_rest"]
+                require(receipt_write["status"] == 403
+                        and receipt_write["body"]["detail"]["code"] == "code_investigation_actor_kind_required",
+                        "Tagged execution receipt transport did not exercise the inherited REST refusal")
+            else:
+                receipt_write = http["edited.execution_lite_rest"]
+                stored = receipt_write["body"]["record"]
+                require(receipt_write["status"] == 200 and [stored[field] for field in (
+                    "id", "target_id", "target_revision", "result_investigation_receipt_id", "disposition", "submitted_by",
+                )] == execution, "The Lite execution receipt differs from the stored record")
+            advisory, blocking, restarted, peer, strict, restored = (
+                http[name + ".read"]["body"]["settings"]["code_traceability"] for name in (
+                    "control.before_restart", "edited.blocking", "edited.restarted", "control.restarted",
+                    "edited.corroborated", "edited.restored",
+                )
+            )
+            require(advisory == peer and advisory["mode"] == "advisory" and advisory["minimum_trust"] == "single_attestation"
+                    and blocking == restarted == restored == {**advisory, "mode": "blocking"}
+                    and strict == {**blocking, "minimum_trust": "corroborated"},
+                    f"Card execution policy readback changed in {edition}")
+            cases = {f"{name}.initial": outcome for name, outcome in outcomes["initial"].items()}
+            cases.update({label: outcomes[name] for label, name in (
+                ("edited.missing", "missing"), ("control.advisory", "control"),
+                ("edited.untrusted", "trust"), ("edited.qualified", "completion"),
+            )})
+            for label, decision in cases.items():
+                before = http[label + ".before"]
+                edge, = [row for row in http[label + ".preview"]["body"]["allowed_transitions"] if row["to_status"] == "done"]
+                code = decision["reason"]
+                expected_reason = f"{code}: {denial_text}" if code else None
+                require(before["body"]["status"] == "in_progress" and edge["blocked_reason"] == expected_reason,
+                        f"Card completion preview changed in {edition} {label}")
+                if edition == "lite":
+                    mcp = http[label + ".mcp"]
+                    require(mcp["gate"]["result"] == ("fail" if code else "pass")
+                            and (not mcp["has_completion_action"] and mcp["gate"]["evaluation_reason"] == edge["blocked_reason"]
+                                 if code else True), f"MCP and REST disagree in {label}")
+                if decision["write_status"]:
+                    move, after = http[label + ".move"], http[label + ".after"]
+                    require(move["status"] == decision["write_status"] and after["body"]["status"] == decision["status"]
+                            and (before == after if code else move["body"]["status"] == "done"),
+                            f"Card completion write changed in {edition} {label}")
+                    if code:
+                        detail = move["body"]["detail"]
+                        require(detail == denial_text if edition == "tagged" else detail["code"] == code,
+                                f"Card completion refusal changed in {edition} {label}")
+    return {"previews_per_edition": 6, "blocked_completions_per_edition": 2, "completed_tasks_per_edition": 2,
+            "mcp_previews_matched": 6, "execution_records_per_edited_board": 1}
 
 
 def verify_card_target_receipt_policy(root, gates, entries, *, verify_artifacts):

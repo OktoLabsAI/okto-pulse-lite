@@ -570,7 +570,8 @@
       "existing_evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
         "upstream/core/tests/test_code_traceability_gate.py",
-        "inventory/r5-board-traceability-mode-verification.json"
+        "inventory/r5-board-traceability-mode-verification.json",
+        "inventory/r5-card-execution-policy-restart.json"
       ]
     },
     "gate_contract:ideation_ambiguity": {
