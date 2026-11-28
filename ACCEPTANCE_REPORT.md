@@ -8772,3 +8772,17 @@ response budgets and paging, authorization, cursor binding, generation
 integrity, worker processing, cleanup, and retry actions. A02 remains
 partial across the wider inventory.
 [Delivery Readiness declarations and test results](inventory/r5-delivery-readiness-candidate-review.json).
+
+### Gate caller and interface inventory
+
+The pinned source adds evidence for 185 candidates outside the existing
+direct bindings and module reviews. Ninety-four have a recorded call path
+from a normalized gate, a registered REST handler or a tagged MCP tool.
+Each step records its declaration and calling line. The other 91 are
+80 protocol method declarations and 11 Pydantic validators identified
+from their class bases and decorators.
+
+The call paths cover statically named calls and resolvable imports in the
+two tagged trees. They provide source evidence for A02. Seven hundred
+candidates still lack a direct binding or a source role in these reviews.
+[Gate caller and interface evidence](inventory/r5-gate-candidate-call-paths.json).

@@ -512,6 +512,16 @@
         "with_class_owner": 847,
         "without_direct_links": 1077
       },
+      "candidate_call_paths": {
+        "previously_without_direct_binding_or_module_review": 885,
+        "added": 185,
+        "with_call_path": 94,
+        "structural_roles": {
+          "protocol_method": 80,
+          "pydantic_validator": 11
+        },
+        "remaining": 700
+      },
       "resource_gate_review": {
         "modules": 3,
         "declarations": 105,
@@ -859,7 +869,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 414,
+  "distinct_evidence_paths": 415,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
