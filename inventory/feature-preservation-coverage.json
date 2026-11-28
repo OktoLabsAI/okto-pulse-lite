@@ -61983,15 +61983,19 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-ui-bundle-module-verification.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-product-file-authority.json"
-      ]
+        "inventory/r5-product-file-authority.json",
+        "inventory/r5-scope-progress-pagination-keyboard.json"
+      ],
+      "authority": "M05/M07/M09/A1-05/A16/A62"
     },
     "files:lite:frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-delivery-and-board-qualification.json",
-        "inventory/r5-product-file-authority.json"
-      ]
+        "inventory/r5-product-file-authority.json",
+        "inventory/r5-scope-progress-pagination-keyboard.json"
+      ],
+      "authority": "M09/A16/A62"
     },
     "files:lite:frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
       "disposition": "MODIFY",

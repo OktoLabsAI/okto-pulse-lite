@@ -7,14 +7,14 @@ import re
 from zipfile import ZipFile
 
 from lite_baseline_inventory import BASELINES, git, tree_files
-from verify_lite_current_release_delta import DIST, verify_served_assets
+from verify_lite_current_release_delta import DIST, PROGRESS_PAGINATION, verify_served_assets
 from verify_lite_file_delta import FILE_REVIEW, FRONTEND_DIST, read_blobs
 from verify_lite_standard_followups import require, verify_file
 
 
 REPORT = Path("inventory/r5-current-generated-frontend-review.json")
 TAGGED_DIST = "src/okto_pulse/community/frontend_dist"
-RELEASE = Path("inventory/r5-task-threshold-labels-verification.json")
+RELEASE = Path(PROGRESS_PAGINATION)
 VITE_HASH = re.compile(r"-[A-Za-z0-9_-]{8}(?=\.(?:js|css)$)")
 
 

@@ -29,6 +29,9 @@ LINEAGE_RUNTIME = "inventory/r5-lineage-board-runtime-replay.json"
 FRONTEND_REST_CONSUMERS = "inventory/r5-frontend-rest-consumer-bindings.json"
 INSTALLED_PRESERVATION = "inventory/r5-current-installed-preservation-audit.json"
 SQLITE_MIGRATION_CHAIN = "inventory/r5-installed-storage-migration-chain.json"
+PROGRESS_PAGINATION = "inventory/r5-scope-progress-pagination-keyboard.json"
+PROGRESS_PANEL = "frontend/src/components/code-traceability/ScopeProgressPanel.tsx"
+PROGRESS_TEST = "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx"
 LINEAGE_RUNTIME_ROUTES = (
     "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate",
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph",
@@ -111,6 +114,45 @@ def verify_served_assets(wheel, served, count):
         require(proof["served_sha256"] == sha256(data).hexdigest(), f"Served frontend bytes differ for {name}")
 
 
+def verify_progress_pagination(root, previous, matrix, *, verify_artifacts):
+    report = read(root / PROGRESS_PAGINATION)
+    latest = report["source_commit"]
+    base = previous["source_commit"]
+    authorities = {PROGRESS_PANEL: "M05/M07/M09/A1-05/A16/A62", PROGRESS_TEST: "M09/A16/A62"}
+    changes = git("diff", "--name-only", base, latest, "--", *SOURCE_SCOPE).decode().splitlines()
+    require(set(changes) == authorities.keys()
+            and not git("diff", "--name-only", latest, "HEAD", "--", *SOURCE_SCOPE)
+            and report["frontend_tree"] == git("rev-parse", f"{latest}:src/pulse_lite/frontend_dist").decode().strip()
+            and report["frontend_tree"] == git("rev-parse", "HEAD:src/pulse_lite/frontend_dist").decode().strip()
+            and report["previous_wheel"] == previous["wheel"]
+            and report["original_stores_used"] is False, "Unreviewed product changes after the installed audit")
+    require(report["source_blobs"] == {
+        path: git("rev-parse", f"{latest}:{path}").decode().strip() for path in authorities
+    }, "Pagination evidence has stale frontend sources")
+    for path, authority in authorities.items():
+        row = matrix[f"files:lite:{path}"]
+        require(row["disposition"] == "MODIFY" and row["authority"] == authority, f"Unreviewed pagination source: {path}")
+    if verify_artifacts:
+        old_wheel = verify_file(root, previous["wheel"])
+        current_wheel = verify_file(root, report["wheel"])
+        with ZipFile(old_wheel) as old, ZipFile(current_wheel) as new:
+            old_names = {name for name in old.namelist() if not name.startswith(DIST)} - {DIST_INFO + "RECORD"}
+            new_names = {name for name in new.namelist() if not name.startswith(DIST)} - {DIST_INFO + "RECORD"}
+            require(old_names == new_names and len(old_names) == report["identical_non_frontend_members"]
+                    and all(old.read(name) == new.read(name) for name in old_names),
+                    "The pagination wheel modified a non-frontend member")
+        files, cases = passing_cases(verify_file(root, report["junit"]))
+        require(len(files) == report["test_files"] and cases.total() == report["passed"]
+                and cases[PROGRESS_TEST, "keeps focus in the panel when navigating between progress pages"] == 1,
+                "Missing passing progress pagination regression")
+        keyboard = json.loads(read(verify_file(root, report["browser"]))["result"])
+        require(keyboard == {"forward": "focused heading, then Refresh progress",
+                             "backward": "focused heading, then Refresh progress", "page_sizes": [25, 1, 25]}
+                and read(verify_file(root, report["installed"]))["wheel"] == report["wheel"],
+                "The installed pagination keyboard replay did not pass")
+    return report
+
+
 def verify_current_installed_preservation(root, matrix, acceptance, *, verify_artifacts):
     report = read(root / INSTALLED_PRESERVATION)
     current = read(root / "inventory/r5-task-threshold-labels-verification.json")
@@ -124,9 +166,9 @@ def verify_current_installed_preservation(root, matrix, acceptance, *, verify_ar
     require(report["wheel_source_commit"] == migration["wheel_source_commit"] == commit
             and report["wheel"] == migration["wheel"] == wheel
             and report["baseline_commits"] == {edition: tag[1] for edition, tag in BASELINES.items()}
-            and all(record["original_stores_used"] is False for record in (report, current, migration["replay"]))
-            and not git("diff", "--name-only", commit, "HEAD", "--", "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            and all(record["original_stores_used"] is False for record in (report, current, migration["replay"])),
             "Preservation artifacts do not qualify the same product sources or disposable stores")
+    verify_progress_pagination(root, current, matrix, verify_artifacts=verify_artifacts)
 
     installed = lineage["metrics"]
     storage = migration["replay"]["contracts"]

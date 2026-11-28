@@ -8586,3 +8586,16 @@ recovery, and read access on the Lite retry. The replay used disposable
 test stores and test files extracted from Git. This adds evidence for A04
 and A92.
 [Current declaration review](inventory/r5-current-declaration-review-reconciliation.json).
+
+### Keyboard focus during scope progress pagination
+
+The progress panel now focuses its heading when the user moves to the
+next or first page. The heading stays available while the page loads.
+In the browser, Enter moved through 25, 1 and 25 Specs on the installed
+wheel. After each transition, Tab reached Refresh progress.
+
+All 333 Code Traceability tests passed. The installed wheel served all
+79 frontend assets from its manifest and retained 1,409 identical
+non-frontend members from the previous wheel, including package metadata.
+The browser used a disposable Board with 26 Specs.
+[Pagination replay](inventory/r5-scope-progress-pagination-keyboard.json).

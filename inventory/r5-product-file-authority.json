@@ -59,18 +59,18 @@
       "authority": "A1-10"
     },
     "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": {
-      "git_blob": "38f4f892aca749423d1f001f0edd9e523ec6bd92",
+      "git_blob": "19a3128ec31c6908d6d527be01fe90f32be30994",
       "git_mode": "100644",
       "introduction_commit": "fe51b492b1cefdc5366349750be9309965bbfc5d",
       "matrix_id": "files:lite:frontend/src/components/code-traceability/ScopeProgressPanel.tsx",
-      "authority": "M05/M07/M09/A1-05/A16"
+      "authority": "M05/M07/M09/A1-05/A16/A62"
     },
     "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": {
-      "git_blob": "d623062ceef1256b8f18263ad130944470af67e5",
+      "git_blob": "27ba361578183a2e22e043dd7985d2a2166c39f8",
       "git_mode": "100644",
       "introduction_commit": "c11d3b194dccd414898aba98b43f3cd0c03983bd",
       "matrix_id": "files:lite:frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx",
-      "authority": "M09/A16"
+      "authority": "M09/A16/A62"
     },
     "frontend/src/components/help/__tests__/HelpPanel.lite.test.tsx": {
       "git_blob": "2fabb789051bb9f20e3f9ab9a63f6243ad8a424d",

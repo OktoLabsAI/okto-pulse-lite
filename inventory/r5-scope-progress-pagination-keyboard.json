@@ -1,0 +1,41 @@
+{
+  "scope": "Keyboard focus during progress pagination in a disposable installation. The common panel also serves Spec and Card progress.",
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "source_blobs": {
+    "frontend/src/components/code-traceability/ScopeProgressPanel.tsx": "19a3128ec31c6908d6d527be01fe90f32be30994",
+    "frontend/src/components/code-traceability/__tests__/ScopeProgressPanel.test.tsx": "27ba361578183a2e22e043dd7985d2a2166c39f8"
+  },
+  "frontend_tree": "008bf7c11602c3d19c89c74cb7b192c337f35fce",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "previous_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "identical_non_frontend_members": 1409,
+  "test_files": 26,
+  "passed": 333,
+  "original_stores_used": false,
+  "junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination.junit.xml",
+    "sha256": "041d69316dc48b4e03c9cfccef51df038fefb85d6245de2eaa6d4161a553d7af"
+  },
+  "browser": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/browser.json",
+    "sha256": "00b32ffb35d16683bcfaee96a9a40ebe241f72cf82f3c76f03246d70aacd01e2"
+  },
+  "browser_runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/browser-check.js",
+    "sha256": "e47bee7effeda515013810130dbd73067aeb168c6f1705152b145b7ace9e02d1"
+  },
+  "installed": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/ready.json",
+    "sha256": "45b4b4e47da5626861e36d30d3380c4caeb37a5d189ed55a645c41da33f6fa6a"
+  },
+  "frontend_build": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/frontend-build.log",
+    "sha256": "14979345c7d7312f752a4e50383d75816a07c2d7c33a84a439ca0bb22d703d64"
+  }
+}
