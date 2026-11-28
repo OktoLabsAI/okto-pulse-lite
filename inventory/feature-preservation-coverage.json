@@ -28062,7 +28062,8 @@
     "files:community:.dockerignore": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-compose-isolation-verification.json"
       ]
     },
     "files:community:.gitattributes": {
@@ -31221,7 +31222,8 @@
     "files:community:Dockerfile": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-compose-isolation-verification.json"
       ]
     },
     "files:community:LICENSE": {
@@ -31252,19 +31254,22 @@
     "files:community:build.sh": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-compose-isolation-verification.json"
       ]
     },
     "files:community:docker-compose.prod.yml": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-compose-isolation-verification.json"
       ]
     },
     "files:community:docker-compose.yml": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-and-release-qualification.json"
+        "inventory/r5-graph-and-release-qualification.json",
+        "inventory/r5-compose-isolation-verification.json"
       ]
     },
     "files:community:docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md": {

@@ -8290,3 +8290,29 @@ The per-file audit binds both pinned manifests, both locks and the
 release workflow to their reviewed Git blobs. A04 still needs the
 wider semantic delta review.
 [Release configuration evidence](inventory/r5-release-config-verification.json).
+
+### Compose data isolation and installed wheel restart
+
+Compose 5.1.4 resolved the local and PyPI configurations from the pinned
+Community tag and the Lite branch using the same project name. Both Lite
+profiles mount `r5-isolation_pulse-lite-data` at `/data`, distinct from the
+Community volume `r5-isolation_okto-pulse-data`. They publish ports 8100
+and 8101 on host loopback. The Lite PyPI profile uses `0.4.3` for both the
+image tag and package build argument. Setting `PULSE_LITE_VERSION` to
+`0.4.3.post1` updated both values together.
+
+The qualified wheel started twice on the host with `DATA_DIR` and
+`KG_BASE_DIR` pointing to the same disposable directory. The API reached
+health in 48.21 and 25.62 seconds, the SPA returned HTTP 200, and the terms
+flag required acceptance on both launches. Both stops exited cleanly. The
+ownership marker and 172-table schema matched across restarts, and SQLite
+reported `quick_check=ok` twice. An instrumented `build.sh` run proceeded to
+the wheel only after frontend verification passed. A simulated frontend
+verification failure exited with status 27 before the wheel step.
+
+The Docker daemon was stopped. The Compose replay exercised configuration
+resolution, and the installed wheel replay used host loopback and stub
+embeddings. The earlier live-container checks remain recorded separately.
+Five exact Git file reviews and the replay artifacts are linked under A04.
+See [Compose isolation replay](inventory/r5-compose-isolation-verification.json)
+and [live container verification](inventory/r5-docker-runtime-verification.json).

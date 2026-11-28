@@ -4374,7 +4374,7 @@ domain:core:src/okto_pulse/core/telemetry/publish_health.py#_STATUS_MESSAGES@179
 domain:core:src/okto_pulse/core/telemetry/publish_health.py#_STATUS_RANK@53,core,src/okto_pulse/core/telemetry/publish_health.py,_STATUS_RANK@53,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/telemetry/publish_health.py#derive_install_lifecycle,core,src/okto_pulse/core/telemetry/publish_health.py,derive_install_lifecycle,KEEP,DEFAULT KEEP,Baseline preservation
 domain:core:src/okto_pulse/core/testing/fake_saas_relational.py#FakeSaaSRelationalApplicationAdapter.quality_assessment_lifecycle,core,src/okto_pulse/core/testing/fake_saas_relational.py,FakeSaaSRelationalApplicationAdapter.quality_assessment_lifecycle,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:.dockerignore,community,.dockerignore,,MODIFY,M01/R07,Use the monorepo build context and exclude local runtime data and development dependencies.
+files:community:.dockerignore,community,.dockerignore,,MODIFY,M01/R07,"Use the monorepo build context, exclude local stores and SQLite sidecars, and retain the embedded frontend directory."
 files:community:.gitattributes,community,.gitattributes,,MODIFY,M01/A1-10,Preserve exact generated frontend and Mermaid parser bytes during Windows checkouts.
 files:community:.github/CODEOWNERS,community,.github/CODEOWNERS,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:.github/dependabot.yml,community,.github/dependabot.yml,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -4900,14 +4900,14 @@ files:community:CHANGELOG.md,community,CHANGELOG.md,,KEEP,DEFAULT KEEP,Baseline 
 files:community:CLA.md,community,CLA.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:CLAUDE.md,community,CLAUDE.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:CONTRIBUTING.md,community,CONTRIBUTING.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/M12/R07,Build the unified distribution with the required MCP schemas and allow cold initialization before liveness enforcement.
+files:community:Dockerfile,community,Dockerfile,,MODIFY,M01/M12/R07,"Build and install the unified wheel with its MCP contracts, preserve dual ports and the data mount, and allow cold initialization before health enforcement."
 files:community:LICENSE,community,LICENSE,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:README.md,community,README.md,,MODIFY,M01/M12/M14/R07,"Document the installed Lite catalog, startup and data home. Keep the linked upstream baseline and installed F16 matrix."
 files:community:SECURITY.md,community,SECURITY.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:TRADEMARKS.md,community,TRADEMARKS.md,,KEEP,DEFAULT KEEP,Baseline preservation
-files:community:build.sh,community,build.sh,,MODIFY,M01/R07,Build one wheel and verify the packaged frontend.
-files:community:docker-compose.prod.yml,community,docker-compose.prod.yml,,MODIFY,M01/M12/R07,Select the Lite distribution and a separate volume for PyPI-based containers.
-files:community:docker-compose.yml,community,docker-compose.yml,,MODIFY,M01/M12,Build from this repository and use a distinct Lite data volume.
+files:community:build.sh,community,build.sh,,MODIFY,M01/R07,"Build and verify the embedded frontend before creating the unified wheel, forwarding wheel arguments and preserving failure status."
+files:community:docker-compose.prod.yml,community,docker-compose.prod.yml,,MODIFY,M01/M12/R07,Select the Lite wheel and matching image version with an isolated data volume and retained loopback bindings.
+files:community:docker-compose.yml,community,docker-compose.yml,,MODIFY,M01/M12,Build the unified distribution from the monorepo with an isolated data volume and retained loopback bindings.
 files:community:docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md,community,docs/AGENT_INSTRUCTIONS_AUDIT_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
 files:community:docs/ARCHITECTURE.md,community,docs/ARCHITECTURE.md,,MODIFY,M01/R07,Document all relocated adapter sources and the installed Lite host alongside the executable import audit.
 files:community:docs/BOARD_ERASURE_FIX_2026_09_14.md,community,docs/BOARD_ERASURE_FIX_2026_09_14.md,,KEEP,DEFAULT KEEP,Baseline preservation
@@ -9743,7 +9743,7 @@ files:lite:scripts/run_lite_lineage_pair.py,lite,scripts/run_lite_lineage_pair.p
 files:lite:scripts/run_lite_pinned_acceptance.py,lite,scripts/run_lite_pinned_acceptance.py,"main, ScenarioRuns",MODIFY,M01/A03/A68/A92,Run the pinned acceptance selectors against the monorepo and retain per-scenario test reports.
 files:lite:scripts/verify_lite_board_settings_runtime.py,lite,scripts/verify_lite_board_settings_runtime.py,exercise,MODIFY,K06/M08/A15/A16/A68,Verify that all pinned Board Settings fields survive REST writes and restart in the installed application.
 files:lite:scripts/verify_lite_receipt_revocation_keyboard.py,lite,scripts/verify_lite_receipt_revocation_keyboard.py,verify_receipt_revocation_keyboard,MODIFY,M01/A03/A62/A68,Check paired installed evidence for receipt keyboard navigation and retain the inherited focus gap.
-files:lite:scripts/verify_lite_release_config.py,lite,scripts/verify_lite_release_config.py,verify_release_config,MODIFY,M01/R07/A04/A68/A92,Check the pinned runtime lock and that a failed container smoke reaches the release workflow.
+files:lite:scripts/verify_lite_release_config.py,lite,scripts/verify_lite_release_config.py,verify_release_config,MODIFY,M01/R07/A04/A68/A92,"Check the pinned runtime lock, container smoke failure propagation, and Compose storage isolation."
 files:lite:scripts/verify_lite_overlap_policy_restart.py,lite,scripts/verify_lite_overlap_policy_restart.py,main,MODIFY,K06/M08/A16/A68/A1-07,Verify the persisted parallel-overlap decision and its release after a peer is paused on the installed wheel.
 files:lite:scripts/verify_lite_file_delta.py,lite,scripts/verify_lite_file_delta.py,"verify, main",MODIFY,M01/A04/A92,"Audit pinned Git modes and blobs and fail CI on unreviewed KEEP changes, namespace changes, missing MODIFY files or stale file reviews."
 files:lite:scripts/verify_lite_frontend_resources.mjs,lite,scripts/verify_lite_frontend_resources.mjs,,MODIFY,M01/A03/A04/A68/A92,Verify packaged KEEP diagram modules after resolving generated chunk names and compare the committed evidence.

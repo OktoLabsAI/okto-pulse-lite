@@ -1,4 +1,4 @@
-"""Verify the unified runtime lock and the container smoke exit status."""
+"""Verify the unified runtime lock, container release and data isolation."""
 
 import json
 from pathlib import Path
@@ -10,6 +10,8 @@ from verify_lite_standard_followups import require, verify_file
 
 
 EVIDENCE = "inventory/r5-release-config-verification.json"
+CONTAINER_EVIDENCE = "inventory/r5-compose-isolation-verification.json"
+CONTAINER_FILES = (".dockerignore", "Dockerfile", "build.sh", "docker-compose.yml", "docker-compose.prod.yml")
 WORKFLOW = ".github/workflows/release.yml"
 MANIFEST = "pyproject.toml"
 LOCK = "uv.lock"
@@ -41,6 +43,65 @@ def runtime_comparison(exports):
     additions = sorted(lite.keys() - exports["community"].keys())
     require(additions == ["mini-racer"], "Unified runtime export has an undeclared registry dependency")
     return {"packages": {edition: len(rows) for edition, rows in exports.items()}, "additions": additions}
+
+
+def verify_compose_isolation(root, matrix, entries, *, verify_artifacts):
+    report = json.loads((root / CONTAINER_EVIDENCE).read_bytes())
+    candidate = report["candidate_config_commit"]
+    for path in CONTAINER_FILES:
+        identity = f"files:community:{path}"
+        require(matrix[identity]["disposition"] == "MODIFY" and CONTAINER_EVIDENCE in entries[identity]["evidence"]
+                and (root / path).read_bytes().replace(b"\r\n", b"\n") == git("show", f"{candidate}:{path}"),
+                f"The Compose isolation evidence differs from the current configuration for {path}")
+    require(report["baseline_commit"] == BASELINES["community"][1], "Wrong baseline for Compose isolation")
+    profiles = report["profiles"]
+    require(set(profiles) == {"baseline_local", "baseline_pypi", "lite_local", "lite_pypi", "lite_pypi_version_override"},
+            "The Compose replay did not resolve both editions and a version override")
+    for key, profile in profiles.items():
+        edition, target, *_ = key.split("_")
+        service = "okto-pulse" if edition == "baseline" else "pulse-lite"
+        volume = f"{service}-data"
+        require(profile["service"] == service and profile["volume"] == f"{report['compose_project']}_{volume}"
+                and all(profile["mount"][field] == value for field, value in
+                        {"source": volume, "target": "/data", "type": "volume"}.items())
+                and {profile["environment"][name] for name in ("DATA_DIR", "KG_BASE_DIR")} == {"/data"}
+                and [(port["host_ip"], int(port["published"]), port["target"]) for port in profile["ports"]]
+                == [("127.0.0.1", 8100, 8100), ("127.0.0.1", 8101, 8101)]
+                and profile["profile"] == f"{target}-runtime",
+                f"Compose networking, build profile or storage isolation changed for {key}")
+        if verify_artifacts:
+            config = json.loads(verify_file(root, profile["resolved_config"]).read_bytes())
+            observed = config["services"][service]
+            require(set(config["services"]) == {service} and set(config["volumes"]) == {volume}
+                    and config["volumes"][volume]["name"] == profile["volume"]
+                    and not config["volumes"][volume].get("external") and observed["volumes"] == [profile["mount"]]
+                    and all(observed[field] == profile[field] for field in ("ports", "environment", "image"))
+                    and observed["build"]["target"] == profile["profile"],
+                    f"Resolved Compose evidence differs for {key}")
+            if edition == "lite" and target == "pypi":
+                version = "0.4.3.post1" if key.endswith("override") else "0.4.3"
+                require(observed["image"] == f"{service}:{version}" and observed["build"]["args"] == {"PULSE_LITE_VERSION": version},
+                        f"The image and wheel version differ for {key}")
+    boot = report["host_wheel_serve"]
+    release = json.loads((root / "inventory/r5-task-threshold-labels-verification.json").read_bytes())
+    runs = boot["runs"]
+    require(boot["wheel"] == release["wheel"] and boot["wheel_product_commit"] == release["source_commit"]
+            and report["original_stores_used"] is False and [run["run"] for run in runs] == [1, 2]
+            and all(run["exit_code"] == 0 and run["spa_http_status"] == 200 and run["sqlite_quick_check"] == "ok"
+                    and run["terms_preaccepted"] is False and run["terms_source"] is None for run in runs)
+            and all(runs[0][field] == runs[1][field] for field in
+                    ("volume_marker_sha256", "sqlite_tables", "sqlite_table_names_sha256")),
+            "The installed wheel did not reuse its isolated data directory cleanly across restarts")
+    build = report["build_script"]["results"]
+    require([result["exit_code"] for result in build] == [0, 27] and build[1]["commands"] == build[0]["commands"][:-1]
+            and build[1]["commands"][-1] == "npm|--prefix frontend run verify:frontend-dist"
+            and build[0]["commands"][-1].startswith("uv|build --wheel "),
+            "The wheel build ran after a failing frontend verification")
+    if verify_artifacts:
+        for proof in [boot["wheel"], *(run["log"] for run in runs), *(run["trace"] for run in build)]:
+            verify_file(root, proof)
+    return {"reviewed_files": len(CONTAINER_FILES), "resolved_compose_profiles": len(profiles),
+            "installed_wheel_boots": len(runs), "sqlite_tables": runs[0]["sqlite_tables"], "build_script_paths": len(build)}
 
 
 def verify_release_config(root, matrix, entries, *, verify_artifacts):
@@ -78,4 +139,5 @@ def verify_release_config(root, matrix, entries, *, verify_artifacts):
             raw = json.loads(verify_file(root, report["workflow"][f"{phase}_result"]).read_bytes())
             require(raw == report["workflow"][phase], f"Shell replay evidence differs for {phase}")
     return {"direct_runtime_requirements_retained": len(retained),
-            "reviewed_files": len(REVIEWED_FILES), **report["runtime_comparison"]}
+            "reviewed_files": len(REVIEWED_FILES), **report["runtime_comparison"],
+            "compose_isolation": verify_compose_isolation(root, matrix, entries, verify_artifacts=verify_artifacts)}

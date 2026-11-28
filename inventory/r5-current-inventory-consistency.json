@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "3b06f7b256bab86eade73ff1783ed70368b17059661ae79faaac9b73f382b13b",
+  "matrix_sha256": "a0c249d55d2810fe365b6473c39b4f24550e969ac133f8222a7c94845ac5098f",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -589,7 +589,14 @@
     },
     "additions": [
       "mini-racer"
-    ]
+    ],
+    "compose_isolation": {
+      "reviewed_files": 5,
+      "resolved_compose_profiles": 5,
+      "installed_wheel_boots": 2,
+      "sqlite_tables": 172,
+      "build_script_paths": 2
+    }
   },
   "installed_release_qualification": {
     "baseline_files": 5338,
@@ -688,7 +695,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 386,
+  "distinct_evidence_paths": 387,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

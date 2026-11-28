@@ -1757,7 +1757,7 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/verify_lite_release_config.py": (
         "verify_release_config", "M01/R07/A04/A68/A92",
-        "Check the pinned runtime lock and that a failed container smoke reaches the release workflow.",
+        "Check the pinned runtime lock, container smoke failure propagation, and Compose storage isolation.",
     ),
     "scripts/verify_lite_overlap_policy_restart.py": (
         "main", "K06/M08/A16/A68/A1-07",
