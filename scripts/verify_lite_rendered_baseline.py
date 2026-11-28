@@ -6,7 +6,7 @@ from pathlib import PurePosixPath
 
 from lite_baseline_inventory import BASELINES, git
 from verify_lite_standard_followups import require, verify_file
-from verify_lite_standard_qualification import read_json
+from verify_lite_standard_qualification import observe_junit, read_json
 
 
 REPORT = "inventory/r5-rendered-capture-coverage.json"
@@ -15,6 +15,7 @@ VISUAL_COMPARISON = "inventory/r5-installed-visual-comparison.json"
 CODE_EVIDENCE = "inventory/r5-code-evidence-verification.json"
 KG_ROUTE_COMPARISON = "inventory/r5-kg-route-comparison.json"
 DIALOG_ANALYTICS_CAPTURES = "inventory/r5-retained-dialog-analytics-captures.json"
+STANDALONE_EDITOR_CAPTURES = "inventory/r5-standalone-editor-comparison.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -199,6 +200,101 @@ def verify_dialog_analytics_captures(root, catalog, screenshots, entries, *, ver
                         f"The {edition} browser replay failed")
     return {"pairs": len(pairs), "identical_pairs": sum(pair["changed_pixels"] == 0 for pair in pairs.values()),
             "rendered_declarations": len(bound), "archived_bindings": len(report["archives"])}
+
+
+def verify_standalone_editor_captures(root, ui, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / STANDALONE_EDITOR_CAPTURES)
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
+    server = report["server"]
+    require(report["baseline"] == server["baseline"] == pinned
+            and server["original_stores_used"] is False and server["source_fixture_db_hashes_unchanged"] > 0
+            and report["lite_source_commit"] == release["source_commit"]
+            and server["editions"]["lite"]["wheels"] == [release["wheel"]],
+            "The standalone editor comparison used different source or storage")
+    share = declaration_id(ui, ("layout/ShareBoardModal.tsx", "ShareBoardModal"))
+    adapter = "frontend/src/adapters/portal/standalone.ts"
+    require(report["share"] == {"declaration": share, "adapter": adapter, "value": None}
+            and ui[share]["disposition"] == "KEEP", "The standalone Share declaration was changed")
+    for commit, has_presets in ((pinned["community"], True), (release["source_commit"], False)):
+        exports = git("show", f"{commit}:frontend/src/adapters/portal/index.ts")
+        implementation = git("show", f"{commit}:{adapter}")
+        header = git("show", f"{commit}:frontend/src/components/layout/Header.tsx")
+        app = git("show", f"{commit}:frontend/src/App.tsx")
+        require(b"standaloneAdapter as portalAdapter" in exports and b"ShareBoardModal: null" in implementation
+                and b"{portalAdapter.ShareBoardModal && (" in header
+                and b"currentBoard && portalAdapter.ShareBoardModal && (" in app
+                and (b"<PresetListModal " in header) == has_presets,
+                f"Standalone Share or Presets wiring changed at {commit}")
+
+    renderers = {
+        "guideline-editor": (("guidelines/GuidelineRevisionEditor.tsx", "GuidelineRevisionEditor"),),
+        "kanban-expanded": (("kanban/KanbanColumn.tsx", "KanbanColumn"),),
+        "presets": (("permissions/PresetListModal.tsx", "PresetListModal"),),
+        "preset-editor": (("permissions/PresetEditorModal.tsx", "PresetEditorModal"),
+                          ("permissions/PermissionFlagsEditor.tsx", "PermissionFlagsEditor")),
+    }
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    captures = report["captures"]
+    require(captures.keys() == {f"{size}-{view}" for size in sizes for view in renderers},
+            "A standalone editor capture is missing")
+    observed = {edition: {case["label"]: case for case in run["observations"]["cases"]}
+                for edition, run in report["browser"].items()}
+    linked = {share}
+    for label, capture in captures.items():
+        size, view = label.split("-", 1)
+        viewport = sizes[size]
+        declarations = [declaration_id(ui, renderer) for renderer in renderers[view]]
+        require(capture["viewport"] == viewport and capture["declarations"] == declarations,
+                f"Unexpected standalone viewport or declarations: {label}")
+        linked.update(declarations)
+        for identity in declarations:
+            bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+            require(any(binding.get("source") == "paired_standalone_editors"
+                        and binding.get("path_pointer") == f"/captures/{label}/baseline/path" for binding in bindings),
+                    f"Missing tagged standalone capture for {identity}: {label}")
+        paired = view in {"guideline-editor", "kanban-expanded"}
+        require(("lite" in capture) == paired, f"Unexpected Lite capture: {label}")
+        for edition in ("baseline", "lite") if paired else ("baseline",):
+            image = capture[edition]
+            width, height = image["size"]
+            case = observed[edition][label]
+            require(case["passed"] is True and case["viewport"] == viewport
+                    and screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
+                    f"Standalone image and browser evidence differ: {edition} {label}")
+            if view == "guideline-editor":
+                require(case["closedByKeyboard"] is True and case["standaloneShareControls"] == 0
+                        and case["canAddMetric"] == int(edition == "baseline"),
+                        f"Unexpected guideline editor controls: {edition} {label}")
+            if view == "kanban-expanded":
+                require(case["collapsedByKeyboard"] is True and case["expandedCount"] == 11
+                        and len(case["headings"]) == 11 and capture["changed_pixels"] == 0
+                        and capture["baseline"]["sha256"] == capture["lite"]["sha256"],
+                        f"The expanded Kanban column differs: {edition} {label}")
+        if view == "presets":
+            for edition in ("baseline", "lite"):
+                case = observed[edition][label]
+                require(case["passed"] is True and case["viewport"] == viewport and case["share"] == 0
+                        and case["presetControls"] == int(edition == "baseline"),
+                        f"Unexpected Share or R04 Presets menu controls: {edition} {label}")
+    require(linked == {identity for identity, row in entries.items() if STANDALONE_EDITOR_CAPTURES in row["evidence"]},
+            "Standalone editor evidence links differ from the reviewed declarations")
+    tests = report["presets"]["retained_component_tests"]
+    require(tests["passed"] == 22, "The preserved permission components need all 22 tests")
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["server_evidence"])) == server, "The standalone server record changed")
+        for edition, run in report["browser"].items():
+            lines = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+            require(lines[0] == "### Result" and json.loads(lines[1]) == run["observations"]
+                    and verify_file(root, run["exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The standalone {edition} replay changed")
+            verify_file(root, run["runner"])
+        outcomes = observe_junit(verify_file(root, tests["junit"]))
+        require(len(outcomes) == tests["passed"] and all(values == ["passed"] for values in outcomes.values())
+                and verify_file(root, tests["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                "The preserved permission component tests changed")
+    return {"captures": len(captures), "identical_kanban_pairs": len(sizes),
+            "standalone_share_controls": 0, "permission_component_tests": tests["passed"]}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

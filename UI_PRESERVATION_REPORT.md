@@ -1154,6 +1154,25 @@ returned clean browser assertions.
 [Measured comparison](inventory/r5-retained-dialog-analytics-captures.json) ·
 [Approved responsive change](inventory/r5-analytics-date-layout-verification.json).
 
+### Standalone Guideline editor, Kanban and permission presets
+
+In installed Community and Lite, the expanded Kanban column showed all
+11 fixture cards, opened and closed with Enter, and matched pixel for pixel
+at 1440 × 900 and 390 × 844. The Guideline editor loaded the same draft text
+and revision history, then closed with Enter. Community showed the custom
+metric authoring action. Lite applied the A1-13 restriction and showed a
+transient graph activation retry notice in the captures. Both installations
+recorded HTTP 503 from graph activation.
+
+Community exposed Presets and its editor at both viewports. Lite removed
+the menu entry under R04. The 22 focused tests passed for the retained
+permission components. Share was absent from both standalone menus because
+both editions use the standalone adapter. The original databases were
+untouched.
+[Tagged captures](output/playwright/r5-standalone-editor-comparison/baseline) ·
+[Lite captures](output/playwright/r5-standalone-editor-comparison/lite) ·
+[Installed comparison](inventory/r5-standalone-editor-comparison.json).
+
 The archived graph captures show the Help dialog and the Sigma node detail
 sidebar. Both are tied to the declarations that rendered them.
 [Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·

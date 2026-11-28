@@ -121,6 +121,10 @@
     "paired_retained_dialog_analytics": {
       "report": "inventory/r5-retained-dialog-analytics-captures.json",
       "commit_pointer": "/baseline/community"
+    },
+    "paired_standalone_editors": {
+      "report": "inventory/r5-standalone-editor-comparison.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -750,6 +754,30 @@
       "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
       "path_pointer": "/pairs/desktop-onboarding/baseline/path",
       "sha256_pointer": "/pairs/desktop-onboarding/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651": {
+      "source": "paired_standalone_editors",
+      "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png",
+      "path_pointer": "/captures/desktop-guideline-editor/baseline/path",
+      "sha256_pointer": "/captures/desktop-guideline-editor/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34": {
+      "source": "paired_standalone_editors",
+      "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png",
+      "path_pointer": "/captures/desktop-presets/baseline/path",
+      "sha256_pointer": "/captures/desktop-presets/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31": {
+      "source": "paired_standalone_editors",
+      "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
+      "path_pointer": "/captures/desktop-preset-editor/baseline/path",
+      "sha256_pointer": "/captures/desktop-preset-editor/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/permissions/PermissionFlagsEditor.tsx#PermissionFlagsEditor:PermissionFlagsEditor:85": {
+      "source": "paired_standalone_editors",
+      "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
+      "path_pointer": "/captures/desktop-preset-editor/baseline/path",
+      "sha256_pointer": "/captures/desktop-preset-editor/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -2511,6 +2539,20 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-tasks.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-tasks.png"
+      },
+      {
+        "view": "desktop-kanban-expanded",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png",
+        "path_pointer": "/captures/desktop-kanban-expanded/baseline/path",
+        "sha256_pointer": "/captures/desktop-kanban-expanded/baseline/sha256"
+      },
+      {
+        "view": "mobile-kanban-expanded",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png",
+        "path_pointer": "/captures/mobile-kanban-expanded/baseline/path",
+        "sha256_pointer": "/captures/mobile-kanban-expanded/baseline/sha256"
       }
     ],
     "ui_components:community:frontend/src/components/kanban/KanbanCard.tsx#KanbanCard:KanbanCard:44": [
@@ -4244,6 +4286,42 @@
         "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png",
         "path_pointer": "/pairs/mobile-onboarding/baseline/path",
         "sha256_pointer": "/pairs/mobile-onboarding/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/guidelines/GuidelineRevisionEditor.tsx#GuidelineRevisionEditor:GuidelineRevisionEditor:651": [
+      {
+        "view": "mobile-guideline-editor",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-guideline-editor.png",
+        "path_pointer": "/captures/mobile-guideline-editor/baseline/path",
+        "sha256_pointer": "/captures/mobile-guideline-editor/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/permissions/PresetListModal.tsx#PresetListModal:PresetListModal:34": [
+      {
+        "view": "mobile-presets",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-presets.png",
+        "path_pointer": "/captures/mobile-presets/baseline/path",
+        "sha256_pointer": "/captures/mobile-presets/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/permissions/PresetEditorModal.tsx#PresetEditorModal:PresetEditorModal:31": [
+      {
+        "view": "mobile-preset-editor",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png",
+        "path_pointer": "/captures/mobile-preset-editor/baseline/path",
+        "sha256_pointer": "/captures/mobile-preset-editor/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/permissions/PermissionFlagsEditor.tsx#PermissionFlagsEditor:PermissionFlagsEditor:85": [
+      {
+        "view": "mobile-preset-editor",
+        "source": "paired_standalone_editors",
+        "path": "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png",
+        "path_pointer": "/captures/mobile-preset-editor/baseline/path",
+        "sha256_pointer": "/captures/mobile-preset-editor/baseline/sha256"
       }
     ]
   }

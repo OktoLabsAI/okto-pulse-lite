@@ -116,6 +116,7 @@ from verify_lite_rendered_baseline import (
     verify_dialog_analytics_captures,
     verify_kg_route_comparison,
     verify_rendered_baseline,
+    verify_standalone_editor_captures,
 )
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
 from verify_lite_a16_gate_coverage import (
@@ -3438,6 +3439,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     )
     rendered_baseline["dialogs_and_analytics"] = verify_dialog_analytics_captures(
         root, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
+    )
+    rendered_baseline["standalone_editors"] = verify_standalone_editor_captures(
+        root, ui, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     same_ids("Preservation coverage index", matrix, entries)
     dispositions = Counter()

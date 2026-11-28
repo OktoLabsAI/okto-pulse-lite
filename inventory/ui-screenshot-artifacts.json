@@ -1231,6 +1231,22 @@
       "output/playwright/r5-retained-dialog-analytics/lite/mobile-flow-health.png",
       "output/playwright/r5-retained-dialog-analytics/lite/mobile-kg-effectiveness.png",
       "output/playwright/r5-retained-dialog-analytics/lite/mobile-onboarding.png"
+    ],
+    "output/playwright/r5-standalone-editor-comparison/baseline": [
+      "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/mobile-guideline-editor.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png",
+      "output/playwright/r5-standalone-editor-comparison/baseline/mobile-presets.png"
+    ],
+    "output/playwright/r5-standalone-editor-comparison/lite": [
+      "output/playwright/r5-standalone-editor-comparison/lite/desktop-guideline-editor.png",
+      "output/playwright/r5-standalone-editor-comparison/lite/desktop-kanban-expanded.png",
+      "output/playwright/r5-standalone-editor-comparison/lite/mobile-guideline-editor.png",
+      "output/playwright/r5-standalone-editor-comparison/lite/mobile-kanban-expanded.png"
     ]
   },
   "screenshots": {
@@ -5826,6 +5842,66 @@
     },
     "output/playwright/r5-retained-dialog-analytics/lite/mobile-onboarding.png": {
       "sha256": "f7eed194853c246e008f48660ebfbaebfb665f655c6c032ea78b90c55e154f16",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/desktop-guideline-editor.png": {
+      "sha256": "11b67f8f81db4001bd2af5464b3678e22fd27158a102b85ebc01d0e0929fdc93",
+      "width": 1280,
+      "height": 846
+    },
+    "output/playwright/r5-standalone-editor-comparison/lite/desktop-guideline-editor.png": {
+      "sha256": "6a49768861d3e8bbd484472f59d57e6bcc62a112dd5fc1e9ee684bcc79784e66",
+      "width": 1280,
+      "height": 846
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/desktop-kanban-expanded.png": {
+      "sha256": "d3dd0efcb11a31d7cdc43d8e46dfc7afe043b5d7256124744258e79583797a34",
+      "width": 256,
+      "height": 610
+    },
+    "output/playwright/r5-standalone-editor-comparison/lite/desktop-kanban-expanded.png": {
+      "sha256": "d3dd0efcb11a31d7cdc43d8e46dfc7afe043b5d7256124744258e79583797a34",
+      "width": 256,
+      "height": 610
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/desktop-presets.png": {
+      "sha256": "c03169ca4e80291c2cc81dace239e975803ed0e60bcf816f7881b205beb1db30",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/desktop-preset-editor.png": {
+      "sha256": "9bb1265b6929278d108504eda3339cadccb37d927b3de520805c2708e81cb138",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/mobile-guideline-editor.png": {
+      "sha256": "82dcaac8298ce84e7a6d9650d178c3071e9fc0c358e51990a3aa12a3079cecc4",
+      "width": 358,
+      "height": 794
+    },
+    "output/playwright/r5-standalone-editor-comparison/lite/mobile-guideline-editor.png": {
+      "sha256": "3045739a1079fab039ec9c4b6d259455372e3e9b51526531d9646c20258959b3",
+      "width": 358,
+      "height": 794
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/mobile-kanban-expanded.png": {
+      "sha256": "12e41dde2016f646467ef59afbc1f9b026f3f14c9802829a68f6f88fd281fc95",
+      "width": 256,
+      "height": 458
+    },
+    "output/playwright/r5-standalone-editor-comparison/lite/mobile-kanban-expanded.png": {
+      "sha256": "12e41dde2016f646467ef59afbc1f9b026f3f14c9802829a68f6f88fd281fc95",
+      "width": 256,
+      "height": 458
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/mobile-presets.png": {
+      "sha256": "8c754e9db5df8958af1224872de2418b05f3aa61a64d477cb6641c88cf21721f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-standalone-editor-comparison/baseline/mobile-preset-editor.png": {
+      "sha256": "c46830983b50599126b2442b08d405becb649dc9ddd95bec916ba7046adae8d2",
       "width": 390,
       "height": 844
     }

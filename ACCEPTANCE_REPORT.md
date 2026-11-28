@@ -12,6 +12,13 @@ initial requirements and the 24 cases from the
 [R5-A1 addendum](PULSE_LITE_R5_ADENDA_PRESERVACAO_FUNCIONAL.md).
 Each checkpoint identifies the tested behavior and build.
 
+The tagged and Lite expanded Kanban columns matched pixel for pixel in
+desktop and mobile runs. The paired Guideline editor captures verify
+draft text and keyboard dismissal. Tagged Presets captures document the
+R04 menu change. The standalone adapter left Share out of both menus.
+The census now binds 118 reviewed UI declarations to 340 tagged captures.
+[Standalone editor and menu evidence](inventory/r5-standalone-editor-comparison.json).
+
 The gate matrix records separate closeout contracts for active architecture
 findings and unresolved propagation. The five selected Core tests passed
 against the R5 source and the installed release wheel. They cover continued
