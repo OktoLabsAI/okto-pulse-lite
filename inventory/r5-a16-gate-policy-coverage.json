@@ -1099,6 +1099,7 @@
       "existing_evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-receipt-content-paired-restart.json",
         "inventory/r5-operational-gate-verification.json"
       ]
     }

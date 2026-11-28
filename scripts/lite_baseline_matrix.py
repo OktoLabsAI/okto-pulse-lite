@@ -20,6 +20,7 @@ from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    RECEIPT_CONTENT_PAIRED_EVIDENCE,
     REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_MODES, REFINEMENT_RECEIPT_POLICY,
     CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_DISPOSITION_POLICY, SPEC_MISSING_LINK_POLICY,
     SourceDeclarations,
@@ -5466,6 +5467,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
     for row in rows:
         if row["id"] == "board_setting:require_full_context_for_critical_actions":
             row["test_evidence"] += f"; {CRITICAL_CONTEXT_POLICY_RESTART_EVIDENCE}"
+        if row["id"] == "board_setting:code_traceability.receipt_content":
+            row["test_evidence"] += f"; {RECEIPT_CONTENT_PAIRED_EVIDENCE}"
         if row["id"] == "gate_contract:spec_validation":
             row.update(disposition="MODIFY", authority="M03/M04/M08/R01/K06/A16",
                        resulting_rule="Allow assessment during Review. Require current technical validation before execution where configured. Identify the Board policy when technical validation is disabled.")

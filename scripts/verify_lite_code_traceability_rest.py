@@ -4,6 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 
+from lite_operational_gate_inventory import RECEIPT_CONTENT_PAIRED_EVIDENCE
 from verify_lite_rest_regressions import CONTRACT_REPORTS, contract_only_operations_at
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import observe_junit
@@ -48,6 +49,89 @@ REST_WITNESSES = {
 PERSISTED = ("projection.final", "receipts.final", "fixture.evidence.final", "fixture.receipt.final", "target.get")
 AUTHORITY = "M02/M14/A1-01/A1-02"
 EXECUTION = f"POST:{BOARD}/cards/{{card_id}}/implementation-targets/{{target_id}}/execution-receipts"
+RECEIPT_CONTENT_GATES = {
+    "board_setting:code_traceability.receipt_content",
+    "gate_contract:code_evidence_receipt_content",
+}
+RECEIPT_CONTENT_ROUTES = {
+    f"api_routes:community:{operation}" for operation in (
+        f"GET:{BOARD}/code-evidence",
+        f"GET:{BOARD}/code-evidence/{{evidence_id}}",
+        f"POST:{BOARD}/code-evidence",
+        f"POST:{BOARD}/code-evidence/{{evidence_id}}/supersede",
+    )
+}
+
+
+def verify_receipt_content_restart(root, gates, entries, *, verify_artifacts):
+    evidence = RECEIPT_CONTENT_PAIRED_EVIDENCE
+    report = json.loads((root / evidence).read_bytes())
+    prior = json.loads((root / EVIDENCE).read_bytes())
+    lite = json.loads((root / "inventory/r5-scope-progress-pagination-keyboard.json").read_bytes())
+    require(report["tags"] == prior["tags"] and report["lite_source_commit"] == lite["source_commit"],
+            "The paired receipt policy replay used different source revisions")
+    require(set(report["editions"]) == {"baseline", "lite"}
+            and set(report["coverage_bindings"]) == RECEIPT_CONTENT_GATES | RECEIPT_CONTENT_ROUTES
+            and {identity for identity, row in entries.items() if evidence in row["evidence"]}
+            == RECEIPT_CONTENT_GATES | RECEIPT_CONTENT_ROUTES,
+            "The receipt policy replay has incomplete or unrelated inventory links")
+    require(all(evidence in gates[identity]["test_evidence"].split("; ") for identity in RECEIPT_CONTENT_GATES),
+            "The paired receipt policy outcome is missing from the gate matrix")
+
+    modes = {"edited": "safe_excerpt", "control": "safe_excerpt"}
+    for edition, run in report["editions"].items():
+        tagged = edition == "baseline"
+        denied, created, superseded = ("error", "success", "success") if tagged else (409, 201, 200)
+        denial = {"wire_outcome": denied, "code": "code_evidence_submission_failed",
+                  "reason": "excerpt_forbidden_by_receipt_content"}
+        expected = {
+            "initial": {"modes": modes, "excerpt_admission": dict.fromkeys(modes, created),
+                        "saved_mode": "metadata_only"},
+            "restricted_after_restart": {
+                "modes": {**modes, "edited": "metadata_only"},
+                "refused": dict.fromkeys(("same_request", "fresh_request", "supersede"), denial),
+                "metadata_admission": created, "metadata_reused_receipt": True,
+                "historical_excerpt_unchanged": True, "control_excerpt_admission": created, "saved_mode": "safe_excerpt",
+            },
+            "restored_after_restart": {
+                "modes": modes, "same_request_admission": created, "same_request_replayed_original": True,
+                "fresh_request_admission": created, "supersede_with_same_receipt": denied,
+                "retained_supersede_reason": "new_receipt_required_for_supersession",
+                "supersede_with_new_receipt": superseded, "historical_excerpt_preserved": True,
+                "historical_status": "superseded", "replacement_link_persisted": True,
+                "metadata_unchanged": True, "edited_evidence_records": 4,
+            },
+        }
+        replay = run["result"]
+        wanted_wheels = list(prior["tagged_wheels"].values()) if tagged else [lite["wheel"]]
+        require(replay["edition"] == edition and replay["wheels"] == wanted_wheels
+                and replay["receipt_transport"] == ("native_mcp" if tagged else "native_rest")
+                and replay["evidence_transport"] == ("native_mcp_writes_rest_reads" if tagged else "native_rest")
+                and replay["server_processes"] == 3
+                and len(run["server_logs"]) == len(set(run["process_ids"])) == len(run["process_ids"]) == 3
+                and replay["original_stores_used"] is False and replay["byte_verified_python_members"] > 0,
+                f"Unexpected installed receipt fixture for {edition}")
+        require(replay["observations"] == expected, f"Receipt restart outcome differs for {edition}")
+        if verify_artifacts:
+            require(json.loads(verify_file(root, run["observations"]).read_bytes()) == replay,
+                    f"Receipt policy runtime observations changed for {edition}")
+            require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"Receipt policy replay returned an error for {edition}")
+            verify_file(root, run["log"])
+            for log in run["server_logs"]:
+                verify_file(root, log)
+    if verify_artifacts:
+        for runner in report["runners"]:
+            verify_file(root, runner)
+        for witness in report["earlier_observations"].values():
+            verify_file(root, witness)
+        regression = report["source_regression"]
+        observed = observe_junit(verify_file(root, regression["junit"]))
+        require(observed == {("tests.test_code_traceability_rest", "test_saved_board_receipt_content_controls_real_evidence_writes"): ["passed"]},
+                "The receipt policy source regression did not pass")
+        verify_file(root, regression["log"])
+    return {"editions": len(report["editions"]), "processes": 6, "policy_refusals_after_restart": 6,
+            "same_receipt_supersession_refusals": 2, "admitted_after_restoring": 6, "matched_history": True}
 
 
 def edition_observation(initial, restarted, *, lite):

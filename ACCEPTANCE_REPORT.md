@@ -8940,3 +8940,20 @@ detail binding points to the sidebar renderer. The catalog now links
 332 tagged images to 114 declarations. A02 remains partial for the
 remaining modal and editor evidence.
 [Paired measurements and browser evidence](inventory/r5-retained-dialog-analytics-captures.json).
+
+### Code Evidence receipt policy restored after restart
+
+Three installed processes per edition exercised the same Board policy.
+The tagged edition used native MCP for authoring and REST for readback.
+Lite used its native REST operations. After persisting `metadata_only`,
+both rejected an excerpt replay, a fresh excerpt, and a supersession
+containing an excerpt. Both accepted a metadata-only submission on the
+original receipt and kept the earlier excerpt readable. The control Board
+continued accepting excerpts.
+
+After restoring `safe_excerpt` and restarting, both replayed the original
+request and accepted the fresh excerpt. Supersession still required a
+new receipt for the same source. It then recorded the predecessor link
+and preserved its excerpt and the metadata-only record. The focused
+source regression passed. A16 remains partial across the wider gate set.
+[Paired restart and history evidence](inventory/r5-receipt-content-paired-restart.json).

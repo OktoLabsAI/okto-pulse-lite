@@ -876,7 +876,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-receipt-content-paired-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-evidence/{evidence_id}": {
@@ -884,7 +885,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-receipt-content-paired-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/code-investigation-receipts": {
@@ -2797,7 +2799,8 @@
         "inventory/r5-code-traceability-field-parity.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-refinement-receipt-policy-restart.json",
-        "inventory/r5-refinement-receipt-mode-restart.json"
+        "inventory/r5-refinement-receipt-mode-restart.json",
+        "inventory/r5-receipt-content-paired-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/revoke": {
@@ -2814,7 +2817,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-receipt-content-paired-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigation-receipts/{receipt_id}/revoke": {
@@ -11977,7 +11981,8 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-refinement-receipt-mode-restart.json"
+        "inventory/r5-refinement-receipt-mode-restart.json",
+        "inventory/r5-receipt-content-paired-restart.json"
       ]
     },
     "board_setting:code_traceability.target_resolution": {
@@ -213711,7 +213716,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-receipt-content-paired-restart.json"
       ]
     }
   }

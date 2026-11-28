@@ -165,6 +165,14 @@
       "installed_test_passes": 111,
       "remaining_contract_only_operations": 1
     },
+    "receipt_content_paired_restart": {
+      "editions": 2,
+      "processes": 6,
+      "policy_refusals_after_restart": 6,
+      "same_receipt_supersession_refusals": 2,
+      "admitted_after_restoring": 6,
+      "matched_history": true
+    },
     "target_execution_credential_replay": {
       "stock_rest_denials_per_edition": 6,
       "tagged_mcp_persisted_receipts": 1,
@@ -1041,7 +1049,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 424,
+  "distinct_evidence_paths": 425,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

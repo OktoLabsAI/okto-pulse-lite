@@ -86,7 +86,7 @@ from verify_lite_exploration_rest_replay import verify_exploration_replay
 from verify_lite_stage_validation_replay import verify_stage_validation_replay
 from verify_lite_planning_authoring_replay import verify_planning_authoring_replay
 from verify_lite_code_traceability_rest import (
-    verify_code_traceability_rest, verify_target_execution_credential_replay,
+    verify_code_traceability_rest, verify_receipt_content_restart, verify_target_execution_credential_replay,
 )
 from verify_lite_cognitive_rest import verify_cognitive_inventory_replay, verify_cognitive_rest
 from verify_lite_added_rest_replay import verify_lite_added_rest_replay
@@ -3560,6 +3560,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     code_traceability_rest_replay = verify_code_traceability_rest(
         root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
     )
+    receipt_content_restart = verify_receipt_content_restart(root, gates, entries, verify_artifacts=verify_replay_artifacts)
     target_execution_credential_replay = verify_target_execution_credential_replay(
         root, routes, matrix, verify_artifacts=verify_replay_artifacts,
     )
@@ -3653,6 +3654,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "stage_validation_rest_replay": stage_validation_rest_replay,
             "planning_authoring_rest_replay": planning_authoring_rest_replay,
             "code_traceability_rest_replay": code_traceability_rest_replay,
+            "receipt_content_paired_restart": receipt_content_restart,
             "target_execution_credential_replay": target_execution_credential_replay,
             "target_receipt_rest": target_receipt_rest,
             "cognitive_rest_replay": cognitive_rest_replay,
