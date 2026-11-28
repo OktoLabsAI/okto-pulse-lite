@@ -71865,7 +71865,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-bug-learning-board-restart-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:bug_regression": {
@@ -71874,7 +71875,8 @@
         "inventory/r5-bug-regression-severity-verification.json",
         "inventory/r5-bug-regression-settings-ui-verification.json",
         "inventory/r5-a16-gate-policy-coverage.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:code_traceability_card_execution": {
@@ -71884,7 +71886,8 @@
         "upstream/core/tests/test_code_traceability_gate.py",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-execution-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:code_traceability_card_target": {
@@ -71893,7 +71896,8 @@
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-target-receipt-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:code_traceability_refinement_evidence": {
@@ -71901,7 +71905,8 @@
       "evidence": [
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:code_traceability_spec_evidence_disposition": {
@@ -71912,7 +71917,8 @@
         "tests/test_spec_validation_lifecycle_gate.py",
         "inventory/r5-code-evidence-skip-restart-verification.json",
         "inventory/r5-code-evidence-remediation-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:cognitive_readiness": {
@@ -71922,7 +71928,8 @@
         "inventory/r5-cognitive-readiness-rollout-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
         "inventory/r5-card-cognitive-readiness-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:critical_context": {
@@ -71932,7 +71939,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-critical-context-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:delivery_evidence": {
@@ -71946,7 +71954,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-test-card-coverage-policy-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:guideline_semantic_transition": {
@@ -71956,7 +71965,8 @@
         "inventory/r5-guideline-binding-policy-verification.json",
         "inventory/r5-guideline-review-admission-verification.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:human_control_required": {
@@ -71964,7 +71974,8 @@
       "evidence": [
         "inventory/r5-native-gate-outcomes-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:ideation_ambiguity": {
@@ -71975,7 +71986,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-public-ambiguity-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:impact_evidence": {
@@ -71984,7 +71996,8 @@
         "inventory/r5-impact-evidence-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:missing_link_gate": {
@@ -71998,7 +72011,8 @@
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-spec-missing-link-policy-restart.json",
         "inventory/r5-card-missing-link-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:mockup_design_system": {
@@ -72008,7 +72022,8 @@
         "inventory/r5-design-system-gate-restart-parity.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:refinement_ambiguity": {
@@ -72019,7 +72034,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-public-ambiguity-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:resource_gate": {
@@ -72030,7 +72046,8 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:sdlc_cancellation_reason": {
@@ -72187,7 +72204,8 @@
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_dependencies": {
@@ -72196,7 +72214,8 @@
         "inventory/r5-spec-dependency-rest.json",
         "inventory/r5-installed-spec-dependency-gate-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_acceptance_coverage": {
@@ -72341,7 +72360,8 @@
         "inventory/r5-legacy-qualitative-threshold-verification.json",
         "inventory/r5-compact-board-settings-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_validation": {
@@ -72361,7 +72381,8 @@
         "inventory/r5-native-spec-validation-policy-verification.json",
         "inventory/r5-spec-validation-race-and-replay-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:state_transition": {
@@ -72372,7 +72393,8 @@
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:task_validation_thresholds": {
@@ -72384,7 +72406,8 @@
         "inventory/r5-public-gate-metadata-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:test_card_completion": {
@@ -72393,7 +72416,8 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-test-card-coverage-policy-verification.json",
         "inventory/r5-native-gate-bindings-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:test_card_scenario_limit": {
@@ -72402,7 +72426,8 @@
         "inventory/r5-scenario-limit-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:test_scenario_evidence": {
@@ -72411,7 +72436,8 @@
         "inventory/r5-board-scenario-evidence-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "mcp_resource:community:okto-pulse://reference/card_types": {
@@ -84005,7 +84031,8 @@
     "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:community:tests/test_delivery_inline_execution.py#test_rest_inline_and_mcp_replay_use_origin_composition": {
@@ -106574,7 +106601,8 @@
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_refinement_scope_metadata_is_not_projected_on_ideation": {
@@ -106767,7 +106795,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_rest_and_mcp_wrong_board_errors_are_equivalent_and_non_mutating": {
@@ -107603,13 +107632,15 @@
     "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_applies_deep_regression_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_blocks_missing_linked_test_task_id": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_card_cognitive_preview_uses_canonical_gate_without_graph_health": {
@@ -107807,7 +107838,8 @@
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_ambiguity_error_precedes_resource_gate": {
@@ -107873,7 +107905,8 @@
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_missing_receipt_stops_before_later_gates_and_mutation": {
@@ -109553,7 +109586,8 @@
     "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_update_with_externalized_diagram_refs_rehydrates_for_critique": {
@@ -110581,7 +110615,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-lite-critical-context-denial-verification.json"
+        "inventory/r5-lite-critical-context-denial-verification.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_resolves_full_context_and_returns_safe_fingerprint": {
@@ -111922,7 +111957,8 @@
     "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_bug_learning_policy.py#test_template_lifecycle_cannot_weaken_human_capture_policy": {
@@ -115076,7 +115112,8 @@
     "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_checklist.py#test_apply_accepts_valid_native_result": {
@@ -115136,7 +115173,8 @@
     "test_baseline:core:tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_checklist.py#test_imported_manual_reference_is_rejected": {
@@ -116040,13 +116078,15 @@
     "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_gate.py#test_card_gate_checks_current_resolution_overlap_and_advisory_mode": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_gate.py#test_card_traceability_phase_rejects_started_destination_but_reads_legacy_source": {
@@ -116082,7 +116122,8 @@
     "test_baseline:core:tests/test_code_traceability_gate.py#test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_gate.py#test_spec_code_evidence_coverage_is_deterministic_and_skippable": {
@@ -116106,7 +116147,8 @@
     "test_baseline:core:tests/test_code_traceability_gate.py#test_spec_inheritance_includes_prior_active_evidence_from_snapshot": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_code_traceability_gate.py#test_traceability_report_summary_is_core_owned_and_deduplicated": {
@@ -120037,7 +120079,8 @@
     "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_done_checks_readiness_then_rechecks_under_write_fence": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_existing_skip_flags_do_not_bypass_delivery": {
@@ -124321,7 +124364,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-bug-regression-severity-verification.json",
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_cancellation_does_not_start_execution": {
@@ -126499,13 +126543,15 @@
     "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_with_zero_eligibility_routes_path_b": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_gate_remediation_provenance.py#test_operational_flow_fails_closed_for_partially_unresolved_linkage": {
@@ -128421,7 +128467,8 @@
     "test_baseline:core:tests/test_impact_evidence_enforcement.py#test_require_rejects_empty_sections_block": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_impact_evidence_enforcement.py#test_require_rejects_missing_block": {
@@ -148487,7 +148534,8 @@
     "test_baseline:core:tests/test_missing_link_gate_contract.py#test_incomplete_source_is_unavailable_not_zero_findings": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_missing_link_gate_contract.py#test_invalid_policy_does_not_become_an_implicit_waiver": {
@@ -148595,7 +148643,8 @@
     "test_baseline:core:tests/test_mockup_design_system_gate.py#test_rest_create_screen_mockup_gates_blocking_and_valid": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_mockup_design_system_gate.py#test_screen_mockups_writer_census_all_gated": {
@@ -149037,7 +149086,8 @@
     "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_path_b_e2e.py#test_agent_facing_lifecycle_reaches_path_b_ready_and_gate_allows": {
@@ -150262,13 +150312,15 @@
     "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_cognitive_verdict_survives_coexisting_projection_debt": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_task_advisory_does_not_hide_a_real_expired_obligation": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_projection_intent_collection.py#test_distinct_namespaces_are_preserved_in_order": {
@@ -157584,7 +157636,8 @@
     "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_direct_returns_gate_envelope": {
@@ -157596,7 +157649,8 @@
     "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_submit_spec_evaluation_success_envelope_is_append_only": {
@@ -157992,7 +158046,8 @@
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
         "inventory/r5-retained-pytest-execution.json",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_ambiguity_rest_endpoint_is_human_authorized": {
@@ -158015,7 +158070,8 @@
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
         "inventory/r5-retained-pytest-execution.json",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_r5_imp4_human_only_remediation_text.py#test_ambiguity_gate_over_threshold_remediation_is_human_only": {
@@ -160145,7 +160201,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_resource_gate_service.py#test_effective_resource_marks_direct_card_snapshots_read_only": {
@@ -160194,7 +160251,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
-        "inventory/r5-retained-pytest-execution.json"
+        "inventory/r5-retained-pytest-execution.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_clear_na_reveals_missing_state": {
@@ -160273,7 +160331,8 @@
       "evidence": [
         "inventory/r5-core-historical-failure-retest.json",
         "inventory/r5-retained-pytest-execution.json",
-        "inventory/r5-current-historical-failure-replay.json"
+        "inventory/r5-current-historical-failure-replay.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_resource_lineage_service.py#test_direct_resource_has_no_invented_source_revision": {
@@ -162507,7 +162566,8 @@
     "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_threshold_failure_blocks_but_exact_current_waiver_unblocks": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_skb_b04_guideline_lifecycle.py#test_binding_create_and_exact_snapshot_noop": {
@@ -164656,7 +164716,8 @@
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_error_retryability_and_mcp_inventory_are_closed": {
@@ -164830,7 +164891,8 @@
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_spec_dependencies_core.py#test_visible_cross_board_target_uses_explicit_conflict": {
@@ -164968,7 +165030,8 @@
     "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_current_rejection_is_not_superseded_by_later_approval": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_currentness_uses_server_edition": {
@@ -164980,7 +165043,8 @@
     "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_decomposition_uses_only_current_approvals_and_preserves_native_average": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_disabled_decomposition_is_not_a_manufactured_approval": {
@@ -166850,7 +166914,8 @@
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_card_and_board_activity_redact_task_validation_details": {
@@ -167270,7 +167335,8 @@
     "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_task_validation_policy.py#test_removed_policy_input_is_rejected_including_null": {
@@ -167965,7 +168031,8 @@
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_update_spec_rejects_board_wide_test_scenario_identity_conflict": {
@@ -191902,7 +191969,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-code-attestor-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:architecture_findings_closeout": {
@@ -191910,7 +191978,8 @@
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-closeout-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:architecture_propagation_closeout": {
@@ -191918,7 +191987,8 @@
       "evidence": [
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-closeout-gate-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "domain:community:src/okto_pulse/community/adapters/global_discovery_recovery_worker.py#RecoveryDispatchStage": {

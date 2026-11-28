@@ -8185,3 +8185,17 @@ comparison of 5,338 pinned files. Its 30 missing paths all have reviews
 for regenerated frontend chunks within the 167 verified file reviews.
 A04 and A92 still require the remaining behavioral evidence.
 [CI file audit](scripts/verify_lite_file_delta.py).
+
+### Exact gate test results on the current source
+
+The direct test declarations cited by 29 of the 61 gate contracts resolve
+to 41 Pytest selectors. The source replay at `6926e273` passed 69 Core
+cases and one Community case, including the collected parameter variants.
+The replay ran each suite with separate temporary database and graph
+paths. The coverage index binds the exact selectors, their tested Git
+blobs and the two terminal JUnit reports to the applicable gate rows.
+
+The other 32 rows have module-level references or separately linked
+evidence. This replay measures source tests. The broader behavioral
+coverage in A02 and A03 and the Board policy verification in A16 remain
+partial. [Gate test results](inventory/r5-gate-test-execution.json).

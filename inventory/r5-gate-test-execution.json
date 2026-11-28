@@ -1,0 +1,524 @@
+{
+  "scope": "Terminal pytest replay of the exact test declarations referenced by Gate Matrix source anchors, on the recorded Lite source. Unlinked contracts may have separate service and installed-runtime evidence.",
+  "source_commit": "6926e273b0bab438b48e8f574e589b1ce0dfeb34",
+  "selection": {
+    "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/selection.json",
+    "sha256": "46498f0bac21e748607d15eecb33b4963363ca65a602d30dbadd829e4fa2aeb0"
+  },
+  "runs": {
+    "core": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/core/junit.xml",
+        "sha256": "bfeb04fba0cd7cc6a985970273749745feea73d5a7954a6f4994e07ea46e9255"
+      },
+      "exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/core/exit.txt",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    },
+    "community": {
+      "junit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/community/junit.xml",
+        "sha256": "6e2541f0255d568d97ce2516859bb7a3b81f47137a8c8fae8162eaab0c627438"
+      },
+      "exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/community/exit.txt",
+        "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      }
+    }
+  },
+  "contracts": {
+    "gate_contract:spec_validation": [
+      "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service"
+    ],
+    "gate_contract:spec_checklist": [
+      "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate",
+      "test_baseline:core:tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks"
+    ],
+    "gate_contract:spec_qualitative_evaluation": [
+      "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_current_rejection_is_not_superseded_by_later_approval",
+      "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_decomposition_uses_only_current_approvals_and_preserves_native_average"
+    ],
+    "gate_contract:test_card_completion": [
+      "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+    ],
+    "gate_contract:resource_gate": [
+      "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_blocks_done_transition_until_resources_provided_or_na",
+      "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks"
+    ],
+    "gate_contract:cognitive_readiness": [
+      "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_cognitive_verdict_survives_coexisting_projection_debt",
+      "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_task_advisory_does_not_hide_a_real_expired_obligation"
+    ],
+    "gate_contract:state_transition": [
+      "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority"
+    ],
+    "gate_contract:spec_dependencies": [
+      "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed",
+      "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate"
+    ],
+    "gate_contract:human_control_required": [
+      "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_ambiguity_human_apply_and_remove_are_audited",
+      "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_mcp_skip_surfaces_still_refuse_after_imp1"
+    ],
+    "gate_contract:bug_regression": [
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_applies_deep_regression_gate",
+      "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_blocks_missing_linked_test_task_id",
+      "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold",
+      "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count",
+      "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_with_zero_eligibility_routes_path_b",
+      "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass",
+      "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence"
+    ],
+    "gate_contract:spec_planning_acceptance_coverage": [],
+    "gate_contract:spec_planning_test_card_coverage": [],
+    "gate_contract:spec_planning_business_coverage": [],
+    "gate_contract:spec_planning_technical_coverage": [],
+    "gate_contract:spec_planning_contract_coverage": [],
+    "gate_contract:spec_planning_integration_coverage": [],
+    "gate_contract:spec_planning_observability_coverage": [],
+    "gate_contract:spec_planning_task_requirement_links": [],
+    "gate_contract:spec_planning_decision_verification": [],
+    "gate_contract:spec_planning_code_evidence": [],
+    "gate_contract:spec_planning_requirement_lint": [],
+    "gate_contract:spec_planning_policy_compliance": [],
+    "gate_contract:spec_planning_architecture": [],
+    "gate_contract:spec_planning_resource_coverage": [],
+    "gate_contract:code_traceability_refinement_evidence": [
+      "test_baseline:core:tests/test_code_traceability_gate.py#test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt"
+    ],
+    "gate_contract:code_traceability_spec_evidence_disposition": [
+      "test_baseline:core:tests/test_code_traceability_gate.py#test_spec_inheritance_includes_prior_active_evidence_from_snapshot"
+    ],
+    "gate_contract:code_traceability_card_target": [
+      "test_baseline:core:tests/test_code_traceability_gate.py#test_card_gate_checks_current_resolution_overlap_and_advisory_mode"
+    ],
+    "gate_contract:code_traceability_card_execution": [
+      "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt"
+    ],
+    "gate_contract:ideation_ambiguity": [
+      "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error"
+    ],
+    "gate_contract:refinement_ambiguity": [
+      "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+    ],
+    "gate_contract:missing_link_gate": [
+      "test_baseline:core:tests/test_missing_link_gate_contract.py#test_incomplete_source_is_unavailable_not_zero_findings"
+    ],
+    "gate_contract:impact_evidence": [
+      "test_baseline:core:tests/test_impact_evidence_enforcement.py#test_require_rejects_empty_sections_block"
+    ],
+    "gate_contract:critical_context": [
+      "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_fails_closed_when_no_resolver_is_registered"
+    ],
+    "gate_contract:mockup_design_system": [
+      "test_baseline:core:tests/test_mockup_design_system_gate.py#test_rest_create_screen_mockup_gates_blocking_and_valid"
+    ],
+    "gate_contract:delivery_evidence": [
+      "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_done_checks_readiness_then_rechecks_under_write_fence"
+    ],
+    "gate_contract:task_validation_thresholds": [
+      "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board"
+    ],
+    "gate_contract:test_scenario_evidence": [
+      "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate"
+    ],
+    "gate_contract:test_card_scenario_limit": [
+      "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"
+    ],
+    "gate_contract:sdlc_cancellation_reason": [],
+    "gate_contract:sdlc_completion": [],
+    "gate_contract:sdlc_completion_rejection": [],
+    "gate_contract:sdlc_coverage_and_tasks": [],
+    "gate_contract:sdlc_execution_readiness": [],
+    "gate_contract:sdlc_ideation_done": [],
+    "gate_contract:sdlc_legacy_migration_return": [],
+    "gate_contract:sdlc_refinement_done": [],
+    "gate_contract:sdlc_refinement_scope": [],
+    "gate_contract:sdlc_reopen": [],
+    "gate_contract:sdlc_resume": [],
+    "gate_contract:sdlc_rework_handoff": [],
+    "gate_contract:sdlc_spec_evaluation": [],
+    "gate_contract:sdlc_spec_validation": [],
+    "gate_contract:sdlc_task_validation": [],
+    "gate_contract:sdlc_test_rework": [],
+    "gate_contract:sdlc_test_scenario_progression": [],
+    "gate_contract:sdlc_unlock_content": [],
+    "gate_contract:bug_learning_closeout": [
+      "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing"
+    ],
+    "gate_contract:guideline_semantic_transition": [
+      "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_threshold_failure_blocks_but_exact_current_waiver_unblocks"
+    ],
+    "gate_contract:code_attestor_admission": [
+      "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist"
+    ],
+    "gate_contract:architecture_findings_closeout": [
+      "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases"
+    ],
+    "gate_contract:architecture_propagation_closeout": [
+      "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings"
+    ]
+  },
+  "bindings": {
+    "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist": {
+      "edition": "community",
+      "selector": "tests/test_delivery_inline_execution.py::test_replay_rechecks_current_attestor_allowlist",
+      "test_git_blob": "9d2e7b67204b724e2f6835bd61a1ca107257b54f"
+    },
+    "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_af23_allowed_transitions.py::test_read_model_projects_the_same_runtime_transition_authority",
+      "test_git_blob": "a790d4f5c5d8d8c18daab3ace1c83e4e276381a4"
+    },
+    "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_af24_rest_mcp_parity.py::test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating",
+      "test_git_blob": "4803509738dfb6b9f869f10f601df32b463b250f"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_applies_deep_regression_gate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_bug_execution_preview_applies_deep_regression_gate",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_blocks_missing_linked_test_task_id": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_allowed_transitions_mutation_parity_regressions.py::test_bug_execution_preview_blocks_missing_linked_test_task_id",
+      "test_git_blob": "9ea770684df1bb6052cf9f5db59b740715eee41a"
+    },
+    "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_above_threshold_blocks_with_score_and_max_in_error",
+      "test_git_blob": "569303136a2263802b7927432e2ecfcf43234bae"
+    },
+    "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_ambiguity_gate_enforcement.py::test_refinement_done_runs_ambiguity_resource_cognitive_in_order",
+      "test_git_blob": "569303136a2263802b7927432e2ecfcf43234bae"
+    },
+    "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_architecture_finding_gate_fixes.py::test_spec_done_architecture_findings_gate_blocks_and_releases",
+      "test_git_blob": "3bf487757f1fa83eeb5ad70d5286cbd32e8ac498"
+    },
+    "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_fails_closed_when_no_resolver_is_registered": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_board_governance_critical_context_guard.py::test_enabled_guard_fails_closed_when_no_resolver_is_registered",
+      "test_git_blob": "96305ef55d030cf623289d50ea3038af0ce10585"
+    },
+    "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_bug_learning_policy.py::test_preview_keeps_required_learning_as_request_input_without_writing",
+      "test_git_blob": "480e80fc1ef80fc341db8bcafe533731a077e721"
+    },
+    "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_checklist.py::test_allowed_transition_preview_uses_the_same_blocking_predicate",
+      "test_git_blob": "edc8fa733787d056aacb0e60dfc61462336b3d4c"
+    },
+    "test_baseline:core:tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_checklist.py::test_gate_modes_are_explicit_and_native_failure_blocks",
+      "test_git_blob": "edc8fa733787d056aacb0e60dfc61462336b3d4c"
+    },
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_code_traceability_gate.py::test_card_execution_requires_current_agent_result_receipt",
+      "test_git_blob": "032d3d9d16e2c171ff2b34ded4aee7ef64cdc96e"
+    },
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_card_gate_checks_current_resolution_overlap_and_advisory_mode": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_code_traceability_gate.py::test_card_gate_checks_current_resolution_overlap_and_advisory_mode",
+      "test_git_blob": "032d3d9d16e2c171ff2b34ded4aee7ef64cdc96e"
+    },
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_code_traceability_gate.py::test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt",
+      "test_git_blob": "032d3d9d16e2c171ff2b34ded4aee7ef64cdc96e"
+    },
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_spec_inheritance_includes_prior_active_evidence_from_snapshot": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_code_traceability_gate.py::test_spec_inheritance_includes_prior_active_evidence_from_snapshot",
+      "test_git_blob": "032d3d9d16e2c171ff2b34ded4aee7ef64cdc96e"
+    },
+    "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_done_checks_readiness_then_rechecks_under_write_fence": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_delivery_evidence_lifecycle.py::test_done_checks_readiness_then_rechecks_under_write_fence",
+      "test_git_blob": "6b7b016dafec9c18282c931baa9396715d7d9bc1"
+    },
+    "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_f05_card_transition_policy.py::test_f05_bug_gate_respects_board_severity_threshold",
+      "test_git_blob": "d6c488b091c7507eeba9c0ca80bb8cbfd113c77b"
+    },
+    "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_gate_remediation_provenance.py::test_missing_regression_task_projects_real_positive_eligibility_count",
+      "test_git_blob": "397d053cd16f7170d856591f8279df421751c31b"
+    },
+    "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_with_zero_eligibility_routes_path_b": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_gate_remediation_provenance.py::test_missing_regression_task_with_zero_eligibility_routes_path_b",
+      "test_git_blob": "397d053cd16f7170d856591f8279df421751c31b"
+    },
+    "test_baseline:core:tests/test_impact_evidence_enforcement.py#test_require_rejects_empty_sections_block": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_impact_evidence_enforcement.py::test_require_rejects_empty_sections_block",
+      "test_git_blob": "a3afe9cfa3aa5da9929556ec1ff14f060b4d150f"
+    },
+    "test_baseline:core:tests/test_missing_link_gate_contract.py#test_incomplete_source_is_unavailable_not_zero_findings": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_missing_link_gate_contract.py::test_incomplete_source_is_unavailable_not_zero_findings",
+      "test_git_blob": "a00b5ad48d1c10212375549b0afa1ca81a96696a"
+    },
+    "test_baseline:core:tests/test_mockup_design_system_gate.py#test_rest_create_screen_mockup_gates_blocking_and_valid": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_mockup_design_system_gate.py::test_rest_create_screen_mockup_gates_blocking_and_valid",
+      "test_git_blob": "364cbd67b87c29201a8aae7e8e97f5a9afcb2425"
+    },
+    "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_path_b_e2e.py::test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass",
+      "test_git_blob": "c3004f1d84cf17707b1147adc12bf38c1360f231"
+    },
+    "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_cognitive_verdict_survives_coexisting_projection_debt": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_projection_independent_cognitive_readiness.py::test_cognitive_verdict_survives_coexisting_projection_debt",
+      "test_git_blob": "7a4c9688cceacf4568c410f5901591269665f2d3"
+    },
+    "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_task_advisory_does_not_hide_a_real_expired_obligation": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_projection_independent_cognitive_readiness.py::test_task_advisory_does_not_hide_a_real_expired_obligation",
+      "test_git_blob": "7a4c9688cceacf4568c410f5901591269665f2d3"
+    },
+    "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_r4_imp1_gate_contracts.py::test_move_card_done_test_card_with_draft_scenario_blocks_with_contract",
+      "test_git_blob": "3818c5007d9c841088b79e7907c9b07aeaaa6dbc"
+    },
+    "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_r4_imp1_gate_contracts.py::test_move_spec_validated_raises_gatecontracterror_at_service",
+      "test_git_blob": "3818c5007d9c841088b79e7907c9b07aeaaa6dbc"
+    },
+    "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_ambiguity_human_apply_and_remove_are_audited": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py::test_ambiguity_human_apply_and_remove_are_audited",
+      "test_git_blob": "60bf37495110fafe22c4ab13507e42f76d36978c"
+    },
+    "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_mcp_skip_surfaces_still_refuse_after_imp1": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_r5_imp3_human_skip_controls_audit.py::test_mcp_skip_surfaces_still_refuse_after_imp1",
+      "test_git_blob": "60bf37495110fafe22c4ab13507e42f76d36978c"
+    },
+    "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_resource_gate_service.py::test_completion_fails_closed_on_architecture_propagation_block_without_findings",
+      "test_git_blob": "4086b49fe0b4b9acdb9118dc3662cd9619481bd8"
+    },
+    "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_blocks_done_transition_until_resources_provided_or_na": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_blocks_done_transition_until_resources_provided_or_na",
+      "test_git_blob": "4086b49fe0b4b9acdb9118dc3662cd9619481bd8"
+    },
+    "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_resource_gate_service.py::test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks",
+      "test_git_blob": "4086b49fe0b4b9acdb9118dc3662cd9619481bd8"
+    },
+    "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_threshold_failure_blocks_but_exact_current_waiver_unblocks": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_skb3_semantic_policy_transition_gate.py::test_threshold_failure_blocks_but_exact_current_waiver_unblocks",
+      "test_git_blob": "518e152aa14fe4301972e3edc48c9435a474d4c2"
+    },
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_dependencies_core.py::test_done_is_the_only_satisfying_target_and_cycle_check_is_directed",
+      "test_git_blob": "bcdae330cb256614c2ee83c9444dc2a791dbce99"
+    },
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_dependencies_core.py::test_spec_gate_readiness_surfaces_precedence_as_active_gate",
+      "test_git_blob": "bcdae330cb256614c2ee83c9444dc2a791dbce99"
+    },
+    "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_current_rejection_is_not_superseded_by_later_approval": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_evaluation_currentness.py::test_current_rejection_is_not_superseded_by_later_approval",
+      "test_git_blob": "53e893b68f29326353bc22fb4595ecd331ac0f8f"
+    },
+    "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_decomposition_uses_only_current_approvals_and_preserves_native_average": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_evaluation_currentness.py::test_decomposition_uses_only_current_approvals_and_preserves_native_average",
+      "test_git_blob": "53e893b68f29326353bc22fb4595ecd331ac0f8f"
+    },
+    "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_bug_completion_rechecks_missing_regression_evidence",
+      "test_git_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f"
+    },
+    "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_task_validation_policy.py::test_each_field_resolves_from_current_spec_then_board",
+      "test_git_blob": "236c0a3856ac6f1487bae6a0b6aff95b8c3a218d"
+    },
+    "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_test_scenario_lifecycle.py::test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate",
+      "test_git_blob": "dc9be2a36f6081ebcd0eb2f1d5ded6817256a695"
+    }
+  },
+  "passing_variants": {
+    "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist": [
+      "test_replay_rechecks_current_attestor_allowlist"
+    ],
+    "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority": [
+      "test_read_model_projects_the_same_runtime_transition_authority[ideation-authority0]",
+      "test_read_model_projects_the_same_runtime_transition_authority[refinement-authority1]",
+      "test_read_model_projects_the_same_runtime_transition_authority[spec-authority2]"
+    ],
+    "test_baseline:core:tests/test_af24_rest_mcp_parity.py#test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating": [
+      "test_rest_and_mcp_saturation_errors_are_equivalent_and_non_mutating"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_applies_deep_regression_gate": [
+      "test_bug_execution_preview_applies_deep_regression_gate"
+    ],
+    "test_baseline:core:tests/test_allowed_transitions_mutation_parity_regressions.py#test_bug_execution_preview_blocks_missing_linked_test_task_id": [
+      "test_bug_execution_preview_blocks_missing_linked_test_task_id[in_progress-validation]",
+      "test_bug_execution_preview_blocks_missing_linked_test_task_id[not_started-in_progress]"
+    ],
+    "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_above_threshold_blocks_with_score_and_max_in_error": [
+      "test_above_threshold_blocks_with_score_and_max_in_error"
+    ],
+    "test_baseline:core:tests/test_ambiguity_gate_enforcement.py#test_refinement_done_runs_ambiguity_resource_cognitive_in_order": [
+      "test_refinement_done_runs_ambiguity_resource_cognitive_in_order"
+    ],
+    "test_baseline:core:tests/test_architecture_finding_gate_fixes.py#test_spec_done_architecture_findings_gate_blocks_and_releases": [
+      "test_spec_done_architecture_findings_gate_blocks_and_releases"
+    ],
+    "test_baseline:core:tests/test_board_governance_critical_context_guard.py#test_enabled_guard_fails_closed_when_no_resolver_is_registered": [
+      "test_enabled_guard_fails_closed_when_no_resolver_is_registered"
+    ],
+    "test_baseline:core:tests/test_bug_learning_policy.py#test_preview_keeps_required_learning_as_request_input_without_writing": [
+      "test_preview_keeps_required_learning_as_request_input_without_writing[advisory-False]",
+      "test_preview_keeps_required_learning_as_request_input_without_writing[blocking-True]"
+    ],
+    "test_baseline:core:tests/test_checklist.py#test_allowed_transition_preview_uses_the_same_blocking_predicate": [
+      "test_allowed_transition_preview_uses_the_same_blocking_predicate"
+    ],
+    "test_baseline:core:tests/test_checklist.py#test_gate_modes_are_explicit_and_native_failure_blocks": [
+      "test_gate_modes_are_explicit_and_native_failure_blocks"
+    ],
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_card_execution_requires_current_agent_result_receipt": [
+      "test_card_execution_requires_current_agent_result_receipt"
+    ],
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_card_gate_checks_current_resolution_overlap_and_advisory_mode": [
+      "test_card_gate_checks_current_resolution_overlap_and_advisory_mode"
+    ],
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt": [
+      "test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt"
+    ],
+    "test_baseline:core:tests/test_code_traceability_gate.py#test_spec_inheritance_includes_prior_active_evidence_from_snapshot": [
+      "test_spec_inheritance_includes_prior_active_evidence_from_snapshot"
+    ],
+    "test_baseline:core:tests/test_delivery_evidence_lifecycle.py#test_done_checks_readiness_then_rechecks_under_write_fence": [
+      "test_done_checks_readiness_then_rechecks_under_write_fence"
+    ],
+    "test_baseline:core:tests/test_f05_card_transition_policy.py#test_f05_bug_gate_respects_board_severity_threshold": [
+      "test_f05_bug_gate_respects_board_severity_threshold"
+    ],
+    "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_projects_real_positive_eligibility_count": [
+      "test_missing_regression_task_projects_real_positive_eligibility_count"
+    ],
+    "test_baseline:core:tests/test_gate_remediation_provenance.py#test_missing_regression_task_with_zero_eligibility_routes_path_b": [
+      "test_missing_regression_task_with_zero_eligibility_routes_path_b"
+    ],
+    "test_baseline:core:tests/test_impact_evidence_enforcement.py#test_require_rejects_empty_sections_block": [
+      "test_require_rejects_empty_sections_block"
+    ],
+    "test_baseline:core:tests/test_missing_link_gate_contract.py#test_incomplete_source_is_unavailable_not_zero_findings": [
+      "test_incomplete_source_is_unavailable_not_zero_findings"
+    ],
+    "test_baseline:core:tests/test_mockup_design_system_gate.py#test_rest_create_screen_mockup_gates_blocking_and_valid": [
+      "test_rest_create_screen_mockup_gates_blocking_and_valid"
+    ],
+    "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass": [
+      "test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass"
+    ],
+    "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_cognitive_verdict_survives_coexisting_projection_debt": [
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items0-ready-False-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items0-ready-False-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items0-ready-False-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items1-cognitive_active-True-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items1-cognitive_active-True-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items1-cognitive_active-True-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items2-cognitive_active-True-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items2-cognitive_active-True-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items2-cognitive_active-True-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items3-skip_expired-True-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items3-skip_expired-True-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items3-skip_expired-True-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items4-skip_expired-True-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items4-skip_expired-True-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items4-skip_expired-True-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items5-skip_valid-False-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items5-skip_valid-False-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items5-skip_valid-False-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items6-skip_valid-False-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items6-skip_valid-False-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items6-skip_valid-False-True-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items7-terminal_history-False-False-True]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items7-terminal_history-False-True-False]",
+      "test_cognitive_verdict_survives_coexisting_projection_debt[items7-terminal_history-False-True-True]"
+    ],
+    "test_baseline:core:tests/test_projection_independent_cognitive_readiness.py#test_task_advisory_does_not_hide_a_real_expired_obligation": [
+      "test_task_advisory_does_not_hide_a_real_expired_obligation"
+    ],
+    "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_card_done_test_card_with_draft_scenario_blocks_with_contract": [
+      "test_move_card_done_test_card_with_draft_scenario_blocks_with_contract"
+    ],
+    "test_baseline:core:tests/test_r4_imp1_gate_contracts.py#test_move_spec_validated_raises_gatecontracterror_at_service": [
+      "test_move_spec_validated_raises_gatecontracterror_at_service"
+    ],
+    "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_ambiguity_human_apply_and_remove_are_audited": [
+      "test_ambiguity_human_apply_and_remove_are_audited"
+    ],
+    "test_baseline:core:tests/test_r5_imp3_human_skip_controls_audit.py#test_mcp_skip_surfaces_still_refuse_after_imp1": [
+      "test_mcp_skip_surfaces_still_refuse_after_imp1"
+    ],
+    "test_baseline:core:tests/test_resource_gate_service.py#test_completion_fails_closed_on_architecture_propagation_block_without_findings": [
+      "test_completion_fails_closed_on_architecture_propagation_block_without_findings"
+    ],
+    "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_blocks_done_transition_until_resources_provided_or_na": [
+      "test_resource_gate_blocks_done_transition_until_resources_provided_or_na"
+    ],
+    "test_baseline:core:tests/test_resource_gate_service.py#test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks": [
+      "test_resource_gate_validates_spec_resources_are_covered_by_non_cancelled_tasks"
+    ],
+    "test_baseline:core:tests/test_skb3_semantic_policy_transition_gate.py#test_threshold_failure_blocks_but_exact_current_waiver_unblocks": [
+      "test_threshold_failure_blocks_but_exact_current_waiver_unblocks"
+    ],
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_done_is_the_only_satisfying_target_and_cycle_check_is_directed": [
+      "test_done_is_the_only_satisfying_target_and_cycle_check_is_directed"
+    ],
+    "test_baseline:core:tests/test_spec_dependencies_core.py#test_spec_gate_readiness_surfaces_precedence_as_active_gate": [
+      "test_spec_gate_readiness_surfaces_precedence_as_active_gate"
+    ],
+    "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_current_rejection_is_not_superseded_by_later_approval": [
+      "test_current_rejection_is_not_superseded_by_later_approval"
+    ],
+    "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_decomposition_uses_only_current_approvals_and_preserves_native_average": [
+      "test_decomposition_uses_only_current_approvals_and_preserves_native_average"
+    ],
+    "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": [
+      "test_bug_completion_rechecks_missing_regression_evidence"
+    ],
+    "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board": [
+      "test_each_field_resolves_from_current_spec_then_board[False]",
+      "test_each_field_resolves_from_current_spec_then_board[True]"
+    ],
+    "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate": [
+      "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate[None]",
+      "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate[evidence1]"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "35dfd60abf2100c1660d54af828c1b405d38186a9dc210d4fe58d5dc81eaac28",
+  "matrix_sha256": "ef611ef64cae92e4c73b26e887b8a44c47378a6aabb5e9fadb364fbf34240191",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -372,7 +372,14 @@
       "board_setting_service_mentions": 1813,
       "board_setting_test_mentions": 2781,
       "gate_candidates": 1166,
-      "gate_candidates_with_direct_anchors": 43
+      "gate_candidates_with_direct_anchors": 43,
+      "direct_test_execution": {
+        "contracts_with_exact_pytest_selectors": 29,
+        "contracts_without_exact_pytest_selectors": 32,
+        "selectors": 41,
+        "passing_variants": 70,
+        "test_selectors_with_unchanged_file": 41
+      }
     },
     "normalized_gate_contracts": 9,
     "spec_planning_gate_components": 17,
@@ -655,7 +662,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 381,
+  "distinct_evidence_paths": 383,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

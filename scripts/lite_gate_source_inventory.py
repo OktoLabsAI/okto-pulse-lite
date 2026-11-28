@@ -9,10 +9,13 @@ import re
 
 from audit_lite_declarations import source_declarations
 from lite_baseline_inventory import BASELINES, tree_files
-from verify_lite_file_delta import read_blobs
+from verify_lite_file_delta import destination, read_blobs
+from verify_lite_standard_followups import verify_file
+from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
 REPORT = "inventory/r5-gate-source-references.json"
+TEST_EXECUTION = "inventory/r5-gate-test-execution.json"
 SCHEMAS = "src/okto_pulse/core/models/schemas.py"
 
 
@@ -146,7 +149,87 @@ def build_gate_source_inventory(gates, candidates, tests, schemas):
     }
 
 
-def verify_gate_source_inventory(root, gates, candidates, tests, entries):
+def gate_test_bindings(source_report, tests, candidate):
+    contracts = {
+        gate: sorted({identity for anchor in row["tests"] for identity in anchor.get("inventory_ids", [])
+                      if identity in tests and tests[identity]["runner"] == "pytest"})
+        for gate, row in source_report["normalized_contracts"].items()
+    }
+    test_ids = sorted({identity for identities in contracts.values() for identity in identities})
+    tree = tree_files(candidate)
+    bindings = {}
+    for identity in test_ids:
+        row = tests[identity]
+        edition = row["repository"]
+        path = destination(edition, row["path"])
+        bindings[identity] = {
+            "edition": edition,
+            "selector": f"{path}::{row['symbol'].replace('.', '::')}",
+            "test_git_blob": tree[path][1],
+        }
+    return contracts, bindings
+
+
+def gate_test_variants(bindings, report_paths):
+    variants = {}
+    for edition, path in report_paths.items():
+        expected = {junit_identity(row["selector"]): identity for identity, row in bindings.items()
+                    if row["edition"] == edition}
+        for (owner, name), outcomes in observe_junit(path).items():
+            key = (owner, name.partition("[")[0])
+            if key not in expected or outcomes != ["passed"]:
+                raise ValueError(f"Unexpected or nonpassing gate test: {owner}::{name}")
+            variants.setdefault(expected[key], []).append(name)
+    if variants.keys() != bindings.keys():
+        raise ValueError(f"Missing gate test selectors: {sorted(bindings.keys() - variants.keys())}")
+    return {identity: sorted(names) for identity, names in sorted(variants.items())}
+
+
+def verify_gate_test_execution(root, source_report, tests, entries, *, verify_artifacts):
+    report = json.loads((root / TEST_EXECUTION).read_bytes())
+    contracts, bindings = gate_test_bindings(source_report, tests, report["source_commit"])
+    if report["contracts"] != contracts or report["bindings"] != bindings:
+        raise ValueError("Gate test execution does not match the pinned test selectors and tested blobs")
+    expected_links = {gate for gate, identities in contracts.items() if identities} | bindings.keys()
+    linked = {identity for identity, row in entries.items() if TEST_EXECUTION in row["evidence"]}
+    if linked != expected_links:
+        raise ValueError("Gate test execution evidence is missing or linked beyond its selector scope")
+    variants = report["passing_variants"]
+    if variants.keys() != bindings.keys():
+        raise ValueError("Gate test execution is missing observed selectors")
+    for identity, results in variants.items():
+        _, name = junit_identity(bindings[identity]["selector"])
+        if (not results or results != sorted(set(results))
+                or any(result.partition("[")[0] != name for result in results)
+                or (name in results and len(results) != 1)):
+            raise ValueError(f"Invalid gate test variants for {identity}")
+    editions = {row["edition"] for row in bindings.values()}
+    if report["runs"].keys() != editions:
+        raise ValueError("Gate test execution is missing an edition")
+    if verify_artifacts:
+        selection = json.loads(verify_file(root, report["selection"]).read_bytes())
+        expected = {edition: sorted(row["selector"] for row in bindings.values() if row["edition"] == edition)
+                    for edition in editions}
+        if selection != expected:
+            raise ValueError("The replay used a different gate test selection")
+        junit = {}
+        for edition, run in report["runs"].items():
+            if verify_file(root, run["exit"]).read_text().strip() != "0":
+                raise ValueError(f"Gate test replay did not exit successfully for {edition}")
+            junit[edition] = verify_file(root, run["junit"])
+        if gate_test_variants(bindings, junit) != variants:
+            raise ValueError("Gate test results differ from the JUnit evidence")
+    _, current = gate_test_bindings(source_report, tests, "HEAD")
+    return {
+        "contracts_with_exact_pytest_selectors": sum(bool(identities) for identities in contracts.values()),
+        "contracts_without_exact_pytest_selectors": sum(not identities for identities in contracts.values()),
+        "selectors": len(bindings),
+        "passing_variants": sum(map(len, variants.values())),
+        "test_selectors_with_unchanged_file": sum(current[identity] == row for identity, row in bindings.items()),
+    }
+
+
+def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, verify_artifacts):
     schemas = json.loads((root / "inventory/baseline-openapi.json").read_bytes())["components"]["schemas"]
     actual = build_gate_source_inventory(gates, candidates, tests, schemas)
     recorded = json.loads((root / REPORT).read_bytes())
@@ -156,7 +239,12 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries):
     linked = {key for key, entry in entries.items() if REPORT in entry["evidence"]}
     if linked != expected:
         raise ValueError("Gate source evidence is missing or attached to an unrelated inventory row")
-    return actual["counts"]
+    return {
+        **actual["counts"],
+        "direct_test_execution": verify_gate_test_execution(
+            root, actual, tests, entries, verify_artifacts=verify_artifacts,
+        ),
+    }
 
 
 def main():
