@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 import ast
 from collections import Counter, defaultdict
+import csv
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,7 +11,8 @@ import re
 from zipfile import ZipFile
 
 from audit_lite_declarations import source_declarations
-from lite_baseline_inventory import BASELINES, git, tree_files
+from lite_baseline_inventory import BASELINES, FUNCTIONS, REVIEW_TERMS, git, tree_files, write_json
+from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS
 from lite_operational_gate_inventory import ARCHITECTURE_FIRST_START
 from lite_sdlc_transition_census import TRANSITION_GATE_PREFIX
 from verify_lite_file_delta import destination, read_blobs
@@ -19,6 +21,7 @@ from verify_lite_standard_qualification import junit_identity, observe_junit
 
 
 REPORT = "inventory/r5-gate-source-references.json"
+CANDIDATE_BINDINGS = "inventory/r5-gate-candidate-bindings.json"
 TEST_EXECUTION = "inventory/r5-gate-test-execution.json"
 SCHEMAS = "src/okto_pulse/core/models/schemas.py"
 GATE_REPLAY_INPUTS = ("src", "frontend", "tests", "upstream/core/tests", "contracts", "pyproject.toml", "uv.lock")
@@ -208,6 +211,74 @@ def build_gate_source_inventory(gates, candidates, tests, schemas):
     }
 
 
+def gate_candidate_bindings(root, candidates, source_report):
+    """Join lexical candidates to independently inventoried tagged declarations."""
+    rest = json.loads((root / REST_HANDLER_BINDINGS).read_bytes())["routes"]
+    route_ids = defaultdict(list)
+    for identity, row in rest.items():
+        source = row["source"]
+        route_ids["community", source["path"], source["line"]].append(identity)
+    tool_ids = defaultdict(list)
+    with (root / "inventory/mcp_tools.csv").open(encoding="utf-8", newline="") as stream:
+        for row in csv.DictReader(stream):
+            tool_ids["core", row["path"], row["handler"]].append((int(row["line"]), row["id"]))
+
+    files = {edition: tree_files(pin[1]) for edition, pin in BASELINES.items()}
+    paths = {(row["repository"], row["path"]) for row in candidates.values()}
+    selected = {location: files[location[0]][location[1]][1] for location in paths}
+    contents = read_blobs(set(selected.values()))
+    declarations = {location: source_declarations(contents[blob], location[1])
+                    for location, blob in selected.items()}
+    contracts = source_report["gate_candidate_anchors"]
+    records = {}
+    for identity, row in sorted(candidates.items()):
+        location = row["repository"], row["path"]
+        line = int(row["line"])
+        symbol = row["symbol"].partition("@")[0]
+        matches = [node for node in declarations[location][symbol] if node.lineno == line]
+        if len(matches) != 1 or not isinstance(matches[0], FUNCTIONS):
+            raise ValueError(f"Gate candidate has no unique tagged function: {identity}")
+        tokens = [match.group().lower() for match in REVIEW_TERMS.finditer(symbol)]
+        if not tokens:
+            raise ValueError(f"Gate candidate name has no recorded review term: {identity}")
+        owner, separator, _ = symbol.rpartition(".")
+        tagged_owner = None
+        if separator:
+            owners = [node for node in declarations[location][owner] if isinstance(node, ast.ClassDef)
+                      and node.lineno < line <= node.end_lineno]
+            if len(owners) != 1:
+                raise ValueError(f"Gate candidate has no unique tagged class: {identity}")
+            tagged_owner = {"class": owner, "line": owners[0].lineno,
+                            "bases": [ast.unparse(base) for base in owners[0].bases]}
+        declaration_key = (*location, line)
+        declaration_lines = {line, *(node.lineno for node in matches[0].decorator_list)}
+        # MCP inspection reports the start of decorated function source.
+        tools = [tool for source_line, tool in tool_ids[*location, symbol] if source_line in declaration_lines]
+        records[identity] = {
+            "git_blob": selected[location], "review_terms": tokens, "owner": tagged_owner,
+            "gate_contracts": contracts.get(identity, []), "rest_routes": sorted(route_ids[declaration_key]),
+            "mcp_tools": sorted(tools),
+        }
+
+    # Direct REST/MCP names and policy anchors identify different layers of
+    # the source. A name match by itself provides no policy interpretation.
+    unbound = [record for record in records.values()
+               if not (record["gate_contracts"] or record["rest_routes"] or record["mcp_tools"])]
+    return {
+        "scope": "Tagged functions selected by the gate inventory name filter, with class ownership and exact declaration links to the existing normalized gates, REST handlers and MCP catalog. Candidates without direct links still require semantic review.",
+        "baseline_commits": source_report["baseline_commits"],
+        "counts": {
+            "candidates": len(records),
+            "with_gate_contract": sum(bool(row["gate_contracts"]) for row in records.values()),
+            "with_rest_routes": sum(bool(row["rest_routes"]) for row in records.values()),
+            "with_mcp_tools": sum(bool(row["mcp_tools"]) for row in records.values()),
+            "with_class_owner": sum(row["owner"] is not None for row in records.values()),
+            "without_direct_links": len(unbound),
+        },
+        "candidates": records,
+    }
+
+
 def gate_test_bindings(source_report, tests, candidate):
     contracts = {
         gate: sorted({identity for anchor in row["tests"] for identity in anchor.get("inventory_ids", [])
@@ -367,8 +438,14 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, ver
     linked = {key for key, entry in entries.items() if REPORT in entry["evidence"]}
     if linked != expected:
         raise ValueError("Gate source evidence is missing or attached to an unrelated inventory row")
+    bindings = gate_candidate_bindings(root, candidates, actual)
+    if json.loads((root / CANDIDATE_BINDINGS).read_bytes()) != bindings:
+        raise ValueError("Gate candidate bindings differ from the tagged declarations and registered surfaces")
+    if {key for key, entry in entries.items() if CANDIDATE_BINDINGS in entry["evidence"]} != candidates.keys():
+        raise ValueError("Gate candidate source evidence does not cover the exact candidate inventory")
     return {
         **actual["counts"],
+        "candidate_bindings": bindings["counts"],
         "direct_test_execution": verify_gate_test_execution(
             root, actual, tests, entries, verify_artifacts=verify_artifacts,
         ),
@@ -376,10 +453,9 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, ver
 
 
 def main():
-    import csv
-
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--candidate-bindings", type=Path)
     args = parser.parse_args()
 
     def read(path):
@@ -387,12 +463,14 @@ def main():
             return {row["id"]: row for row in csv.DictReader(stream)}
 
     schemas = json.loads(Path("inventory/baseline-openapi.json").read_bytes())["components"]["schemas"]
-    report = build_gate_source_inventory(
-        read("GATE_MATRIX.csv"), read("inventory/gate_candidates.csv"), read("inventory/test_baseline.csv"),
-        schemas,
-    )
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    candidates = read("inventory/gate_candidates.csv")
+    report = build_gate_source_inventory(read("GATE_MATRIX.csv"), candidates, read("inventory/test_baseline.csv"), schemas)
+    write_json(args.output, report)
     print(json.dumps(report["counts"]))
+    if args.candidate_bindings:
+        bindings = gate_candidate_bindings(Path.cwd(), candidates, report)
+        write_json(args.candidate_bindings, bindings)
+        print(json.dumps(bindings["counts"]))
 
 
 if __name__ == "__main__":

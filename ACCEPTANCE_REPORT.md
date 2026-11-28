@@ -8652,3 +8652,16 @@ bindings. It checked 1,005 declarations and 12 whole-module signatures
 across 88 changed frontend files. The result is linked to the
 navigation extractor in the preservation inventory.
 [Navigation extractor replay](inventory/r5-ui-navigation-extractor-replay.json).
+
+### Source bindings for gate candidates
+
+All 1,166 gate candidates resolve to functions in the tagged source.
+The inventory records the matched name terms, enclosing classes and
+direct declaration bindings. It links 44 candidates to normalized
+gate contracts, 30 to REST handlers and 13 to MCP tools. MCP bindings
+account for decorated functions whose catalog source starts at the decorator.
+
+The 1,079 candidates without a direct binding remain available for
+semantic review under A02. This census records source declarations.
+The existing gate tests provide runtime evidence.
+[Gate candidate bindings](inventory/r5-gate-candidate-bindings.json).

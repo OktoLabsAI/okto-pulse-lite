@@ -479,6 +479,14 @@
       "board_setting_test_mentions": 2781,
       "gate_candidates": 1166,
       "gate_candidates_with_direct_anchors": 44,
+      "candidate_bindings": {
+        "candidates": 1166,
+        "with_gate_contract": 44,
+        "with_rest_routes": 30,
+        "with_mcp_tools": 13,
+        "with_class_owner": 847,
+        "without_direct_links": 1079
+      },
       "direct_test_execution": {
         "contracts_with_exact_pytest_selectors": 62,
         "contracts_without_exact_pytest_selectors": 0,
@@ -813,7 +821,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 407,
+  "distinct_evidence_paths": 408,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
