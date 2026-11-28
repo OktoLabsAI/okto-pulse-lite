@@ -1,0 +1,61 @@
+{
+  "scope": "Installed package and live transport comparison tied to the existing frontend, migration and restore tests for the same wheel.",
+  "baseline_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "original_stores_used": false,
+  "metrics": {
+    "served_frontend_assets": 79,
+    "frontend_test_passes": 3191,
+    "retained_rest_operations": 424,
+    "changed_rest_operations": 34,
+    "added_rest_operations": 39,
+    "rest_registrations": 464,
+    "pinned_mcp_tool_mappings": 290,
+    "public_mcp_tools": 19,
+    "public_mcp_resources": 8,
+    "sqlite_tagged_objects": 1043,
+    "sqlite_lite_objects": 1058,
+    "restored_backup_files": 1789
+  },
+  "artifacts": {
+    "live": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live.json",
+      "sha256": "61dd15cf82071a29bb390a25e422b3512c018ff14a1492dca01ce48c081ed21e"
+    },
+    "live_mcp": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live-mcp.json",
+      "sha256": "a9981e86ea72369f30c655b8afa3a720f3a01430b1de31c6f38c5af480931e0d"
+    },
+    "openapi": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/served-openapi.json",
+      "sha256": "af87284a1478d01be3e417d4c19c9d288bd41289d8b42135b82ce9db4750c9ab"
+    },
+    "rest_complete": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/rest-complete.json",
+      "sha256": "cd89bf79e8bb32a85dc7d7be21bd66fc8d2ecd8421cb1195f8295852f4989ea5"
+    },
+    "rest_registry": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/rest-registrations.json",
+      "sha256": "20ac658a05b86c9bedb78acdab56878ed90308814b8246e50d98a62ce99a8fd5"
+    },
+    "mcp_registry": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/mcp-crosswalk.json",
+      "sha256": "bb2ada90ef3ece1994198362c4f7b3f1960cb75f4d7ad323022e7e4969322555"
+    },
+    "server_log": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live-home/serve-1.log",
+      "sha256": "2e1b4635006ca58633d3f691e2c87cb6d77c441bcf95febd26a0f6948151dd73"
+    },
+    "runner": {
+      "path": "D:/tmp/r5qa-5ff971bc/current-wheel-a92-85010378/live.py",
+      "sha256": "e20bcdb6806965e7de8f3bb4c97049afaa3256e7eec24c144209495041249b25"
+    }
+  }
+}

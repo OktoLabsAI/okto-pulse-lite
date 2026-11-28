@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-from lite_baseline_inventory import git
+from compare_lite_rest_contracts import canonical, compare
+from lite_baseline_inventory import BASELINES, git
 from verify_lite_agent_guidance import CHANGED as GUIDANCE_AUTHORITIES, CLIPBOARD_REPORT, compare_backend
 from verify_lite_frontend_test_qualification import (
     passing_cases, reconcile_case_timeouts, records, verify_terminal_log,
@@ -26,6 +27,8 @@ LINEAGE_RELEASE = "inventory/r5-lineage-wheel-release-qualification.json"
 RESTORED_GRAPH = "inventory/r5-restored-graph-activation-replay.json"
 LINEAGE_RUNTIME = "inventory/r5-lineage-board-runtime-replay.json"
 FRONTEND_REST_CONSUMERS = "inventory/r5-frontend-rest-consumer-bindings.json"
+INSTALLED_PRESERVATION = "inventory/r5-current-installed-preservation-audit.json"
+SQLITE_MIGRATION_CHAIN = "inventory/r5-installed-storage-migration-chain.json"
 LINEAGE_RUNTIME_ROUTES = (
     "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate",
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph",
@@ -106,6 +109,100 @@ def verify_served_assets(wheel, served, count):
                 b"</head>", b'  <script src="/config.js"></script>\n</head>',
             )
         require(proof["served_sha256"] == sha256(data).hexdigest(), f"Served frontend bytes differ for {name}")
+
+
+def verify_current_installed_preservation(root, matrix, acceptance, *, verify_artifacts):
+    report = read(root / INSTALLED_PRESERVATION)
+    current = read(root / "inventory/r5-task-threshold-labels-verification.json")
+    lineage = read(root / LINEAGE_RELEASE)
+    migration = read(root / SQLITE_MIGRATION_CHAIN)
+    release = current["release_qualification"]
+    smoke = release["installation_smoke"]
+    require(INSTALLED_PRESERVATION in acceptance["evidence"].split("; "),
+            "A92 does not reference the installed preservation audit")
+    commit, wheel = current["source_commit"], current["wheel"]
+    require(report["wheel_source_commit"] == migration["wheel_source_commit"] == commit
+            and report["wheel"] == migration["wheel"] == wheel
+            and report["baseline_commits"] == {edition: tag[1] for edition, tag in BASELINES.items()}
+            and all(record["original_stores_used"] is False for record in (report, current, migration["replay"]))
+            and not git("diff", "--name-only", commit, "HEAD", "--", "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "Preservation artifacts do not qualify the same product sources or disposable stores")
+
+    installed = lineage["metrics"]
+    storage = migration["replay"]["contracts"]
+    metrics = {
+        "served_frontend_assets": installed["served_assets"],
+        "frontend_test_passes": release["frontend"]["passed"],
+        "retained_rest_operations": installed["rest_baseline_openapi"],
+        "changed_rest_operations": installed["rest_wire_changes"],
+        "added_rest_operations": installed["rest_authorized_additions"],
+        "rest_registrations": installed["rest_registered"],
+        "pinned_mcp_tool_mappings": installed["mcp_catalog_entries"],
+        "public_mcp_tools": smoke["tools"],
+        "public_mcp_resources": smoke["resources"],
+        "sqlite_tagged_objects": storage["408"]["objects"],
+        "sqlite_lite_objects": storage["411"]["objects"],
+        "restored_backup_files": smoke["backup_source_files"],
+    }
+    require(report["metrics"] == metrics, "Installed preservation counts disagree with their qualified records")
+    if verify_artifacts:
+        paths = {key: verify_file(root, proof) for key, proof in report["artifacts"].items()}
+        installed_wheel = verify_file(root, wheel)
+        live = read(paths["live"])
+        raw_tools = read(paths["live_mcp"])
+        with ZipFile(installed_wheel) as archive:
+            verify_served_assets(archive, live["served_frontend_assets"], metrics["served_frontend_assets"])
+            resource_manifest = json.loads(archive.read("pulse_lite/resources/lite/manifest.json"))["resources"]
+        provenance = {"wheel_source_commit": commit, "wheel_sha256": wheel["sha256"]}
+        require(all(live[key] == value for key, value in provenance.items()) and live["original_stores_used"] is False,
+                "Runtime evidence came from a different wheel or store")
+        previous_live = read(verify_file(root, lineage["artifacts"]["live"]))
+        require(all(live[key] == previous_live[key] for key in (
+            "framework_http", "public_tools", "published_and_fallback_resources", "unassigned_board_fallback_refused",
+        )), "Framework routing or published resource behavior changed")
+
+        registered = read(paths["rest_registry"])
+        native = read(paths["mcp_registry"])
+        for key, measured in (("rest_registry", registered), ("mcp_registry", native)):
+            previous = read(verify_file(root, lineage["artifacts"][key]))
+            require(measured == {**previous, **provenance}, f"Installed catalog differs from its prior qualification: {key}")
+        names = sorted(tool["name"] for tool in raw_tools["tools"])
+        require(names == native["public_tools"] == live["public_tools"] and len(names) == metrics["public_mcp_tools"],
+                "The HTTP MCP catalog differs from the registered public tools")
+        for tool in raw_tools["tools"]:
+            for key, direction in (("inputSchema", "input"), ("outputSchema", "output")):
+                contract = root / "contracts/migration" / f"{tool['name']}.{direction}.schema.json"
+                require(tool[key] == read(contract), f"The advertised {direction} schema differs for {tool['name']}")
+        resources = {item["uri"]: item["_meta"]["pulseLite"] for item in raw_tools["resources"]}
+        reported_guides = live["published_and_fallback_resources"]
+        require(len(resources) == len(raw_tools["resources"]) == len(resource_manifest) == metrics["public_mcp_resources"]
+                and resources.keys() == reported_guides.keys() == {item["uri"] for item in resource_manifest},
+                "The served MCP resource catalog differs from the wheel")
+        for entry in resource_manifest:
+            uri = entry["uri"]
+            require(reported_guides[uri] == {"version": entry["version"], "sha256": entry["sha256"],
+                                           "bytes": entry["content_bytes"], "identical_tool_fallback": True}
+                    and all(resources[uri][key] == entry[key] for key in ("sha256", "version")),
+                    f"MCP direct and tool-fallback resources differ for {uri}")
+
+        baseline_path = root / "inventory/baseline-openapi.json"
+        baseline, candidate = read(baseline_path), read(paths["openapi"])
+        wire = read(paths["rest_complete"])
+        computed = compare(baseline, candidate, matrix, complete=True)
+        require(wire == {**computed,
+                         "openapi_sha256": {"baseline": sha256(baseline_path.read_bytes()).hexdigest(),
+                                            "candidate": sha256(paths["openapi"].read_bytes()).hexdigest()},
+                         "openapi_canonical_sha256": {"baseline": sha256(canonical(baseline)).hexdigest(),
+                                                      "candidate": sha256(canonical(candidate)).hexdigest()}},
+                "The archived REST diff does not match the live response and matrix")
+        previous_wire = read(verify_file(root, lineage["artifacts"]["rest_complete"]))
+        require(all(wire[key] == previous_wire[key] for key in computed)
+                and computed["counts"]["retained"] == metrics["retained_rest_operations"]
+                and live["openapi_canonical_sha256"] == registered["installed_openapi_canonical_sha256"]
+                == sha256(json.dumps(candidate, sort_keys=True).encode()).hexdigest()
+                and not any(computed[key] for key in ("removed_operations", "unclassified_deltas", "changed_security_schemes")),
+                "REST registrations, served OpenAPI or approved wire changes differ from the audited contract")
+    return metrics
 
 
 def verify_current_release_delta(root, matrix, *, verify_artifacts):

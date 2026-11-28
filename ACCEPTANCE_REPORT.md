@@ -8477,3 +8477,26 @@ and preserved the earlier status. REST created all fixtures, and the final
 SQLite audit used read-only access. This adds evidence for A03, A16, A68,
 A82, A83 and A92.
 [Paired scenario policy evidence](inventory/r5-scenario-board-policies-restart.json).
+
+### Preservation audit for the current installed wheel
+
+The wheel built from `c8bc8195` served all 79 frontend files listed in its
+manifest. The rendered entry point included the expected runtime config
+script. All 3,191 frontend cases were accounted for, including the two
+passing reruns of the timed-out cases.
+
+The served REST schema retained all 424 tagged operations. The complete
+wire diff matched the prior review of 34 changes and 39 additions. The
+installed router registered 464 operations. The audit resolved all 290
+pinned MCP tool mappings. All 19 public tool schemas matched their
+committed contracts. The eight resources returned the packaged content
+through both authenticated paths, with an unassigned Board refused.
+
+The same wheel passed the disposable SQLite copy migration with every
+one of the 1,043 tagged format 408 objects preserved and 15 objects added.
+Its full backup and restore checked the manifest for 1,789 files. The new
+verifier rejected a removed REST operation and a changed advertised MCP
+schema in separate negative tests. A92 remains pending for the wider
+behavioral preservation review. The four inherited REST failures remain
+recorded separately for A03 and A04.
+[Current installed preservation audit](inventory/r5-current-installed-preservation-audit.json).

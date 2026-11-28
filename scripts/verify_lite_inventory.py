@@ -100,7 +100,7 @@ from verify_lite_product_file_authority import verify_product_file_authority
 from verify_lite_task_threshold_labels import verify_task_threshold_labels
 from verify_lite_excalidraw_import_keyboard import verify_excalidraw_import_keyboard
 from verify_lite_current_release_delta import (
-    verify_current_release_delta, verify_installed_release_qualification, verify_lineage_release,
+    verify_current_installed_preservation, verify_current_release_delta, verify_installed_release_qualification, verify_lineage_release,
     verify_restored_graph_activation,
     verify_lineage_board_runtime,
     verify_frontend_rest_consumers,
@@ -3418,6 +3418,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     release_config = verify_release_config(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     release_qualification = verify_installed_release_qualification(root, matrix, verify_artifacts=verify_replay_artifacts)
     lineage_release = verify_lineage_release(root, matrix, verify_artifacts=verify_replay_artifacts)
+    installed_preservation = verify_current_installed_preservation(
+        root, matrix, indexed_csv(root, INVENTORY / "acceptance-cases.csv")["A92"], verify_artifacts=verify_replay_artifacts,
+    )
     restored_graph_activation = verify_restored_graph_activation(root, verify_artifacts=verify_replay_artifacts)
     lineage_board_runtime = verify_lineage_board_runtime(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     frontend_rest_consumers = verify_frontend_rest_consumers(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3523,6 +3526,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "release_config": release_config,
         "installed_release_qualification": release_qualification,
         "lineage_wheel_release": lineage_release,
+        "current_installed_preservation": installed_preservation,
         "restored_graph_activation": restored_graph_activation,
         "lineage_board_runtime": lineage_board_runtime,
         "frontend_rest_consumers": frontend_rest_consumers,

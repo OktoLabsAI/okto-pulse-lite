@@ -684,6 +684,20 @@
     "sqlite_removed_or_changed_objects": 0,
     "full_restore_passed": true
   },
+  "current_installed_preservation": {
+    "served_frontend_assets": 79,
+    "frontend_test_passes": 3191,
+    "retained_rest_operations": 424,
+    "changed_rest_operations": 34,
+    "added_rest_operations": 39,
+    "rest_registrations": 464,
+    "pinned_mcp_tool_mappings": 290,
+    "public_mcp_tools": 19,
+    "public_mcp_resources": 8,
+    "sqlite_tagged_objects": 1043,
+    "sqlite_lite_objects": 1058,
+    "restored_backup_files": 1789
+  },
   "restored_graph_activation": {
     "fresh_restore_cases": 4,
     "retry_contract_cases": 9,
