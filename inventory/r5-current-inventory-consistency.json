@@ -633,6 +633,14 @@
     "linked_declarations": 1741,
     "keep_deltas_requiring_semantic_review": 0
   },
+  "current_declaration_reviews": {
+    "reviewed_declarations": 69,
+    "by_outcome": {
+      "matches_later_review": 5,
+      "same_reviewed_declaration": 64
+    },
+    "installed_regressions": 40
+  },
   "pinned_ui_declaration_sources": {
     "checked_files": 88,
     "checked_declarations": 1005,
@@ -789,7 +797,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 401,
+  "distinct_evidence_paths": 402,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

@@ -18,10 +18,13 @@ from zipfile import ZipFile
 from audit_lite_declarations import (
     DECLARATION_FIELDS,
     DECLARATION_OUTCOMES,
+    DECLARATION_REVIEW_TESTS,
     DECLARATION_RESULTS,
     DECLARATION_TABLES,
+    REVIEW_RECONCILIATION,
     declaration_destination,
     declaration_evidence_ids,
+    reconcile_declaration_reviews,
     source_declarations,
 )
 from lite_gate_source_inventory import verify_gate_source_inventory
@@ -2709,6 +2712,51 @@ def verify_declaration_results(root: Path, snapshots: dict, matrix: dict, entrie
     }
 
 
+def verify_current_declaration_reviews(root, matrix, entries, *, verify_artifacts):
+    report = json.loads((root / REVIEW_RECONCILIATION).read_bytes())
+    results = indexed_csv(root, Path(DECLARATION_RESULTS))
+    actual = reconcile_declaration_reviews(root, matrix, results)
+    by_outcome = dict(sorted(Counter(row["outcome"] for row in actual.values()).items()))
+    require_fields("Current declaration reviews", report, {"declarations": actual, "by_outcome": by_outcome,
+                                                           "original_stores_used": False})
+    same_ids("Current declaration review links", actual,
+             (identity for identity, entry in entries.items() if REVIEW_RECONCILIATION in entry["evidence"]))
+    release = json.loads((root / INVENTORY / "r5-task-threshold-labels-verification.json").read_bytes())
+    require_fields("Current declaration review wheel", report, {"wheel": release["wheel"],
+                                                                "wheel_source_commit": release["source_commit"]})
+    source = tree_files(report["test_source_commit"])
+    test_paths = {selector.partition("::")[0] for cases in DECLARATION_REVIEW_TESTS.values() for selector in cases}
+    require_fields("Current declaration review test blobs", report, {"tests": {path: source[path][1] for path in test_paths}})
+    same_ids("Current declaration review test editions", DECLARATION_REVIEW_TESTS, report["runs"])
+    if verify_artifacts:
+        verify_file(root, report["wheel"])
+        for proof in report["harness"]:
+            verify_file(root, proof)
+        selection = json.loads(verify_file(root, report["selection"]).read_bytes())
+        if selection != DECLARATION_REVIEW_TESTS:
+            raise ValueError("The declaration review did not select the expected regression tests")
+        for edition, run in report["runs"].items():
+            verify_file(root, run["log"])
+            if verify_file(root, run["exit"]).read_text().strip() != "0":
+                raise ValueError(f"The installed declaration review did not pass for {edition}")
+            seen = observe_junit(verify_file(root, run["junit"]))
+            remaining = set(seen)
+            for selector in selection[edition]:
+                if "::" in selector:
+                    owner, method = junit_identity(selector)
+                    matching = {key for key in seen if key[0] == owner and key[1].partition("[")[0] == method}
+                else:
+                    module = selector.removesuffix(".py").replace("/", ".")
+                    matching = {key for key in seen if key[0] == module or key[0].startswith(module + ".")}
+                if not matching or any(seen[key] != ["passed"] for key in matching):
+                    raise ValueError(f"Missing passing installed review test: {selector}")
+                remaining.difference_update(matching)
+            if remaining or len(seen) != run["passed"]:
+                raise ValueError(f"The installed declaration replay contains unexpected cases for {edition}")
+    return {"reviewed_declarations": len(actual), "by_outcome": by_outcome,
+            "installed_regressions": sum(run["passed"] for run in report["runs"].values())}
+
+
 def verify_domain_enums(domain: dict, matrix: dict) -> dict:
     indexed = {identity: row for identity, row in domain.items() if row["kind"] in {"enum", "enum_factory"}}
     expected = {}
@@ -3413,6 +3461,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     pinned_acceptance = verify_pinned_acceptance(root, snapshots["test_baseline"], entries)
     source_results = verify_source_results(root, files, matrix, entries)
     declaration_results = verify_declaration_results(root, snapshots, matrix, entries)
+    declaration_reviews = verify_current_declaration_reviews(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     ui_declaration_sources = verify_ui_declaration_sources(root, ui, entries)
     ui_absence_reviews = verify_ui_absence_reviews(root, matrix, entries)
     framework_http_replay = verify_framework_http_replay(root, entries)
@@ -3607,6 +3656,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "rows_with_evidence_links": dict(entries_with_evidence),
         "pinned_source_results": source_results,
         "pinned_declaration_results": declaration_results,
+        "current_declaration_reviews": declaration_reviews,
         "pinned_ui_declaration_sources": ui_declaration_sources,
         "reviewed_ui_declaration_absences": ui_absence_reviews,
         "packaged_diagram_resources": packaged_diagrams,

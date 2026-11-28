@@ -22,6 +22,25 @@ from verify_lite_file_delta import (
 
 DECLARATION_TABLES = ("domain", "gate_candidates")
 DECLARATION_RESULTS = "inventory/r5-pinned-declaration-results.csv"
+REVIEW_RECONCILIATION = "inventory/r5-current-declaration-review-reconciliation.json"
+HISTORICAL_DECLARATION_REVIEWS = tuple(f"inventory/r5-{area}-declaration-review.json"
+                                       for area in ("boundary", "lifecycle", "resource"))
+DECLARATION_FOLLOWUPS = {
+    "inventory/r5-guideline-review-admission-verification.json": ("source_inventory", "reviewed"),
+    "inventory/r5-spec-validation-race-and-replay-verification.json": ("matrix_rows",),
+}
+DECLARATION_REVIEW_TESTS = {
+    "core": [
+        "upstream/core/tests/test_quality_assessment_lifecycle.py",
+        "upstream/core/tests/test_spec_validation_composition.py::test_replay_requires_current_read_authority",
+        "upstream/core/tests/test_spec_validation_composition.py::test_replay_after_reopening_returns_original_without_promoting",
+    ],
+    "community": [
+        "tests/test_lite_review_policy.py", "tests/test_skb31_semantic_guideline_v2_transport.py",
+        "tests/test_lite_completion.py::test_lite_completion_uses_current_scope_for_rest_and_mcp",
+        "tests/test_lite_validation_transport.py::test_spec_validation_cycle_and_history_across_transports",
+    ],
+}
 DECLARATION_FIELDS = (
     "id", "baseline_blob", "baseline_line", "candidate_path", "candidate_blob",
     "candidate_line", "observed",
@@ -127,6 +146,68 @@ def audit(commit: str) -> list[dict]:
             "candidate_line": candidate_line, "observed": observed,
         })
     return result
+
+
+def reconcile_declaration_reviews(root, matrix, results, candidate="HEAD"):
+    historical = {}
+    for path in HISTORICAL_DECLARATION_REVIEWS:
+        report = json.loads((root / path).read_bytes())
+        for identity, row in report["reviewed_declarations"].items():
+            if identity in historical:
+                raise ValueError(f"Duplicate historical review for {identity}")
+            historical[identity] = (path, row)
+
+    tree = tree_files(candidate)
+    followups = defaultdict(list)
+    for path, keys in DECLARATION_FOLLOWUPS.items():
+        report = json.loads((root / path).read_bytes())
+        commit = report["source_commit"]
+        reviewed_tree = tree_files(commit)
+        for key in keys:
+            report = report[key]
+        for identity in historical.keys() & set(report):
+            target = results[identity]["candidate_path"]
+            followups[identity].append((path, commit, reviewed_tree[target][1]))
+
+    def ast_for(identity, path, blob, line=None):
+        if blob not in indexes:
+            indexes[blob] = source_declarations(blobs[blob], path)
+        symbol = identity.partition("#")[2].partition("@")[0]
+        nodes = indexes[blob].get(symbol, [])
+        if line is not None:
+            nodes = [node for node in nodes if node.lineno == int(line)]
+        if len(nodes) != 1:
+            raise ValueError(f"Missing or ambiguous reviewed declaration {identity} in {blob}")
+        return ast.dump(nodes[0])
+
+    blobs = read_blobs({row["candidate_blob"] for identity, (_, prior) in historical.items()
+                        for row in (prior, results[identity]) if row["candidate_line"]}
+                       | {blob for records in followups.values() for _, _, blob in records})
+    indexes = {}
+    reconciled = {}
+    for identity, (path, prior) in sorted(historical.items()):
+        row = results[identity]
+        target = row["candidate_path"]
+        classification = matrix[identity]
+        if (row["baseline_blob"] != prior["baseline_blob"] or row["baseline_line"] != prior["baseline_line"]
+                or target != prior["candidate_path"] or row["candidate_blob"] != tree.get(target, (None, ""))[1]
+                or classification["disposition"] not in {"MODIFY", "REMOVE"}
+                or classification["authority"] != prior["authority"]):
+            raise ValueError(f"Historical declaration review scope or current Git source differs: {identity}")
+        current = ast_for(identity, target, row["candidate_blob"], row["candidate_line"]) if row["candidate_line"] else None
+        before = ast_for(identity, target, prior["candidate_blob"], prior["candidate_line"]) if prior["candidate_line"] else None
+        record = {"prior_review": path, "prior_review_blob": prior["candidate_blob"],
+                  "current_blob": row["candidate_blob"], "authority": classification["authority"],
+                  "outcome": "same_reviewed_declaration"}
+        if before != current:
+            matches = [(later, commit, blob) for later, commit, blob in followups[identity]
+                       if current == ast_for(identity, target, blob)]
+            if len(matches) != 1:
+                raise ValueError(f"Changed declaration has no exact later reviewed revision: {identity}")
+            later, commit, blob = matches[0]
+            record.update(outcome="matches_later_review", later_review=later, later_review_commit=commit, later_review_blob=blob)
+        reconciled[identity] = record
+    return reconciled
 
 
 def main() -> None:

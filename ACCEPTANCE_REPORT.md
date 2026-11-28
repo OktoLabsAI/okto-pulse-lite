@@ -8570,3 +8570,19 @@ Spec. Each refusal preserved the Spec and its status history.
 The replay used disposable fixtures and the native subject seal. This adds
 evidence for A02, A16 and A92.
 [Installed Spec coverage replay](inventory/r5-spec-completion-coverage-restart.json).
+
+### Current source for prior Python declaration reviews
+
+The source audit reconciles all 69 declarations from the boundary,
+lifecycle and resource authority reviews with the current Git tree.
+Sixty-four keep their reviewed syntax. Four later deltas match the
+reviewed Refinement admission in Review, and one matches the reviewed
+current-read check when recovering a Spec Validation receipt. The source
+and matrix authority are now checked for every declaration in this set.
+
+On the installed wheel, 21 Core and 19 Community regression cases passed.
+The cases covered validation lifecycle and semantic policy, REST receipt
+recovery, and read access on the Lite retry. The replay used disposable
+test stores and test files extracted from Git. This adds evidence for A04
+and A92.
+[Current declaration review](inventory/r5-current-declaration-review-reconciliation.json).
