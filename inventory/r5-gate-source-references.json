@@ -658,7 +658,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_test_card_coverage": {
       "services": [
@@ -671,7 +682,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_business_coverage": {
       "services": [
@@ -684,7 +706,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_technical_coverage": {
       "services": [
@@ -697,7 +730,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_contract_coverage": {
       "services": [
@@ -710,7 +754,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_integration_coverage": {
       "services": [
@@ -723,7 +778,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_observability_coverage": {
       "services": [
@@ -736,7 +802,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
       "services": [
@@ -749,7 +826,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_task_requirement_link_gate.py:332",
+          "git_blob": "b114760fb96d510fc58dc2035401bccddc537ff6",
+          "declaration": "test_spec_gate_lists_normal_cards_without_requirement_links",
+          "declaration_line": 332,
+          "declaration_end": 341,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_decision_verification": {
       "services": [
@@ -762,7 +850,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_validation_composition.py:215",
+          "git_blob": "db75ed16d60793c80cef840756e4df2d5ec9dbae",
+          "declaration": "test_native_coverage_readiness_matches_promotion_and_rollback",
+          "declaration_line": 215,
+          "declaration_end": 327,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_code_evidence": {
       "services": [
@@ -775,7 +874,18 @@
           "inventory_ids": []
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "core:tests/test_spec_planning_readiness.py:245",
+          "git_blob": "47ea21c1a3c05137ce31997350525309145de38a",
+          "declaration": "test_code_evidence_summary_preserves_native_integrity_even_with_skip",
+          "declaration_line": 245,
+          "declaration_end": 295,
+          "inventory_ids": [
+            "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_requirement_lint": {
       "services": [
@@ -790,7 +900,18 @@
           ]
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_lint_parity.py:132",
+          "git_blob": "a57ff459556ad6de6f0718165b2631bde8532b10",
+          "declaration": "test_native_lint_readiness_and_public_promotions",
+          "declaration_line": 132,
+          "declaration_end": 227,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_policy_compliance": {
       "services": [
@@ -805,7 +926,18 @@
           ]
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_policy_parity.py:126",
+          "git_blob": "4ac5322400efd4ae68504944f5d0e220e5a5d671",
+          "declaration": "test_native_policy_readiness_and_public_promotions",
+          "declaration_line": 126,
+          "declaration_end": 241,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_policy_parity.py#test_native_policy_readiness_and_public_promotions"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_architecture": {
       "services": [
@@ -820,7 +952,18 @@
           ]
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_resource_parity.py:61",
+          "git_blob": "1fc03883fb17f57652a48ceafd4ece8e4df970df",
+          "declaration": "test_native_resource_readiness_matches_public_promotions",
+          "declaration_line": 61,
+          "declaration_end": 136,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions"
+          ]
+        }
+      ]
     },
     "gate_contract:spec_planning_resource_coverage": {
       "services": [
@@ -835,7 +978,18 @@
           ]
         }
       ],
-      "tests": []
+      "tests": [
+        {
+          "reference": "community:tests/test_spec_planning_resource_parity.py:61",
+          "git_blob": "1fc03883fb17f57652a48ceafd4ece8e4df970df",
+          "declaration": "test_native_resource_readiness_matches_public_promotions",
+          "declaration_line": 61,
+          "declaration_end": 136,
+          "inventory_ids": [
+            "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions"
+          ]
+        }
+      ]
     },
     "gate_contract:code_traceability_refinement_evidence": {
       "services": [
@@ -2929,7 +3083,7 @@
   },
   "counts": {
     "normalized_contracts": 61,
-    "declaration_anchors": 175,
+    "declaration_anchors": 189,
     "module_anchors": 36,
     "board_settings": 58,
     "board_settings_with_lexical_lookup": 52,

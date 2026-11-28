@@ -72225,7 +72225,8 @@
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-planning-exception-precedence-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_architecture": {
@@ -72235,7 +72236,8 @@
         "inventory/r5-installed-planning-gate-census.json",
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_business_coverage": {
@@ -72244,7 +72246,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_code_evidence": {
@@ -72254,7 +72257,8 @@
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-code-evidence-skip-restart-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_contract_coverage": {
@@ -72263,7 +72267,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_decision_verification": {
@@ -72272,7 +72277,8 @@
         "inventory/r5-spec-planning-structural-gate-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-current-decision-planning-policy-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_integration_coverage": {
@@ -72281,7 +72287,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_observability_coverage": {
@@ -72290,7 +72297,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_policy_compliance": {
@@ -72300,7 +72308,8 @@
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
         "inventory/r5-spec-planning-resource-status-verification.json",
         "inventory/r5-mcp-planning-board-read-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_requirement_lint": {
@@ -72308,7 +72317,8 @@
       "evidence": [
         "tests/test_spec_planning_lint_parity.py",
         "inventory/r5-installed-planning-gate-census.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_resource_coverage": {
@@ -72319,7 +72329,8 @@
         "inventory/r5-installed-planning-gate-census.json",
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
@@ -72328,7 +72339,8 @@
         "inventory/r5-spec-planning-structural-gate-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_technical_coverage": {
@@ -72337,7 +72349,8 @@
         "inventory/r5-board-coverage-override-verification.json",
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_planning_test_card_coverage": {
@@ -72348,7 +72361,8 @@
         "inventory/r5-board-gate-effect-verification.json",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-planning-exception-precedence-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "gate_contract:spec_qualitative_evaluation": {
@@ -102648,7 +102662,8 @@
     "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:community:tests/test_spec_planning_manifest.py#test_all_native_revision_triggers_compile_for_every_writer_operation": {
@@ -102720,7 +102735,8 @@
     "test_baseline:community:tests/test_spec_planning_policy_parity.py#test_native_policy_readiness_and_public_promotions": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions": {
@@ -102728,7 +102744,8 @@
       "evidence": [
         "inventory/r5-retained-pytest-results.csv",
         "inventory/r5-spec-planning-resource-status-verification.json",
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:community:tests/test_spec_takedown_ts17_ts27.py#test_ts18_sweep_intent_uses_the_controlled_batch_clock": {
@@ -165285,7 +165302,8 @@
         "inventory/r5-retained-pytest-results.csv",
         "inventory/r5-board-gate-explanations-verification.json",
         "inventory/r5-retained-pytest-rechecks.csv",
-        "inventory/r5-current-changed-test-verification.json"
+        "inventory/r5-current-changed-test-verification.json",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_spec_planning_readiness.py#test_complete_readiness_keeps_native_ids_and_has_no_combined_score": {
@@ -166155,7 +166173,8 @@
     "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-results.csv"
+        "inventory/r5-retained-pytest-results.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_spec_validation_composition.py#test_receipt_scope_does_not_cross_actor_or_realm": {
@@ -167245,7 +167264,8 @@
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-retained-pytest-rechecks.csv"
+        "inventory/r5-retained-pytest-rechecks.csv",
+        "inventory/r5-gate-test-execution.json"
       ]
     },
     "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_planning_does_not_require_an_artificial_decision": {

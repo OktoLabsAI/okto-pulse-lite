@@ -8199,3 +8199,24 @@ The other 32 rows have module-level references or separately linked
 evidence. This replay measures source tests. The broader behavioral
 coverage in A02 and A03 and the Board policy verification in A16 remain
 partial. [Gate test results](inventory/r5-gate-test-execution.json).
+
+### Exact cases for the 14 Spec planning gates
+
+The Spec planning rows now cite the six test declarations in the pinned
+Core and Community trees. On Lite source `c0cd58c1`, the expanded replay
+passed 180 cases across 47 selectors. Of these, 110 cases map to the 14
+planning gates. Each shared parameterized test assigns its cases to the
+gate the assertion exercises.
+
+The fixtures check native readiness and promotion through REST and MCP,
+rollback on rejected promotions, requirement links and Code Evidence
+integrity. Separate Architecture cases exercise a missing resource, an
+explicitly inapplicable resource and a disabled Board policy. Mockup
+coverage has its own cases. The Community replay used the existing
+wheel's version metadata to satisfy the composition check while loading
+the branch source. Each suite used disposable stores.
+
+The matrix now has exact test declarations for 43 of 61 gate contracts.
+The remaining 18 SDLC rows still cite test modules. The release-wide
+behavioral and Board policy criteria remain partial.
+[Per-gate cases](inventory/r5-gate-test-execution.json).

@@ -1,29 +1,33 @@
 {
-  "scope": "Terminal pytest replay of the exact test declarations referenced by Gate Matrix source anchors, on the recorded Lite source. Unlinked contracts may have separate service and installed-runtime evidence.",
-  "source_commit": "6926e273b0bab438b48e8f574e589b1ce0dfeb34",
+  "scope": "Terminal Pytest replay of the exact test declarations referenced by Gate Matrix source anchors on the recorded Lite source. Planning case assignments identify the per-gate parameters of shared tests.",
+  "source_commit": "c0cd58c1701458d4a9a62c39638acd1dc1217997",
   "selection": {
-    "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/selection.json",
-    "sha256": "46498f0bac21e748607d15eecb33b4963363ca65a602d30dbadd829e4fa2aeb0"
+    "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/selection.json",
+    "sha256": "220b863795d2e9a82810bed3c6d4de0bb030d5d2a7e7b336d3a8a02b4374f197"
   },
   "runs": {
     "core": {
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/core/junit.xml",
-        "sha256": "bfeb04fba0cd7cc6a985970273749745feea73d5a7954a6f4994e07ea46e9255"
+        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/core/junit.xml",
+        "sha256": "a839c536876d8e303f3f4ba0773bc00a762e3b0778ef64d2987ecfc012326e55"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/core/exit.txt",
+        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/core/exit.txt",
         "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
       }
     },
     "community": {
       "junit": {
-        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/community/junit.xml",
-        "sha256": "6e2541f0255d568d97ce2516859bb7a3b81f47137a8c8fae8162eaab0c627438"
+        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/community-with-metadata/junit.xml",
+        "sha256": "62c141b34ad1f4c53a7506d8380f61a8385dcb7873cf8a89258f1250867ad4ef"
       },
       "exit": {
-        "path": "D:/tmp/r5qa-5ff971bc/gate-selectors-6926e273-runtime/community/exit.txt",
+        "path": "D:/tmp/r5qa-5ff971bc/planning-gate-selectors-c0cd58c1/community-with-metadata/exit.txt",
         "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+      },
+      "distribution_metadata": {
+        "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+        "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
       }
     }
   },
@@ -70,20 +74,48 @@
       "test_baseline:core:tests/test_path_b_e2e.py#test_676b_eligible_amendment_unblocks_content_locked_bug_without_bypass",
       "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence"
     ],
-    "gate_contract:spec_planning_acceptance_coverage": [],
-    "gate_contract:spec_planning_test_card_coverage": [],
-    "gate_contract:spec_planning_business_coverage": [],
-    "gate_contract:spec_planning_technical_coverage": [],
-    "gate_contract:spec_planning_contract_coverage": [],
-    "gate_contract:spec_planning_integration_coverage": [],
-    "gate_contract:spec_planning_observability_coverage": [],
-    "gate_contract:spec_planning_task_requirement_links": [],
-    "gate_contract:spec_planning_decision_verification": [],
-    "gate_contract:spec_planning_code_evidence": [],
-    "gate_contract:spec_planning_requirement_lint": [],
-    "gate_contract:spec_planning_policy_compliance": [],
-    "gate_contract:spec_planning_architecture": [],
-    "gate_contract:spec_planning_resource_coverage": [],
+    "gate_contract:spec_planning_acceptance_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_test_card_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_business_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_technical_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_contract_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_integration_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_observability_coverage": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_task_requirement_links": [
+      "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links"
+    ],
+    "gate_contract:spec_planning_decision_verification": [
+      "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback"
+    ],
+    "gate_contract:spec_planning_code_evidence": [
+      "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip"
+    ],
+    "gate_contract:spec_planning_requirement_lint": [
+      "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions"
+    ],
+    "gate_contract:spec_planning_policy_compliance": [
+      "test_baseline:community:tests/test_spec_planning_policy_parity.py#test_native_policy_readiness_and_public_promotions"
+    ],
+    "gate_contract:spec_planning_architecture": [
+      "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions"
+    ],
+    "gate_contract:spec_planning_resource_coverage": [
+      "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions"
+    ],
     "gate_contract:code_traceability_refinement_evidence": [
       "test_baseline:core:tests/test_code_traceability_gate.py#test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt"
     ],
@@ -165,6 +197,21 @@
       "edition": "community",
       "selector": "tests/test_delivery_inline_execution.py::test_replay_rechecks_current_attestor_allowlist",
       "test_git_blob": "9d2e7b67204b724e2f6835bd61a1ca107257b54f"
+    },
+    "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions": {
+      "edition": "community",
+      "selector": "tests/test_spec_planning_lint_parity.py::test_native_lint_readiness_and_public_promotions",
+      "test_git_blob": "d550b4f2548e255a554b0a44a65f53060ec69c69"
+    },
+    "test_baseline:community:tests/test_spec_planning_policy_parity.py#test_native_policy_readiness_and_public_promotions": {
+      "edition": "community",
+      "selector": "tests/test_spec_planning_policy_parity.py::test_native_policy_readiness_and_public_promotions",
+      "test_git_blob": "f8ef3fcbef00c191e8325fa2d91669ef16a7c125"
+    },
+    "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions": {
+      "edition": "community",
+      "selector": "tests/test_spec_planning_resource_parity.py::test_native_resource_readiness_matches_public_promotions",
+      "test_git_blob": "c5afc9866a63550c334ac32254b7ca7949351674"
     },
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority": {
       "edition": "core",
@@ -351,10 +398,25 @@
       "selector": "upstream/core/tests/test_spec_evaluation_currentness.py::test_decomposition_uses_only_current_approvals_and_preserves_native_average",
       "test_git_blob": "53e893b68f29326353bc22fb4595ecd331ac0f8f"
     },
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_planning_readiness.py::test_code_evidence_summary_preserves_native_integrity_even_with_skip",
+      "test_git_blob": "5efdde8265380a8d40c1812149e19f5a70fe7c87"
+    },
+    "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_spec_validation_composition.py::test_native_coverage_readiness_matches_promotion_and_rollback",
+      "test_git_blob": "78eb5d3525aecf8daf7f1a4b581fd70035232b1a"
+    },
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": {
       "edition": "core",
       "selector": "upstream/core/tests/test_task_rejected_lifecycle_core.py::test_bug_completion_rechecks_missing_regression_evidence",
       "test_git_blob": "07ceb4379098aa8edc013e7d4bd0561ffbe8441f"
+    },
+    "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links": {
+      "edition": "core",
+      "selector": "upstream/core/tests/test_task_requirement_link_gate.py::test_spec_gate_lists_normal_cards_without_requirement_links",
+      "test_git_blob": "3edeaf8a49d646dbc6bb228a40a19ff9d59a0cb6"
     },
     "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board": {
       "edition": "core",
@@ -370,6 +432,80 @@
   "passing_variants": {
     "test_baseline:community:tests/test_delivery_inline_execution.py#test_replay_rechecks_current_attestor_allowlist": [
       "test_replay_rechecks_current_attestor_allowlist"
+    ],
+    "test_baseline:community:tests/test_spec_planning_lint_parity.py#test_native_lint_readiness_and_public_promotions": [
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-True-rest]"
+    ],
+    "test_baseline:community:tests/test_spec_planning_policy_parity.py#test_native_policy_readiness_and_public_promotions": [
+      "test_native_policy_readiness_and_public_promotions[advisory-60-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-60-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[advisory-60-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-60-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[off-None-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[off-None-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[off-None-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[off-None-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-True-rest]"
+    ],
+    "test_baseline:community:tests/test_spec_planning_resource_parity.py#test_native_resource_readiness_matches_public_promotions": [
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-True-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-True-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-True-rest]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-True-rest]"
     ],
     "test_baseline:core:tests/test_af23_allowed_transitions.py#test_read_model_projects_the_same_runtime_transition_authority": [
       "test_read_model_projects_the_same_runtime_transition_authority[ideation-authority0]",
@@ -509,8 +645,56 @@
     "test_baseline:core:tests/test_spec_evaluation_currentness.py#test_decomposition_uses_only_current_approvals_and_preserves_native_average": [
       "test_decomposition_uses_only_current_approvals_and_preserves_native_average"
     ],
+    "test_baseline:core:tests/test_spec_planning_readiness.py#test_code_evidence_summary_preserves_native_integrity_even_with_skip": [
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-board]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-none]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-spec]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-board]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-none]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-spec]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-board]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-none]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-spec]"
+    ],
+    "test_baseline:core:tests/test_spec_validation_composition.py#test_native_coverage_readiness_matches_promotion_and_rollback": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-True-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-True-rest]"
+    ],
     "test_baseline:core:tests/test_task_rejected_lifecycle_core.py#test_bug_completion_rechecks_missing_regression_evidence": [
       "test_bug_completion_rechecks_missing_regression_evidence"
+    ],
+    "test_baseline:core:tests/test_task_requirement_link_gate.py#test_spec_gate_lists_normal_cards_without_requirement_links": [
+      "test_spec_gate_lists_normal_cards_without_requirement_links"
     ],
     "test_baseline:core:tests/test_task_validation_policy.py#test_each_field_resolves_from_current_spec_then_board": [
       "test_each_field_resolves_from_current_spec_then_board[False]",
@@ -519,6 +703,146 @@
     "test_baseline:core:tests/test_test_scenario_lifecycle.py#test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate": [
       "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate[None]",
       "test_unchanged_persisted_invalid_evidence_cannot_bypass_current_gate[evidence1]"
+    ]
+  },
+  "planning_gate_passing_variants": {
+    "gate_contract:spec_planning_acceptance_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[acceptance_criteria-acceptance_coverage-entry0-True-rest]"
+    ],
+    "gate_contract:spec_planning_test_card_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[test_scenarios-test_card_coverage-entry1-True-rest]"
+    ],
+    "gate_contract:spec_planning_business_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[functional_requirements-business_coverage-entry2-True-rest]"
+    ],
+    "gate_contract:spec_planning_technical_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[technical_requirements-technical_coverage-entry3-True-rest]"
+    ],
+    "gate_contract:spec_planning_contract_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[api_contracts-contract_coverage-entry4-True-rest]"
+    ],
+    "gate_contract:spec_planning_integration_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[integration_requirements-integration_coverage-entry5-True-rest]"
+    ],
+    "gate_contract:spec_planning_observability_coverage": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[observability_requirements-observability_coverage-entry6-True-rest]"
+    ],
+    "gate_contract:spec_planning_decision_verification": [
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-False-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-False-rest]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-True-mcp]",
+      "test_native_coverage_readiness_matches_promotion_and_rollback[decisions-decision_verification-entry7-True-rest]"
+    ],
+    "gate_contract:spec_planning_task_requirement_links": [
+      "test_spec_gate_lists_normal_cards_without_requirement_links"
+    ],
+    "gate_contract:spec_planning_code_evidence": [
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-board]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-none]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[complete-spec]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-board]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-none]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[incomplete-spec]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-board]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-none]",
+      "test_code_evidence_summary_preserves_native_integrity_even_with_skip[unavailable-spec]"
+    ],
+    "gate_contract:spec_planning_requirement_lint": [
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_clean-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-accepted_findings-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[approved-missing-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_clean-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-accepted_findings-True-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-False-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-False-rest]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-True-mcp]",
+      "test_native_lint_readiness_and_public_promotions[review-missing-True-rest]"
+    ],
+    "gate_contract:spec_planning_policy_compliance": [
+      "test_native_policy_readiness_and_public_promotions[advisory-60-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-60-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[advisory-60-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-60-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[advisory-None-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-60-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-95-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[blocking-None-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[off-None-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[off-None-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[off-None-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[off-None-True-rest]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-False-mcp]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-False-rest]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-True-mcp]",
+      "test_native_policy_readiness_and_public_promotions[unavailable-95-True-rest]"
+    ],
+    "gate_contract:spec_planning_architecture": [
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_missing-True-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_na-True-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[architecture_off-True-rest]"
+    ],
+    "gate_contract:spec_planning_resource_coverage": [
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-False-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-False-rest]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-True-mcp]",
+      "test_native_resource_readiness_matches_public_promotions[uncovered_mockup-True-rest]"
     ]
   }
 }

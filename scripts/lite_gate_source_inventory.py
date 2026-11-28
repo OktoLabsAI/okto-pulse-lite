@@ -17,6 +17,55 @@ from verify_lite_standard_qualification import junit_identity, observe_junit
 REPORT = "inventory/r5-gate-source-references.json"
 TEST_EXECUTION = "inventory/r5-gate-test-execution.json"
 SCHEMAS = "src/okto_pulse/core/models/schemas.py"
+PLANNING_GATE_PREFIX = "gate_contract:spec_planning_"
+PLANNING_COVERAGE_TEST = (
+    "test_baseline:core:tests/test_spec_validation_composition.py"
+    "#test_native_coverage_readiness_matches_promotion_and_rollback"
+)
+PLANNING_RESOURCE_TEST = (
+    "test_baseline:community:tests/test_spec_planning_resource_parity.py"
+    "#test_native_resource_readiness_matches_public_promotions"
+)
+PLANNING_COVERAGE_FIELDS = {
+    "acceptance_coverage": "acceptance_criteria",
+    "test_card_coverage": "test_scenarios",
+    "business_coverage": "functional_requirements",
+    "technical_coverage": "technical_requirements",
+    "contract_coverage": "api_contracts",
+    "integration_coverage": "integration_requirements",
+    "observability_coverage": "observability_requirements",
+    "decision_verification": "decisions",
+}
+PLANNING_TESTS = {
+    **{gate: (PLANNING_COVERAGE_TEST, (f"{field}-{gate}-",))
+       for gate, field in PLANNING_COVERAGE_FIELDS.items()},
+    "task_requirement_links": (
+        "test_baseline:core:tests/test_task_requirement_link_gate.py"
+        "#test_spec_gate_lists_normal_cards_without_requirement_links", (),
+    ),
+    "code_evidence": (
+        "test_baseline:core:tests/test_spec_planning_readiness.py"
+        "#test_code_evidence_summary_preserves_native_integrity_even_with_skip", (),
+    ),
+    "requirement_lint": (
+        "test_baseline:community:tests/test_spec_planning_lint_parity.py"
+        "#test_native_lint_readiness_and_public_promotions", (),
+    ),
+    "policy_compliance": (
+        "test_baseline:community:tests/test_spec_planning_policy_parity.py"
+        "#test_native_policy_readiness_and_public_promotions", (),
+    ),
+    "architecture": (PLANNING_RESOURCE_TEST, ("architecture_missing-", "architecture_na-", "architecture_off-")),
+    "resource_coverage": (PLANNING_RESOURCE_TEST, ("uncovered_mockup-",)),
+}
+
+
+def planning_test_references(tests):
+    references = {}
+    for gate, (identity, _) in PLANNING_TESTS.items():
+        row = tests[identity]
+        references[gate] = [f"{row['repository']}:{row['path']}:{row['line']}"]
+    return references
 
 
 def setting_source(row, schemas, declarations, blob, lexical_names):
@@ -40,6 +89,7 @@ def setting_source(row, schemas, declarations, blob, lexical_names):
 
 
 def build_gate_source_inventory(gates, candidates, tests, schemas):
+    exact_planning_references = planning_test_references(tests)
     sources = {}
     for edition, pin in BASELINES.items():
         sources[edition] = {
@@ -124,9 +174,13 @@ def build_gate_source_inventory(gates, candidates, tests, schemas):
     for key, row in gates.items():
         if not key.startswith("gate_contract:"):
             continue
+        test_references = json.loads(row["test_reference_candidates"])
+        if key.startswith(PLANNING_GATE_PREFIX):
+            if test_references != exact_planning_references[key.removeprefix(PLANNING_GATE_PREFIX)]:
+                raise ValueError(f"Planning test reference does not match its pinned declaration: {key}")
         normalized[key] = {
             "services": [anchor(ref, key) for ref in json.loads(row["service_reference_candidates"])],
-            "tests": [anchor(ref, key) for ref in json.loads(row["test_reference_candidates"])],
+            "tests": [anchor(ref, key) for ref in test_references],
         }
 
     return {
@@ -185,6 +239,26 @@ def gate_test_variants(bindings, report_paths):
     return {identity: sorted(names) for identity, names in sorted(variants.items())}
 
 
+def planning_gate_variants(contracts, variants):
+    covered = {}
+    assigned = defaultdict(list)
+    for gate, (identity, prefixes) in PLANNING_TESTS.items():
+        key = PLANNING_GATE_PREFIX + gate
+        if contracts[key] != [identity]:
+            raise ValueError(f"Planning gate lacks its exact test declaration: {key}")
+        results = variants[identity]
+        selected = [name for name in results if not prefixes or name.partition("[")[2].startswith(prefixes)]
+        if not selected or any(not any(name.partition("[")[2].startswith(prefix) for name in selected)
+                               for prefix in prefixes):
+            raise ValueError(f"Planning gate lacks a passing case for each declared parameter: {key}")
+        covered[key] = selected
+        assigned[identity].extend(selected)
+    for identity, cases in assigned.items():
+        if sorted(cases) != variants[identity]:
+            raise ValueError(f"Planning test cases must belong to exactly one gate: {identity}")
+    return covered
+
+
 def verify_gate_test_execution(root, source_report, tests, entries, *, verify_artifacts):
     report = json.loads((root / TEST_EXECUTION).read_bytes())
     contracts, bindings = gate_test_bindings(source_report, tests, report["source_commit"])
@@ -203,6 +277,9 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
                 or any(result.partition("[")[0] != name for result in results)
                 or (name in results and len(results) != 1)):
             raise ValueError(f"Invalid gate test variants for {identity}")
+    planning = planning_gate_variants(contracts, variants)
+    if report["planning_gate_passing_variants"] != planning:
+        raise ValueError("Planning gate results differ from their exact parameter variants")
     editions = {row["edition"] for row in bindings.values()}
     if report["runs"].keys() != editions:
         raise ValueError("Gate test execution is missing an edition")
@@ -216,6 +293,8 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
         for edition, run in report["runs"].items():
             if verify_file(root, run["exit"]).read_text().strip() != "0":
                 raise ValueError(f"Gate test replay did not exit successfully for {edition}")
+            if "distribution_metadata" in run:
+                verify_file(root, run["distribution_metadata"])
             junit[edition] = verify_file(root, run["junit"])
         if gate_test_variants(bindings, junit) != variants:
             raise ValueError("Gate test results differ from the JUnit evidence")
@@ -225,6 +304,8 @@ def verify_gate_test_execution(root, source_report, tests, entries, *, verify_ar
         "contracts_without_exact_pytest_selectors": sum(not identities for identities in contracts.values()),
         "selectors": len(bindings),
         "passing_variants": sum(map(len, variants.values())),
+        "planning_contracts_with_exact_variants": len(planning),
+        "planning_passing_variants": sum(map(len, planning.values())),
         "test_selectors_with_unchanged_file": sum(current[identity] == row for identity, row in bindings.items()),
     }
 

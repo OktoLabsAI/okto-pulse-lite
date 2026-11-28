@@ -11,6 +11,7 @@ import re
 
 from lite_baseline_inventory import ROOT, write_csv, write_json
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
+from lite_gate_source_inventory import PLANNING_GATE_PREFIX, planning_test_references
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
@@ -5001,7 +5002,6 @@ def crosswalk(routes: list[dict], snapshots: Path) -> list[dict]:
 
 
 PLANNING_REGISTRY_PATH = "src/okto_pulse/core/domain/spec_planning_readiness.py"
-PLANNING_GATE_PREFIX = "gate_contract:spec_planning_"
 PLANNING_GATE_ALIASES = {
     "spec_validation": "gate_contract:spec_validation",
     "decomposition": "gate_contract:spec_qualitative_evaluation",
@@ -5041,6 +5041,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     )
     methods = {node.name: node for node in card_service.body if isinstance(node, ast.AsyncFunctionDef)}
     settings_by_field = {setting["setting"]: setting for setting in board_settings}
+    test_refs = planning_test_references({row["id"]: row for row in read_csv(INVENTORY / "test_baseline.csv")})
     purposes = {
         "acceptance_coverage": "Require scenario coverage for acceptance criteria.",
         "test_card_coverage": "Require an active linked Test Card for each scenario.",
@@ -5086,7 +5087,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
             }, ensure_ascii=False, sort_keys=True),
             "ui_references": setting["ui_references"] if setting else "[]",
             "service_reference_candidates": json.dumps([service_ref]),
-            "test_reference_candidates": "[]",
+            "test_reference_candidates": json.dumps(test_refs[key]),
             "disposition": "KEEP",
             "authority": "DEFAULT KEEP/A1-06",
             "resulting_rule": purposes[key],
@@ -5170,7 +5171,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
             }, ensure_ascii=False, sort_keys=True),
             "ui_references": json.dumps(ui_refs),
             "service_reference_candidates": json.dumps([f"core:{readiness_path}:{observations[key]}"]),
-            "test_reference_candidates": "[]",
+            "test_reference_candidates": json.dumps(test_refs[key]),
             "disposition": "KEEP",
             "authority": "DEFAULT KEEP/A1-06",
             "resulting_rule": purpose,

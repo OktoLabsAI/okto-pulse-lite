@@ -365,7 +365,7 @@
     "gate_contract_and_setting_rows": 119,
     "gate_source_references": {
       "normalized_contracts": 61,
-      "declaration_anchors": 175,
+      "declaration_anchors": 189,
       "module_anchors": 36,
       "board_settings": 58,
       "board_settings_with_lexical_lookup": 52,
@@ -374,11 +374,13 @@
       "gate_candidates": 1166,
       "gate_candidates_with_direct_anchors": 43,
       "direct_test_execution": {
-        "contracts_with_exact_pytest_selectors": 29,
-        "contracts_without_exact_pytest_selectors": 32,
-        "selectors": 41,
-        "passing_variants": 70,
-        "test_selectors_with_unchanged_file": 41
+        "contracts_with_exact_pytest_selectors": 43,
+        "contracts_without_exact_pytest_selectors": 18,
+        "selectors": 47,
+        "passing_variants": 180,
+        "planning_contracts_with_exact_variants": 14,
+        "planning_passing_variants": 110,
+        "test_selectors_with_unchanged_file": 47
       }
     },
     "normalized_gate_contracts": 9,
