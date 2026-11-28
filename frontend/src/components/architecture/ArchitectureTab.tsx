@@ -712,6 +712,9 @@ export function ArchitectureTab({
   const [warningAcknowledged, setWarningAcknowledged] = useState(false);
   const [focusRequest, setFocusRequest] = useState<{ diagramId: string; elementId: string; signal: number } | null>(null);
   const [showImport, setShowImport] = useState(false);
+  const refreshButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreImportFocus = useCallback((opener: HTMLElement | null) =>
+    opener instanceof HTMLButtonElement && opener.disabled ? refreshButtonRef.current : null, []);
   const [newTitle, setNewTitle] = useState('');
   const [newDescription, setNewDescription] = useState('');
   const [newDiagramFormat, setNewDiagramFormat] = useState<AuthoringDiagramFormat>('mermaid');
@@ -1323,8 +1326,8 @@ export function ArchitectureTab({
       if (!isCurrent()) throw new Error('Architecture context changed. Read the original resource to inspect the outcome.');
       const receipt = { id: updated.id, version: updated.version, kind: 'import' as const };
       setConfirmedSave(receipt);
-      setShowImport(false);
       await reloadSavedArchitecture(receipt);
+      if (isCurrent()) setShowImport(false);
     } catch (error) {
       if (isCurrent()) handleMutationError(error);
       throw error;
@@ -1730,7 +1733,7 @@ export function ArchitectureTab({
               <FileUp size={15} />
             </button>
           )}
-          <button type="button" onClick={() => void refresh()} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Refresh">
+          <button ref={refreshButtonRef} type="button" onClick={() => void refresh()} className="p-1.5 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800" title="Refresh">
             <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
           </button>
         </div>
@@ -2344,6 +2347,7 @@ export function ArchitectureTab({
       <ExcalidrawImportDialog
         key={`${readScope}:${renderedGeneration}`}
         open={showImport}
+        restoreFocusFallback={restoreImportFocus}
         onClose={() => { if (currentReadScope.current.scope === readScope && currentReadScope.current.generation === renderedGeneration && !saving) setShowImport(false); }}
         onImport={importExcalidraw}
         blockedReason={saveOutcomeUnknown ? 'The import outcome is unknown. Close this dialog and inspect current resources before a new operation.'

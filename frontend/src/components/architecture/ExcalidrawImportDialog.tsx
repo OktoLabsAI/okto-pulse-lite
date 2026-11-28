@@ -31,6 +31,7 @@ interface ExcalidrawImportDialogProps {
   replaceOptions?: { id: string; title: string }[];
   blockedReason?: string;
   baseReview?: ReactNode;
+  restoreFocusFallback?: (opener: HTMLElement | null) => HTMLElement | null;
 }
 
 export function ExcalidrawImportDialog({
@@ -41,9 +42,10 @@ export function ExcalidrawImportDialog({
   replaceOptions = [],
   blockedReason,
   baseReview,
+  restoreFocusFallback,
 }: ExcalidrawImportDialogProps) {
   const titleId = useId();
-  const { dialogRef, onKeyDown } = useDialogFocusTrap(open);
+  const { dialogRef, onKeyDown } = useDialogFocusTrap(open, undefined, restoreFocusFallback);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [title, setTitle] = useState('Imported architecture');
   const [description, setDescription] = useState('');

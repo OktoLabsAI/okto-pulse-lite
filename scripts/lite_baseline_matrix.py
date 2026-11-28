@@ -321,7 +321,9 @@ UI_DELTA_SYMBOLS = {
         "<module>", "DEFAULT_TEMPLATE_SETTINGS", "toBoardSettings", "DefaultBoardConfigPanel",
     },
     "frontend/src/components/board/BoardSettingsForm.tsx": {"<module>", "BoardSettingsForm"},
-    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {"<module>", "ExcalidrawImportDialog"},
+    "frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
+        "<module>", "ExcalidrawImportDialog", "ExcalidrawImportDialogProps",
+    },
     "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {"<module>"},
     "frontend/src/components/help/HelpPanel.tsx": {"<module>", "HelpPanel", "MCP_URL_EXAMPLE_KEY"},
     "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {"<module>"},
@@ -4125,7 +4127,10 @@ FILE_DELTAS = {
     ("core", "src/okto_pulse/core/application/use_cases/architecture_crud.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and count the Card copy summary inside the copy transaction."),
     ("community", "src/okto_pulse/community/api/architecture.py"): ("M02/R08/A1-10", "Preserve Mermaid source access and offer the native copy profiles alongside the existing design array."),
     ("core", "src/okto_pulse/core/mcp/copy_projection.py"): ("M01/M02/R08", "Share exact copy result shaping between the REST and native MCP adapters while retaining native metrics."),
-    ("community", "frontend/src/components/architecture/ArchitectureTab.tsx"): ("A1-10", "Offer new Mermaid source and preserve Excalidraw canvas, creation and imports."),
+    ("community", "frontend/src/components/architecture/ArchitectureTab.tsx"): (
+        "A1-10/K13/A62",
+        "Preserve Excalidraw canvas, creation and imports alongside new Mermaid source. Restore focus after import readback.",
+    ),
     ("community", "frontend/src/components/architecture/ArchitectureDiagramEditor.tsx"): ("A1-10", "Add a sandboxed Mermaid preview and keep exact source editing alongside the original visual editor."),
     ("community", "frontend/src/components/architecture/__tests__/ArchitectureDiagramEditor.test.tsx"): ("A1-10", "Verify isolated preview, syntax error display and exact Mermaid source editing alongside Excalidraw."),
     ("community", "pyproject.toml"): ("M01/R07", "Merge package metadata, dependencies, entry points and wheel contents."),

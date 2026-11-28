@@ -2,8 +2,8 @@
   "total_inventory": 32350,
   "status": "PENDING acceptance evidence",
   "dispositions": {
-    "KEEP": 27725,
-    "MODIFY": 4621,
+    "KEEP": 27718,
+    "MODIFY": 4628,
     "REMOVE": 4
   },
   "surfaces": {
@@ -31930,10 +31930,9 @@
       ]
     },
     "files:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv",
         "inventory/r5-ui-bundle-module-verification.json"
       ]
     },
@@ -31961,11 +31960,10 @@
       ]
     },
     "files:community:frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
-        "inventory/ui-preservation-source.json",
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/ui-preservation-source.json"
       ]
     },
     "files:community:frontend/src/components/architecture/__tests__/architectureVisualRegistry.test.ts": {
@@ -62122,7 +62120,7 @@
       ]
     },
     "frontend_test_files:community:frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {
-      "disposition": "KEEP",
+      "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-frontend-v043-paired-results.json"
@@ -170188,22 +170186,16 @@
       ]
     },
     "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialog:ExcalidrawImportDialog:35": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportDialogProps::13": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/ExcalidrawImportDialog.tsx#ExcalidrawImportPreflight:ExcalidrawImportPreflight:6": {
       "disposition": "KEEP",
@@ -170242,10 +170234,8 @@
       ]
     },
     "ui_components:community:frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx#<module>::1": {
-      "disposition": "KEEP",
-      "evidence": [
-        "inventory/r5-pinned-source-results.csv"
-      ]
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "ui_components:community:frontend/src/components/architecture/__tests__/architectureVisualRegistry.test.ts#<module>::1": {
       "disposition": "KEEP",
