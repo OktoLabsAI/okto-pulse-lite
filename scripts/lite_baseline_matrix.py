@@ -6692,6 +6692,13 @@ def write_ui_classifications(path: Path, matrix: dict[str, dict]) -> None:
         csv.DictWriter(stream, fields, lineterminator="\n", quoting=csv.QUOTE_ALL).writerows(components)
 
 
+def write_domain_classifications(path: Path, matrix: dict[str, dict]) -> None:
+    declarations = read_csv(path)
+    for declaration in declarations:
+        declaration["disposition"] = matrix[declaration["id"]]["disposition"]
+    write_csv(path, " ".join(declarations[0]), declarations)
+
+
 def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], resources: list[dict]) -> None:
     order = build_matrix(INVENTORY, routes, tools, settings, resources)
     write_csv(ROOT / "CHANGE_MATRIX.csv", " ".join(order[0]), order)
@@ -6700,6 +6707,7 @@ def write_matrix(routes: list[dict], tools: list[dict], settings: list[dict], re
         route["disposition"] = matrix[route["id"]]["disposition"]
     write_csv(INVENTORY / "api_routes.csv", " ".join(routes[0]), routes)
     write_ui_classifications(INVENTORY / "ui_components.csv", matrix)
+    write_domain_classifications(INVENTORY / "domain.csv", matrix)
 
     coverage_path = INVENTORY / "feature-preservation-coverage.json"
     recorded = read_json(coverage_path)["surfaces"] if coverage_path.is_file() else {}

@@ -729,7 +729,8 @@
   "change_matrix_replay": {
     "classifications_verified": 33587,
     "rest_inventory_classifications_verified": 433,
-    "ui_inventory_classifications_verified": 3762
+    "ui_inventory_classifications_verified": 3762,
+    "domain_inventory_classifications_verified": 4327
   },
   "matrix_dispositions": {
     "KEEP": 28874,
@@ -762,6 +763,107 @@
       "missing_declaration": 4
     },
     "linked_declarations": 1741,
+    "domain_classifications": {
+      "assignment": {
+        "KEEP": 202,
+        "MODIFY": 2
+      },
+      "class": {
+        "MODIFY": 7,
+        "KEEP": 419
+      },
+      "dataclass": {
+        "KEEP": 1715,
+        "MODIFY": 11
+      },
+      "enum": {
+        "KEEP": 367,
+        "MODIFY": 1
+      },
+      "enum_factory": {
+        "KEEP": 2
+      },
+      "function": {
+        "KEEP": 435,
+        "MODIFY": 14
+      },
+      "named_tuple": {
+        "KEEP": 1
+      },
+      "protocol": {
+        "KEEP": 278,
+        "MODIFY": 2
+      },
+      "pydantic_factory": {
+        "KEEP": 15
+      },
+      "pydantic_model": {
+        "KEEP": 796,
+        "MODIFY": 16,
+        "REMOVE": 1
+      },
+      "type_alias": {
+        "KEEP": 31
+      },
+      "typed_dict": {
+        "KEEP": 12
+      }
+    },
+    "domain_source_outcomes": {
+      "assignment": {
+        "unchanged_declaration": 52,
+        "qualified_whole_file": 150,
+        "changed_declaration": 1,
+        "missing_declaration": 1
+      },
+      "class": {
+        "changed_declaration": 7,
+        "unchanged_declaration": 210,
+        "qualified_whole_file": 209
+      },
+      "dataclass": {
+        "unchanged_declaration": 360,
+        "qualified_whole_file": 1355,
+        "changed_declaration": 11
+      },
+      "enum": {
+        "qualified_whole_file": 279,
+        "unchanged_declaration": 88,
+        "changed_declaration": 1
+      },
+      "enum_factory": {
+        "unchanged_declaration": 2
+      },
+      "function": {
+        "qualified_whole_file": 308,
+        "unchanged_declaration": 128,
+        "changed_declaration": 13
+      },
+      "named_tuple": {
+        "qualified_whole_file": 1
+      },
+      "protocol": {
+        "qualified_whole_file": 268,
+        "unchanged_declaration": 10,
+        "changed_declaration": 2
+      },
+      "pydantic_factory": {
+        "unchanged_declaration": 15
+      },
+      "pydantic_model": {
+        "qualified_whole_file": 359,
+        "unchanged_declaration": 437,
+        "changed_declaration": 16,
+        "missing_declaration": 1
+      },
+      "type_alias": {
+        "qualified_whole_file": 14,
+        "unchanged_declaration": 17
+      },
+      "typed_dict": {
+        "qualified_whole_file": 12
+      }
+    },
     "keep_deltas_requiring_semantic_review": 0
   },
   "current_declaration_reviews": {

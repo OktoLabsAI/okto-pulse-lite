@@ -8896,3 +8896,20 @@ screenshot checksum pointer was rejected. A02 remains partial for the
 remaining rendered views and domain semantics.
 [Tagged capture catalog](inventory/ui-baseline-captures.json) and
 [frontend replay](inventory/r5-tagged-frontend-inventory-replay.json).
+
+### Tagged domain inventory classifications
+
+The independent source scan rebuilt all 4,327 domain rows from the two
+tagged Git trees. The baseline fields and stable IDs matched. The domain
+CSV now carries the final matrix dispositions of 4,273 KEEP, 53 MODIFY,
+and one REMOVE. The raw source census still records the initial KEEP
+classification for each entry.
+
+Each KEEP declaration is covered by a qualified whole file or an AST
+comparison. Replaying the declaration audit checked 1,853 domain and gate
+declarations in files with source changes. An injected KEEP label on the
+removed custom Guideline metric request was rejected. The focused
+regression run passed 325 Core and 71 Community cases across transition,
+dependency, review, scenario, readiness and knowledge workflows.
+[Domain inventory](inventory/domain.csv) and
+[source audit](inventory/r5-current-inventory-consistency.json).

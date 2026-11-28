@@ -2733,9 +2733,23 @@ def verify_declaration_results(root: Path, snapshots: dict, matrix: dict, entrie
     qualified = declaration_evidence_ids(results.values(), matrix)
     linked = {identity for identity, entry in entries.items() if DECLARATION_RESULTS in entry["evidence"]}
     same_ids("Pinned declaration source evidence", qualified, linked)
+    domain_classifications = defaultdict(Counter)
+    domain_outcomes = defaultdict(Counter)
+    for identity, declaration in snapshots["domain"].items():
+        disposition = matrix[identity]["disposition"]
+        require_fields(f"Domain inventory classification for {identity}", declaration, {
+            "disposition": disposition,
+        })
+        outcome = results[identity]["observed"] if identity in results else "qualified_whole_file"
+        if disposition == "KEEP" and outcome not in {"unchanged_declaration", "qualified_whole_file"}:
+            raise ValueError(f"Domain KEEP declaration differs from the pinned source: {identity}")
+        domain_classifications[declaration["kind"]][disposition] += 1
+        domain_outcomes[declaration["kind"]][outcome] += 1
     return {
         "outcomes": dict(Counter(row["observed"] for row in results.values())),
         "linked_declarations": len(linked),
+        "domain_classifications": dict(sorted(domain_classifications.items())),
+        "domain_source_outcomes": dict(sorted(domain_outcomes.items())),
         "keep_deltas_requiring_semantic_review": sum(
             row["observed"] != "unchanged_declaration" and matrix[identity]["disposition"] == "KEEP"
             for identity, row in results.items()
@@ -3686,6 +3700,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "classifications_verified": len(replayed),
             "rest_inventory_classifications_verified": len(routes),
             "ui_inventory_classifications_verified": len(ui),
+            "domain_inventory_classifications_verified": len(snapshots["domain"]),
         },
         "matrix_dispositions": dict(dispositions),
         "rows_with_evidence_links": dict(entries_with_evidence),
