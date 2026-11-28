@@ -8316,3 +8316,21 @@ embeddings. The earlier live-container checks remain recorded separately.
 Five exact Git file reviews and the replay artifacts are linked under A04.
 See [Compose isolation replay](inventory/r5-compose-isolation-verification.json)
 and [live container verification](inventory/r5-docker-runtime-verification.json).
+
+### Pinned SPA routes and SDLC entry points
+
+The TypeScript source audit followed the root render and named imports to
+the component exports for `/`, `/analytics`, `/kg-health` and
+`/cognitive-action-center`. It matched the three overlays' visibility
+conditions and `popstate` handlers, the initial Stories tab, and the labels,
+order and rendered panels of all five SDLC tabs against Community v0.4.3.
+The inventory now includes the actual entry points on 18 module and
+export rows with stable identities. A rebuild from the tagged frontend
+reproduced all 3,762 UI declaration identities.
+
+The CI declaration audit checks these bindings. It rejected synthetic
+commits that renamed the Analytics route, hid KG Health behind a false
+condition or changed the Stories label.
+This adds source-level evidence for A02. Browser coverage of contextual
+links and keyboard navigation remains open.
+[Navigation inventory](inventory/r5-ui-navigation-inventory.json).

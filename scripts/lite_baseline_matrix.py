@@ -1697,7 +1697,11 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/lite_baseline_ui.mjs": (
         "", "M01/A02/A03/A04/A68/A92",
-        "Inventory the pinned frontend declarations using the same symbol extraction as the preservation check.",
+        "Inventory the pinned frontend declarations with verified SPA routes and SDLC tab entry points.",
+    ),
+    "scripts/lite_ui_navigation.mjs": (
+        "navigationEntries", "M01/A02/A03/A04/A68/A92",
+        "Derive the SPA route paths, history bindings and SDLC tab destinations from tagged frontend syntax.",
     ),
     "scripts/lite_ui_symbols.mjs": (
         "topLevelSymbols, declarationSignature", "M01/A02/A03/A04/A68/A92",
@@ -1705,7 +1709,7 @@ LITE_FILE_DELTAS = {
     ),
     "scripts/verify_lite_ui_declarations.mjs": (
         "", "M01/A03/A04/A68/A92",
-        "Reject changes to named KEEP declarations in changed pinned frontend modules.",
+        "Reject changes to named KEEP declarations and pinned route or SDLC tab bindings.",
     ),
     "scripts/verify_lite_frontend_resources.mjs": (
         "", "M01/A03/A04/A68/A92",

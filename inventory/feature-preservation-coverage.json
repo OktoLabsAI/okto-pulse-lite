@@ -1,9 +1,9 @@
 {
-  "total_inventory": 32402,
+  "total_inventory": 32403,
   "status": "PENDING acceptance evidence",
   "dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4689,
+    "MODIFY": 4690,
     "REMOVE": 4
   },
   "surfaces": {
@@ -62096,6 +62096,10 @@
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json"
       ]
+    },
+    "files:lite:scripts/lite_ui_navigation.mjs": {
+      "disposition": "MODIFY",
+      "evidence": []
     },
     "files:lite:scripts/lite_ui_symbols.mjs": {
       "disposition": "MODIFY",
@@ -169045,7 +169049,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx"
+        "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#App::154": {
@@ -169063,7 +169068,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-ui-declaration-source-evidence.json"
+        "inventory/r5-ui-declaration-source-evidence.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/App.tsx#GuidedHelpRoot::50": {
@@ -169234,7 +169240,8 @@
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-remaining-ui-declaration-qualification.json"
+        "inventory/r5-remaining-ui-declaration-qualification.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsLevel::34": {
@@ -169248,7 +169255,8 @@
       "evidence": [
         "inventory/r5-remaining-ui-declaration-qualification.json",
         "inventory/r5-overview-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/AnalyticsPage.tsx#AnalyticsState::45": {
@@ -175174,7 +175182,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#COMPLEXITY_COLORS::62": {
@@ -175190,7 +175199,8 @@
         "inventory/r5-stage-keyboard-navigation-verification.json",
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/ideations/IdeationsPanel.tsx#IdeationsPanelProps::40": {
@@ -175542,7 +175552,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-delivery-accessibility-verification.json",
-        "inventory/r5-task-keyboard-navigation-verification.json"
+        "inventory/r5-task-keyboard-navigation-verification.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#CARD_TYPE_FILTERS::73": {
@@ -175570,7 +175581,8 @@
         "inventory/r5-task-keyboard-navigation-verification.json",
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/kanban/KanbanBoard.tsx#KanbanBoardProps::67": {
@@ -176135,7 +176147,8 @@
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143": {
@@ -176148,7 +176161,8 @@
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#CognitiveActionCenterView:CognitiveActionCenterView:140": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#FILTERS::65": {
@@ -176610,7 +176624,8 @@
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#<module>::1": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#CARD_GUIDANCE::936": {
@@ -176712,7 +176727,8 @@
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthViewProps::50": {
@@ -180653,7 +180669,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#GroupedRefinement::60": {
@@ -180669,7 +180686,8 @@
         "inventory/r5-stage-keyboard-navigation-verification.json",
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/refinements/RefinementsPanel.tsx#RefinementsPanelProps::40": {
@@ -183535,7 +183553,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-spec-keyboard-navigation-verification.json"
+        "inventory/r5-spec-keyboard-navigation-verification.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#DEFAULT_SPEC_GROUP_MODE::56": {
@@ -183587,7 +183606,8 @@
         "inventory/r5-spec-keyboard-navigation-verification.json",
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/specs/SpecsPanel.tsx#SpecsPanelProps::43": {
@@ -184484,7 +184504,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-help-about-stage-parity.json",
-        "inventory/r5-stage-keyboard-navigation-verification.json"
+        "inventory/r5-stage-keyboard-navigation-verification.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#STATUS_COLORS::43": {
@@ -184506,7 +184527,8 @@
         "inventory/r5-stage-keyboard-navigation-verification.json",
         "inventory/r5-rendered-capture-coverage.json",
         "inventory/r5-overview-capture-coverage.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-ui-navigation-inventory.json"
       ]
     },
     "ui_components:community:frontend/src/components/stories/StoriesPanel.tsx#StoriesPanelProps::30": {

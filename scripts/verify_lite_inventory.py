@@ -135,6 +135,7 @@ PINNED_ACCEPTANCE_SOURCE_FILES = {"tests/acceptance_v043.py", "tests/task_delive
 PINNED_INSTALLED_ACCEPTANCE = "InstalledRequirementVerificationAcceptance.test_installed_my_board_two_basis_lifecycle"
 UI_DECLARATION_EVIDENCE = INVENTORY / "r5-ui-declaration-source-evidence.json"
 UI_ABSENCE_REVIEW = INVENTORY / "r5-ui-declaration-absences.json"
+UI_NAVIGATION = "inventory/r5-ui-navigation-inventory.json"
 FRAMEWORK_HTTP_EVIDENCE = INVENTORY / "r5-a92-installed-rest-contract.json"
 PACKAGED_DIAGRAM_EVIDENCE = INVENTORY / "r5-packaged-diagram-resources.json"
 DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verification.json"
@@ -1420,6 +1421,37 @@ def json_pointer(document, pointer: str):
         key = part.replace("~1", "/").replace("~0", "~")
         document = document[int(key)] if isinstance(document, list) else document[key]
     return document
+
+
+def verify_ui_navigation(root, ui, entries, pinned_community):
+    report = json.loads((root / UI_NAVIGATION).read_bytes())
+    require_fields("UI navigation source", report, {"baseline": pinned_community})
+    for key, commit in (("baseline_definitions", pinned_community), ("candidate_definitions", "HEAD")):
+        definitions = report[key]
+        observed = git("rev-parse", *(f"{commit}:{path}" for path in definitions)).decode().splitlines()
+        require_fields(f"UI navigation {key}", definitions, dict(zip(definitions, observed, strict=True)))
+    routes = report["routes"]
+    stages = report["stages"]
+    bindings = [(f"route {row['path']}", row["component"]) for row in routes]
+    bindings.extend((f"board tab {row['id']}", row["component"]) for row in stages)
+    expected = {}
+    for point, component in bindings:
+        path = component["path"]
+        rows = [row for row in ui.values() if row["path"] == path
+                and (row["symbol"] == "<module>" or row["exported_as"] == component["exported_as"])]
+        if len(rows) != 2 or path not in report["baseline_definitions"]:
+            raise ValueError(f"UI navigation does not resolve to a module and export for {point}")
+        for row in rows:
+            if row["id"] in expected:
+                raise ValueError(f"Duplicate UI navigation binding for {row['id']}")
+            expected[row["id"]] = point
+            require_fields(row["id"], row, {"entry_point": point})
+    same_ids("UI navigation evidence links", expected,
+             (identity for identity, entry in entries.items() if UI_NAVIGATION in entry["evidence"]))
+    same_ids("UI navigation entry points", expected,
+             (identity for identity, row in ui.items() if row["entry_point"].startswith(("route ", "board tab "))))
+    return {"spa_routes": len(routes), "sdlc_tabs": len(stages), "ui_inventory_rows": len(expected),
+            "tagged_source_files": len(report["baseline_definitions"])}
 
 
 def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
@@ -2917,6 +2949,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
 
     coverage = document("feature-preservation-coverage.json")
     entries = coverage["surfaces"]
+    ui_navigation = verify_ui_navigation(root, ui, entries, pinned_community)
     product_files = verify_product_file_authority(root, matrix, entries)
     generated_frontend = verify_generated_frontend(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3148,6 +3181,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_handler_bindings": rest_handlers["counts"],
             "mcp_tools": len(tools), "mcp_resources": len(recorded_resources),
             "ui_declarations": len(ui), "gate_contract_and_setting_rows": len(gates),
+            "ui_navigation": ui_navigation,
             "gate_source_references": gate_sources,
             "normalized_gate_contracts": len(native_rows),
             "spec_planning_gate_components": planning_gate_count,

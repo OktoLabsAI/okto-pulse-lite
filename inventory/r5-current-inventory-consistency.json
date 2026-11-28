@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "a0c249d55d2810fe365b6473c39b4f24550e969ac133f8222a7c94845ac5098f",
+  "matrix_sha256": "44d8fe45411a1cb622b7a433a11abc556affefacd0e158261176be70af806789",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -374,6 +374,12 @@
     "mcp_resources": 54,
     "ui_declarations": 3762,
     "gate_contract_and_setting_rows": 119,
+    "ui_navigation": {
+      "spa_routes": 4,
+      "sdlc_tabs": 5,
+      "ui_inventory_rows": 18,
+      "tagged_source_files": 17
+    },
     "gate_source_references": {
       "normalized_contracts": 61,
       "declaration_anchors": 217,
@@ -512,17 +518,17 @@
       "source_regression_cases": 50
     },
     "addendum_rows": 15,
-    "lite_additions": 164
+    "lite_additions": 165
   },
-  "matrix_rows": 32402,
+  "matrix_rows": 32403,
   "change_matrix_replay": {
-    "classifications_verified": 32402,
+    "classifications_verified": 32403,
     "rest_inventory_classifications_verified": 433,
     "ui_inventory_classifications_verified": 3762
   },
   "matrix_dispositions": {
     "KEEP": 27709,
-    "MODIFY": 4689,
+    "MODIFY": 4690,
     "REMOVE": 4
   },
   "rows_with_evidence_links": {
@@ -695,7 +701,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 387,
+  "distinct_evidence_paths": 388,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
