@@ -1073,3 +1073,13 @@ replay confirmed the recorded comparison for all 84 pairs, including
 40 pixel-identical pairs.
 [Tagged declaration bindings](inventory/ui-baseline-captures.json) ·
 [Overview capture audit](inventory/r5-overview-capture-coverage.json).
+
+### Lineage canvas keyboard selection
+
+In the installed Lite wheel, Tab reaches named nodes. Enter selects
+the Bug in Origin / derivation and Space selects the Test in Dependencies.
+The selected entity can be opened through Show details. Closing the
+dialogs returns focus to the Lineage launcher. The browser exercised
+both viewport widths without a pointer in the graph.
+[Desktop capture](output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png) ·
+[Mobile capture](output/playwright/r5-lineage-node-keyboard/lineage-node-430.png).

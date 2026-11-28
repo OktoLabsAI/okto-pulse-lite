@@ -96,7 +96,7 @@ from verify_lite_current_release_delta import (
     verify_restored_graph_activation,
 )
 from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
-from verify_lite_lineage_keyboard import verify_lineage_keyboard
+from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage_node_keyboard
 from verify_lite_rendered_baseline import verify_rendered_baseline
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
 from verify_lite_a16_gate_coverage import verify_a16_gate_coverage
@@ -3005,6 +3005,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     guide_clipboard = verify_submission_guide_clipboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     lineage_keyboard = verify_lineage_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    lineage_node_keyboard = verify_lineage_node_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
 
     with (root / "CHANGE_MATRIX.csv").open("rb") as stream:
         matrix_sha256 = file_digest(stream, "sha256").hexdigest()
@@ -3097,6 +3098,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "installed_agent_guidance": agent_guidance,
         "submission_guide_clipboard": guide_clipboard,
         "lineage_keyboard": lineage_keyboard,
+        "lineage_node_keyboard": lineage_node_keyboard,
         "distinct_evidence_paths": len(evidence_paths),
         "addendum_evidence": {"linked_rows": len(addendum), "distinct_reports": len(addendum_reports)},
         "board_settings_persistence_evidence": len(runtime_paths),

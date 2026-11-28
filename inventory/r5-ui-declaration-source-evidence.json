@@ -928,7 +928,7 @@
     },
     "frontend/src/components/traceability/LineageGraphModal.tsx": {
       "baseline_blob": "26e0a7682811093039f9ac135e80863736c28bac",
-      "candidate_blob": "cb2ccda517b06c5e054cb10db0109231b8844346",
+      "candidate_blob": "bd0b9fa805c850e90c83f3d581fb7924217fc5a6",
       "declarations": {
         "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#Props::48": "26a426e1b5e2de4523900e8dc807b0329c5b1e3ef8ac176f65deaf425453ca3e",
         "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#BASE_STAGE_X::52": "2e6d8cd9c27cb4232a0fc30003e0433bde8b5f125f51b412f3747b8714ece6d0",
@@ -952,7 +952,7 @@
     },
     "frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx": {
       "baseline_blob": "6460b6472456a2d9a6e43e21fc8b3851ed6d2188",
-      "candidate_blob": "f2b34c175022cee8a78f5159da5b53eaf304bc9f",
+      "candidate_blob": "9ac7eada67715a2e81302c14a32cfa7e612de66f",
       "declarations": {
         "ui_components:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx#DependencyOverlay::9": "0ad3ffebbfebb8d5c46e1a820258a352dbe5b9db2e544ceef2d614ba64da2248"
       }

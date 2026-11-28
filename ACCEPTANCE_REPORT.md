@@ -7954,3 +7954,27 @@ Both editions recorded two refusals and five completions. The cognitive
 ledgers stayed intact, and all seven Lite `pulse_next` decisions matched
 REST. A16 remains partial across the wider gate inventory.
 [Installed cognitive completion replay](inventory/r5-card-cognitive-readiness-restart.json).
+
+### Keyboard selection on the Lineage canvas
+
+The graph uses React Flow selection events to update the existing
+details panel. Tab reaches named nodes, Enter selects the Bug in
+Origin / derivation, and Space selects the Test in Dependencies. The
+installed wheel verified both paths at 1440 and 430 pixels wide, including
+Source paths, all seven `precedes` relationships, keyboard drill-down and
+focus restoration. Navigation issued no domain writes and left the five
+fixture tables unchanged.
+
+Both focused keyboard regressions failed before the fix. All 31 focused
+tests passed afterwards, and all 3,188 frontend tests passed across 309
+files. The packaged diagram comparison retained all 27 modules.
+The wheel served all 79 assets. Its live OpenAPI document and 1,405
+packaged backend members matched the preceding wheel. An authenticated
+session confirmed 19 MCP tools and checked the eight guides through both
+MCP resource URIs and the tool fallback.
+
+The browser recorded four HTTP 503 responses during Board graph
+activation and proceeded through the existing fallback. Lineage and
+the selected entity still loaded through their REST routes.
+A62 remains partial across the wider interface.
+[Lineage node keyboard evidence](inventory/r5-lineage-node-keyboard-verification.json).

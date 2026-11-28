@@ -1145,6 +1145,12 @@
       "output/playwright/r5-entity-export/lite/preview-story-390.png",
       "output/playwright/r5-entity-export/lite/settings-spec-1440.png",
       "output/playwright/r5-entity-export/lite/settings-story-1440.png"
+    ],
+    "output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png": [
+      "output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png"
+    ],
+    "output/playwright/r5-lineage-node-keyboard/lineage-node-430.png": [
+      "output/playwright/r5-lineage-node-keyboard/lineage-node-430.png"
     ]
   },
   "screenshots": {
@@ -5517,6 +5523,16 @@
       "sha256": "9bb025243dac847207cad2ee0dd9af305cb9eef1d91f1c23f9e12fb1a1fa8ae9",
       "width": 1440,
       "height": 960
+    },
+    "output/playwright/r5-lineage-node-keyboard/lineage-node-1440.png": {
+      "sha256": "ec980521659e704dbe70e935b031bbc8b7dc5217d85c60e54619c76a87ded234",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-lineage-node-keyboard/lineage-node-430.png": {
+      "sha256": "d5f9e6eba061d5233f16561e4f3711112daac2a6fcc3edc2e91a68e9fc5204a5",
+      "width": 430,
+      "height": 932
     }
   }
 }

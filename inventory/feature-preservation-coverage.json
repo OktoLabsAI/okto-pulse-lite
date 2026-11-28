@@ -36121,7 +36121,8 @@
         "inventory/ui-preservation-source.json",
         "inventory/r5-lineage-narrow-verification.json",
         "inventory/r5-lineage-overlays-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-lineage-node-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/traceability/LineagePathsPanel.test.tsx": {
@@ -36144,7 +36145,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-cross-reference-verification.json",
-        "inventory/ui-preservation-source.json"
+        "inventory/ui-preservation-source.json",
+        "inventory/r5-lineage-node-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts": {
@@ -63710,7 +63712,8 @@
       "evidence": [
         "inventory/r5-frontend-vitest-reconciliation.json",
         "inventory/r5-cross-reference-verification.json",
-        "inventory/r5-frontend-v043-paired-results.json"
+        "inventory/r5-frontend-v043-paired-results.json",
+        "inventory/r5-lineage-node-keyboard-verification.json"
       ]
     },
     "frontend_test_files:community:frontend/src/components/traceability/__tests__/lineageStatusStyle.test.ts": {
@@ -183737,7 +183740,8 @@
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-cross-reference-verification.json"
+        "inventory/r5-cross-reference-verification.json",
+        "inventory/r5-lineage-node-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#ACCESSIBLE_RELATION_LIMIT::55": {
@@ -183792,7 +183796,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-cross-reference-verification.json",
-        "inventory/r5-a1-lineage-verification.json"
+        "inventory/r5-a1-lineage-verification.json",
+        "inventory/r5-lineage-node-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/traceability/LineageGraphModal.tsx#LineageNode:LineageNode:190": {
@@ -183877,7 +183882,8 @@
     "ui_components:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx#<module>::1": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-cross-reference-verification.json"
+        "inventory/r5-cross-reference-verification.json",
+        "inventory/r5-lineage-node-keyboard-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/traceability/__tests__/LineageGraphModal.test.tsx#DependencyOverlay::9": {
