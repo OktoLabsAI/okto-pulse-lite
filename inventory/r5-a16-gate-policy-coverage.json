@@ -721,6 +721,7 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-task-validation-thresholds-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
+        "inventory/r5-task-validation-switch-restart.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
       ]
@@ -779,7 +780,8 @@
       "existing_evidence": [
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
-        "inventory/r5-card-cognitive-readiness-restart.json"
+        "inventory/r5-card-cognitive-readiness-restart.json",
+        "inventory/r5-task-validation-switch-restart.json"
       ]
     },
     "gate_contract:sdlc_completion_rejection": {

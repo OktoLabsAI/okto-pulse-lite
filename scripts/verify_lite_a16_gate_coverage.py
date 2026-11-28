@@ -9,7 +9,9 @@ from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
     SPEC_MISSING_LINK_POLICY,
 )
-from lite_sdlc_transition_census import CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
+from lite_sdlc_transition_census import (
+    CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, TASK_VALIDATION_SWITCH,
+)
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
 
@@ -273,10 +275,12 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     card_readiness = verify_card_cognitive_readiness(root, gates, entries, verify_artifacts=verify_artifacts)
     ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
+    validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
             "task_validation_default_templates": templates,
+            "task_validation_switch": validation_switch,
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
@@ -464,6 +468,66 @@ def verify_task_validation_templates(root, gates, entries, *, verify_artifacts):
             expected.update(status="in_progress", blocker="scope_progress_incomplete", pending=["card_without_scenarios"])
         require(completed == expected, f"Unexpected native Task completion under {origin}")
     return summary
+
+
+def verify_task_validation_switch(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / TASK_VALIDATION_SWITCH)
+    related = {SETTING_PREFIX + "require_task_validation", GATE_PREFIX + "sdlc_completion",
+               GATE_PREFIX + "task_validation_thresholds"}
+    require(set(report["gate_ids"]) == related
+            and {identity for identity, row in gates.items() if TASK_VALIDATION_SWITCH in row["test_evidence"].split("; ")}
+            == related and all(TASK_VALIDATION_SWITCH in entries[identity]["evidence"] for identity in related),
+            "The Task Validation switch replay is missing from its setting or completion gate")
+    release = read_json(root / "inventory/r5-task-threshold-labels-verification.json")
+    outcome = report["outcome"]
+    require(report["wheel"] == release["wheel"] and report["wheel_source_commit"] == release["source_commit"]
+            and outcome["wheel"]["wheel_sha256"] == report["wheel"]["sha256"]
+            and outcome["original_stores_used"] is False and outcome["server_starts"] == 4
+            and report["sqlite_quick_check"] == "ok",
+            "The validation switch replay differs from the qualified release or used a different store")
+    require(not git("diff", "--name-only", report["wheel_source_commit"], report["checked_out_commit"], "--",
+                    "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "The validation switch replay uses different product source")
+    fixture = outcome["fixture"]
+    subjects = fixture["edited"]["cards"]
+    control = fixture["control"]["cards"]["control"]
+    require(fixture["edited"]["board"] != fixture["control"]["board"]
+            and set(subjects) == {"mcp", "rest", "restore"} and len(set(subjects.values()) | {control}) == 4,
+            "The two Board fixtures share a Task identity")
+    blocker = "scope_progress_incomplete"
+    unknown = {"completed": 0, "total": 0, "percent": "unknown"}
+    for phase, card in (("initial", subjects["mcp"]), ("control", control), ("restored", subjects["restore"])):
+        decision = outcome[phase]
+        reason = decision["rest_blocked_reason"]
+        require(isinstance(reason, str) and reason.startswith(f"{blocker}:") and decision == {
+            "card": card, "validation_required": True, "status_after": "in_progress", "validation_metrics": unknown,
+            "rest_blocked_reason": reason, "rest_mcp_progress_gate_match": True, "gate_result": "fail",
+            "missing_scenarios_pending": [True], "rest_move": blocker, "mcp_move": blocker,
+            "rejection_preserved_card": True,
+        }, f"The same Task Validation gate must refuse both transports under {phase}")
+    for transport in ("rest", "mcp"):
+        require(outcome["relaxed"][transport] == {
+            "card": subjects[transport], "validation_required": False, "status_after": "done",
+            "validation_metrics": unknown, "rest_blocked_reason": None, "rest_mcp_progress_gate_match": True,
+            "gate_result": "skipped", "missing_scenarios_pending": [],
+            "rest_move": "done" if transport == "rest" else None, "mcp_move": "done" if transport == "mcp" else None,
+            "rejection_preserved_card": None,
+        }, f"The saved disabled policy did not allow {transport} completion")
+    require(outcome["persisted_completions"] == {"rest": "done", "mcp": "done"},
+            "Reenabling the gate changed a completed Task")
+    process_logs = report["process_logs"]
+    require(len(process_logs) == len({entry["pid"] for entry in process_logs}) == outcome["server_starts"],
+            "The completion replay is missing a distinct server process")
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["runtime"])) == outcome,
+                "Raw installed Task Validation results differ from the report")
+        for proof in (report["runner"], report["wheel"]):
+            verify_file(root, proof)
+        for proof in process_logs:
+            log = verify_file(root, proof).read_text(encoding="utf-8", errors="replace")
+            require(f"Started server process [{proof['pid']}]" in log and "Application shutdown complete." in log,
+                    "A Task Validation server process has no recorded start or shutdown")
+    return {"server_starts": outcome["server_starts"], "blocked_writes": 6, "completed_tasks": 2}
 
 
 def verify_card_cognitive_readiness(root, gates, entries, *, verify_artifacts):

@@ -8357,3 +8357,23 @@ closing and `popstate` handler source blocks are identical. The finding
 remains `UNDECIDED_BLOCKING` for a change to the inherited route behavior.
 This replay adds evidence for A02, A03 and A62.
 [Installed navigation evidence](inventory/r5-installed-navigation-verification.json).
+
+### Task Validation switch and completion after restart
+
+The installed wheel reopened the same disposable Board after its Task
+Validation requirement was switched off and again after it was restored.
+The REST Card response returned the saved requirement as its effective
+validation policy.
+When enabled, native REST and `pulse_next` reported the same completion
+gate, with missing scenarios blocking and validation progress `unknown`.
+REST and public MCP each returned `scope_progress_incomplete` and preserved
+the Task. An independent control Board kept the requirement enabled.
+
+With the requirement disabled, the gate was skipped and the missing
+scenario blocker was absent. The previously refused Task completed via
+`pulse_transition`, and a second Task completed through native REST.
+Reenabling the requirement blocked an unfinished Task after restart and
+preserved both completed Tasks. The setup used an isolated store and
+prepared the parent Spec lifecycle before the transition tests. This adds
+evidence for A16, A17, A82 and A83.
+[Task Validation switch evidence](inventory/r5-task-validation-switch-restart.json).

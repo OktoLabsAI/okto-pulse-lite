@@ -1,0 +1,172 @@
+{
+  "scope": "The same disposable Board was saved, disabled and restored through the REST Board settings operation. The control Board kept the gate enabled. The parent Spec lifecycle was prepared while the process was stopped.",
+  "gate_ids": [
+    "board_setting:require_task_validation",
+    "gate_contract:sdlc_completion",
+    "gate_contract:task_validation_thresholds"
+  ],
+  "checked_out_commit": "00ab70569fdd89b059421af0b4c0f424476940c8",
+  "wheel_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "runtime": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/task-validation-switch.json",
+    "sha256": "6ef3ff0bf4f537b6d12f4f32bf9acdcd2dd8ea9762f9c8f86f3549268942edf7"
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/replay.py",
+    "sha256": "0c9f3a5165fadde1699b79add5eaaaf8b448da3e064d13f754adece03f9459e8"
+  },
+  "process_logs": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-1.log",
+      "sha256": "f7f3bcfebd32b134ba0e1c9d851a832ec15dd4b7de9be1a7af13d5483e1ba3e7",
+      "pid": 35012
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-2.log",
+      "sha256": "b3e8e0cfdfa799a03ea6108b6c8ab262427ee33c05bf3e4d0eaca15783d9c193",
+      "pid": 28816
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-3.log",
+      "sha256": "5544dc5e136890293bcbbfddeda38b375ea0db4372ade4239eb1699b092c71dc",
+      "pid": 37292
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/task-validation-switch-00ab7056-02/serve-4.log",
+      "sha256": "0f6264b3a17308b07c09d9c653095a12fc2eb51ce621c32b85b7b328de3800cb",
+      "pid": 37120
+    }
+  ],
+  "sqlite_quick_check": "ok",
+  "outcome": {
+    "wheel": {
+      "name": "okto-pulse-lite",
+      "version": "0.4.3",
+      "source_member_count": 1485,
+      "payload_sha256": "3bdcc063739366bbddd1062da919cf8c9881b9f6195cf01f50ae919926dd7bfd",
+      "wheel_sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7",
+      "installed_member_count": 1489
+    },
+    "fixture": {
+      "edited": {
+        "board": "93f67ec0-6a0f-4b73-847b-3495f935e800",
+        "spec": "be92c141-425f-4478-8ffb-95c501575592",
+        "cards": {
+          "mcp": "f15687a7-b381-5823-9647-c1cae776a477",
+          "rest": "e5f95b33-8966-53ad-912d-a594942bb89b",
+          "restore": "1bbc2058-e72f-5ae6-a812-291b425f41bb"
+        }
+      },
+      "control": {
+        "board": "9790d6d1-20e5-4ab1-b7da-f252d43dc550",
+        "spec": "a931e812-ff2c-44e4-9a4a-55cf148fc6bc",
+        "cards": {
+          "control": "73b6b030-0ab3-57df-9563-f69dcacd0805"
+        }
+      }
+    },
+    "original_stores_used": false,
+    "server_starts": 4,
+    "initial": {
+      "card": "f15687a7-b381-5823-9647-c1cae776a477",
+      "validation_required": true,
+      "status_after": "in_progress",
+      "validation_metrics": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "rest_blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+      "rest_mcp_progress_gate_match": true,
+      "gate_result": "fail",
+      "missing_scenarios_pending": [
+        true
+      ],
+      "rest_move": "scope_progress_incomplete",
+      "mcp_move": "scope_progress_incomplete",
+      "rejection_preserved_card": true
+    },
+    "relaxed": {
+      "mcp": {
+        "card": "f15687a7-b381-5823-9647-c1cae776a477",
+        "validation_required": false,
+        "status_after": "done",
+        "validation_metrics": {
+          "completed": 0,
+          "total": 0,
+          "percent": "unknown"
+        },
+        "rest_blocked_reason": null,
+        "rest_mcp_progress_gate_match": true,
+        "gate_result": "skipped",
+        "missing_scenarios_pending": [],
+        "rest_move": null,
+        "mcp_move": "done",
+        "rejection_preserved_card": null
+      },
+      "rest": {
+        "card": "e5f95b33-8966-53ad-912d-a594942bb89b",
+        "validation_required": false,
+        "status_after": "done",
+        "validation_metrics": {
+          "completed": 0,
+          "total": 0,
+          "percent": "unknown"
+        },
+        "rest_blocked_reason": null,
+        "rest_mcp_progress_gate_match": true,
+        "gate_result": "skipped",
+        "missing_scenarios_pending": [],
+        "rest_move": "done",
+        "mcp_move": null,
+        "rejection_preserved_card": null
+      }
+    },
+    "control": {
+      "card": "73b6b030-0ab3-57df-9563-f69dcacd0805",
+      "validation_required": true,
+      "status_after": "in_progress",
+      "validation_metrics": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "rest_blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+      "rest_mcp_progress_gate_match": true,
+      "gate_result": "fail",
+      "missing_scenarios_pending": [
+        true
+      ],
+      "rest_move": "scope_progress_incomplete",
+      "mcp_move": "scope_progress_incomplete",
+      "rejection_preserved_card": true
+    },
+    "restored": {
+      "card": "1bbc2058-e72f-5ae6-a812-291b425f41bb",
+      "validation_required": true,
+      "status_after": "in_progress",
+      "validation_metrics": {
+        "completed": 0,
+        "total": 0,
+        "percent": "unknown"
+      },
+      "rest_blocked_reason": "scope_progress_incomplete: Complete the current scope before moving to Done (1 pending items).",
+      "rest_mcp_progress_gate_match": true,
+      "gate_result": "fail",
+      "missing_scenarios_pending": [
+        true
+      ],
+      "rest_move": "scope_progress_incomplete",
+      "mcp_move": "scope_progress_incomplete",
+      "rejection_preserved_card": true
+    },
+    "persisted_completions": {
+      "rest": "done",
+      "mcp": "done"
+    }
+  }
+}

@@ -256,6 +256,11 @@
         "blocked": 1,
         "restarts": 1
       },
+      "task_validation_switch": {
+        "server_starts": 4,
+        "blocked_writes": 6,
+        "completed_tasks": 2
+      },
       "bug_regression_threshold": {
         "lite_cases": 7,
         "tagged_cases": 8,
@@ -703,7 +708,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 389,
+  "distinct_evidence_paths": 390,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

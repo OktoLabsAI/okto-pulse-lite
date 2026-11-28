@@ -12162,7 +12162,8 @@
         "inventory/r5-gate-policy-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-public-gate-metadata-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-task-validation-switch-restart.json"
       ]
     },
     "board_setting:require_test_task_for_bug": {
@@ -72094,7 +72095,8 @@
         "inventory/r5-sdlc-transition-verification.json",
         "inventory/r5-card-cognitive-readiness-restart.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-task-validation-switch-restart.json"
       ]
     },
     "gate_contract:sdlc_completion_rejection": {
@@ -72467,7 +72469,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-task-validation-switch-restart.json"
       ]
     },
     "gate_contract:test_card_completion": {

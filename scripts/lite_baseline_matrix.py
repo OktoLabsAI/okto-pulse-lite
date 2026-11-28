@@ -21,7 +21,7 @@ from lite_operational_gate_inventory import (
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
     CARD_COGNITIVE_POLICY, ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
-    read_registry, transition_gate_rows,
+    TASK_VALIDATION_SWITCH, read_registry, transition_gate_rows,
 )
 
 
@@ -232,7 +232,7 @@ GATE_TEST_EVIDENCE = {
     ),
     "board_setting:require_task_validation": (
         f"tests/test_lite_completion.py; {GATE_POLICY_VERIFICATION}; {TASK_THRESHOLD_EVIDENCE}; "
-        f"{PUBLIC_GATE_METADATA_EVIDENCE}"
+        f"{PUBLIC_GATE_METADATA_EVIDENCE}; {TASK_VALIDATION_SWITCH}"
     ),
     "board_setting:require_spec_validation": (
         f"{SPEC_VALIDATION_TEST_EVIDENCE}; {GATE_POLICY_VERIFICATION}; {CHECKLIST_BOARD_EVIDENCE}; "
