@@ -1,0 +1,341 @@
+{
+  "input_commit": "8c21c442495fe63b51aaaac87c9e4aab668cb72a",
+  "source_blob": "f8e87cc92ead4860fc28ec9282404f3dda8934cd",
+  "authority": [
+    "K01",
+    "A62"
+  ],
+  "fixture": "Separate installed editions on disposable loopback homes. Playwright CLI used installed Chrome with the same two viewport sizes. Browser captures use a Draft Spec and dismiss the cancellation form without submitting.",
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "previous_lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "editions": {
+    "tagged": {
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/baseline/cancel-before.log",
+        "sha256": "31cdedfdb2c6841cfaaf7c4b1f58d10f9eb83ec61d50d193328a7278f773696f"
+      },
+      "observed": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "parentSuspended": false,
+            "initialReasonFocus": true,
+            "childModal": false,
+            "childNamed": true,
+            "reasonNamed": false,
+            "confirmDisabled": true,
+            "cancellationBackwardWrap": false,
+            "cancellationForwardWrap": true,
+            "escapeDismissed": true,
+            "cancellationReturns": false,
+            "parentModalRestored": true,
+            "cancellationDraftCleared": true,
+            "cancellationKeepReturns": false
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "parentSuspended": false,
+            "initialReasonFocus": true,
+            "childModal": false,
+            "childNamed": true,
+            "reasonNamed": false,
+            "confirmDisabled": true,
+            "cancellationBackwardWrap": false,
+            "cancellationForwardWrap": true,
+            "escapeDismissed": true,
+            "cancellationReturns": false,
+            "parentModalRestored": true,
+            "cancellationDraftCleared": true,
+            "cancellationKeepReturns": false
+          }
+        ],
+        "writes": []
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-390-open.png",
+          "sha256": "12302ae42e318fb05f9b4be3ff5d576f76aeb217bc803aa544eb4d6fa4c3ec7b",
+          "viewport": [
+            390,
+            844
+          ],
+          "state": "open"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-390-dismissed.png",
+          "sha256": "7de9fb4887770024a4033b86eae34bb32ea8332e9bf6443f2c4426a384b96761",
+          "viewport": [
+            390,
+            844
+          ],
+          "state": "dismissed"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-1440-open.png",
+          "sha256": "7f6d118fa8479f819347dfb10cf0da5f6c9ad792a24596bad4849f698706c5eb",
+          "viewport": [
+            1440,
+            900
+          ],
+          "state": "open"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61242-1440-dismissed.png",
+          "sha256": "859ae0918cd3a84a1774193ca216b994e1386c2683dda375ca456e9aa2ad9b4c",
+          "viewport": [
+            1440,
+            900
+          ],
+          "state": "dismissed"
+        }
+      ]
+    },
+    "previous_lite": {
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/lite/cancel-before.log",
+        "sha256": "195f5fdaaafe5f82122263759ab11bf60b7384dcf15036df6f5c6bc877ae1c77"
+      },
+      "observed": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "parentSuspended": false,
+            "initialReasonFocus": true,
+            "childModal": true,
+            "childNamed": true,
+            "reasonNamed": true,
+            "confirmDisabled": true,
+            "cancellationBackwardWrap": true,
+            "cancellationForwardWrap": true,
+            "escapeDismissed": true,
+            "cancellationReturns": true,
+            "parentModalRestored": true,
+            "cancellationDraftCleared": true,
+            "cancellationKeepReturns": true
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "parentSuspended": false,
+            "initialReasonFocus": true,
+            "childModal": true,
+            "childNamed": true,
+            "reasonNamed": true,
+            "confirmDisabled": true,
+            "cancellationBackwardWrap": true,
+            "cancellationForwardWrap": true,
+            "escapeDismissed": true,
+            "cancellationReturns": true,
+            "parentModalRestored": true,
+            "cancellationDraftCleared": true,
+            "cancellationKeepReturns": true
+          }
+        ],
+        "writes": []
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-390-open.png",
+          "sha256": "4edd0ad472a8f8b7fccba7497abbee39b8562c24d52528f00ba469b5e4498833",
+          "viewport": [
+            390,
+            844
+          ],
+          "state": "open"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-390-dismissed.png",
+          "sha256": "338e7662460fcaa44739898cec4adceb091f4a990bb055a8ed86e9adeef2f870",
+          "viewport": [
+            390,
+            844
+          ],
+          "state": "dismissed"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-1440-open.png",
+          "sha256": "9903a56033fb44afac36f5c86df8cae8141ed30ec6feb25115a3fe044a74662b",
+          "viewport": [
+            1440,
+            900
+          ],
+          "state": "open"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/61163-1440-dismissed.png",
+          "sha256": "19148f7f2e6037ecd2f7642c2b2e86793c5639a7d1825a8038972da65341c0d3",
+          "viewport": [
+            1440,
+            900
+          ],
+          "state": "dismissed"
+        }
+      ]
+    },
+    "corrected_lite": {
+      "browser_log": {
+        "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/cancel-after.log",
+        "sha256": "bfc943ddd02ca410acb97876f64a9650d237d9b6e4b12c6cbfdca2f9cf4a4ef2"
+      },
+      "observed": {
+        "results": [
+          {
+            "width": 1440,
+            "height": 900,
+            "parentSuspended": true,
+            "initialReasonFocus": true,
+            "childModal": true,
+            "childNamed": true,
+            "reasonNamed": true,
+            "confirmDisabled": true,
+            "cancellationBackwardWrap": true,
+            "cancellationForwardWrap": true,
+            "escapeDismissed": true,
+            "cancellationReturns": true,
+            "parentModalRestored": true,
+            "cancellationDraftCleared": true,
+            "cancellationKeepReturns": true
+          },
+          {
+            "width": 390,
+            "height": 844,
+            "parentSuspended": true,
+            "initialReasonFocus": true,
+            "childModal": true,
+            "childNamed": true,
+            "reasonNamed": true,
+            "confirmDisabled": true,
+            "cancellationBackwardWrap": true,
+            "cancellationForwardWrap": true,
+            "escapeDismissed": true,
+            "cancellationReturns": true,
+            "parentModalRestored": true,
+            "cancellationDraftCleared": true,
+            "cancellationKeepReturns": true
+          }
+        ],
+        "writes": []
+      },
+      "screenshots": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-390-open.png",
+          "sha256": "83b67e1c29c9656270cd6eec2653e2b13c1fe2a7ea5a4b00e731817b582c56d5",
+          "viewport": [
+            390,
+            844
+          ],
+          "state": "open"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-390-dismissed.png",
+          "sha256": "0b860355e4cf60fcfe6125d14d4f3ffced50582d4a9baae39a3ad6e6be5b7bc8",
+          "viewport": [
+            390,
+            844
+          ],
+          "state": "dismissed"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-1440-open.png",
+          "sha256": "ef5a03b5ff21ca7b2b71318a9a1f91b800e334a794933df33f67d9af09037a96",
+          "viewport": [
+            1440,
+            900
+          ],
+          "state": "open"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/output/playwright/54678-1440-dismissed.png",
+          "sha256": "d00a78c2047181181da49930812dbd72d680edfb30827b38e4afa4a9ec062180",
+          "viewport": [
+            1440,
+            900
+          ],
+          "state": "dismissed"
+        }
+      ]
+    }
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/hold-final.py",
+      "sha256": "bb6d6c658f212529ecbedfd6268424383f990987d5bd09262269d90345214f9a"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/seed.py",
+      "sha256": "75760ddfdde7f4b59ab13e24ff238e78ae859dd4490505e3bcb110f4ced25fdf"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/cancellation.js",
+      "sha256": "7d8b26941b368af197e7ec1619bfac64516311b845286e7b25f3b13418883110"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/readback.py",
+      "sha256": "d6c25a7da695258a67c4ba59b9ddd805a91bc84a3ad6e487dad85aee283d7c1f"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/measure.py",
+      "sha256": "836e7df5430cacbe46450fe949a01118494444e00b4f37bbc254c44ee1767f78"
+    }
+  ],
+  "focused_frontend_tests": 140,
+  "junit": {
+    "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/frontend.xml",
+    "sha256": "a9a51db5bcc27dcbddc0286cdcdd2a3f8c7eb774b16bcce0793f33f492058f59"
+  },
+  "readback": {
+    "before": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/spec-before.json",
+      "sha256": "85efea4a55c5e1b1eeef89a65a3fc3a6c1d3cef2676c00fed2be57c01319b771"
+    },
+    "after": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/candidate/spec-after.json",
+      "sha256": "85efea4a55c5e1b1eeef89a65a3fc3a6c1d3cef2676c00fed2be57c01319b771"
+    }
+  },
+  "package": {
+    "wheel": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+      "sha256": "7d4c9e8c23e75fce9a0227d0c944cde5af73513ebc1fd7db570b0812ea2aaab6"
+    },
+    "assets_verified": 79,
+    "asset_observations": {
+      "path": "D:/tmp/r5qa-5ff971bc/spec-editor-keyboard-8c21c442/installed.json",
+      "sha256": "514aeec160465319ea2a671853ad31384a75f0cc57f51c693b60cf6ed0454852"
+    },
+    "same_openapi_operations": 463,
+    "openapi_sha256": "6a042f8353e7f97dff6bc6f3ac98c4a7e974ebe9f70c75ebb6c2f35a1c78f73f",
+    "unchanged_non_frontend_members": 1407,
+    "metadata_changes": {
+      "metadata_version": [
+        "2.5",
+        "2.4"
+      ],
+      "hatchling": [
+        "1.33.0",
+        "1.29.0"
+      ]
+    }
+  }
+}

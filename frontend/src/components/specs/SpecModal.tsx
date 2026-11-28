@@ -2232,7 +2232,7 @@ export function SpecModal({
       <div
         role="dialog"
         ref={nativeReferenceRoot}
-        aria-modal={submitValidationOpen ? undefined : true}
+        aria-modal={submitValidationOpen || cancelDialogOpen ? undefined : true}
         aria-labelledby={`spec-${spec.id}-title`}
         tabIndex={-1}
         onKeyDown={trapFocus}

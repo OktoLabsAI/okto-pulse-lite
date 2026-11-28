@@ -35511,7 +35511,8 @@
         "inventory/r5-spec-keyboard-navigation-verification.json",
         "inventory/r5-structured-spec-keyboard-verification.json",
         "inventory/r5-ui-bundle-module-verification.json",
-        "inventory/r5-spec-validation-keyboard-verification.json"
+        "inventory/r5-spec-validation-keyboard-verification.json",
+        "inventory/r5-spec-cancellation-keyboard-verification.json"
       ]
     },
     "files:community:frontend/src/components/specs/SpecPlanningSummary.tsx": {

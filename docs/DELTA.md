@@ -1082,3 +1082,11 @@ Native recovery and exact Lite retries share one read-authorization rule
 for saved Spec Validation receipts. A conclusion that includes decomposition
 IDs requires current evaluation read access. A validation-only receipt
 requires current Spec and validation read access.
+
+## Spec cancellation modal ownership
+
+SpecModal suspends its modal announcement while the existing cancellation
+dialog is open. The parent resumes its modal state when the user dismisses
+the child. The original cancellation request, required justification,
+layout and status rules are preserved.
+[Spec cancellation keyboard verification](../inventory/r5-spec-cancellation-keyboard-verification.json).

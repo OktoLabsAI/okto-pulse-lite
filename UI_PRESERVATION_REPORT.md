@@ -998,3 +998,11 @@ Tab navigation inside the form and return focus to the launcher after
 Escape. Removing a draft entry in Refinement or Spec returns focus to
 the list input.
 [Stage creation keyboard verification](inventory/r5-stage-creation-keyboard-verification.json).
+
+### Spec cancellation confirmation
+
+The cancellation dialog takes modal ownership from the Spec workspace
+while open. At desktop and narrow widths, Tab stays in the confirmation,
+and Escape or Keep spec returns focus to Cancelled. The Spec state
+remains unchanged when the user dismisses the confirmation.
+[Browser results and screenshots](inventory/r5-spec-cancellation-keyboard-verification.json).
