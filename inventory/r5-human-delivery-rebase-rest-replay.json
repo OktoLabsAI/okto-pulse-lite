@@ -1,0 +1,179 @@
+{
+  "input_commit": "448ad7a88f03d43c107feeb14712444ea679f863",
+  "tags": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f",
+      "verified_python_members": 887
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2",
+      "verified_python_members": 347
+    }
+  },
+  "lite_source_commit": "938c92c16d01c0970de0f19635724aec1ef5e483",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/serve-global-a4b7eece/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5fe092e0ac1775656cf937fb8ae93b44286597b8bfa71a5658bdb703e58a7993"
+  },
+  "fixture": "Two disjoint installed local homes. The stage fixtures set an active Card and historic Refinement state. The installed native snapshot service sealed both snapshots. The tagged MCP and Lite REST accepted the synthetic investigation and evidence. All human and rebase requests exercised the installed HTTP applications.",
+  "comparison": "Complete qualified REST responses with generated identifiers normalized. The verifier recomputes each preview digest and human declaration digest, compares persisted rows and post-restart reads, and verifies the retained apply failure.",
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/hold.py",
+      "sha256": "83a3adebf6d68ed241bcbc2480f7676c19d65f0436d52b02d11fd7e86d2fdf0d"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/fixture.py",
+      "sha256": "c6b99761a949902a43c9fd1f140c6daf111b33b32d586c329207cedfd04d54cd"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/replay.py",
+      "sha256": "2fb2b779ebb00b52b7058dce881b4509ad4349eb71e68131e91bb46f896e66a1"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/faults.py",
+      "sha256": "8089c1da0c61a5529081ddd3f4de92ac93a31ebc9bbe57516d0d217504b9f2ff"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/observe.py",
+      "sha256": "b5bc8c4850d0f556b4159d3708a9294a3f26df9385078fb74ea7c71f75b37be3"
+    }
+  ],
+  "installed_tests": {
+    "passed": 26,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/installed/junit.xml",
+      "sha256": "927ccaaa757eaf762544ccc279417e9d709445b28ca83ef49002e357e3d8b4e4"
+    }
+  },
+  "unqualified_apply": {
+    "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase",
+    "http_status": 500,
+    "reason": "The installed SQLite adapter does not accept the eight delivery and source context parameters required by the Core port and sent by the rebase service.",
+    "state_after_failure": "The Spec stayed on its original version, Refinement snapshot and delivery context."
+  },
+  "editions": {
+    "tagged": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/baseline/initial.json",
+        "sha256": "54c0f8f6da0e059747b5cf6a0187ae53d461e2abe9afccb58a9027ee2255bc90"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/baseline/restart.json",
+        "sha256": "bc16ebd4092263b0f4352377ff3b791ca945f315d56cac0b19e1d090e11cda23"
+      },
+      "ledger_initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/baseline/ledger_initial.json",
+        "sha256": "6894ffc1e6861b5e29a36b7a8200b095ac15e0cd85dbba8a271a55a817745b14"
+      },
+      "ledger_restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/baseline/ledger_restart.json",
+        "sha256": "6894ffc1e6861b5e29a36b7a8200b095ac15e0cd85dbba8a271a55a817745b14"
+      },
+      "faults": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/baseline/faults.json",
+        "sha256": "13f72ef72c1a050aaf6852f4ed1300ebc9010be5c86f99e1d90735a5708a8ab6"
+      }
+    },
+    "lite": {
+      "initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/lite/initial.json",
+        "sha256": "db0a0d90a832ce4f62ef592f4928fa768b085d5ba5c6a3eb01f57d4dac20165a"
+      },
+      "restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/lite/restart.json",
+        "sha256": "8495b749be475e98914afdd52bcc4f5b13bbf90e1442945b33e7ebbe04067584"
+      },
+      "ledger_initial": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/lite/ledger_initial.json",
+        "sha256": "2e4cd6b816d2b2b619953d4701bbd36e54f927c3f855462aae585a74ef49ad67"
+      },
+      "ledger_restart": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/lite/ledger_restart.json",
+        "sha256": "2e4cd6b816d2b2b619953d4701bbd36e54f927c3f855462aae585a74ef49ad67"
+      },
+      "faults": {
+        "path": "D:/tmp/r5qa-5ff971bc/delivery-rebase-448ad7a8/lite/faults.json",
+        "sha256": "48da54b740177835cce555989cb967eb6cb01ed148bcc13fd1f4af1d574b1c7d"
+      }
+    }
+  },
+  "cases": {
+    "human.inactive": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 409,
+      "body_sha256": "366e8c900d0ba0915e6f82b0516dd04e4df9681ab6c0cf707ca7a680cfd8aa8b"
+    },
+    "human.stale": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 409,
+      "body_sha256": "e130dae0dacf51d47e87fe540c5ea4565765d29b620b80bc3ebfeb4193c3a04e"
+    },
+    "human.forged": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 422,
+      "body_sha256": "21e2a57236626bc31bc193b70fccdca163ad995e9cd31f837cd3d5e778649f54"
+    },
+    "human.progress": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 201,
+      "body_sha256": "dea3a155025c51a413b60596e80376b29be96ced7965aeb1c8c7c5f65c1f72e1"
+    },
+    "human.replay": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 200,
+      "body_sha256": "c3c18dd90c2ca6a32a10d9ae11200bc95cdc6298f6f3416c030bee735c4c6e95"
+    },
+    "human.conflict": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 409,
+      "body_sha256": "377444d3b4fb0f8930c76be16d67c19ad97c4c1ff9d2708c656755fa383c9c98"
+    },
+    "human.correction": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 201,
+      "body_sha256": "48087dd838d70465f3cdcecc1440a83cd69ef64c6ccdd835bf2caf271aaf8c0d"
+    },
+    "human.missing_proof": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 409,
+      "body_sha256": "a2b4c6b450c38574e66b65e2303d777596a6dd348abf9e09f2a611096a1c1ef1"
+    },
+    "human.peer": {
+      "operation": "POST:/api/v1/boards/{board_id}/cards/{card_id}/human-submissions",
+      "status": 404,
+      "body_sha256": "b7de9c77d533ca7b1b841bb3bed560b96c7db2a11cea1fb7c4f71c1bb924a259"
+    },
+    "rebase.missing_snapshot": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
+      "status": 409,
+      "body_sha256": "1d0a73326e571806ab869727eb2e3c31552ba4552b322b9b224a2e1a962e9e5e"
+    },
+    "rebase.stale_spec": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
+      "status": 409,
+      "body_sha256": "d1554f65a08258d2b760d0fdd9919eb2b14b7031a38419b953e9b586e42d193b"
+    },
+    "rebase.preview": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
+      "status": 200,
+      "body_sha256": "34138f6880636e1a54b96c7cdfb8dde35fa02563a2c2dde4512afe39dcf40812"
+    },
+    "rebase.preview_repeat": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
+      "status": 200,
+      "body_sha256": "34138f6880636e1a54b96c7cdfb8dde35fa02563a2c2dde4512afe39dcf40812"
+    },
+    "rebase.after_failed_preview": {
+      "operation": "POST:/api/v1/boards/{board_id}/specs/{spec_id}/code-evidence/rebase/preview",
+      "status": 200,
+      "body_sha256": "34138f6880636e1a54b96c7cdfb8dde35fa02563a2c2dde4512afe39dcf40812"
+    }
+  }
+}

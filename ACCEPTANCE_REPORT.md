@@ -7264,3 +7264,25 @@ exception and waiver records. Eight native REST operations still lack
 qualifying behavioral evidence. A03 and A04 remain partial, and A92 remains
 pending.
 [Semantic exception replay](inventory/r5-semantic-exceptions-rest-replay.json).
+
+### Installed human progress and Code Evidence rebase preview
+
+Fourteen paired cases qualified two KEEP operations. Both packages
+stored a human progress declaration and its correction as separate
+audited records. Retrying returned the first receipt. The route rejected
+stale, foreign and forged requests and refused a delivery report without
+technical proof. The Card stayed in progress, with two human records and
+two audit events after restart.
+
+The rebase preview bound the original and target Refinement snapshots,
+validated its digest and found one additional Code Evidence item. It
+showed the proposed delivery context change from brownfield to hybrid.
+A wrong digest was rejected. Applying the valid preview returned HTTP 500
+in both packages. The SQLite adapter's signature lacks eight context
+parameters required by the Core port. The Spec stayed tied to its
+original version and snapshot. Four readbacks per package were identical
+after restart. All 26 selected tests passed.
+
+Six native REST operations still lack qualifying positive behavior.
+A03 and A04 remain partial, and A92 remains pending.
+[Human delivery and rebase replay](inventory/r5-human-delivery-rebase-rest-replay.json).

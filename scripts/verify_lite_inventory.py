@@ -76,6 +76,7 @@ from verify_lite_planning_authoring_replay import verify_planning_authoring_repl
 from verify_lite_code_traceability_rest import verify_code_traceability_rest
 from verify_lite_cognitive_rest import verify_cognitive_rest
 from verify_lite_semantic_exceptions_rest import verify_semantic_exceptions_rest
+from verify_lite_human_delivery_rebase_rest import verify_human_delivery_rebase_rest
 from verify_lite_rest_regressions import verify_rest_regressions, verify_spec_preset_manifest
 from verify_lite_planning_rest_replay import verify_planning_rest_replay
 from verify_lite_standard_followups import verify_file
@@ -2797,6 +2798,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     semantic_exceptions_rest_replay = verify_semantic_exceptions_rest(
         root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
     )
+    human_delivery_rebase_rest_replay = verify_human_delivery_rebase_rest(
+        root, routes, entries, matrix, verify_artifacts=verify_replay_artifacts,
+    )
     board_stage_pagination = verify_board_stage_pagination(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     kg_worker_recovery = verify_kg_worker_recovery(root, entries, verify_artifacts=verify_replay_artifacts)
     traceability_policy = verify_traceability_policy_restart(root, gates, verify_artifacts=verify_replay_artifacts)
@@ -2837,6 +2841,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "code_traceability_rest_replay": code_traceability_rest_replay,
             "cognitive_rest_replay": cognitive_rest_replay,
             "semantic_exceptions_rest_replay": semantic_exceptions_rest_replay,
+            "human_delivery_rebase_rest_replay": human_delivery_rebase_rest_replay,
             "rest_board_stage_pagination": board_stage_pagination,
             "kg_worker_recovery": kg_worker_recovery,
             "kg_health_parity": kg_health_parity,

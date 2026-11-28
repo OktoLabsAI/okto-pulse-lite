@@ -2496,7 +2496,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-human-delivery-rebase-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/cards/{card_id}/implementation-overlaps/acknowledgements": {
@@ -2819,7 +2820,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-human-delivery-rebase-rest-replay.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/specs/{spec_id}/decision-reviews": {
