@@ -20,6 +20,7 @@ from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
+    REFINEMENT_RECEIPT_FIELDS, REFINEMENT_RECEIPT_POLICY,
     CORE as OPERATIONAL_GATE_CORE, SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, SourceDeclarations,
     operational_gate_rows,
 )
@@ -5270,7 +5271,7 @@ def code_traceability_gate_rows(core_snapshot: Path, board_settings: list[dict])
             "method": "_refinement_evidence_blockers",
             "test": "test_refinement_gate_rejects_unrelated_waiver_for_stale_receipt",
             "changed": True,
-            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE,),
+            "evidence": (TRACEABILITY_MODE_BOARD_EVIDENCE, REFINEMENT_RECEIPT_POLICY),
         },
         "spec_evidence_disposition": {
             "entity": "Spec",
@@ -5496,6 +5497,8 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             "gate_contract:spec_planning_requirement_lint",
         }:
             row["test_evidence"] += f"; {REQUIREMENT_LINT_CONTROLS}"
+        if row["id"] in {f"board_setting:code_traceability.{field}" for field in REFINEMENT_RECEIPT_FIELDS}:
+            row["test_evidence"] += f"; {REFINEMENT_RECEIPT_POLICY}"
         if row["id"] == "gate_contract:spec_planning_requirement_lint":
             row["resulting_rule"] += " Name the effective Board policy in the Lite Off diagnostic."
         if row["id"] == "gate_contract:spec_validation":

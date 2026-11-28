@@ -555,7 +555,8 @@
         "inventory/r5-cognitive-closeout-board-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-spec-completion-coverage-restart.json"
+        "inventory/r5-spec-completion-coverage-restart.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:GET:/api/v1/boards/{board_id}/analytics/agents": {
@@ -2427,7 +2428,8 @@
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-legacy-qualitative-threshold-verification.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
-        "inventory/r5-requirement-lint-board-controls.json"
+        "inventory/r5-requirement-lint-board-controls.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
@@ -2535,7 +2537,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-stage-qa-mutation-history-replay.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/refinements/{refinement_id}/ambiguity-gate-skip": {
@@ -2785,7 +2788,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-evidence/{evidence_id}/revoke": {
@@ -2819,7 +2823,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-code-traceability-field-parity.json",
-        "inventory/r5-current-rest-wire-contracts.json"
+        "inventory/r5-current-rest-wire-contracts.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-investigations/{request_id}/receipts": {
@@ -2827,7 +2832,8 @@
       "evidence": [
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-code-traceability-rest-replay.json"
+        "inventory/r5-code-traceability-rest-replay.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/boards/{board_id}/code-traceability-waivers": {
@@ -3630,7 +3636,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/refinements/{refinement_id}/qa": {
@@ -11909,7 +11916,8 @@
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-target-receipt-policy-restart.json",
         "inventory/r5-card-execution-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.mode": {
@@ -11926,7 +11934,8 @@
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.overlap_policy": {
@@ -11944,7 +11953,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-card-target-receipt-policy-restart.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.receipt_content": {
@@ -73222,7 +73232,8 @@
         "inventory/r5-code-traceability-phase-inventory.json",
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-refinement-receipt-policy-restart.json"
       ]
     },
     "gate_contract:code_traceability_spec_evidence_disposition": {

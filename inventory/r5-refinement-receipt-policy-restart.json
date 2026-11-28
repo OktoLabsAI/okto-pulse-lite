@@ -1,0 +1,44 @@
+{
+  "scope": "Cited Refinement evidence admitted through installed REST, tested against one saved receipt policy change per Board after two restarts. Public MCP and REST refuse the same completion and restore access to the same evidence after relaxing the policy.",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "original_stores_used": false,
+  "blockers": {
+    "freshness": "code_investigation_receipt_expired",
+    "trust": "code_investigation_trust_insufficient",
+    "workspace": "code_investigation_unavailable"
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/replay.py",
+    "sha256": "49a2c1e71f4ff6f7f3437ecea3b12842c4f7c01e90da80c22ac9a6714c08e21a"
+  },
+  "observed": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/observed.json",
+    "sha256": "d9d95077b43de01a5d1eede68f9dd52e7d7e155536e9667f2dee55cc0a0a1a0c"
+  },
+  "log": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed.log",
+    "sha256": "02b6dd38e4a7acf8c45b77cf6abd4ea25e5438f59cb7bfe7250e68c461d22644"
+  },
+  "terminal": {
+    "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed.exit",
+    "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+  },
+  "server_logs": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/serve-1.log",
+      "sha256": "bde52036ac26ed915bbb70a029383813fa8548fa75fc67fd84c4694dc89092ae"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/serve-2.log",
+      "sha256": "c47adf877e9de3464f494f49af3a71dd681a04fd0a1512e15d12ba593034d6da"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/refinement-receipt-controls-557e212e/installed/serve-3.log",
+      "sha256": "5444964b4f69f2054511dca62a75fcd0366008e0bfe06d9488cebee27d483367"
+    }
+  ]
+}

@@ -8697,3 +8697,18 @@ and current ambiguity resolver construct the Refinement gate switch and
 limit keys from the subject type. The installed ambiguity replay verifies
 both controls independently.
 [Board controls replay](inventory/r5-requirement-lint-board-controls.json).
+
+### Receipt policies on cited Refinement evidence
+
+Three disposable Boards each accepted an investigation receipt and
+cited its Code Evidence in a Refinement. After two restarts, each
+Board still enforced its saved restriction. REST and public MCP
+agreed on the refusal for an expired receipt, insufficient trust, or
+a worktree receipt under a committed-snapshot requirement.
+
+The refused moves preserved all three Refinements in Review at their
+original versions. Restoring each Board policy allowed the same
+evidence to pass, and REST persisted all three completions. The
+control Board retained its settings. The receipt predicates match
+the pinned Core after namespace relocation.
+[Refinement receipt policy replay](inventory/r5-refinement-receipt-policy-restart.json).

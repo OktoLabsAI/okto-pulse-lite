@@ -17,6 +17,10 @@ ATTESTOR_POLICY = "inventory/r5-code-attestor-policy-restart.json"
 CARD_TARGET_RECEIPT_POLICY = "inventory/r5-card-target-receipt-policy-restart.json"
 CARD_OVERLAP_POLICY = "inventory/r5-card-overlap-policy-restart.json"
 CARD_EXECUTION_RECEIPT_POLICY = "inventory/r5-card-execution-policy-restart.json"
+REFINEMENT_RECEIPT_POLICY = "inventory/r5-refinement-receipt-policy-restart.json"
+REFINEMENT_RECEIPT_FIELDS = (
+    "preflight_freshness_seconds", "minimum_trust", "observed_state_policy",
+)
 ARCHITECTURE_CLOSEOUT = "inventory/r5-architecture-closeout-gate-verification.json"
 ARCHITECTURE_FIRST_START = "inventory/r5-architecture-first-start-gate-verification.json"
 SCENARIO_BOARD_POLICIES = "inventory/r5-scenario-board-policies-restart.json"

@@ -371,6 +371,11 @@
         "mcp_preview_matches": 2,
         "invalid_board_edit_status": 422
       },
+      "refinement_receipt_policy": {
+        "independent_controls": 3,
+        "restarts": 2,
+        "recovered_completions": 3
+      },
       "card_overlap_policy": {
         "decisions_after_restart": 4,
         "blocked_writes": 2,
@@ -831,7 +836,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 409,
+  "distinct_evidence_paths": 410,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26
