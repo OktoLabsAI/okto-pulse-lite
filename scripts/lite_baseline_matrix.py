@@ -2841,6 +2841,8 @@ CODE_ATTESTATION_ROUTES = frozenset({
     "POST:/code-evidence/{evidence_id}/supersede",
     "POST:/specs/{spec_id}/code-evidence-links",
     "GET:/code-traceability-projection",
+    "POST:/cards/{card_id}/implementation-targets/{target_id}/resolution-receipts",
+    "POST:/cards/{card_id}/implementation-targets/{target_id}/execution-receipts",
 })
 CODE_ATTESTATION_ROUTE_IDS = frozenset(
     f"api_routes:community:{method}:/api/v1/boards/{{board_id}}{path}"

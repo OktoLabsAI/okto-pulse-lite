@@ -380,10 +380,18 @@ async def test_code_evidence_rest_authenticates_active_agent_and_checks_board(mo
             assert actor.board_id == command.query.board_id
             return {"actor": actor.actor_id}
 
+    class SubmitTargetReceipt:
+        async def execute(self, command, *, actor, uow):
+            assert actor.actor_kind == "agent" and actor.board_id == command.board_id == "assigned"
+            assert command.card_id == "card-1" and command.target_id == "target-1"
+            return {"actor": actor.actor_id}
+
     app.state.code_traceability_authenticator = SimpleNamespace(authenticate=authenticate)
     app.dependency_overrides[api.require_principal] = local_principal
     monkeypatch.setattr(deps, "get_unit_of_work_factory", lambda request: Factory())
     monkeypatch.setattr(api, "ListCodeEvidenceUseCase", ReadEvidence)
+    monkeypatch.setattr(api, "SubmitImplementationTargetResolutionUseCase", lambda *_: SubmitTargetReceipt())
+    monkeypatch.setattr(api, "SubmitImplementationTargetExecutionUseCase", lambda *_: SubmitTargetReceipt())
 
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=app), base_url="http://test",
@@ -402,8 +410,32 @@ async def test_code_evidence_rest_authenticates_active_agent_and_checks_board(mo
             assert response.status_code == 401
             assert response.headers["WWW-Authenticate"] == "Bearer"
 
+        receipts = {
+            "resolution-receipts": {
+                "investigation_receipt_id": "receipt-1", "state": "unavailable", "reason_code": "source_unavailable",
+                "tooling": {"tool_id": "agent", "tool_version": "1", "method_id": "resolution"},
+                "agent_observed_at": "2026-01-01T00:00:00Z", "idempotency_key": "resolve",
+            },
+            "execution-receipts": {
+                "result_investigation_receipt_id": "receipt-1", "disposition": "touched",
+                "actual_relative_path": "src/module.py", "idempotency_key": "execute",
+                "justification": "Agent observed a fixture-only change.",
+            },
+        }
+        for suffix, payload in receipts.items():
+            route = f"cards/card-1/implementation-targets/target-1/{suffix}"
+            allowed = await client.post(f"/boards/assigned/{route}", headers=auth, json=payload)
+            assert allowed.status_code == 200, allowed.text
+            assert allowed.json() == {"actor": "agent-1"}
+            denied = await client.post(f"/boards/unassigned/{route}", headers=auth, json=payload)
+            assert denied.status_code == 404 and denied.json()["detail"]["code"] == "not_found"
+            revoked = await client.post(
+                f"/boards/assigned/{route}", headers={"Authorization": "Bearer inactive-key"}, json=payload,
+            )
+            assert revoked.status_code == 401
+
     assert [(actor.actor_id, actor.board_id) for actor in actors] == [
-        ("local-user", "assigned"), ("agent-1", "assigned"), ("agent-1", "unassigned"),
+        ("local-user", "assigned"), *[("agent-1", "assigned"), ("agent-1", "unassigned")] * 3,
     ]
 
 

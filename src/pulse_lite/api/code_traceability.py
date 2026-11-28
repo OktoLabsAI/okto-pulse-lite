@@ -1135,8 +1135,8 @@ async def submit_implementation_target_resolution(
     card_id: str,
     target_id: str,
     body: ImplementationTargetResolutionBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     _require_agent_submission_principal(principal)
     return await _execute(
@@ -1165,8 +1165,8 @@ async def submit_implementation_target_execution(
     card_id: str,
     target_id: str,
     body: ImplementationTargetExecutionBody,
-    principal: Principal = Depends(require_principal),
-    uow: PulseUnitOfWork = Depends(get_unit_of_work),
+    principal: Principal = Depends(require_code_traceability_principal),
+    uow: PulseUnitOfWork = Depends(get_code_traceability_unit_of_work),
 ) -> object:
     _require_agent_submission_principal(principal)
     return await _execute(
