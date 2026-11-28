@@ -13,7 +13,9 @@ from lite_baseline_inventory import ROOT, write_csv, write_json
 from audit_lite_declarations import DECLARATION_RESULTS, declaration_evidence_ids
 from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
-from lite_operational_gate_inventory import CARD_MISSING_LINK_POLICY, SPEC_MISSING_LINK_POLICY, operational_gate_rows
+from lite_operational_gate_inventory import (
+    ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, SPEC_MISSING_LINK_POLICY, operational_gate_rows,
+)
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
     ENUM_SOURCE, REFINEMENT_COGNITIVE_POLICY, REGISTRY_SOURCE, SPEC_COGNITIVE_POLICY,
@@ -170,10 +172,11 @@ GATE_TEST_EVIDENCE = {
         f"board_setting:code_traceability.{field}": TRACEABILITY_MODE_BOARD_EVIDENCE
         for field in (
             "target_resolution", "preflight_freshness_seconds", "minimum_trust",
-            "accepted_attestor_policy", "evidence_attestation", "overlap_policy",
+            "evidence_attestation", "overlap_policy",
             "observed_state_policy", "receipt_content",
         )
     },
+    "board_setting:code_traceability.accepted_attestor_policy": f"{TRACEABILITY_MODE_BOARD_EVIDENCE}; {ATTESTOR_POLICY}",
     "board_setting:bug_learning_closeout": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {COGNITIVE_CLOSEOUT_BOARD_EVIDENCE}; {BUG_LEARNING_BOARD_REPLAY}"
     ),

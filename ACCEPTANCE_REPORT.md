@@ -7887,3 +7887,19 @@ The restored upload matched its backup manifest. Upgrading disposable
 SQLite copies through versions 408 to 411 preserved all 1,043 baseline
 schema objects and left each source copy intact. A92 remains pending.
 [Release qualification](inventory/r5-lineage-wheel-release-qualification.json).
+
+### Code Investigation attestor policy after restart
+
+The installed `v0.4.3` and Lite Core use cases read the saved attestor
+policy from two disposable Boards after restarting the servers. With
+both memberships removed, the Board using the allowlist rejected the
+investigation request and receipt replays with `actor_not_in_board_allowlist`.
+The Board using `granular_permission` reused both original records.
+Restoring that mode on the edited Board allowed both replays there too.
+Each Board retained exactly one request and one receipt throughout.
+
+The Lite REST transport separately refused the removed agent key on both
+Boards. The tagged REST transport refused it at the agent-kind check.
+This qualifies the saved attestor policy in the native replay path for
+A16. The wider gate acceptance remains partial.
+[Installed attestor policy replay](inventory/r5-code-attestor-policy-restart.json).

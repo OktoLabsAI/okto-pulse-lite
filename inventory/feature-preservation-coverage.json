@@ -11530,7 +11530,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
-        "inventory/r5-board-settings-runtime-verification.json"
+        "inventory/r5-board-settings-runtime-verification.json",
+        "inventory/r5-code-attestor-policy-restart.json"
       ]
     },
     "board_setting:code_traceability.evidence_attestation": {
@@ -191159,7 +191160,8 @@
       "evidence": [
         "inventory/r5-board-traceability-mode-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-operational-gate-verification.json"
+        "inventory/r5-operational-gate-verification.json",
+        "inventory/r5-code-attestor-policy-restart.json"
       ]
     },
     "gate_contract:architecture_findings_closeout": {

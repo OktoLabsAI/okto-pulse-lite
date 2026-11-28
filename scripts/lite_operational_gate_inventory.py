@@ -13,6 +13,7 @@ CORE = "src/okto_pulse/core"
 EVIDENCE = "inventory/r5-operational-gate-verification.json"
 SPEC_MISSING_LINK_POLICY = "inventory/r5-spec-missing-link-policy-restart.json"
 CARD_MISSING_LINK_POLICY = "inventory/r5-card-missing-link-policy-restart.json"
+ATTESTOR_POLICY = "inventory/r5-code-attestor-policy-restart.json"
 ARCHITECTURE_CLOSEOUT = "inventory/r5-architecture-closeout-gate-verification.json"
 
 

@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
-from lite_operational_gate_inventory import CARD_MISSING_LINK_POLICY, SPEC_MISSING_LINK_POLICY
+from lite_operational_gate_inventory import ATTESTOR_POLICY, CARD_MISSING_LINK_POLICY, SPEC_MISSING_LINK_POLICY
 from lite_sdlc_transition_census import REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY
 from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
@@ -261,6 +261,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     card_references = verify_missing_link_policy(
         root, gates, entries, CARD_MISSING_LINK_POLICY, verify_artifacts=verify_artifacts,
     )
+    attestor_policy = verify_attestor_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "bug_regression_threshold": bug_threshold,
@@ -268,7 +269,76 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "spec_cognitive_closeout": spec_closeout,
             "spec_missing_link_closeout": spec_references,
             "card_missing_link_closeout": card_references,
+            "code_attestor_admission": attestor_policy,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_attestor_policy(root, gates, entries, *, verify_artifacts):
+    field = "accepted_attestor_policy"
+    path = f"code_traceability.{field}"
+    related = {SETTING_PREFIX + path, GATE_PREFIX + "code_attestor_admission"}
+    replay = read_json(root / ATTESTOR_POLICY)
+    granular = "granular_permission"
+    allowlist = "granular_permission_and_board_allowlist"
+    require(set(replay["gate_ids"]) == related
+            and {identity for identity, row in gates.items() if ATTESTOR_POLICY in row["test_evidence"].split("; ")} == related
+            and all(ATTESTOR_POLICY in entries[identity]["evidence"] for identity in related),
+            "Attestor replay must qualify its Board leaf and operational gate")
+    setting = json.loads(gates[SETTING_PREFIX + path]["baseline_contract"])
+    require(setting["enum"] == [granular, allowlist] and setting["default"] == granular,
+            "The witnessed attestor modes differ from the pinned contract")
+    release = read_json(root / "inventory/r5-lineage-wheel-release-qualification.json")
+    pinned = read_json(root / SPEC_MISSING_LINK_POLICY)
+    require(replay["wheel"] == release["wheel"] and replay["source_commit"] == release["source_commit"]
+            and replay["tagged_wheels"] == pinned["tagged_wheels"] and replay["tagged_commits"] == pinned["tagged_commits"]
+            and replay["original_stores_used"] is False and set(replay["editions"]) == {"tagged", "lite"},
+            "Unexpected attestor replay installation or store")
+    blocked = {"code": "code_investigation_attestor_mismatch", "reason": "actor_not_in_board_allowlist"}
+    reused = {"original_id": True}
+    native = {"after_restart": {"edited": {"request": blocked, "receipt": blocked},
+                               "control": {"request": reused, "receipt": reused}},
+              "after_restoring": {"edited": {"request": reused, "receipt": reused}}}
+    settings = {"initial": granular, "edited_after_restart": allowlist,
+                "control_after_restart": granular, "edited_after_restoring": granular}
+    require(replay["native_replays"] == native and replay["settings"] == settings,
+            "Missing the persisted allowlist decisions or the positive replays")
+    if verify_artifacts:
+        for proof in (*replay["runners"], replay["wheel"], *replay["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, capture in replay["editions"].items():
+            result = read_json(verify_file(root, capture["result"]))
+            packages = list(replay["tagged_wheels"].values()) if edition == "tagged" else [replay["wheel"]]
+            require([item["proof"] for item in result["packages"]] == packages
+                    and all(item["package_members"] > 0 for item in result["packages"])
+                    and result["original_stores_used"] is False and result["settings"] == settings
+                    and {phase: result[phase] for phase in native} == native,
+                    f"Attestor outcomes differ from the recorded decisions in {edition}")
+            rows = result["rows"]
+            require(set(rows["seeded"]) == {"edited", "control"}
+                    and all(row["membership_count"] == row["requests"] == row["receipts"] == 1
+                            for row in rows["seeded"].values())
+                    and rows["before_restart"] == rows["after_restart"] == rows["final"]
+                    and rows["final"] == {group: {**row, "membership_count": 0} for group, row in rows["seeded"].items()},
+                    f"A replay changed stored request or receipt rows in {edition}")
+            http = read_json(verify_file(root, capture["http"]))
+            edited, control, strict, restarted, control_restarted, restored = (
+                http[f"{label}.read"]["body"]["settings"] for label in (
+                    "edited.initial", "control.initial", "edited.strict", "edited.restarted",
+                    "control.restarted", "edited.restored",
+                )
+            )
+            require(edited["code_traceability"][field] == control["code_traceability"][field] == granular
+                    and strict == restarted == {**edited, "code_traceability": {**edited["code_traceability"], field: allowlist}}
+                    and control_restarted == control and restored == edited,
+                    f"The Board edit or rollback changed unrelated policy in {edition}")
+            expected = (403, "code_investigation_actor_kind_required") if edition == "tagged" else (404, "not_found")
+            for group in ("edited", "control"):
+                refusal = http[f"{group}.rest_after_removal"]
+                require(http[f"{group}.remove_membership"]["status"] == 204
+                        and (refusal["status"], refusal["body"]["detail"]["code"]) == expected,
+                        f"The recorded REST admission changed in {edition} {group}")
+    return {"native_replays_per_edition": 6, "denied_by_allowlist_per_edition": 2,
+            "successful_reuses_per_edition": 4, "stored_requests_per_board": 1, "stored_receipts_per_board": 1}
 
 
 def verify_missing_link_policy(root, gates, entries, report_path, *, verify_artifacts):

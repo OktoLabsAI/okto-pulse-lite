@@ -1,0 +1,106 @@
+{
+  "scope": "Persisted Board attestor membership policy for native investigation request and receipt replays.",
+  "authority": [
+    "DEFAULT KEEP",
+    "K06",
+    "K17",
+    "A1-01",
+    "A16"
+  ],
+  "input_commit": "a52bdffcdca24c8663313fcb55d1c49bad889242",
+  "source_commit": "45e054c1b99f7c5db6f901f415a7f22d52fef179",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/lineage-keyboard-7f11a7bd/wheel-final/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "72b97daa4152f13709f1f54cd7e5c2cc357dde2032ed9f4b8742c43c56ad214b"
+  },
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "gate_ids": [
+    "board_setting:code_traceability.accepted_attestor_policy",
+    "gate_contract:code_attestor_admission"
+  ],
+  "original_stores_used": false,
+  "fixture": "REST creates the Boards, Specs and assigned agent, edits only the attestor policy and removes both memberships. Installed tagged MCP and Lite REST seed one request and receipt per Board. Installed Core use cases run on the same isolated SQLite stores after a server restart with the authorized permission context retained from the test fixture. REST separately checks transport admission for the real removed agent key.",
+  "native_replays": {
+    "after_restart": {
+      "edited": {
+        "request": {
+          "code": "code_investigation_attestor_mismatch",
+          "reason": "actor_not_in_board_allowlist"
+        },
+        "receipt": {
+          "code": "code_investigation_attestor_mismatch",
+          "reason": "actor_not_in_board_allowlist"
+        }
+      },
+      "control": {
+        "request": {
+          "original_id": true
+        },
+        "receipt": {
+          "original_id": true
+        }
+      }
+    },
+    "after_restoring": {
+      "edited": {
+        "request": {
+          "original_id": true
+        },
+        "receipt": {
+          "original_id": true
+        }
+      }
+    }
+  },
+  "settings": {
+    "initial": "granular_permission",
+    "edited_after_restart": "granular_permission_and_board_allowlist",
+    "control_after_restart": "granular_permission",
+    "edited_after_restoring": "granular_permission"
+  },
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/replay-composed.py",
+      "sha256": "0151c3bb51480116156e811e52dca9a513abaa37a7700e5daa9d2f5311d41524"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/baseline-composed/result.json",
+        "sha256": "b3aedb590f409aa3e786735c315fd3245a701022145553247c82b121dcc98b3f"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/baseline-composed/http.json",
+        "sha256": "556056ec8b800b254450cfd4c29f8f8fd1eb8eda83d67f9fa5855fd7e73ed90a"
+      }
+    },
+    "lite": {
+      "result": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/lite-composed/result.json",
+        "sha256": "33e2bf667ca4878214f917207ef45c8161e34737269e82365267e91e9c13d76c"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/attestor-policy-a52bdffc/lite-composed/http.json",
+        "sha256": "9d1970e9426600a11dc583c266db869e7143f0f00457766ace68d892a10cf8d1"
+      }
+    }
+  }
+}
