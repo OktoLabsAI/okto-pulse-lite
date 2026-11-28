@@ -1220,9 +1220,10 @@ version. Agents cannot create it through MCP. It never changes the assessment
 evidence, remains visible in the transition decision, and becomes ineffective
 when its governed scope drifts or it is revoked.
 
-AI agents should read the single canonical MCP protocol
-\`okto-pulse://reference/policy-compliance\` before authoring, adoption,
-evaluation, transition reliance or waiver operations.
+AI agents should read \`pulse-lite://guides/project-resources\` and the
+effective Board context with \`pulse_read\` before working with guidelines.
+Use the local OpenAPI documentation at \`/docs\` for the retained policy
+evaluation and waiver operations.
 `,
     },
     {

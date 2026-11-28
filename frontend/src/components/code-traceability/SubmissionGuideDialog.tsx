@@ -18,30 +18,23 @@ function agentWorkflow({
   subjectVersion,
 }: Omit<Props, 'onClose'>) {
   const subjectReference = `${subjectType}:${subjectId}@${subjectVersion}`;
-  const resultSteps = subjectType === 'refinement'
-    ? [
-        '4. For every material source-code claim, call okto_pulse_submit_code_evidence bound to the accepted receipt, which carries revision/workspace identity. Include a normalized relative path, the narrowest useful selector (prefer a qualified symbol), the required source-content digest, an optional whole-file digest, and an excerpt hash only when a safe excerpt is supplied.',
-        '5. Re-read each accepted Evidence record with okto_pulse_get_code_evidence. In every downstream Spec, call okto_pulse_link_code_evidence for each applicable inherited Evidence and target the specific Spec, FR, TR, AC, BR, Decision, API Contract, IR, OR or Test Scenario it supports; for inherited Evidence that is not applicable to that Spec, call okto_pulse_set_code_evidence_disposition with an explicit rationale.',
-      ]
-    : [
-        '4. Ensure each material change has an Implementation Target created with okto_pulse_create_implementation_target. Resolve every active Target with okto_pulse_submit_implementation_target_resolution against the accepted receipt before implementation.',
-        '5. Call okto_pulse_get_implementation_overlaps and resolve blocking overlap through a dependency or okto_pulse_acknowledge_implementation_overlap for the exact current resolution pair.',
-        '6. After implementation, always run a new result-state preflight and call okto_pulse_submit_implementation_target_execution_receipt once per active Target (touched, created, replaced, deleted, superseded or not_touched with a reason).',
-      ];
+  const scope = JSON.stringify({
+    board_id: boardId, target_type: subjectType === 'refinement' ? 'refinement' : 'task', target_id: subjectId,
+  });
+  const guide = subjectType === 'refinement' ? 'discovery' : 'execution';
+  const traceabilitySteps = resultSteps(subjectType);
 
   return [
-    `Code Traceability workflow for ${subjectReference}`,
-    `Board: ${boardId}`,
+    `Pulse Lite workflow for ${subjectReference}`,
     '',
-    '1. Read okto-pulse://reference/code-traceability, then read the current subject context in full, retain its exact version and call okto_pulse_start_code_investigation for that subject/version.',
-    '2. In your own execution environment, determine whether you can inspect the relevant source and perform bounded deterministic checks. Do not ask Pulse Community to inspect source.',
-    '3. Submit one canonical receipt with okto_pulse_submit_code_investigation_receipt: accessible, partial or unavailable; the single-use challenge; and only capabilities actually exercised. For accessible/partial, include the observed source identity, revision and workspace fingerprint. For partial/unavailable, include bounded omissions; for unavailable, omit all source identity, revision and workspace fields. If delivery is uncertain, retry only the exact same payload with the same idempotency key.',
-    ...resultSteps,
-    `${subjectType === 'refinement' ? '6' : '7'}. Refetch the current subject and traceability projection. Entity-version, selector or source-head drift requires a new preflight; never reuse a stale receipt or resolution.`,
+    `1. Read pulse-lite://guides/${guide}. Call pulse_read(${scope}) and pulse_next(${scope}) to check the current revision, Board policy and blockers.`,
+    '2. Check what source and deterministic tests are available in your own environment. Pulse Lite stores and projects the records you submit.',
+    '3. For optional native Code Traceability records, use the local OpenAPI documentation at /docs. The REST paths below are relative to /api/v1/boards/{board_id}. Use your assigned agent key where the operation admits an agent.',
+    ...traceabilitySteps.map((step) => step.body),
     '',
-    'Advisory mode warning: missing Technical Anchors or Code Evidence does not block the transition, but Pulse cannot reconstruct them later. Entity or source drift can make the original investigation unusable and force the source survey, receipt and evidence work to be repeated.',
+    'If you choose to attach provenance, start at POST /code-investigations and submit the observed state at POST /code-investigations/{request_id}/receipts. Include only checks actually performed. Reuse the exact payload and idempotency key on retry. Refetch the current subject after revision or source drift.',
     '',
-    'Boundary: Pulse Community only stores, projects and displays accepted records. It must not open, search, clone, sync or resolve source.',
+    'Follow the effective Board policy for deterministic gates and blockers. Formal receipts are optional for the Lite workflow.',
   ].join('\n');
 }
 
@@ -50,22 +43,22 @@ function resultSteps(subjectType: Props['subjectType']) {
     return [
       {
         title: '3 · Technical Evidence',
-        body: 'Use okto_pulse_submit_code_evidence once per material code claim. Bind it to the accepted receipt, then record a normalized relative path, the narrowest useful selector and the required source-content digest.',
+        body: 'For optional Code Evidence, use POST /code-evidence and GET /code-evidence/{evidence_id}. Each submission carries accepted source provenance, a normalized relative path, a narrow selector and the required content digest.',
       },
       {
         title: '4 · Normative links',
-        body: 'In each downstream Spec, link every applicable inherited Evidence to the specific requirement, decision, contract or scenario it supports. Record a reasoned disposition for inherited Evidence that is not applicable.',
+        body: 'Use POST /specs/{spec_id}/code-evidence-links to link applicable Evidence to the specific requirement, decision, contract or scenario. Record a reasoned disposition with PUT /specs/{spec_id}/code-evidence/{evidence_id}/disposition when inherited Evidence is out of scope.',
       },
     ];
   }
   return [
       {
         title: '3 · Technical anchors',
-        body: 'Use okto_pulse_create_implementation_target for each material change, then submit a current path/symbol resolution for every active Target.',
+      body: 'When the Board uses technical anchors, inspect GET /implementation-targets or create one with POST /cards/{card_id}/implementation-targets. Read GET /cards/{card_id}/implementation-overlaps and resolve blockers for the current target resolutions.',
     },
     {
       title: '4 · Execution evidence',
-      body: 'Resolve overlaps before work. After implementation, submit a current result receipt and one touched, created, replaced, deleted, superseded or justified not-touched disposition per Target.',
+      body: 'Read pulse-lite://guides/progress and use pulse_report_progress for criterion results and current scenario validation. Use the returned snapshot to check blockers before changing state.',
     },
   ];
 }
@@ -119,7 +112,7 @@ export function SubmissionGuideDialog(props: Props) {
           <div className="flex items-start gap-2 rounded-lg border border-blue-200 bg-blue-50/60 px-3 py-2.5 text-xs leading-5 text-blue-800 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-300" role="note">
             <ShieldCheck size={15} className="mt-0.5 shrink-0" />
             <p>
-              No source check runs from this dialog. The agent first checks its own capability and access, performs any investigation externally, then submits attestations for Pulse to validate and project.
+              No source check runs from this dialog. The agent checks its own access and can submit observations for Pulse Lite to validate and display.
             </p>
           </div>
 
@@ -130,11 +123,11 @@ export function SubmissionGuideDialog(props: Props) {
             </li>
             <li className="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700">
               <span className="font-semibold text-gray-800 dark:text-gray-100">2 · Scoped preflight</span>
-              <p className="mt-0.5">The agent submits accessible, partial or unavailable with its observed state, capabilities and omissions.</p>
+              <p className="mt-0.5">Read the current revision, Board policy and blockers with pulse_read and pulse_next.</p>
             </li>
             <li className="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700">
-              <span className="font-semibold text-gray-800 dark:text-gray-100">Receipt boundary</span>
-              <p className="mt-0.5">The accepted receipt freezes the subject version, source scope and capabilities that authorize subsequent submissions.</p>
+              <span className="font-semibold text-gray-800 dark:text-gray-100">Optional source provenance</span>
+              <p className="mt-0.5">Native REST retains investigation and receipt records. See /docs for their scope and input requirements.</p>
             </li>
             {traceabilitySteps.map((step) => (
               <li key={step.title} className="rounded-md border border-gray-200 px-3 py-2.5 dark:border-gray-700">
@@ -147,7 +140,7 @@ export function SubmissionGuideDialog(props: Props) {
           <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs leading-5 text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200" role="note">
             <AlertTriangle size={15} className="mt-0.5 shrink-0" />
             <p>
-              <strong>Advisory does not mean disposable.</strong> Missing Technical Anchors or Code Evidence will not block the transition, but Pulse cannot reconstruct them later. Version or source drift may force the investigation, receipt and evidence work to be repeated.
+              <strong>Check the Board policy.</strong> Advisory findings stay visible. Resolve any blocking findings before changing state. Refresh the subject and source revision before submitting optional evidence after a change.
             </p>
           </div>
 

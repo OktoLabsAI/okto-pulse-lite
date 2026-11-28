@@ -1054,49 +1054,41 @@ describe('Code Traceability passive Community surfaces', () => {
     const refinementGuide = screen.getByRole('dialog', { name: 'Submission guide' });
     expect(within(refinementGuide).getByText(/No source check runs from this dialog/i)).toBeInTheDocument();
     expect(within(refinementGuide).getByText(/agent determines whether its own execution environment/i)).toBeInTheDocument();
-    expect(within(refinementGuide).getByText(/okto_pulse_submit_code_evidence/i)).toBeInTheDocument();
-    expect(within(refinementGuide).getByText(/Advisory does not mean disposable/i)).toBeInTheDocument();
+    expect(refinementGuide).toHaveTextContent('POST /code-evidence');
+    expect(refinementGuide).toHaveTextContent('Optional source provenance');
+    expect(refinementGuide).toHaveTextContent('Advisory findings stay visible');
+    expect(refinementGuide).not.toHaveTextContent(/okto_pulse_|okto-pulse:\/\/reference/);
     fireEvent.click(within(refinementGuide).getByRole('button', { name: 'Copy agent workflow' }));
 
     await waitFor(() => expect(clipboardWriteText).toHaveBeenCalledTimes(1));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'okto_pulse_start_code_investigation',
-    ));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'Pulse Community only stores, projects and displays accepted records',
-    ));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'okto_pulse_submit_code_investigation_receipt',
-    ));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'okto-pulse://reference/code-traceability',
-    ));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'okto_pulse_link_code_evidence',
-    ));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'okto_pulse_set_code_evidence_disposition',
-    ));
-    expect(clipboardWriteText).toHaveBeenCalledWith(expect.stringContaining(
-      'force the source survey, receipt and evidence work to be repeated',
-    ));
+    const refinementWorkflow = clipboardWriteText.mock.calls[0][0];
+    const refinementScope = '{"board_id":"board-1","target_type":"refinement","target_id":"ref-1"}';
+    expect(refinementWorkflow).toContain('pulse-lite://guides/discovery');
+    expect(refinementWorkflow).toContain(`pulse_read(${refinementScope})`);
+    expect(refinementWorkflow).toContain(`pulse_next(${refinementScope})`);
+    expect(refinementWorkflow).toContain('POST /code-investigations/{request_id}/receipts');
+    expect(refinementWorkflow).toContain('POST /specs/{spec_id}/code-evidence-links');
+    expect(refinementWorkflow).toContain('PUT /specs/{spec_id}/code-evidence/{evidence_id}/disposition');
+    expect(refinementWorkflow).toContain('Formal receipts are optional');
+    expect(refinementWorkflow).not.toMatch(/okto_pulse_|okto-pulse:\/\/reference/);
     fireEvent.click(within(refinementGuide).getByRole('button', { name: 'Close submission guide' }));
 
     fireEvent.click(guides[1]);
     const taskGuide = screen.getByRole('dialog', { name: 'Submission guide' });
     expect(within(taskGuide).getByText('card:card-1@4')).toBeInTheDocument();
-    expect(within(taskGuide).getByText(/okto_pulse_create_implementation_target/i)).toBeInTheDocument();
+    expect(taskGuide).toHaveTextContent('POST /cards/{card_id}/implementation-targets');
+    expect(taskGuide).toHaveTextContent('pulse_report_progress');
     fireEvent.click(within(taskGuide).getByRole('button', { name: 'Copy agent workflow' }));
     await waitFor(() => expect(clipboardWriteText).toHaveBeenCalledTimes(2));
-    expect(clipboardWriteText).toHaveBeenLastCalledWith(expect.stringContaining(
-      'okto_pulse_submit_implementation_target_resolution',
-    ));
-    expect(clipboardWriteText).toHaveBeenLastCalledWith(expect.stringContaining(
-      'okto_pulse_submit_implementation_target_execution_receipt',
-    ));
-    expect(clipboardWriteText).toHaveBeenLastCalledWith(expect.stringContaining(
-      'deleted, superseded or not_touched',
-    ));
+    const taskWorkflow = clipboardWriteText.mock.calls[1][0];
+    const taskScope = '{"board_id":"board-1","target_type":"task","target_id":"card-1"}';
+    expect(taskWorkflow).toContain('pulse-lite://guides/execution');
+    expect(taskWorkflow).toContain(`pulse_read(${taskScope})`);
+    expect(taskWorkflow).toContain(`pulse_next(${taskScope})`);
+    expect(taskWorkflow).toContain('GET /cards/{card_id}/implementation-overlaps');
+    expect(taskWorkflow).toContain('pulse-lite://guides/progress');
+    expect(taskWorkflow).toContain('pulse_report_progress');
+    expect(taskWorkflow).not.toMatch(/okto_pulse_|okto-pulse:\/\/reference|execution-receipts/);
   });
 
   it('keeps operator revocation separate, permission-gated and append-only', async () => {

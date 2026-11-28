@@ -329,6 +329,8 @@ UI_DELTA_SYMBOLS = {
     },
     "frontend/src/components/architecture/__tests__/ExcalidrawImportDialog.test.tsx": {"<module>"},
     "frontend/src/components/architecture/__tests__/ArchitectureTab.test.tsx": {"<module>"},
+    "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx": {"<module>", "SubmissionGuideDialog"},
+    "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx": {"<module>"},
     "frontend/src/components/help/HelpPanel.tsx": {"<module>", "HelpPanel", "MCP_URL_EXAMPLE_KEY"},
     "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx": {"<module>"},
     "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx": {"<module>"},
@@ -4566,6 +4568,14 @@ FILE_DELTAS = {
     ("community", "tests/test_af25_docs_truthfulness.py"): ("M01/R07", "Verify the relocated MCP host and keep the Core image patch guard."),
     ("community", "tests/test_af33_capstone_community_readiness.py"): ("M01/R07", "Compare the preserved Core contract and resolve historical inventory paths against the Lite adapters."),
     ("community", "docs/ARCHITECTURE.md"): ("M01/R07", "Record the current unified package import audit."),
+    ("community", "frontend/src/components/code-traceability/SubmissionGuideDialog.tsx"): (
+        "M02/M13/R03/R08/A1-01",
+        "Point Refinement and Task guidance to the Lite guides and callable tools. Document optional native Code Evidence through REST and remove the formal receipt requirement from the Lite instructions.",
+    ),
+    ("community", "frontend/src/components/code-traceability/__tests__/CodeTraceabilityPanels.test.tsx"): (
+        "M02/M13/R03/R08/A1-01",
+        "Verify both rendered and copied agent workflows against the current Lite tool, guide and REST boundaries.",
+    ),
     ("community", "frontend/src/components/help/HelpPanel.tsx"): ("M02/M13/M14/R04/R08/A1-13/A62", "Document Lite operations, retained Knowledge Graph REST routes, local credentials, Board assignment, guideline metrics and the native scenario default. Keep keyboard focus in Help and restore the opener."),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.maintenanceCli.test.tsx"): (
         "M02/M13/R08", "Verify that Knowledge Graph Help names the callable Lite tools and the retained REST paths.",
@@ -4591,7 +4601,7 @@ FILE_DELTAS = {
         "Check the sidebar disclosure and focused Board navigation before and after collapse.",
     ),
     ("community", "frontend/src/components/help/__tests__/HelpPanel.curatedSpecChecklist.test.tsx"): ("M14/R04", "Verify the checklist remains reachable through the local operator's board."),
-    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M14/R04/A1-13", "Verify local board access guidance and read-only guideline metric definitions."),
+    ("community", "frontend/src/components/help/__tests__/HelpPanel.policyGovernance.test.tsx"): ("M02/M13/M14/R04/A1-13", "Verify the published Lite guide, local board access guidance and read-only guideline metric definitions."),
 }
 
 
