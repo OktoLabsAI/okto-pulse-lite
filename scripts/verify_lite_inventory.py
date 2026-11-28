@@ -112,7 +112,11 @@ from verify_lite_current_release_delta import (
 )
 from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
 from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage_node_keyboard
-from verify_lite_rendered_baseline import verify_kg_route_comparison, verify_rendered_baseline
+from verify_lite_rendered_baseline import (
+    verify_dialog_analytics_captures,
+    verify_kg_route_comparison,
+    verify_rendered_baseline,
+)
 from verify_lite_target_receipt_rest import verify_target_receipt_rest
 from verify_lite_a16_gate_coverage import (
     verify_a16_gate_coverage, verify_requirement_lint_rest_admission, verify_spec_cycle_review,
@@ -1827,7 +1831,10 @@ def verify_ui_captures(root: Path, ui: dict[str, dict], catalog: dict) -> dict:
         )
         tagged_capture = (
             relative.parent.name == "tag"
-            and entry.get("path_pointer", "").startswith(("/screenshots/tag/", "/paired_browser/tag/screenshots/"))
+            and (
+                entry.get("path_pointer", "").startswith(("/screenshots/tag/", "/paired_browser/tag/screenshots/"))
+                or entry["sha256_pointer"] == "/captures/" + capture.replace("~", "~0").replace("/", "~1")
+            )
         )
         if (not path.is_relative_to(root) or relative.parts[:2] != ("output", "playwright")
                 or not (baseline_folder or tagged_capture) or path.suffix != ".png"):
@@ -3427,6 +3434,9 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     task_threshold_labels = verify_task_threshold_labels(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     rendered_baseline = verify_rendered_baseline(root, ui, ui_catalog, entries)
     rendered_baseline["kg_routes"] = verify_kg_route_comparison(
+        root, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
+    )
+    rendered_baseline["dialogs_and_analytics"] = verify_dialog_analytics_captures(
         root, ui_catalog, ui_screenshot_index["screenshots"], entries, verify_artifacts=verify_replay_artifacts,
     )
     same_ids("Preservation coverage index", matrix, entries)

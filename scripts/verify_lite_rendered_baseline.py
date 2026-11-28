@@ -14,6 +14,7 @@ OVERVIEW_REPORT = "inventory/r5-overview-capture-coverage.json"
 VISUAL_COMPARISON = "inventory/r5-installed-visual-comparison.json"
 CODE_EVIDENCE = "inventory/r5-code-evidence-verification.json"
 KG_ROUTE_COMPARISON = "inventory/r5-kg-route-comparison.json"
+DIALOG_ANALYTICS_CAPTURES = "inventory/r5-retained-dialog-analytics-captures.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -141,6 +142,63 @@ def verify_kg_route_comparison(root, catalog, screenshots, entries, *, verify_ar
                     f"The {edition} KG browser replay failed")
     return {"pairs": len(expected), "identical_pairs": sum(pair["changed_pixels"] == 0 for pair in report["pairs"].values()),
             "rendered_declarations": len(bound)}
+
+
+def verify_dialog_analytics_captures(root, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / DIALOG_ANALYTICS_CAPTURES)
+    pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    server = report["server"]
+    require(report["baseline"] == server["baseline"] == pinned and server["original_stores_used"] is False
+            and server["source_fixture_db_hashes_unchanged"] > 0 and report["lite_source_commit"] == release["source_commit"]
+            and server["editions"]["lite"]["wheels"] == [release["wheel"]],
+            "Dialog and Analytics captures used different source or storage")
+    views = {"onboarding", "create-board", "canonical-coverage", "delivery-intelligence",
+             "flow-health", "kg-effectiveness", "bug-clusters"}
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    pairs = report["pairs"]
+    require(pairs.keys() == {f"{size}-{view}" for size in sizes for view in views},
+            "Dialog and Analytics visual coverage is incomplete")
+    bound = {pair["declaration"] for pair in pairs.values()}
+    require(len(bound) == len(views)
+            and bound == {identity for identity, row in entries.items() if DIALOG_ANALYTICS_CAPTURES in row["evidence"]},
+            "Dialog and Analytics evidence does not match the inventory links")
+    for label, pair in pairs.items():
+        size, view = label.split("-", 1)
+        group = "dialogs" if view in {"onboarding", "create-board"} else "analytics"
+        require(pair["viewport"] == sizes[size], f"Unexpected capture viewport: {label}")
+        identity = pair["declaration"]
+        bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+        require(any(item.get("source") == "paired_retained_dialog_analytics"
+                    and item.get("path_pointer") == f"/pairs/{label}/baseline/path" for item in bindings),
+                f"Missing tagged declaration capture: {label}")
+        for edition in ("baseline", "lite"):
+            image = pair[edition]
+            width, height = image["size"]
+            require(screenshots[image["path"]] == {"sha256": image["sha256"], "width": width, "height": height},
+                    f"Screenshot index differs for {edition} {label}")
+            case = report["browser"][edition][group]["cases"][label]
+            require(case["passed"] is True and case["viewport"] == sizes[size] and case["theme"] == "light",
+                    f"Browser capture did not settle for {edition} {label}")
+            if group == "analytics":
+                require(case["path"] == f"/analytics/boards/{{id}}/{view}"
+                        and case["document_status"] == 200 and not case["alerts"],
+                        f"Native Analytics view failed for {edition} {label}")
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["server_evidence"])) == server, "The paired server record changed")
+        for edition, runs in report["browser"].items():
+            for run in runs.values():
+                log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+                observed = json.loads(log[1])
+                expected = {case["label"]: case for case in observed["cases"] if case["label"] in run["cases"]}
+                require(log[0] == "### Result" and expected == run["cases"]
+                        and all(observed[key] == run[key] for key in ("writes", "server_errors")),
+                        f"The {edition} dialog and Analytics observations changed")
+                verify_file(root, run["runner"])
+                require(verify_file(root, run["terminal"]).read_text(encoding="utf-8-sig").strip() == "0",
+                        f"The {edition} browser replay failed")
+    return {"pairs": len(pairs), "identical_pairs": sum(pair["changed_pixels"] == 0 for pair in pairs.values()),
+            "rendered_declarations": len(bound), "archived_bindings": len(report["archives"])}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):

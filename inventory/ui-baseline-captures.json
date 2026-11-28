@@ -113,6 +113,14 @@
     "installed_kg_routes": {
       "report": "inventory/r5-kg-route-comparison.json",
       "commit_pointer": "/baseline/community"
+    },
+    "tagged_graph_help": {
+      "report": "inventory/r5-root-frontend-verification.json",
+      "commit_pointer": "/baseline_commits/community"
+    },
+    "paired_retained_dialog_analytics": {
+      "report": "inventory/r5-retained-dialog-analytics-captures.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -695,6 +703,53 @@
       "source": "installed_kg_routes",
       "path_pointer": "/pairs/desktop-kg-health/baseline/path",
       "sha256_pointer": "/pairs/desktop-kg-health/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25": {
+      "source": "tagged_graph_help",
+      "path": "output/playwright/r5-root-frontend/tag/graph-help.png",
+      "sha256_pointer": "/captures/output~1playwright~1r5-root-frontend~1tag~1graph-help.png"
+    },
+    "ui_components:community:frontend/src/components/analytics/BugClustersView.tsx#BugClustersView:BugClustersView:19": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-bug-clusters.png",
+      "path_pointer": "/pairs/desktop-bug-clusters/baseline/path",
+      "sha256_pointer": "/pairs/desktop-bug-clusters/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullView:CanonicalCoverageFullView:18": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-canonical-coverage.png",
+      "path_pointer": "/pairs/desktop-canonical-coverage/baseline/path",
+      "sha256_pointer": "/pairs/desktop-canonical-coverage/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png",
+      "path_pointer": "/pairs/desktop-create-board/baseline/path",
+      "sha256_pointer": "/pairs/desktop-create-board/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx#DeliveryIntelligenceFullView:DeliveryIntelligenceFullView:78": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-delivery-intelligence.png",
+      "path_pointer": "/pairs/desktop-delivery-intelligence/baseline/path",
+      "sha256_pointer": "/pairs/desktop-delivery-intelligence/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#FlowHealthFullView:FlowHealthFullView:37": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-flow-health.png",
+      "path_pointer": "/pairs/desktop-flow-health/baseline/path",
+      "sha256_pointer": "/pairs/desktop-flow-health/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/analytics/KgEffectivenessFullView.tsx#KgEffectivenessFullView:KgEffectivenessFullView:98": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-kg-effectiveness.png",
+      "path_pointer": "/pairs/desktop-kg-effectiveness/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-effectiveness/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75": {
+      "source": "paired_retained_dialog_analytics",
+      "path": "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
+      "path_pointer": "/pairs/desktop-onboarding/baseline/path",
+      "sha256_pointer": "/pairs/desktop-onboarding/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -4126,6 +4181,69 @@
         "source": "installed_kg_routes",
         "path_pointer": "/pairs/mobile-kg-health/baseline/path",
         "sha256_pointer": "/pairs/mobile-kg-health/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/BugClustersView.tsx#BugClustersView:BugClustersView:19": [
+      {
+        "view": "mobile-bug-clusters",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-bug-clusters.png",
+        "path_pointer": "/pairs/mobile-bug-clusters/baseline/path",
+        "sha256_pointer": "/pairs/mobile-bug-clusters/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullView:CanonicalCoverageFullView:18": [
+      {
+        "view": "mobile-canonical-coverage",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-canonical-coverage.png",
+        "path_pointer": "/pairs/mobile-canonical-coverage/baseline/path",
+        "sha256_pointer": "/pairs/mobile-canonical-coverage/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModal:CreateBoardModal:20": [
+      {
+        "view": "mobile-create-board",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-create-board.png",
+        "path_pointer": "/pairs/mobile-create-board/baseline/path",
+        "sha256_pointer": "/pairs/mobile-create-board/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx#DeliveryIntelligenceFullView:DeliveryIntelligenceFullView:78": [
+      {
+        "view": "mobile-delivery-intelligence",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-delivery-intelligence.png",
+        "path_pointer": "/pairs/mobile-delivery-intelligence/baseline/path",
+        "sha256_pointer": "/pairs/mobile-delivery-intelligence/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#FlowHealthFullView:FlowHealthFullView:37": [
+      {
+        "view": "mobile-flow-health",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-flow-health.png",
+        "path_pointer": "/pairs/mobile-flow-health/baseline/path",
+        "sha256_pointer": "/pairs/mobile-flow-health/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/analytics/KgEffectivenessFullView.tsx#KgEffectivenessFullView:KgEffectivenessFullView:98": [
+      {
+        "view": "mobile-kg-effectiveness",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-kg-effectiveness.png",
+        "path_pointer": "/pairs/mobile-kg-effectiveness/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-effectiveness/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModal:OnboardingModal:75": [
+      {
+        "view": "mobile-onboarding",
+        "source": "paired_retained_dialog_analytics",
+        "path": "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png",
+        "path_pointer": "/pairs/mobile-onboarding/baseline/path",
+        "sha256_pointer": "/pairs/mobile-onboarding/baseline/sha256"
       }
     ]
   }

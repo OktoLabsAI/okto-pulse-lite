@@ -171920,7 +171920,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#<module>::1": {
@@ -171932,7 +171934,9 @@
     "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullView:CanonicalCoverageFullView:18": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/CanonicalCoverageFullView.tsx#CanonicalCoverageFullViewProps:CanonicalCoverageFullViewProps:8": {
@@ -172043,7 +172047,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.tsx#DeliveryIntelligenceFullViewProps::15": {
@@ -172178,7 +172184,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/FlowHealthFullView.tsx#FlowHealthFullViewProps::8": {
@@ -172324,7 +172332,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/analytics/KgEffectivenessFullView.tsx#KgEffectivenessFullViewProps:KgEffectivenessFullViewProps:29": {
@@ -179440,7 +179450,9 @@
     "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModal:KGHelpModal:25": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-graph-help-keyboard-verification.json"
+        "inventory/r5-graph-help-keyboard-verification.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-root-frontend-verification.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHelpModal.tsx#KGHelpModalProps::19": {
@@ -179640,7 +179652,8 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-sigma-interactions-and-snapshots.json"
+        "inventory/r5-sigma-interactions-and-snapshots.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/NodeDetailPanel.tsx#Props::21": {
@@ -180611,7 +180624,9 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-board-creation-keyboard-verification.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/layout/CreateBoardModal.tsx#CreateBoardModalProps::14": {
@@ -180908,7 +180923,9 @@
       "disposition": "MODIFY",
       "evidence": [
         "frontend/src/components/onboarding/__tests__/OnboardingModal.test.tsx",
-        "inventory/r5-startup-metrics-keyboard-verification.json"
+        "inventory/r5-startup-metrics-keyboard-verification.json",
+        "inventory/ui-baseline-captures.json",
+        "inventory/r5-retained-dialog-analytics-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/onboarding/OnboardingModal.tsx#OnboardingModalProps::68": {

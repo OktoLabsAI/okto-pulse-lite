@@ -616,9 +616,9 @@
       "added": 6,
       "total": 84
     },
-    "ui_baseline_capture_bindings": 106,
-    "ui_baseline_capture_files": 317,
-    "ui_baseline_additional_capture_bindings": 503,
+    "ui_baseline_capture_bindings": 114,
+    "ui_baseline_capture_files": 332,
+    "ui_baseline_additional_capture_bindings": 510,
     "rendered_baseline": {
       "populated_pairs": 48,
       "rendered_declarations": 19,
@@ -633,10 +633,16 @@
         "pairs": 6,
         "identical_pairs": 3,
         "rendered_declarations": 8
+      },
+      "dialogs_and_analytics": {
+        "pairs": 14,
+        "identical_pairs": 8,
+        "rendered_declarations": 7,
+        "archived_bindings": 2
       }
     },
-    "ui_report_links": 150,
-    "ui_report_screenshots": 890,
+    "ui_report_links": 154,
+    "ui_report_screenshots": 919,
     "stage_creation_visual_pair": {
       "paired_forms": 5,
       "viewports": 2,
@@ -1035,7 +1041,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 423,
+  "distinct_evidence_paths": 424,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

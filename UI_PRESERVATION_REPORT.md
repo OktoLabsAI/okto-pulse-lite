@@ -1131,3 +1131,30 @@ states of the header buttons.
 | Cognitive Action Center mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-cognitive-action-center.png) | 0 |
 
 [Installed route evidence](inventory/r5-kg-route-comparison.json).
+
+### Retained dialogs and Analytics full views
+
+Community `v0.4.3` and the installed Lite wheel ran in the light theme at
+1440 × 900 and 390 × 844. The captures cover Onboarding, the Create Board
+form, Coverage & Traceability, Delivery Intelligence, Flow Health,
+KG Effectiveness and Bug clusters. Create Board used the same field values
+in both editions and the test cancelled the form. The Analytics views opened
+on the empty My Board fixture.
+
+Eight of the 14 pairs matched pixel for pixel. Onboarding differences are
+in the background and around the rounded edge. The differences in mobile
+Create Board are confined to the edges. Desktop Flow Health shows a graph
+activation notice and different run metadata. On mobile, Lite also wraps
+the period controls according to the approved responsive change. Desktop
+KG Effectiveness differs in its update timestamp. Both runs observed
+HTTP 503 on Board graph activation. The five Analytics views rendered and
+returned clean browser assertions.
+[Tagged captures](output/playwright/r5-retained-dialog-analytics/baseline) ·
+[Lite captures](output/playwright/r5-retained-dialog-analytics/lite) ·
+[Measured comparison](inventory/r5-retained-dialog-analytics-captures.json) ·
+[Approved responsive change](inventory/r5-analytics-date-layout-verification.json).
+
+The archived graph captures show the Help dialog and the Sigma node detail
+sidebar. Both are tied to the declarations that rendered them.
+[Tagged graph Help](output/playwright/r5-root-frontend/tag/graph-help.png) ·
+[Tagged node detail](output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png).

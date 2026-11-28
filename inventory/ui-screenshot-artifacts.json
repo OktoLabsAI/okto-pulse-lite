@@ -1193,6 +1193,44 @@
     ],
     "output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png": [
       "output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png"
+    ],
+    "output/playwright/r5-root-frontend/tag/graph-help.png": [
+      "output/playwright/r5-root-frontend/tag/graph-help.png"
+    ],
+    "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png": [
+      "output/playwright/r5-sigma-interactions/tag/sigma-node-detail.png"
+    ],
+    "output/playwright/r5-retained-dialog-analytics/baseline": [
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-bug-clusters.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-canonical-coverage.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-delivery-intelligence.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-flow-health.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-kg-effectiveness.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-bug-clusters.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-canonical-coverage.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-create-board.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-delivery-intelligence.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-flow-health.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-kg-effectiveness.png",
+      "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png"
+    ],
+    "output/playwright/r5-retained-dialog-analytics/lite": [
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-bug-clusters.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-canonical-coverage.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-create-board.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-delivery-intelligence.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-flow-health.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-kg-effectiveness.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/desktop-onboarding.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-bug-clusters.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-canonical-coverage.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-create-board.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-delivery-intelligence.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-flow-health.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-kg-effectiveness.png",
+      "output/playwright/r5-retained-dialog-analytics/lite/mobile-onboarding.png"
     ]
   },
   "screenshots": {
@@ -5643,6 +5681,151 @@
     },
     "output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png": {
       "sha256": "bc3656b9b5dc20362df91f9420accd4f73689b1271a27ccdfef50a1a014b75a6",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-root-frontend/tag/graph-help.png": {
+      "sha256": "0aed4c6ad40b073717e3712d6d48877b78cce88aeb58b7744e8f094041487969",
+      "width": 1024,
+      "height": 816
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-bug-clusters.png": {
+      "sha256": "175a90cba0572a4f531fccb9ba909e409f97c9e154e9186753f0e27e2b16fdab",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-bug-clusters.png": {
+      "sha256": "175a90cba0572a4f531fccb9ba909e409f97c9e154e9186753f0e27e2b16fdab",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-canonical-coverage.png": {
+      "sha256": "0cffc716d81e13bf91ab59208f45775b9a920e05de05ceb2494f11b63ef375b1",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-canonical-coverage.png": {
+      "sha256": "0cffc716d81e13bf91ab59208f45775b9a920e05de05ceb2494f11b63ef375b1",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-create-board.png": {
+      "sha256": "16995f1f12ed7770c21d08eb0a15592d8423b122b8e6d7634395def99a45b822",
+      "width": 896,
+      "height": 810
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-create-board.png": {
+      "sha256": "16995f1f12ed7770c21d08eb0a15592d8423b122b8e6d7634395def99a45b822",
+      "width": 896,
+      "height": 810
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-delivery-intelligence.png": {
+      "sha256": "5692a9f887c2f6b17cebfd7e39f7a145a144a53a13894f90a1f69cfe411ca445",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-delivery-intelligence.png": {
+      "sha256": "5692a9f887c2f6b17cebfd7e39f7a145a144a53a13894f90a1f69cfe411ca445",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-flow-health.png": {
+      "sha256": "d60af1f764db440c23793424e5c60ed2ce19cbcd0ecd701da17a6b756adfae83",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-flow-health.png": {
+      "sha256": "cb43b847232ee5b08cc881cceb909efd0647363c295635c473e8fb0ae3de5819",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-kg-effectiveness.png": {
+      "sha256": "feb839faca61b4cf22900c6a21fd9cea1fed47b3440a26c776e4bf51c5a1157c",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-kg-effectiveness.png": {
+      "sha256": "437a53a199768fb9fee8573f2376be9797ba3fafadeaf8905974ad7ed342d1cd",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/desktop-onboarding.png": {
+      "sha256": "27720b4c24016f7c5c2802e2efa7591243721534f2c5f5908e46cf9c6b9d8cee",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/desktop-onboarding.png": {
+      "sha256": "2073f610a883ba2a64c8d5aa82bde973e6a6b9e2ee9cbda8c8e3bfbb9bd8d18f",
+      "width": 1440,
+      "height": 900
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-bug-clusters.png": {
+      "sha256": "d8d57baeb0dbe99ec00e6aea9ca4d9516e448c4dcbf633cc33bbed6992529f9d",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-bug-clusters.png": {
+      "sha256": "d8d57baeb0dbe99ec00e6aea9ca4d9516e448c4dcbf633cc33bbed6992529f9d",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-canonical-coverage.png": {
+      "sha256": "faface800d13fc8d0952624b1bc380bd93c39c92a07df9431c9c98177f758cee",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-canonical-coverage.png": {
+      "sha256": "faface800d13fc8d0952624b1bc380bd93c39c92a07df9431c9c98177f758cee",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-create-board.png": {
+      "sha256": "e18a7b55579affe3eede9293d32d27e6a6cf9233d77d09cd65541a4f47775767",
+      "width": 390,
+      "height": 760
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-create-board.png": {
+      "sha256": "1e11d432fb3b800236031b522d8e3b03ad5d96332c7d4f4374f628c517d078f5",
+      "width": 390,
+      "height": 760
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-delivery-intelligence.png": {
+      "sha256": "bcbd9891062543b66c12297cbb042d4436547fa0d00a1a2dc82a7f63bf52e8bd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-delivery-intelligence.png": {
+      "sha256": "bcbd9891062543b66c12297cbb042d4436547fa0d00a1a2dc82a7f63bf52e8bd",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-flow-health.png": {
+      "sha256": "d42fd2a26bc0cf822295dfb3288b8ad9aeebc6ab7b4b337668addac74cffd833",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-flow-health.png": {
+      "sha256": "f8b46074128e29dc48959003362a65f8b845062db2c1aee8ad89ec8d0c23e4d4",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-kg-effectiveness.png": {
+      "sha256": "3dda4bb99e55755cd38efd837081499a8fc2fd055140778d5beaaf529f5fdd48",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-kg-effectiveness.png": {
+      "sha256": "3dda4bb99e55755cd38efd837081499a8fc2fd055140778d5beaaf529f5fdd48",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/baseline/mobile-onboarding.png": {
+      "sha256": "48b7484bc05069c85bc3ba4a10cbc5bbb68b8d69fc193edea029cf05bf5b570f",
+      "width": 390,
+      "height": 844
+    },
+    "output/playwright/r5-retained-dialog-analytics/lite/mobile-onboarding.png": {
+      "sha256": "f7eed194853c246e008f48660ebfbaebfb665f655c6c032ea78b90c55e154f16",
       "width": 390,
       "height": 844
     }

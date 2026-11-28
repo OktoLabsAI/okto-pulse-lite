@@ -8924,3 +8924,19 @@ limited to a scheduler timestamp and mobile button hover states. The
 catalog now links 317 baseline images to 106 tagged declarations. The
 source fixture database hashes matched before and after the replay.
 [Installed route captures and measurements](inventory/r5-kg-route-comparison.json).
+
+### Retained dialogs and Analytics full views
+
+Playwright captured 14 desktop and mobile pairs for Onboarding, Create
+Board, and the five native Analytics full views. Eight pairs matched
+pixel for pixel. Both disposable installations rendered the five
+Analytics routes and reported a Board graph activation HTTP 503 during
+the run. The report records the approved mobile Flow Health date layout
+change and differences from timestamps, the activation notice and the
+dialog backgrounds or edges.
+
+The archived graph Help capture is linked, and the existing Sigma node
+detail binding points to the sidebar renderer. The catalog now links
+332 tagged images to 114 declarations. A02 remains partial for the
+remaining modal and editor evidence.
+[Paired measurements and browser evidence](inventory/r5-retained-dialog-analytics-captures.json).
