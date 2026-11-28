@@ -1,0 +1,76 @@
+{
+  "scope": "Tagged and Lite REST Board writes and restart reads with paired Requirement Lint preflights and planning decisions.",
+  "gate_setting": "require_spec_validation",
+  "preference": "lint_languages",
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+  },
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/replay.py",
+      "sha256": "98fe4661ee1aab38190175bc78fed241e7f13eb562b63b94f7ec4252f9692efe"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/requirement-lint-f51ea825/replay.py",
+      "sha256": "95fc1348176ba67850c028da161422aa27a3d545a99d2e17dbe8bed5d544c37a"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/observed.json",
+        "sha256": "ed436ce6bed1aa1984c90c74dbb8f49cf5778d050a281465a1d243f1e1201002"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/http.json",
+        "sha256": "1724609a4bc1058f5d91838267f2c0c303e4b205269433fc927a6eb6d1c2f7f7"
+      },
+      "server_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/serve-1.log",
+          "sha256": "b0d69ede1a468556d13518d2231c8623a97d1057dd5b12034c568b68eb01fa70"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/baseline/serve-2.log",
+          "sha256": "a12acb07cde0ee027a51c0df945c8b5cf9101ccf1aeae65264560d5629d1b15d"
+        }
+      ]
+    },
+    "lite": {
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/observed.json",
+        "sha256": "2ace8bd6c5561ab8b5577b54a0bcc773f342d8c8c2221a965ab816fb59381c16"
+      },
+      "http": {
+        "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/http.json",
+        "sha256": "5e4e02dff584454ea92b0d8f7f7bbe0f54a88e6644768424e97e54802872a47e"
+      },
+      "server_logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/serve-1.log",
+          "sha256": "c9411cb0c57b75e9d6e31187b5ebb88eb4ae21b47ec29719523e768d6b5f7c01"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/lint-controls-dfaa050c/lite/serve-2.log",
+          "sha256": "1043a605173153105660b6fb4ee40d77fc689396ab4020bdb5f8d754f07bc009"
+        }
+      ]
+    }
+  }
+}

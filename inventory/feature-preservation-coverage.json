@@ -2303,7 +2303,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-requirement-lint-rest-admission.json"
+        "inventory/r5-requirement-lint-rest-admission.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/quality-findings": {
@@ -2322,7 +2323,8 @@
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-requirement-lint-edition-restart.json",
-        "inventory/r5-requirement-lint-rest-admission.json"
+        "inventory/r5-requirement-lint-rest-admission.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{spec_id}/validations": {
@@ -2352,7 +2354,8 @@
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-frontend-rest-consumer-bindings.json",
         "inventory/r5-requirement-lint-edition-restart.json",
-        "inventory/r5-spec-validation-cycle-review-projection.json"
+        "inventory/r5-spec-validation-cycle-review-projection.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "api_routes:community:GET:/api/v1/specs/{subject_id}/validation-cycle/results/{result_id}/technical-audit": {
@@ -2423,7 +2426,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-current-rest-wire-contracts.json",
         "inventory/r5-legacy-qualitative-threshold-verification.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/boards/{board_id}/analytics/flow-health/settings": {
@@ -12004,7 +12008,8 @@
       "evidence": [
         "inventory/r5-lint-language-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "board_setting:max_drift": {
@@ -12167,7 +12172,8 @@
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-native-spec-validation-policy-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-requirement-lint-edition-restart.json"
+        "inventory/r5-requirement-lint-edition-restart.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "board_setting:require_task_validation": {
@@ -73650,7 +73656,8 @@
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-gate-source-references.json",
         "inventory/r5-gate-test-execution.json",
-        "inventory/r5-requirement-lint-edition-restart.json"
+        "inventory/r5-requirement-lint-edition-restart.json",
+        "inventory/r5-requirement-lint-board-controls.json"
       ]
     },
     "gate_contract:spec_planning_resource_coverage": {

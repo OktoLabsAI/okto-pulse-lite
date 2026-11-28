@@ -6,9 +6,9 @@ from pathlib import Path
 import re
 from xml.etree import ElementTree
 
-from lite_baseline_inventory import git
+from lite_baseline_inventory import BASELINES, git
 from lite_baseline_matrix import (
-    QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
+    QUALITY_REST_ROUTES, REQUIREMENT_LINT_ADMISSION_AUTHORITY, REQUIREMENT_LINT_CONTROLS, REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS,
     REQUIREMENT_LINT_RESTART, REQUIREMENT_LINT_WRITE_ROUTE_IDS, REQUIREMENT_LINT_WRITE_WIRE_AUTHORITY,
     SPEC_VALIDATION_CYCLE_ROUTE,
 )
@@ -294,6 +294,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     spec_closeout = verify_spec_cognitive_policy(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_coverage_closeout = verify_spec_completion_coverage(root, gates, entries, verify_artifacts=verify_artifacts)
     requirement_lint = verify_requirement_lint_restart(root, gates, entries, verify_artifacts=verify_artifacts)
+    lint_controls = verify_requirement_lint_controls(root, gates, entries, verify_artifacts=verify_artifacts)
     spec_references = verify_missing_link_policy(
         root, gates, entries, SPEC_MISSING_LINK_POLICY, verify_artifacts=verify_artifacts,
     )
@@ -309,7 +310,15 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
     scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
+    gate_fields = {field for gate in contracts.values() for field in gate["typed_board_paths"]}
+    without_literal_reference = sorted(
+        field for field in gate_fields
+        if all("/models/schemas.py:" in reference for reference in
+               json.loads(gates[SETTING_PREFIX + field]["service_reference_candidates"]))
+    )
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
+            "typed_gate_fields": len(gate_fields),
+            "gate_fields_without_literal_service_mentions": without_literal_reference,
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
             "task_validation_default_templates": templates,
@@ -320,6 +329,7 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "spec_cognitive_closeout": spec_closeout,
             "spec_coverage_closeout": spec_coverage_closeout,
             "spec_requirement_lint_editions": requirement_lint,
+            "spec_requirement_lint_board_controls": lint_controls,
             "spec_missing_link_closeout": spec_references,
             "card_missing_link_closeout": card_references,
             "code_attestor_admission": attestor_policy,
@@ -581,6 +591,74 @@ def verify_requirement_lint_rest_admission(root, routes, matrix, entries, *, ver
             "review_admission_authority": REQUIREMENT_LINT_ADMISSION_AUTHORITY}
 
 
+def verify_requirement_lint_controls(root, gates, entries, *, verify_artifacts):
+    gate_id = GATE_PREFIX + "spec_planning_requirement_lint"
+    switch, preference = "require_spec_validation", "lint_languages"
+    related = {gate_id, SETTING_PREFIX + switch, SETTING_PREFIX + preference}
+    routes = REQUIREMENT_LINT_PREFLIGHT_ROUTE_IDS | {SPEC_VALIDATION_CYCLE_ROUTE,
+                                                     "api_routes:community:PATCH:/api/v1/boards/{board_id}"}
+    report = read_json(root / REQUIREMENT_LINT_CONTROLS)
+    parent = read_json(root / REQUIREMENT_LINT_RESTART)
+    contract = json.loads(gates[gate_id]["baseline_contract"])
+    require(contract["board_settings"] == {switch: True} and report["gate_setting"] == switch
+            and report["preference"] == preference,
+            "Requirement Lint lists an unrelated policy input")
+    require({key for key, row in gates.items() if REQUIREMENT_LINT_CONTROLS in row["test_evidence"].split("; ")} == related
+            and {key for key, row in entries.items() if REQUIREMENT_LINT_CONTROLS in row["evidence"]} == related | routes,
+            "Requirement Lint control evidence differs from its source and route scope")
+    require(report["lite_wheel"] == parent["lite_wheel"] and report["tagged_wheels"] == parent["tagged_wheels"]
+            and report["original_stores_used"] is False and report["editions"].keys() == {"tagged", "lite"},
+            "Requirement Lint controls used unexpected installed packages or stores")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, evidence in report["editions"].items():
+            installed = read_json(verify_file(root, evidence["observed"]))
+            expected = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
+            require(installed["original_stores_used"] is False
+                    and [item["proof"] for item in installed["packages"]] == list(expected)
+                    and all(item["package_members"] > 0 for item in installed["packages"]),
+                    f"Requirement Lint control packages differ in {edition}")
+            raw = read_json(verify_file(root, evidence["http"]))
+            original = raw["initial.settings"]["body"]["settings"]
+            configured = {**original, preference: ["pt-BR", "de-DE"]}
+            require(original[preference] == [] and original[switch] is True
+                    and all(raw[key]["body"]["settings"] == configured for key in (
+                        "languages_edit", "after_invalid.settings", "reopened.settings", "restore"))
+                    and raw["invalid_language"]["status"] == 422
+                    and raw["disable"]["body"]["settings"] == {**configured, switch: False}
+                    and raw["initial.spec"]["body"] == raw["restored.spec"]["body"]
+                    and raw["control.initial"]["body"]["settings"] == raw["control.reopened"]["body"]["settings"],
+                    f"Board preferences or the Spec changed unexpectedly in {edition}")
+            initial_preflight = raw["initial.preflight"]["body"]
+            gates_by_case = {}
+            for phase in ("initial", "edited", "reopened", "disabled", "restored"):
+                for alias in ("preflight", "alias"):
+                    require(raw[f"{phase}.{alias}"]["status"] == 200
+                            and raw[f"{phase}.{alias}"]["body"] == initial_preflight,
+                            f"Requirement Lint preflight differences in {edition} {phase}")
+                cycle = raw[f"{phase}.cycle"]
+                require(cycle["status"] == 200, f"Missing installed planning gate in {edition} {phase}")
+                gates_by_case[phase], = [row for row in cycle["body"]["planning_readiness"]["components"]
+                                         if row["key"] == "requirement_lint"]
+            initial = gates_by_case["initial"]
+            off = gates_by_case["disabled"]
+            require(initial["state"] == "blocked" and initial["reason_codes"] == ["requirement_lint_required"]
+                    and all(gates_by_case[key] == initial for key in ("edited", "reopened", "restored"))
+                    and [off[key] for key in ("state", "mode", "native_result")] == ["ready", "off", "off"],
+                    f"Requirement Lint responded to a preference instead of the policy in {edition}")
+            processes = set()
+            for proof in evidence["server_logs"]:
+                log = verify_file(root, proof).read_bytes()
+                started = set(re.findall(rb"Started server process \[(\d+)\]", log))
+                stopped = set(re.findall(rb"Finished server process \[(\d+)\]", log))
+                require(len(started) == 1 and started == stopped, f"Missing clean shutdown in {edition}")
+                processes.update(started)
+            require(len(evidence["server_logs"]) == len(processes) == 2,
+                    f"Missing distinct Board policy restart in {edition}")
+    return {"paired_editions": 2, "gate_setting": switch, "stored_preference": preference}
+
+
 def verify_spec_cycle_review(root, routes, matrix, entries, *, verify_artifacts):
     report = read_json(root / SPEC_CYCLE_REVIEW)
     identity = SPEC_VALIDATION_CYCLE_ROUTE
@@ -763,6 +841,21 @@ def verify_independent_ambiguity(root, gates, entries, *, verify_artifacts):
     stages = {"ideation": "evaluating", "refinement": "review"}
     switches = {kind: f"require_{kind}_ambiguity_gate" for kind in stages}
     limits = {kind: f"max_{kind}_ambiguity" for kind in stages}
+    relative = "services/ambiguity_assessment.py"
+    path = f"src/okto_pulse/core/{relative}"
+    original = SourceDeclarations(lambda _: git("show", f"{BASELINES['core'][1]}:{path}"), "core")
+    product = read_json(root / PROGRESS_PAGINATION)["source_commit"]
+    current = SourceDeclarations(lambda _: git("show", f"{product}:src/core/{relative}"), "core")
+    symbol = "resolve_ambiguity_gate_configuration"
+    resolver = original.declaration(relative, symbol)[1]
+    expected_keys = {
+        ast.dump(ast.parse(key, mode="eval").body)
+        for key in ('f"require_{prefix}_ambiguity_gate"', 'f"max_{prefix}_ambiguity"')
+    }
+    lookups = {ast.dump(call.args[0]) for call in ast.walk(resolver)
+               if isinstance(call, ast.Call) and call.args and ast.unparse(call.func) == "settings.get"}
+    require(ast.dump(resolver) == ast.dump(current.declaration(relative, symbol)[1]) and lookups == expected_keys,
+            "The tagged dynamic ambiguity controls differ from the current resolver")
     related = {GATE_PREFIX + f"{kind}_ambiguity" for kind in stages}
     related.update(SETTING_PREFIX + field for field in (*switches.values(), *limits.values()))
     require(all(AMBIGUITY in gates[key]["test_evidence"].split("; ")

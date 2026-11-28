@@ -8681,3 +8681,19 @@ The inventory also binds the existing Requirement Lint contract to its
 native enforcement method and the planning service that delegates to it.
 [Operational gate source evidence](inventory/r5-operational-gate-verification.json)
 and [exact gate test evidence](inventory/r5-gate-test-execution.json).
+
+### Board settings used by Requirement Lint
+
+The matrix lists `require_spec_validation` as the Board policy for the
+Requirement Lint gate. `lint_languages` remains a typed Board preference.
+On both installed editions, the language selection survived restart
+and both preflight routes returned the same result throughout. Toggling
+Spec Validation changed the gate from Blocked to Off and back to Blocked.
+The preference and the Spec kept their stored values during those changes.
+
+Of the 45 typed Board fields linked to gate contracts, two lack literal
+mentions in the service source outside the settings schema. The tagged
+and current ambiguity resolver construct the Refinement gate switch and
+limit keys from the subject type. The installed ambiguity replay verifies
+both controls independently.
+[Board controls replay](inventory/r5-requirement-lint-board-controls.json).

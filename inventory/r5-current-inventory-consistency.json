@@ -286,6 +286,11 @@
     "a16_gate_policy_coverage": {
       "typed_paths_after_restart": 58,
       "gate_contracts": 63,
+      "typed_gate_fields": 45,
+      "gate_fields_without_literal_service_mentions": [
+        "max_refinement_ambiguity",
+        "require_refinement_ambiguity_gate"
+      ],
       "components_with_paired_policy_effects": 13,
       "independent_ambiguity_controls": {
         "boards": 2,
@@ -336,6 +341,11 @@
         "paired_decisions": 10,
         "restarts_per_edition": 2,
         "historical_edition_refused": true
+      },
+      "spec_requirement_lint_board_controls": {
+        "paired_editions": 2,
+        "gate_setting": "require_spec_validation",
+        "stored_preference": "lint_languages"
       },
       "spec_missing_link_closeout": {
         "paired_cases": 5,
@@ -821,7 +831,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 408,
+  "distinct_evidence_paths": 409,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

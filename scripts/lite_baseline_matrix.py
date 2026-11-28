@@ -5041,6 +5041,7 @@ PLANNING_GATE_ALIASES = {
 }
 INSTALLED_PLANNING_GATES_EVIDENCE = "inventory/r5-installed-planning-gate-census.json"
 REQUIREMENT_LINT_RESTART = "inventory/r5-requirement-lint-edition-restart.json"
+REQUIREMENT_LINT_CONTROLS = "inventory/r5-requirement-lint-board-controls.json"
 
 
 def pinned_planning_components(source: bytes) -> dict[str, int]:
@@ -5164,7 +5165,7 @@ def spec_planning_gate_rows(core_snapshot: Path, board_settings: list[dict]) -> 
     }
     additional = {
         "requirement_lint": (
-            ("require_spec_validation", "lint_languages"),
+            ("require_spec_validation",),
             "Require accepted Requirement Lint for the current edition when technical validation is enabled.",
             ("tests/test_spec_planning_lint_parity.py", INSTALLED_PLANNING_GATES_EVIDENCE),
         ),
@@ -5490,6 +5491,11 @@ def board_settings_matrix(schemas: dict, snapshots: Path) -> list[dict]:
             row["test_evidence"] += "; inventory/r5-native-spec-validation-policy-verification.json"
         if row["id"] in {"board_setting:require_spec_validation", "gate_contract:spec_planning_requirement_lint"}:
             row["test_evidence"] += f"; {REQUIREMENT_LINT_RESTART}"
+        if row["id"] in {
+            "board_setting:require_spec_validation", "board_setting:lint_languages",
+            "gate_contract:spec_planning_requirement_lint",
+        }:
+            row["test_evidence"] += f"; {REQUIREMENT_LINT_CONTROLS}"
         if row["id"] == "gate_contract:spec_planning_requirement_lint":
             row["resulting_rule"] += " Name the effective Board policy in the Lite Off diagnostic."
         if row["id"] == "gate_contract:spec_validation":
