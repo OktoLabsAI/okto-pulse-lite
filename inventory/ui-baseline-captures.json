@@ -109,6 +109,10 @@
     "guidelines_default_and_board": {
       "report": "inventory/r5-guidelines-parity-verification.json",
       "commit_pointer": "/upstream/community_commit"
+    },
+    "installed_kg_routes": {
+      "report": "inventory/r5-kg-route-comparison.json",
+      "commit_pointer": "/baseline/community"
     }
   },
   "entries": {
@@ -643,6 +647,54 @@
       "path": "output/playwright/r5-help-about-stage-parity/baseline/desktop-help-bug.png",
       "source": "help_stage_archive",
       "sha256_pointer": "/captures/sha256/baseline/desktop-help-bug.png"
+    },
+    "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#CognitiveActionCenterView:CognitiveActionCenterView:140": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-cognitive-action-center/baseline/path",
+      "sha256_pointer": "/pairs/desktop-cognitive-action-center/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-cognitive-action-center/baseline/path",
+      "sha256_pointer": "/pairs/desktop-cognitive-action-center/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-kg-diagnostics/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-diagnostics/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBar::368": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-kg-diagnostics/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-diagnostics/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCard::631": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-kg-diagnostics/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-diagnostics/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthSectionHeading:KGHealthSectionHeading:84": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-kg-diagnostics/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-diagnostics/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthOverview:KGHealthOverview:6": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-kg-health/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-health/baseline/sha256"
+    },
+    "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#SummaryMetric::70": {
+      "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
+      "source": "installed_kg_routes",
+      "path_pointer": "/pairs/desktop-kg-health/baseline/path",
+      "sha256_pointer": "/pairs/desktop-kg-health/baseline/sha256"
     }
   },
   "additional_captures": {
@@ -3974,6 +4026,106 @@
         "path": "output/playwright/r5-dark-theme-pair/baseline/mobile-help.png",
         "source": "dark_theme",
         "sha256_pointer": "/image_sha256/output~1playwright~1r5-dark-theme-pair~1baseline~1mobile-help.png"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57": [
+      {
+        "view": "desktop-kg-health",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/desktop-kg-health/baseline/path",
+        "sha256_pointer": "/pairs/desktop-kg-health/baseline/sha256"
+      },
+      {
+        "view": "mobile-kg-diagnostics",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-diagnostics/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-diagnostics/baseline/sha256"
+      },
+      {
+        "view": "mobile-kg-health",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-health/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-health/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBar::368": [
+      {
+        "view": "desktop-kg-health",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/desktop-kg-health/baseline/path",
+        "sha256_pointer": "/pairs/desktop-kg-health/baseline/sha256"
+      },
+      {
+        "view": "mobile-kg-diagnostics",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-diagnostics/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-diagnostics/baseline/sha256"
+      },
+      {
+        "view": "mobile-kg-health",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-health/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-health/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#CognitiveActionCenterView:CognitiveActionCenterView:140": [
+      {
+        "view": "mobile-cognitive-action-center",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-cognitive-action-center/baseline/path",
+        "sha256_pointer": "/pairs/mobile-cognitive-action-center/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143": [
+      {
+        "view": "mobile-cognitive-action-center",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-cognitive-action-center/baseline/path",
+        "sha256_pointer": "/pairs/mobile-cognitive-action-center/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCard::631": [
+      {
+        "view": "mobile-kg-diagnostics",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-diagnostics/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-diagnostics/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthSectionHeading:KGHealthSectionHeading:84": [
+      {
+        "view": "mobile-kg-diagnostics",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-diagnostics/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-diagnostics/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthOverview:KGHealthOverview:6": [
+      {
+        "view": "mobile-kg-health",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-health/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-health/baseline/sha256"
+      }
+    ],
+    "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#SummaryMetric::70": [
+      {
+        "view": "mobile-kg-health",
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png",
+        "source": "installed_kg_routes",
+        "path_pointer": "/pairs/mobile-kg-health/baseline/path",
+        "sha256_pointer": "/pairs/mobile-kg-health/baseline/sha256"
       }
     ]
   }

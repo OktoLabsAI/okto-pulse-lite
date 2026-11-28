@@ -1,0 +1,511 @@
+{
+  "scope": "Installed desktop and mobile views of KG Health, its Diagnostics anchor, and Cognitive Action Center on the empty My Board fixture.",
+  "baseline": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "0c832d0fd1a48aec416eb844da0937e7380c94df",
+  "rendered_declarations": {
+    "cognitive-action-center": [
+      "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#CognitiveActionCenterView:CognitiveActionCenterView:140",
+      "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#ActionCenter::143"
+    ],
+    "kg-diagnostics": [
+      "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57",
+      "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBar::368",
+      "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCard::631",
+      "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthSectionHeading:KGHealthSectionHeading:84"
+    ],
+    "kg-health": [
+      "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthView:KGHealthView:57",
+      "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBar::368",
+      "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthOverview:KGHealthOverview:6",
+      "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#SummaryMetric::70"
+    ]
+  },
+  "fixture": "My Board selected through the native Board sidebar in each isolated store.",
+  "server": {
+    "baseline": {
+      "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+      "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5"
+    },
+    "original_stores_used": false,
+    "editions": {
+      "baseline": {
+        "url": "http://127.0.0.1:63308",
+        "api_port": 63308,
+        "mcp_port": 63309,
+        "routes": {
+          "/kg-health": {
+            "status": 200,
+            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+          },
+          "/cognitive-action-center": {
+            "status": 200,
+            "sha256": "60f9d9c5f8895e452361130a48e039342191e51dbc8908391642935e22d4cfc5"
+          }
+        },
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+            "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+          },
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+            "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+          }
+        ],
+        "server_log": {
+          "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/baseline-server.log",
+          "sha256": "8daffba33db9cd0149ec31cfed5a2653f5641d585f72985322a0c3a1437630c4"
+        }
+      },
+      "lite": {
+        "url": "http://127.0.0.1:63311",
+        "api_port": 63311,
+        "mcp_port": 63312,
+        "routes": {
+          "/kg-health": {
+            "status": 200,
+            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+          },
+          "/cognitive-action-center": {
+            "status": 200,
+            "sha256": "0cd744db39e0b97178b434cbfb827d859fc333befe7f9db74c6055cc1264e19e"
+          }
+        },
+        "wheels": [
+          {
+            "path": "D:/tmp/r5qa-5ff971bc/scope-progress-pagination-r5/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+            "sha256": "5d62f2b2aff4573d689edd648571c0065ff510a5bd32da40081ca0b876db1a13"
+          }
+        ],
+        "server_log": {
+          "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/lite-server.log",
+          "sha256": "d61251b9ae3c975b3881045f287096cbce247403d7fb708a7debfcf4156b003f"
+        }
+      }
+    },
+    "source_fixture_db_hashes_unchanged": 6
+  },
+  "server_evidence": {
+    "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/server.json",
+    "sha256": "c1bd227c4293acf635bcd154169f75a80ba9b461c076baf5b65d4507e7efd27e"
+  },
+  "browser": {
+    "baseline": {
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/browser-baseline/run.log",
+        "sha256": "8ccd434d7a12725ee7af9b47502ed09809b5e0df52567cc91e70dceadd4c3d67"
+      },
+      "exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/browser-baseline/exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/paired-baseline.js",
+        "sha256": "2515503cf8c25d6d15561349bf48138731c1c0de048844798ae72eeae054605c"
+      },
+      "observations": {
+        "cases": [
+          {
+            "label": "desktop-kg-health",
+            "viewport": [
+              1440,
+              900
+            ],
+            "route": "/kg-health",
+            "hash": "",
+            "board": "My Board",
+            "heading": "KG Health Dashboard",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ]
+          },
+          {
+            "label": "desktop-kg-diagnostics",
+            "viewport": [
+              1440,
+              900
+            ],
+            "route": "/kg-health",
+            "hash": "#kg-health-diagnostics",
+            "board": "My Board",
+            "heading": "Diagnostics",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ],
+            "keyboard_anchor": true
+          },
+          {
+            "label": "desktop-cognitive-action-center",
+            "viewport": [
+              1440,
+              900
+            ],
+            "route": "/cognitive-action-center",
+            "hash": "",
+            "board": "My Board",
+            "heading": "Resolve knowledge gaps",
+            "headings": [
+              "- heading \"Resolve knowledge gaps\" [level=1]",
+              "- heading \"Nothing needs attention here\" [level=2]"
+            ]
+          },
+          {
+            "label": "mobile-kg-health",
+            "viewport": [
+              390,
+              844
+            ],
+            "route": "/kg-health",
+            "hash": "",
+            "board": "My Board",
+            "heading": "KG Health Dashboard",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ]
+          },
+          {
+            "label": "mobile-kg-diagnostics",
+            "viewport": [
+              390,
+              844
+            ],
+            "route": "/kg-health",
+            "hash": "#kg-health-diagnostics",
+            "board": "My Board",
+            "heading": "Diagnostics",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ],
+            "keyboard_anchor": true
+          },
+          {
+            "label": "mobile-cognitive-action-center",
+            "viewport": [
+              390,
+              844
+            ],
+            "route": "/cognitive-action-center",
+            "hash": "",
+            "board": "My Board",
+            "heading": "Resolve knowledge gaps",
+            "headings": [
+              "- heading \"Resolve knowledge gaps\" [level=1]",
+              "- heading \"Nothing needs attention here\" [level=2]"
+            ]
+          }
+        ],
+        "writes": [
+          "POST /api/v1/boards/{id}/runtime/activate"
+        ],
+        "server_errors": []
+      }
+    },
+    "lite": {
+      "log": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/browser-lite/run.log",
+        "sha256": "5d43a49d4aa9afb29618f13071599ba985ddb63cbd862189a2048785e94247d5"
+      },
+      "exit": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/browser-lite/exit",
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "runner": {
+        "path": "D:/tmp/r5qa-5ff971bc/graph-route-captures-paired-90391a15/paired-lite.js",
+        "sha256": "7fa324d60b87c5825ee51a45a6d043cacaa331abd517ab58486376a958de1abc"
+      },
+      "observations": {
+        "cases": [
+          {
+            "label": "desktop-kg-health",
+            "viewport": [
+              1440,
+              900
+            ],
+            "route": "/kg-health",
+            "hash": "",
+            "board": "My Board",
+            "heading": "KG Health Dashboard",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ]
+          },
+          {
+            "label": "desktop-kg-diagnostics",
+            "viewport": [
+              1440,
+              900
+            ],
+            "route": "/kg-health",
+            "hash": "#kg-health-diagnostics",
+            "board": "My Board",
+            "heading": "Diagnostics",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ],
+            "keyboard_anchor": true
+          },
+          {
+            "label": "desktop-cognitive-action-center",
+            "viewport": [
+              1440,
+              900
+            ],
+            "route": "/cognitive-action-center",
+            "hash": "",
+            "board": "My Board",
+            "heading": "Resolve knowledge gaps",
+            "headings": [
+              "- heading \"Resolve knowledge gaps\" [level=1]",
+              "- heading \"Nothing needs attention here\" [level=2]"
+            ]
+          },
+          {
+            "label": "mobile-kg-health",
+            "viewport": [
+              390,
+              844
+            ],
+            "route": "/kg-health",
+            "hash": "",
+            "board": "My Board",
+            "heading": "KG Health Dashboard",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ]
+          },
+          {
+            "label": "mobile-kg-diagnostics",
+            "viewport": [
+              390,
+              844
+            ],
+            "route": "/kg-health",
+            "hash": "#kg-health-diagnostics",
+            "board": "My Board",
+            "heading": "Diagnostics",
+            "headings": [
+              "- heading \"KG Health Dashboard\" [level=1]",
+              "- heading \"Needs attention\" [level=2]",
+              "- heading \"Processing & pending work\" [level=2]",
+              "- heading \"Queue & Dead Letter\" [level=3]",
+              "- heading \"Canonical Debt\" [level=3]",
+              "- heading \"Cognitive consolidation\" [level=3]",
+              "- heading \"Candidate decisions\" [level=3]",
+              "- heading \"Diagnostics\" [level=2]",
+              "- heading \"KG Health\" [level=3]",
+              "- heading \"Storage Footprint Proxy\" [level=3]",
+              "- heading \"Decay Scheduler\" [level=3]"
+            ],
+            "keyboard_anchor": true
+          },
+          {
+            "label": "mobile-cognitive-action-center",
+            "viewport": [
+              390,
+              844
+            ],
+            "route": "/cognitive-action-center",
+            "hash": "",
+            "board": "My Board",
+            "heading": "Resolve knowledge gaps",
+            "headings": [
+              "- heading \"Resolve knowledge gaps\" [level=1]",
+              "- heading \"Nothing needs attention here\" [level=2]"
+            ]
+          }
+        ],
+        "writes": [
+          "POST /api/v1/boards/{id}/runtime/activate"
+        ],
+        "server_errors": []
+      }
+    }
+  },
+  "pairs": {
+    "desktop-cognitive-action-center": {
+      "baseline": {
+        "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png",
+        "sha256": "358e09fdad455fd4dd18f68557fc60168d24c73134540a0b12fd27d6b4301ed2"
+      },
+      "lite": {
+        "path": "output/playwright/r5-kg-route-comparison/lite/desktop-cognitive-action-center.png",
+        "sha256": "358e09fdad455fd4dd18f68557fc60168d24c73134540a0b12fd27d6b4301ed2"
+      },
+      "viewport": [
+        1440,
+        900
+      ],
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "desktop-kg-diagnostics": {
+      "baseline": {
+        "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png",
+        "sha256": "86da75d62a93121ccd8e679a221072828d9901c50f65d1e1541af4bb3177b773"
+      },
+      "lite": {
+        "path": "output/playwright/r5-kg-route-comparison/lite/desktop-kg-diagnostics.png",
+        "sha256": "b754eef4b6cf44540fb3196beb05c8c2a80f04cf9ffd27b2dc77406f6ed24c2b"
+      },
+      "viewport": [
+        1440,
+        900
+      ],
+      "changed_pixels": 152,
+      "bounds_xyxy": [
+        1369,
+        592,
+        1395,
+        602
+      ]
+    },
+    "desktop-kg-health": {
+      "baseline": {
+        "path": "output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png",
+        "sha256": "d55ada4ae0e161dc3528fab53976cf09a7a2830ff0a6cdc9325421fa0c3f2ae2"
+      },
+      "lite": {
+        "path": "output/playwright/r5-kg-route-comparison/lite/desktop-kg-health.png",
+        "sha256": "d55ada4ae0e161dc3528fab53976cf09a7a2830ff0a6cdc9325421fa0c3f2ae2"
+      },
+      "viewport": [
+        1440,
+        900
+      ],
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-cognitive-action-center": {
+      "baseline": {
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png",
+        "sha256": "9663a7f47139af0f43a469d29c75160a0f95b04d98ac180a5face03aaf36b2d3"
+      },
+      "lite": {
+        "path": "output/playwright/r5-kg-route-comparison/lite/mobile-cognitive-action-center.png",
+        "sha256": "9663a7f47139af0f43a469d29c75160a0f95b04d98ac180a5face03aaf36b2d3"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 0,
+      "bounds_xyxy": null
+    },
+    "mobile-kg-diagnostics": {
+      "baseline": {
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png",
+        "sha256": "b03c6c382608730606ed05f1a77bac2098cca8274a17562f1407a62a94394861"
+      },
+      "lite": {
+        "path": "output/playwright/r5-kg-route-comparison/lite/mobile-kg-diagnostics.png",
+        "sha256": "51b13fe2cc59abb4318b138de841697348fa0f5d461008dbd4f2ca14fa1762aa"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 11675,
+      "bounds_xyxy": [
+        16,
+        193,
+        213,
+        276
+      ]
+    },
+    "mobile-kg-health": {
+      "baseline": {
+        "path": "output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png",
+        "sha256": "01362a88ede5a2ce29480a3083f21489f111a9d7ec0c7447df4de2f7b4d408b0"
+      },
+      "lite": {
+        "path": "output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png",
+        "sha256": "bc3656b9b5dc20362df91f9420accd4f73689b1271a27ccdfef50a1a014b75a6"
+      },
+      "viewport": [
+        390,
+        844
+      ],
+      "changed_pixels": 11675,
+      "bounds_xyxy": [
+        16,
+        193,
+        213,
+        276
+      ]
+    }
+  },
+  "comparison": "RGB pixel comparison of the full viewport with animations disabled and caret hidden."
+}

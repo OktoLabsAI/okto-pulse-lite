@@ -178698,7 +178698,9 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#CognitiveActionCenterView:CognitiveActionCenterView:140": {
@@ -178706,7 +178708,9 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-ui-navigation-inventory.json",
-        "inventory/r5-installed-navigation-verification.json"
+        "inventory/r5-installed-navigation-verification.json",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/CognitiveActionCenterView.tsx#FILTERS::65": {
@@ -179156,19 +179160,25 @@
     "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthOverview:KGHealthOverview:6": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#KGHealthSectionHeading:KGHealthSectionHeading:84": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthOverview.tsx#SummaryMetric::70": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#<module>::1": {
@@ -179242,7 +179252,9 @@
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBar::368": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#HeaderBarProps::358": {
@@ -179266,7 +179278,9 @@
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCard::631": {
       "disposition": "KEEP",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthCardProps::613": {
@@ -179280,7 +179294,9 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-ui-navigation-inventory.json",
-        "inventory/r5-installed-navigation-verification.json"
+        "inventory/r5-installed-navigation-verification.json",
+        "inventory/r5-kg-route-comparison.json",
+        "inventory/ui-baseline-captures.json"
       ]
     },
     "ui_components:community:frontend/src/components/knowledge/KGHealthView.tsx#KGHealthViewProps::50": {

@@ -8913,3 +8913,14 @@ regression run passed 325 Core and 71 Community cases across transition,
 dependency, review, scenario, readiness and knowledge workflows.
 [Domain inventory](inventory/domain.csv) and
 [source audit](inventory/r5-current-inventory-consistency.json).
+
+### KG Health and Cognitive Action Center route captures
+
+Playwright ran KG Health, its Diagnostics anchor, and Cognitive Action
+Center at 1440 × 900 and 390 × 844 in both installed editions. Selecting
+the empty My Board fixture produced matching headings in all 12 runs.
+Three screenshot pairs were identical. The remaining differences were
+limited to a scheduler timestamp and mobile button hover states. The
+catalog now links 317 baseline images to 106 tagged declarations. The
+source fixture database hashes matched before and after the replay.
+[Installed route captures and measurements](inventory/r5-kg-route-comparison.json).

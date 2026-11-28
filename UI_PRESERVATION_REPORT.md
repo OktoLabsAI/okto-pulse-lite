@@ -1111,3 +1111,23 @@ Desktop and mobile captures from the installed Community `v0.4.3` now
 link to the declarations that render the recorded stage, menu, dialog or
 panel. The catalog records the source report and checksum for every image.
 [Baseline capture catalog](inventory/ui-baseline-captures.json).
+
+### KG Health and Cognitive Action Center
+
+Both installed editions opened KG Health from the Board menu. Enter
+scrolled to Diagnostics and opened Cognitive Action Center on the empty
+My Board fixture. Community `v0.4.3` and Lite showed the same headings in
+all six pairs. The desktop diagnostics pixels differ at the displayed
+next-run time. The mobile KG Health differences are confined to the hover
+states of the header buttons.
+
+| View | Community | Lite | Changed pixels |
+| --- | --- | --- | ---: |
+| KG Health desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-health.png) | 0 |
+| KG Health mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-health.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-health.png) | 11,675 |
+| Diagnostics desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-kg-diagnostics.png) | 152 |
+| Diagnostics mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-kg-diagnostics.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-kg-diagnostics.png) | 11,675 |
+| Cognitive Action Center desktop | [PNG](output/playwright/r5-kg-route-comparison/baseline/desktop-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/desktop-cognitive-action-center.png) | 0 |
+| Cognitive Action Center mobile | [PNG](output/playwright/r5-kg-route-comparison/baseline/mobile-cognitive-action-center.png) | [PNG](output/playwright/r5-kg-route-comparison/lite/mobile-cognitive-action-center.png) | 0 |
+
+[Installed route evidence](inventory/r5-kg-route-comparison.json).

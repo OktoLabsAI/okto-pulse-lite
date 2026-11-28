@@ -5,7 +5,7 @@ import json
 from pathlib import PurePosixPath
 
 from lite_baseline_inventory import BASELINES, git
-from verify_lite_standard_followups import require
+from verify_lite_standard_followups import require, verify_file
 from verify_lite_standard_qualification import read_json
 
 
@@ -13,6 +13,7 @@ REPORT = "inventory/r5-rendered-capture-coverage.json"
 OVERVIEW_REPORT = "inventory/r5-overview-capture-coverage.json"
 VISUAL_COMPARISON = "inventory/r5-installed-visual-comparison.json"
 CODE_EVIDENCE = "inventory/r5-code-evidence-verification.json"
+KG_ROUTE_COMPARISON = "inventory/r5-kg-route-comparison.json"
 COMPONENTS = "frontend/src/components/"
 CARD_MODAL = "kanban/CardModal.tsx"
 TASK_LIST = "tasks-list"
@@ -87,6 +88,59 @@ def populated_components(view):
     if view.endswith("-list"):
         return direct, PAGINATOR
     return (direct,)
+
+
+def verify_kg_route_comparison(root, catalog, screenshots, entries, *, verify_artifacts):
+    report = read_json(root / KG_ROUTE_COMPARISON)
+    pinned = {edition: baseline[1] for edition, baseline in BASELINES.items()}
+    server = report["server"]
+    require(report["baseline"] == server["baseline"] == pinned
+            and server["original_stores_used"] is False and server["source_fixture_db_hashes_unchanged"] > 0,
+            "The KG route comparison used a different baseline or fixture")
+    release = read_json(root / "inventory/r5-scope-progress-pagination-keyboard.json")
+    require(report["lite_source_commit"] == release["source_commit"]
+            and server["editions"]["lite"]["wheels"] == [release["wheel"]]
+            and not git("diff", "--name-only", release["source_commit"], "--", "src", "frontend", "pyproject.toml", "uv.lock").strip(),
+            "The KG route comparison does not use the current installed Lite source")
+    views = {"kg-health": "KG Health Dashboard", "kg-diagnostics": "Diagnostics",
+             "cognitive-action-center": "Resolve knowledge gaps"}
+    sizes = {"desktop": [1440, 900], "mobile": [390, 844]}
+    expected = {f"{size}-{view}" for size in sizes for view in views}
+    require(report["pairs"].keys() == expected and report["rendered_declarations"].keys() == views.keys(),
+            "The KG comparison is missing a view or viewport")
+    bound = {identity for group in report["rendered_declarations"].values() for identity in group}
+    require(bound == {identity for identity, row in entries.items() if KG_ROUTE_COMPARISON in row["evidence"]},
+            "The KG comparison has missing or unrelated declaration links")
+    for label, pair in report["pairs"].items():
+        size, view = label.split("-", 1)
+        require(pair["viewport"] == sizes[size], f"KG comparison viewport mismatch: {label}")
+        for edition in ("baseline", "lite"):
+            item = pair[edition]
+            expected_image = screenshots[item["path"]]
+            require(expected_image == {"sha256": item["sha256"], "width": sizes[size][0], "height": sizes[size][1]},
+                    f"Unexpected {edition} image in KG comparison: {label}")
+            case, = [case for case in report["browser"][edition]["observations"]["cases"] if case["label"] == label]
+            route = "/cognitive-action-center" if view == "cognitive-action-center" else "/kg-health"
+            require(case["viewport"] == sizes[size] and case["route"] == route and case["board"] == "My Board"
+                    and case["heading"] == views[view] and server["editions"][edition]["routes"][route]["status"] == 200,
+                    f"Unexpected {edition} browser observation: {label}")
+        for identity in report["rendered_declarations"][view]:
+            bindings = [catalog["entries"][identity], *catalog["additional_captures"].get(identity, ())]
+            require(any(binding.get("source") == "installed_kg_routes"
+                        and binding.get("path_pointer") == f"/pairs/{label}/baseline/path" for binding in bindings),
+                    f"Missing tagged KG capture for {identity}: {label}")
+    if verify_artifacts:
+        require(read_json(verify_file(root, report["server_evidence"])) == server, "The KG server record changed")
+        for edition in ("baseline", "lite"):
+            run = report["browser"][edition]
+            log = verify_file(root, run["log"]).read_text(encoding="utf-8-sig").splitlines()
+            require(log[0] == "### Result" and json.loads(log[1]) == run["observations"],
+                    f"The {edition} KG browser replay changed")
+            verify_file(root, run["runner"])
+            require(verify_file(root, run["exit"]).read_text(encoding="utf-8-sig").strip() == "0",
+                    f"The {edition} KG browser replay failed")
+    return {"pairs": len(expected), "identical_pairs": sum(pair["changed_pixels"] == 0 for pair in report["pairs"].values()),
+            "rendered_declarations": len(bound)}
 
 
 def verify_rendered_baseline(root, ui, catalog, entries):
