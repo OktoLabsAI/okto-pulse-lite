@@ -8458,3 +8458,22 @@ package to compose the full schema in a disposable store. The tests used
 the existing wheel and disposable stores. This adds evidence for A02, A03,
 A04, A68 and A81.
 [First-start verification](inventory/r5-architecture-first-start-gate-verification.json).
+
+### Scenario evidence and Test Card limits after restart
+
+The installed tagged and Lite packages returned identical results for eight
+REST decisions on two disposable Boards. After restart, the edited Board
+kept its limit of one scenario, refused a second link without changing the
+Spec or Card, and preserved existing links. The control Board kept its
+limit of three and accepted the same two-scenario link pattern. After
+restoring the limit and restarting again, the edited Board also accepted
+the link and returned it from both records.
+
+The saved evidence bypass allowed a plain scenario status write and
+recorded one audit event with zero verification acceptances. A scenario
+with a declared verification method still required authenticated evidence.
+Restoring the setting blocked a fresh evidence-free write after restart
+and preserved the earlier status. REST created all fixtures, and the final
+SQLite audit used read-only access. This adds evidence for A03, A16, A68,
+A82, A83 and A92.
+[Paired scenario policy evidence](inventory/r5-scenario-board-policies-restart.json).

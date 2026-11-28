@@ -13,6 +13,7 @@ import sys
 from types import ModuleType
 
 from lite_baseline_inventory import BASELINES, ROOT, git, write_json
+from lite_operational_gate_inventory import SCENARIO_BOARD_POLICIES
 
 
 CENSUS = "inventory/r5-sdlc-transition-census.json"
@@ -53,6 +54,7 @@ TRANSITION_RUNTIME_EVIDENCE = {
     "completion": (CARD_COGNITIVE_POLICY, TASK_VALIDATION_SWITCH),
     "coverage_and_tasks": (SPEC_COGNITIVE_POLICY,),
     "refinement_done": (REFINEMENT_COGNITIVE_POLICY,),
+    "test_scenario_progression": (SCENARIO_BOARD_POLICIES,),
 }
 TRANSITION_PARITY_TEST = "test_allowed_transitions_mutation_parity_regressions"
 CARD_LIFECYCLE_TEST = "test_card_lifecycle"

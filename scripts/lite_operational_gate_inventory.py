@@ -19,6 +19,7 @@ CARD_OVERLAP_POLICY = "inventory/r5-card-overlap-policy-restart.json"
 CARD_EXECUTION_RECEIPT_POLICY = "inventory/r5-card-execution-policy-restart.json"
 ARCHITECTURE_CLOSEOUT = "inventory/r5-architecture-closeout-gate-verification.json"
 ARCHITECTURE_FIRST_START = "inventory/r5-architecture-first-start-gate-verification.json"
+SCENARIO_BOARD_POLICIES = "inventory/r5-scenario-board-policies-restart.json"
 
 
 @dataclass(frozen=True)

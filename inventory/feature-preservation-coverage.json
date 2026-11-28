@@ -2553,7 +2553,8 @@
         "inventory/r5-scenario-and-bug-repair-transport-parity.json",
         "inventory/r5-board-scenario-evidence-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "api_routes:community:PATCH:/api/v1/specs/{spec_id}/structured-entities/{entity_type}/{entity_id}": {
@@ -3787,7 +3788,8 @@
         "inventory/r5-a92-installed-rest-contract.json",
         "inventory/r5-scenario-limit-board-verification.json",
         "inventory/r5-current-rest-wire-contracts.json",
-        "inventory/r5-frontend-rest-consumer-bindings.json"
+        "inventory/r5-frontend-rest-consumer-bindings.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/unlink-task/{card_id}": {
@@ -12027,7 +12029,8 @@
       "evidence": [
         "inventory/r5-scenario-limit-board-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "board_setting:max_spec_ambiguity": {
@@ -12279,7 +12282,8 @@
       "evidence": [
         "inventory/r5-board-scenario-evidence-verification.json",
         "inventory/r5-board-settings-runtime-verification.json",
-        "inventory/r5-gate-source-references.json"
+        "inventory/r5-gate-source-references.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "board_setting:skip_trs_coverage_global": {
@@ -72252,7 +72256,8 @@
         "inventory/r5-sdlc-transition-census.json",
         "inventory/r5-sdlc-transition-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "gate_contract:sdlc_unlock_content": {
@@ -72509,7 +72514,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "gate_contract:test_scenario_evidence": {
@@ -72519,7 +72525,8 @@
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "mcp_resource:community:okto-pulse://reference/card_types": {

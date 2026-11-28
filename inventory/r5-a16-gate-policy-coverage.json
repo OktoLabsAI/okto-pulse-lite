@@ -737,6 +737,7 @@
       "planning_component": null,
       "existing_evidence": [
         "inventory/r5-board-scenario-evidence-verification.json",
+        "inventory/r5-scenario-board-policies-restart.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
       ]
@@ -752,6 +753,7 @@
       "planning_component": null,
       "existing_evidence": [
         "inventory/r5-scenario-limit-board-verification.json",
+        "inventory/r5-scenario-board-policies-restart.json",
         "inventory/r5-board-settings-runtime-verification.json",
         "inventory/r5-operational-gate-verification.json"
       ]
@@ -978,7 +980,8 @@
       "planning_component": null,
       "existing_evidence": [
         "inventory/r5-sdlc-transition-census.json",
-        "inventory/r5-sdlc-transition-verification.json"
+        "inventory/r5-sdlc-transition-verification.json",
+        "inventory/r5-scenario-board-policies-restart.json"
       ]
     },
     "gate_contract:sdlc_unlock_content": {

@@ -2,12 +2,13 @@
 
 import json
 from pathlib import Path
+import re
 from xml.etree import ElementTree
 
 from lite_baseline_inventory import git
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
-    SPEC_MISSING_LINK_POLICY,
+    SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY,
 )
 from lite_sdlc_transition_census import (
     CARD_COGNITIVE_POLICY, REFINEMENT_COGNITIVE_POLICY, SPEC_COGNITIVE_POLICY, TASK_VALIDATION_SWITCH,
@@ -25,6 +26,12 @@ SETTING_PREFIX = "board_setting:"
 BUG_TEST_THRESHOLD = "bug_test_gate_min_severity"
 BUG_TEST_REQUIRED = "require_test_task_for_bug"
 BUG_REGRESSION_BLOCKER = "missing_regression_test_task"
+SCENARIO_SETTING_FIELDS = {"max_scenarios_per_card", "skip_test_evidence_global"}
+SCENARIO_POLICY_GATES = {"test_scenario_evidence", "test_card_scenario_limit", "sdlc_test_scenario_progression"}
+SCENARIO_POLICY_ROUTES = {
+    "api_routes:community:PATCH:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/status",
+    "api_routes:community:POST:/api/v1/specs/{spec_id}/scenarios/{scenario_id}/link-task/{card_id}",
+}
 NATIVE_PLANNING = {
     "spec_validation": "spec_validation",
     "spec_planning_acceptance_coverage": "acceptance_coverage",
@@ -277,11 +284,13 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
     ambiguity = verify_independent_ambiguity(root, gates, entries, verify_artifacts=verify_artifacts)
     templates = verify_task_validation_templates(root, gates, entries, verify_artifacts=verify_artifacts)
     validation_switch = verify_task_validation_switch(root, gates, entries, verify_artifacts=verify_artifacts)
+    scenario_policies = verify_scenario_board_policies(root, gates, entries, verify_artifacts=verify_artifacts)
     return {"typed_paths_after_restart": len(fields), "gate_contracts": len(contracts),
             "components_with_paired_policy_effects": len(NATIVE_PLANNING),
             "independent_ambiguity_controls": ambiguity,
             "task_validation_default_templates": templates,
             "task_validation_switch": validation_switch,
+            "scenario_board_policies": scenario_policies,
             "bug_regression_threshold": bug_threshold,
             "refinement_cognitive_closeout": cognitive_closeout,
             "spec_cognitive_closeout": spec_closeout,
@@ -293,6 +302,80 @@ def verify_a16_gate_coverage(root, gates, entries, *, verify_artifacts):
             "card_execution_receipt_policy": execution_receipts,
             "card_cognitive_readiness": card_readiness,
             "board_settings_frontend_tests": report["frontend"]["passed"]}
+
+
+def verify_scenario_board_policies(root, gates, entries, *, verify_artifacts):
+    report = read_json(root / SCENARIO_BOARD_POLICIES)
+    related = {SETTING_PREFIX + field for field in SCENARIO_SETTING_FIELDS} | {
+        GATE_PREFIX + name for name in SCENARIO_POLICY_GATES
+    }
+    require({identity for identity, row in gates.items() if SCENARIO_BOARD_POLICIES in row["test_evidence"].split("; ")}
+            == related and {identity for identity, row in entries.items() if SCENARIO_BOARD_POLICIES in row["evidence"]}
+            == related | SCENARIO_POLICY_ROUTES, "Scenario replay is missing a gate, Board setting or REST route")
+    release = read_json(root / "inventory/r5-task-threshold-labels-verification.json")
+    tagged = read_json(root / "inventory/r5-bug-learning-board-restart-verification.json")
+    require(report["lite_wheel"] == release["wheel"] and report["lite_source_commit"] == release["source_commit"]
+            and report["tagged_wheels"] == tagged["tagged_wheels"] and report["tagged_commits"] == tagged["tagged_commits"]
+            and report["original_stores_used"] is False, "Scenario gates used unexpected packages or stores")
+    require(not git("diff", "--name-only", report["lite_source_commit"], report["checked_out_commit"], "--",
+                    "src", "frontend", "contracts", "pyproject.toml", "uv.lock"),
+            "Scenario Board policy replay predates a product change")
+
+    outcomes = report["outcomes"]
+    before = outcomes["before_edit"]
+    edited = outcomes["after_edit_restart"]
+    restored = outcomes["after_restore_restart"]
+    strict = {"max_scenarios_per_card": 3, "skip_test_evidence_global": False}
+    require(all(phase[board + "_settings"] == strict for phase, board in
+                ((edited, "control"), (restored, "control"), (restored, "edited")))
+            and edited["edited_settings"] == {"max_scenarios_per_card": 1, "skip_test_evidence_global": True},
+            "Scenario settings did not persist and restore independently for each Board")
+    ids = ["ts_first", "ts_second"]
+    linked = {"http": 200, "card_scenarios": ids, "reciprocal_link": True}
+    rejected_link = edited["edited_link"]
+    require(edited["existing_links"] == ids and edited["control_link"] == restored["edited_link"] == linked
+            and rejected_link["http"] == 409 and rejected_link["spec_and_card_unchanged"] is True
+            and rejected_link["detail"]["code"] == "max_scenarios_per_card_exceeded"
+            and rejected_link["detail"]["facts"] == {"provided_count": 2, "max_scenarios_per_card": 1},
+            "Test Card link limits no longer agree with stored Board policies")
+    declared = edited["declared_without_authentication"]
+    require(before == edited["control_status"] == restored["edited_status"]
+            and before["http"] == 422 and before["detail"].startswith("evidence_required:")
+            and before["spec_unchanged"] is True and declared == {
+                "http": 422, "detail": "verification_evidence_authenticated_result_required", "spec_unchanged": True,
+            }, "The scenario evidence bypass disabled an independent validation or strict control")
+    bypass = {"scenario_id": "ts_first", "evidence_provided": False, "evidence_gate_skipped": True,
+              "evidence_verification_status": "bypassed"}
+    require(edited["edited_status"] == {**bypass, "http": 200, "old_status": "ready", "new_status": "passed"}
+            and outcomes["durable_audit"] == {
+                "sqlite_quick_check": "ok", "verification_acceptances": 0,
+                "activity": {**bypass, "from_status": "ready", "to_status": "passed", "actor_kind": "human"},
+            } and restored["statuses_before_new_attempt"] == {
+                "ts_first": "passed", "ts_second": "ready", "ts_declared": "ready", "ts_after_restore": "ready",
+            }, "Scenario bypass status, persisted audit or verification acceptance changed")
+    captures = report["editions"]
+    require(captures.keys() == {"tagged", "lite"}, "Scenario Board policy replay is missing an installed edition")
+    if verify_artifacts:
+        for proof in (*report["runners"], report["lite_wheel"], *report["tagged_wheels"].values()):
+            verify_file(root, proof)
+        for edition, capture in captures.items():
+            require(read_json(verify_file(root, capture["observed"])) == outcomes,
+                    f"Scenario Board policy observations differ in the installed {edition} run")
+            provenance = read_json(verify_file(root, capture["provenance"]))
+            wheels = report["tagged_wheels"].values() if edition == "tagged" else [report["lite_wheel"]]
+            require(provenance["installed_members"].keys() == {Path(wheel["path"]).name for wheel in wheels}
+                    and all(count > 0 for count in provenance["installed_members"].values())
+                    and provenance["original_stores_used"] is False,
+                    f"Scenario Board policy provenance differs in the installed {edition} run")
+            processes = set()
+            for log in capture["logs"]:
+                content = verify_file(root, log).read_bytes()
+                started = set(re.findall(rb"Started server process \[(\d+)\]", content))
+                stopped = set(re.findall(rb"Finished server process \[(\d+)\]", content))
+                require(len(started) == 1 and started == stopped, f"Missing clean shutdown in the installed {edition} run")
+                processes.update(started)
+            require(len(capture["logs"]) == len(processes) == 3, f"Expected three installed {edition} processes")
+    return {"saved_fields": len(SCENARIO_SETTING_FIELDS), "paired_decisions": 8, "restarts_per_edition": 2}
 
 
 def verify_card_overlap_policy(root, gates, entries, *, verify_artifacts):

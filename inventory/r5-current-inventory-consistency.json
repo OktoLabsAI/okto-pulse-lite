@@ -274,6 +274,11 @@
         "blocked_writes": 6,
         "completed_tasks": 2
       },
+      "scenario_board_policies": {
+        "saved_fields": 2,
+        "paired_decisions": 8,
+        "restarts_per_edition": 2
+      },
       "bug_regression_threshold": {
         "lite_cases": 7,
         "tagged_cases": 8,
@@ -733,7 +738,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 394,
+  "distinct_evidence_paths": 395,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

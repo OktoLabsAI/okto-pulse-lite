@@ -16,7 +16,7 @@ from verify_lite_file_delta import SOURCE_PROOFS, source_evidence_ids
 from lite_native_gate_inventory import EVIDENCE as NATIVE_GATE_BINDINGS_EVIDENCE, native_gate_rows
 from lite_operational_gate_inventory import (
     ATTESTOR_POLICY, CARD_EXECUTION_RECEIPT_POLICY, CARD_MISSING_LINK_POLICY, CARD_OVERLAP_POLICY, CARD_TARGET_RECEIPT_POLICY,
-    SPEC_MISSING_LINK_POLICY, operational_gate_rows,
+    SCENARIO_BOARD_POLICIES, SPEC_MISSING_LINK_POLICY, operational_gate_rows,
 )
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS
 from lite_sdlc_transition_census import (
@@ -193,8 +193,8 @@ GATE_TEST_EVIDENCE = {
     "board_setting:skip_task_requirement_link_gate_global": (
         f"{BOARD_POLICY_READBACK_EVIDENCE}; {BOARD_GATE_EFFECT_EVIDENCE}"
     ),
-    "board_setting:skip_test_evidence_global": BOARD_SCENARIO_EVIDENCE,
-    "board_setting:max_scenarios_per_card": SCENARIO_LIMIT_BOARD_EVIDENCE,
+    "board_setting:skip_test_evidence_global": f"{BOARD_SCENARIO_EVIDENCE}; {SCENARIO_BOARD_POLICIES}",
+    "board_setting:max_scenarios_per_card": f"{SCENARIO_LIMIT_BOARD_EVIDENCE}; {SCENARIO_BOARD_POLICIES}",
     "board_setting:impact_evidence_mode": IMPACT_EVIDENCE_BOARD_EVIDENCE,
     "board_setting:require_full_context_for_critical_actions": CRITICAL_CONTEXT_DENIAL_EVIDENCE,
     "board_setting:lint_languages": LINT_LANGUAGE_BOARD_EVIDENCE,

@@ -1,0 +1,187 @@
+{
+  "scope": "Paired native REST decisions on edited and control Boards after saving and restoring two settings. REST created all fixture records in disposable stores. SQLite audit used read-only access.",
+  "checked_out_commit": "677724ef2a84c6fde9abb49c279ace40a8291f83",
+  "tagged_commits": {
+    "core": "58d9f64b18e46951eb86aecd2df38d7c6c5a99f5",
+    "community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad"
+  },
+  "lite_source_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "tagged_wheels": {
+    "core": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse_core-0.4.3-py3-none-any.whl",
+      "sha256": "44f658c99a8eb65a4b4bfc7e42825dede1512e45f628fe69d59c6f884d161f8f"
+    },
+    "community": {
+      "path": "D:/tmp/r5qa-5ff971bc/analytics-tag-runtime/wheels/okto_pulse-0.4.3-py3-none-any.whl",
+      "sha256": "0cf342a47892414ee2956aed86d0a9c778c04d2168e13e05f9512ee159a97df2"
+    }
+  },
+  "lite_wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "original_stores_used": false,
+  "runners": [
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/replay.py",
+      "sha256": "2486be694571eec32a10db24b03f41e237db62f0d6aecedc1ef8ed0dc1cba298"
+    },
+    {
+      "path": "D:/tmp/r5qa-5ff971bc/a03-coverage-02146596/stage_replay.py",
+      "sha256": "f5c3d0deb1edd268ac8003a3c54729011316e1bc222e645105fa38cbbe60b3a7"
+    }
+  ],
+  "editions": {
+    "tagged": {
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/observed.json",
+        "sha256": "d2bb579a2a1d5a9a53a3ed0234150b99351434b964a4d954a08b2e71804d8db0"
+      },
+      "provenance": {
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/provenance.json",
+        "sha256": "72cf6d1d2d4f82450aef8a1b1a11e8412e09e9f0c18d6adc547518b6283466ba"
+      },
+      "logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/serve-1.log",
+          "sha256": "d00383efe50db62d050a8ba3cd131efedca1358b19837c07efb6379d6bb3b872"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/serve-2.log",
+          "sha256": "80ebfe7ef3dc649b5737ed8b5f145a73f79a9720a6c179ed8faa8378eec9572d"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/baseline/serve-3.log",
+          "sha256": "60f9718ca1157fc691adf05570a6df0d4f893bb04664c3acb3504be77651c10c"
+        }
+      ]
+    },
+    "lite": {
+      "observed": {
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/observed.json",
+        "sha256": "d2bb579a2a1d5a9a53a3ed0234150b99351434b964a4d954a08b2e71804d8db0"
+      },
+      "provenance": {
+        "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/provenance.json",
+        "sha256": "97d79d70dd72297c058e7ad62e2e1a4f1cb51152fbf5cf9b3abe61d1be82aec2"
+      },
+      "logs": [
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/serve-1.log",
+          "sha256": "2a78c3df1fc123e2138b97cf8ed01e9558870cf75e9fbadec43ba4366ef82bd2"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/serve-2.log",
+          "sha256": "882769c6b5202b16586ad4f8d0b7fe751799ee6dda728b50bb0b1af4278feff4"
+        },
+        {
+          "path": "D:/tmp/r5qa-5ff971bc/scenario-policy-677724ef/lite/serve-3.log",
+          "sha256": "3d68a7c1282709f253a12fd56914cda2ccaf7266001ed91ed46df060320efcae"
+        }
+      ]
+    }
+  },
+  "outcomes": {
+    "before_edit": {
+      "http": 422,
+      "detail": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+      "spec_unchanged": true
+    },
+    "after_edit_restart": {
+      "edited_settings": {
+        "max_scenarios_per_card": 1,
+        "skip_test_evidence_global": true
+      },
+      "control_settings": {
+        "max_scenarios_per_card": 3,
+        "skip_test_evidence_global": false
+      },
+      "existing_links": [
+        "ts_first",
+        "ts_second"
+      ],
+      "edited_link": {
+        "http": 409,
+        "detail": {
+          "code": "max_scenarios_per_card_exceeded",
+          "message": "Cannot link 2 scenarios to a single test card. Board limit is 1 scenarios per card. Create separate test cards for better traceability.",
+          "remediation": "Create separate test cards and keep each one within the board limit.",
+          "facts": {
+            "provided_count": 2,
+            "max_scenarios_per_card": 1
+          }
+        },
+        "spec_and_card_unchanged": true
+      },
+      "control_link": {
+        "http": 200,
+        "card_scenarios": [
+          "ts_first",
+          "ts_second"
+        ],
+        "reciprocal_link": true
+      },
+      "control_status": {
+        "http": 422,
+        "detail": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+        "spec_unchanged": true
+      },
+      "edited_status": {
+        "http": 200,
+        "scenario_id": "ts_first",
+        "old_status": "ready",
+        "new_status": "passed",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      },
+      "declared_without_authentication": {
+        "http": 422,
+        "detail": "verification_evidence_authenticated_result_required",
+        "spec_unchanged": true
+      }
+    },
+    "after_restore_restart": {
+      "edited_settings": {
+        "max_scenarios_per_card": 3,
+        "skip_test_evidence_global": false
+      },
+      "control_settings": {
+        "max_scenarios_per_card": 3,
+        "skip_test_evidence_global": false
+      },
+      "statuses_before_new_attempt": {
+        "ts_first": "passed",
+        "ts_second": "ready",
+        "ts_declared": "ready",
+        "ts_after_restore": "ready"
+      },
+      "edited_link": {
+        "http": 200,
+        "card_scenarios": [
+          "ts_first",
+          "ts_second"
+        ],
+        "reciprocal_link": true
+      },
+      "edited_status": {
+        "http": 422,
+        "detail": "evidence_required: last_run_at, output_snippet or test_run_id, expected_output_snapshot, non_replayable_justification, or set evidence_class to replay_command/mcp_replay_manifest/manual_checklist/run_log/non_replayable_justified with its required fields",
+        "spec_unchanged": true
+      }
+    },
+    "durable_audit": {
+      "sqlite_quick_check": "ok",
+      "verification_acceptances": 0,
+      "activity": {
+        "scenario_id": "ts_first",
+        "from_status": "ready",
+        "to_status": "passed",
+        "actor_kind": "human",
+        "evidence_provided": false,
+        "evidence_gate_skipped": true,
+        "evidence_verification_status": "bypassed"
+      }
+    }
+  }
+}
