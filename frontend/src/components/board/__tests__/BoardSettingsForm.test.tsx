@@ -21,6 +21,24 @@ const baseSettings: BoardSettings = {
   max_drift: 30,
 };
 
+describe('BoardSettingsForm — Task Validation threshold labels', () => {
+  it.each([
+    ['Min Confidence', 'min_confidence'],
+    ['Min Completeness', 'min_completeness'],
+    ['Max Drift', 'max_drift'],
+  ])('announces %s and saves its value from the keyboard', (label, setting) => {
+    const onChange = vi.fn();
+    render(<BoardSettingsForm settings={{ ...baseSettings, require_task_validation: true }} onChange={onChange} />);
+    const input = screen.getByRole('spinbutton', { name: label });
+    expect(screen.getByLabelText(label)).toBe(input);
+    input.focus();
+    fireEvent.change(input, { target: { value: '81' } });
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ [setting]: 81 });
+  });
+});
+
 describe('BoardSettingsForm — missing reference policy', () => {
   it('defaults to advisory without writing and saves only the human selection', () => {
     const onChange = vi.fn();

@@ -4434,8 +4434,9 @@ FILE_DELTAS = {
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_quality_assessment_lifecycle.py"): ("M03/M04/M08/R01/A1-06", "Freeze Checklist configuration, lint and Guidelines scope at first admission into Spec Review."),
     ("community", "src/okto_pulse/community/adapters/sqlalchemy_unit_of_work.py"): ("M02/M03/M08/M10/M11/K15", "Materialize native revisions and stage Lite Knowledge proposals in the caller transaction. Give the Board overview adapter access to the current read snapshot. Preserve only the native denial audit after a critical action rolls back."),
     ("community", "frontend/src/components/board/BoardSettingsForm.tsx"): (
-        "M03/M05/M08/R01/R02/R06/K06/A1-06/A1-07/A16",
-        "Describe progress validation and Refinement ambiguity. Expose the Bug regression policy and minimum severity.",
+        "M03/M05/M08/R01/R02/R06/K01/K06/A1-06/A1-07/A16/A62",
+        "Describe progress validation and Refinement ambiguity. Expose the Bug regression policy and minimum severity. "
+        "Associate the Task Validation thresholds with their visible labels.",
     ),
     ("community", "frontend/src/components/kanban/CardModal.tsx"): ("M02/M05/M07/M08/R02/R05/R08/K01/K17/A1-05/A16/A62", "Use recorded progress for the native transition, show Delivery progress and validation access, submit bound coverage evidence, and identify the reference gate's scope and revision. Name the Card dialog and manage keyboard focus."),
     ("community", "frontend/src/components/kanban/KanbanCard.tsx"): ("K01/A62", "Expose separate native controls for opening the Card and starting the retained drag action."),
@@ -4527,7 +4528,9 @@ FILE_DELTAS = {
     ("community", "frontend/src/components/code-traceability/CardDeliveryDoDPanel.tsx"): ("M05/M08/R05", "Keep the delivery report and offer a native transition using recorded progress."),
     ("community", "frontend/src/components/board/reviewerSeparationSettings.ts"): ("M08/R02", "Display the historical enforce setting as advisory."),
     ("community", "frontend/src/components/board/__tests__/BoardSettingsForm.test.tsx"): (
-        "M08/R02/K06/A1-07/A16", "Exercise the updated review, Code Traceability and Bug regression controls.",
+        "M08/R02/K01/K06/A1-07/A16/A62",
+        "Exercise the updated review, Code Traceability and Bug regression controls. "
+        "Verify the visible names and keyboard submission of all Task Validation thresholds.",
     ),
     ("community", "frontend/src/components/board/DefaultBoardConfigPanel.tsx"): (
         "M03/M08/R02/K01/K06/A1-07/A16/A62",

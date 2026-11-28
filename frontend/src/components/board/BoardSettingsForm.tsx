@@ -7,7 +7,7 @@ import { resolveDeliveryGateMode } from './deliveryGateSettings';
 //   - Board Config passes updateSettings (PATCH board.settings)
 //   - Global Default passes createActiveTemplateVersion (new template version)
 // Both receive a Partial<BoardSettings> patch from the same controls.
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useId, useState } from 'react';
 import { BookOpen, ClipboardCheck, Fingerprint, Image, Info, Languages, Network, Palette, Shield, SlidersHorizontal, Users } from 'lucide-react';
 import { normalizeRefinementAmbiguityThreshold } from '@/components/board/refinementAmbiguitySettings';
 import {
@@ -228,6 +228,7 @@ export interface BoardSettingsFormProps {
 }
 
 export function BoardSettingsForm({ settings, onChange, contextWarnings }: BoardSettingsFormProps) {
+  const taskValidationId = useId();
   // Local draft state for numeric gate inputs — committed on blur to avoid
   // refresh-on-keystroke wiping partial values while the user is typing.
   const [minConfidenceDraft, setMinConfidenceDraft] = useState<string>(String(settings.min_confidence));
@@ -837,11 +838,12 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
         {settings.require_task_validation && (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-[10px] font-medium text-gray-500 dark:text-gray-400">
+              <label htmlFor={`${taskValidationId}-confidence`} className="mb-1 block text-[10px] font-medium text-gray-500 dark:text-gray-400">
                 Min Confidence
               </label>
               <div className="flex items-center gap-2">
                 <input
+                  id={`${taskValidationId}-confidence`}
                   type="number"
                   min={0}
                   max={100}
@@ -856,11 +858,12 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-[10px] font-medium text-gray-500 dark:text-gray-400">
+              <label htmlFor={`${taskValidationId}-completeness`} className="mb-1 block text-[10px] font-medium text-gray-500 dark:text-gray-400">
                 Min Completeness
               </label>
               <div className="flex items-center gap-2">
                 <input
+                  id={`${taskValidationId}-completeness`}
                   type="number"
                   min={0}
                   max={100}
@@ -875,11 +878,12 @@ export function BoardSettingsForm({ settings, onChange, contextWarnings }: Board
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-[10px] font-medium text-gray-500 dark:text-gray-400">
+              <label htmlFor={`${taskValidationId}-drift`} className="mb-1 block text-[10px] font-medium text-gray-500 dark:text-gray-400">
                 Max Drift
               </label>
               <div className="flex items-center gap-2">
                 <input
+                  id={`${taskValidationId}-drift`}
                   type="number"
                   min={0}
                   max={100}
