@@ -14,6 +14,7 @@ from audit_lite_declarations import source_declarations
 from lite_baseline_inventory import BASELINES, FUNCTIONS, REVIEW_TERMS, git, tree_files, write_json
 from lite_baseline_rest_handlers import REPORT as REST_HANDLER_BINDINGS
 from lite_operational_gate_inventory import ARCHITECTURE_FIRST_START
+from lite_resource_gate_inventory import verify_resource_gate_inventory
 from lite_sdlc_transition_census import TRANSITION_GATE_PREFIX
 from verify_lite_file_delta import destination, read_blobs
 from verify_lite_standard_followups import verify_file
@@ -446,6 +447,9 @@ def verify_gate_source_inventory(root, gates, candidates, tests, entries, *, ver
     return {
         **actual["counts"],
         "candidate_bindings": bindings["counts"],
+        "resource_gate_review": verify_resource_gate_inventory(
+            root, candidates, bindings, entries, verify_artifacts=verify_artifacts,
+        ),
         "direct_test_execution": verify_gate_test_execution(
             root, actual, tests, entries, verify_artifacts=verify_artifacts,
         ),

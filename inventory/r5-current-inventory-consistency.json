@@ -512,6 +512,12 @@
         "with_class_owner": 847,
         "without_direct_links": 1077
       },
+      "resource_gate_review": {
+        "modules": 3,
+        "declarations": 105,
+        "without_direct_binding": 94,
+        "passing_tests": 64
+      },
       "direct_test_execution": {
         "contracts_with_exact_pytest_selectors": 63,
         "contracts_without_exact_pytest_selectors": 0,
@@ -846,7 +852,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 412,
+  "distinct_evidence_paths": 413,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

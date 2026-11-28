@@ -8742,3 +8742,18 @@ and switched off with the coverage bypass. All three projections retained
 their original pending item with zero disposition coverage. The pinned
 Core and Lite use the same disposition and blocker predicates.
 [Installed Spec disposition replay](inventory/r5-spec-disposition-policy-restart.json).
+
+### Resource Gate source review
+
+The three pinned Resource Gate modules match the Lite source after package
+relocation. The review assigns a role to each of their 105 candidate
+declarations, including 94 without a direct contract or route reference.
+The roles cover Board policy, completion and coverage checks, architecture
+enforcement, lineage, persisted not-applicable markers, read projections,
+and REST integration.
+
+All 43 Core and 21 Community tests passed on the R5 source. The suites
+cover completion refusals, inherited resource state, auto-propagation,
+metadata-only reads and public Spec planning. A02 remains partial across
+the wider candidate inventory.
+[Resource Gate declarations and test results](inventory/r5-resource-gate-candidate-review.json).

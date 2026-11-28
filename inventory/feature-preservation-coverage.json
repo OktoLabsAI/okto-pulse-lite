@@ -39847,7 +39847,8 @@
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "files:community:src/okto_pulse/community/adapters/sqlalchemy_runtime_settings_service.py": {
@@ -40451,7 +40452,8 @@
     "files:community:src/okto_pulse/community/api/resource_gate.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/router.py": {
@@ -54501,7 +54503,8 @@
     "files:core:src/okto_pulse/core/services/resource_gate.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-pinned-source-results.csv"
+        "inventory/r5-pinned-source-results.csv",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "files:core:src/okto_pulse/core/services/resource_gate_authority.py": {
@@ -66118,378 +66121,432 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._active_knowledge_read": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._apply_physical_knowledge_authority": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._architecture_parent_column": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._architecture_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._architecture_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._artifact_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._assignment_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._assignment_ref_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._bounded_metadata_rows": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._collect_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._collect_task_resource_id_coverage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._deactivate_marks": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._dump_model": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_architecture_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_effective_resource": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_knowledge_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._hydrate_mockup_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._is_immediate_knowledge_parent": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._isoformat": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._json_array_metadata_rows": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._knowledge_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._knowledge_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._knowledge_scope_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_active_marks": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_entity_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_parent_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_source_entity_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._load_spec_task_cards": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._metadata_assignment_matches_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._metadata_assignments_share_identity": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._metadata_is_local_spec_attachment": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._mockup_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._mockup_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._model_options": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._resource_identity_values": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._serialize_na_mark": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._source_ref_values": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter._validate_entity_type": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.clear_not_applicable": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.collect_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.collect_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.collect_task_resource_id_coverage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.filter_inherited_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.filter_inherited_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.hydrate_effective_resource": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_active_marks": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_entity_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_entity_ref_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_parent_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_parent_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.load_spec_task_cards": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.save_not_applicable": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_resource_gate_service.py#CommunitySqlAlchemyResourceGateAdapter.serialize_na_mark": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/adapters/sqlalchemy_semantic_guideline_assessment.py#CommunitySqlAlchemySemanticGuidelineAssessment._authority_bundle_from_validation_scope": {
@@ -67064,21 +67121,24 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/resource_gate.py#get_resource_gate_summary": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/resource_gate.py#update_resource_gate_board_settings": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:community:src/okto_pulse/community/api/specs.py#_readiness_projection": {
@@ -72471,14 +72531,16 @@
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_findings_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block": {
@@ -72486,7 +72548,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._architecture_propagation_block_metadata": {
@@ -72494,70 +72557,80 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._coverage_obligation_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._effective_architecture_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._effective_resource_item": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._hydrate_effective_resource": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._legacy_resource_state_from_lineage_state": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._metadata_non_negative_int": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._metadata_run_block_reason": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._project_lineage_authority": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._project_resource_authority": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_findings_block": {
@@ -72565,7 +72638,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._raise_architecture_propagation_block": {
@@ -72573,196 +72647,224 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._remediation": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resolve_resource_lineage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resolve_state": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resource_identity_values": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._resource_label": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._source_ref_values": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._summary_from_lineage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._validate_entity_type": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._validate_resource_type": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService._validate_source_channel": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.clear_not_applicable": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.collect_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.collect_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.filter_inherited_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.filter_inherited_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.get_effective_resources": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.get_summary": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.is_spec_architecture_required_for_validation": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.is_spec_resource_task_coverage_required": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_active_marks": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_entity_ref": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_entity_ref_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_parent_refs": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.load_parent_refs_metadata": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.mark_not_applicable": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.serialize_na_mark": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.supports_metadata_lineage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_entity_completion": {
@@ -72770,7 +72872,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_architecture_findings": {
@@ -72778,7 +72881,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_entity_completion": {
@@ -72786,7 +72890,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_architecture_validation_resource": {
@@ -72794,7 +72899,8 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_or_raise_spec_resource_task_coverage": {
@@ -72802,14 +72908,16 @@
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate.py#ResourceGateService.validate_spec_resource_task_coverage": {
       "disposition": "KEEP",
       "evidence": [
         "inventory/r5-pinned-source-results.csv",
-        "inventory/r5-gate-candidate-bindings.json"
+        "inventory/r5-gate-candidate-bindings.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_candidates:core:src/okto_pulse/core/services/resource_gate_authority.py#ResourceGateAuthorityPolicy.authority_for": {
@@ -73392,7 +73500,8 @@
         "inventory/r5-installed-planning-gate-census.json",
         "inventory/r5-native-gate-bindings-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_contract:sdlc_cancellation_reason": {
@@ -73603,7 +73712,8 @@
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
         "inventory/r5-spec-planning-resource-status-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_contract:spec_planning_business_coverage": {
@@ -73698,7 +73808,8 @@
         "frontend/src/components/specs/__tests__/SpecValidationSummary.test.tsx",
         "inventory/r5-spec-planning-resource-status-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_contract:spec_planning_task_requirement_links": {
@@ -193491,7 +193602,8 @@
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-closeout-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_contract:architecture_propagation_closeout": {
@@ -193500,7 +193612,8 @@
         "inventory/r5-operational-gate-verification.json",
         "inventory/r5-architecture-closeout-gate-verification.json",
         "inventory/r5-gate-source-references.json",
-        "inventory/r5-gate-test-execution.json"
+        "inventory/r5-gate-test-execution.json",
+        "inventory/r5-resource-gate-candidate-review.json"
       ]
     },
     "gate_contract:spec_architecture_classification": {
