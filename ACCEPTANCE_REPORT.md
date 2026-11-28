@@ -8377,3 +8377,26 @@ preserved both completed Tasks. The setup used an isolated store and
 prepared the parent Spec lifecycle before the transition tests. This adds
 evidence for A16, A17, A82 and A83.
 [Task Validation switch evidence](inventory/r5-task-validation-switch-restart.json).
+
+### Analytics source and transport review
+
+The audit compared 45 inherited Analytics files with the pinned tags.
+Twenty-six were byte-identical and fourteen had only the recorded
+namespace relocation. The five other changes now have exact Git reviews.
+The frontend changes wrap and label the existing date controls, and
+load recorded scope progress from Delivery Intelligence on demand.
+
+All 31 tagged bindings in the Analytics router remain. Its added
+Board metrics route returned all 11 native projections on the installed
+wheel. Requests without a valid agent key returned 401. Unassigned and
+missing Boards returned the same 404. Inclusive calendar dates and
+exclusive UTC timestamps produced the expected Task counts. The existing
+operator and agent coverage routes agreed on the seeded obligation states.
+The ordinary requirement and the unavailable Decision retained their
+tagged fields. The earlier verified Decision replay still matches the
+current serializer and router source bytes.
+
+All 114 Analytics and scope-progress frontend tests passed. The CI file
+audit now rejects an Analytics source delta without an exact file review.
+This adds A04 evidence for the scoped Analytics changes.
+[Analytics source and transport evidence](inventory/r5-analytics-file-review.json).

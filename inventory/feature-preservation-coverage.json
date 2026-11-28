@@ -31970,14 +31970,16 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-analytics-date-layout-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-analytics-file-review.json"
       ]
     },
     "files:community:frontend/src/components/analytics/BoardDashboard.tsx": {
       "disposition": "MODIFY",
       "evidence": [
         "inventory/ui-preservation-source.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-analytics-file-review.json"
       ]
     },
     "files:community:frontend/src/components/analytics/Breadcrumb.tsx": {
@@ -32032,7 +32034,8 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-analytics-date-layout-verification.json",
-        "inventory/r5-ui-bundle-module-verification.json"
+        "inventory/r5-ui-bundle-module-verification.json",
+        "inventory/r5-analytics-file-review.json"
       ]
     },
     "files:community:frontend/src/components/analytics/DeliveryIntelligenceFullView.test.tsx": {
@@ -40057,13 +40060,15 @@
       "disposition": "MODIFY",
       "evidence": [
         "inventory/r5-collaboration-analytics-field-parity.json",
-        "inventory/r5-decision-coverage-transport-verification.json"
+        "inventory/r5-decision-coverage-transport-verification.json",
+        "inventory/r5-analytics-file-review.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/analytics_transport.py": {
       "disposition": "MODIFY",
       "evidence": [
-        "inventory/r5-decision-coverage-transport-verification.json"
+        "inventory/r5-decision-coverage-transport-verification.json",
+        "inventory/r5-analytics-file-review.json"
       ]
     },
     "files:community:src/okto_pulse/community/api/architecture.py": {

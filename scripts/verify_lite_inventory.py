@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 from struct import unpack
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 from audit_lite_declarations import (
@@ -63,6 +64,7 @@ from lite_operational_gate_inventory import (
 from lite_sdlc_transition_census import CENSUS as SDLC_TRANSITION_CENSUS, transition_census
 from lite_sdlc_transition_census import REGISTRY_SOURCE, TRANSITION_GATE_PREFIX, transition_gate_rows
 from verify_lite_file_delta import (
+    FILE_REVIEW,
     SOURCE_PROOF_FIELDS,
     SOURCE_PROOFS,
     destination,
@@ -143,6 +145,7 @@ DESIGN_SYSTEM_KEYBOARD_EVIDENCE = INVENTORY / "r5-design-system-keyboard-verific
 SPEC_VALIDATION_KEYBOARD_EVIDENCE = INVENTORY / "r5-spec-validation-keyboard-verification.json"
 INSTALLED_WIRE_CONTRACTS = INVENTORY / "r5-current-rest-wire-contracts.json"
 ANALYTICS_HTTP_EVIDENCE = INVENTORY / "r5-analytics-transport-replay.json"
+ANALYTICS_FILE_EVIDENCE = INVENTORY / "r5-analytics-file-review.json"
 STAGE_REST_EVIDENCE = INVENTORY / "r5-stage-rest-knowledge-qa-replay.json"
 BOARD_STAGE_PAGINATION_EVIDENCE = INVENTORY / "r5-board-stage-pagination-replay.json"
 STAGE_QA_MUTATION_EVIDENCE = INVENTORY / "r5-stage-qa-mutation-history-replay.json"
@@ -485,6 +488,83 @@ def verify_framework_http_replay(root: Path, entries: dict) -> int:
     }
     same_ids("Framework HTTP replay links", (f"api_routes:dependency:{key}" for key in expected), links)
     return len(links)
+
+
+def analytics_route_bindings(source: bytes) -> set[tuple[str, str, str]]:
+    bindings = set()
+    for function in (node for node in ast.parse(source).body if isinstance(node, ast.AsyncFunctionDef)):
+        for decorator in function.decorator_list:
+            if (isinstance(decorator, ast.Call) and isinstance(decorator.func, ast.Attribute)
+                    and isinstance(decorator.func.value, ast.Name) and decorator.func.value.id == "router"):
+                bindings.add((decorator.func.attr.upper(), ast.literal_eval(decorator.args[0]), function.name))
+    return bindings
+
+
+def verify_analytics_file_review(root, matrix, entries, *, verify_artifacts):
+    report = json.loads((root / ANALYTICS_FILE_EVIDENCE).read_bytes())
+    evidence = ANALYTICS_FILE_EVIDENCE.as_posix()
+    reviewed = {row["id"]: row for row in json.loads((root / FILE_REVIEW).read_bytes())["files"]}
+    ids = {row["id"] for row in report["files"]}
+    same_ids("Analytics file evidence links", ids,
+             (identity for identity, entry in entries.items() if evidence in entry["evidence"]))
+    pinned = BASELINES["community"][1]
+    require_fields("Analytics source review", report, {"tagged_community": pinned})
+    for row in report["files"]:
+        original_path = matrix[row["id"]]["path"]
+        path = row["candidate_path"]
+        require_fields(row["id"], row, {"baseline_blob": git("rev-parse", f"{pinned}:{original_path}").decode().strip(),
+                                      "candidate_blob": git("rev-parse", f"HEAD:{path}").decode().strip()})
+        require_fields(row["id"], reviewed[row["id"]], row)
+
+    original = git("show", f"{pinned}:src/okto_pulse/community/api/analytics.py")
+    candidate = git("show", "HEAD:src/pulse_lite/api/analytics.py")
+    before, after = analytics_route_bindings(original), analytics_route_bindings(candidate)
+    if after - before != {("GET", "/boards/{board_id}/analytics/metrics", "board_metrics")} or before - after:
+        raise ValueError("Analytics source has a removed or unexpected route binding")
+    require_fields("Analytics router", report["route_bindings"], {"retained": len(before), "added": 1})
+    release = json.loads((root / INVENTORY / "r5-task-threshold-labels-verification.json").read_bytes())
+    require_fields("Analytics installed wheel", report, {"wheel": release["wheel"], "product_commit": release["source_commit"]})
+    observations = report["observations"]
+    require_fields("Analytics runtime", observations, {"operator_agent_rows_match": True,
+                   "restricted_boards": {"unassigned": {"detail": "Board not found"}, "missing": {"detail": "Board not found"}}})
+    windows = observations["windows"]
+    require_fields("Analytics UTC windows", windows, {"calendar_day_tasks": 2, "exclusive_midnight_tasks": 0,
+                   "legacy_invalid_date_tasks": 2})
+    statuses = observations["metric_statuses"]
+    metric_names = {
+        "overview", "funnel", "quality", "velocity", "coverage", "agents", "board_kg", "canonical_coverage",
+        "flow_health", "spec_readiness", "policy_resource_readiness",
+    }
+    if set(statuses) != metric_names or set(statuses.values()) != {200}:
+        raise ValueError("Installed Analytics metric coverage differs from the native catalog")
+    fields = set(observations["inherited_obligation_fields"])
+    decision = observations["decision_row"]
+    if set(observations["requirement_row"]) != fields or set(decision) != fields or decision["state"] != "unavailable":
+        raise ValueError("The installed metrics or canonical requirement shape differ from the review")
+    history = json.loads((root / INVENTORY / "r5-decision-coverage-transport-verification.json").read_bytes())
+    for path, digest in history["build"]["runtime_source_files_lf_sha256"].items():
+        if sha256(git("show", f"HEAD:{path}")).hexdigest() != digest:
+            raise ValueError(f"Historical verified Decision coverage evidence is stale for {path}")
+    frontend = report["frontend"]
+    if verify_artifacts:
+        raw = json.loads(verify_file(root, report["runtime"]).read_bytes())
+        require_fields("Installed Analytics replay", raw, {"original_stores_used": False, "observations": observations})
+        if raw["wheel"]["wheel_sha256"] != report["wheel"]["sha256"]:
+            raise ValueError("The Analytics replay used another wheel")
+        suites = ElementTree.parse(verify_file(root, frontend["junit"])).findall(".//testsuite")
+        cases = [case for suite in suites for case in suite.findall("testcase")]
+        if len(suites) != frontend["files"] or len(cases) != frontend["passed"] or any(
+            child.tag in {"failure", "error", "skipped"} for case in cases for child in case
+        ):
+            raise ValueError("Analytics frontend results differ from the qualified source tests")
+        negative = json.loads(verify_file(root, report["before_review_failure"]).read_bytes())
+        expected_rejections = {row["candidate_path"] for row in report["files"]}
+        if negative["exit_code"] != 1 or set(negative["diagnostic"].splitlines()[1:]) != expected_rejections:
+            raise ValueError("The pre-review Analytics guard did not reject the recorded paths")
+        for proof in (report["wheel"], report["runner"], report["serve_log"], frontend["log"]):
+            verify_file(root, proof)
+    return {"reviewed_files": len(ids), "retained_route_bindings": len(before), "agent_metrics": len(statuses),
+            "frontend_tests": frontend["passed"]}
 
 
 def verify_analytics_http_replay(root: Path, routes: dict, entries: dict, *, verify_artifacts: bool = False) -> dict:
@@ -3090,6 +3170,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     framework_http_replay = verify_framework_http_replay(root, entries)
     installed_wire_contracts = verify_installed_wire_contracts(root, routes, matrix, entries)
     analytics_http_replay = verify_analytics_http_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
+    analytics_file_review = verify_analytics_file_review(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     stage_rest_replay = verify_stage_rest_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     stage_qa_mutation = verify_stage_qa_mutation(root, routes, entries, verify_artifacts=verify_replay_artifacts)
     story_intake = verify_story_intake_replay(root, routes, entries, verify_artifacts=verify_replay_artifacts)
@@ -3194,6 +3275,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
             "rest_framework_registrations": sorted(framework_routes),
             "rest_framework_http_replays": framework_http_replay,
             "rest_analytics_http_replay": analytics_http_replay,
+            "analytics_file_review": analytics_file_review,
             "rest_stage_knowledge_qa_replay": stage_rest_replay,
             "rest_stage_qa_mutation_history": stage_qa_mutation,
             "rest_story_intake": story_intake,

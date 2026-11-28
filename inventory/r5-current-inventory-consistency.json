@@ -1,5 +1,5 @@
 {
-  "matrix_sha256": "44d8fe45411a1cb622b7a433a11abc556affefacd0e158261176be70af806789",
+  "matrix_sha256": "fcbcacb42af7aa79f989573508460f21cd5df607ce7cfed3574ceaa58bc49bd7",
   "baseline_git_files": {
     "core": 2649,
     "community": 2689
@@ -32,6 +32,12 @@
       "matched_read_cases": 34,
       "controlled_kg_read_cases": 30,
       "linked_operations": 32
+    },
+    "analytics_file_review": {
+      "reviewed_files": 5,
+      "retained_route_bindings": 31,
+      "agent_metrics": 11,
+      "frontend_tests": 114
     },
     "rest_stage_knowledge_qa_replay": {
       "operations": 15,
@@ -708,7 +714,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 390,
+  "distinct_evidence_paths": 391,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

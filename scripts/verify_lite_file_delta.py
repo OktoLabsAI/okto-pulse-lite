@@ -32,6 +32,13 @@ def source_preservation_scope(row: dict) -> bool:
     return row["disposition"] == "KEEP" or (row["disposition"] == "MODIFY" and row["authority"] == "M01")
 
 
+def analytics_preservation_scope(path: str) -> bool:
+    if path.startswith("frontend/src/components/analytics/"):
+        return "/__tests__/" not in path and not any(tag in path for tag in (".test.", ".spec."))
+    name = path.rsplit("/", 1)[-1]
+    return path.startswith(("src/core/", "src/pulse_lite/api/")) and "analytics" in name and name.endswith(".py")
+
+
 def source_evidence_ids(rows: Iterable[dict], qualified_files: set[str]) -> set[str]:
     return {
         row["id"]
@@ -117,6 +124,8 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
     remaining = []
     m01_followup = []
     missing_modify = []
+    analytics_outcomes: Counter = Counter()
+    analytics_unreviewed = []
     verified_reviews = []
     stale_reviews = set(reviewed)
     for row, target, old, new in comparisons:
@@ -163,6 +172,10 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
                 verified_reviews.append(row["id"])
                 stale_reviews.remove(row["id"])
         unreviewed = file_review is None or row["id"] in stale_reviews
+        if analytics_preservation_scope(target):
+            analytics_outcomes[change] += 1
+            if disposition == "MODIFY" and change not in {"identical", "recorded_namespace_rewrite"} and unreviewed:
+                analytics_unreviewed.append(record)
         if new is None and disposition == "MODIFY" and unreviewed:
             missing_modify.append(record)
         if change not in {"identical", "recorded_namespace_rewrite"}:
@@ -179,6 +192,8 @@ def verify(candidate: str, *, source_proofs: list[dict] | None = None) -> dict:
         "keep_files_requiring_review": remaining,
         "m01_files_requiring_review_beyond_namespace_rewrite": m01_followup,
         "modified_files_missing_without_review": missing_modify,
+        "analytics_file_outcomes": dict(analytics_outcomes),
+        "analytics_files_requiring_review": analytics_unreviewed,
         "verified_file_review_ids": verified_reviews,
         "stale_file_review_ids": sorted(stale_reviews),
         "scope": (
@@ -215,6 +230,8 @@ def main() -> None:
         "keep_files_requiring_review": len(result["keep_files_requiring_review"]),
         "m01_files_requiring_review": len(result["m01_files_requiring_review_beyond_namespace_rewrite"]),
         "modified_files_missing_without_review": len(result["modified_files_missing_without_review"]),
+        "analytics_files_checked": sum(result["analytics_file_outcomes"].values()),
+        "analytics_files_requiring_review": len(result["analytics_files_requiring_review"]),
         "verified_file_reviews": len(result["verified_file_review_ids"]),
         "stale_file_reviews": len(result["stale_file_review_ids"]),
     }))
@@ -222,6 +239,7 @@ def main() -> None:
         "keep_files_requiring_review",
         "m01_files_requiring_review_beyond_namespace_rewrite",
         "modified_files_missing_without_review",
+        "analytics_files_requiring_review",
         "stale_file_review_ids",
     )):
         missing_paths = [row["candidate_path"] for row in result["modified_files_missing_without_review"]]
@@ -230,6 +248,9 @@ def main() -> None:
                 "Pinned MODIFY files are missing without a matching disappearance review:\n"
                 + "\n".join(missing_paths)
             )
+        analytics_paths = [row["candidate_path"] for row in result["analytics_files_requiring_review"]]
+        if analytics_paths:
+            raise SystemExit("Analytics files changed without a matching review:\n" + "\n".join(analytics_paths))
         raise SystemExit("The pinned file audit found unreviewed changes or stale evidence.")
 
 

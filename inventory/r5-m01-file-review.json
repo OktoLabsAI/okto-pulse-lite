@@ -2053,6 +2053,61 @@
       "baseline_mode": "100644",
       "candidate_mode": "100644",
       "review": "Build the unified distribution from the monorepo with an isolated data volume and retained loopback bindings."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/AnalyticsPage.tsx",
+      "candidate_path": "frontend/src/components/analytics/AnalyticsPage.tsx",
+      "authority": "K01/A60/A62",
+      "observed": "changed",
+      "baseline_blob": "2311ca055f657732edcdb5309cbd2a1d3fda64f7",
+      "candidate_blob": "4183b6f3e7e7248fe09e1db571b509d2e94209b4",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Wrap the existing Analytics filters and actions for narrow viewports while preserving the view and action handlers."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/BoardDashboard.tsx",
+      "candidate_path": "frontend/src/components/analytics/BoardDashboard.tsx",
+      "authority": "M05/A1-05",
+      "observed": "changed",
+      "baseline_blob": "22075003733aa443a01001339c0cc3ec4cd8485e",
+      "candidate_blob": "3c81b5ea272027a7e6a920f3e494bf8586bb0691",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Load the recorded scope progress panel on demand inside the original Delivery Intelligence section and keep the full view action."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/DateFilter.tsx",
+      "candidate_path": "frontend/src/components/analytics/DateFilter.tsx",
+      "authority": "K01/A60/A62",
+      "observed": "changed",
+      "baseline_blob": "540560f079c8154e8bbdf23beb471de0c7e0e989",
+      "candidate_blob": "847850afbf125c884a70fb4ee9698c3a87025ad2",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Keep the date range together and name both inputs while preserving the original presets and date change handlers."
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/analytics.py",
+      "candidate_path": "src/pulse_lite/api/analytics.py",
+      "authority": "M02/M10/M14/R08/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "43816612cbf170523a7969d19f861806334c1290",
+      "candidate_blob": "d03aa3370c464b4359ee64f638e0842e0e696e48",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Expose the retained metric projections to assigned agents through the Board REST route and serialize only populated canonical response fields."
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/analytics_transport.py",
+      "candidate_path": "src/pulse_lite/api/analytics_transport.py",
+      "authority": "M10/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "2c41624500a68fff860df52101e26d0b228961bf",
+      "candidate_blob": "a79ec31a066b6ef3b930622a160e26b0cf2db6e7",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Declare the two optional Decision verification fields already produced by Core, preserving the original required fields."
     }
   ],
   "verification": {

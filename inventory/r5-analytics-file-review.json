@@ -1,0 +1,254 @@
+{
+  "scope": "Tagged Analytics UI components and analytics-named Core/REST modules. Product source changes were reviewed against their existing matrix authority.",
+  "tagged_community": "d2bfa4d235dfc4e522fcb94588fe9640c2795cad",
+  "product_commit": "c8bc819548007dc5ff2e03e7e28b64a65263e405",
+  "wheel": {
+    "path": "D:/tmp/r5qa-5ff971bc/task-threshold-labels-77678b40/wheel/okto_pulse_lite-0.4.3-py3-none-any.whl",
+    "sha256": "43fea93f4f880a7efaec91c2c110e5cb1a84033f72cb0eda7e5659940b1c70e7"
+  },
+  "files": [
+    {
+      "id": "files:community:frontend/src/components/analytics/AnalyticsPage.tsx",
+      "candidate_path": "frontend/src/components/analytics/AnalyticsPage.tsx",
+      "authority": "K01/A60/A62",
+      "observed": "changed",
+      "baseline_blob": "2311ca055f657732edcdb5309cbd2a1d3fda64f7",
+      "candidate_blob": "4183b6f3e7e7248fe09e1db571b509d2e94209b4",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Wrap the existing Analytics filters and actions for narrow viewports while preserving the view and action handlers."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/BoardDashboard.tsx",
+      "candidate_path": "frontend/src/components/analytics/BoardDashboard.tsx",
+      "authority": "M05/A1-05",
+      "observed": "changed",
+      "baseline_blob": "22075003733aa443a01001339c0cc3ec4cd8485e",
+      "candidate_blob": "3c81b5ea272027a7e6a920f3e494bf8586bb0691",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Load the recorded scope progress panel on demand inside the original Delivery Intelligence section and keep the full view action."
+    },
+    {
+      "id": "files:community:frontend/src/components/analytics/DateFilter.tsx",
+      "candidate_path": "frontend/src/components/analytics/DateFilter.tsx",
+      "authority": "K01/A60/A62",
+      "observed": "changed",
+      "baseline_blob": "540560f079c8154e8bbdf23beb471de0c7e0e989",
+      "candidate_blob": "847850afbf125c884a70fb4ee9698c3a87025ad2",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Keep the date range together and name both inputs while preserving the original presets and date change handlers."
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/analytics.py",
+      "candidate_path": "src/pulse_lite/api/analytics.py",
+      "authority": "M02/M10/M14/R08/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "43816612cbf170523a7969d19f861806334c1290",
+      "candidate_blob": "d03aa3370c464b4359ee64f638e0842e0e696e48",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Expose the retained metric projections to assigned agents through the Board REST route and serialize only populated canonical response fields."
+    },
+    {
+      "id": "files:community:src/okto_pulse/community/api/analytics_transport.py",
+      "candidate_path": "src/pulse_lite/api/analytics_transport.py",
+      "authority": "M10/K17",
+      "observed": "further_changes_after_namespace_rewrite",
+      "baseline_blob": "2c41624500a68fff860df52101e26d0b228961bf",
+      "candidate_blob": "a79ec31a066b6ef3b930622a160e26b0cf2db6e7",
+      "baseline_mode": "100644",
+      "candidate_mode": "100644",
+      "review": "Declare the two optional Decision verification fields already produced by Core, preserving the original required fields."
+    }
+  ],
+  "scoped_outcomes": {
+    "recorded_namespace_rewrite": 14,
+    "identical": 26,
+    "changed": 3,
+    "further_changes_after_namespace_rewrite": 2
+  },
+  "route_bindings": {
+    "retained": 31,
+    "added": 1
+  },
+  "prior_behavior_evidence": [
+    "inventory/r5-analytics-date-layout-verification.json",
+    "inventory/r5-board-scope-progress-verification.json",
+    "inventory/r5-decision-coverage-transport-verification.json"
+  ],
+  "runtime": {
+    "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/installed-03/analytics-installed.json",
+    "sha256": "0a07dc462d107fb04510b4a1b230824d1fbe8466596db58845e56408df593638"
+  },
+  "runner": {
+    "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/installed-03/replay.py",
+    "sha256": "6fc7d224b82c79abaa527a856969a508f62f29ec989ac75f9a71e0f36535f9fd"
+  },
+  "serve_log": {
+    "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/installed-03/serve-1.log",
+    "sha256": "b6fab4d4ea14bfb4f1d3040c6a4af99e12d23d180232c90af03f504ae34d53ea"
+  },
+  "observations": {
+    "metric_statuses": {
+      "overview": 200,
+      "funnel": 200,
+      "quality": 200,
+      "velocity": 200,
+      "coverage": 200,
+      "agents": 200,
+      "board_kg": 200,
+      "canonical_coverage": 200,
+      "flow_health": 200,
+      "spec_readiness": 200,
+      "policy_resource_readiness": 200
+    },
+    "assigned_board": "a4198928-96b1-47a7-8627-169ead914efd",
+    "unassigned_board": "cce175e4-80a9-46a6-95fd-d80803905d8c",
+    "invalid_key": {
+      "detail": "Authentication required"
+    },
+    "unauthorized": {
+      "detail": "Authentication required"
+    },
+    "restricted_boards": {
+      "unassigned": {
+        "detail": "Board not found"
+      },
+      "missing": {
+        "detail": "Board not found"
+      }
+    },
+    "unknown_metric": {
+      "detail": {
+        "error": "Unknown metric_type: unknown. Use one of: overview, funnel, quality, velocity, coverage, agents"
+      }
+    },
+    "invalid_temporal_query": {
+      "detail": {
+        "error": "analytics_temporal_query_invalid"
+      }
+    },
+    "windows": {
+      "date": "2026-11-28",
+      "calendar_day_tasks": 2,
+      "exclusive_midnight_tasks": 0,
+      "legacy_invalid_date_tasks": 2
+    },
+    "inherited_obligation_fields": [
+      "identity",
+      "state",
+      "applicable",
+      "covered",
+      "skip",
+      "authority_ref",
+      "reason",
+      "evidence"
+    ],
+    "requirement_row": {
+      "identity": {
+        "spec_id": "5040194d-ef5a-4456-88eb-63eae5687278",
+        "obligation_type": "fr",
+        "obligation_id": "fr_note",
+        "edition": 1,
+        "currentness": "current"
+      },
+      "state": "covered",
+      "applicable": true,
+      "covered": true,
+      "skip": {
+        "state": "not_skipped",
+        "effective": false,
+        "authority_ref": null,
+        "reason_code": null,
+        "currentness": null
+      },
+      "authority_ref": "spec:5040194d-ef5a-4456-88eb-63eae5687278:edition:1:functional_requirements:fr_note",
+      "reason": null,
+      "evidence": [
+        {
+          "evidence_id": "coverage:5040194d-ef5a-4456-88eb-63eae5687278:fr:fr_note:4235ccc2-f490-5384-a120-42acffbe0007",
+          "evidence_type": "behavior",
+          "source_ref": "card:4235ccc2-f490-5384-a120-42acffbe0007",
+          "obligation": {
+            "spec_id": "5040194d-ef5a-4456-88eb-63eae5687278",
+            "obligation_type": "fr",
+            "obligation_id": "fr_note",
+            "edition": 1,
+            "currentness": "current"
+          },
+          "relation_type": "implements",
+          "evidence_content_sha256": "b31bc39f684890d9fc7fb50c1ec8a2d04d3e1803eb5eb0f9eea5003d130248df",
+          "parent_card_id": "4235ccc2-f490-5384-a120-42acffbe0007",
+          "delivery_state": "active",
+          "lifecycle_status": "active",
+          "currentness": "current",
+          "currentness_reason": null,
+          "authority_ref": "card:4235ccc2-f490-5384-a120-42acffbe0007:policy:1",
+          "eligibility": "eligible"
+        },
+        {
+          "evidence_id": "coverage:5040194d-ef5a-4456-88eb-63eae5687278:fr:fr_note:d3f93221-8850-5ccc-a75b-0a8947d85d55",
+          "evidence_type": "behavior",
+          "source_ref": "card:d3f93221-8850-5ccc-a75b-0a8947d85d55",
+          "obligation": {
+            "spec_id": "5040194d-ef5a-4456-88eb-63eae5687278",
+            "obligation_type": "fr",
+            "obligation_id": "fr_note",
+            "edition": 1,
+            "currentness": "current"
+          },
+          "relation_type": "implements",
+          "evidence_content_sha256": "d3f3ab38e0ba67f79502b36599e07e9781c3cea383f89693a2ab1b2077915a98",
+          "parent_card_id": "d3f93221-8850-5ccc-a75b-0a8947d85d55",
+          "delivery_state": "active",
+          "lifecycle_status": "active",
+          "currentness": "current",
+          "currentness_reason": null,
+          "authority_ref": "card:d3f93221-8850-5ccc-a75b-0a8947d85d55:policy:1",
+          "eligibility": "eligible"
+        }
+      ]
+    },
+    "decision_row": {
+      "identity": {
+        "spec_id": "5040194d-ef5a-4456-88eb-63eae5687278",
+        "obligation_type": "decision",
+        "obligation_id": "dec_store",
+        "edition": 1,
+        "currentness": "current"
+      },
+      "state": "unavailable",
+      "applicable": true,
+      "covered": null,
+      "skip": {
+        "state": "not_skipped",
+        "effective": false,
+        "authority_ref": null,
+        "reason_code": null,
+        "currentness": null
+      },
+      "authority_ref": null,
+      "reason": "decision_verification_unavailable",
+      "evidence": []
+    },
+    "operator_agent_rows_match": true
+  },
+  "frontend": {
+    "files": 20,
+    "passed": 114,
+    "junit": {
+      "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/analytics-frontend.xml",
+      "sha256": "257e489c328554b8b50179d92095036f1b3427efe49715c1295276ddde86c5a1"
+    },
+    "log": {
+      "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/analytics-frontend.log",
+      "sha256": "7ab0ab86ee794c2c54cad21b9d0c75b212e00ce84bc6e2fe4f03bc7e2959feb7"
+    }
+  },
+  "before_review_failure": {
+    "path": "D:/tmp/r5qa-5ff971bc/modified-delta-b48e8850/missing-analytics-reviews-rejected.json",
+    "sha256": "edb304a5b4329d8ecbdce720bcf39512131bb8a1723577a7dd002a7ba441d475"
+  }
+}
