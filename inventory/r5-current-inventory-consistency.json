@@ -554,6 +554,14 @@
     "elapsed_control_ready_seconds": 20.213,
     "fresh_restart_and_restore_verified": true
   },
+  "frontend_rest_consumers": {
+    "tagged_routes": 260,
+    "lite_routes": 261,
+    "retained_consumers": 258,
+    "authorized_retired_editor_routes": 2,
+    "added_routes_with_consumers": 3,
+    "unmatched_methods_without_consumers_per_edition": 1
+  },
   "installed_agent_guidance": {
     "identical_backend_members": 1405,
     "frontend_passes": 45,
@@ -578,7 +586,7 @@
     "frontend_passed": 3188,
     "served_asset_count": 79
   },
-  "distinct_evidence_paths": 376,
+  "distinct_evidence_paths": 377,
   "addendum_evidence": {
     "linked_rows": 15,
     "distinct_reports": 26

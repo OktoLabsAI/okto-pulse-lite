@@ -95,6 +95,7 @@ from verify_lite_current_release_delta import (
     verify_current_release_delta, verify_installed_release_qualification, verify_lineage_release,
     verify_restored_graph_activation,
     verify_lineage_board_runtime,
+    verify_frontend_rest_consumers,
 )
 from verify_lite_agent_guidance import verify_installed_agent_guidance, verify_submission_guide_clipboard
 from verify_lite_lineage_keyboard import verify_lineage_keyboard, verify_lineage_node_keyboard
@@ -3004,6 +3005,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
     lineage_release = verify_lineage_release(root, matrix, verify_artifacts=verify_replay_artifacts)
     restored_graph_activation = verify_restored_graph_activation(root, verify_artifacts=verify_replay_artifacts)
     lineage_board_runtime = verify_lineage_board_runtime(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
+    frontend_rest_consumers = verify_frontend_rest_consumers(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     agent_guidance = verify_installed_agent_guidance(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     guide_clipboard = verify_submission_guide_clipboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
     lineage_keyboard = verify_lineage_keyboard(root, matrix, entries, verify_artifacts=verify_replay_artifacts)
@@ -3098,6 +3100,7 @@ def verify(root: Path, *, verify_replay_artifacts: bool = False) -> dict:
         "lineage_wheel_release": lineage_release,
         "restored_graph_activation": restored_graph_activation,
         "lineage_board_runtime": lineage_board_runtime,
+        "frontend_rest_consumers": frontend_rest_consumers,
         "installed_agent_guidance": agent_guidance,
         "submission_guide_clipboard": guide_clipboard,
         "lineage_keyboard": lineage_keyboard,

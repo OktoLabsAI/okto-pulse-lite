@@ -1,7 +1,7 @@
 """Bind the installed release candidates to their preservation audits."""
 
 from collections import Counter
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import re
@@ -25,6 +25,7 @@ QUALIFICATION = "inventory/r5-installed-release-qualification.json"
 LINEAGE_RELEASE = "inventory/r5-lineage-wheel-release-qualification.json"
 RESTORED_GRAPH = "inventory/r5-restored-graph-activation-replay.json"
 LINEAGE_RUNTIME = "inventory/r5-lineage-board-runtime-replay.json"
+FRONTEND_REST_CONSUMERS = "inventory/r5-frontend-rest-consumer-bindings.json"
 LINEAGE_RUNTIME_ROUTES = (
     "api_routes:community:POST:/api/v1/boards/{board_id}/runtime/activate",
     "api_routes:community:GET:/api/v1/kg/boards/{board_id}/graph",
@@ -386,6 +387,102 @@ def verify_installed_release_qualification(root, matrix, *, verify_artifacts):
                 and diagrams["candidate_bundle_git_tree"] == git("rev-parse", f"{current}:src/pulse_lite/frontend_dist").decode().strip()
                 and len(diagrams["resources"]) == metrics["diagram_modules"], "Current pinned source or UI audit changed")
     return metrics
+
+
+def verify_frontend_rest_consumers(root, matrix, entries, *, verify_artifacts):
+    catalog = read(root / FRONTEND_REST_CONSUMERS)
+    release = read(root / NODE_REPORT)
+    wire = read(root / "inventory/r5-current-rest-wire-contracts.json")
+    editions = catalog["editions"]
+    require(set(editions) == {"tagged", "lite"} and catalog["release_evidence"] == NODE_REPORT
+            and catalog["wheel_sha256"] == release["wheel"]["sha256"]
+            and catalog["installed_openapi_sha256"] == release["openapi"]["sha256"]
+            and catalog["baseline_openapi_git_blob"] == wire["baseline_snapshot_git_blob"]
+            and editions["tagged"]["source_commit"] == wire["baseline_commit"]
+            and editions["lite"]["source_commit"] == release["product_commit"],
+            "Frontend REST consumers use an unexpected source or wire contract")
+    baseline_path = root / "inventory/baseline-openapi.json"
+    baseline_bytes = baseline_path.read_bytes()
+    baseline_blob = sha1(f"blob {len(baseline_bytes)}\0".encode() + baseline_bytes).hexdigest()
+    require(catalog["baseline_openapi_git_blob"] == baseline_blob,
+            "The frontend consumer baseline OpenAPI changed")
+    supported = {"get", "post", "patch", "put", "delete", "head", "options", "trace"}
+    schemas = {"tagged": json.loads(baseline_bytes)}
+    if verify_artifacts:
+        verify_file(root, release["wheel"])
+        schemas["lite"] = read(verify_file(root, release["openapi"]))
+    for edition, data in editions.items():
+        methods = data["methods"]
+        by_name = {item["name"]: item for item in methods}
+        operations = data["registered_operations"]
+        require(len(methods) == len(by_name) == data["dashboard_methods"]
+                and operations == sorted(set(operations)) and len(operations) == data["openapi_operations"],
+                f"Duplicate frontend method or operation in {edition}")
+        registered = set(operations)
+        if edition in schemas:
+            observed = {f"{method.upper()}:{path}" for path, values in schemas[edition]["paths"].items()
+                        for method in values if method in supported}
+            require(registered == observed, f"The Dashboard API uses a different {edition} OpenAPI registry")
+        consumed = {}
+        for member in methods:
+            pending = [member["name"]]
+            reached = set()
+            effective = set()
+            while pending:
+                name = pending.pop()
+                if name in reached:
+                    continue
+                reached.add(name)
+                target = by_name[name]
+                pending.extend(target["delegates_to"])
+                for call in target["transport"]:
+                    effective.update(call["routes"])
+            require(member["effective_routes"] == sorted(effective) and effective <= registered,
+                    f"Unregistered or incomplete Dashboard API bindings for {edition} {member['name']}")
+            if member["calls"] or member["references"]:
+                for operation in effective:
+                    consumed.setdefault(operation, set()).add(member["name"])
+        require({operation: set(names) for operation, names in data["routes_with_typed_consumers"].items()} == consumed
+                and sum(bool(member["calls"]) for member in methods) == data["methods_with_typed_calls"]
+                and sum(bool(member["references"]) for member in methods) == data["methods_with_typed_references"]
+                and sum(bool(member["effective_routes"] and (member["calls"] or member["references"])) for member in methods)
+                == data["methods_with_matched_routes"],
+                f"The Dashboard API caller index is incomplete in {edition}")
+        unresolved = [member for member in methods if member["unresolved_transport"]]
+        require(unresolved == [by_name["getPreset"]] and data["unresolved_transport_calls"] == 1
+                and not (unresolved[0]["calls"] or unresolved[0]["references"] or unresolved[0]["effective_routes"])
+                and all("getPreset" not in member["delegates_to"] for member in methods)
+                and len(unresolved[0]["unresolved_transport"]) == 1
+                and {key: value for key, value in unresolved[0]["unresolved_transport"][0].items() if key != "line"}
+                == {"reason": "unmatched_openapi", "method": "GET", "paths": ["/presets/{}"]},
+                f"An unmatched transport gained or lost a Dashboard API consumer in {edition}")
+
+    tagged = set(editions["tagged"]["routes_with_typed_consumers"])
+    lite = set(editions["lite"]["routes_with_typed_consumers"])
+    added, retired_consumers = lite - tagged, tagged - lite
+    agents = "frontend/src/components/layout/AgentsModal.tsx"
+    removed_editor_methods = {"PATCH:/api/v1/agents/{agent_id}": "updateAgent",
+                              "PATCH:/api/v1/agents/{agent_id}/boards/{board_id}": "updateAgentBoardOverrides"}
+    require(retired_consumers == set(removed_editor_methods)
+            and retired_consumers <= set(editions["lite"]["registered_operations"])
+            and "R04" in matrix[f"files:community:{agents}"]["authority"].split("/")
+            and all(matrix[f"api_routes:community:{route}"]["disposition"] == "KEEP" for route in retired_consumers),
+            "An unapproved Dashboard API consumer or retained Agent route disappeared")
+    for operation, name in removed_editor_methods.items():
+        consumer, = [member for member in editions["tagged"]["methods"] if member["name"] == name]
+        require(editions["tagged"]["routes_with_typed_consumers"][operation] == [name]
+                and len(consumer["calls"]) == (2 if name == "updateAgent" else 4) and not consumer["references"]
+                and all(site.startswith(agents + ":") for site in consumer["calls"]),
+                f"The retired Agent editor calls are not confined to {agents}")
+    expected_links = {f"api_routes:community:{operation}" for operation in tagged} | {
+        f"api_routes:lite:{operation}" for operation in added}
+    require({identity for identity, entry in entries.items() if FRONTEND_REST_CONSUMERS in entry["evidence"]} == expected_links
+            and expected_links <= matrix.keys()
+            and all(matrix[f"api_routes:lite:{operation}"]["disposition"] == "MODIFY" for operation in added),
+            "Dashboard API consumers do not match classified routes and evidence links")
+    return {"tagged_routes": len(tagged), "lite_routes": len(lite), "retained_consumers": len(tagged & lite),
+            "authorized_retired_editor_routes": len(retired_consumers), "added_routes_with_consumers": len(added),
+            "unmatched_methods_without_consumers_per_edition": 1}
 
 
 def verify_lineage_board_runtime(root, matrix, entries, *, verify_artifacts):

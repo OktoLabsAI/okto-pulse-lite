@@ -8000,3 +8000,24 @@ on all three starts. The saved Topic, authenticated MCP read and restored
 upload matched the recorded results. The full backup manifest covered
 1,789 files. A92 remains pending.
 [Installed Board activation replay](inventory/r5-lineage-board-runtime-replay.json).
+
+### Typed frontend REST consumers
+
+The TypeScript compiler checked 418 tagged and 421 Lite frontend modules
+outside the test folders. It linked calls and references to Dashboard API
+declarations. Matching the HTTP method and path template against the
+installed OpenAPI snapshots identified consumers for 260 tagged and
+261 Lite operations. The index links 258 operations used by both
+frontends to their call sites and delegated methods.
+
+The two tagged Agent PATCH operations remain registered. Their six
+tagged UI calls edited permission flags, presets or Board overrides.
+The planned R04 removal of those editors accounts for the change in
+consumers. Three classified Lite routes gained consumers for Board
+progress, Spec progress and amendment coverage confirmation.
+
+One Dashboard API method, `getPreset`, has no matching OpenAPI operation
+or typed caller in either edition. The CI check regenerates the bindings
+from the pinned sources. A02 remains partial beyond the Dashboard API
+scope.
+[Frontend REST consumer bindings](inventory/r5-frontend-rest-consumer-bindings.json).

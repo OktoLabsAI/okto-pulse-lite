@@ -81,6 +81,7 @@ jobs:
           bash build.sh --out-dir "$RUNNER_TEMP/lite-dist"
           node scripts/verify_lite_ui_declarations.mjs HEAD
           node scripts/verify_lite_frontend_resources.mjs HEAD
+          node scripts/verify_lite_frontend_rest_consumers.mjs
           npm --prefix frontend test
 
       - name: Install and exercise the wheel outside the checkout
